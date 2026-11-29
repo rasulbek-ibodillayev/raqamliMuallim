@@ -186,4 +186,16 @@ EN.update({
     'Taklifnoma bekor qilindi. Eski havola endi ishlamaydi': 'Invitation cancelled. The old link no longer works',
     'Shartlarga rozilik bildiring': 'Please accept the terms',
     'Akkauntingiz yaratildi. Xush kelibsiz, %(name)s!': 'Your account has been created. Welcome, %(name)s!',
+    # 12: email
+    'Bu xat avtomatik yuborildi, unga javob yozmang.': 'This email was sent automatically, please do not reply.',
+    'Tasdiqlash kodi: %(c)s': 'Verification code: %(c)s',
+    'Tasdiqlash kodi: %(c)s\n\nKod %(m)s daqiqa amal qiladi. Uni hech kimga aytmang.\nKodni siz so‘ramagan bo‘lsangiz, bu xatga e’tibor bermang.': 'Verification code: %(c)s\n\nThe code is valid for %(m)s minutes. Do not share it with anyone.\nIf you did not request a code, please ignore this email.',
+    'raqamliMuallim: ekspert sifatida taklif': 'raqamliMuallim: expert invitation',
+    'Assalomu alaykum, %(n)s!\n\nSiz raqamliMuallim platformasiga ekspert sifatida taklif qilindingiz.\nParol o‘rnatish uchun havola (72 soat amal qiladi):\n%(l)s': 'Hello, %(n)s!\n\nYou have been invited to the raqamliMuallim platform as an expert.\nLink to set your password (valid for 72 hours):\n%(l)s',
+    'Taklifnoma %(c)s manziliga yuborildi: havola 72 soat amal qiladi': 'Invitation sent to %(c)s: the link is valid for 72 hours',
+    'Email orqali ham yuboriladi ·': 'Also sent by email ·',
+    # 10b: faol bo'lmagan akkauntlar
+    'Akkauntingiz o‘chirilishi mumkin': 'Your account may be deleted',
+    'Assalomu alaykum, %(n)s!\n\nSiz raqamliMuallim platformasiga 6 oyga yaqin kirmadingiz. %(d)s gacha kirmasangiz, akkauntingiz va barcha ma’lumotlaringiz (natijalar, konspektlar, progress) butunlay o‘chiriladi. Sertifikatlaringiz saqlanib qoladi.\n\nAkkauntni saqlab qolish uchun bir marta kiring:\n%(l)s': 'Hello, %(n)s!\n\nYou have not signed in to raqamliMuallim for almost 6 months. If you do not sign in by %(d)s, your account and all your data (results, notes, progress) will be permanently deleted. Your certificates will be kept.\n\nTo keep your account, just sign in once:\n%(l)s',
+    '6 oy kirilmagani uchun o‘chirildi': 'deleted after 6 months of inactivity',
 })

@@ -188,8 +188,18 @@ def _perm_list(values) -> list[str]:
     return [p for p in ex.PERMS if p in values]
 
 
-def _ready_message():
+def _ready_message(inv: ExpertInvite | None = None):
+    from ..services import mail
+    if inv is not None and "@" in inv.contact and mail.configured():
+        return _("Taklifnoma %(c)s manziliga yuborildi: havola 72 soat amal qiladi", c=inv.contact)
     return _("Taklifnoma tayyor. Havolani nusxalab ekspertga yuboring: u 72 soat amal qiladi")
+
+
+def _mail_invite(inv: ExpertInvite) -> None:
+    from flask_babel import get_locale
+
+    from ..services import mail
+    mail.queue_invite(inv, str(get_locale() or ""))
 
 
 @bp.post("/ekspertlar")
@@ -210,9 +220,10 @@ def expert_add():
     if not errors:
         inv = invites.make(" ".join(field("name").split()), contact, areas, perms, current_user.id)
         au.log(current_user.id, "send", "invite", inv.id)
+        _mail_invite(inv)
         db.session.commit()
     return respond(errors=errors, template="admin/experts.html", **(_experts_ctx(add_open=True) if errors else {}),
-                   redirect_to=url_for("admin.experts"), message=_ready_message())
+                   redirect_to=url_for("admin.experts"), message=None if errors else _ready_message(inv))
 
 
 @bp.post("/ekspertlar/taklif")
@@ -227,9 +238,10 @@ def invite_action():
         db.session.delete(inv)
     else:
         invites.resend(inv)
+        _mail_invite(inv)
     db.session.commit()
     return respond(redirect_to=url_for("admin.experts"),
-                   message=_ready_message() if action == "resend" else _("Taklifnoma bekor qilindi. Eski havola endi ishlamaydi"))
+                   message=_ready_message(inv) if action == "resend" else _("Taklifnoma bekor qilindi. Eski havola endi ishlamaydi"))
 
 
 @bp.post("/ekspertlar/<int:eid>")

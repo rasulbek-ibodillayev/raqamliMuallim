@@ -217,6 +217,17 @@ paytida yangilanardi va har kuni kirib yurgan odam ham kirmagandek ko'rinardi.
   foydalanuvchi bog'lanishi uziladi, IP va shaxsiy matn ham tozalanadi. Zaxira nusxalar 30 kunda almashadi.
 - Ekspert va admin akkauntlariga qo'llanmaydi.
 
+**Bajarildi (10b, 2026-11-29)** — `app/services/inactive.py`, tungi vazifa 03:15 (sekin yo'lak):
+- Kirgan vaqt — `last_seen_at`, bo'lmasa ro'yxatdan o'tgan vaqt. 169 kun kirmaganga ogohlantirish: Telegram ulangan bo'lsa Telegram'ga
+  (bot bloklangan bo'lsa emailga), aks holda emailga. Matnda o'chirish sanasi va kirish havolasi; sertifikatlar qolishi aytiladi.
+- `users.warned_at` faqat xat haqiqatan yuborilgach yoziladi (yuborilmasa — o'chirish ham yo'q). Ogohlantirishdan keyin kirgan
+  bo'lsa, ogohlantirish eskirgan hisoblanadi (alohida yozuv kerak emas); yana 169 kun kirmasa — qayta ogohlantiriladi.
+- O'chirish: ogohlantirishdan 14 kun o'tgan, shundan beri kirmagan va 183 kun to'lgan. Admin o'chirgandagi yo'l (`delete_account`),
+  jurnalda `delete_inactive`, bajaruvchi — tizim.
+- Telegram ham, email ham ulanmagan akkaunt ogohlantirilmaydi va o'chirilmaydi. Admin bloklagan akkauntlarga ham qo'llanmaydi.
+- Bir kechada ko'pi bilan 500 ta o'chirish va 500 ta ogohlantirish. Shaxsiy fayllar yo'q: rasmlar faqat savollarda.
+- Migratsiya: bitta ustun va qisman indeks (`a1d4f7c2e905`).
+
 **Qaror (2026-11-24): akkaunt o'chadi, sertifikatlari saqlanadi (bajarildi, admin o'chirganda ham).** Sertifikat qatori o'zi yetarli: `user_id` uziladi (`SET NULL`),
 ism-familiya, raqam, sana va natija qoladi, `/s/<raqam>` ishlayveradi. Maxfiylik siyosatiga yozildi.
 
@@ -315,6 +326,20 @@ so'ralganda 8 ms da tuziladi, oldindan tayyorlash faqat joy egallardi. Navbat te
 - Ekspert raqamini ulashsa, taklif havolasi o'zi keladi. Sayt bildirishnomalari Telegram'ga ham boradi; `/stop` — o'chirish.
 - Xabarlar fon navbati (tez yo'lak) orqali: Telegram cheklasa (429) kutib qayta yuboriladi, bot bloklansa bog'lanish uziladi.
 - Webhook `X-Telegram-Bot-Api-Secret-Token` bilan; token xato matniga tushmaydi. Ishlab chiqishda ochiq manzil kerak emas: `flask telegram-tinglash`.
+
+## 10a. Email (12-bosqich, 2026-11-29)
+
+- SMTP, standart `smtplib` (qo'shimcha paket va RAM yo'q). Hozir Resend; boshqa provayderga o'tish faqat `.env` ni almashtirish.
+  HTTP API o'rniga SMTP: provayderga bog'lanib qolmaydi.
+- Xat — oddiy matn: yengil, spam filtrlariga qulay. `Auto-Submitted` sarlavhasi avtojavoblarni to'xtatadi.
+- Kod Telegram'dagi kabi: yuborish paytida tuziladi, bazada faqat HMAC, navbatda kod yo'q. Manzil vazifada faqat yuborilguncha turadi.
+  Kod 15 daqiqadan eskirgan bo'lsa xat yuborilmaydi.
+- Parolni tiklashda ro'yxatda yo'q emailga xat ketmaydi, lekin javob bir xil (kimning emaili borligi oshkor bo'lmaydi).
+- Ekspert taklifnomasi email bilan bo'lsa havola xatda keladi (taklif qilinganda va yangilanganda).
+- Bildirishnomalar: Telegram ulangan bo'lsa — Telegram'ga, aks holda emailga (ikkalasiga emas).
+- Xato: tarmoq va 4xx — navbat qayta urinadi (4 marta); 5xx (manzil rad etildi) va login xatosi — to'xtaydi, admin panelida ko'rinadi.
+  Kalit xato matniga tushmaydi.
+- 10b dagi 6 oy ogohlantirishi shu kanaldan ham foydalanadi.
 
 ## 11. Yangi o'qituvchi: diagnostika tanlovi (Tuzatish 26.11, 26.11.1)
 

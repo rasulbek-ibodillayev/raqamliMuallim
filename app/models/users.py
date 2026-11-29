@@ -30,6 +30,7 @@ class User(Timestamps, db.Model):
         one_of("role", ROLES),
         one_of("start_mode", START_MODES),
         Index("uq_users_google_sub", "google_sub", unique=True, postgresql_where=text("google_sub IS NOT NULL")),
+        Index("ix_users_warned_at", "warned_at", postgresql_where=text("warned_at IS NOT NULL")),
         # Kamida bitta kirish usuli bo'lishi shart
         CheckConstraint("phone IS NOT NULL OR email IS NOT NULL OR telegram_id IS NOT NULL", name="has_login"),
     )
@@ -52,6 +53,7 @@ class User(Timestamps, db.Model):
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     start_mode: Mapped[str | None] = mapped_column(String(6))                    # START_MODES
     notif_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # bildirishnomalar shu vaqtgacha o'qilgan
+    warned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # 6 oylik o'chirish ogohlantirishi (services/inactive.py)
 
     # Flask-Login: sessiyada "<id>.<belgi>" saqlanadi; is_active=False bo'lsa kira olmaydi
     def get_id(self) -> str:

@@ -24,6 +24,9 @@ def _base(config: dict | None) -> Flask:
     app.config["TELEGRAM_BOT_TOKEN"] = os.environ.get("TELEGRAM_BOT_TOKEN")
     app.config["TELEGRAM_BOT_NAME"] = (os.environ.get("TELEGRAM_BOT_NAME") or "raqamliMuallimBot").lstrip("@")
     app.config["PUBLIC_URL"] = os.environ.get("RM_PUBLIC_URL")
+    # Email (services/mail.py); SMTP_HOST yoki SMTP_FROM bo'lmasa — ulanmagan
+    for k in ("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "SMTP_FROM"):
+        app.config[k] = os.environ.get(k)
     from . import security
     security.configure(app, config or {})
     app.config.update(config or {})

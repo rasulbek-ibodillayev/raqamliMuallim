@@ -405,4 +405,16 @@ RU.update({
     'Taklifnoma bekor qilindi. Eski havola endi ishlamaydi': 'Приглашение отменено. Старая ссылка больше не работает',
     'Shartlarga rozilik bildiring': 'Подтвердите согласие с условиями',
     'Akkauntingiz yaratildi. Xush kelibsiz, %(name)s!': 'Аккаунт создан. Добро пожаловать, %(name)s!',
+    # 12: email
+    'Bu xat avtomatik yuborildi, unga javob yozmang.': 'Это письмо отправлено автоматически, не отвечайте на него.',
+    'Tasdiqlash kodi: %(c)s': 'Код подтверждения: %(c)s',
+    'Tasdiqlash kodi: %(c)s\n\nKod %(m)s daqiqa amal qiladi. Uni hech kimga aytmang.\nKodni siz so‘ramagan bo‘lsangiz, bu xatga e’tibor bermang.': 'Код подтверждения: %(c)s\n\nКод действует %(m)s минут. Никому его не сообщайте.\nЕсли вы не запрашивали код, просто проигнорируйте это письмо.',
+    'raqamliMuallim: ekspert sifatida taklif': 'raqamliMuallim: приглашение эксперта',
+    'Assalomu alaykum, %(n)s!\n\nSiz raqamliMuallim platformasiga ekspert sifatida taklif qilindingiz.\nParol o‘rnatish uchun havola (72 soat amal qiladi):\n%(l)s': 'Здравствуйте, %(n)s!\n\nВас пригласили на платформу raqamliMuallim в качестве эксперта.\nСсылка для установки пароля (действует 72 часа):\n%(l)s',
+    'Taklifnoma %(c)s manziliga yuborildi: havola 72 soat amal qiladi': 'Приглашение отправлено на %(c)s: ссылка действует 72 часа',
+    'Email orqali ham yuboriladi ·': 'Дублируется на email ·',
+    # 10b: faol bo'lmagan akkauntlar
+    'Akkauntingiz o‘chirilishi mumkin': 'Ваш аккаунт может быть удалён',
+    'Assalomu alaykum, %(n)s!\n\nSiz raqamliMuallim platformasiga 6 oyga yaqin kirmadingiz. %(d)s gacha kirmasangiz, akkauntingiz va barcha ma’lumotlaringiz (natijalar, konspektlar, progress) butunlay o‘chiriladi. Sertifikatlaringiz saqlanib qoladi.\n\nAkkauntni saqlab qolish uchun bir marta kiring:\n%(l)s': 'Здравствуйте, %(n)s!\n\nВы не заходили на платформу raqamliMuallim почти 6 месяцев. Если вы не войдёте до %(d)s, аккаунт и все данные (результаты, конспекты, прогресс) будут удалены безвозвратно. Сертификаты сохранятся.\n\nЧтобы сохранить аккаунт, достаточно один раз войти:\n%(l)s',
+    '6 oy kirilmagani uchun o‘chirildi': 'удалён: не входил 6 месяцев',
 })

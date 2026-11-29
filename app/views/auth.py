@@ -3,7 +3,7 @@
 Foydalanuvchilar users jadvalida (parol va maxfiy so'z — xesh), sessiya — Flask-Login.
 Ro'yxatdan o'tish qadamlari orasidagi ma'lumot (telefon/email, tasdiqlangani) Flask sessiyasida saqlanadi.
 Urinishlar hisobi sessiyada emas, bazada (services/limits.py): cookie'ni o'chirish yoki eskisini qayta yuborish yordam bermaydi.
-Tasdiqlash kodi — services/codes.py: telefon — Telegram bot (services/telegram.py), email — 12-bosqichda.
+Tasdiqlash kodi — services/codes.py: telefon — Telegram bot (services/telegram.py), email — xat (services/mail.py).
 """
 import secrets
 import time

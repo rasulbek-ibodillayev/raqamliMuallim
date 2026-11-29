@@ -117,6 +117,19 @@ def init_app(app):
             jobs.run_due(jobs.FAST)                      # javoblar darhol (worker'ni kutmasdan)
             db.session.remove()
 
+    @app.cli.command("email-sinov")
+    @click.argument("manzil")
+    def mail_test(manzil):
+        """SMTP sozlamasini tekshiradi: shu manzilga sinov xati yuboradi (navbatsiz, darhol)."""
+        from .services import jobs, mail
+        if not mail.configured():
+            raise click.ClickException(".env da SMTP_HOST yoki SMTP_FROM yo'q")
+        try:
+            mail.send(mail.build(manzil, "raqamliMuallim: sinov xati", "Email sozlamasi ishlayapti."))
+        except (jobs.Fatal, mail.MailError) as e:
+            raise click.ClickException(f"Yuborilmadi: {e}") from None
+        click.echo(f"Yuborildi: {manzil}")
+
     @app.cli.command("cheklovlarni-tozalash")
     def clear_limits():
         """Kirish va kod urinishlari hisobini tozalaydi (bloklanib qolgan foydalanuvchi uchun)."""

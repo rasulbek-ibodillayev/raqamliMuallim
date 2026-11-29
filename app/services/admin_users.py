@@ -167,12 +167,12 @@ def set_exam_date(u: User, day: date | None, actor_id: int, tell: bool) -> None:
         notify.add(u.id, notify.EXAM_DATE, day.toordinal())
 
 
-def delete_account(u: User, actor_id: int) -> int:
+def delete_account(u: User, actor_id: int | None, action: str | None = None) -> int:
     """Akkauntni butunlay o'chiradi (bog'liq ma'lumotlar CASCADE). Faqat sertifikatlari qoladi: ular akkauntdan uziladi
-    (SET NULL). Natija — saqlangan sertifikatlar soni."""
+    (SET NULL). Natija — saqlangan sertifikatlar soni. actor_id None — tizim (masalan, 6 oy kirilmagan akkaunt)."""
     uid = u.id
     kept = db.session.scalar(select(func.count()).select_from(Certificate).where(Certificate.user_id == uid))
-    log(actor_id, "delete" if actor_id != uid else "delete_self", "user", uid)
+    log(actor_id, action or ("delete" if actor_id != uid else "delete_self"), "user", uid)
     db.session.flush()
     # IP ham qolmasin (o'zi o'chirganda shu yozuvning o'zida ham)
     db.session.execute(update(AuditLog).where(AuditLog.actor_id == uid).values(ip=None).execution_options(synchronize_session=False))

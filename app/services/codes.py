@@ -3,8 +3,10 @@
 - Har «Kod yuborish» — code_requests qatori; sessiyada uning id'si turadi. Kod tasodifiy 6 raqam, bazada faqat HMAC.
 - Telefon: kod Telegram bot orqali (services/telegram.py). Raqamga Telegram avval ulangan bo'lsa — darhol, aks holda o'qituvchi
   botda raqamini ulashganda.
-- Email: 12-bosqichda. Shu paytgacha va bot ulanmagan bo'lsa telefon uchun ham: ishlab chiqishda kod 123456, serverda kod qabul
-  qilinmaydi (aks holda istalgan akkauntni shu kod bilan egallab olish mumkin bo'lardi).
+- Email: kod xat bilan keladi (services/mail.py, fon vazifasi). Parolni tiklashda ro'yxatda yo'q emailga xat yuborilmaydi,
+  lekin javob bir xil (kimning emaili borligi oshkor bo'lmasin).
+- Kanal ulanmagan bo'lsa (bot tokeni yoki SMTP yo'q): ishlab chiqishda kod 123456, serverda kod qabul qilinmaydi (aks holda
+  istalgan akkauntni shu kod bilan egallab olish mumkin bo'lardi).
 - Urinishlar chegarasi (services/limits.py): raqam/emailga 15 daqiqada 5 ta, kuniga 15 ta; bitta kodga 5 ta xato.
 """
 import hashlib
@@ -52,6 +54,16 @@ def _by_telegram(contact: str) -> bool:
     return "@" not in contact and telegram.configured()
 
 
+def _by_mail(contact: str) -> bool:
+    from . import mail
+    return "@" in contact and mail.configured()
+
+
+def _delivered(contact: str) -> bool:
+    """Kod haqiqiy kanal orqali boradimi (unda 123456 hech qachon qabul qilinmaydi)."""
+    return _by_telegram(contact) or _by_mail(contact)
+
+
 def lookup() -> str | None:
     """Kod so'rashning birinchi qadami: IP chegarasi. «Bunday raqam bor/yo'q» javobidan oldin chaqiriladi."""
     r = limits.take(("code_ip", limits.client_ip()))
@@ -60,7 +72,7 @@ def lookup() -> str | None:
 
 def send(contact: str, purpose: int) -> tuple[str | None, int | None]:
     """→ (xato matni, so'rov id). Yangi kod eskisining noto'g'ri urinishlarini tozalaydi. Commit qiladi."""
-    if not _by_telegram(contact) and not _dev():
+    if not _delivered(contact) and not _dev():
         return _("Kod yuborish hali ulanmagan. Yordam xizmatiga yozing"), None
     who = target(contact)
     r = limits.take(("code", who), ("code_day", who))
@@ -76,6 +88,11 @@ def send(contact: str, purpose: int) -> tuple[str | None, int | None]:
             from . import jobs
             req.tg_id = user.telegram_id
             jobs.add("tg_code", {"id": req.id}, key=f"tg_code:{req.id}")
+    elif _by_mail(who) and (purpose != RESET or User.by_login(who) is not None):
+        from flask_babel import get_locale
+
+        from . import mail
+        mail.queue_code(req, who, str(get_locale() or ""))
     db.session.commit()
     return None, req.id
 
@@ -86,7 +103,7 @@ def get(req_id) -> CodeRequest | None:
 
 def by_link(link: str) -> CodeRequest | None:
     req = db.session.scalar(select(CodeRequest).where(CodeRequest.link == link[:16]))
-    return req if req is not None and _alive(req) else None
+    return req if req is not None and alive(req) else None
 
 
 def pending_for(tg_id: int, phone: str) -> CodeRequest | None:
@@ -97,7 +114,7 @@ def pending_for(tg_id: int, phone: str) -> CodeRequest | None:
                                     .order_by(CodeRequest.id.desc()).limit(1))
 
 
-def _alive(req: CodeRequest) -> bool:
+def alive(req: CodeRequest) -> bool:
     return req.created_at > datetime.now(timezone.utc) - timedelta(seconds=TTL)
 
 
@@ -127,7 +144,7 @@ def verify(contact: str, req_id, code: str) -> tuple[str | None, bool, CodeReque
         if req.code_hash and req.expires_at and req.expires_at > datetime.now(timezone.utc):
             ok = hmac.compare_digest(req.code_hash, _code_hash(req, code))
         else:
-            ok = not _by_telegram(who) and _dev() and hmac.compare_digest(code.encode(), DEMO.encode())
+            ok = not _delivered(who) and _dev() and hmac.compare_digest(code.encode(), DEMO.encode())
         if ok:
             limits.clear(("otp", who))
             db.session.delete(req)

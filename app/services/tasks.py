@@ -1,7 +1,7 @@
 """Fon vazifalari ro'yxati. Yangi vazifa: @task(...) bilan funksiya; navbatga qo'yish — jobs.add("tur", {...}).
 
-Vaqtlar Toshkent bo'yicha, yuklama eng kam paytda. Keyingi bosqichlar shu yerga qo'shiladi: kod va xabar yuborish (11, 12),
-audio (14), AI savol (13b), faol bo'lmagan akkauntlar (10b).
+Vaqtlar Toshkent bo'yicha, yuklama eng kam paytda. Kod va xabar yuborish — services/telegram.py (11), services/mail.py (12).
+Faol bo'lmagan akkauntlar — services/inactive.py (10b). Keyingi bosqichlar shu yerga qo'shiladi: audio (14), AI savol (13b).
 """
 import os
 import re
@@ -14,7 +14,7 @@ from flask_babel import lazy_gettext as _l
 from sqlalchemy import text
 
 from ..extensions import db
-from . import archive, codes, exam_clock, notify, offline, stock, telegram  # noqa: F401 — telegram vazifalari
+from . import archive, codes, exam_clock, inactive, mail, notify, offline, stock, telegram  # noqa: F401 — vazifalari shu modullarda
 from .jobs import SLOW, Daily, task
 
 FILE_DAYS, INVITE_DAYS, DEAD_DAYS = 7, 30, 30

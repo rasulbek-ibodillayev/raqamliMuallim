@@ -31,10 +31,11 @@ def add(user_id: int, kind: int, ref_id: int | None = None, old_pct: float | Non
     n = Notification(user_id=user_id, kind=kind, ref_id=ref_id,
                      old_pct=None if old_pct is None else round(old_pct), new_pct=None if new_pct is None else round(new_pct))
     db.session.add(n)
-    from . import telegram
-    if telegram.configured():                       # Telegram ulangan bo'lsa u yerga ham (fon vazifasi tekshiradi)
+    from . import mail, telegram
+    if telegram.configured() or mail.configured():  # Telegram ulangan bo'lsa u yerga, bo'lmasa emailga (fon vazifasi tekshiradi)
         db.session.flush()
         telegram.notify_user(user_id, n.id)
+        mail.queue_note(user_id, n.id)
 
 
 def view(n: Notification) -> dict:

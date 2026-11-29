@@ -5,7 +5,8 @@ nusxalay oladi, baza nusxasi esa havolani bermaydi. Tokenda ism yoki telefon yo'
 - Taklifnoma: qayta yuborilsa nonce oshadi — eski havola ishlamaydi; bekor qilinsa qator o'chadi; ishlatilgani used_at.
 - Parol havolasi: imzoga parol xeshi kiradi — parol almashishi bilan havola o'z-o'zidan bekor bo'ladi.
 
-Yetkazish: telefon — ekspert Telegram botda raqamini ulashsa, havola o'zi keladi (services/telegram.py); email — 12-bosqichda.
+Yetkazish: telefon — ekspert Telegram botda raqamini ulashsa, havola o'zi keladi (services/telegram.py); email — xat bilan
+(services/mail.py, taklif qilinganda va yangilanganda).
 Admin havolani nusxalab o'zi ham yubora oladi.
 """
 import base64

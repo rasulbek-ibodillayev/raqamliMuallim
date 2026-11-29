@@ -75,7 +75,8 @@ def init_app(app: Flask) -> None:
     @app.context_processor
     def inject():
         return {"csp_nonce": g.get("csp_nonce", ""), "is_dev": bool(app.debug or app.config.get("DEV_TOOLS")),
-                "tg_on": bool(app.config.get("TELEGRAM_BOT_TOKEN"))}
+                "tg_on": bool(app.config.get("TELEGRAM_BOT_TOKEN")),
+                "mail_on": bool(app.config.get("SMTP_HOST") and app.config.get("SMTP_FROM"))}
 
     # Content-Security-Policy: sahifada faqat o'z fayllarimiz va nonce'li inline skriptlar ishlaydi.
     # 'unsafe-eval' — Alpine.js ifodalari (x-data, @click) uchun shart; inline onclick/onchange taqiqlangan,

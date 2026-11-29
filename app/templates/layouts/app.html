@@ -101,7 +101,8 @@
       {% if n.unread %}<span class="mt-6 dot dot-blue" x-show="!seen"></span>{% endif %}
     </a>
     {% endfor %}
-    {% if current_user.telegram_id %}<div class="xs muted center u-p-12 u-bt-1">{{ _("Telegram orqali ham yuboriladi ·") }} <a class="link" href="{{ url_for('user.profile') }}">{{ _("Sozlash") }}</a></div>{% endif %}
+    {% if current_user.telegram_id %}<div class="xs muted center u-p-12 u-bt-1">{{ _("Telegram orqali ham yuboriladi ·") }} <a class="link" href="{{ url_for('user.profile') }}">{{ _("Sozlash") }}</a></div>
+    {% elif mail_on and current_user.email %}<div class="xs muted center u-p-12 u-bt-1">{{ _("Email orqali ham yuboriladi ·") }} <a class="link" href="{{ url_for('user.profile') }}">{{ _("Sozlash") }}</a></div>{% endif %}
   </div>
 
   <!-- Tezkor qidiruv (Ctrl+K) -->
