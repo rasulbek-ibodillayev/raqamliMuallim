@@ -129,6 +129,91 @@ to'g'ri javobning isboti. Bazadagi kalitga zid yechim ko'rsatilmaydi. Yechim faq
 rozilik. Akkaunt `users.google_sub` ga bog'lanadi (Google'da email o'zgarsa ham). Shu emailli akkaunt avvaldan bo'lsa, bir marta parol
 bilan kirgandan keyin bog'lanadi: aks holda birovning emailini oldindan ro'yxatdan o'tkazgan odam uning akkauntiga kirib qolishi mumkin.
 
+## 2a. AI xizmati — alohida tizim (qaror 2026-11-29)
+
+**Talab:** AI va RAG alohida tizim bo'ladi va asosiy sayt bilan API orqali bog'lanadi. Vazifalari: o'quv rejaga yordam, barcha
+turdagi savollarni tuzish, foydalanuvchi savoliga javob, mavzuni tushuntirish. Doira: faqat informatika fani (pedagogika va
+metodika savollari yo'q). Talablar manbasi: buyurtmachining «RAG promptlar.docx» hujjati; undan g'oyalar olinadi, stek emas.
+
+**Yechim:**
+
+- **Joylashuv:** shu repodagi `ai_service/` papkasi; alohida jarayon, `requirements.txt` va `raqamli_ai` bazasi (shu PostgreSQL
+  serverida). Asosiy sayt bilan umumiy kod yo'q, faqat API (`/v1`, `X-Api-Key`). Xizmat faqat `127.0.0.1` da tinglaydi.
+- **Stek:** Flask, standart `urllib` (OpenAI formatidagi yengil mijoz), psycopg, pgvector. ChromaDB, SQLite, FastAPI va og'ir
+  paketlar olinmaydi: ikkinchi vektor baza va ikkinchi progress bazasi RAM'ni oshiradi va ma'lumotni takrorlaydi.
+- **Router:** «FreeRouter Hub» tayyor emas. Provayderlar zanjiri (2-bo'lim) xizmat ichida quriladi; vazifa profillari: `quality`
+  (yechish, savol tuzish), `verify` (mustaqil tekshiruv, boshqa model oilasi), `fast` (chat), `vision` (rasmli savollarni import).
+  Router keyin tayyor bo'lsa, u zanjirdagi bitta provayder sifatida ulanadi. Embedding bitta qat'iy model (`gemini-embedding-2`),
+  zaxiraga almashtirilmaydi (indeks buziladi); ishlamasa qidiruv faqat `pg_trgm` bilan.
+- **Jadvallar:** `rag_sources`, `rag_chunks`, `ai_cache`, `ai_usage` asosiy bazadan `raqamli_ai`ga ko'chadi (migratsiyadan oldin
+  `pg_dump`). Progress, foydalanuvchilar, savollar banki va ekspertiza asosiy saytda qoladi.
+- **Shaxsiy ma'lumot** AI xizmatiga bormaydi: foydalanuvchi faqat anonim xesh bilan (limit uchun).
+- **Javob oqimi:** sayt 5 daqiqalik imzoli token beradi, brauzer SSE oqimini nginx orqali to'g'ridan-to'g'ri xizmatdan oladi
+  (uzun oqim sayt oqimlarini band qilmaydi).
+- **AI ishlamasa** sayt ishlayveradi: reja algoritmdan, savollar bank va shablondan, tutor «AI vaqtincha ishlamayapti» deydi.
+
+**Yuklama (savol 2026-11-29: 2000 foydalanuvchi bir vaqtda).** Bepul limitlar (daqiqasiga o'nlab, kuniga yuzlab so'rov) bunday
+cho'qqini o'zi ko'tarmaydi, shuning uchun AI'ga boradigan so'rovlar kamaytiriladi va tartiblanadi:
+
+1. *Oldindan tayyorlash* (13d, 13e): bank savollarining yechimi va konspektlar tunda, limitga sig'adigan tezlikda yaratiladi —
+   foydalanuvchi ularni AI chaqirmasdan oladi.
+2. *Kesh* (`ai_cache`): bir xil so'rovga model bir marta chaqiriladi.
+3. *Navbat:* har provayder va model uchun daqiqalik va kunlik hisoblagich PostgreSQL'da (`provider_counters`, atomar
+   `INSERT … ON CONFLICT … WHERE n < limit`), barcha worker'lar uchun umumiy. Bo'sh joy bo'lmasa keyingi provayder; hammasi band
+   bo'lsa so'rov 20 soniyagacha kutadi, keyin `503` va `Retry-After` (sayt «navbatda» deydi).
+4. *Foydalanuvchiga kunlik limit* (anonim xesh bo'yicha, standart 20, kesh hisobga kirmaydi).
+5. *Pullik zaxira* — zanjir oxirida, kalit `.env`ga qo'shilsa va `AI_ALLOW_PAID=1` bo'lsagina ishlaydi (tasodifan pul yechilmaydi).
+6. *Hammasi ishlamasa:* RAG topgan darslik parchalari ko'rsatiladi (5-qator, «Modelsiz»).
+
+Uzun SSE ulanishlari uchun xizmat serverda asinxron worker'lar (gevent) bilan ishga tushiriladi (16-bosqich).
+
+**O'quv reja AI'da emas.** Reja deterministik algoritm (`plan.py`): ulushlar (`subtopics.weight`), mavzular ketma-ketligi
+(`topic_prerequisites`), diagnostika va dolzarblik vazni. AI faqat rejaga qisqa izoh yozishi mumkin. Sabab: bepul, barqaror, tekshiriladi.
+
+**Hujjatdan olinadigan g'oyalar:**
+
+1. *Savol tipi katalogi va dolzarblik vazni.* Savol mavzu va tipga bog'lanadi, eski savolga sessiya sanasi (yil-oy) yoziladi.
+   Vazn: har savol `0.5^(yosh_oy / 12)`, so'nggi sessiyaga koeffitsiyent; yakuniy vazn = ulush × (1 + α × normallashgan dolzarblik).
+   Rasmiy bo'limlar taqsimoti buzilmaydi. Diagnostika, reja va 35 savollik test shu vaznni ishlatadi. Parametrlar admin sozlamasida.
+2. *Qamrov tahlili.* Eski savollarga manbalar javob bera oladimi (to'liq / faqat nazariya / yo'q), mavzu va manba bo'yicha hisobot;
+   keraksiz kitob va manbasiz mavzu raqam bilan aniqlanadi. RAG sifati shundan keyin baholanadi.
+3. *Eski savollarni manbaga tayanib yechish.* Bosqichlar, manba havolasi, `usul_manbasi` (darslik, adabiyot, ekspert metodikasi,
+   LLM xulosasi, umumiy bilim, ekspert qo'lda). Ikki xil model mustaqil yechadi; kalit, yechuvchi yoki modellar kelishmasa —
+   «muammoli» belgisi bilan ekspertga birinchi navbatda. Manbasiz usulda kamida 3 ta mustaqil yechim.
+4. *Yechish usullari bazasi.* Ekspert tasdiqlagan usul RAG manbasi bo'ladi (eng yuqori ustuvorlik); o'qituvchiga «Yechish usullari» sifatida.
+5. *O'zbekcha normallashtirish:* apostrof variantlari, mantiqiy belgilar (∧ ∨ ¬ → ↔ ⊕), kirill-lotin — manba, savol va so'rovga bir xil.
+6. *Kutilmagan holatlar:* hech bir savol tashlab ketilmaydi — belgi bilan saqlanadi va ekspertga boradi (buzilgan fayl, noma'lum
+   ko'rinish, spetsifikatsiyadan tashqari mavzu, LLM yecha olmadi, kalit farq qiladi, limit tugadi).
+7. *Eval:* RAG bilan va RAG'siz aniqlik, oldingi natija bilan solishtirish; ko'rsatkich tushsa xato.
+8. *Oldindan tayyorlash:* konspekt, yechim va o'xshash savollar oldindan tayyorlanadi va ekspertdan o'tadi; jonli AI faqat chat
+   va «tushunmadim» uchun.
+
+**Bizda bor, qayta qurilmaydi:** kontent turlari (7d), hisoblash yechuvchilari — 68 ta shablon (7c, 7d), savollar banki va
+ekspertiza (7, 7b), diagnostika, reja, 35 savollik test (5b, 6, 11), panellar (7, 8), deploy (16).
+
+**Manbalar** `ai_service/manbalar/` da (git'ga qo'shilmaydi), 2026-11-29 holati:
+- `spetsifikatsiya/` — spetsifikatsiya (ichida klassifikatsiya va adabiyotlar ro'yxati).
+- `darslik/` — 5–11-sinf informatika darsliklari; spetsifikatsiyadagi adabiyotlar ro'yxati ham shu kitoblar. Yagona bilim manbasi.
+- `attestatsiya_savollari/` — oldingi attestatsiyalarda tushgan savollar; fayl nomi boshida sessiya sanasi (yil-oy), masalan
+  `2025-10 attestatsiya.pdf`. Aniqlab bo'lmasa import so'raydi.
+- `namunaviy_savollar/` — qo'shimcha namunaviy testlar; sanasi shart emas, dolzarblik vaznida kichikroq koeffitsiyent.
+Qo'shimcha kitoblar yo'q. Yetarliligini 13c (qamrov tahlili) raqam bilan ko'rsatadi; darslikda yechish usuli yo'q savol tiplari
+yechish usullari bazasi (13e, ekspert tasdig'i) bilan to'ldiriladi. Kerak bo'lsa `adabiyot/` papkasi keyin qo'shiladi.
+
+**Kengaytirish (talab 2026-11-29: yangi kitob yoki savol oson qabul qilinsin, tizim takomillashtirilsin):**
+
+- *Qo'shish = faylni papkaga tashlash + bitta buyruq.* Import va indekslash bosqichma-bosqich: har fayl sha256 bo'yicha bir marta
+  ishlanadi; o'zgarmagan fayl o'tkaziladi, o'zgargani qayta yoziladi, o'chirilgani indeksdan olinadi, uzilsa davom etadi.
+  Yangi attestatsiya savollari qo'shilsa dolzarblik vazni avtomatik qayta hisoblanadi.
+- *Papka = manba turi* sozlamada (tur, ustuvorlik, savolmi yoki bilimmi). Yangi tur (masalan `adabiyot/`) — kodsiz, sozlamaga bitta qator.
+- *Fayl o'quvchilar registri:* PDF, DOCX (keyin boshqa formatlar) — har biri alohida modul, registrga bitta qator.
+- *Almashtiriladigan qismlar interfeys orqali:* provayder, embedding, qidiruv, bo'laklovchi, mavzuga bog'lovchi.
+- *Versiyalar:* promptlar fayl va versiya bilan (`prompts/<nom>_v1.md`); indeks versiyasi = embedding modeli + bo'laklovchi
+  versiyasi; yangi versiya eskisi yonida quriladi va eval yaxshilasagina almashtiriladi. Kesh kaliti versiyalarni o'z ichiga oladi.
+- *API versiyalangan* (`/v1`): yangi imkoniyat yangi maydon yoki `/v2`, asosiy sayt buzilmaydi.
+- *Spetsifikatsiya versiyalanadi:* yangisi import qilinganda farq ko'rsatiladi, ta'sirlangan materiallar qayta ko'rib chiqishga belgilanadi.
+- *Har o'zgarish eval bilan o'lchanadi* (13c): sifat tushsa almashtirilmaydi.
+
 ## 3. Attestatsiya savollari: dasturlar bo'yicha
 
 Rasm o'rniga tavsif saqlanadi. **Bajarildi (7d):** server HTML/SVG chizadi (pleyer, attestatsiya, natija, AI tutor va oflaynda bir xil,
@@ -155,7 +240,7 @@ ham o'qiydi), kunlik zaxira nusxa. Bekor qilingan ixtiyoriy test natija hisoblan
 
 Avvalgi qaror («eng eski ko'rilgan savol qaytadi») bekor bo'ladi.
 
-Holat: 1 va 2 bajarildi (7c), 3 — 13b-bosqichda; ungacha savol ham, shablon ham qolmasa, test qisqaroq bo'ladi yoki ochilmaydi.
+Holat: 1 va 2 bajarildi (7c), 3 — 13f-bosqichda; ungacha savol ham, shablon ham qolmasa, test qisqaroq bo'ladi yoki ochilmaydi.
 
 1. **Baza:** ko'rilmagan tasdiqlangan savollar.
 2. **Shablon generator** (68 ta shablon, `app/services/question_templates.py`): parametrli savol (Python, sanoq sistemasi, Excel formulasi, LOGO…) yangi sonlar bilan. Javob kod bilan

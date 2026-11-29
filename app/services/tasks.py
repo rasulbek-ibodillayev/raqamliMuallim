@@ -28,14 +28,13 @@ def archive_old(_data: dict) -> dict:
 
 @task("cleanup", _l("Muddati o‘tgan yozuvlarni tozalash"), lane=SLOW, every=Daily(3, 0))
 def cleanup(_data: dict) -> dict:
-    """Urinishlar hisobi, 30 kunlik bildirishnomalar, ishlatilgan taklifnomalar, AI keshi, eski to'xtagan vazifalar."""
+    """Urinishlar hisobi, 30 kunlik bildirishnomalar, ishlatilgan taklifnomalar, eski to'xtagan vazifalar."""
     now = datetime.now(timezone.utc)
     n = offline.purge() + codes.purge()
     n += exam_clock.close_all()                      # vazifasi yo'qolib qolgan testlar (masalan, eski versiyadan)
     for sql, before in (("DELETE FROM rate_limits WHERE until < :t", now),
                         ("DELETE FROM notifications WHERE created_at < :t", now - timedelta(days=notify.KEEP_DAYS)),
                         ("DELETE FROM expert_invites WHERE used_at < :t", now - timedelta(days=INVITE_DAYS)),
-                        ("DELETE FROM ai_cache WHERE expires_at < :t", now),
                         # To'xtagan vazifada vaqt yo'q: 30 kun ko'rinib turishi uchun done_at to'xtagan vaqt bo'ladi
                         ("UPDATE jobs SET done_at = :t WHERE run_at IS NULL AND done_at IS NULL", now)):
         n += db.session.execute(text(sql), {"t": before}).rowcount

@@ -1,0 +1,84 @@
+"""OpenAI formatidagi yengil mijoz: standart urllib (openai paketi +45 MB RAM, httpx +15 MB — 2-bo'lim).
+
+Hamma provayderlar bir xil `POST {base_url}/chat/completions` va `GET {base_url}/models` ni qo'llaydi.
+"""
+import json
+import socket
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+
+USER_AGENT = "raqamli-ai/1"
+
+
+class ProviderError(Exception):
+    """kind: rate (429), transient (5xx, timeout, tarmoq), auth (401/403), bad (boshqa 4xx), invalid (buzuq javob)."""
+
+    def __init__(self, kind: str, message: str, status: int | None = None, retry_after: float | None = None):
+        super().__init__(message)
+        self.kind, self.status, self.retry_after = kind, status, retry_after
+
+
+@dataclass
+class Completion:
+    text: str
+    input_tokens: int = 0
+    output_tokens: int = 0
+    finish_reason: str | None = None
+
+
+def _retry_after(headers) -> float | None:
+    value = headers.get("Retry-After") if headers else None
+    try:
+        return max(0.0, float(value)) if value is not None else None
+    except ValueError:
+        return None          # HTTP-sana ko'rinishi — standart chetlatish ishlatiladi
+
+
+def _request(method: str, url: str, api_key: str, body: dict | None, timeout: float) -> dict:
+    data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read()[:300].decode("utf-8", "replace") if e.fp else ""
+        if e.code == 429:
+            raise ProviderError("rate", detail, e.code, _retry_after(e.headers)) from None
+        if e.code in (401, 403):
+            raise ProviderError("auth", detail, e.code) from None
+        if e.code >= 500 or e.code == 408:
+            raise ProviderError("transient", detail, e.code, _retry_after(e.headers)) from None
+        raise ProviderError("bad", detail, e.code) from None
+    except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError) as e:
+        raise ProviderError("transient", str(e)) from None
+    try:
+        return json.loads(raw)
+    except ValueError:
+        raise ProviderError("invalid", "JSON emas") from None
+
+
+def chat(base_url: str, api_key: str, model: str, messages: list[dict], *, max_tokens: int = 1024,
+         temperature: float = 0.3, json_mode: bool = False, timeout: float = 60.0) -> Completion:
+    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+    data = _request("POST", base_url.rstrip("/") + "/chat/completions", api_key, body, timeout)
+    try:
+        choice = data["choices"][0]
+        text = choice["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise ProviderError("invalid", "choices[0].message.content yo'q") from None
+    if not isinstance(text, str) or not text.strip():
+        raise ProviderError("invalid", "bo'sh javob")
+    usage = data.get("usage") or {}
+    return Completion(text, int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0),
+                      choice.get("finish_reason"))
+
+
+def list_models(base_url: str, api_key: str, timeout: float = 20.0) -> set[str]:
+    data = _request("GET", base_url.rstrip("/") + "/models", api_key, None, timeout)
+    items = data.get("data") or data.get("result") or []
+    # Gemini ba'zan "models/gemini-..." ko'rinishida qaytaradi
+    return {str(m.get("id") or m.get("name", "")).removeprefix("models/") for m in items if isinstance(m, dict)}

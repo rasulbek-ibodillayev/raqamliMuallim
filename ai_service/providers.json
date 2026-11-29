@@ -1,0 +1,25 @@
+{
+  "_izoh": "Provayderlar zanjiri (talablar-va-yechimlar.md, 2 va 2a). Kalitlar faqat ai_service/.env da (key_env). Model nomlari va limitlarni `python -m ai_service tekshir` bilan solishtiring: limitlar provayder sahifasida o'zgarib turadi, bu yerdagilari ehtiyotkor qiymat. paid=true model faqat AI_ALLOW_PAID=1 bo'lsa ishlaydi.",
+  "providers": {
+    "gemini":     {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY"},
+    "groq":       {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
+    "openrouter": {"base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY", "free_suffix": ":free"},
+    "cloudflare": {"base_url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1", "key_env": "CLOUDFLARE_API_TOKEN"},
+    "mistral":    {"base_url": "https://api.mistral.ai/v1", "key_env": "MISTRAL_API_KEY"}
+  },
+  "models": [
+    {"id": "gemini-flash-lite", "provider": "gemini", "model": "gemini-3.5-flash-lite", "family": "gemini", "rpm": 10, "rpd": 500, "vision": true},
+    {"id": "gemma",             "provider": "gemini", "model": "gemma-4-31b-it", "family": "gemma", "rpm": 25, "rpd": 14000, "vision": true},
+    {"id": "groq-gpt-oss",      "provider": "groq", "model": "openai/gpt-oss-120b", "family": "gpt-oss", "rpm": 25, "rpd": 1000},
+    {"id": "groq-qwen",         "provider": "groq", "model": "qwen/qwen3.8-27b", "family": "qwen", "rpm": 25, "rpd": 1000},
+    {"id": "openrouter-llama",  "provider": "openrouter", "model": "meta-llama/llama-3.3-70b-instruct:free", "family": "llama", "rpm": 18, "rpd": 45},
+    {"id": "cloudflare-llama",  "provider": "cloudflare", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "family": "llama", "rpm": 60, "rpd": 300},
+    {"id": "mistral-small",     "provider": "mistral", "model": "mistral-small-latest", "family": "mistral", "rpm": 50, "rpd": 1000}
+  ],
+  "profiles": {
+    "quality": ["gemini-flash-lite", "groq-gpt-oss", "gemma", "openrouter-llama", "mistral-small"],
+    "verify":  ["groq-gpt-oss", "groq-qwen", "gemma", "mistral-small", "cloudflare-llama"],
+    "fast":    ["gemma", "groq-qwen", "cloudflare-llama", "gemini-flash-lite", "mistral-small"],
+    "vision":  ["gemini-flash-lite", "gemma"]
+  }
+}
