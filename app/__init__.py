@@ -20,6 +20,10 @@ def _base(config: dict | None) -> Flask:
     # Google orqali kirish (services/google_auth.py); bo'sh bo'lsa — ulanmagan
     app.config["GOOGLE_CLIENT_ID"] = os.environ.get("GOOGLE_CLIENT_ID")
     app.config["GOOGLE_CLIENT_SECRET"] = os.environ.get("GOOGLE_CLIENT_SECRET")
+    # Telegram bot (services/telegram.py); token bo'lmasa — ulanmagan. PUBLIC_URL — xabardagi havolalar uchun
+    app.config["TELEGRAM_BOT_TOKEN"] = os.environ.get("TELEGRAM_BOT_TOKEN")
+    app.config["TELEGRAM_BOT_NAME"] = (os.environ.get("TELEGRAM_BOT_NAME") or "raqamliMuallimBot").lstrip("@")
+    app.config["PUBLIC_URL"] = os.environ.get("RM_PUBLIC_URL")
     from . import security
     security.configure(app, config or {})
     app.config.update(config or {})
@@ -63,15 +67,16 @@ def create_app(config: dict | None = None) -> Flask:
 
     # CSRF: barcha POST so'rovlar (formalar — yashirin maydon, fetch — X-CSRFToken sarlavhasi)
     from flask_wtf.csrf import CSRFProtect
-    CSRFProtect(app)
+    app.extensions["csrf"] = CSRFProtect(app)
 
     from . import roles
     roles.init_app(app)
 
-    from .views import auth, user, test, expert, admin, meta, api
+    from .views import auth, user, test, expert, admin, meta, api, telegram
 
-    for bp in (meta.bp, auth.bp, user.bp, test.bp, expert.bp, admin.bp, api.bp):
+    for bp in (meta.bp, auth.bp, user.bp, test.bp, expert.bp, admin.bp, api.bp, telegram.bp):
         app.register_blueprint(bp)
+    app.extensions["csrf"].exempt(telegram.webhook)          # Telegram'dan keladi: maxfiy sarlavha bilan tekshiriladi
 
     from flask import jsonify, render_template, request
     from werkzeug.exceptions import HTTPException

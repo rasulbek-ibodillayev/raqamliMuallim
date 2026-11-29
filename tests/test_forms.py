@@ -52,7 +52,7 @@ def test_registration_flow(guest):
         "fn": "Malika", "ln": "Tursunova", "pw": "parol1234", "pw2": "parol1234",
         "secret": "Birinchi maktabim", "consent": "1"})
     assert r.json["ok"] and "6 oy" in r.json["message"]
-    assert guest.get("/app/").status_code == 200   # ro'yxatdan o'tgach darhol kirgan
+    assert 'value="diag"' in guest.get("/app/").text   # kirgan; bosh sahifada diagnostika taklifi
 
 
 def test_csrf_required():

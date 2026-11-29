@@ -312,6 +312,8 @@ def test_settings_change_new_tests(app, as_role):
     with app.app_context():
         assert {s.key: s.value for s in db.session.scalars(select(Setting))} == {"daily_n": 7, "exam_n": 12, "exam_minutes": 45}
         uid = demo_user("user").id
+        from tests.conftest import master
+        master()
         assert len(tb.build(uid, "daily").parts[0]) == 7
         spec = tb.build(uid, "exam")
         assert len(spec.parts[0]) == 12 and spec.seconds == 45 * 60

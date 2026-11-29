@@ -11,6 +11,17 @@
 {% block content %}
 {% call page_head(_("O‘quv reja"), _("Bilim darajangizga qarab tuzilgan va natijalaringiz bilan yangilanadi.")) %}{% endcall %}
 
+{% if diag %}
+<section class="card card-pad stack items-start" aria-labelledby="dg-title">
+  <span class="ai-mark">{{ icon("target") }}</span>
+  <h2 id="dg-title" class="text-h3">{{ _("Reja diagnostika natijasidan tuziladi") }}</h2>
+  <p class="small muted">{{ _("Diagnostikani yakunlasangiz, bilgan mavzularingiz rejadan chiqariladi va qolganlari uchun shaxsiy reja tuziladi.") }}</p>
+  <form class="row wrap row-sm" action="{{ url_for('user.start') }}" method="post">{{ csrf() }}
+    <a class="btn btn-primary" href="{{ diag.url }}">{{ _("Diagnostikani davom ettirish") if diag.started else _("Diagnostikani boshlash") }}</a>
+    <button class="btn btn-ghost" type="submit" name="choice" value="plain">{{ _("Diagnostikasiz, umumiy rejadan boshlash") }}</button>
+  </form>
+</section>
+{% else %}
 {# ---------- Umumiy holat ---------- #}
 <section class="card card-pad stack mb-24 plan-summary" aria-labelledby="ps-title">
   <div class="row between wrap items-start">
@@ -65,7 +76,8 @@
 </details>
 {% endmacro %}
 
-{% if not plan %}
+{% endif %}
+{% if not plan and not diag %}
 <div class="card empty">
   <span class="empty-ico">{{ icon("route", "ico-lg") }}</span>
   <h2>{{ _("Reja hali tayyor emas") }}</h2>

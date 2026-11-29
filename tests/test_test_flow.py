@@ -15,7 +15,7 @@ from app.services import catalog
 from app.services import test_builder as tb
 from app.services.content_import import load
 from app.views.test import TYPE_SLUGS
-from tests.conftest import JSON
+from tests.conftest import JSON, master
 
 
 def _sub(title):
@@ -84,6 +84,8 @@ def test_player_shows_all_questions_without_answers(app, client):
 
 
 def test_exam_page_has_no_answer_key(app, client):
+    with app.app_context():
+        master()
     html = client.get("/test/sinov", follow_redirects=True).get_data(as_text=True)
     qs = json.loads(re.search(r"window\.RM_EXAM = (\[.*?\]);\n", html).group(1))
     assert qs and all("right" not in q and "answer" not in q and q["options"] for q in qs)
@@ -100,7 +102,7 @@ def test_every_kind_starts_or_explains(app, client, slug):
     r = client.get(f"/test/savol?turi={slug}", follow_redirects=True)
     assert r.status_code == 200
     html = r.get_data(as_text=True)
-    if slug in ("dars", "mavzu", "kunlik", "ixtiyoriy", "diagnostika"):
+    if slug in ("dars", "mavzu", "diagnostika"):     # kunlik va ixtiyoriy — o'zlashtirilgan mavzu kerak
         assert 'data-q="0"' in html
     else:
         assert "data-flash" in html and 'data-q="0"' not in html
@@ -133,11 +135,14 @@ def test_mandatory_test_blocks_other_mandatory(app, client):
     html = client.get("/test/savol?turi=kunlik", follow_redirects=True).get_data(as_text=True)
     assert "Avval boshlangan majburiy testni yakunlang" in html and "Majburiy test yakunlanmagan" in html
     # Ixtiyoriy test esa boshlanadi
+    with app.app_context():
+        master(["Sanoq sistemalari"])
     assert 'data-q="0"' in client.get("/test/savol?turi=ixtiyoriy", follow_redirects=True).get_data(as_text=True)
 
 
 def test_optional_uses_only_selected_topics(app, client):
     with app.app_context():
+        master()
         tid = _topic("Sanoq sistemalari")
     client.get(f"/test/savol?turi=ixtiyoriy&soni=10&mavzu={tid}")
     with app.app_context():
@@ -198,6 +203,7 @@ def test_topic_test_size_and_weak_lessons_first(app):
 def test_daily_prefers_errors(app):
     with app.app_context():
         _load({"M": {"A": [_q(f"a{i}") for i in range(9)], "B": [_q(f"b{i}") for i in range(3)]}})
+        master()
         uid = _uid()
         bad = db.session.scalar(select(Question).where(Question.text == "b0"))
         db.session.add(ErrorItem(user_id=uid, subtopic_id=bad.subtopic_id, question_id=bad.id))
@@ -288,12 +294,14 @@ def test_topic_test_sets_status(app, pct, before, after):
 def test_optional_test_does_not_change_mastery(app):
     with app.app_context():
         uid = _uid()
+        master(status="solid")
+        before = {(p.topic_id, p.status, p.best_pct) for p in db.session.scalars(select(UserTopicProgress))}
         a, _ = tb.get_or_start(uid, "optional", n=30)
         while a.status == "in_progress":
             _answer(a, lambda s: False)
             at.finish(a, a.stage)
         assert a.score_pct == 0
-        assert db.session.scalar(select(func.count()).select_from(UserTopicProgress)) == 0
+        assert {(p.topic_id, p.status, p.best_pct) for p in db.session.scalars(select(UserTopicProgress))} == before
         assert catalog.subtopic_scores(uid, _topic()) == {}
         assert db.session.scalar(select(func.count()).select_from(ErrorItem)) > 0      # xatolar ro'yxatiga tushadi
 
@@ -312,6 +320,7 @@ def staged(app, fresh_content):
         levels = ("easy", "medium", "hard")
         _load({"A": {"a": [_q(f"a-{d}", difficulty=d) for d in levels]},
                "B": {"b": [_q(f"b-{d}", difficulty=d) for d in levels]}})
+        master()
         a, _ = tb.get_or_start(_uid(), "optional", n=10)
         yield a
 
@@ -426,6 +435,7 @@ def test_lesson_test_70_89_is_recommended(app):
 def test_optional_test_recommendation_is_not_listed(app):
     with app.app_context():
         _load({"M": {f"d{i}": [_q(f"e{i}")] for i in range(10)}})
+        master()
         a, _ = tb.get_or_start(_uid(), "optional", n=10)
         _answer(a, lambda s: s["text"] not in {"e0", "e1"})
         at.finish(a, 1)
@@ -462,6 +472,7 @@ def test_interim_failure_returns_topics_to_relearn(app):
 
 def test_cancel_only_optional(app, client):
     with app.app_context():
+        master(["Sanoq sistemalari"])
         opt, _ = tb.get_or_start(_uid(), "optional", n=10)
         les, _ = tb.get_or_start(_uid(), "lesson", subtopic_id=_sub("if operatori"))
         o, x = opt.client_uuid, les.client_uuid

@@ -3,7 +3,7 @@
 Foydalanuvchilar users jadvalida (parol va maxfiy so'z — xesh), sessiya — Flask-Login.
 Ro'yxatdan o'tish qadamlari orasidagi ma'lumot (telefon/email, tasdiqlangani) Flask sessiyasida saqlanadi.
 Urinishlar hisobi sessiyada emas, bazada (services/limits.py): cookie'ni o'chirish yoki eskisini qayta yuborish yordam bermaydi.
-Tasdiqlash kodi — services/codes.py (Telegram bot va email hali ulanmagan).
+Tasdiqlash kodi — services/codes.py: telefon — Telegram bot (services/telegram.py), email — 12-bosqichda.
 """
 import secrets
 import time
@@ -15,7 +15,7 @@ from flask_login import login_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
 from ..extensions import db
-from ..forms import (fmt_phone, REGIONS, check_secret, check_email, check_login, check_name, check_otp, check_password, check_phone,
+from ..forms import (fmt_phone, DISTRICTS, REGIONS, check_district, check_secret, check_email, check_login, check_name, check_otp, check_password, check_phone,
                      field, norm_phone, otp_code, required, respond, validate, wants_json)
 from ..models.users import User
 from ..roles import HOME, safe_next
@@ -109,30 +109,39 @@ def register():
     phone = field("phone")
     errors = validate({"phone": (phone, required, check_phone)})
     if not errors:
-        err = codes.lookup() or (_("Bu raqam bilan ro‘yxatdan o‘tilgan. Kiring yoki parolni tiklang") if _taken(phone)
-                                 else codes.send(phone))
+        err = codes.lookup() or (_("Bu raqam bilan ro‘yxatdan o‘tilgan. Kiring yoki parolni tiklang") if _taken(phone) else None)
+        req = None
+        if not err:
+            err, req = codes.send(phone, codes.REGISTER)
         errors = {"phone": err} if err else {}
     if not errors:
-        session["reg_phone"] = norm_phone(phone)
-        session.pop("reg_email", None)
-        session.pop("reg_verified", None)
+        session["reg_phone"], session["reg_code"] = norm_phone(phone), req
+        for k in ("reg_email", "reg_verified", "reg_tg"):
+            session.pop(k, None)
     return respond(errors=errors, template="auth/register.html", reg_step=1, redirect_to=url_for("auth.verify_telegram"))
 
 
 @bp.route("/royxat/telegram", methods=["GET", "POST"])
 def verify_telegram():
     phone = _fmt_phone(session.get("reg_phone", "+998901234567"))
-    bot = current_app.config.get("TELEGRAM_BOT_URL", "https://t.me/raqamliMuallimBot")
+    bot = codes.bot_link(session.get("reg_code"))
     if request.method == "GET":
         return render_template("auth/verify_telegram.html", reg_step=2, phone=phone, bot_url=bot)
     code = otp_code()
     errors = validate({"otp": (code, check_otp)})
     if not errors:
-        err = (codes.verify(session["reg_phone"], code)[0] if session.get("reg_phone")
-               else _("Avval telefon raqamingizni kiriting"))
+        err, req = _("Avval telefon raqamingizni kiriting"), None
+        if session.get("reg_phone"):
+            err, _dead, req = codes.verify(session["reg_phone"], session.get("reg_code"), code)
         errors = {"otp": err} if err else {}
     if not errors:
-        session["reg_verified"] = "phone"
+        # Botda «Telegram'dagi raqam bilan davom etish» tanlangan bo'lsa — o'sha raqam
+        if req.phone:
+            if _taken(req.phone):
+                return respond(errors={"otp": _("Telegram’dagi raqam bilan ro‘yxatdan o‘tilgan. Kiring yoki parolni tiklang")},
+                               template="auth/verify_telegram.html", reg_step=2, phone=phone, bot_url=bot)
+            session["reg_phone"] = req.phone
+        session["reg_verified"], session["reg_tg"] = "phone", req.tg_id
     return respond(errors=errors, template="auth/verify_telegram.html", reg_step=2, phone=phone, bot_url=bot,
                    redirect_to=url_for("auth.details"))
 
@@ -142,11 +151,13 @@ def send_email_code():
     email = field("email").lower()
     errors = validate({"email": (email, required, check_email)})
     if not errors:
-        err = codes.lookup() or (_("Bu email bilan ro‘yxatdan o‘tilgan. Kiring yoki parolni tiklang") if _taken(email)
-                                 else codes.send(email))
+        err = codes.lookup() or (_("Bu email bilan ro‘yxatdan o‘tilgan. Kiring yoki parolni tiklang") if _taken(email) else None)
+        req = None
+        if not err:
+            err, req = codes.send(email, codes.REGISTER)
         errors = {"email": err} if err else {}
     if not errors:
-        session["reg_email"] = email
+        session["reg_email"], session["reg_code"] = email, req
         session.pop("reg_phone", None)
         session.pop("reg_verified", None)
     return respond(errors=errors, template="auth/verify_email.html", reg_step=2,
@@ -164,7 +175,7 @@ def verify_email():
     if not errors and email != session.get("reg_email"):
         errors = {"email": _("Kod boshqa emailga yuborilgan. Shu email uchun kodni qayta so‘rang")}
     if not errors:
-        err, _dead = codes.verify(email, code)
+        err, _dead, _req = codes.verify(email, session.get("reg_code"), code)
         errors = {"otp": err} if err else {}
     if not errors:
         session["reg_verified"] = "email"
@@ -177,11 +188,11 @@ def details():
     via = session.get("reg_verified")
     # Google orqali: parol va maxfiy so'z so'ralmaydi (parol keyin «Parolni tiklash» orqali o'rnatiladi)
     g = session.get("reg_google") if via == "google" else None
-    ctx = {"reg_step": 3, "regions": REGIONS, "google": g}
+    ctx = {"reg_step": 3, "regions": REGIONS, "districts": DISTRICTS, "google": g}
     if request.method == "GET":
         return render_template("auth/details.html", **ctx, **({"form": {"fn": g["first"], "ln": g["last"]}} if g else {}))
     pw = request.form.get("pw", "")
-    region = field("region")
+    region, district = field("region"), field("district")
     errors = validate({
         "fn": (field("fn"), lambda v: check_name(v, "first")),
         "ln": (field("ln"), lambda v: check_name(v, "last")),
@@ -190,19 +201,22 @@ def details():
             "pw2": (request.form.get("pw2", ""), lambda v: None if v == pw else _("Parollar bir xil emas")),
             "secret": (request.form.get("secret", ""), lambda v: check_secret(v, pw))}),
         "region": (region, lambda v: None if not v or v in REGIONS else _("Viloyatni ro‘yxatdan tanlang")),
+        "district": (district, lambda v: None if check_district(region, v) else _("Tumanni ro‘yxatdan tanlang")),
         "consent": (request.form.get("consent"), lambda v: None if v else _("Davom etish uchun rozilik kerak")),
     })
     contact = (g["email"] if g else session.get("reg_phone") if via == "phone" else session.get("reg_email") if via == "email" else None)
     if not errors and not contact:
         errors = {"fn": _("Avval telefon raqam yoki emailni tasdiqlang")}
     if not errors:
-        user = User(first_name=field("fn"), last_name=field("ln"), region=region or None, consent_at=_now(), role="user",
+        user = User(first_name=field("fn"), last_name=field("ln"), region=region or None, district=district or None, consent_at=_now(), role="user",
                     **({"phone": contact} if via == "phone" else {"email": contact}))
         if g:
             user.google_sub = g["sub"]
         else:
             user.set_password(pw)
             user.set_secret(request.form.get("secret", ""))
+        if via == "phone" and session.get("reg_tg") and not db.session.scalar(db.select(User.id).where(User.telegram_id == session["reg_tg"])):
+            user.telegram_id = session["reg_tg"]           # raqamni tasdiqlagan Telegram: bildirishnomalar shu yerga
         db.session.add(user)
         try:
             db.session.commit()
@@ -210,11 +224,11 @@ def details():
             db.session.rollback()
             errors = {"fn": _("Bu telefon/email bilan ro‘yxatdan o‘tilgan. Kiring yoki parolni tiklang")}
     if not errors:
-        for k in ("reg_phone", "reg_email", "reg_verified", "reg_google"):
+        for k in ("reg_phone", "reg_email", "reg_verified", "reg_google", "reg_code", "reg_tg"):
             session.pop(k, None)
         _sign_in(user)
     return respond(errors=errors, template="auth/details.html", **ctx,
-                   redirect_to=url_for("user.home", yangi=1),
+                   redirect_to=url_for("user.home"),
                    message=_("Ro‘yxatdan o‘tdingiz. Eslatma: 6 oy kirilmasa akkaunt avtomatik o‘chiriladi"))
 
 
@@ -411,7 +425,7 @@ def _reset_ctx(**extra):
     who = extra.pop("who", None) or session.get("reset_who", "")
     return {"sent": bool(session.get("reset_who")), "verified": _reset_verified(),
             "who": who, "via": "email" if "@" in who else ("phone" if who else ""),
-            "bot_url": current_app.config.get("TELEGRAM_BOT_URL", "https://t.me/raqamliMuallimBot"), **extra}
+            "bot_url": codes.bot_link(session.get("reset_code")), **extra}
 
 
 @bp.route("/parol-tiklash", methods=["GET", "POST"])
@@ -420,7 +434,7 @@ def reset():
     if request.method == "GET":
         if not request.args.get("kod"):
             # Sahifaga yangidan kirilganda eski jarayon boshidan boshlanadi
-            for k in ("reset_who", "reset_verified"):
+            for k in ("reset_who", "reset_verified", "reset_code"):
                 session.pop(k, None)
         return render_template("auth/reset.html", **_reset_ctx())
     # Yakuniy qadam: yangi parol (kod oldinroq tasdiqlangan bo'lishi shart)
@@ -442,7 +456,7 @@ def reset():
             user.set_password(pw)
             _password_changed(user, "code")
             db.session.commit()
-        for k in ("reset_who", "reset_verified"):
+        for k in ("reset_who", "reset_verified", "reset_code"):
             session.pop(k, None)
     return respond(errors=errors, template="auth/reset.html", **_reset_ctx(),
                    redirect_to=url_for("auth.login"), message=_("Parol yangilandi. Yangi parol bilan kiring"))
@@ -456,15 +470,19 @@ def reset_code():
     # Telegram bot raqamni users.phone bilan solishtiradi: topilmasa kod yuborilmaydi
     if not errors:
         err = codes.lookup() or (_("Bu raqam orqali ro‘yxatdan o‘tilmagan. Raqamni tekshiring yoki email orqali tiklang")
-                                 if "@" not in who and not _taken(who) else codes.send(who))
+                                 if "@" not in who and not _taken(who) else None)
+        req = None
+        if not err:
+            err, req = codes.send(who, codes.RESET)
         errors = {"who": err} if err else {}
     if not errors:
-        session["reset_who"] = who
+        session["reset_who"], session["reset_code"] = who, req
         session.pop("reset_verified", None)
     msg = (_("Kod %(c)s manziliga yuborildi", c=who) if "@" in who
            else _("Telegram botni oching va raqamingizni ulashing: bot %(c)s raqamini tekshirib, kod yuboradi", c=fmt_phone(norm_phone(who)))) if not errors else None
     return respond(errors=errors, template="auth/reset.html", **_reset_ctx(who=who),
-                   redirect_to=url_for("auth.reset", kod=1), message=msg, data={"via": "email" if "@" in who else "phone"})
+                   redirect_to=url_for("auth.reset", kod=1), message=msg,
+                   data={"via": "email" if "@" in who else "phone", "bot": None if errors else codes.bot_link(session.get("reset_code"))})
 
 
 @bp.post("/parol-tiklash/kod-tekshirish")
@@ -480,7 +498,7 @@ def reset_verify():
     code = otp_code()
     errors = validate({"otp": (code, check_otp)})
     if not errors:
-        err, dead = codes.verify(who, code)
+        err, dead, _req = codes.verify(who, session.get("reset_code"), code)
         errors = {"otp": err} if err else {}
         if dead:
             session.pop("reset_who", None)

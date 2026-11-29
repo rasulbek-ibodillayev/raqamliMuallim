@@ -280,7 +280,7 @@ UNFINISHED_MONTHLY = {"key": "oylik-noyabr", "type": "monthly", "name": "Oylik t
 DECISION = {"pass": (_l("O‘tdi"), "green"), "warn": (_l("Tavsiya bilan"), "yellow"), "fail": (_l("Qaytarildi"), "red")}
 # Test turlari haqida qisqa ma'lumot (Natijalarim va Testlar sahifalarida)
 TEST_TYPE_INFO = [
-    ("diagnostic", _l("Tizimga birinchi kirganda (ixtiyoriy). O‘quv reja shu natijadan tuziladi.")),
+    ("diagnostic", _l("Tizimga birinchi kirganda taklif qilinadi: topshirsangiz, reja natijadan tuziladi; rad etsangiz — umumiy reja.")),
     ("lesson", _l("Har dars so‘ngida 3 ta savol (majburiy). 70% dan past — dars qayta o‘zlashtiriladi, 70–89% — tavsiya bilan keyingi darsga o‘tasiz.")),
     ("topic", _l("Mavzu darslari tugagach (majburiy). Savollar soni darslar sonidan 2 barobar, dars testlaridagi xatolaringiz turidan.")),
     ("daily", _l("Har kuni (majburiy): ko‘p xato qilayotgan mavzulardan.")),
@@ -288,7 +288,7 @@ TEST_TYPE_INFO = [
     ("weekly", _l("Har yakshanba (ixtiyoriy): shu paytgacha o‘zlashtirilgan mavzulardan.")),
     ("monthly", _l("Muntazam oraliqda (majburiy). Topshirilmaguncha keyingi mavzular ochilmaydi.")),
     ("optional", _l("O‘zlashtirgan mavzularingizdan, savollar sonini o‘zingiz tanlaysiz. O‘zlashtirish foiziga ta’sir qilmaydi.")),
-    ("exam", _l("Real attestatsiya interfeysida, vaqt bilan (ixtiyoriy, istalgan paytda).")),
+    ("exam", _l("Real attestatsiya interfeysida, vaqt bilan (ixtiyoriy): o‘zlashtirilgan mavzulardan.")),
     ("final", _l("Barcha mavzular o‘zlashtirilgach. Natijasi bo‘yicha sertifikat beriladi.")),
 ]
 # Bosqichli testlar: oson → (to'g'ri javob berilgan mavzulardan) o'rta → qiyin. Noto'g'ri javob berilgan mavzu

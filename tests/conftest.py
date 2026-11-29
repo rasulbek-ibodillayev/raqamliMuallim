@@ -81,6 +81,19 @@ def fresh_content(app):
         _load_seed()
 
 
+def master(titles=None, status="done"):
+    """Namunaviy o'qituvchida mavzular o'zlashtirilgan (ixtiyoriy testlar va attestatsiya shundan tuziladi). App konteksti ichida."""
+    from sqlalchemy import select
+
+    from app.cli import demo_user
+    from app.models import Topic, UserTopicProgress
+    uid = demo_user("user").id
+    for t in db.session.scalars(select(Topic)):
+        if (titles is None or t.title in titles) and db.session.get(UserTopicProgress, (uid, t.id)) is None:
+            db.session.add(UserTopicProgress(user_id=uid, topic_id=t.id, status=status, best_pct=80, flags=[], lesson_pct=100))
+    db.session.commit()
+
+
 @pytest.fixture()
 def as_role(app):
     """as_role("admin") → shu roldagi namunaviy akkaunt bilan kirgan mijoz (parol: parol1234)."""

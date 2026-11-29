@@ -1,7 +1,5 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Profil") }}{% endblock %}
-{% set regions = ["Toshkent shahri","Toshkent viloyati","Andijon viloyati","Buxoro viloyati","Farg‘ona viloyati","Jizzax viloyati","Xorazm viloyati","Namangan viloyati","Navoiy viloyati","Qashqadaryo viloyati","Samarqand viloyati","Sirdaryo viloyati","Surxondaryo viloyati","Qoraqalpog‘iston Respublikasi"] %}
-{% set districts = ["Yunusobod tumani","Chilonzor tumani","Mirzo Ulug‘bek tumani","Yakkasaroy tumani","Shayxontohur tumani","Olmazor tumani"] %}
 {% block content %}
 <div class="pt-16 stack stack-xl" x-data="{ open: '{{ open or '' }}', saved: '' }" @rm-saved="open = ''; saved = $event.detail">
   <div class="row">
@@ -20,18 +18,23 @@
       <!-- Viloyat va tuman -->
       <div class="bt">
         <button class="row-btn list-item" type="button" @click="open = open === 'reg' ? '' : 'reg'" :aria-expanded="open === 'reg'">
-          <span class="list-ico">{{ icon("home") }}</span><span class="grow"><span class="d-block">{{ _("Viloyat va tuman") }}</span><span class="sub">{{ _("Toshkent shahri · Yunusobod tumani") }}</span></span>
+          <span class="list-ico">{{ icon("home") }}</span><span class="grow"><span class="d-block">{{ _("Viloyat va tuman") }}</span><span class="sub">{% if current_user.region %}{{ current_user.region }}{% if current_user.district %} · {{ current_user.district }}{% endif %}{% else %}{{ _("Ko‘rsatilmagan") }}{% endif %}</span></span>
           <svg class="ico ico-sm chev" :style="open === 'reg' && 'transform:rotate(90deg)'"><use href="#i-chevron-right"/></svg>
         </button>
         <form class="pt-4 card-pad stack" x-show="open === 'reg'" {{ '' if open == 'reg' else 'x-cloak' }} action="{{ url_for('user.profile_region') }}" method="post" novalidate
               x-data="rmForm({}, function (j, f) { f.dispatchEvent(new CustomEvent('rm-saved', { bubbles: true, detail: j.message })); return false; })" x-init="initForm()" @submit.prevent="submit($event)" data-errors="{{ (errors if open == 'reg' else {})|tojson|forceescape }}">
           {% include "partials/form_open.html" %}
-          <div class="grid-2">
+          {% set cur_r, cur_d = form.region or current_user.region or "", form.district if form.region else (current_user.district or "") %}
+          <div class="grid-2" x-data="{ all: {{ districts|tojson|forceescape }}, region: {{ cur_r|tojson|forceescape }}, district: {{ cur_d|tojson|forceescape }} }">
             <div class="field"><label class="label" for="p-reg">{{ _("Viloyat") }}</label>
-              <select class="select" id="p-reg" name="region" aria-describedby="region-err" @change="clear('region')">{% for r in regions %}<option {{ 'selected' if (form.region == r or (not form.region and loop.first)) }}>{{ r }}</option>{% endfor %}</select>
+              <select class="select" id="p-reg" name="region" aria-describedby="region-err" x-model="region" @change="clear('region'); district = ''"><option value="">{{ _("Tanlang") }}</option>{% for r in regions %}<option {{ 'selected' if cur_r == r }}>{{ r }}</option>{% endfor %}</select>
               {{ field_error("region", errors if open == 'reg' else {}) }}</div>
             <div class="field"><label class="label" for="p-dist">{{ _("Tuman (shahar)") }}</label>
-              <select class="select" id="p-dist" name="district">{% for d in districts %}<option {{ 'selected' if loop.first }}>{{ d }}</option>{% endfor %}</select></div>
+              <select class="select" id="p-dist" name="district" aria-describedby="district-err" x-model="district" :disabled="!region" @change="clear('district')">
+                <option value="">{{ _("Tanlang") }}</option>
+                <template x-for="d in all[region] || []" :key="d"><option :value="d" x-text="d" :selected="d === district"></option></template>
+              </select>
+              {{ field_error("district", errors if open == 'reg' else {}) }}</div>
           </div>
           <span class="hint">{{ _("Ixtiyoriy. Faqat umumiy hududiy statistika uchun ishlatiladi.") }}</span>
           <div class="justify-end row"><button class="btn btn-ghost" type="button" @click="open = ''">{{ _("Bekor qilish") }}</button><button class="btn btn-primary" type="submit" :disabled="busy">{{ _("Saqlash") }}</button></div>
@@ -51,6 +54,12 @@
   <section class="stack stack-sm">
     <h2 class="eyebrow">{{ _("Telegram bildirishnomalari") }}</h2>
     <div class="card list">
+      {% if tg_on %}
+      <div class="list-item"><span class="list-ico">{{ icon("telegram") }}</span>
+        <span class="grow"><span class="d-block">{% if current_user.telegram_id %}{{ _("Telegram ulangan") }}{% else %}{{ _("Telegram ulanmagan") }}{% endif %}</span>
+          <span class="sub">{% if current_user.telegram_id %}{{ _("Bildirishnomalar botga ham keladi. O‘chirish: botga /stop yozing") }}{% else %}{{ _("Botni ochib, raqamingizni ulashing") }}{% endif %}</span></span>
+        {% if not current_user.telegram_id %}<a class="btn btn-outline btn-sm" href="{{ tg_bot }}" target="_blank" rel="noopener">{{ _("Ulash") }}</a>{% endif %}</div>
+      {% endif %}
       {% for label, sub, on in [("Kunlik eslatma", "5 ta savol, har kuni 19:00 da", True), ("Nazorat eslatmasi", "Majburiy nazorat kutayotganda", True), ("E’tiroz javoblari", "Ekspert xulosasi chiqqanda", False)] %}
       <label class="pointer list-item"><div class="grow"><div>{{ label }}</div><div class="sub">{{ sub }}</div></div><span class="switch"><input type="checkbox" {{ 'checked' if on }}><span></span></span></label>
       {% endfor %}
@@ -85,6 +94,28 @@
     <a class="list-item" href="{{ url_for('auth.privacy') }}"><span class="list-ico">{{ icon("shield") }}</span><span class="grow">{{ _("Maxfiylik siyosati") }}</span>{{ icon("chevron-right", "ico-sm chev") }}</a>
     <a class="list-item" href="{{ url_for('auth.logout') }}"><span class="list-ico">{{ icon("logout") }}</span><span class="grow">{{ _("Chiqish") }}</span></a>
   </div>
-  <button class="btn btn-danger btn-block" type="button">{{ icon("trash", "ico-sm") }}{{ _("Akkauntni o‘chirish") }}</button>
+  {# Akkauntni o'chirish: hamma ma'lumot butunlay o'chadi, faqat sertifikatlar qoladi (services/admin_users.delete_account) #}
+  <div x-data="{ del: {{ 'true' if open == 'delete' else 'false' }}, sure: false }">
+    <button class="btn btn-danger btn-block" type="button" @click="del = true" x-show="!del" {{ 'x-cloak' if open == 'delete' }}>{{ icon("trash", "ico-sm") }}{{ _("Akkauntni o‘chirish") }}</button>
+    <form class="card card-pad stack" x-show="del" {{ '' if open == 'delete' else 'x-cloak' }} action="{{ url_for('user.account_delete') }}" method="post" novalidate
+          x-data="rmForm()" x-init="initForm()" data-errors="{{ (errors if open == 'delete' else {})|tojson|forceescape }}" @submit.prevent="submit($event)">
+      {% include "partials/form_open.html" %}
+      <h2 class="text-h3 t-red">{{ _("Akkauntni butunlay o‘chirish") }}</h2>
+      <p class="small">{{ _("Test natijalari, o‘quv reja, xatolar, e’tirozlar, bildirishnomalar va shaxsiy ma’lumotlaringiz bazadan butunlay o‘chiriladi. Qayta tiklab bo‘lmaydi.") }}</p>
+      <p class="small muted">{{ _("Faqat berilgan sertifikatlar qoladi: ular tekshirish sahifasida haqiqiyligini ko‘rsatishda davom etadi.") }}</p>
+      {% if current_user.password_hash %}
+      <div class="field"><label class="label" for="del-pw">{{ _("Tasdiqlash uchun parolingiz") }}</label>
+        {# type="text" + yulduzcha ko'rinish: parol menejerlari faqat type="password" maydonga saqlangan parolni taklif qiladi #}
+        <input class="input masked" id="del-pw" name="confirm" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" required aria-describedby="del-pw-err"
+               :aria-invalid="!!err('pw')" @input="clear('pw')">
+        {{ field_error("pw", errors if open == 'delete' else {}, "del-") }}</div>
+      {% endif %}
+      <label class="check"><input type="checkbox" name="sure" value="1" x-model="sure" @change="clear('sure')"><span>{{ _("Barcha ma’lumotlarim qaytarib bo‘lmaydigan qilib o‘chirilishini tushunaman") }}</span></label>
+      {{ field_error("sure", errors if open == 'delete' else {}) }}
+      <div class="justify-end row"><button class="btn btn-ghost" type="button" @click="del = false">{{ _("Bekor qilish") }}</button>
+        <button class="btn btn-danger" type="submit" :disabled="busy || !sure">{{ icon("trash", "ico-sm") }}{{ _("O‘chirish") }}</button></div>
+    </form>
+  </div>
 </div>
 {% endblock %}

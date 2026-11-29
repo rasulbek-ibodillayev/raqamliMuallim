@@ -8,6 +8,7 @@
     <button type="button" :class="f === 'mine' && 'active'" @click="f = 'mine'">{{ _("Men qatnashganlar") }}</button>
   </div>
   <div class="card list">
+    {% if not items %}<div class="card-pad empty"><span class="empty-ico">{{ icon("message", "ico-lg") }}</span><p class="muted">{{ _("Hali muhokama yo‘q. Test natijasida savolni muhokama qilish mumkin bo‘ladi.") }}</p></div>{% endif %}
     {% for d in items %}
     <a class="items-start list-item" href="{{ url_for('user.discussion') }}" {% if not d.mine %}x-show="f === 'all'"{% endif %}>
       <span class="list-ico">{{ icon("message") }}</span>

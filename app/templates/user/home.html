@@ -25,10 +25,10 @@
   {# ---------- Yangi foydalanuvchi: 3 qadam ---------- #}
   <section class="card card-pad stack" aria-labelledby="ob-title">
     <div class="row between wrap items-start">
-      <div><span class="eyebrow">{{ _("Boshlash") }}</span><h2 id="ob-title" class="mt-6">{{ _("3 qadamda tayyorgarlikni boshlang") }}</h2></div>
-      <span class="small muted num">{{ done_steps }} / 3</span>
+      <div><span class="eyebrow">{{ _("Boshlash") }}</span><h2 id="ob-title" class="mt-6">{{ _("%(n)s qadamda tayyorgarlikni boshlang", n=onboarding|length) }}</h2></div>
+      <span class="small muted num">{{ done_steps }} / {{ onboarding|length }}</span>
     </div>
-    {{ progress((done_steps / 3 * 100)|round, "green", "thin") }}
+    {{ progress((done_steps / onboarding|length * 100)|round, "green", "thin") }}
     <ol class="list-reset stack stack-sm">
       {% for s in onboarding %}
       {% set st = "done" if loop.index0 < done_steps else ("current" if loop.index0 == done_steps else "next") %}
@@ -39,7 +39,7 @@
       </li>
       {% endfor %}
     </ol>
-    <p class="xs muted">{{ _("Uchala qadam bajarilgach, bu yerda shaxsiy rejangiz va tayyorlik ko‘rsatkichi chiqadi.") }}</p>
+    <p class="xs muted">{{ _("Qadamlar bajarilgach, bu yerda shaxsiy rejangiz va tayyorlik ko‘rsatkichi chiqadi.") }}</p>
   </section>
 
   {% else %}

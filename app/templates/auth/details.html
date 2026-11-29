@@ -47,11 +47,18 @@
 
   <div>
     <button class="btn btn-ghost btn-sm pl-0" type="button" @click="more = !more" :aria-expanded="more">{{ icon("chevron-down", "ico-sm") }}{{ _("Hudud (ixtiyoriy)") }}</button>
-    <div class="grid-2 mt-8" x-show="more" {{ '' if form.region else 'x-cloak' }}>
+    {# Tumanlar tanlangan viloyatga qarab (app/regions.py); JS'siz — server tekshiradi #}
+    <div class="grid-2 mt-8" x-show="more" {{ '' if form.region else 'x-cloak' }}
+         x-data="{ all: {{ districts|tojson|forceescape }}, region: {{ (form.region or '')|tojson|forceescape }}, district: {{ (form.district or '')|tojson|forceescape }} }">
       <div class="field"><label class="label" for="reg">{{ _("Viloyat") }}</label>
-        <select class="select" id="reg" name="region" aria-describedby="region-err" @change="clear('region')"><option value="">{{ _("Tanlang") }}</option>{% for v in regions %}<option {{ 'selected' if form.region == v }}>{{ v }}</option>{% endfor %}</select>
+        <select class="select" id="reg" name="region" aria-describedby="region-err" x-model="region" @change="clear('region'); district = ''"><option value="">{{ _("Tanlang") }}</option>{% for v in regions %}<option {{ 'selected' if form.region == v }}>{{ v }}</option>{% endfor %}</select>
         {{ field_error("region", errors) }}</div>
-      <div class="field"><label class="label" for="dist">{{ _("Tuman") }}</label><select class="select" id="dist" name="district"><option value="">{{ _("Tanlang") }}</option></select></div>
+      <div class="field"><label class="label" for="dist">{{ _("Tuman (shahar)") }}</label>
+        <select class="select" id="dist" name="district" aria-describedby="district-err" x-model="district" :disabled="!region" @change="clear('district')">
+          <option value="">{{ _("Tanlang") }}</option>
+          <template x-for="d in all[region] || []" :key="d"><option :value="d" x-text="d" :selected="d === district"></option></template>
+        </select>
+        {{ field_error("district", errors) }}</div>
     </div>
   </div>
 

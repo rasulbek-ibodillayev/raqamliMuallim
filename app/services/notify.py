@@ -28,9 +28,25 @@ def add(user_id: int, kind: int, ref_id: int | None = None, old_pct: float | Non
     """Commit qilmaydi."""
     db.session.execute(delete(Notification).where(Notification.user_id == user_id, Notification.created_at < _old())
                        .execution_options(synchronize_session=False))
-    db.session.add(Notification(user_id=user_id, kind=kind, ref_id=ref_id,
-                                old_pct=None if old_pct is None else round(old_pct),
-                                new_pct=None if new_pct is None else round(new_pct)))
+    n = Notification(user_id=user_id, kind=kind, ref_id=ref_id,
+                     old_pct=None if old_pct is None else round(old_pct), new_pct=None if new_pct is None else round(new_pct))
+    db.session.add(n)
+    from . import telegram
+    if telegram.configured():                       # Telegram ulangan bo'lsa u yerga ham (fon vazifasi tekshiradi)
+        db.session.flush()
+        telegram.notify_user(user_id, n.id)
+
+
+def view(n: Notification) -> dict:
+    """Bitta bildirishnoma matni (Telegram uchun)."""
+    names = {}
+    if n.kind in (RECALC, DROPPED) and n.ref_id:
+        from ..views.test import type_names
+        a = db.session.get(TestAttempt, n.ref_id)
+        names = at.names([a], type_names()) if a is not None and a.user_id == n.user_id else {}
+    v = _view(n, names)
+    return {**v, "url": url_for(v["url"].lstrip("/") and "user.home", _external=True) if not v["url"].startswith("/") else
+            url_for("user.home", _external=True).rstrip("/").rsplit("/app", 1)[0] + v["url"]}
 
 
 def _view(n: Notification, names: dict[int, str]) -> dict:

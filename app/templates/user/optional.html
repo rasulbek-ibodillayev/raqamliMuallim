@@ -1,7 +1,15 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Ixtiyoriy test") }}{% endblock %}
 {% block content %}
-{% call page_head(_("Ixtiyoriy test"), _("Bu test o‘quv rejangizga ta’sir qilmaydi.")) %}{% endcall %}
+{% call page_head(_("Ixtiyoriy test"), _("O‘zlashtirgan mavzularingizdan. O‘quv rejangizga ta’sir qilmaydi.")) %}{% endcall %}
+{% if not topics %}
+<div class="card empty">
+  <span class="empty-ico">{{ icon("lock", "ico-lg") }}</span>
+  <h2>{{ _("Hali o‘zlashtirilgan mavzu yo‘q") }}</h2>
+  <p class="muted u-maxw-340">{{ _("Ixtiyoriy test o‘zlashtirilgan mavzulardan tuziladi. Birinchi mavzuni o‘zlashtiring.") }}</p>
+  <a class="btn btn-primary" href="{{ url_for('user.plan') }}">{{ _("O‘quv rejaga o‘tish") }}</a>
+</div>
+{% else %}
 <form class="stack stack-lg" action="{{ url_for('test.question') }}" method="get" x-data="{ n: 20, picked: {{ topics|selectattr('on')|list|length }} }" @change="picked = $el.querySelectorAll('input[name=mavzu]:checked').length">
   <input type="hidden" name="turi" value="ixtiyoriy">
   <input type="hidden" name="soni" :value="n" value="20">
@@ -24,4 +32,5 @@
   <p class="field-error" x-show="!picked" x-cloak role="alert">{{ _("Kamida bitta mavzuni tanlang") }}</p>
   <button class="btn btn-primary btn-lg btn-block" type="submit" :disabled="!picked">{{ _("Testni boshlash") }}</button>
 </form>
+{% endif %}
 {% endblock %}

@@ -26,6 +26,7 @@
 | rag_sources, rag_chunks | RAG manbalari va vektorlar |
 | settings, audit_log | Standartdan farqli sozlamalar; admin va ekspert amallari jurnali |
 | expert_invites | Ekspert taklifnomalari (token saqlanmaydi: imzodan hosil bo'ladi) |
+| code_requests | Tasdiqlash kodi so'rovlari: faqat HMAC (kod va raqam saqlanmaydi), bir kun |
 | jobs | Fon vazifalari navbati va jadvali (bajarilgan bir martalik vazifa o'chadi) |
 | rate_limits | Urinishlar hisobi (UNLOGGED; kalit — HMAC, shaxsiy ma'lumot yo'q) |
 | daily_stats, question_stats | Kunlik faollik (kuniga bitta qator, shaxssiz); savol javoblari statistikasi |

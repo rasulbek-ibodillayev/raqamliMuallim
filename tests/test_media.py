@@ -286,6 +286,8 @@ def test_exam_gets_rendered_media_without_names(app, client):
         from app.services import settings as conf
         conf.save({"exam_n": 100}, demo_user("admin").id)
         db.session.commit()
+        from tests.conftest import master
+        master()
     html = client.get("/test/sinov", follow_redirects=True).get_data(as_text=True)
     assert "web-preview" in html and "xl-grid" in html and "ui-btn" in html and "word.align" not in html and '"right"' not in html
 

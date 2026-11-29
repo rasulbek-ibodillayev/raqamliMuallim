@@ -12,12 +12,14 @@ from app.services import attempts as at
 from app.services import exam_clock as ec
 from app.services import jobs, tasks
 from app.services import test_builder as tb
-from tests.conftest import JSON
+from tests.conftest import JSON, master
 
 
 @pytest.fixture()
 def exam(app, client):
     """Boshlangan attestatsiya testi: (uuid, urinish id)."""
+    with app.app_context():
+        master()
     url = client.get("/test/sinov").location
     with app.app_context():
         a = db.session.scalar(select(TestAttempt))
@@ -103,6 +105,7 @@ def test_nightly_cleanup_finishes_lost_ones(app, exam):
 
 def test_other_kinds_are_not_timed(app, client):
     with app.app_context():
+        master()
         a, _ = tb.get_or_start(demo_user("user").id, "optional")
         shift(a.id, -9999)
         assert ec.close_all() == 0 and get(a.id).status == "in_progress"
@@ -149,7 +152,7 @@ def test_clock_is_private(app, exam, as_role):
     assert as_role("expert").get(f"/api/urinish/{uuid}/vaqt").status_code == 403
     with app.app_context():
         from app.models import User
-        u = User(first_name="A", last_name="B", email="b@b.uz", role="user")
+        u = User(first_name="A", last_name="B", email="b@b.uz", role="user", start_mode="plain")
         db.session.add(u)
         db.session.commit()
         sid = u.get_id()

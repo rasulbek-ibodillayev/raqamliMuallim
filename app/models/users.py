@@ -9,6 +9,9 @@ from ..extensions import db
 from ._base import JSONB, PK, Timestamps, one_of, pk
 
 ROLES = ("user", "expert", "admin")
+# O'qituvchi qanday boshladi: NULL — hali tanlamagan, diag — diagnostika qabul qilingan (yakunlanmagan), tested — diagnostika
+# yakunlangan, plain — rad etgan (umumiy reja). NULL va diag paytida faqat bosh sahifa va profil ochiq (roles.py)
+START_MODES = ("diag", "tested", "plain")
 
 
 def _hash(value: str) -> str:
@@ -25,6 +28,7 @@ class User(Timestamps, db.Model):
     __tablename__ = "users"
     __table_args__ = (
         one_of("role", ROLES),
+        one_of("start_mode", START_MODES),
         Index("uq_users_google_sub", "google_sub", unique=True, postgresql_where=text("google_sub IS NOT NULL")),
         # Kamida bitta kirish usuli bo'lishi shart
         CheckConstraint("phone IS NOT NULL OR email IS NOT NULL OR telegram_id IS NOT NULL", name="has_login"),
@@ -46,6 +50,7 @@ class User(Timestamps, db.Model):
     exam_date: Mapped[date | None] = mapped_column(Date)                          # attestatsiya sanasi (admin kiritadi)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    start_mode: Mapped[str | None] = mapped_column(String(6))                    # START_MODES
     notif_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # bildirishnomalar shu vaqtgacha o'qilgan
 
     # Flask-Login: sessiyada "<id>.<belgi>" saqlanadi; is_active=False bo'lsa kira olmaydi
@@ -109,6 +114,11 @@ class User(Timestamps, db.Model):
             return None
         q = cls.email == v.lower() if "@" in v else cls.phone == norm_phone(v)
         return db.session.scalar(db.select(cls).where(q))
+
+    @property
+    def starting(self) -> bool:
+        """Diagnostika bo'yicha qaror qilinmagan yoki qabul qilingan diagnostika hali yakunlanmagan."""
+        return self.role == "user" and self.start_mode in (None, "diag")
 
     @property
     def remember_for(self):

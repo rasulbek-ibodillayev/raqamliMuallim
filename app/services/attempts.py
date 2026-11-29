@@ -218,7 +218,8 @@ def save_answers(a: TestAttempt, answers: list[dict], skew_ms: int = 0) -> list[
             continue
         prev = item.answer or {}
         if x.get("at", 0) >= prev.get("at", 0):
-            item.answer = {"v": x.get("v"), "at": x.get("at", 0)}
+            # dk — «Bilmayman»: javob yo'q (0 ball), lekin savol belgilangan hisoblanadi
+            item.answer = {"v": None if x.get("dk") else x.get("v"), "at": x.get("at", 0), **({"dk": 1} if x.get("dk") else {})}
             item.time_ms = x.get("t") or item.time_ms
     db.session.commit()
     return saved

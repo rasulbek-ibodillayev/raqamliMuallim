@@ -580,6 +580,30 @@ a.list-item:hover, button.list-item:hover { background: var(--surface-2); }
 .sheet-grip { width: 40px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 4px auto 16px; }
 @media (min-width: 640px) { .sheet-grip { display: none; } }
 [x-cloak], [hidden] { display: none !important; }
+/* Test pleyeri: savollar paneli (test/question.html). Telefonda savol ostida, kengroq ekranda o'ng tomonda */
+.q-layout { display: grid; gap: 20px; }
+@media (min-width: 900px) { .q-layout { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; } .q-nav { position: sticky; top: 84px; } }
+.q-nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 8px; }
+.q-nums button { height: 38px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: 600 13px/1 inherit; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; }
+.q-nums button.answered { background: var(--green); border-color: var(--green); color: #fff; }
+.q-nums button.dk { background: var(--yellow); border-color: var(--yellow); color: #fff; }
+.q-nums button.current { outline: 2px solid var(--primary); outline-offset: 2px; }
+.q-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.q-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.q-legend i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border); background: var(--surface); }
+.q-legend i.answered { background: var(--green); border-color: var(--green); }
+.q-legend i.dk { background: var(--yellow); border-color: var(--yellow); }
+.btn-warn { background: var(--yellow); border-color: var(--yellow); color: #fff; }
+.q-foot { flex-wrap: wrap; }
+@media (max-width: 480px) { .q-foot .btn-primary { flex-basis: 100%; order: 3; } }
+
+/* Parol menejeri taklif qilmasligi kerak bo'lgan tasdiq maydoni (akkauntni o'chirish): matn yulduzcha bo'lib ko'rinadi */
+.input.masked { -webkit-text-security: disc; text-security: disc; font-family: inherit; }
+
+/* Diagnostika yakunlanmaguncha yopiq bo'limlar (layouts/app.html) */
+.nav-item.is-locked, .tab.is-locked { opacity: .45; cursor: not-allowed; }
+.nav-item.is-locked:hover { background: none; }
 
 /* Chat xabarlari */
 .thread { display: flex; flex-direction: column; gap: 28px; }
@@ -937,8 +961,11 @@ a.notif:hover { background: var(--surface-2); }
 .sidebar { view-transition-name: app-sidebar; }
 .tabbar { view-transition-name: app-tabbar; }
 .topbar { view-transition-name: app-topbar; }
-::view-transition-old(root) { animation: 160ms ease both vt-out; }
-::view-transition-new(root) { animation: 220ms ease both vt-in; }
+/* Animatsiya qatlami bosishni o'ziga olmasin: aks holda yangi sahifa ochilgan zahoti bosilgan tugma ishlamay qolardi
+   (Tuzatish 26.11.3: «Telegram botni ochish» ikkinchi bosishda ishlardi). Vaqt ham qisqartirildi */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { animation: 120ms ease both vt-out; }
+::view-transition-new(root) { animation: 160ms ease both vt-in; }
 ::view-transition-group(app-sidebar), ::view-transition-group(app-tabbar), ::view-transition-group(app-topbar) { animation: none; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }

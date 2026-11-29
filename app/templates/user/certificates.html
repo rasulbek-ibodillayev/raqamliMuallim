@@ -3,6 +3,23 @@
 {% block content %}
 {% call page_head(_("Sertifikatlarim")) %}{% endcall %}
 <div class="stack stack-xl">
+  {% if not sample %}
+  {% for c in mine %}
+  <article class="card card-pad stack stack-sm">
+    <div class="row between"><span class="ai-mark">{{ icon("award") }}</span>{{ status_dot(_("Amalda"), "green") }}</div>
+    <h2 class="mt-8">{{ _("Informatika kursi sertifikati") }}</h2>
+    <p class="small muted num">№ {{ c.number }}</p>
+    <div class="row row-sm u-ai-baseline"><span class="stat-value num">{{ c.score_pct|round|int }}%</span><span class="small muted">{{ _("umumiy natija") }}</span></div>
+  </article>
+  {% else %}
+  <div class="card empty">
+    <span class="empty-ico">{{ icon("award", "ico-lg") }}</span>
+    <h2>{{ _("Hali sertifikat yo‘q") }}</h2>
+    <p class="muted u-maxw-340">{{ _("Sertifikat barcha mavzular o‘zlashtirilib, yakuniy diagnostika topshirilgach beriladi.") }}</p>
+    <a class="btn btn-primary" href="{{ url_for('user.plan') }}">{{ _("O‘quv rejaga o‘tish") }}</a>
+  </div>
+  {% endfor %}
+  {% else %}
   <article class="of-hidden card">
     <a href="{{ url_for('user.certificate_print') }}" class="card-pad stack stack-sm u-bg-5b99e u-border-bottom-1">
       <div class="row between"><span class="ai-mark">{{ icon("award") }}</span>{{ status_dot(_("Amalda"), "green") }}</div>
@@ -22,6 +39,7 @@
       <a class="btn btn-ghost btn-sm" href="{{ verify_url }}">{{ icon("shield", "ico-sm") }}{{ _("Tekshirish sahifasi") }}</a>
     </div>
   </article>
+  {% endif %}
 
   <section class="card card-pad stack stack-sm u-border-style-dashed">
     <span class="eyebrow">{{ _("Keyingi sertifikat") }}</span>

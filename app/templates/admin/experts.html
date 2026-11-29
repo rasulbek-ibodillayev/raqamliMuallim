@@ -27,7 +27,7 @@
         <span class="grow u-minw-0"><span class="d-block strong">{{ i.name }}</span>
           <span class="xs muted"><span class="num">{{ i.shown or i.contact }}</span> · {% if i.expired %}<span class="t-red">{{ _("muddati o‘tgan") }}</span>{% else %}{{ _("tayyorlandi:") }} <span class="num">{{ i.sent }}</span>{% endif %}</span></span>
         <div class="row row-sm wrap">
-          {# Telegram bot va email ulanguncha (11, 12-bosqichlar) admin havolani nusxalab o'zi yuboradi #}
+          {# Telefon: ekspert botda raqamini ulashsa havola o'zi keladi; email ulanguncha (12) admin nusxalab yuboradi #}
           {% if not i.expired %}<button class="btn btn-ghost btn-sm" type="button" data-copy-text="{{ i.link }}" title="{{ i.link }}">{{ icon("link", "ico-sm") }}<span>{{ _("Havolani nusxalash") }}</span></button>{% endif %}
           <form method="post" action="{{ url_for('admin.invite_action') }}">{{ csrf() }}<input type="hidden" name="id" value="{{ i.id }}">
             <button class="btn btn-outline btn-sm" type="submit" name="action" value="resend">{{ icon("refresh", "ico-sm") }}{{ _("Yangi havola") }}</button>

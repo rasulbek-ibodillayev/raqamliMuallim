@@ -172,9 +172,10 @@ def delete_account(u: User, actor_id: int) -> int:
     (SET NULL). Natija — saqlangan sertifikatlar soni."""
     uid = u.id
     kept = db.session.scalar(select(func.count()).select_from(Certificate).where(Certificate.user_id == uid))
-    db.session.execute(update(AuditLog).where(AuditLog.actor_id == uid).values(ip=None).execution_options(synchronize_session=False))
-    log(actor_id, "delete", "user", uid)
+    log(actor_id, "delete" if actor_id != uid else "delete_self", "user", uid)
     db.session.flush()
+    # IP ham qolmasin (o'zi o'chirganda shu yozuvning o'zida ham)
+    db.session.execute(update(AuditLog).where(AuditLog.actor_id == uid).values(ip=None).execution_options(synchronize_session=False))
     db.session.execute(User.__table__.delete().where(User.id == uid))
     db.session.expunge(u)
     db.session.commit()

@@ -15,6 +15,7 @@ from app.models import AttemptItem, ErrorItem, Question, QuestionVersion, Subtop
 from app.services import archive, catalog, generator, objections, seen
 from app.services import attempts as at
 from app.services import test_builder as tb
+from tests.conftest import master
 from app.services.content_import import ContentError, check_question, load
 from app.services.question_templates import TEMPLATES
 
@@ -88,6 +89,7 @@ def test_later_stage_questions_are_reserved(app):
     """Bosqichli testning hali ko'rsatilmagan savoli boshqa testga tushmaydi (aks holda ikki marta berilardi)."""
     with app.app_context():
         _load({"D": {"questions": [_q("oson"), _q("orta", "medium"), _q("qiyin", "hard")]}})
+        master()
         a, _ = tb.get_or_start(_uid(), "optional", n=10)
         assert a.total == 3 and a.stage == 1
         with pytest.raises(tb.Unavailable):
@@ -250,6 +252,7 @@ def test_content_generators_are_validated_and_kept(app):
 
 def test_exam_is_full_with_generators(app):
     with app.app_context():
+        master()
         seen_ids = set()
         for _ in range(2):
             a = at.create(_uid(), tb.build(_uid(), "exam"))

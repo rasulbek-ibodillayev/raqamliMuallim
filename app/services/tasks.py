@@ -14,7 +14,7 @@ from flask_babel import lazy_gettext as _l
 from sqlalchemy import text
 
 from ..extensions import db
-from . import archive, exam_clock, notify, offline, stock
+from . import archive, codes, exam_clock, notify, offline, stock, telegram  # noqa: F401 — telegram vazifalari
 from .jobs import SLOW, Daily, task
 
 FILE_DAYS, INVITE_DAYS, DEAD_DAYS = 7, 30, 30
@@ -30,7 +30,7 @@ def archive_old(_data: dict) -> dict:
 def cleanup(_data: dict) -> dict:
     """Urinishlar hisobi, 30 kunlik bildirishnomalar, ishlatilgan taklifnomalar, AI keshi, eski to'xtagan vazifalar."""
     now = datetime.now(timezone.utc)
-    n = offline.purge()
+    n = offline.purge() + codes.purge()
     n += exam_clock.close_all()                      # vazifasi yo'qolib qolgan testlar (masalan, eski versiyadan)
     for sql, before in (("DELETE FROM rate_limits WHERE until < :t", now),
                         ("DELETE FROM notifications WHERE created_at < :t", now - timedelta(days=notify.KEEP_DAYS)),

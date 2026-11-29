@@ -34,6 +34,8 @@ from . import settings as conf
 from .scoring import PASS_MIN
 
 STAGED = {"diagnostic", "interim", "weekly", "optional", "monthly", "final"}
+# Ixtiyoriy testlar faqat o'zlashtirilgan mavzulardan: bunday mavzu bo'lmaguncha ochilmaydi
+OPTIONAL = {"exam", "weekly", "optional", "errors"}
 MANDATORY = {"lesson", "topic", "daily", "interim", "monthly", "final"}
 MASTERED = ("done", "solid")
 DIFFICULTIES = ("easy", "medium", "hard")
@@ -161,6 +163,13 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
           topic_ids: list[int] | None = None, n: int | None = None) -> Spec:
     """Testni tuzadi (bazaga yozmaydi). Tuzib bo'lmasa — Unavailable."""
     all_done = _("Barcha mavzular o‘zlashtirilgan — yangi dars yoki mavzu testi yo‘q")
+    mastered = None
+    if kind == "daily" and not _mastered(user_id, 1):
+        raise Unavailable(_("Kunlik test birinchi mavzu o‘zlashtirilgach ochiladi: savollar o‘zlashtirilgan mavzulardan tuziladi"))
+    if kind in OPTIONAL:
+        mastered = _subtopics_of(_mastered(user_id))
+        if not mastered:
+            raise Unavailable(_("Ixtiyoriy testlar kamida bitta mavzu o‘zlashtirilgach ochiladi: test o‘zlashtirilgan mavzulardan tuziladi"))
     no_questions = _("Bu test uchun yangi savollar qolmagan. Yangi savollar qo‘shilgach, test ochiladi")
     if kind == "lesson":
         sid = subtopic_id or current_lesson(user_id)
@@ -183,6 +192,8 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
         spec = Spec(kind, [at.pick_questions(user_id, {s: plan[s] for s in avail if s in plan})], topic_id=tid)
     elif kind in ("daily", "errors"):
         avail = _available(user_id)
+        if mastered is not None:
+            avail = {s: c for s, c in avail.items() if s in mastered}
         weak = [s for s in weak_subtopics(user_id) if s in avail]
         if kind == "errors":
             if not weak:
@@ -198,7 +209,7 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
                 left -= sum(got.values())
         spec = Spec(kind, [at.pick_questions(user_id, plan)])
     elif kind == "exam":
-        avail = _available(user_id, types=("single",))
+        avail = {s: c for s, c in _available(user_id, types=("single",)).items() if s in mastered}
         plan = allocate(conf.get("exam_n"), list(avail), avail)
         spec = Spec(kind, [at.pick_questions(user_id, plan, types=("single",))], seconds=conf.get("exam_minutes") * 60)
     elif kind in STAGED:
@@ -213,7 +224,7 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
                 raise Unavailable(_("Hali o‘zlashtirilgan mavzu yo‘q — bu test o‘zlashtirilgan mavzulardan tuziladi"))
             subs = _subtopics_of(topics)
         elif kind == "optional":
-            subs = _subtopics_of(topic_ids) if topic_ids else None
+            subs = (_subtopics_of(topic_ids) & mastered) if topic_ids else mastered
         elif kind == "final":
             published = set(db.session.scalars(
                 select(Topic.id).where(Topic.is_published.is_(True), select(Question.id)

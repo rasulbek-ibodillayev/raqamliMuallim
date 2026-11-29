@@ -24,7 +24,7 @@ Belgilar: ✅ tayyor, ⏳ navbatda. «Kutadi» ustunida shu bosqich sizning qays
 | 10 | ✅ Fon vazifalari | PostgreSQL `jobs` navbati (`SKIP LOCKED`, `NOTIFY`, ijara, qayta urinish), jadval, ikki yo'lak; worker veb-jarayon ichida (`RM_WORKER=1`, +2 MB) yoki alohida `worker.py`; tungi arxiv, tozalash, keraksiz rasmlar, savoli tugayotgan darslar; admin sahifasi `/admin/vazifalar`. Xat (11, 12), audio (14) va AI savol (13b) shu navbatga qo'shiladi ([talablar-va-yechimlar.md](talablar-va-yechimlar.md), 9-bo'lim) | — |
 | 10b | ⏳ Faol bo'lmagan akkauntlar | 6 oy: 14 kun oldin ogohlantirish, o'chirish, fayllarni tozalash; ogohlantirish yuborilmagan bo'lsa o'chirilmaydi | 10, 11 yoki 12 |
 | 10c | ✅ Oflayn paket | Mavzu darslari, rasmlari va dars testlari (kalitsiz) bir bosishda qurilmaga yuklanadi (`services/offline.py`, `static/js/offline.js`), oflayn topshirilgan test internet tiklanganda baholanadi; 30 MB, 10 ta mavzu, 30 kun; «Oflayn darslar» sahifasi; ommaviy `/oflayn`. Attestatsiya vaqti serverda (`services/exam_clock.py`): tugagach test yakunlanadi, javob berilganlari tekshiriladi | 7c |
-| 11 | ⏳ Telegram bot | Webhook orqali Flask ichida: `/start`, raqam ulashish, kod yuborish, ekspert taklifnomasi | B3 |
+| 11 | ✅ Telegram bot | Webhook Flask ichida (`/telegram/webhook`, maxfiy sarlavha) yoki ishlab chiqishda `flask telegram-tinglash`: `/start`, raqam ulashish (faqat o'z kontakti), 6 xonali kod (bazada faqat HMAC, `code_requests`), «Telegram'dagi raqam bilan davom etish», ekspert taklifnomasi, bildirishnomalar, `/stop`; yuborish fon navbati orqali (`services/telegram.py`). Haqiqiy bot bilan sinaldi | B3 |
 | 12 | ⏳ Email | Kodlar, taklifnomalar, eslatmalar (SMTP, fon vazifasi orqali) | B4 |
 | 13 | ⏳ AI va RAG | OpenAI formatidagi yagona yengil mijoz va provayderlar zanjiri, `ai_cache`, limitlar; RAG: `pg_trgm` + `gemini-embedding-2` (`halfvec(768)`); bloklar bilan javob (matn, jadval, sxema, rasm), SSE; shaxsiy ma'lumotni olib tashlash | B5, B2 |
 | 13b | ⏳ AI savol tuzish | Shablon yetmasa AI savol: format → o'xshashlik → ikkinchi model tekshiruvi → foydalanuvchiga beriladi va ekspertizaga tushadi | 13 |
@@ -53,7 +53,8 @@ Maxfiy kalitlarni (tokenlar, parollar, API kalitlar) chatga yozmang. Ular server
    - Har bir darsga kamida 3 ta savol, ulardan kamida bittasi ko'p javobli yoki moslashtirish.
    - Haqiqiy savollar bazasi va dars matnlari, [kontent-formati.md](kontent-formati.md) dagi JSON formatida.
    - RAG uchun darsliklar va me'yoriy hujjatlar. Ulardan foydalanish huquqi bo'lishi kerak.
-3. **Telegram bot.** @BotFather orqali bot yarating va bot nomini ayting. Tokenni serverdagi `.env` ga `TELEGRAM_BOT_TOKEN` sifatida yozasiz.
+3. ✅ **Telegram bot** (`@raqamliMuallimbot`, 2026-11-26). Token `.env` da (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_NAME`). Serverga
+   chiqarilgach: `flask telegram-ulash https://<domen>`.
 4. **Email.**
    - Domen pochtasi yoki SMTP xizmatini tanlang.
    - Domenga SPF, DKIM va DMARC yozuvlarini qo'shing, aks holda xatlar spamga tushadi.
@@ -80,6 +81,6 @@ Maxfiy kalitlarni (tokenlar, parollar, API kalitlar) chatga yozmang. Ular server
 
 ## Bog'liqliklar qisqacha
 
-- B3/B4 kerak: A11/A12 (bot va email). Ungacha kod faqat ishlab chiqishda `123456`; serverda kod qabul qilinmaydi (9-bosqich), ya'ni ro'yxatdan o'tish Google orqali yoki bot/email ulangach ishlaydi.
+- B4 kerak: A12 (email). Telefon kodi Telegram bot orqali keladi; email kodi hozircha faqat ishlab chiqishda `123456`, serverda qabul qilinmaydi.
 - B5 kerak: A13 (AI).
 - B7 va B8 kerak: A16 (serverga chiqarish).

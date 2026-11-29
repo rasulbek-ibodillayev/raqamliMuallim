@@ -7,6 +7,12 @@
 {% endblock %}
 {% from "_ui.html" import icon %}
 {% set ep = request.endpoint %}
+{# Diagnostika yakunlanmaguncha yoki rad etilmaguncha faqat bosh sahifa ochiq (roles.py) #}
+{% set locked = current_user.is_authenticated and current_user.starting %}
+{% macro nav_link(e, label, ic, active) -%}
+{% if locked and e != "user.home" and not (e == "user.tests" and current_user.start_mode == "diag") %}<span class="nav-item is-locked" aria-disabled="true" title="{{ _('Diagnostikani yakunlang yoki rad eting') }}">{{ icon(ic) }}<span class="grow">{{ label }}</span>{{ icon("lock", "ico-sm faint") }}</span>
+{%- else %}<a class="nav-item {{ 'active' if active }}" href="{{ url_for(e) }}">{{ icon(ic) }}{{ label }}</a>{% endif %}
+{%- endmacro %}
 {% set notes_list = notifications() %}
 {% set unread = notes_list | selectattr("unread") | list | length %}
 {% block body %}
@@ -24,22 +30,25 @@
 
     <nav class="stack u---gap-2 u-overflow-y-auto u-minh-0">
     {% for e, label, ic, _ in nav.user %}
-      <a class="nav-item {{ 'active' if ep == e }}" href="{{ url_for(e) }}">{{ icon(ic) }}{{ label }}</a>
+      {{ nav_link(e, label, ic, ep == e) }}
     {% endfor %}
     {% for group, items in nav.user_groups %}
       <div class="nav-label eyebrow">{{ group }}</div>
       {% for e, label, ic in items %}
-      <a class="nav-item {{ 'active' if ep == e or (e == 'user.discussions' and ep == 'user.discussion') }}" href="{{ url_for(e) }}">{{ icon(ic) }}{{ label }}</a>
+      {{ nav_link(e, label, ic, ep == e or (e == 'user.discussions' and ep == 'user.discussion')) }}
       {% endfor %}
     {% endfor %}
     </nav>
 
     <div class="sidebar-foot">
-      <a class="me" href="{{ url_for('user.profile') }}">
-        <span class="avatar">{{ me.initials }}</span>
-        <span class="grow"><span class="d-block strong small">{{ me.first }} {{ me.last }}</span><span class="xs muted">{% if me.days_left is not none %}{{ _("Attestatsiyagacha") }} {{ me.days_left }} {{ _("kun") }}{% else %}{{ _("Attestatsiya sanasi belgilanmagan") }}{% endif %}</span></span>
-        {{ icon("settings", "ico-sm faint") }}
-      </a>
+      {# Profil (sozlamalar, akkauntni o'chirish) va chiqish — diagnostikadan qat'iy nazar doim ochiq #}
+      <div class="me">
+        <a class="row row-sm grow u-minw-0 c-inherit" href="{{ url_for('user.profile') }}" title="{{ _('Profil va sozlamalar') }}">
+          <span class="avatar">{{ me.initials }}</span>
+          <span class="grow u-minw-0"><span class="d-block strong small truncate">{{ me.first }} {{ me.last }}</span><span class="xs muted">{{ _("Profil va sozlamalar") }}</span></span>
+        </a>
+        <a class="icon-btn" href="{{ url_for('auth.logout') }}" aria-label="{{ _('Akkauntdan chiqish') }}" title="{{ _('Akkauntdan chiqish') }}">{{ icon("logout", "ico-sm") }}</a>
+      </div>
     </div>
   </aside>
 
@@ -49,7 +58,7 @@
       <button class="icon-btn menu-btn" type="button" @click="menu = true" aria-label="{{ _('Menyuni ochish') }}" aria-controls="app-menu" :aria-expanded="menu">{{ icon("menu") }}</button>
       <div class="topbar-title grow truncate">{% block heading %}{% endblock %}</div>
       {% block topbar_actions %}{% endblock %}
-      <button class="icon-btn" type="button" @click="openSearch()" aria-label="{{ _('Qidirish (Ctrl+K)') }}">{{ icon("search") }}</button>
+      {% if not locked %}<button class="icon-btn" type="button" @click="openSearch()" aria-label="{{ _('Qidirish (Ctrl+K)') }}">{{ icon("search") }}</button>{% endif %}
       <button class="icon-btn" type="button" data-theme-toggle aria-label="{{ _('Mavzu rangini almashtirish') }}">{{ icon("moon") }}</button>
       <button class="icon-btn bell" type="button" @click.stop="notif = !notif" :aria-expanded="notif" aria-controls="notif-pop" aria-label="Bildirishnomalar{{ ', ' ~ unread ~ ' ta yangi' if unread }}">
         {{ icon("bell") }}{% if unread %}<span class="bell-dot" x-show="!seen"></span>{% endif %}
@@ -64,9 +73,16 @@
 
   <nav class="tabbar" aria-label="{{ _('Pastki menyu') }}">
     <a class="tab {{ 'active' if ep == 'user.home' }}" href="{{ url_for('user.home') }}">{{ icon("home") }}{{ _("Bosh sahifa") }}</a>
+    {% if locked %}
+    <span class="tab is-locked" aria-disabled="true">{{ icon("route") }}{{ _("Reja") }}</span>
+    <span class="tab tab-ai is-locked" aria-disabled="true"><span class="tab-ai-dot">{{ icon("sparkle") }}</span>{{ _("AI tutor") }}</span>
+    {% if current_user.start_mode == "diag" %}<a class="tab {{ 'active' if ep == 'user.tests' }}" href="{{ url_for('user.tests') }}">{{ icon("clipboard") }}{{ _("Testlar") }}</a>
+    {% else %}<span class="tab is-locked" aria-disabled="true">{{ icon("clipboard") }}{{ _("Testlar") }}</span>{% endif %}
+    {% else %}
     <a class="tab {{ 'active' if ep in ['user.plan', 'user.lesson', 'user.lesson_topic', 'user.topic'] }}" href="{{ url_for('user.plan') }}">{{ icon("route") }}{{ _("Reja") }}</a>
     <a class="tab tab-ai {{ 'active' if ep == 'user.tutor' }}" href="{{ url_for('user.tutor') }}"><span class="tab-ai-dot">{{ icon("sparkle") }}</span>{{ _("AI tutor") }}</a>
     <a class="tab {{ 'active' if ep in ['user.tests', 'user.optional'] }}" href="{{ url_for('user.tests') }}">{{ icon("clipboard") }}{{ _("Testlar") }}</a>
+    {% endif %}
     {# «Yana» alohida sahifa emas — chap menyuni ochadi (JS o'chiq bo'lsa, eski sahifaga o'tadi) #}
     <a class="tab" :class="menu && 'active'" href="{{ url_for('user.more') }}" @click.prevent="menu = true" aria-controls="app-menu">{{ icon("menu") }}{{ _("Yana") }}</a>
   </nav>
@@ -85,7 +101,7 @@
       {% if n.unread %}<span class="mt-6 dot dot-blue" x-show="!seen"></span>{% endif %}
     </a>
     {% endfor %}
-    <div class="xs muted center u-p-12 u-bt-1">{{ _("Telegram orqali ham yuboriladi ·") }} <a class="link" href="{{ url_for('user.profile') }}">{{ _("Sozlash") }}</a></div>
+    {% if current_user.telegram_id %}<div class="xs muted center u-p-12 u-bt-1">{{ _("Telegram orqali ham yuboriladi ·") }} <a class="link" href="{{ url_for('user.profile') }}">{{ _("Sozlash") }}</a></div>{% endif %}
   </div>
 
   <!-- Tezkor qidiruv (Ctrl+K) -->

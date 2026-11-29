@@ -1,6 +1,7 @@
 """Test pleyer uchun API: javoblar test_attempts / attempt_items jadvallariga yoziladi (services/attempts.py).
 
   POST /api/urinish/<uuid>/javoblar   {"kind": "exam", "answers": [{"pos": 0, "v": 1, "t": 4200, "at": 1763300000000}]}
+       "dk": true — «Bilmayman» (javob yo'q, 0 ball, lekin savol belgilangan)
        → 200 {"ok": true, "saved": [0]}       409 — urinish yakunlangan      400/422 — noto'g'ri so'rov
        403 — urinish boshqa foydalanuvchiniki  404 — bunday urinish yo'q
        so'rovda "now" (qurilma vaqti, ms) bo'lsa, qurilma soatidagi xato hisobga olinadi (attestatsiya vaqti)
@@ -116,7 +117,8 @@ def save_answers(attempt_uuid):
 
     bad = [i for i, a in enumerate(items)
            if not (isinstance(a, dict) and _int(a.get("pos"), 0, MAX_POS) and _valid_value(a.get("v"))
-                   and _int(a.get("t", 0), 0, 86_400_000) and _int(a.get("at", 0), 0, 1 << 53))]
+                   and _int(a.get("t", 0), 0, 86_400_000) and _int(a.get("at", 0), 0, 1 << 53)
+                   and a.get("dk", False) in (True, False, 0, 1))]
     if bad:
         return _err(422, _("Ba’zi javoblar noto‘g‘ri formatda"), invalid=bad)
 

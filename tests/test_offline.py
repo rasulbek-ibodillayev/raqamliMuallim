@@ -189,7 +189,7 @@ def test_other_user_cannot_touch_prepared_test(app, client, topic):
     with app.app_context():
         from app.models import User
         u = attempts()[0].client_uuid
-        x = User(first_name="A", last_name="B", email="b@b.uz")
+        x = User(first_name="A", last_name="B", email="b@b.uz", start_mode="plain")
         db.session.add(x)
         db.session.commit()
         sid = x.get_id()

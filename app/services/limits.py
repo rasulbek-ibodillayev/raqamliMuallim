@@ -32,7 +32,8 @@ RULES: dict[str, tuple[int, int]] = {
     "secret_ip": (50, 30 * MINUTE),
     "secret": (5, 30 * MINUTE),           # maxfiy so'z: bitta akkauntga, IP'dan qat'i nazar (so'z paroldan kuchsizroq)
     "secret_day": (15, DAY),
-    "pw": (5, 15 * MINUTE),               # profilda joriy parol (kirgan foydalanuvchi)
+    "pw": (5, 15 * MINUTE),
+    "tg": (30, MINUTE),                   # Telegram bot: bitta foydalanuvchi xabarlari               # profilda joriy parol (kirgan foydalanuvchi)
 }
 
 

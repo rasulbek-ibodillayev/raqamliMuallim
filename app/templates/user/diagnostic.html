@@ -5,7 +5,7 @@
   <span class="ai-mark lg">{{ icon("target") }}</span>
   <div class="stack stack-sm">
     <h1>{{ _("Bilimingizni aniqlaymiz") }}</h1>
-    <p class="lead">{{ _("Diagnostika qaysi mavzularni allaqachon bilishingizni aniqlaydi. Shunda reja faqat sizga kerakli mavzulardan tuziladi.") }}</p>
+    <p class="lead">{{ _("Diagnostika qaysi mavzularni bilishingizni aniqlaydi. Shunda reja faqat sizga kerakli mavzulardan tuziladi.") }}</p>
   </div>
   <ul class="list-reset card list">
     <li class="list-item"><span class="list-ico">{{ icon("layers") }}</span><div class="grow"><div>{{ _("3 bosqich: oson → o‘rta → qiyin") }}</div><div class="sub">{{ _("Keyingi bosqich faqat yaxshi bilgan mavzularingizdan") }}</div></div></li>
@@ -13,9 +13,15 @@
     <li class="list-item"><span class="list-ico">{{ icon("clock") }}</span><div class="grow"><div>{{ _("Taxminan") }} <span class="num">{{ minutes }}</span> {{ _("daqiqa") }}</div><div class="sub">{{ _("To‘liq o‘quv rejadagi") }} <span class="num">{{ lessons }}</span> {{ _("ta dars savollari uchun ajratilgan vaqt") }}</div></div></li>
     <li class="list-item"><span class="list-ico">{{ icon("pause") }}</span><div class="grow"><div>{{ _("To‘xtatib, keyin davom ettirish mumkin") }}</div><div class="sub">{{ _("Javoblaringiz saqlanib boradi") }}</div></div></li>
   </ul>
-  <div class="stack stack-sm">
-    <a class="btn btn-primary btn-lg btn-block" href="{{ url_for('test.question', turi='diagnostika') }}">{{ _("Diagnostikani boshlash") }}</a>
-    <a class="btn btn-ghost btn-block" href="{{ url_for('user.plan') }}">{{ _("Hozir emas, to‘liq rejadan boshlayman") }}</a>
-  </div>
+  {% if first %}<div class="alert" role="note">{{ icon("info") }}<span>{{ _("Tanlashdan oldin bilib oling: diagnostika natijasidan shaxsiy reja tuziladi, rad etsangiz — fan bo‘yicha umumiy reja.") }}</span></div>{% endif %}
+  <form class="stack stack-sm" action="{{ url_for('user.start') }}" method="post">
+    {{ csrf() }}
+    {% if pending and pending.started %}
+    <a class="btn btn-primary btn-lg btn-block" href="{{ pending.url }}">{{ _("Diagnostikani davom ettirish") }}</a>
+    {% else %}
+    <button class="btn btn-primary btn-lg btn-block" type="submit" name="choice" value="diag">{{ _("Diagnostikani boshlash") }}</button>
+    {% endif %}
+    <button class="btn btn-ghost btn-block" type="submit" name="choice" value="plain">{{ _("Rad etish: umumiy o‘quv reja bo‘yicha boshlayman") }}</button>
+  </form>
 </div>
 {% endblock %}

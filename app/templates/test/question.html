@@ -1,5 +1,6 @@
 {% extends "layouts/focus.html" %}
 {% block page_js %}<script defer src="{{ url_for('static', filename='js/test.js') }}"></script>{% endblock %}
+{% block head %}<style>.focus-body { max-width: 1040px; }</style>{% endblock %}
 {% block title %}{{ tname }}{% endblock %}
 {#
   Pleyer: joriy bosqichning (bosqichsiz testda — butun testning) hamma savollari bitta sahifada, bittadan ko'rsatiladi.
@@ -26,11 +27,23 @@
 {% block content %}
 {# Javob har o'zgarishda qurilmaga (IndexedDB) yoziladi va navbat orqali serverga yuboriladi: static/js/player.js #}
 <form id="answer" data-leave-guard x-data="rmTestPlayer({{ cfg|tojson|forceescape }})"
-      x-effect="$dispatch('rm-q-tick', { text: fmt(left), left: left === null ? 999 : left }); $dispatch('rm-q-online', online); $dispatch('rm-q-state', { cur: cur, last: cur === cfg.questions.length - 1, busy: finishing })"
+      x-effect="$dispatch('rm-q-tick', { text: fmt(left), left: left === null ? 999 : left }); $dispatch('rm-q-online', online); $dispatch('rm-q-state', { cur: cur, last: cur === cfg.questions.length - 1, busy: finishing, paused: paused })"
       @submit.prevent="next()" @rm-q-prev.window="go(cur - 1)" @change="save()" @input.debounce.400ms="save()">
+  <div class="q-layout">
+  <div class="q-main">
+  {# To'xtatilganda vaqt to'xtaydi va savollar yopiladi: test «Testlar» bo'limida yakunlanmagan bo'lib turadi #}
+  <div class="card card-pad stack items-start" x-show="paused" x-cloak role="status">
+    <span class="ai-mark">{{ icon("pause") }}</span>
+    <h2 class="text-h3">{{ _("Test to‘xtatildi") }}</h2>
+    <p class="small muted">{{ _("Vaqt to‘xtab turibdi, javoblaringiz saqlangan. Chiqib ketsangiz, test «Testlar» bo‘limida yakunlanmagan bo‘lib turadi va u yerdan davom ettirasiz.") }}</p>
+    <div class="row wrap row-sm">
+      <button class="btn btn-primary" type="button" @click="togglePause()">{{ icon("play", "ico-sm") }}{{ _("Davom ettirish") }}</button>
+      <a class="btn btn-outline" href="{{ url_for('user.tests') }}" data-safe-leave>{{ _("Testlarga chiqish") }}</a>
+    </div>
+  </div>
   {% for q in qs %}
   {% set i = loop.index0 %}
-  <section class="stack stack-lg" data-q="{{ i }}" x-show="cur === {{ i }}" {{ 'x-cloak' if i }} aria-label="{{ _('%(n)s-savol', n=i + 1) }}">
+  <section class="stack stack-lg" data-q="{{ i }}" x-show="cur === {{ i }} && !paused" {{ 'x-cloak' if i }} aria-label="{{ _('%(n)s-savol', n=i + 1) }}">
     <div class="stack stack-sm">
       <div class="row row-sm wrap"><span class="badge badge-gray">{{ {"yopiq": _("Bitta javob"), "kop": _("Bir nechta javob"), "moslash": _("Moslashtirish"), "ochiq": _("Ochiq javob")}[q.kind] }}</span><span class="xs muted grow">{{ _("Mavzu:") }} {{ q.topic }}</span>
         <span class="saved-ind" role="status" aria-live="polite">
@@ -85,18 +98,38 @@
       </div>{% endif %}
     </div>
     {% endif %}
-    {{ objection_btn(q.ref, q.text, "self-start", q.objected) }}
+    <div class="row row-sm wrap">
+      {{ objection_btn(q.ref, q.text, "", q.objected) }}
+      <button class="btn btn-sm" type="button" :class="marks[{{ i }}] === 'dk' ? 'btn-warn' : 'btn-outline'" @click="dontKnow()"
+              :aria-pressed="marks[{{ i }}] === 'dk'">{{ icon("help", "ico-sm") }}<span>{{ _("Bilmayman") }}</span></button>
+    </div>
   </section>
   {% endfor %}
+  </div>
+
+  {# Savollar paneli: istalgan savolga qaytib, test yakunlanguncha javobni o'zgartirish mumkin #}
+  <aside class="q-nav card card-pad stack stack-sm" aria-label="{{ _('Savollar') }}">
+    <div class="row between"><span class="small strong">{{ _("Savollar") }}</span><span class="xs muted num"><span x-text="{{ qs|length }} - missing">0</span> / {{ qs|length }}</span></div>
+    <div class="q-nums">
+      {% for q in qs %}<button type="button" :disabled="paused" @click="go({{ loop.index0 }})"
+        :class="{ current: cur === {{ loop.index0 }}, answered: marks[{{ loop.index0 }}] === 'ans', dk: marks[{{ loop.index0 }}] === 'dk' }"
+        :aria-current="cur === {{ loop.index0 }} ? 'step' : null" aria-label="{{ _('%(n)s-savol', n=loop.index) }}">{{ loop.index }}</button>{% endfor %}
+    </div>
+    <div class="q-legend xs muted"><span><i class="answered"></i>{{ _("Javob berilgan") }}</span><span><i class="dk"></i>{{ _("Bilmayman") }}</span><span><i></i>{{ _("Belgilanmagan") }}</span></div>
+  </aside>
+  </div>
 </form>
 {% endblock %}
 
 {% block foot %}
-<footer class="focus-foot" x-data="{ cur: 0, last: {{ 'true' if qs|length == 1 else 'false' }}, busy: false }" @rm-q-state.window="cur = $event.detail.cur; last = $event.detail.last; busy = $event.detail.busy">
-  <div class="focus-foot-inner">
-    <a class="btn btn-ghost" href="{{ url_for('user.tests') }}" data-safe-leave x-show="cur === 0">{{ icon("pause", "ico-sm") }}<span>{{ _("To‘xtatish") }}</span></a>
-    <button class="btn btn-outline" type="button" x-show="cur > 0" x-cloak @click="$dispatch('rm-q-prev')">{{ icon("arrow-left", "ico-sm") }}<span>{{ _("Ortga") }}</span></button>
-    <button class="btn btn-primary grow" form="answer" type="submit" :disabled="busy"><span x-text="last ? {{ _('Yakunlash')|tojson|forceescape }} : {{ _('Keyingisi')|tojson|forceescape }}">{{ _("Keyingisi") }}</span><span x-show="!last">{{ icon("arrow-right") }}</span></button>
+<footer class="focus-foot" x-data="{ cur: 0, last: {{ 'true' if qs|length == 1 else 'false' }}, busy: false, paused: false }"
+        @rm-q-state.window="cur = $event.detail.cur; last = $event.detail.last; busy = $event.detail.busy; paused = $event.detail.paused">
+  <div class="focus-foot-inner q-foot">
+    <button class="btn btn-outline" type="button" :disabled="cur === 0 || paused" @click="$dispatch('rm-q-prev')">{{ icon("arrow-left", "ico-sm") }}<span>{{ _("Ortga") }}</span></button>
+    <button class="btn btn-outline" type="button" @click="$dispatch('rm-q-pause')" :disabled="busy">
+      <span class="row row-sm" x-show="!paused">{{ icon("pause", "ico-sm") }}{{ _("Testni to‘xtatish") }}</span>
+      <span class="row row-sm" x-show="paused" x-cloak>{{ icon("play", "ico-sm") }}{{ _("Davom ettirish") }}</span></button>
+    <button class="btn btn-primary grow" form="answer" type="submit" :disabled="busy || paused"><span x-text="last ? {{ _('Yakunlash')|tojson|forceescape }} : {{ _('Keyingisi')|tojson|forceescape }}">{{ _("Keyingisi") }}</span><span x-show="!last">{{ icon("arrow-right") }}</span></button>
   </div>
 </footer>
 {% endblock %}

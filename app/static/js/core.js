@@ -22,6 +22,7 @@ window.rmT = (function () {
     packNoSpace: "Qurilmada joy yetarli emas", packUnsupported: "Bu brauzer oflayn saqlashni qo‘llamaydi",
     packRemove: "Yuklab olingan darslar o‘chirilsinmi?", packInfo: "{size} · {lessons} ta dars · {tests} ta test · {date} gacha",
     logoutPending: "{n} ta javob hali serverga yuborilmagan. Chiqsangiz, ular yo‘qoladi. Baribir chiqasizmi?",
+    markAll: "{n} ta savol belgilanmagan: javob bering yoki «Bilmayman»ni bosing",
     unanswered: "{n} ta savolga javob berilmagan (0 ball hisoblanadi). Baribir yakunlaysizmi?"
   };
   var dict = null;

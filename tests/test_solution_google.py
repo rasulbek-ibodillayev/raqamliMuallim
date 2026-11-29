@@ -93,7 +93,7 @@ def test_solution_is_private_and_only_after_finish(app, client, as_role):
     assert client.get(f"/app/tutor/yechim/{u}:0", headers=JSON).status_code == 404      # test davomida kalit oshkor bo'lmaydi
     with app.app_context():
         at.finish(db.session.scalar(select(TestAttempt)))
-        other = User(first_name="B", last_name="C", phone="+998900000001", role="user")
+        other = User(first_name="B", last_name="C", phone="+998900000001", role="user", start_mode="plain")
         db.session.add(other)
         db.session.commit()
         sid = other.get_id()
@@ -198,13 +198,13 @@ def test_google_signup_asks_only_name_and_consent(app, guest, google):
     with app.app_context():
         u = User.by_login("yangi.oqituvchi@gmail.com")
         assert u.google_sub == "1001" and u.password_hash is None and u.consent_at and u.role == "user"
-    assert guest.get("/app/").status_code == 200
+    assert 'value="diag"' in guest.get("/app/").text
     # Parolsiz akkauntga parol bilan kirib bo'lmaydi
     guest.get("/chiqish")
     assert guest.post("/kirish", data={"login": "yangi.oqituvchi@gmail.com", "pw": "parol1234"}, headers=JSON).status_code == 422
     # Keyingi safar Google darhol kiritadi (email o'zgargan bo'lsa ham — sub bo'yicha)
     r = google(guest, nxt="/app/reja", email="boshqa@gmail.com")
-    assert r.location == "/app/reja" and guest.get("/app/").status_code == 200
+    assert r.location == "/app/reja" and 'value="diag"' in guest.get("/app/").text       # o'sha akkaunt: hali tanlamagan
     r = guest.post("/app/profil/parol", headers=JSON, data={"old": "x", "new": "yangi1234", "new2": "yangi1234"})
     assert r.status_code == 422 and "Parolni tiklash" in r.json["errors"]["old"]
 

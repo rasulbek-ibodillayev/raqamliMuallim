@@ -148,19 +148,17 @@ def subtopic_scores(user_id: int, topic_id: int) -> dict[int, int]:
 
 
 def optional_topics(user_id: int) -> list[dict]:
-    """Ixtiyoriy test uchun mavzular: tasdiqlangan savollari bor, nashr qilingan; o'zlashtirilganlari belgilangan.
-    Hali hech biri o'zlashtirilmagan bo'lsa — hammasi belgilangan."""
+    """Ixtiyoriy test uchun mavzular: tasdiqlangan savollari bor, nashr qilingan va o'zlashtirilgan (test_builder.OPTIONAL)."""
     rows = db.session.execute(
         select(Topic.id, Topic.title, func.count(Question.id), func.coalesce(UserTopicProgress.status, "none"))
         .join(Section, Section.id == Topic.section_id)
         .join(Subtopic, Subtopic.topic_id == Topic.id).join(Question, Question.subtopic_id == Subtopic.id)
         .outerjoin(UserTopicProgress, (UserTopicProgress.topic_id == Topic.id) & (UserTopicProgress.user_id == user_id))
-        .where(Topic.is_published.is_(True), Question.status == "approved", Subtopic.weight > 0)
+        .where(Topic.is_published.is_(True), Question.status == "approved", Subtopic.weight > 0,
+               UserTopicProgress.status.in_(("done", "solid")))
         .group_by(Topic.id, Section.id, UserTopicProgress.status)
         .order_by(Section.position, Section.id, Topic.position, Topic.id)).all()
-    any_done = any(st in ("done", "solid") for *_x, st in rows)
-    return [{"id": tid, "name": name, "n": n, "status": st, "on": st in ("done", "solid") or not any_done}
-            for tid, name, n, st in rows]
+    return [{"id": tid, "name": name, "n": n, "status": st, "on": True} for tid, name, n, st in rows]
 
 
 def attempt_by_section(a: TestAttempt) -> list[dict]:

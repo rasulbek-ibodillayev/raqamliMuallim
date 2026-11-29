@@ -83,7 +83,7 @@ def test_fresh_plan_opens_first_topic_only(ctx):
     assert states(p) == ["current"] + ["locked"] * 6
     assert p.current["name"] == "T1" and p.current["min"] == 24              # 2 dars × 10 daqiqa + 4 savollik mavzu testi
     assert [t["state"] for t in p.interims] == ["locked", "locked"] and p.final["state"] == "locked"
-    assert p.daily["state"] == "due" and p.monthly is None and not p.has_results
+    assert p.daily["state"] == "locked" and p.monthly is None and not p.has_results       # mavzu o'zlashtirilmaguncha
     assert p.summary["done"] == 0 and p.summary["total"] == 7 and p.summary["next_control"] == "3 mavzu"
     assert [i.get("type", "t") for i in p.items][:4] == ["t", "daily", "t", "t"]
 
@@ -232,7 +232,10 @@ def test_readiness_states(ctx):
 def test_home_for_new_user_then_plan(ctx, as_role):
     c = as_role("user")
     html = c.get("/app/").get_data(as_text=True)
-    assert "3 qadamda tayyorgarlikni boshlang" in html and "0 / 3" in html
+    assert "2 qadamda tayyorgarlikni boshlang" in html and "0 / 2" in html          # diagnostikasiz (umumiy reja)
+    User.by_login("+998901234567").start_mode = "diag"
+    db.session.commit()
+    assert 'value="plain"' in c.get("/app/").get_data(as_text=True)          # diagnostika yakunlanguncha — taklif sahifasi
     run("diagnostic", good=False)
     assert "1 / 3" in c.get("/app/").get_data(as_text=True)
     run("lesson", subtopic_id=sub("T1a"))
@@ -271,7 +274,7 @@ def test_empty_plan(app, as_role):
 def test_tests_page_schedule(ctx, as_role):
     c = as_role("user")
     html = c.get("/app/testlar").get_data(as_text=True)
-    assert "Mavzu testi: T1" in html and "Yakuniy diagnostika" in html and "Bugun ochiq" in html
+    assert "Mavzu testi: T1" in html and "Yakuniy diagnostika" in html and "Birinchi mavzu o‘zlashtirilgach ochiladi" in html
     for s in ("T1a", "T1b"):
         run("lesson", subtopic_id=sub(s))
     assert f"/test/savol?turi=mavzu&amp;mavzu={topic(1)}" in c.get("/app/testlar").get_data(as_text=True)
@@ -333,6 +336,7 @@ def test_tutor_chat_is_bound_to_plan_topic(ctx, app, as_role):
 
 def test_tutor_sample_chat_only_in_dev(ctx, app, as_role):
     c = as_role("user")
-    assert 'data-role="ai"' in c.get("/app/tutor").get_data(as_text=True)
+    assert 'data-role="ai"' not in c.get("/app/tutor").get_data(as_text=True)       # haqiqiy foydalanuvchiga — bo'sh
+    assert 'data-role="ai"' in c.get("/app/tutor?namuna=1").get_data(as_text=True)
     app.config["DEV_TOOLS"] = False
     assert 'data-role="ai"' not in c.get("/app/tutor").get_data(as_text=True)

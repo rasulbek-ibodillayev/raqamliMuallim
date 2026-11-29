@@ -21,7 +21,7 @@
   <section class="stack">
     <h2 class="eyebrow">{{ _("Tugatilmagan testlar") }}</h2>
     {% for t in unfinished %}
-    {% set must = t.type in mandatory %}
+    {% set must = t.type in mandatory or t.type == 'diagnostic' %}
     <div class="card card-pad stack {{ 'test-must' if must }}" x-show="!gone.includes('{{ t.key }}')" x-transition.opacity>
       <div class="row between wrap">
         <div class="row">
@@ -47,14 +47,25 @@
     {% endfor %}
   </section>
 
+  {% if current_user.starting %}
+  <p class="small muted">{{ _("Diagnostika yakunlangach boshqa testlar va bo‘limlar ochiladi.") }}</p>
+  {% else %}
   {# ---------- 2. Ixtiyoriy testlar ---------- #}
   <section class="stack">
     <h2 class="eyebrow">{{ _("Ixtiyoriy testlar") }}</h2>
+    {% if not can_optional %}
+    <div class="card list">
+      {% for ic, name in [("clock", _("Attestatsiya testi")), ("calendar", _("Haftalik test")), ("settings", _("Ixtiyoriy test")), ("target", _("Xatolar ustida ishlash"))] %}
+      <div class="list-item u-op-_6" aria-disabled="true"><span class="list-ico">{{ icon(ic) }}</span><div class="grow"><div>{{ name }}</div></div>{{ icon("lock", "ico-sm faint") }}</div>
+      {% endfor %}
+    </div>
+    <p class="small muted">{{ _("Kamida bitta mavzuni o‘zlashtirganingizdan keyin ochiladi: ixtiyoriy testlar o‘zlashtirilgan mavzulardan tuziladi.") }}</p>
+    {% else %}
     <div class="card list">
       <a class="list-item" href="{{ url_for('test.exam') }}">
         <span class="list-ico">{{ icon("clock") }}</span>
         <div class="grow"><div class="strong">{{ _("Attestatsiya testi") }}</div><div class="sub">{{ _("%(n)s ta savol · %(m)s daqiqa · real attestatsiya interfeysi", n=conf("exam_n"), m=conf("exam_minutes")) }}</div></div>
-        {{ badge(_("Istalgan payt"), "blue") }}{{ icon("chevron-right", "ico-sm chev") }}
+        {{ badge(_("O‘zlashtirilgan mavzulardan"), "blue") }}{{ icon("chevron-right", "ico-sm chev") }}
       </a>
       {% if sunday %}
       <a class="list-item" href="{{ url_for('test.question', turi='haftalik', kun=request.args.get('kun')) }}">
@@ -80,6 +91,7 @@
         {{ icon("chevron-right", "ico-sm chev") }}
       </a>
     </div>
+    {% endif %}
   </section>
 
   {# ---------- 3. Majburiy testlar jadvali ---------- #}
@@ -100,6 +112,7 @@
     </div>
   </section>
 
+  {% endif %}
   <details class="card">
     <summary class="card-head pointer summary-plain"><span class="strong">{{ _("Test turlari haqida") }}</span>{{ icon("chevron-down", "ico-sm faint") }}</summary>
     <ul class="list-reset list">

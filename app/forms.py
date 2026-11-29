@@ -20,9 +20,7 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z]
 EMAIL_MAX, PASSWORD_MAX = 254, 128
 NAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ‘’ʻʼ'`\- ]{2,80}$")
 
-REGIONS = ["Toshkent shahri", "Toshkent viloyati", "Andijon viloyati", "Buxoro viloyati", "Farg‘ona viloyati",
-           "Jizzax viloyati", "Xorazm viloyati", "Namangan viloyati", "Navoiy viloyati", "Qashqadaryo viloyati",
-           "Samarqand viloyati", "Sirdaryo viloyati", "Surxondaryo viloyati", "Qoraqalpog‘iston Respublikasi"]
+from .regions import DISTRICTS, REGIONS, check_district  # noqa: E402,F401 — ko'rinishlar shu yerdan oladi
 
 
 def wants_json() -> bool:

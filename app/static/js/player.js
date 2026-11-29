@@ -107,17 +107,19 @@
     get paused() { return !!this.d.pausedAt; },
     get finished() { return this.d.status !== "in_progress"; },
     persist: function () { return store.put("sessions", this.d); },
-    answer: function (pos, value, timeMs) {
-      var empty = value === null || value === undefined || value === "" || (Array.isArray(value) && !value.length);
+    /* dk — «Bilmayman»: javob yo'q (0 ball), lekin savol belgilangan (test yakunlanadi) */
+    answer: function (pos, value, timeMs, dk) {
+      var empty = !dk && (value === null || value === undefined || value === "" || (Array.isArray(value) && !value.length));
+      if (dk) value = null;
       if (this.finished) return Promise.resolve();
       if (empty) delete this.d.answers[pos];
-      else this.d.answers[pos] = { v: value, t: timeMs || 0, at: Date.now() };
+      else this.d.answers[pos] = dk ? { v: null, dk: true, t: timeMs || 0, at: Date.now() } : { v: value, t: timeMs || 0, at: Date.now() };
       emit({ state: "saving" });
       var self = this;
       return this.persist().then(function () {
         return self.d.local ? null : store.put("outbox", {
           key: self.d.uuid + ":" + pos, uuid: self.d.uuid, kind: self.d.kind, op: "answer",
-          pos: pos, v: empty ? null : value, t: timeMs || 0, at: Date.now()
+          pos: pos, v: empty ? null : value, dk: !!dk, t: timeMs || 0, at: Date.now()
         });
       }).then(function () { return refreshPending(); }).then(function () {
         emit({ state: status.pending ? "local" : "synced" });
@@ -213,7 +215,7 @@
         chain = chain.then(function () {
           if (!g.answers.length) return;
           return post(API + u + "/javoblar", {
-            kind: g.kind, now: Date.now(), answers: g.answers.map(function (a) { return { pos: a.pos, v: a.v, t: a.t, at: a.at }; })
+            kind: g.kind, now: Date.now(), answers: g.answers.map(function (a) { return { pos: a.pos, v: a.v, dk: !!a.dk, t: a.t, at: a.at }; })
           }).then(function (r) {
             // 409 — urinish yakunlangan, 404 — bunday urinish yo'q, 422 — format: qayta yuborishdan foyda yo'q
             if (r.status === 200 || r.status === 409 || r.status === 404 || r.status === 422) {
@@ -257,7 +259,7 @@
         // (server urinishi hali ochiq bo'lsa — yakunlash navbatda: sessiya saqlanadi, sahifa uni qayta yuboradi)
         if (d && (opts.restart || (opts.uuid ? d.uuid !== opts.uuid : d.status !== "in_progress"))) d = null;
         if (d && opts.server) Object.keys(opts.server).forEach(function (k) {
-          if (!d.answers[k] || d.answers[k].at < opts.server[k].at) d.answers[k] = { v: opts.server[k].v, t: 0, at: opts.server[k].at };
+          if (!d.answers[k] || d.answers[k].at < opts.server[k].at) d.answers[k] = { v: opts.server[k].v, dk: !!opts.server[k].dk, t: 0, at: opts.server[k].at };
         });
         if (!d) {
           d = {
@@ -268,7 +270,7 @@
           if (opts.seed) Object.keys(opts.seed).forEach(function (k) { d.answers[k] = { v: opts.seed[k], t: 0, at: 0 }; });
           if (opts.server) Object.keys(opts.server).forEach(function (k) {
             var x = opts.server[k];
-            if (x.v !== null && x.v !== undefined) d.answers[k] = { v: x.v, t: 0, at: x.at || 0 };
+            if ((x.v !== null && x.v !== undefined) || x.dk) d.answers[k] = { v: x.v, dk: !!x.dk, t: 0, at: x.at || 0 };
           });
           return store.put("sessions", d).then(function () { return new Session(d); });
         }

@@ -15,9 +15,9 @@ from sqlalchemy.exc import IntegrityError
 from .. import mock as m
 from ..extensions import db
 from ..models.users import User
-from ..forms import (check_email, check_name, check_otp, check_password, check_phone, check_secret, error_status, field,
+from ..forms import (DISTRICTS, REGIONS, check_email, check_name, check_otp, check_password, check_phone, check_secret, error_status, field,
                      fmt_phone, norm_phone, otp_code, required, respond, validate)
-from ..services import codes, limits
+from ..services import codes, limits, telegram
 
 
 def mask_phone(p: str | None) -> str:
@@ -70,7 +70,8 @@ def context(bp_name: str, role: str, **ctx) -> dict:
     """Profil shablonlari uchun umumiy kontekst: kimning profili, qaysi blueprint, aloqani almashtirish holati."""
     cc = session.get("contact_change") or {}
     return {"acct": account_of(role), "acct_bp": bp_name, "cc_pending": bool(cc), "cc_method": cc.get("method"),
-            "cc_target": cc.get("target"), **ctx}
+            "cc_target": cc.get("target"), "cc_bot": codes.bot_link(cc.get("code")) if cc.get("method") == "phone" else None,
+            "tg_bot": telegram.bot_url(), "regions": REGIONS, "districts": DISTRICTS, **ctx}
 
 
 # ---------- Formalar: har biri (bp_name, role, template) bilan chaqiriladi ----------
@@ -111,16 +112,19 @@ def contact_code(bp_name, role, template, **extra):
     if pw_error:
         errors = {**errors, "pw": pw_error}
     if not errors:
-        err = codes.lookup() or (_("Bu telefon/email boshqa akkauntga bog‘langan") if User.by_login(target) is not None
-                                 else codes.send(target))
+        err = codes.lookup() or (_("Bu telefon/email boshqa akkauntga bog‘langan") if User.by_login(target) is not None else None)
+        req = None
+        if not err:
+            err, req = codes.send(target, codes.CONTACT)
         errors = {"contact": err} if err else {}
     if not errors:
-        session["contact_change"] = {"method": method, "target": target}
-    msg = (_("Kod Telegram bot orqali %(c)s raqamiga yuborildi", c=fmt_phone(target)) if method == "phone"
+        session["contact_change"] = {"method": method, "target": target, "code": req}
+    msg = (_("Telegram botni oching va yangi raqamni ulashing: bot kodni yuboradi") if method == "phone"
            else _("Kod %(c)s manziliga yuborildi", c=target)) if not errors else None
     return respond(errors=errors, template=template, **context(bp_name, role, open="contact", cc_method=method, **extra),
                    redirect_to=url_for(bp_name + ".profile"), message=msg,
-                   data={"target": fmt_phone(target) if method == "phone" else target})
+                   data={"target": fmt_phone(target) if method == "phone" else target,
+                         "bot": codes.bot_link(session["contact_change"]["code"]) if not errors and method == "phone" else None})
 
 
 def contact_confirm(bp_name, role, template, **extra):
@@ -132,12 +136,14 @@ def contact_confirm(bp_name, role, template, **extra):
     code = otp_code()
     errors = validate({"otp": (code, check_otp)})
     if not errors:
-        err, dead = codes.verify(cc["target"], code)
+        err, dead, req = codes.verify(cc["target"], cc.get("code"), code)
         errors = {"otp": err} if err else {}
         if dead:
             session.pop("contact_change", None)
     if not errors:
         setattr(current_user, cc["method"], cc["target"])
+        if cc["method"] == "phone" and req.tg_id and not User.query.filter_by(telegram_id=req.tg_id).first():
+            current_user.telegram_id = req.tg_id           # yangi raqamni tasdiqlagan Telegram
         try:
             db.session.commit()
         except IntegrityError:   # shu orada boshqa akkaunt shu raqam/emailni olgan

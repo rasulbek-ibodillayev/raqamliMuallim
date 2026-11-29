@@ -196,15 +196,15 @@ def test_code_sending_is_limited_per_contact(app, teacher, url, name, value):
 
 def test_code_limit_is_shared_between_pages_and_daily(app, guest, teacher):
     with app.test_request_context():
-        assert [codes.send(PHONE) for _ in range(5)] == [None] * 5
+        assert [codes.send(PHONE, codes.RESET)[0] for _ in range(5)] == [None] * 5
     assert guest.post("/parol-tiklash/kod", data={"who": "90 123 45 67"}, headers=JSON).status_code == 429
     for _ in range(2):
         with app.test_request_context():
             limits.clear(("code", PHONE))
-            assert [codes.send(PHONE) for _ in range(5)] == [None] * 5
+            assert [codes.send(PHONE, codes.RESET)[0] for _ in range(5)] == [None] * 5
     with app.test_request_context():
         limits.clear(("code", PHONE))
-        assert "soatdan" in codes.send(PHONE)                         # kuniga 15 ta
+        assert "soatdan" in codes.send(PHONE, codes.RESET)[0]                         # kuniga 15 ta
 
 
 def test_account_lookup_is_limited_by_ip(app, guest, monkeypatch):

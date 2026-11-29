@@ -34,7 +34,7 @@ def demo_user(role: str):
     data = next(d for d in DEMO_USERS if d["role"] == role)
     user = db.session.scalar(db.select(User).where(User.phone == data["phone"]))
     if user is None:
-        user = User(**data, consent_at=datetime.now(timezone.utc))
+        user = User(**data, consent_at=datetime.now(timezone.utc), start_mode="plain" if role == "user" else None)
         user.set_password(DEMO_PASSWORD)
         user.set_secret(DEMO_SECRET)
         db.session.add(user)
@@ -76,6 +76,46 @@ def init_app(app):
         """7 kundan eski yakunlangan testlarni siqadi: natijalar saqlanadi, joy kamayadi. Takroriy ishga tushirish xavfsiz."""
         from .services.archive import compress_old
         click.echo(f"Siqilgan urinishlar: {compress_old()}")
+
+    @app.cli.command("telegram-ulash")
+    @click.argument("manzil")
+    def telegram_connect(manzil):
+        """Webhook'ni ulaydi: Telegram xabarlarni https://<manzil>/telegram/webhook ga yuboradi."""
+        from flask import current_app
+
+        from .services import telegram as tg
+        if not current_app.config.get("TELEGRAM_BOT_TOKEN"):
+            raise click.ClickException(".env da TELEGRAM_BOT_TOKEN yo'q")
+        if not manzil.startswith("https://"):
+            raise click.ClickException("Telegram faqat https manzilga yuboradi")
+        tg.api("setWebhook", url=manzil.rstrip("/") + "/telegram/webhook", secret_token=tg.webhook_secret(),
+               allowed_updates=["message", "callback_query"], drop_pending_updates=True)
+        me = tg.api("getMe")
+        click.echo(f"Ulandi: @{me['username']}")
+
+    @app.cli.command("telegram-tinglash")
+    def telegram_poll():
+        """Ishlab chiqish uchun: webhook'siz, Telegram'dan xabarlarni o'zi so'raydi (Ctrl+C — to'xtatish)."""
+        from flask import current_app
+
+        from .extensions import db
+        from .services import jobs, telegram as tg
+        if not current_app.config.get("TELEGRAM_BOT_TOKEN"):
+            raise click.ClickException(".env da TELEGRAM_BOT_TOKEN yo'q")
+        tg.api("deleteWebhook")
+        me = tg.api("getMe")
+        click.echo(f"@{me['username']} tinglanmoqda. Botga yozing; to'xtatish — Ctrl+C")
+        offset = 0
+        while True:
+            try:
+                updates = tg.api("getUpdates", offset=offset, timeout=10, allowed_updates=["message", "callback_query"])
+            except jobs.Retry:
+                continue
+            for u in updates:
+                offset = u["update_id"] + 1
+                tg.handle(u)
+            jobs.run_due(jobs.FAST)                      # javoblar darhol (worker'ni kutmasdan)
+            db.session.remove()
 
     @app.cli.command("cheklovlarni-tozalash")
     def clear_limits():

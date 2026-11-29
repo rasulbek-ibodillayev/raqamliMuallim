@@ -3,7 +3,7 @@ from flask_babel import gettext as _
 
 from .. import mock as m
 from . import account
-from ..forms import OBJECTION_REASONS, REGIONS, field, required, respond, validate
+from ..forms import OBJECTION_REASONS, REGIONS, check_district, field, required, respond, validate
 
 bp = Blueprint("user", __name__, url_prefix="/app")
 
@@ -77,6 +77,9 @@ def home():
     if "motto" not in session:
         session["motto"] = random.randrange(len(m.MOTTOS))
     motto = m.MOTTOS[session["motto"] % len(m.MOTTOS)]
+    # Diagnostika taklifi (qabul qilish yoki rad etish) — namunadan ham oldin: yangi o'qituvchi uni albatta ko'rsin
+    if current_user.starting:
+        return diagnostic()
     if _sample("holat", "yangi", "qadam", "dam", "pwa"):
         return render_template("user/home.html", motto=motto, recommended=_recommended(), **_sample_home())
     p = _my_plan()
@@ -98,15 +101,17 @@ def _onboarding(p):
 
     from ..services import attempts as at
     from ..services import catalog
-    done = 1 if at.finished(current_user.id, "diagnostic", limit=1) else 0
     lesson = p.current["lessons"][0]
+    steps = [{"title": _("Birinchi darsni o‘qing"), "url": lesson["url"],
+              "sub": _("≈ %(m)s daqiqa · rejangizdagi birinchi mavzu", m=lesson["min"])},
+             {"title": _("Birinchi dars testini topshiring"), "url": lesson["test_url"] or lesson["url"],
+              "sub": _("≈ 3 daqiqa · 3 savol")}]
+    if current_user.start_mode == "plain":                       # diagnostikadan voz kechgan: umumiy rejadan
+        return steps, 0
+    pending = _diag_pending()
     minutes = catalog.diagnostic_estimate()[1]
-    return [{"title": _("Diagnostikadan o‘ting"), "url": url_for("user.diagnostic"),
-             "sub": _("≈ %(m)s daqiqa · bilgan mavzularingizni aniqlaymiz", m=minutes)},
-            {"title": _("Birinchi darsni o‘qing"), "url": lesson["url"],
-             "sub": _("≈ %(m)s daqiqa · rejangizdagi birinchi mavzu", m=lesson["min"])},
-            {"title": _("Birinchi dars testini topshiring"), "url": lesson["test_url"] or lesson["url"],
-             "sub": _("≈ 3 daqiqa · 3 savol")}], done
+    return [{"title": _("Diagnostikadan o‘ting"), "url": pending["url"] if pending else url_for("user.diagnostic"),
+             "sub": _("≈ %(m)s daqiqa · bilgan mavzularingizni aniqlaymiz", m=minutes)}] + steps, 0 if pending else 1
 
 
 def _sample_home():
@@ -133,9 +138,51 @@ def _sample_home():
 
 @bp.get("/diagnostika")
 def diagnostic():
+    """Diagnostika taklifi. Yangi o'qituvchi shu yerdan boshlaydi: diagnostika yoki umumiy reja (roles.START_OPEN)."""
+    from flask_login import current_user
+
     from ..services import catalog
     lessons, minutes = catalog.diagnostic_estimate()
-    return render_template("user/diagnostic.html", lessons=lessons, minutes=minutes)
+    return render_template("user/diagnostic.html", lessons=lessons, minutes=minutes, first=current_user.starting,
+                           pending=_diag_pending())
+
+
+def _diag_pending():
+    """Diagnostika tanlangan, lekin hali yakunlanmagan: (boshlanganmi, urinish manzili)."""
+    from flask_login import current_user
+
+    from ..services import attempts as at
+    from ..services import test_builder as tb
+    if current_user.start_mode != "diag" or at.finished(current_user.id, "diagnostic", limit=1):
+        return None
+    from .test import attempt_url
+    a = next((x for x in tb.unfinished(current_user.id) if x.kind == "diagnostic"), None)
+    return {"started": a is not None, "url": attempt_url(a) if a else url_for("test.question", turi="diagnostika")}
+
+
+@bp.post("/boshlash")
+def start():
+    """Diagnostika (reja natijadan tuziladi) yoki umumiy reja. Diagnostikadan voz kechilsa, boshlangani bekor qilinadi."""
+    from flask import redirect
+    from flask_login import current_user
+
+    from ..extensions import db
+    from ..services import attempts as at
+    from ..services import test_builder as tb
+    choice = field("choice")
+    if choice not in ("diag", "plain"):
+        return respond(errors={"choice": _("Tanlang")}, template="user/diagnostic.html", lessons=0, minutes=0, first=True, pending=None)
+    if current_user.start_mode != "tested":                     # diagnostika natijasi bor bo'lsa, reja undan tuzilaveradi
+        current_user.start_mode = choice
+    if choice == "plain":
+        for a in tb.unfinished(current_user.id):
+            if a.kind == "diagnostic":
+                at.cancel(a)
+    db.session.commit()
+    to = url_for("test.question", turi="diagnostika") if choice == "diag" else url_for("user.home")
+    if choice == "plain":
+        return respond(redirect_to=to, message=_("Umumiy o‘quv reja bo‘yicha boshlaysiz. Diagnostikani keyinroq ham topshirish mumkin"))
+    return redirect(to) if not request.accept_mimetypes.best == "application/json" else respond(redirect_to=to)
 
 
 @bp.get("/diagnostika/natija")
@@ -211,6 +258,10 @@ def lesson_topic(topic_id):
 def plan():
     if _sample("oylik"):
         return render_template("user/plan.html", **_sample_plan())
+    pending = _diag_pending()
+    if pending:                                                   # reja diagnostika natijasidan tuziladi
+        return render_template("user/plan.html", plan=[], s=None, excluded=[], diag=pending, test_types=m.TEST_TYPES,
+                               mandatory=m.MANDATORY_TYPES, decide=m.lesson_decision, pass_min=m.PASS_MIN, solid_min=m.SOLID_MIN)
     p = _my_plan()
     return render_template("user/plan.html", plan=p.items, s=p.summary, excluded=p.excluded, test_types=m.TEST_TYPES,
                            mandatory=m.MANDATORY_TYPES, decide=m.lesson_decision, pass_min=m.PASS_MIN, solid_min=m.SOLID_MIN)
@@ -307,7 +358,7 @@ def tutor_solution(ref):
 @bp.get("/tutor")
 def tutor():
     from .test import is_dev
-    return render_template("user/tutor.html", topic=request.args.get("mavzu") or _current_topic_name(), sample=is_dev())
+    return render_template("user/tutor.html", topic=request.args.get("mavzu") or _current_topic_name(), sample=_sample())
 
 
 def _current_topic_name() -> str:
@@ -351,6 +402,7 @@ def _tests_ctx(**extra):
         i.setdefault("url", url_for("test.question", turi="mavzu", mavzu=i["topic_id"]) if i.get("topic_id") else None)
     sunday = weekly_open()
     return {"unfinished": unfinished, "test_types": m.TEST_TYPES, "info": m.TEST_TYPE_INFO, "sunday": sunday,
+            "can_optional": bool(tb._mastered(current_user.id, 1)),
             "next_sunday": day_month(today + timedelta(days=(6 - today.weekday()) % 7 or 7)), "mandatory": tb.MANDATORY,
             "schedule": schedule,
             "blocker": next((t for t in unfinished if t["type"] in tb.MANDATORY), None), **extra}
@@ -374,7 +426,7 @@ def test_cancel(key):
     error = None
     if a is None or a.user_id != current_user.id or a.status != "in_progress":
         error = _("Test topilmadi")
-    elif a.kind in tb.MANDATORY:
+    elif a.kind in tb.MANDATORY or a.kind == "diagnostic":
         error = _("Majburiy testni bekor qilib bo‘lmaydi — uni yakunlang")
     if error:
         return respond(errors={"key": error}, template="user/tests.html", **_tests_ctx())
@@ -468,8 +520,9 @@ def errors():
 
 @bp.get("/eslatmalar")
 def notes():
+    # Eslatmalar qurilmada (localStorage); namuna faqat /ekranlar uchun
     seed = [{"id": i + 1, "topic": t, "title": "", "text": text, "code": src or "", "when": when}
-            for i, (t, text, src, when) in enumerate(m.NOTES)]
+            for i, (t, text, src, when) in enumerate(m.NOTES)] if _sample() else []
     from ..services import catalog
     topics = list(dict.fromkeys([n["topic"] for n in seed] + [t["name"] for t in catalog.topic_titles()]))
     return render_template("user/notes.html", notes=seed, topics=topics, current_topic=_current_topic_name())
@@ -477,11 +530,15 @@ def notes():
 
 @bp.get("/muhokamalar")
 def discussions():
-    return render_template("user/discussions.html", items=m.DISCUSSIONS)
+    # Muhokamalar hali bazada emas: haqiqiy foydalanuvchiga bo'sh, namuna faqat /ekranlar uchun
+    return render_template("user/discussions.html", items=m.DISCUSSIONS if _sample() else [])
 
 
 @bp.get("/muhokama")
 def discussion():
+    if not _sample():
+        from flask import redirect
+        return redirect(url_for("user.discussions"))
     return render_template("user/discussion.html", msgs=m.DISCUSSION)
 
 
@@ -550,7 +607,14 @@ def objection_delete(oid):
 
 @bp.get("/sertifikatlar")
 def certificates():
-    return render_template("user/certificates.html", topics=m.CERT_TOPICS)
+    from flask_login import current_user
+    from sqlalchemy import select
+
+    from ..extensions import db
+    from ..models import Certificate
+    mine = list(db.session.scalars(select(Certificate).where(Certificate.user_id == current_user.id, Certificate.revoked_at.is_(None))
+                                   .order_by(Certificate.issued_at.desc())))
+    return render_template("user/certificates.html", topics=m.CERT_TOPICS, sample=_sample(), mine=mine)
 
 
 @bp.get("/sertifikat/INF-2026-000123")
@@ -617,15 +681,39 @@ def profile_password():
 
 @bp.post("/profil/hudud")
 def profile_region():
-    errors = validate({"region": (field("region"), lambda v: None if v in REGIONS else _("Viloyatni ro‘yxatdan tanlang"))})
+    region, district = field("region"), field("district")
+    errors = validate({"region": (region, lambda v: None if v in REGIONS else _("Viloyatni ro‘yxatdan tanlang")),
+                       "district": (district, lambda v: None if check_district(region, v) else _("Tumanni ro‘yxatdan tanlang"))})
     if not errors:
         from flask_login import current_user
 
         from ..extensions import db
-        current_user.region = field("region")
+        current_user.region, current_user.district = region, district or None
         db.session.commit()
     return respond(errors=errors, template=PROFILE_TPL, **account.context("user", "user", open="reg"),
                    redirect_to=url_for("user.profile"), message=_("Hudud saqlandi"))
+
+
+@bp.post("/profil/ochirish")
+def account_delete():
+    """O'qituvchi akkauntini o'zi butunlay o'chiradi (parol bilan). Sertifikatlar qoladi (user_id NULL)."""
+    from flask import make_response, session
+    from flask_login import current_user, logout_user
+
+    from ..services import admin_users as au
+    errors = validate({
+        "pw": (request.form.get("confirm", ""), lambda v: account.check_current_password(v) if current_user.password_hash else None),
+        "sure": (field("sure"), lambda v: None if v == "1" else _("Tasdiqlang: barcha ma’lumotlar o‘chiriladi")),
+    })
+    if errors:
+        return respond(errors=errors, template=PROFILE_TPL, **account.context("user", "user", open="delete"))
+    user = current_user._get_current_object()
+    au.delete_account(user, user.id)
+    session.clear()
+    logout_user()
+    resp = make_response(respond(redirect_to=url_for("auth.guest"), message=_("Akkauntingiz va ma’lumotlaringiz o‘chirildi")))
+    resp.headers["Clear-Site-Data"] = '"cache", "storage"'        # qurilmadagi eslatmalar, oflayn paketlar, tutor suhbati
+    return resp
 
 
 @bp.post("/etiroz")

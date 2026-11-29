@@ -306,6 +306,31 @@ to'xtasa boshqasi 30 soniyada davom ettiradi. Yuklama oshsa, kod o'zgarmasdan `p
 Savol zaxirasi o'lchandi: 10 000 o'qituvchi × 303 kichik mavzu (6900 savol) — 1,5 s. Shabloni bor kichik mavzu kirmaydi: unga savol
 so'ralganda 8 ms da tuziladi, oldindan tayyorlash faqat joy egallardi. Navbat tezligi: kamida 36 vazifa/s (testlar bilan parallel o'lchandi).
 
+## 10. Telegram bot (11-bosqich, 2026-11-26)
+
+- Raqam tasdiqlash: saytda raqam → botni havola bilan ochish (`/start <so'rov>`) → «Raqamni ulashish». Faqat o'z kontakti qabul qilinadi
+  (forward qilingan begona kontakt emas). Raqam mos kelsa bot 6 xonali kod yuboradi; raqamga Telegram avval ulangan bo'lsa — darhol.
+- Kod bazada saqlanmaydi: `code_requests` da faqat HMAC, telefon ham HMAC; tasdiqlangach yoki bir kundan keyin qator o'chadi. Kod 15 daqiqa.
+- Ro'yxatdan o'tishda Telegram boshqa raqamga ulangan bo'lsa, bot «shu raqam bilan davom etish»ni taklif qiladi.
+- Ekspert raqamini ulashsa, taklif havolasi o'zi keladi. Sayt bildirishnomalari Telegram'ga ham boradi; `/stop` — o'chirish.
+- Xabarlar fon navbati (tez yo'lak) orqali: Telegram cheklasa (429) kutib qayta yuboriladi, bot bloklansa bog'lanish uziladi.
+- Webhook `X-Telegram-Bot-Api-Secret-Token` bilan; token xato matniga tushmaydi. Ishlab chiqishda ochiq manzil kerak emas: `flask telegram-tinglash`.
+
+## 11. Yangi o'qituvchi: diagnostika tanlovi (Tuzatish 26.11, 26.11.1)
+
+**Qaror (2026-11-26):** ro'yxatdan o'tgach diagnostika taklif qilinadi; qabul qilinsa reja uning natijasidan tuziladi, rad etilsa — fan
+bo'yicha umumiy reja. Diagnostika yakunlanmaguncha yoki rad etilmaguncha faqat bosh sahifa (taklif) va profil ochiq, qolgan bo'limlar
+menyuda yopiq ko'rinadi (`users.start_mode`: NULL → `diag` → `tested`, yoki `plain`). Ixtiyoriy testlar (attestatsiya, haftalik,
+ixtiyoriy, xatolar) kamida bitta mavzu o'zlashtirilgach ochiladi va faqat o'zlashtirilgan mavzulardan tuziladi. AI tutor, eslatmalar,
+muhokamalar va sertifikatlarda haqiqiy foydalanuvchiga namuna ko'rsatilmaydi. Hududlar: 14 ta viloyat, 206 ta tuman va shahar
+(`app/regions.py`). O'qituvchi akkauntini o'zi o'chira oladi (parol bilan): hammasi o'chadi, sertifikatlar qoladi.
+
+Tuzatish 26.11.2–26.11.3: test pleyerida savollar paneli (javob berilgan — yashil, «Bilmayman» — sariq), «Bilmayman» (0 ball),
+hamma savol belgilanmaguncha yakunlanmaydi (vaqt tugasa — yakunlanadi), «Testni to'xtatish / Davom ettirish» taymer bilan; diagnostika
+to'xtatilsa «Testlar» bo'limidan davom ettiriladi. Kunlik test ham birinchi mavzu o'zlashtirilgach ochiladi. Akkauntni o'chirishda
+parol menejeri parolni taklif qilmaydi. Sahifa almashish animatsiyasi bosishlarni ushlab qolmaydi (ilgari yangi sahifa ochilgan
+zahoti bosilgan tugma ishlamasdi).
+
 ## Manbalar
 
 - Gemini: [hududlar](https://ai.google.dev/gemini-api/docs/available-regions), [narxlar](https://ai.google.dev/gemini-api/docs/pricing),

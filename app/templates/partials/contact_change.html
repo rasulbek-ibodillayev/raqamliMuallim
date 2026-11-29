@@ -1,6 +1,6 @@
 {# Profil → Telefon va email. Almashtirish ikki qadamda: yangi qiymat → shu raqamga (Telegram bot) yoki emailga
    kelgan kod. Kod tasdiqlanmaguncha eski aloqa amalda qoladi. Server: <acct_bp>.contact_code, <acct_bp>.contact_confirm (app/views/account.py). #}
-<div class="bt" x-data="{ method: '{{ cc_method or 'phone' }}', step: {{ 2 if cc_pending else 1 }}, target: {{ (cc_target or '')|tojson|forceescape }} }">
+<div class="bt" x-data="{ method: '{{ cc_method or 'phone' }}', step: {{ 2 if cc_pending else 1 }}, target: {{ (cc_target or '')|tojson|forceescape }}, bot: {{ (cc_bot or '')|tojson|forceescape }} }">
   <button class="row-btn list-item" type="button" @click="open = open === 'contact' ? '' : 'contact'" :aria-expanded="open === 'contact'">
     <span class="list-ico">{{ icon("phone") }}</span><span class="grow"><span class="d-block">{{ _("Telefon va email") }}</span><span class="sub num">{{ acct.phone }} · {{ acct.email }}</span></span>
     <svg class="ico ico-sm chev" :style="open === 'contact' && 'transform:rotate(90deg)'"><use href="#i-chevron-right"/></svg>
@@ -8,7 +8,7 @@
   <div class="pt-4 card-pad stack" x-show="open === 'contact'" {{ '' if open == 'contact' else 'x-cloak' }}>
     <!-- 1-qadam: nimani almashtiramiz va yangi qiymat -->
     <form class="stack" action="{{ url_for(acct_bp ~ '.contact_code') }}" method="post" novalidate x-show="step === 1" {{ 'x-cloak' if cc_pending }}
-          x-data="rmForm(rmPwGate('{{ url_for(acct_bp ~ '.password_check') }}'), function (j, f) { target = j.data.target; step = 2; f.reset(); this.pwOk = false; rmToast(j.message); return false; })" x-init="initForm()"
+          x-data="rmForm(rmPwGate('{{ url_for(acct_bp ~ '.password_check') }}'), function (j, f) { target = j.data.target; bot = j.data.bot || ''; step = 2; f.reset(); this.pwOk = false; rmToast(j.message); return false; })" x-init="initForm()"
           data-errors="{{ (errors if open == 'contact' and not cc_pending else {})|tojson|forceescape }}" @submit.prevent="submit($event)">
       {% include "partials/form_open.html" %}
       <div class="seg u-w-100p" role="radiogroup" aria-label="{{ _('Nimani almashtirasiz?') }}">
@@ -53,11 +53,12 @@
           data-errors="{{ (errors if open == 'contact' and cc_pending else {})|tojson|forceescape }}" @submit.prevent="submit($event)">
       {% include "partials/form_open.html" %}
       <p class="small">{{ _("Kod yuborildi:") }} <b class="num" x-text="target">{{ cc_target or "" }}</b>. {{ _("Kod tasdiqlanmaguncha eski ma’lumot amalda qoladi.") }}</p>
+      <a class="btn btn-telegram btn-block" :href="bot" href="{{ cc_bot or '#' }}" target="_blank" rel="noopener" x-show="bot" {{ '' if cc_bot else 'x-cloak' }}>{{ icon("telegram") }}{{ _("Telegram botni ochish va raqamni ulashish") }}</a>
       <div class="field">
         <label class="label" for="cc-otp1">{{ _("Tasdiqlash kodi") }}</label>
         <div class="otp" role="group" aria-label="{{ _('6 xonali kod') }}" aria-describedby="otp-err" :class="err('otp') && 'invalid'" @input="clear('otp')">{% for i in range(6) %}<input id="cc-otp{{ loop.index }}" name="otp" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="{{ 'one-time-code' if loop.first }}" aria-label="{{ loop.index }}-raqam">{% endfor %}</div>
         {{ field_error("otp", errors if open == 'contact' and cc_pending else {}) }}
-        {% if is_dev %}<span class="hint">{{ _("Namunada kod: 123456") }}</span>{% endif %}
+        {% if is_dev and not (tg_on and cc_method == "phone") %}<span class="hint">{{ _("Namunada kod: 123456") }}</span>{% endif %}
       </div>
       <div class="row between wrap">
         <button class="link btn-reset" type="button" @click="step = 1">{{ _("Boshqa qiymat kiritish") }}</button>

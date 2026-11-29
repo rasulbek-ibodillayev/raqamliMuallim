@@ -159,8 +159,11 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
 
     last_daily = by_kind["daily"][-1] if by_kind["daily"] else None
     daily_done = last_daily is not None and last_daily.finished_at.astimezone(TASHKENT).date() == today
-    p.daily = test("daily", _("Kunlik test"), "done" if daily_done else due_state("daily"), min=conf.get("daily_n"),
-                   note=_("Ko‘p xato qilayotgan mavzulardan"), **(last("daily") if daily_done else {}))
+    # Kunlik test o'zlashtirilgan mavzulardan: birinchi mavzu o'zlashtirilmaguncha qulf
+    daily_state = "done" if daily_done else (due_state("daily") if any_mastered or "daily" in open_kinds else "locked")
+    p.daily = test("daily", _("Kunlik test"), daily_state, min=conf.get("daily_n"),
+                   note=_("Ko‘p xato qilayotgan mavzulardan") if daily_state != "locked" else _("Birinchi mavzu o‘zlashtirilgach ochiladi"),
+                   **(last("daily") if daily_done else {}))
 
     weekly = None
     last_weekly = by_kind["weekly"][-1] if by_kind["weekly"] else None
@@ -330,7 +333,7 @@ def today_items(p: Plan) -> list[dict]:
         if len(left) <= 4:
             out.append({"title": _("Mavzu testi"), "sub": _("Majburiy · %(n)s savol", n=2 * len(t["lessons"])),
                         "min": 2 * len(t["lessons"]), "done": False, "icon": "clipboard", "topic_test": t})
-    if p.daily and p.topics:
+    if p.daily and p.topics and p.daily["state"] != "locked":
         out.append({"title": p.daily["name"], "sub": _("Majburiy · ko‘p xato qilayotgan mavzulardan"), "min": p.daily["min"],
                     "done": p.daily["state"] == "done", "icon": "zap", "test": "daily", "rid": p.daily.get("rid")})
     return out
@@ -341,7 +344,8 @@ def schedule(p: Plan) -> list[dict]:
     out = []
     if p.daily and p.topics:
         d = p.daily
-        out.append({**d, "note": _("Bugungisi topshirildi · ertaga yangisi") if d["state"] == "done" else _("Bugun ochiq")})
+        note = {"done": _("Bugungisi topshirildi · ertaga yangisi"), "locked": d["note"]}.get(d["state"], _("Bugun ochiq"))
+        out.append({**d, "note": note})
     if p.current:
         t = p.current
         ready = t["state"] == "current" and all(x["ok"] for x in t["lessons"])

@@ -24,6 +24,11 @@ def record(a: TestAttempt, snaps: dict) -> None:
     """snaps — {tartib: (nusxa, kichik mavzu, mavzu)}. Commit qilmaydi."""
     _errors(a, snaps)
     _stats(a)
+    if a.kind == "diagnostic":                           # reja endi diagnostika natijasidan tuziladi (bo'limlar ochiladi)
+        from ..models import User
+        user = db.session.get(User, a.user_id)
+        if user is not None and user.start_mode in (None, "diag"):
+            user.start_mode = "tested"
     if a.kind == "lesson" and a.topic_id:
         _lesson(a)
     elif a.kind == "topic" and a.topic_id:

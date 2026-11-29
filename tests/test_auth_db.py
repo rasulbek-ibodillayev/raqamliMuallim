@@ -151,3 +151,23 @@ def test_dev_tools_hidden_in_production():
     assert c.get("/_rol/admin").status_code == 404
     assert c.get("/kirish/google").status_code == 302
     assert c.get("/app/").status_code == 302
+
+
+@pytest.mark.parametrize("region, district, ok", [("Namangan viloyati", "Chust tumani", True), ("Namangan viloyati", "", True),
+                                                  ("Namangan viloyati", "Chilonzor tumani", False), ("", "Chust tumani", False),
+                                                  ("Namangan viloyati", "Yo‘q tumani", False)])
+def test_district_must_belong_to_region(app, guest, region, district, ok):
+    guest.post("/royxat/email/kod", data={"email": "t@maktab.uz"}, headers=JSON)
+    guest.post("/royxat/email", data={"email": "t@maktab.uz", "otp": list("123456")}, headers=JSON)
+    r = guest.post("/royxat/malumotlar", headers=JSON, data={"fn": "Ali", "ln": "Valiyev", "pw": "parol1234", "pw2": "parol1234",
+                                                             "secret": "olma daraxti", "consent": "1", "region": region, "district": district})
+    assert bool(r.json["ok"]) is ok and (ok or "district" in r.json["errors"])
+    if ok:
+        assert (_user(app, "t@maktab.uz").district or "") == district
+
+
+def test_profile_saves_district(app, client):
+    assert client.post("/app/profil/hudud", data={"region": "Namangan viloyati", "district": "Chilonzor tumani"}, headers=JSON).status_code == 422
+    assert client.post("/app/profil/hudud", data={"region": "Namangan viloyati", "district": "Chust tumani"}, headers=JSON).json["ok"]
+    assert "Namangan viloyati · Chust tumani" in client.get("/app/profil").text
+    assert client.post("/app/profil/hudud", data={"region": "Namangan viloyati", "district": "x"}).status_code == 422   # JS'siz

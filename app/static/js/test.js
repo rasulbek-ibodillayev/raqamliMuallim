@@ -2,10 +2,13 @@
 
 /* Test pleyeri: hamma savol sahifada ([data-q] bo'limlari), bittadan ko'rsatiladi. Javob avtomatik saqlanadi (RMPlayer),
    taymer tugash vaqtidan hisoblanadi; chiqib ketilsa to'xtaydi, qaytilganda davom etadi, tugasa test o'zi yakunlanadi.
-   cfg: { id, uuid, kind, stage, questions: [{ pos, mode }], answers ({pos: {v, at}} — serverdagi), duration, sample, nextUrl, offline } */
+   Savollar paneli: javob berilgan va «Bilmayman» belgilangan savollar boshqa rangda; hamma savol belgilanmaguncha yakunlanmaydi
+   (vaqt tugasa — baribir yakunlanadi). «Testni to'xtatish» vaqtni to'xtatadi, savollar yopiladi.
+   cfg: { id, uuid, kind, stage, questions: [{ pos, mode }], answers ({pos: {v, at, dk}} — serverdagi), duration, sample, nextUrl, offline } */
 window.rmTestPlayer = function (cfg) {
   return {
     cfg: cfg, s: null, cur: 0, st: "idle", pending: 0, online: navigator.onLine, left: null, shownAt: Date.now(), finishing: false,
+    marks: {}, paused: false, missing: 0,
     init: function () {
       var self = this;
       if (cfg.offline) RMPlayer.setForceOffline(true);
@@ -18,30 +21,60 @@ window.rmTestPlayer = function (cfg) {
           if (a) RMPlayer.writeForm(self.section(i), q.mode, a.v);
         });
         window.dispatchEvent(new CustomEvent("rm-q-restored"));
+        self.mark();
         if (s.finished) { self.finish(); return; }        // avval yakunlangan, lekin hali yuborilmagan
         s.resume();
         self.cur = Math.min(s.pos || 0, cfg.questions.length - 1);
         self.left = s.remaining();
         setInterval(function () {
           self.left = s.remaining();
-          if (self.left === 0 && !self.finishing && !s.finished) self.finish();
+          if (self.left === 0 && !self.paused && !self.finishing && !s.finished) self.finish();     // vaqt tugadi
         }, 1000);
       });
       document.addEventListener("click", function (e) {
         if (e.target.closest("[data-safe-leave]") && self.s && !self.s.finished) self.s.pause();
       });
       window.addEventListener("rm-q-retry", function () { self.finish(); });
+      window.addEventListener("rm-q-pause", function () { self.togglePause(); });
       window.addEventListener("online", function () { if (self.s && self.s.finished) self.finish(); });
     },
     section: function (i) { return this.$root.querySelector('[data-q="' + i + '"]'); },
+    /* Savollar paneli holati: {tartib: "ans" | "dk"} */
+    mark: function () {
+      var m = {}, a = this.s ? this.s.answers : {};
+      cfg.questions.forEach(function (q, i) { var x = a[q.pos]; if (x) m[i] = x.dk ? "dk" : "ans"; });
+      this.marks = m;
+      this.missing = cfg.questions.length - Object.keys(m).length;
+    },
     save: function () {
-      if (!this.s || this.s.finished) return;
+      if (!this.s || this.s.finished || this.paused) return;
       var q = cfg.questions[this.cur], v = RMPlayer.readForm(this.section(this.cur), q.mode), old = this.s.answers[q.pos];
-      if (JSON.stringify(old ? old.v : null) === JSON.stringify(v === "" || (Array.isArray(v) && !v.length) ? null : v)) return;
-      return this.s.answer(q.pos, v, Date.now() - this.shownAt);
+      var empty = v === null || v === "" || (Array.isArray(v) && !v.length);
+      if (empty && old && old.dk) return;                    // «Bilmayman» belgilangan, forma bo'sh — o'zgarmaydi
+      if (JSON.stringify(old ? old.v : null) === JSON.stringify(empty ? null : v) && !(old && old.dk)) return;
+      var self = this;
+      return Promise.resolve(this.s.answer(q.pos, v, Date.now() - this.shownAt)).then(function () { self.mark(); });
+    },
+    /* «Bilmayman»: tanlov tozalanadi, savol belgilanadi (0 ball); keyin javob berilsa — o'sha javob qoladi */
+    dontKnow: function () {
+      if (!this.s || this.s.finished || this.paused) return;
+      var sec = this.section(this.cur), self = this, q = cfg.questions[this.cur];
+      sec.querySelectorAll("input[type=radio], input[type=checkbox]").forEach(function (i) { i.checked = false; });
+      sec.querySelectorAll("select").forEach(function (x) { x.value = ""; x.dispatchEvent(new Event("change", { bubbles: false })); });
+      sec.querySelectorAll("input[data-answer]").forEach(function (x) { x.value = ""; x.dispatchEvent(new Event("input")); });
+      Promise.resolve(this.s.answer(q.pos, null, Date.now() - this.shownAt, true)).then(function () {
+        self.mark();
+        if (self.cur < cfg.questions.length - 1) self.go(self.cur + 1);
+      });
+    },
+    togglePause: function () {
+      if (!this.s || this.s.finished || this.finishing) return;
+      var self = this;
+      if (this.paused) { this.s.resume().then(function () { self.paused = false; self.shownAt = Date.now(); self.left = self.s.remaining(); }); }
+      else { this.save(); this.s.pause().then(function () { self.paused = true; }); }
     },
     go: function (i) {
-      if (i < 0 || i >= cfg.questions.length) return;
+      if (i < 0 || i >= cfg.questions.length || this.paused) return;
       this.save();
       this.cur = i; this.shownAt = Date.now();
       if (this.s) this.s.setPos(i);
@@ -50,10 +83,17 @@ window.rmTestPlayer = function (cfg) {
     next: function () {
       if (this.cur < cfg.questions.length - 1) { this.go(this.cur + 1); return; }
       var saving = this.save(), s = this.s, self = this;
-      if (!s || this.finishing) return;
-      var empty = cfg.questions.filter(function (q) { return !s.answers[q.pos]; }).length;
-      if (empty && !confirm(rmT("unanswered", { n: empty }))) return;
-      Promise.resolve(saving).then(function () { self.finish(); });
+      if (!s || this.finishing || this.paused) return;
+      Promise.resolve(saving).then(function () {
+        self.mark();
+        var first = cfg.questions.findIndex(function (q) { return !s.answers[q.pos]; });
+        if (first !== -1) {                                // hamma savol belgilanmaguncha yakunlanmaydi
+          rmToast(rmT("markAll", { n: self.missing }));
+          self.go(first);
+          return;
+        }
+        self.finish();
+      });
     },
     finish: function () {
       var self = this;
