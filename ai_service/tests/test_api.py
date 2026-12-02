@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from ai_service import client
+from ai_service import client, config
 from ai_service.tests.conftest import API_KEY, _connect
 
 H = {"X-Api-Key": API_KEY}
@@ -15,10 +15,10 @@ def test_kalitsiz_kirish_yoq(api):
 
 def test_holat(api, conn):
     data = api.get("/v1/holat", headers=H).get_json()
-    assert data["embedding_model"] == "gemini-embedding-2"
+    assert data["embedding_model"] == config.EMBED_MODEL
     states = {t["id"]: t["state"] for t in data["targets"]}
     assert states["gemini-flash-lite"] == "ok" and states["mistral-small"] == "no_key"
-    assert data["profiles"]["vision"]["ready"] == ["gemini-flash-lite", "gemma"]
+    assert data["profiles"]["vision"]["ready"] == ["gemini-flash-lite", "gemma", "groq-qwen"]
     assert data["today"]["calls"] == 0
 
 
@@ -68,5 +68,6 @@ def test_band_va_limit_javoblari(api, conn, fake):
 def test_hech_kim_javob_bermasa(api, conn, fake):
     fake.on("gemini-3.5-flash-lite", client.ProviderError("bad", "x", 400))
     fake.on("gemma-4-31b-it", client.ProviderError("bad", "x", 400))
+    fake.on("qwen/qwen3.8-27b", client.ProviderError("bad", "x", 400))
     r = api.post("/v1/chat", headers=H, json={"profile": "vision", "messages": MSG})
     assert r.status_code == 502 and r.get_json()["error"] == "unavailable"

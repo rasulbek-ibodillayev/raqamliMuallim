@@ -14,7 +14,8 @@ API_KEY = "k" * 40
 ENV = {"AI_API_KEY": API_KEY, "AI_DATABASE_URL": TEST_DB, "AI_QUEUE_WAIT": "0",
        "GEMINI_API_KEY": "g-key", "GROQ_API_KEY": "q-key"}
 _real_connect = db.connect          # api fiksturasi db.connect ni almashtiradi
-TABLES = "ai_cache, ai_usage, provider_state, provider_counters, rag_chunks, rag_sources"
+TABLES = ("ai_cache, ai_usage, provider_state, provider_counters, rag_chunks, rag_sources, rag_pages, spec_topics, "
+          "src_questions, src_question_occurrences")
 
 
 def _connect():

@@ -21,6 +21,7 @@ log = logging.getLogger("ai_service.router")
 
 BASE_COOLDOWN = 60
 MAX_COOLDOWN = 3600
+MAX_TRANSIENT_COOLDOWN = 600       # 503/timeout tez tiklanadi: 429 dagidek bir soat kutilmaydi
 
 
 class UserLimit(Exception):
@@ -111,13 +112,13 @@ class _Full(Exception):
     pass
 
 
-def _cooldown(conn, name: str, retry_after: float | None, error: str) -> None:
+def _cooldown(conn, name: str, retry_after: float | None, error: str, max_s: float = MAX_COOLDOWN) -> None:
     conn.execute(
         "INSERT INTO provider_state AS s (name, cooldown_until, fails, last_error, updated_at) "
         "VALUES (%(n)s, now() + make_interval(secs => COALESCE(%(ra)s, %(base)s)), 1, %(e)s, now()) "
         "ON CONFLICT (name) DO UPDATE SET fails = s.fails + 1, last_error = %(e)s, updated_at = now(), "
         "cooldown_until = now() + make_interval(secs => COALESCE(%(ra)s, LEAST(%(max)s, %(base)s * power(2, LEAST(s.fails, 6)))))",
-        {"n": name, "ra": retry_after, "base": BASE_COOLDOWN, "max": MAX_COOLDOWN, "e": error[:200]})
+        {"n": name, "ra": retry_after, "base": BASE_COOLDOWN, "max": max_s, "e": error[:200]})
 
 
 def _disable(conn, provider: str, fingerprint: str, error: str) -> None:
@@ -216,13 +217,14 @@ def complete(conn, cfg: Config, req: Request, *, sleep=time.sleep, clock=time.mo
             try:
                 result = client.chat(provider.base_url, provider.api_key, target.model, req.messages,
                                      max_tokens=req.max_tokens, temperature=req.temperature, json_mode=req.json_mode,
-                                     timeout=cfg.request_timeout)
+                                     timeout=cfg.request_timeout, extra=target.extra)
             except client.ProviderError as e:
                 latency = int((clock() - started) * 1000)
                 _usage(conn, req, target, ok=False, error=e.kind, latency_ms=latency)
                 log.warning("AI %s: %s %s %s", target.id, e.kind, e.status or "", str(e)[:120])
                 if e.kind in ("rate", "transient"):
-                    _cooldown(conn, target.id, e.retry_after, f"{e.kind} {e.status or ''} {e}")
+                    _cooldown(conn, target.id, e.retry_after, f"{e.kind} {e.status or ''} {e}",
+                              MAX_COOLDOWN if e.kind == "rate" else MAX_TRANSIENT_COOLDOWN)
                     waiting.append(e.retry_after if e.retry_after is not None else BASE_COOLDOWN)
                 elif e.kind == "auth":
                     _disable(conn, target.provider, provider.key_fingerprint, f"{e.status} {e}")

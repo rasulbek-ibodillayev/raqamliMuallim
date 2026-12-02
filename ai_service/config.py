@@ -6,8 +6,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-EMBED_MODEL = "gemini-embedding-2"     # qat'iy: almashtirilsa indeks qayta quriladi (13b)
-EMBED_DIM = 768
+# Embedding — bitta qat'iy model, zaxiraga almashtirilmaydi. Almashtirilsa: SQL migratsiya (HALFVEC o'lchami)
+# va hamma vektorlar qayta hisoblanadi
+# 2026-12-02: Cloudflare bge-m3 (Gemini bepul limiti kuniga 1000 matn, indeksi bitta bo'lakka yopishgan; sql/004)
+EMBED_PROVIDER = "cloudflare"
+EMBED_MODEL = "@cf/baai/bge-m3"
+EMBED_DIM = 1024
 
 
 def load_env(path: Path = HERE / ".env") -> None:
@@ -33,6 +37,7 @@ class Target:
     price_in: float = 0.0              # $ / 1 mln token
     price_out: float = 0.0
     vision: bool = False
+    extra: dict | None = field(default=None, hash=False, compare=False)  # so'rov tanasiga qo'shimcha (masalan reasoning o'chirish)
 
 
 @dataclass(frozen=True)

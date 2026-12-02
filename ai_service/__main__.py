@@ -5,6 +5,8 @@
     python -m ai_service tekshir         # kalitlar va providers.json dagi model nomlari provayderda bormi
     python -m ai_service tozalash        # muddati o'tgan kesh, eski hisoblagichlar (kuniga bir marta)
     python -m ai_service kalit           # AI_API_KEY uchun yangi tasodifiy kalit
+    python -m ai_service spetsifikatsiya <pdf> <versiya>   # katalog qoralamasi → ai_service/spetsifikatsiya/<versiya>.json
+    python -m ai_service indeks [papka ...] [--fayl NOM]   # manbalarni indekslash (fonda, uzilsa davom etadi)
 """
 import secrets
 import sys
@@ -32,6 +34,16 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd == "tekshir":
         return _check(cfg)
+    if cmd == "spetsifikatsiya":
+        from pathlib import Path
+        from .ingest import spec
+        with db.connect(cfg.database_url) as conn:
+            db.migrate(conn)
+            print(spec.draft(conn, cfg, Path(argv[1]), argv[2]))
+        return 0
+    if cmd == "indeks":
+        from .ingest import pipeline
+        return pipeline.main(cfg, argv[1:])
     if cmd == "ishga":
         from .api import create_app
         with db.connect(cfg.database_url) as conn:

@@ -4,7 +4,7 @@ import logging
 
 from flask import Flask, g, jsonify, request
 
-from . import db, router
+from . import db, router, search
 from .config import EMBED_MODEL, Config
 
 ROLES = {"system", "user", "assistant"}
@@ -87,6 +87,19 @@ def create_app(cfg: Config) -> Flask:
                         "embedding_model": EMBED_MODEL, "allow_paid": cfg.allow_paid,
                         "user_daily_limit": cfg.user_daily_limit, "profiles": profiles, "targets": targets,
                         "today": usage})
+
+    @app.post("/v1/qidiruv")
+    def qidiruv():
+        body = request.get_json(silent=True)
+        query = body.get("sorov") if isinstance(body, dict) else None
+        if not isinstance(query, str) or not 2 <= len(query.strip()) <= 2000:
+            return _error(400, "bad_query")
+        try:
+            limit = min(20, max(1, int(body.get("limit", 8))))
+        except (TypeError, ValueError):
+            return _error(400, "bad_params")
+        topic = str(body["mavzu"])[:10] if body.get("mavzu") else None
+        return jsonify(search.search(conn(), cfg, query, limit=limit, topic=topic))
 
     @app.post("/v1/chat")
     def chat():

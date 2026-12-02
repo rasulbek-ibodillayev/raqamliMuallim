@@ -97,3 +97,11 @@ def test_migratsiya_takrorlanmaydi():
 ])
 def test_shaxsiy_malumot_tozalanadi(text, expected):
     assert privacy.scrub(text) == expected
+
+
+def test_qoshimcha_parametr_va_rad_etish_sababi(sent):
+    box = sent({"choices": [{"message": {"content": None}, "finish_reason": "content_filter: RECITATION"}]})
+    with pytest.raises(client.ProviderError) as e:
+        client.chat("https://x", "K", "m", [], extra={"reasoning": {"enabled": False}})
+    assert box["body"]["reasoning"] == {"enabled": False}
+    assert e.value.kind == "invalid" and "RECITATION" in str(e.value)

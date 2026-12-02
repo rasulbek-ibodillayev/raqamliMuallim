@@ -60,18 +60,19 @@ def _request(method: str, url: str, api_key: str, body: dict | None, timeout: fl
 
 
 def chat(base_url: str, api_key: str, model: str, messages: list[dict], *, max_tokens: int = 1024,
-         temperature: float = 0.3, json_mode: bool = False, timeout: float = 60.0) -> Completion:
-    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
+         temperature: float = 0.3, json_mode: bool = False, timeout: float = 60.0,
+         extra: dict | None = None) -> Completion:
+    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
+            **(extra or {})}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
     data = _request("POST", base_url.rstrip("/") + "/chat/completions", api_key, body, timeout)
-    try:
-        choice = data["choices"][0]
-        text = choice["message"]["content"]
-    except (KeyError, IndexError, TypeError):
-        raise ProviderError("invalid", "choices[0].message.content yo'q") from None
+    choices = data.get("choices") if isinstance(data, dict) else None
+    choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+    text = (choice.get("message") or {}).get("content")
     if not isinstance(text, str) or not text.strip():
-        raise ProviderError("invalid", "bo'sh javob")
+        # Masalan Gemini «content_filter: RECITATION» — darslik matnini so'zma-so'z qaytarishni rad etadi
+        raise ProviderError("invalid", f"bo'sh javob ({choice.get('finish_reason') or 'sababsiz'})")
     usage = data.get("usage") or {}
     return Completion(text, int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0),
                       choice.get("finish_reason"))
@@ -82,3 +83,18 @@ def list_models(base_url: str, api_key: str, timeout: float = 20.0) -> set[str]:
     items = data.get("data") or data.get("result") or []
     # Gemini ba'zan "models/gemini-..." ko'rinishida qaytaradi
     return {str(m.get("id") or m.get("name", "")).removeprefix("models/") for m in items if isinstance(m, dict)}
+
+
+def embed(base_url: str, api_key: str, model: str, inputs: list[str], *, dimensions: int, timeout: float = 60.0,
+          send_dimensions: bool = True) -> list[list[float]]:
+    """send_dimensions=False — model o'lchamini o'zi belgilaydi (o'lcham baribir tekshiriladi)."""
+    body = {"model": model, "input": inputs} | ({"dimensions": dimensions} if send_dimensions else {})
+    data = _request("POST", base_url.rstrip("/") + "/embeddings", api_key, body, timeout)
+    try:
+        items = sorted(data["data"], key=lambda d: d.get("index", 0))
+        vectors = [d["embedding"] for d in items]
+    except (KeyError, TypeError):
+        raise ProviderError("invalid", "data[].embedding yo'q") from None
+    if len(vectors) != len(inputs) or any(len(v) != dimensions for v in vectors):
+        raise ProviderError("invalid", "embedding soni yoki o'lchami mos emas")
+    return vectors

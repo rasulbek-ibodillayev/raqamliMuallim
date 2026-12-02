@@ -92,7 +92,7 @@ def test_daqiqalik_limit_toldi_keyingi_bogin(conn, cfg, fake):
 
 def test_hamma_band_bolsa_busy(conn, cfg, fake):
     now = datetime.now(timezone.utc)
-    for t in ("gemini-flash-lite", "gemma"):
+    for t in ("gemini-flash-lite", "gemma", "groq-qwen"):
         conn.execute("INSERT INTO provider_counters VALUES (%s, 'd', %s, 100000)",
                      (t, now.replace(hour=0, minute=0, second=0, microsecond=0)))
     with pytest.raises(router.Busy) as e:
@@ -125,7 +125,8 @@ def test_kunlik_joy_toldi_daqiqalik_ham_olinmaydi(conn, cfg):
 
 def test_kalitsiz_va_pullik_bogin_otkaziladi(conn, fake):
     cfg = config.load({**ENV, "GEMINI_API_KEY": ""})
-    cfg.targets["groq-gpt-oss"] = dataclasses.replace(cfg.targets["groq-gpt-oss"], paid=True)
+    for t in ("groq-gpt-oss", "groq-qwen"):
+        cfg.targets[t] = dataclasses.replace(cfg.targets[t], paid=True)
     with pytest.raises(router.Unavailable):
         ask(conn, cfg)
     assert fake.calls == []
