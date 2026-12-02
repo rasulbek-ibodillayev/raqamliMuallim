@@ -38,9 +38,9 @@
     <div class="row between wrap"><h2 id="rec-title" class="eyebrow">{{ _("Qayta o‘zlashtirish tavsiya etilgan darslar") }}</h2>
       <span class="xs muted">{{ _("Natija 90%% dan past") }}</span></div>
     {% if recommended %}
-    <div class="card list">
+    <div class="card-list">
       {% for r in recommended %}
-      <div class="list-item rec-item">
+      <div class="card list-item rec-item">
         <div class="grow stack stack-sm">
           <div class="row between"><span class="strong">{{ r.lesson }}</span><span class="small num t-yellow nowrap">{{ r.pct }}%</span></div>
           <div class="progress thin progress-yellow"><span style="--v: {{ r.pct }}%"></span></div>
@@ -64,15 +64,16 @@
       <h2 class="eyebrow">{{ _("Xato qilingan savollar") }} · {{ total }}</h2>
       <div class="seg"><button type="button" :class="f === 'all' && 'active'" @click="f = 'all'">{{ _("Hammasi") }}</button><button type="button" :class="f === 'rep' && 'active'" @click="f = 'rep'">{{ _("Qayta xato") }}</button></div>
     </div>
-    <div class="card list">
+    {# Har xato — alohida karta #}
+    <div class="card-list">
       {% for e in items %}
-      <a class="list-item" href="{{ url_for('user.result_detail', rid=e.rid) if e.rid else url_for('user.results') }}" {% if not e.rep %}x-show="f === 'all'"{% endif %}>
-        <span class="t-red">{{ icon("x-circle") }}</span>
+      <a class="card list-item" href="{{ e.url }}" title="{{ _('Shu savol tegishli darsni ochish') }}" {% if not e.rep %}x-show="f === 'all'"{% endif %}>
+        <span class="list-ico tile-red">{{ icon("x-circle", "ico-sm") }}</span>
         <div class="grow"><div class="truncate">{{ e.q }}</div><div class="sub">{{ e.section }} · <span class="{{ 't-red' if e.rep }}">{{ _("%(n)s marta xato", n=e.wrong) if e.rep else e.when }}</span></div></div>
         {{ icon("chevron-right", "ico-sm chev") }}
       </a>
       {% else %}
-      <div class="card-pad small muted">{{ _("Tuzatilmagan xato yo‘q.") }}</div>
+      <div class="card card-pad small muted">{{ _("Tuzatilmagan xato yo‘q.") }}</div>
       {% endfor %}
     </div>
   </section>

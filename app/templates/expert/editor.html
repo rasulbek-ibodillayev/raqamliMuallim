@@ -171,6 +171,15 @@
           <button class="self-start btn btn-ghost btn-sm" type="button" x-show="opts.length < 6" @click="opts.push(''); notes.push('')">{{ icon("plus", "ico-sm") }}{{ _("Variant qo‘shish") }}</button>
           <label class="small row wrap row-sm">{{ _("Variantlar ko‘rinishi") }} <select class="select w-auto" name="view" x-model="view"><option value="">{{ _("Oddiy matn") }}</option><option value="code">{{ _("Kod") }}</option><option value="logo">{{ _("LOGO chizmasi (variant — buyruq)") }}</option><option value="ui">{{ _("Dastur tugmasi (variant — kod: word.bold)") }}</option></select></label>
           <label class="check small"><input type="checkbox" x-model="withNotes"><span>{{ _("Har bir variantga izoh yozish (testdan keyin «Yechimini ko‘rish»da chiqadi)") }}</span></label>
+          {# O'quv testlarida javob yoziladimi (services/typed_answer.py). Attestatsiya testida doim variantli #}
+          <div class="stack stack-sm" x-show="kind === 'yopiq'">
+            <label class="small row wrap row-sm">{{ _("O‘quv testlarida javob yoziladi") }}
+              <select class="select w-auto" name="typed">
+                {% for v, l in [("", _("Avto")), ("ha", _("Ha, har doim")), ("yoq", _("Yo‘q, variantli"))] %}<option value="{{ v }}" {{ 'selected' if i.typed == v }}>{{ l }}</option>{% endfor %}
+              </select></label>
+            <input class="input" name="typed_alt" value="{{ i.typed_alt or '' }}" maxlength="600" placeholder="{{ _('Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System') }}" aria-label="{{ _('Qo‘shimcha to‘g‘ri yozilishlar') }}">
+            <span class="hint">{{ _("Avto: to‘g‘ri javob son yoki 1–2 so‘zli qisqa matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.") }}</span>
+          </div>
         </div></template>
 
         <template x-if="kind === 'moslash'"><div class="stack stack-sm">

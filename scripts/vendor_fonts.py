@@ -1,6 +1,7 @@
 """Google Fonts shriftlarini loyiha ichiga ko'chiradi (oflayn PWA, sekin internet, maxfiylik).
 
-    .venv/Scripts/python scripts/vendor_fonts.py
+    .venv/Scripts/python scripts/vendor_fonts.py            # hammasi
+    .venv/Scripts/python scripts/vendor_fonts.py ui serif   # faqat shu nomdagilar
 
 Natija: app/static/fonts/*.woff2 va app/static/css/fonts-<nom>.css.
 Faqat kerakli subsetlar olinadi: latin, latin-ext, cyrillic, cyrillic-ext (o'zbek lotin va rus tili).
@@ -16,6 +17,9 @@ SUBSETS = {"latin", "latin-ext", "cyrillic", "cyrillic-ext"}
 FONTS = {
     "cert": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap",
     "exam": "https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&display=swap",
+    # Interfeys (o'zgaruvchan qalinlik, lotin + kirill) va uzun matn uchun serif — claude.ai uslubiga yaqin (2026-12-02)
+    "ui": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+    "serif": "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400..700;1,400..700&display=swap",
 }
 
 
@@ -25,9 +29,11 @@ def get(url: str) -> bytes:
         return r.read()
 
 
-def main():
+def main(only=()):
     (ROOT / "fonts").mkdir(exist_ok=True)
     for name, url in FONTS.items():
+        if only and name not in only:
+            continue
         css = get(url).decode()
         out = [f"/* {name}: Google Fonts'dan ko'chirilgan (scripts/vendor_fonts.py). Litsenziya: SIL OFL 1.1 */"]
         for subset, block in re.findall(r"/\* ([\w-]+) \*/\s*(@font-face \{.*?\})", css, re.S):
@@ -45,4 +51,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(tuple(sys.argv[1:]))

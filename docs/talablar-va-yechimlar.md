@@ -446,7 +446,7 @@ zahoti bosilgan tugma ishlamasdi).
 Dars o'qituvchi tushuntirgandek beriladi: ekrandagi hamma narsani ovoz boshqaradi. Matn (sarlavhalar ham) harfma-harf yoziladi —
 inson o'qish tezligida (≈ 22 belgi/s, 1× da), ovozdan orqada qolmaydi; aytilayotgan so'z ajratiladi; sxema (SVG) qalam bilan
 chizilgandek chiziladi; kod qatorma-qator yoziladi; jadval qatorma-qator ochiladi. Subtitr yo'q (Tuzatish 01.12). Tepada
-«O'qituvchi rejimi» / «Matnli rejim» tugmasi; pastda: pauza, oldingi/keyingi qadam, tezlik 0,75–1,5×. Har kichik mavzu oxirida pauza (davom etish yoki AI tutor).
+«O'qituvchi rejimi» / «O'quvchi rejimi» tugmasi; pastda: pauza, oldingi/keyingi qadam, tezlik 0,75–1,5×. Har kichik mavzu oxirida pauza (davom etish yoki AI tutor).
 Oddiy o'qish rejimi standart bo'lib qoladi; harakatni kamaytirish sozlamasida animatsiyasiz. Ekspert ovoz yozmaydi — faqat TTS.
 
 **Ovoz — birlashgan variant (xotira va AI limitini tejash):**
@@ -466,7 +466,7 @@ Nazorat pauzasidagi savol bankdan olinmaydi (takrorlanmaslik bitmapiga tegmaydi)
 **Dars davomidagi nazorat savoli (Tuzatish 01.12.3).** O'qituvchi kabi dars to'xtab, o'quvchidan qisqa savol so'raladi
 (savol + 2–4 variant); javobdan keyin karta yo'qoladi va dars o'zi davom etadi (to'g'ri — «To'g'ri!», xato — to'g'ri javob
 ko'rsatilib aytiladi). Manba: 1) ekspert yozgan savol — `quiz` bloki (`{question, options, answer}`), muharrirda istalgan
-joyga qo'yiladi; dars aynan shu joyda to'xtaydi; variantlar aralashtiriladi; matnli rejimda ko'rinmaydi; faqat savoldan
+joyga qo'yiladi; dars aynan shu joyda to'xtaydi; variantlar aralashtiriladi; o'quvchi rejimida ko'rinmaydi; faqat savoldan
 iborat kichik mavzu dars hisoblanmaydi. 2) Ekspert savol qo'ymagan kichik mavzuda — avtomatik diqqat savoli: shu qismda
 aytilgan gapdan bitta so'z tushirib qoldiriladi, variantlar — shu qismdagi boshqa so'zlar (yordamchi so'zlarsiz). AI, server va
 xotira sarfi 0. Javob raqam tugmalari (1–4) bilan ham beriladi; «→» savolni o'tkazib yuboradi; javobsiz dars davom etmaydi.
@@ -495,6 +495,10 @@ Bosqichlar: 1) pilot — brauzer ovozi va ovozsiz (subtitr) rejim, `static/js/te
 formati va ekspert panelida tahrirlash (bajarildi, 2026-12-01); 3) server ovozi va ovoz ombori (bajarildi, 2026-12-02;
 Azure kaliti qo'shilgach haqiqiy ovoz bilan sinash kerak).
 
+**Server ovozi admin yoqqach ishlaydi (talab 2026-12-02).** Kalit `.env` da bo'lsa ham, admin sozlamasi «Darsda server
+ovozi» (`tts_on`, sukut 0) yoqilmaguncha ovoz yaratilmaydi: darslar yakunlanib tasdiqlanmaguncha Azure limiti va disk
+sarflanmaydi. Kalit qo'shildi (Sweden Central, F0), o'chiq turibdi.
+
 **3-bosqich: server ovozi (2026-12-02).** Joyi — asosiy ilova (`services/tts.py`), `ai_service` emas: Azure TTS oddiy REST
 so'rov, LLM provayderlar zanjiri kerak emas; `audio_assets` jadvali, admin sozlamalari va fayl berish asosiy ilovada.
 Pleyer tartibi: qurilmadagi o'zbekcha ovoz (bepul) → server ovozi (Azure kaliti bo'lsa) → ovozsiz. Har bo'lak (gap, sarlavha,
@@ -508,6 +512,22 @@ Ombor chegarasi — admin «Sozlamalar → AI va ovoz → Ovoz ombori» (standar
 (`used_at`, kuniga bir marta yangilanadi) chegaraning 90% igacha o'chiriladi. Blok o'zgarsa yoki o'chsa uning ovozlari darhol
 o'chadi. Azure ulanmagan, kalit xato yoki limit tugagan bo'lsa — dars ovozsiz davom etadi (bitta so'rovdan keyin boshqa
 so'ralmaydi). Hali yo'q: ekspert muharriridagi «Tinglab ko'rish» faqat qurilma ovozida; oflayn paketga ovoz kirmaydi.
+
+## 13. Javob yoziladigan savollar (qaror 2026-12-02)
+
+Taxmin bilan variant belgilash o'zlashtirish foizini oshirmasin: o'quv testlarida (dars, mavzu, oraliq, kunlik, haftalik,
+oylik, ixtiyoriy, xatolar ustida ishlash, diagnostika, yakuniy diagnostika) bitta javobli savol, to'g'ri javobi qisqa bo'lsa —
+son yoki 20 belgigacha 1–2 so'z — variantlarsiz beriladi, o'quvchi javobni yozadi. «Attestatsiya testi» — doim variantli
+(haqiqiy attestatsiya interfeysi). Aylantirilmaydi: ikki variantli (ha/yo'q), variantlarga ishora qiluvchi
+(«quyidagilardan qaysi biri»), «barcha javoblar to'g'ri» kabi javoblar, rasmli variantlar. Ko'p javobli va moslashtirish —
+variantli (tasodifan to'g'ri topish ehtimoli past).
+
+Bankdagi savol o'zgarmaydi: urinish `settings_snapshot.typed` bilan yaratiladi va savol nusxasi `attempts._snapshots`da
+ochiq savolga aylantiriladi (`services/typed_answer.py`) — pleyer, baholash, natija, oflayn paket va e'tirozdan keyingi
+qayta hisoblash odatdagi ochiq savol kabi ishlaydi; oldin boshlangan testlar o'zgarmaydi. Ekspert savol bo'yicha:
+`data.typed` (avto / ha / yo'q) va `data.typed_accept` (qo'shimcha to'g'ri yozilishlar). Solishtirish: katta-kichik harf,
+bo'shliq, o‘/g‘ tutuq belgisi, oxiridagi nuqta, sanoq asosi (1010₂), kasr vergul/nuqtasi farqlanmaydi; sonlar qiymati
+bo'yicha (2.50 = 2.5). Xotira: qo'shimcha joy yo'q (faqat ekspert o'zgartirgan savolda bitta belgi).
 
 ## Manbalar
 

@@ -7,7 +7,6 @@
   Shuning uchun sahifa ochilgach internet uzilsa ham test davom etadi. Kontekst: qs, cfg (views/test.py: _render_player).
 #}
 {% block bar %}
-<a class="icon-btn" href="{{ url_for('user.tests') }}" data-safe-leave aria-label="{{ _('To‘xtatish va chiqish (javoblar saqlanadi)') }}">{{ icon("x") }}</a>
 {# Bosqich faqat bosqichli testlarda (diagnostika, oraliq, haftalik, ixtiyoriy, oylik, yakuniy) ko'rsatiladi #}
 <div class="grow" x-data="{ n: 1 }" @rm-q-state.window="n = $event.detail.cur + 1"><h1 class="strong small truncate">{{ tname }}{% if stage_label %} · {{ stage_label }}{% endif %}</h1><div class="xs muted num">{{ _("Savol") }} <span x-text="n">1</span> / {{ qs|length }}</div></div>
 {# Taymer va oflayn belgisi savol komponentidan hodisa orqali yangilanadi #}
@@ -38,7 +37,7 @@
     <p class="small muted">{{ _("Vaqt to‘xtab turibdi, javoblaringiz saqlangan. Chiqib ketsangiz, test «Testlar» bo‘limida yakunlanmagan bo‘lib turadi va u yerdan davom ettirasiz.") }}</p>
     <div class="row wrap row-sm">
       <button class="btn btn-primary" type="button" @click="togglePause()">{{ icon("play", "ico-sm") }}{{ _("Davom ettirish") }}</button>
-      <a class="btn btn-outline" href="{{ url_for('user.tests') }}" data-safe-leave>{{ _("Testlarga chiqish") }}</a>
+      <a class="btn btn-outline" href="{{ exit_url }}" data-safe-leave>{{ _("Darsga qaytish") if to_lesson else _("Testlarga chiqish") }}</a>
     </div>
   </div>
   {% for q in qs %}
@@ -75,7 +74,7 @@
 
     {% elif q.kind == "moslash" %}
     {# Bir ta'rif faqat bitta atamaga: tanlangan javob boshqa atamalarning ro'yxatidan olib tashlanadi (rmMatch) #}
-    <div class="match" x-data="rmMatch()" x-init="init()" @change="sync()">
+    <div class="match" x-data="rmMatch()" x-init="init()" @change="sync($event)">
       {% for p in q.pairs %}
       <span class="term">{{ p }}</span>
       <select class="select" name="m{{ i }}-{{ loop.index0 }}" aria-label="{{ p }} uchun ta’rif">
@@ -125,6 +124,8 @@
 <footer class="focus-foot" x-data="{ cur: 0, last: {{ 'true' if qs|length == 1 else 'false' }}, busy: false, paused: false }"
         @rm-q-state.window="cur = $event.detail.cur; last = $event.detail.last; busy = $event.detail.busy; paused = $event.detail.paused">
   <div class="focus-foot-inner q-foot">
+    {# Testdan chiqish: javoblar saqlanadi, test «Testlar»da yakunlanmagan bo'lib turadi. Dars/mavzu testidan — darsga qaytadi #}
+    <a class="btn btn-ghost test-exit" href="{{ exit_url }}" data-safe-leave aria-label="{{ _('Testdan chiqish') }}" title="{{ _('Javoblar saqlanadi, testni keyin davom ettirasiz') }}">{{ icon("logout", "ico-sm") }}<span>{{ _("Testdan chiqish") }}</span></a>
     <button class="btn btn-outline" type="button" :disabled="cur === 0 || paused" @click="$dispatch('rm-q-prev')">{{ icon("arrow-left", "ico-sm") }}<span>{{ _("Ortga") }}</span></button>
     <button class="btn btn-outline" type="button" @click="$dispatch('rm-q-pause')" :disabled="busy">
       <span class="row row-sm" x-show="!paused">{{ icon("pause", "ico-sm") }}{{ _("Testni to‘xtatish") }}</span>

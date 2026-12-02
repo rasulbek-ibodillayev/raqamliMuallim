@@ -232,7 +232,7 @@ def test_lesson_result_partial_credit_and_progress(app, client):
         u, rid = a.client_uuid, a.id
     html = client.get(f"/test/urinish/{u}/natija").get_data(as_text=True)
     assert "89%" in html and "Keyingi darsga o‘tishingiz mumkin" in html and "Qisman: 67%" in html
-    assert html.count("objection-sent.window") == 3 and "Mening javobim ham to‘g‘ri" in html
+    assert html.count("objection-sent.window") == 1 and "Mening javobim ham to‘g‘ri" in html
     assert client.get(f"/test/urinish/{u}").location.endswith("/natija")     # yakunlangan test qayta ochilmaydi
     assert "Dars testi: if operatori" in client.get("/app/natijalar").get_data(as_text=True)
     assert "Qisman: 67%" in client.get(f"/app/natijalar/{rid}").get_data(as_text=True)
@@ -267,9 +267,61 @@ def test_lesson_result_button_and_link_from_lesson(app, client, good, button):
         u, rid = a.client_uuid, a.id
     foot = client.get(f"/test/urinish/{u}/natija").get_data(as_text=True).split('class="focus-foot"', 1)[1]
     other = "Keyingi dars" if not good else "Darsni qayta o‘zlashtirish"
-    assert button in foot and other not in foot and f"/app/dars/{tid}#k{sid}" in foot
+    back = f"/app/dars/{tid}?qayta={rid}#k{sid}" if not good else f"/app/dars/{tid}#k{sid}"   # yiqilgan — qayta o'zlashtirish
+    assert button in foot and other not in foot and back in foot
     html = client.get(f"/app/dars/{tid}").get_data(as_text=True)
     assert f'href="/app/natijalar/{rid}"' in html and (('<a class="lesson-test is-done' in html) is good)
+    assert "data-tm-new" not in html and "tm-veil" not in html   # boshlangan dars — rejim qayta so'ralmaydi
+
+
+def test_exit_button_returns_to_lesson(app, client):
+    """Tuzatish 02.12: test oynasida «Testdan chiqish» — dars va mavzu testidan o'sha darsga, boshqasidan «Testlar»ga."""
+    with app.app_context():
+        sid, tid = _sub("if operatori"), _topic()
+        lesson, _ = tb.get_or_start(_uid(), "lesson", subtopic_id=sid)
+        lu = lesson.client_uuid
+    html = client.get(f"/test/urinish/{lu}").get_data(as_text=True)
+    foot = html.split('class="focus-foot"', 1)[1]                                    # pastki panelda
+    assert f'class="btn btn-ghost test-exit" href="/app/dars/{tid}#k{sid}" data-safe-leave' in foot
+    assert "Testdan chiqish" in foot and "Darsga qaytish" in html
+    with app.app_context():                                                          # boshlangan majburiy test boshqasini to'sadi
+        at.finish(db.session.get(type(lesson), lesson.id))
+        topic, _ = tb.get_or_start(_uid(), "topic", topic_id=tid)
+        tu = topic.client_uuid
+    html = client.get(f"/test/urinish/{tu}").get_data(as_text=True)
+    assert f'test-exit" href="/app/dars/{tid}' in html
+    # Natija sahifasida ham: dars testi — topshirilgan dars qismiga
+    foot = client.get(f"/test/urinish/{lu}/natija").get_data(as_text=True).split('class="focus-foot"', 1)[1]
+    assert f'test-exit" href="/app/dars/{tid}#k{sid}"' in foot and "Testdan chiqish" in foot and "Bosh sahifa" not in foot
+    with app.app_context():                                                          # boshqa test — «Testlar»ga
+        at.finish(db.session.get(type(topic), topic.id))
+        _master(["Sanoq sistemalari"])
+        opt, _ = tb.get_or_start(_uid(), "optional", n=5)
+        ou = opt.client_uuid
+    html = client.get(f"/test/urinish/{ou}").get_data(as_text=True)
+    assert 'test-exit" href="/app/testlar"' in html
+
+
+def test_relearn_asks_lesson_mode_again(app, client):
+    """Tuzatish 02.12: mavzu «qayta o'zlashtirish»ga qaytsa — darsda rejim yana so'raladi (har qaytishda yangi belgi)."""
+    with app.app_context():
+        sid, tid = _sub("if operatori"), _topic()
+        lesson, _ = tb.get_or_start(_uid(), "lesson", subtopic_id=sid)
+        _answer(lesson, lambda s: True)
+        at.finish(lesson)
+        lid = lesson.id
+    html = client.get(f"/app/dars/{tid}").get_data(as_text=True)
+    assert "data-tm-new" not in html and "data-tm-round" not in html                # boshlangan dars — so'ralmaydi
+    with app.app_context():
+        topic, _ = tb.get_or_start(_uid(), "topic", topic_id=tid)
+        at.finish(topic)                                                             # javobsiz — yiqildi
+        assert db.session.get(UserTopicProgress, (_uid(), tid)).status == "relearn"
+        first = topic.id
+    html = client.get(f"/app/dars/{tid}").get_data(as_text=True)
+    assert "data-tm-new" in html and f'data-tm-round="r{first}"' in html and "tm-veil" in html
+    # «Darsni qayta o'zlashtirish» havolasidan (?qayta=<natija>) — shu natija uchun rejim so'raladi
+    html = client.get(f"/app/dars/{tid}?qayta={lid}").get_data(as_text=True)
+    assert f'data-tm-round="q{lid}"' in html and "data-tm-new" in html
 
 
 def test_failed_topic_result_button(app, client):
@@ -569,11 +621,15 @@ def test_sample_player_has_objection(client, kind):
     assert "objection-sent.window" in html and 'action="/app/etiroz"' in html
 
 
-@pytest.mark.parametrize("url,n", [("/test/natija", 6), ("/test/sinov/natija", 35), ("/app/natijalar/900009", 6),
-                                   ("/app/diagnostika/natija", 6)])
-def test_sample_objection_button_on_every_question(client, url, n):
+@pytest.mark.parametrize("url", ["/test/natija", "/test/sinov/natija", "/app/natijalar/900009", "/app/diagnostika/natija"])
+def test_sample_objection_button_only_on_wrong_answers(client, url):
+    """Tuzatish 02.12: «E'tiroz bildirish» faqat to'liq to'g'ri bo'lmagan savolda."""
     html = client.get(url).get_data(as_text=True)
-    assert html.count("objection-sent.window") == n and html.count('action="/app/etiroz"') == 1
+    cards = html.split('class="card card-pad stack stack-sm review-q')[1:]
+    bad = [c for c in cards if not c.startswith(" is-ok")]
+    assert bad and len(cards) > len(bad)
+    assert all("objection-sent.window" in c for c in bad) and not any("objection-sent.window" in c for c in cards if c.startswith(" is-ok"))
+    assert html.count('action="/app/etiroz"') == 1
 
 
 def test_samples_closed_in_production(app, client):

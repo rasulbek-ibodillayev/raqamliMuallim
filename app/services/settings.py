@@ -35,6 +35,8 @@ ITEMS: dict[str, Item] = {
     "pace_days": Item(2, 1, 14, "plan", _l("Bitta mavzuga"), _l("Attestatsiya sanasi kiritilmagan bo‘lsa, reja shu sur’atda tuziladi"), _l("kun")),
     "reserve_days": Item(3, 0, 30, "plan", _l("Attestatsiyadan oldingi zaxira"), _l("Yakuniy diagnostika va takrorlash uchun"), _l("kun")),
     "tutor_daily": Item(20, 0, 200, "ai", _l("AI tutor: kunlik savollar"), _l("Bitta foydalanuvchiga; AI ulangach ishlaydi (0 — o‘chirilgan)"), _l("ta")),
+    # Server ovozi sukut bo'yicha o'chiq: darslar yakunlanib tasdiqlangach admin yoqadi (talab 2026-12-02)
+    "tts_on": Item(0, 0, 1, "ai", _l("Darsda server ovozi"), _l("0 — o‘chiq, 1 — yoqilgan. Darslar yakunlanib tasdiqlangach yoqing: ovoz o‘quvchi darsni o‘qituvchi rejimida tinglaganda yaratiladi va Azure limitidan sarflanadi"), ""),
     "tts_storage_mb": Item(200, 20, 5000, "ai", _l("Ovoz ombori"), _l("Darsdagi server ovozi fayllari uchun joy; to‘lsa eng uzoq tinglanmagan ovozlar o‘chiriladi va kerak bo‘lganda qayta yaratiladi"), _l("MB")),
 }
 

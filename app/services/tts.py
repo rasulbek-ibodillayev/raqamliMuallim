@@ -3,6 +3,8 @@
 Qurilmada o'zbekcha ovoz bo'lmasa (Chrome, ko'p telefonlar) pleyer bo'lak matnini shu yerdan so'raydi:
 - Azure TTS (uz-UZ, neural) REST orqali; kalit .env da (AZURE_SPEECH_KEY, AZURE_SPEECH_REGION, ixtiyoriy TTS_VOICE).
   Kalit bo'lmasa — ulanmagan: pleyer ovozsiz (vaqt bo'yicha) ishlaydi.
+- Kalit bo'lsa ham admin sozlamasi «Darsda server ovozi» (tts_on) yoqilmaguncha ishlamaydi: darslar yakunlanib
+  tasdiqlanmaguncha ovoz yaratilmaydi va limit sarflanmaydi (talab 2026-12-02).
 - Bir matn BIR MARTA yaratiladi: fayl nomi — (ovoz, format, matn) xeshi, instance/audio/ da (bazada emas). Keyingi
   tinglashlar fayldan; brauzer ham uni o'zgarmas fayl sifatida keshlaydi (takroriy tinglash serverga ham kelmaydi).
 - Ombor chegarasi — admin sozlamasi (tts_storage_mb). To'lsa eng uzoq tinglanmagan ovozlar o'chiriladi (LRU, used_at),
@@ -52,8 +54,14 @@ class Rejected(ValueError):
     """Matn shu dars matnidan emas."""
 
 
-def enabled() -> bool:
+def configured() -> bool:
+    """Kalit va mintaqa .env da bor."""
     return bool(current_app.config.get("AZURE_SPEECH_KEY") and current_app.config.get("AZURE_SPEECH_REGION"))
+
+
+def enabled() -> bool:
+    """Kalit bor va admin server ovozini yoqqan (tts_on)."""
+    return configured() and settings.get("tts_on") == 1
 
 
 def voice() -> str:

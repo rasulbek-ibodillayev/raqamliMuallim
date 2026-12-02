@@ -443,7 +443,7 @@ RU.update({
     'viloyat va tuman.': 'область и район.',
     'Administrator kiritadi:': 'Вводит администратор:',
     'attestatsiya sanasi (o‘qituvchi uni o‘zgartira olmaydi).': 'дата аттестации (учитель не может её изменить).',
-    'O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, matnli rejimda ko‘rinmaydi.': 'В режиме учителя урок здесь останавливается и задаёт вопрос, чтобы проверить внимание. Ответ не сохраняется, в банк тестов не попадает, в текстовом режиме не показывается.',
+    'O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, o‘quvchi rejimida ko‘rinmaydi.': 'В режиме учителя урок здесь останавливается и задаёт вопрос, чтобы проверить внимание. Ответ не сохраняется, в банк тестов не попадает, в режиме ученика не показывается.',
     'Savol: masalan, funksiya qaysi so‘z bilan e’lon qilinadi?': 'Вопрос: например, каким словом объявляется функция?',
     'Doiracha — to‘g‘ri javob. Ekranda variantlar aralashtirib ko‘rsatiladi.': 'Кружок — правильный ответ. На экране варианты перемешиваются.',
     'O‘qituvchi rejimi ssenariysi': 'Сценарий режима учителя',
@@ -460,7 +460,7 @@ RU.update({
     'To‘g‘ri javob yo‘q.': 'Верных ответов нет.',
     'Darsdan chiqish': 'Выйти из урока',
     'O‘qituvchi rejimi': 'Режим учителя',
-    'Matnli rejim': 'Текстовый режим',
+    'O‘quvchi rejimi': 'Режим ученика',
     'Ovozni o‘chirish': 'Выключить звук',
     'Tushunarli bo‘ldimi?': 'Всё понятно?',
     'Savolingiz bo‘lsa, AI tutordan so‘rang. Keyin dars testini topshirish yoki davom etish mumkin.': 'Если есть вопрос, спросите ИИ-репетитора. Затем можно пройти тест по уроку или продолжить.',
@@ -486,4 +486,51 @@ RU.update({
     'AI tutor hozir band': 'ИИ-репетитор сейчас занят',
     'AI tutor javob bera olmadi': 'ИИ-репетитор не смог ответить',
     'AI tutor sahifasida so‘rab ko‘ring': 'Спросите на странице ИИ-репетитора',
+})
+
+# Tuzatish 02.12: test oynasidan chiqish, xatodan darsga
+RU.update({
+    'Testdan chiqish': 'Выйти из теста',
+    'Javoblar saqlanadi, testni keyin davom ettirasiz': 'Ответы сохранятся, тест можно продолжить позже',
+    'Shu savol tegishli darsni ochish': 'Открыть урок, к которому относится вопрос',
+})
+
+# Yangi darsda rejim tanlash (2026-12-02)
+RU.update({
+    'Darsni qaysi rejimda o‘qiysiz?': 'В каком режиме будете проходить урок?',
+    'Rejimni tepadagi tugma bilan istalgan payt almashtirishingiz mumkin.': 'Режим можно сменить в любой момент кнопкой вверху.',
+    'Dars ovoz bilan tushuntiriladi: matn yozib boriladi, sxemalar chiziladi, oraliqda savol beriladi.': 'Урок объясняется голосом: текст печатается, схемы рисуются, по ходу задаются вопросы.',
+    'Darsni o‘zingiz o‘qiysiz: butun matn birdaniga ochiq.': 'Вы читаете урок сами: весь текст открыт сразу.',
+})
+
+# Oraliq sinov qayta topshiriladi (2026-12-02)
+RU.update({
+    'Oldingi natija %(p)s%% — qayta topshiring. Topshirilmaguncha keyingi mavzu ochilmaydi': 'Предыдущий результат %(p)s%% — пройдите снова. Пока тест не пройден, следующая тема закрыта',
+})
+
+# Kunlik testni rad etish (2026-12-02)
+RU.update({
+    'Bugungi kunlik test rad etildi. Ertaga yangisi chiqadi': 'Сегодняшний ежедневный тест отклонён. Завтра появится новый',
+    'Bugungisi rad etildi · ertaga yangisi': 'Сегодняшний отклонён · завтра новый',
+    'Bugungi kunlik test rad etilsinmi? Ertaga yangisi chiqadi.': 'Отклонить сегодняшний ежедневный тест? Завтра появится новый.',
+    'Rad etish': 'Отклонить',
+})
+
+# Javob yoziladigan savollar (2026-12-02)
+RU.update({
+    'O‘quv testlarida javob yoziladi': 'В учебных тестах ответ вводится',
+    'Avto': 'Авто',
+    'Ha, har doim': 'Да, всегда',
+    'Yo‘q, variantli': 'Нет, с вариантами',
+    'Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System': 'Другие верные написания через запятую: DNS, Domain Name System',
+    'Qo‘shimcha to‘g‘ri yozilishlar': 'Другие верные написания',
+    'Avto: to‘g‘ri javob son yoki 1–2 so‘zli qisqa matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Авто: если верный ответ — число или короткий текст из 1–2 слов, в учебных тестах вопрос даётся без вариантов — ученик вводит ответ. Вопросы вида «какой из следующих» и вопросы с двумя вариантами остаются с вариантами. В аттестационном тесте всегда с вариантами.',
+})
+
+# Server ovozi admin yoqqach (2026-12-02)
+RU.update({
+    'Darsda server ovozi': 'Серверная озвучка уроков',
+    '0 — o‘chiq, 1 — yoqilgan. Darslar yakunlanib tasdiqlangach yoqing: ovoz o‘quvchi darsni o‘qituvchi rejimida tinglaganda yaratiladi va Azure limitidan sarflanadi': '0 — выключено, 1 — включено. Включите, когда уроки готовы и утверждены: озвучка создаётся, когда ученик слушает урок в режиме учителя, и расходует лимит Azure',
+    'yoqilgan': 'включена',
+    'kalit bor, o‘chiq — darslar tayyor bo‘lgach «Darsda server ovozi»ni 1 qiling': 'ключ есть, выключена — когда уроки будут готовы, поставьте «Серверная озвучка уроков» = 1',
 })

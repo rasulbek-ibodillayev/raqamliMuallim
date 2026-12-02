@@ -7,7 +7,7 @@
   olinadi. Yangi dars nashr qilinmagan holda yaratiladi.
 - Muharrir bilmaydigan turdagi bloklar (example) o'zgarmay qoladi.
 - Nazorat savoli (quiz): «O'qituvchi rejimi»da dars davomida beriladi — savol, 2–4 variant, to'g'ri javob raqami. Testlar
-  bankiga kirmaydi, javobi saqlanmaydi; matnli rejimda ko'rinmaydi.
+  bankiga kirmaydi, javobi saqlanmaydi; o'quvchi rejimida ko'rinmaydi.
 - «O'qituvchi rejimi» ssenariysi (data.say): blok bo'laklariga (gap, kod qatori, jadval qatori, chizma bosqichi) ekspert
   yozgan izohlar ro'yxati; bo'laklash qoidasi static/js/tm-script.js da. Bo'sh qator — avtomatik matn.
 """

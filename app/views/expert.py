@@ -183,6 +183,7 @@ def _init_from_question(q) -> dict:
             "sheet": "\n".join(" | ".join(r) for r in (d.get("sheet") or {}).get("rows", [])), "sheet_active": (d.get("sheet") or {}).get("active", ""),
             "sheet_formula": (d.get("sheet") or {}).get("formula", ""), "scratch": d.get("scratch", ""), "logo": (d.get("logo") or {}).get("src", ""),
             "logo_show": (d.get("logo") or {}).get("show", "both"), "ui": d.get("ui", []), "view": d.get("option_view", ""),
+            "typed": {True: "ha", False: "yoq"}.get(d.get("typed"), ""), "typed_alt": ", ".join(d.get("typed_accept", [])),
             "pairs": [[l, d.get("right", [])[r]] for l, r in zip(d.get("left", []), a.get("pairs", []))] or [["", ""]] * 3,
             "answer": a.get("value", ""), "answer_alt": ", ".join(a.get("accept", [])),
             "diagram": d.get("diagram", ""), "image": (d.get("image") or {}).get("src", ""),
@@ -199,7 +200,7 @@ def _init_from_form() -> dict:
             "text": field("text"), "why": field("why"), "time": field("time") or 60,
             "opts": g("opt") or ["", "", "", ""], "right": [int(r) for r in g("right") if r.isdigit()] or [0],
             "notes": g("opt_note") or [""] * 4, "code": request.form.get("code", ""),
-            **{k: field(k) for k in ("lang", "show", "sheet_active", "sheet_formula", "logo_show", "view")},
+            **{k: field(k) for k in ("lang", "show", "sheet_active", "sheet_formula", "logo_show", "view", "typed", "typed_alt")},
             **{k: request.form.get(k, "") for k in ("html", "sheet", "scratch", "logo")}, "ui": request.form.getlist("ui"),
             "pairs": [list(p) for p in zip(g("left"), g("right_txt"))] or [["", ""]] * 3,
             "answer": field("answer"), "answer_alt": field("answer_alt"), "diagram": field("diagram"),
@@ -286,6 +287,12 @@ def _payload() -> tuple[dict | None, dict]:
     data, answer = {"format": fmt, **part}, {}
     if field("view") and kind in ("yopiq", "kop"):
         data["option_view"] = field("view")
+    if kind == "yopiq":                 # o'quv testlarida javob yoziladimi (services/typed_answer.py): avto / ha / yo'q
+        if field("typed") in ("ha", "yoq"):
+            data["typed"] = field("typed") == "ha"
+        alt = [x.strip()[:100] for x in field("typed_alt").split(",") if x.strip()][:10]
+        if alt:
+            data["typed_accept"] = alt
     g = request.form.getlist
     if kind == "ochiq":
         if not field("answer"):

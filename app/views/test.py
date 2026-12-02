@@ -128,7 +128,9 @@ def attempt(attempt_uuid):
     label = f"{_('%(n)s-bosqich', n=a.stage)} · {at.LEVELS[stages[a.stage - 1]['level']]}" if stages else ""
     # Dars testi: internetsiz yakunlanganda darsga qaytish (oflayn paketda dars sahifasi ham bor)
     cfg["lessonUrl"] = url_for("user.lesson_topic", topic_id=a.topic_id, _anchor=f"k{a.subtopic_id}") if a.kind == "lesson" and a.topic_id else None
-    return _render_player(qs, cfg, name=at.names([a], type_names())[a.id], stage_label=label)
+    # «Testdan chiqish»: dars va mavzu testidan — o'sha darsga, boshqalaridan — «Testlar»ga (javoblar saqlanadi)
+    back = exit_url(a) if a.kind in ("lesson", "topic") else None
+    return _render_player(qs, cfg, name=at.names([a], type_names())[a.id], stage_label=label, exit_url=back)
 
 
 @bp.get("/urinish/<uuid:attempt_uuid>/bosqich")
@@ -177,7 +179,16 @@ def review_of(a) -> list[dict]:
 def summary(a) -> dict:
     """Natija sarlavhasi va keyingi qadam."""
     return {"pct": int(a.score_pct), "decision": a.decision, "kind": a.kind, "name": at.names([a], type_names())[a.id],
-            "topic_id": a.topic_id, "total": a.total, "retry": retry_url(a), "lesson_url": _lesson_url(a)}
+            "topic_id": a.topic_id, "total": a.total, "retry": retry_url(a), "lesson_url": _lesson_url(a), "exit_url": exit_url(a)}
+
+
+def exit_url(a) -> str:
+    """«Testdan chiqish»: dars testidan — topshirilgan dars qismiga, mavzu testidan — darsga, boshqasidan — «Testlar»ga."""
+    if a.kind == "lesson" and a.topic_id:
+        return url_for("user.lesson_topic", topic_id=a.topic_id, _anchor=f"k{a.subtopic_id}")
+    if a.kind == "topic" and a.topic_id:
+        return _lesson_url(a)
+    return url_for("user.tests")
 
 
 def _lesson_url(a) -> str:
@@ -193,7 +204,9 @@ def _lesson_url(a) -> str:
     if a.subtopic_id in ids:
         k = ids.index(a.subtopic_id)
         anchor = f"k{ids[k if a.decision == 'fail' else min(k + 1, len(ids) - 1)]}"
-    return url_for("user.lesson_topic", topic_id=a.topic_id, _anchor=anchor)
+    # Yiqilgan bo'lsa — qayta o'zlashtirish: darsda rejim yana so'raladi (?qayta=<urinish>, Tuzatish 02.12)
+    extra = {"qayta": a.id} if a.decision == "fail" else {}
+    return url_for("user.lesson_topic", topic_id=a.topic_id, _anchor=anchor, **extra)
 
 
 def retry_url(a) -> str | None:
@@ -215,11 +228,12 @@ def retry_url(a) -> str | None:
     return url_for("test.question", **args)
 
 
-def _render_player(qs, cfg, *, name, stage_label, next_url=None, offline=False):
+def _render_player(qs, cfg, *, name, stage_label, next_url=None, offline=False, exit_url=None):
     cfg = {**cfg, "id": f"{cfg['uuid']}:{cfg['stage'] or 0}" if cfg.get("uuid") else "namuna",
            "nextUrl": next_url, "offline": offline,
            "questions": [{"pos": q["pos"], "mode": q["kind"]} for q in qs]}
-    return render_template("test/question.html", qs=qs, cfg=cfg, tname=name, stage_label=stage_label, offline=offline)
+    return render_template("test/question.html", qs=qs, cfg=cfg, tname=name, stage_label=stage_label, offline=offline,
+                           exit_url=exit_url or url_for("user.tests"), to_lesson=bool(exit_url))
 
 
 def _render_exam(qs, state):

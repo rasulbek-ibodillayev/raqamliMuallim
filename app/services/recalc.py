@@ -15,7 +15,7 @@ from sqlalchemy import delete, or_, select
 
 from ..extensions import db
 from ..models import AttemptItem, ErrorItem, TestAttempt
-from . import archive, progress, scoring, seen, versions
+from . import archive, progress, scoring, seen, typed_answer, versions
 from . import attempts as at
 
 
@@ -62,7 +62,7 @@ def regrade(question_id: int, answer: dict, qtype: str, data: dict, version: int
             if version and a.status in ("in_progress", "offline"):
                 item.question_version = version
             continue
-        new = scoring.grade(qtype, answer, (item.answer or {}).get("v"))
+        new = _grade(a, old.get(item.question_version), qtype, answer, (item.answer or {}).get("v"))
         if new < item.score:
             continue                                     # eski kalit bo'yicha to'g'ri edi: natijasi va versiyasi qoladi
         item.question_version = version or item.question_version
@@ -73,6 +73,16 @@ def regrade(question_id: int, answer: dict, qtype: str, data: dict, version: int
             a.items_archive = archive.pack(items)
     db.session.flush()
     return out
+
+
+def _grade(a: TestAttempt, snap: dict | None, qtype: str, answer: dict, value) -> int:
+    """Yangi kalit bilan ball. O'quv testida savol yozib javob berilgan bo'lsa (typed_answer) — yangi to'g'ri variant
+    matni bilan solishtiriladi."""
+    if snap is not None and (a.settings_snapshot or {}).get("typed"):
+        conv = typed_answer.convert({**snap, "answer": answer})
+        if conv["type"] == "open":
+            return scoring.grade("open", conv["answer"], value)
+    return scoring.grade(qtype, answer, value)
 
 
 def drop(question_id: int) -> list[Change]:

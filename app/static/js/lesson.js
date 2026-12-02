@@ -42,6 +42,23 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lessonNav); else lessonNav();
 
+  // Havola kichik mavzuga (#k…) olib kelsa — rasm va sxemalar yuklanib balandlik o'zgarganda ham o'sha joyda qoladi
+  // («Xatolar analitikasi», «Qayta o'zlashtirish»). Foydalanuvchi o'zi aylantirsa yoki 4 soniya o'tsa — to'xtaydi.
+  function keepAnchor() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (!target || !target.closest(".lesson-body")) return;
+    var stop = false;
+    function off() { stop = true; }
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, off, { once: true, passive: true }); });
+    function align() { if (!stop) target.scrollIntoView({ block: "start" }); }
+    document.querySelectorAll(".lesson-body img").forEach(function (img) { if (!img.complete) img.addEventListener("load", align, { once: true }); });
+    window.addEventListener("load", align, { once: true });
+    [150, 600, 1500].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(off, 4000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", keepAnchor); else keepAnchor();
+
   // «Mavzu testini boshlash» — mavzu birinchi marta oxirigacha ko'rib chiqilgach paydo bo'ladi.
   // Bir marta ko'rilgani qurilmada eslab qolinadi (keyingi kirishda tugma darhol ko'rinadi).
   function endGate() {

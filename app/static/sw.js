@@ -8,7 +8,7 @@
    - PAGES: faqat o'qituvchi sahifalari (/app/, /test/) — oflayn ochish uchun. Eng ko'pi PAGE_LIMIT ta,
      eskisi o'chiriladi. Ekspert/admin panellari, kirish sahifalari va /api/ javoblari keshlanmaydi
      (shaxsiy yoki tez o'zgaradigan ma'lumot). Chiqishda (/chiqish) server Clear-Site-Data bilan hammasini tozalaydi. */
-var VERSION = "rm-v19";
+var VERSION = "rm-v20";
 var STATIC = VERSION + "-static", PAGES = VERSION + "-pages", PACK = "rm-pack", PAGE_LIMIT = 50;
 var CORE = [
   "/static/css/app.css",
@@ -23,7 +23,10 @@ var CORE = [
   "/static/js/offline.js",
   "/static/js/particles.js",
   "/static/vendor/alpine-3.14.1.min.js",
-  "/static/fonts/inter-latin-wght.woff2",
+  "/static/css/fonts-ui.css",
+  "/static/css/fonts-serif.css",
+  "/static/fonts/inter-100-latin.woff2",
+  "/static/fonts/source-serif-4-400-latin.woff2",
   "/static/icon.svg",
   "/static/icons/icon-192.png",
   "/static/icons/apple-touch-icon.png",

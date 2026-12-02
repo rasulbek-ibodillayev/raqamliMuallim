@@ -136,11 +136,12 @@ def test_mastered_lessons_need_no_test(app, client, topic):
     with app.app_context():
         a = attempts()[0]
         offline.activate(a)
+        snaps = at._snapshots(a)                            # urinishdagi ko'rinish (qisqa javob yoziladi)
         for i in a.items:
-            q = db.session.get(Question, i.question_id)
-            ans = q.answer
-            v = ans.get("value") if q.type == "open" else ans.get("pairs") if q.type == "matching" else (
-                ans["keys"][0] if q.type == "single" else ans["keys"])
+            s = snaps[i.position][0]
+            ans = s["answer"]
+            v = ans.get("value") if s["type"] == "open" else ans.get("pairs") if s["type"] == "matching" else (
+                ans["keys"][0] if s["type"] == "single" else ans["keys"])
             i.answer = {"v": v}
         at.finish(a)
         assert a.score_pct == 100

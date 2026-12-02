@@ -262,7 +262,7 @@ def _settings_ctx(**extra):
     from ..services import tts
     n, size = tts.stats()
     return {"items": [(k, i, conf.get(k)) for k, i in conf.ITEMS.items()], "groups": {k: i.group for k, i in conf.ITEMS.items()},
-            "panel": "admin", "voice": {"on": tts.enabled(), "n": n, "mb": round(size / tts.MB, 1)}, **extra}
+            "panel": "admin", "voice": {"key": tts.configured(), "on": tts.enabled(), "n": n, "mb": round(size / tts.MB, 1)}, **extra}
 
 
 @bp.route("/sozlamalar", methods=["GET", "POST"])

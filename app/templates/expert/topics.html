@@ -160,7 +160,7 @@
                     <button class="self-start btn btn-ghost btn-sm" type="button" @click="b.data.links.push({ title: '', url: '' })">{{ icon("plus", "ico-sm") }}{{ _("Havola biriktirish") }}</button></div></template>
                   {# Nazorat savoli: o'qituvchi rejimida shu joyda dars to'xtab, o'quvchidan so'raladi (javobi saqlanmaydi) #}
                   <template x-if="b.kind === 'quiz'"><div class="stack stack-sm">
-                    <p class="xs muted">{{ _("O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, matnli rejimda ko‘rinmaydi.") }}</p>
+                    <p class="xs muted">{{ _("O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, o‘quvchi rejimida ko‘rinmaydi.") }}</p>
                     <input class="input strong" x-model="b.data.question" maxlength="300" placeholder="{{ _('Savol: masalan, funksiya qaysi so‘z bilan e’lon qilinadi?') }}" aria-label="{{ _('Savol matni') }}">
                     <template x-for="(o, oi) in b.data.options" :key="oi">
                       <div class="row row-sm">

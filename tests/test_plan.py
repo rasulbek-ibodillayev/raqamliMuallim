@@ -85,7 +85,7 @@ def test_fresh_plan_opens_first_topic_only(ctx):
     assert [t["state"] for t in p.interims] == ["locked", "locked"] and p.final["state"] == "locked"
     assert p.daily["state"] == "locked" and p.monthly is None and not p.has_results       # mavzu o'zlashtirilmaguncha
     assert p.summary["done"] == 0 and p.summary["total"] == 7 and p.summary["next_control"] == "3 mavzu"
-    assert [i.get("type", "t") for i in p.items][:4] == ["t", "daily", "t", "t"]
+    assert [i.get("type", "t") for i in p.items][:3] == ["t", "t", "t"]     # yopiq kunlik test rejada ko'rinmaydi
 
 
 def test_lessons_then_topic_test_then_next_topic(ctx):
@@ -174,6 +174,22 @@ def test_interim_locked_until_group_mastered(ctx):
     assert p.interims[0]["state"] == "locked" and "rid" not in p.interims[0]
 
 
+def test_failed_interim_must_be_retaken(ctx):
+    """Tuzatish 02.12: oraliq sinov < 70% — o'tilmagan: mavzular qayta o'zlashtirilgach sinov yana navbatda va
+    topshirilmaguncha keyingi mavzu ochilmaydi; ≥ 70% bilan qayta topshirilgach — o'tildi."""
+    master(1, 2, 3)
+    bad = run("interim", good=False)
+    assert bad.score_pct < 70
+    master(1, 2, 3)                                         # qayta o'zlashtirildi (relearn → done)
+    p = plan()
+    assert p.interims[0]["state"] == "due" and p.blocker is p.interims[0] and "qayta topshiring" in p.interims[0]["note"]
+    assert p.current["name"] == "T4" and p.current["state"] == "locked"
+    good = run("interim")
+    p = plan()
+    assert p.interims[0]["state"] == "done" and p.interims[0]["rid"] == good.id and p.blocker is None
+    assert p.current["state"] == "current"
+
+
 def test_monthly_due_after_30_days(ctx):
     master(1, 2)
     run("daily", days=29)
@@ -186,17 +202,40 @@ def test_monthly_due_after_30_days(ctx):
     assert p.monthly["state"] == "locked" and p.blocker is None and p.monthly not in p.items
 
 
+def daily_items(p):
+    return [i for i in p.items if i.get("type") == "daily"]
+
+
 def test_daily_and_weekly(ctx):
-    assert plan(sunday=True).items[1]["type"] == "daily" and not any(i.get("type") == "weekly" for i in plan(sunday=True).items)
+    assert not daily_items(plan(sunday=True)) and not any(i.get("type") == "weekly" for i in plan(sunday=True).items)
     master(1)
     assert any(i.get("type") == "weekly" and i["state"] == "due" for i in plan(sunday=True).items)
     assert not any(i.get("type") == "weekly" for i in plan(sunday=False).items)
+    p = plan()                                                  # joriy (ochilgan) mavzu ostida
+    assert daily_items(p) and p.items[p.items.index(p.current) + 1]["type"] == "daily"
     a = run("daily")
     p = plan()
     assert p.daily["state"] == "done" and p.daily["rid"] == a.id and pl.today_items(p)[-1]["done"]
+    assert not daily_items(p)                                   # bajarildi — ertagacha rejada yo'q
     a.finished_at -= timedelta(days=1)
     db.session.commit()
     assert plan().daily["state"] == "due"
+
+
+def test_daily_can_be_skipped_for_today(ctx, as_role):
+    """Tuzatish 02.12: «Rad etish» — kunlik test ertangi kungacha rejada ko'rinmaydi."""
+    master(1)
+    c = as_role("user")
+    assert "kunlik-test/rad-etish" in c.get("/app/reja").get_data(as_text=True)
+    r = c.post("/app/kunlik-test/rad-etish", headers={"Accept": "application/json"})
+    assert r.status_code == 200 and r.json["ok"]
+    db.session.expire_all()
+    p = plan()
+    assert p.daily["state"] == "skipped" and not daily_items(p) and all(i.get("test") != "daily" for i in pl.today_items(p))
+    assert "rad etildi" in next(t for t in pl.schedule(p) if t["type"] == "daily")["note"]
+    me().daily_skip_on -= timedelta(days=1)                     # ertasi kuni — yana chiqadi
+    db.session.commit()
+    assert plan().daily["state"] == "due" and daily_items(plan())
 
 
 def test_final_opens_when_everything_mastered(ctx):
@@ -208,6 +247,9 @@ def test_final_opens_when_everything_mastered(ctx):
     run("final")
     p = plan()
     assert p.final["state"] == "done" and pl.next_step(p)["kind"] == "finished"
+    master(2, status="relearn", pct=50)                     # mavzu qaytdi: yakuniy diagnostika yana yopiq
+    p = plan()
+    assert p.final["state"] == "locked" and "rid" not in p.final and p.current["name"] == "T2"
 
 
 # ---------------- Sanalar va prognoz ----------------
@@ -304,6 +346,8 @@ def test_errors_page(ctx, as_role):
     assert [e["wrong"] for e in items] == [2] * 4            # takrorsiz 3 + 1 savol; shu kichik mavzuda 2 ta testda xato
     html = c.get("/app/xatolar").get_data(as_text=True)
     assert "Xato qilingan savollar · 4" in html and "2 marta xato" in html and a.id
+    # Savol bosilganda — shu savol tegishli darsga, kichik mavzu joyiga (Tuzatish 02.12)
+    assert html.count(f'href="/app/dars/{topic(1)}#k{sub("T1a")}"') == 4 and f"/app/natijalar/{a.id}" not in html
 
 
 def test_lesson_without_questions_does_not_block(app, as_role):

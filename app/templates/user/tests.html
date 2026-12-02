@@ -50,42 +50,43 @@
   {% if current_user.starting %}
   <p class="small muted">{{ _("Diagnostika yakunlangach boshqa testlar va bo‘limlar ochiladi.") }}</p>
   {% else %}
+  {# Ixtiyoriy va majburiy testlar — har biri alohida karta (.card-list) #}
   {# ---------- 2. Ixtiyoriy testlar ---------- #}
   <section class="stack">
     <h2 class="eyebrow">{{ _("Ixtiyoriy testlar") }}</h2>
     {% if not can_optional %}
-    <div class="card list">
+    <div class="card-list">
       {% for ic, name in [("clock", _("Attestatsiya testi")), ("calendar", _("Haftalik test")), ("settings", _("Ixtiyoriy test")), ("target", _("Xatolar ustida ishlash"))] %}
-      <div class="list-item u-op-_6" aria-disabled="true"><span class="list-ico">{{ icon(ic) }}</span><div class="grow"><div>{{ name }}</div></div>{{ icon("lock", "ico-sm faint") }}</div>
+      <div class="card list-item u-op-_6" aria-disabled="true"><span class="list-ico">{{ icon(ic) }}</span><div class="grow"><div>{{ name }}</div></div>{{ icon("lock", "ico-sm faint") }}</div>
       {% endfor %}
     </div>
     <p class="small muted">{{ _("Kamida bitta mavzuni o‘zlashtirganingizdan keyin ochiladi: ixtiyoriy testlar o‘zlashtirilgan mavzulardan tuziladi.") }}</p>
     {% else %}
-    <div class="card list">
-      <a class="list-item" href="{{ url_for('test.exam') }}">
+    <div class="card-list">
+      <a class="card list-item" href="{{ url_for('test.exam') }}">
         <span class="list-ico">{{ icon("clock") }}</span>
         <div class="grow"><div class="strong">{{ _("Attestatsiya testi") }}</div><div class="sub">{{ _("%(n)s ta savol · %(m)s daqiqa · real attestatsiya interfeysi", n=conf("exam_n"), m=conf("exam_minutes")) }}</div></div>
         {{ badge(_("O‘zlashtirilgan mavzulardan"), "blue") }}{{ icon("chevron-right", "ico-sm chev") }}
       </a>
       {% if sunday %}
-      <a class="list-item" href="{{ url_for('test.question', turi='haftalik', kun=request.args.get('kun')) }}">
+      <a class="card list-item" href="{{ url_for('test.question', turi='haftalik', kun=request.args.get('kun')) }}">
         <span class="list-ico">{{ icon("calendar") }}</span>
         <div class="grow"><div class="strong">{{ _("Haftalik test") }}</div><div class="sub">{{ _("Bugun yakshanba · o‘zlashtirilgan mavzulardan · 3 bosqich") }}</div></div>
         {{ badge(_("Bugun ochiq"), "green") }}{{ icon("chevron-right", "ico-sm chev") }}
       </a>
       {% else %}
-      <div class="list-item u-op-_6" aria-disabled="true">
+      <div class="card list-item u-op-_6" aria-disabled="true">
         <span class="list-ico">{{ icon("calendar") }}</span>
         <div class="grow"><div>{{ _("Haftalik test") }}</div><div class="sub">{{ _("Faqat yakshanba ochiladi · keyingisi: %(d)s", d=next_sunday) }}</div></div>
         {{ icon("lock", "ico-sm faint") }}
       </div>
       {% endif %}
-      <a class="list-item" href="{{ url_for('user.optional') }}">
+      <a class="card list-item" href="{{ url_for('user.optional') }}">
         <span class="list-ico">{{ icon("settings") }}</span>
         <div class="grow"><div class="strong">{{ _("Ixtiyoriy test") }}</div><div class="sub">{{ _("Mavzular va savollar sonini o‘zingiz tanlaysiz · o‘zlashtirish foiziga ta’sir qilmaydi") }}</div></div>
         {{ icon("chevron-right", "ico-sm chev") }}
       </a>
-      <a class="list-item" href="{{ url_for('user.errors') }}">
+      <a class="card list-item" href="{{ url_for('user.errors') }}">
         <span class="list-ico">{{ icon("target") }}</span>
         <div class="grow"><div class="strong">{{ _("Xatolar ustida ishlash") }}</div><div class="sub">{{ _("Xatolaringizga o‘xshash testlar · savollar sonini tanlaysiz") }}</div></div>
         {{ icon("chevron-right", "ico-sm chev") }}
@@ -97,10 +98,10 @@
   {# ---------- 3. Majburiy testlar jadvali ---------- #}
   <section class="stack">
     <div class="row between wrap"><h2 class="eyebrow">{{ _("Majburiy testlar") }}</h2><a class="xs link" href="{{ url_for('user.plan') }}">{{ _("O‘quv rejada ko‘rish") }}</a></div>
-    <div class="card list">
-      {% if not schedule %}<div class="card-pad small muted">{{ _("Majburiy testlar reja tuzilgach chiqadi.") }}</div>{% endif %}
+    <div class="card-list">
+      {% if not schedule %}<div class="card card-pad small muted">{{ _("Majburiy testlar reja tuzilgach chiqadi.") }}</div>{% endif %}
       {% for t in schedule %}
-      <div class="list-item {{ 'u-op-_6' if t.state == 'locked' }}">
+      <div class="card list-item {{ 'u-op-_6' if t.state == 'locked' }}">
         <span class="list-ico">{{ icon("check" if t.state == "done" else test_types[t.type][1]) }}</span>
         <div class="grow"><div>{{ t.name }}</div>
           <div class="sub">{% if t.state == "locked" %}{{ _("Taxminiy sana:") }} <b>{{ t.date }}</b> · {% endif %}{{ t.note }}

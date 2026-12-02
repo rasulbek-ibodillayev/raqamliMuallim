@@ -68,7 +68,8 @@
     {% if not ok and r.why %}<div class="card card-flat small u-p-12-14 u-c-text2"><b>{{ _("Izoh.") }}</b> {{ r.why }}</div>{% endif %}
     <div class="row wrap row-sm">
       {% if not ok %}<a class="btn btn-ai btn-sm" href="{{ url_for('user.tutor', savol=r.solve or r.ref) }}">{{ icon("sparkle", "ico-sm") }}{{ _("Yechimini ko‘rish") }}</a>{% endif %}
-      {{ objection_btn(r.ref, r.q, "self-start", r.objected) }}
+      {# E'tiroz — faqat xato, qisman to'g'ri yoki javobsiz savolga (Tuzatish 02.12); yuborilgani holati bilan ko'rinadi #}
+      {% if (not ok and not r.dropped) or r.objected %}{{ objection_btn(r.ref, r.q, "self-start", r.objected) }}{% endif %}
     </div>
   </li>
   {% endfor %}

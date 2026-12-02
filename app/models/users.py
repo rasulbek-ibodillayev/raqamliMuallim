@@ -54,6 +54,7 @@ class User(Timestamps, db.Model):
     start_mode: Mapped[str | None] = mapped_column(String(6))                    # START_MODES
     notif_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # bildirishnomalar shu vaqtgacha o'qilgan
     warned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # 6 oylik o'chirish ogohlantirishi (services/inactive.py)
+    daily_skip_on: Mapped[date | None] = mapped_column(Date)                       # shu kuni kunlik test rad etilgan (plan.py)
 
     # Flask-Login: sessiyada "<id>.<belgi>" saqlanadi; is_active=False bo'lsa kira olmaydi
     def get_id(self) -> str:

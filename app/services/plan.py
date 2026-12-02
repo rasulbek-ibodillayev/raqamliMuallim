@@ -4,10 +4,13 @@ Rejaga tasdiqlangan savollari bor, nashr qilingan mavzular kontent tartibida kir
 (user_topic_progress.flags: "diagnostic", status hali ham o'zlashtirilgan) rejadan chiqariladi.
 
 - Joriy mavzu — hali o'zlashtirilmagan birinchi mavzu; undan keyingilari yopiq (taxminiy sana bilan).
-- Har 3 mavzudan keyin — oraliq sinov (majburiy). Uchala mavzu o'zlashtirilgach navbati keladi.
+- Har 3 mavzudan keyin — oraliq sinov (majburiy). Uchala mavzu o'zlashtirilgach navbati keladi. Faqat ≥ 70% bilan
+  o'tilgan hisoblanadi: past chiqsa mavzular qayta o'zlashtiriladi va sinov qayta topshiriladi (Tuzatish 02.12).
 - Oylik test — oxirgi oylik testdan (yoki birinchi testdan) 30 kun o'tgach (majburiy).
 - Oraliq yoki oylik test navbati kelgan bo'lsa, hali boshlanmagan keyingi mavzu ochilmaydi (boshlangani tugatiladi).
-- Kunlik test — har kuni (majburiy); haftalik — yakshanba, o'zlashtirilgan mavzu bo'lsa (ixtiyoriy).
+- Kunlik test — har kuni (majburiy), birinchi mavzu o'zlashtirilgach; rejada joriy mavzu ostida turadi. Bajarilsa yoki
+  rad etilsa (users.daily_skip_on) — ertangi kungacha rejada ko'rinmaydi, natijasi «Natijalarim»da qoladi (Tuzatish 02.12).
+- Haftalik — yakshanba, o'zlashtirilgan mavzu bo'lsa (ixtiyoriy).
 - Yakuniy diagnostika — barcha mavzular o'zlashtirilgach.
 
 Sanalar: attestatsiya sanasi bo'lsa, qolgan mavzular unga reserve_days kun qolguncha teng taqsimlanadi; bo'lmasa — har
@@ -22,7 +25,7 @@ from flask_babel import gettext as _
 from sqlalchemy import func, select
 
 from ..extensions import db
-from ..models import Section, TestAttempt, Topic, User, UserTopicProgress
+from ..models import AttemptItem, Question, Section, Subtopic, TestAttempt, Topic, User, UserTopicProgress
 from . import catalog
 from . import settings as conf
 from . import test_builder as tb
@@ -135,16 +138,24 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
 
     groups = [p.topics[i:i + INTERIM_EVERY] for i in range(0, len(p.topics) - INTERIM_EVERY + 1, INTERIM_EVERY)]
     taken = _interim_attempts(groups, by_kind["interim"])
+
+    def passed(g):
+        r = taken.get(g)
+        return r is not None and r.score_pct is not None and r.score_pct >= PASS_MIN
+
     for g, group in enumerate(groups):
         name = _("Oraliq sinov testi: %(a)s–%(b)s mavzular", a=g * INTERIM_EVERY + 1, b=(g + 1) * INTERIM_EVERY)
         n = sum(len(t["lessons"]) for t in group)
         done = taken.get(g)
         ready = all(t["state"] == "done" for t in group)
-        # Uchala mavzu o'zlashtirilmaguncha oraliq sinov yopiq — oldin topshirilgan bo'lsa ham (Tuzatish 01.12.1)
-        if done is not None and ready:
+        # Uchala mavzu o'zlashtirilmaguncha oraliq sinov yopiq — oldin topshirilgan bo'lsa ham (Tuzatish 01.12.1).
+        # O'tilgan — faqat oxirgi urinish ≥ 70%; past bo'lsa, mavzular qayta o'zlashtirilgach qayta topshiriladi (02.12)
+        if done is not None and ready and passed(g):
             it = test("interim", name, "done", pct=int(done.score_pct), rid=done.id, min=n)
-        elif ready and all(k in taken for k in range(g)):
-            it = test("interim", name, due_state("interim"), min=n, note=_("Topshirilmaguncha keyingi mavzu ochilmaydi"))
+        elif ready and all(passed(k) for k in range(g)):
+            note = (_("Oldingi natija %(p)s%% — qayta topshiring. Topshirilmaguncha keyingi mavzu ochilmaydi", p=int(done.score_pct))
+                    if done is not None else _("Topshirilmaguncha keyingi mavzu ochilmaydi"))
+            it = test("interim", name, due_state("interim"), min=n, note=note)
         else:
             end = max((t["start"] for t in group if t.get("start")), default=today)
             it = test("interim", name, "locked", min=n, date=day_month(end + timedelta(days=math.ceil(step))),
@@ -163,7 +174,9 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
     last_daily = by_kind["daily"][-1] if by_kind["daily"] else None
     daily_done = last_daily is not None and last_daily.finished_at.astimezone(TASHKENT).date() == today
     # Kunlik test o'zlashtirilgan mavzulardan: birinchi mavzu o'zlashtirilmaguncha qulf
-    daily_state = "done" if daily_done else (due_state("daily") if any_mastered or "daily" in open_kinds else "locked")
+    daily_skipped = user.daily_skip_on == today and "daily" not in open_kinds
+    daily_state = "done" if daily_done else ("skipped" if daily_skipped else
+                                             (due_state("daily") if any_mastered or "daily" in open_kinds else "locked"))
     p.daily = test("daily", _("Kunlik test"), daily_state, min=conf.get("daily_n"),
                    note=_("Ko‘p xato qilayotgan mavzulardan") if daily_state != "locked" else _("Birinchi mavzu o‘zlashtirilgach ochiladi"),
                    **(last("daily") if daily_done else {}))
@@ -178,7 +191,9 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
     if p.topics or p.excluded:
         everything = not remaining
         fin_date = today + timedelta(days=math.ceil(len(remaining) * step))
-        if by_kind["final"]:
+        # Barcha mavzular o'zlashtirilmaguncha yakuniy diagnostika yopiq — oldin topshirilgan bo'lsa ham (mavzu qayta
+        # o'zlashtirishga qaytgan bo'lishi mumkin); eski natija «Natijalarim»da qoladi
+        if by_kind["final"] and everything:
             p.final = test("final", _("Yakuniy diagnostika"), "done", min=90, **last("final"))
         else:
             p.final = test("final", _("Yakuniy diagnostika"), due_state("final") if everything else "locked", min=90,
@@ -199,14 +214,27 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
 
 
 def _interim_attempts(groups: list[list[dict]], rows) -> dict[int, object]:
-    """Oraliq sinov urinishlari → guruh tartib raqami. Urinish o'z mavzulari bo'yicha (settings_snapshot.topic_ids)
-    bog'lanadi; mavzulari yozilmagan eski urinishlar bo'sh guruhlarga tartib bilan."""
+    """Oraliq sinov urinishlari → guruh tartib raqami (bir guruhda bir nechta bo'lsa — eng oxirgisi).
+    Urinish o'z mavzulari bo'yicha bog'lanadi: settings_snapshot.topic_ids, yozilmagan eski urinishda — savollarining
+    mavzulari (eng ko'p mos kelgan guruh); savollari arxivlangan bo'lsa — bo'sh guruhlarga tartib bilan."""
     keys = [sorted(t["id"] for t in g) for g in groups]
     taken, legacy = {}, []
-    for r in rows:                                  # eskisidan: bir guruhda bir nechta bo'lsa, eng oxirgisi
+    old = [r.id for r in rows if not (r.settings_snapshot or {}).get("topic_ids")]
+    seen: dict[int, set[int]] = defaultdict(set)
+    if old:
+        for aid, tid in db.session.execute(
+                select(AttemptItem.attempt_id, Subtopic.topic_id).distinct()
+                .join(Question, Question.id == AttemptItem.question_id).join(Subtopic, Subtopic.id == Question.subtopic_id)
+                .where(AttemptItem.attempt_id.in_(old))):
+            seen[aid].add(tid)
+    for r in rows:                                  # eskisidan yangisiga
         ids = sorted((r.settings_snapshot or {}).get("topic_ids") or [])
         if ids and ids in keys:
             taken[keys.index(ids)] = r
+        elif not ids and seen.get(r.id):
+            best = max(range(len(keys)), key=lambda k: len(seen[r.id] & set(keys[k])), default=None)
+            if best is not None and seen[r.id] & set(keys[best]):
+                taken[best] = r
         elif not ids:
             legacy.append(r)
     for g in range(len(groups)):
@@ -232,7 +260,9 @@ def _topic(t, pr, mastered, by_lesson, by_topic) -> dict:
 
 
 def _assemble(p: Plan, weekly) -> None:
-    extra = [t for t in (p.daily if p.topics else None, weekly) if t]
+    # Kunlik test rejada faqat ochiq yoki boshlangan bo'lsa (bajarilgani, rad etilgani, hali yopig'i — ko'rinmaydi)
+    daily = p.daily if p.topics and p.daily and p.daily["state"] in ("due", "started") else None
+    extra = [t for t in (daily, weekly) if t]
     if p.monthly and p.monthly["state"] != "locked":
         extra.append(p.monthly)
     placed = False
@@ -353,7 +383,7 @@ def today_items(p: Plan) -> list[dict]:
         if len(left) <= 4:
             out.append({"title": _("Mavzu testi"), "sub": _("Majburiy · %(n)s savol", n=2 * len(t["lessons"])),
                         "min": 2 * len(t["lessons"]), "done": False, "icon": "clipboard", "topic_test": t})
-    if p.daily and p.topics and p.daily["state"] != "locked":
+    if p.daily and p.topics and p.daily["state"] not in ("locked", "skipped"):
         out.append({"title": p.daily["name"], "sub": _("Majburiy · ko‘p xato qilayotgan mavzulardan"), "min": p.daily["min"],
                     "done": p.daily["state"] == "done", "icon": "zap", "test": "daily", "rid": p.daily.get("rid")})
     return out
@@ -364,7 +394,8 @@ def schedule(p: Plan) -> list[dict]:
     out = []
     if p.daily and p.topics:
         d = p.daily
-        note = {"done": _("Bugungisi topshirildi · ertaga yangisi"), "locked": d["note"]}.get(d["state"], _("Bugun ochiq"))
+        note = {"done": _("Bugungisi topshirildi · ertaga yangisi"), "skipped": _("Bugungisi rad etildi · ertaga yangisi"),
+                "locked": d["note"]}.get(d["state"], _("Bugun ochiq"))
         out.append({**d, "note": note})
     if p.current:
         t = p.current

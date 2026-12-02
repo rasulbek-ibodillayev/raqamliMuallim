@@ -63,6 +63,8 @@ def test_lesson_renders_blocks(app, client):
     assert "js/teacher.js" in html and "data-teacher" in html and "data-tm-bar" in html and "data-tm-checkcard" in html
     assert 'data-tm-block="text"' in html and 'data-tm-block="table"' in html
     assert client.get("/sw.js").get_data(as_text=True).count("/static/js/teacher.js") == 1
+    # Yangi dars (dars testi topshirilmagan) — rejim so'raladi; «Matnli rejim» endi «O'quvchi rejimi»
+    assert "data-tm-new" in html and "tm-veil" in html and "data-tm-choose" in html and "O‘quvchi rejimi" in html and "Matnli rejim" not in html
     assert client.get(f"/app/dars/{_topic_id(app, 'Sanoq sistemalari')}").status_code == 404
     assert client.get("/app/dars/999999").status_code == 404
 

@@ -21,7 +21,7 @@
     {% for g, title in [("count", _("Savollar soni")), ("plan", _("O‘quv reja")), ("ai", _("AI va ovoz"))] %}
     <section class="card" x-show="tab === '{{ g }}'" {{ 'x-cloak' if g != 'count' }}>
       <div class="card-head"><div><div class="strong">{{ title }}</div>
-        {% if g == "ai" %}<div class="xs muted">{{ _("Server ovozi:") }} {{ _("ulangan") if voice.on else _("ulanmagan (AZURE_SPEECH_KEY)") }} · {{ _("%(n)s ta ovoz, %(mb)s MB", n=voice.n, mb=voice.mb) }}</div>{% endif %}</div></div>
+        {% if g == "ai" %}<div class="xs muted">{{ _("Server ovozi:") }} {{ _("yoqilgan") if voice.on else (_("kalit bor, o‘chiq — darslar tayyor bo‘lgach «Darsda server ovozi»ni 1 qiling") if voice.key else _("ulanmagan (AZURE_SPEECH_KEY)")) }} · {{ _("%(n)s ta ovoz, %(mb)s MB", n=voice.n, mb=voice.mb) }}</div>{% endif %}</div></div>
       <div class="list">
         {% for key, i, value in items if i.group == g %}
         <div class="list-item"><div class="grow"><label for="s-{{ key }}">{{ i.label }}</label><div class="sub">{{ i.hint }} · {{ _("standart: %(n)s", n=i.default) }}</div>{{ field_error(key, errors) }}</div>

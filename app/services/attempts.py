@@ -22,7 +22,7 @@ from sqlalchemy import func, select, tuple_
 
 from ..extensions import db
 from ..models import AttemptItem, Question, QuestionVersion, Subtopic, TestAttempt, Topic
-from . import archive, generator, media, progress, scoring, seen, versions
+from . import archive, generator, media, progress, scoring, seen, typed_answer, versions
 from .archive import rows as rows_of
 
 PARTIAL_TYPES = ("multiple", "matching")      # qisman ball beriladigan turlar
@@ -110,6 +110,8 @@ def _insert(user_id: int, kind: str, parts: list[list[Picked]], *, levels=None, 
         stage, seconds = 1, stages[0]["seconds"]
     if seconds:
         snap["seconds"] = seconds
+    if kind != "exam":                  # o'quv testlarida qisqa javobli savol yoziladi (typed_answer); attestatsiya — variantli
+        snap["typed"] = True
     attempt = TestAttempt(
         user_id=user_id, kind=kind, status=status, topic_id=topic_id, subtopic_id=subtopic_id, stage=stage, total=len(flat),
         client_uuid=client_uuid or uuid.uuid4(), settings_snapshot=snap,
@@ -235,7 +237,8 @@ def _snapshots(a: TestAttempt, items: list | None = None) -> dict[int, tuple[dic
         .join(Question, Question.id == QuestionVersion.question_id).join(Subtopic, Subtopic.id == Question.subtopic_id)
         .where(tuple_(QuestionVersion.question_id, QuestionVersion.version)
                .in_([(i.question_id, i.question_version) for i in items]))).all()
-    info = {(qid, ver): (versions.read(values), sid, tid) for qid, ver, sid, tid, *values in rows}
+    conv = typed_answer.convert if (a.settings_snapshot or {}).get("typed") else (lambda s: s)
+    info = {(qid, ver): (conv(versions.read(values)), sid, tid) for qid, ver, sid, tid, *values in rows}
     return {i.position: info[i.question_id, i.question_version] for i in items if (i.question_id, i.question_version) in info}
 
 

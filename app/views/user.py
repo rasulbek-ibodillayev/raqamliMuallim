@@ -14,7 +14,7 @@ def _recommended():
     from ..services import catalog
     rows = catalog.recommended_lessons(current_user.id)
     for r in rows:
-        r["url"] = (url_for("user.lesson_topic", topic_id=r["topic_id"], _anchor=f"k{r['sid']}") if r["has_lesson"]
+        r["url"] = (url_for("user.lesson_topic", topic_id=r["topic_id"], qayta=r["rid"], _anchor=f"k{r['sid']}") if r["has_lesson"]
                     else url_for("user.topic", topic_id=r["topic_id"]))
     return rows
 
@@ -24,8 +24,13 @@ def _plan_urls(p):
     for t in p.topics:
         base = url_for("user.lesson_topic" if t["has_lesson"] else "user.topic", topic_id=t["id"])
         t["url"], t["test_url"] = base, url_for("test.question", turi="mavzu", mavzu=t["id"])
+        # «Qayta o'zlashtirish» havolalari: ?qayta=<natija> — darsda rejim yana so'raladi (Tuzatish 02.12)
+        t["relearn_url"] = (url_for("user.lesson_topic", topic_id=t["id"], qayta=t["test"]["rid"]) if t["has_lesson"] and t["test"]
+                            else base)
         for x in t["lessons"]:
             x["url"] = f"{base}#k{x['id']}" if x["has_blocks"] else base
+            x["relearn_url"] = (url_for("user.lesson_topic", topic_id=t["id"], qayta=x["rid"], _anchor=f"k{x['id']}")
+                                if x["has_blocks"] and x.get("rid") else x["url"])
             x["test_url"] = url_for("test.question", turi="dars", dars=x["id"]) if x["testable"] else None
     from .test import SLUG_OF
     for i in [*p.items, *p.interims, p.monthly, p.daily, p.final]:
@@ -251,7 +256,18 @@ def lesson_topic(topic_id):
     return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack,
                            open_n=len(gate) if pack is not None else open_lessons(gate), gate=gate, pass_min=m.PASS_MIN,
                            rids=catalog.lesson_result_ids(current_user.id, topic_id),
-                           all_passed=all(p is not None and p >= m.PASS_MIN for p in gate), tts_on=_tts_on())
+                           all_passed=all(p is not None and p >= m.PASS_MIN for p in gate), tts_on=_tts_on(),
+                           relearn=_relearn_round(topic_id))
+
+
+def _relearn_round(topic_id: int) -> str | None:
+    """Rejim qayta so'raladigan holat belgisi: «Qayta o'zlashtirish» havolasidan kelgan (?qayta=<natija>) yoki mavzu
+    «qayta o'zlashtirish»da (sababchi test). Har belgi uchun bir marta so'raladi (teacher.js)."""
+    from flask_login import current_user
+
+    from ..services import catalog
+    q = request.args.get("qayta", type=int)
+    return f"q{q}" if q and 0 < q < 2 ** 31 else catalog.relearn_token(current_user.id, topic_id)
 
 
 def _tts_on() -> bool:
@@ -502,6 +518,18 @@ def tests():
     return render_template("user/tests.html", **_tests_ctx())
 
 
+@bp.post("/kunlik-test/rad-etish")
+def daily_skip():
+    """Bugungi kunlik testni rad etish: ertangi kungacha rejada ko'rinmaydi (Tuzatish 02.12)."""
+    from flask_login import current_user
+
+    from ..extensions import db
+    from ..services.timefmt import now as tk_now
+    current_user.daily_skip_on = tk_now().date()
+    db.session.commit()
+    return respond(redirect_to=url_for("user.plan"), message=_("Bugungi kunlik test rad etildi. Ertaga yangisi chiqadi"))
+
+
 @bp.post("/testlar/<uuid:key>/bekor")
 def test_cancel(key):
     """Yakunlanmagan IXTIYORIY testni bekor qilish (javoblar o'chiriladi). Majburiy testni bekor qilib bo'lmaydi."""
@@ -603,6 +631,9 @@ def errors():
 
     from ..services import catalog
     items, total = catalog.error_items(current_user.id)
+    for e in items:                                   # savol tegishli darsga (kichik mavzu joyiga); darsi yo'q bo'lsa — mavzuga
+        e["url"] = (url_for("user.lesson_topic", topic_id=e["topic_id"], _anchor=f"k{e['sid']}") if e["has_lesson"]
+                    else url_for("user.topic", topic_id=e["topic_id"]))
     return render_template("user/errors.html", recommended=_recommended(), items=items, total=total)
 
 

@@ -5,13 +5,7 @@
    12px radius, Inter shrifti, bitta asosiy rang.
    ========================================================= */
 
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../fonts/inter-latin-wght.woff2") format("woff2");
-}
+/* Shriftlar: css/fonts-ui.css (Inter, lotin + kirill) va css/fonts-serif.css (Source Serif 4) — base.html da ulanadi */
 
 :root {
   --bg: #f8fafc;
@@ -56,6 +50,7 @@
   --tabbar-h: 64px;
 
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;     /* uzun matn va sarlavhalar (claude.ai uslubi) */
   --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
 
   /* Tipografika shkalasi — barcha matn o'lchamlari shu tokenlardan */
@@ -596,7 +591,12 @@ a.list-item:hover, button.list-item:hover { background: var(--surface-2); }
 .q-legend i.dk { background: var(--yellow); border-color: var(--yellow); }
 .btn-warn { background: var(--yellow); border-color: var(--yellow); color: #fff; }
 .q-foot { flex-wrap: wrap; }
-@media (max-width: 480px) { .q-foot .btn-primary { flex-basis: 100%; order: 3; } }
+@media (max-width: 480px) {
+  .q-foot { gap: 8px; }
+  .q-foot .btn-primary { flex-basis: 100%; order: 3; }
+  .q-foot > .btn:not(.btn-primary) { padding-inline: 10px; }
+  .q-foot > .btn-outline { flex: 1 1 auto; }
+}
 
 /* Parol menejeri taklif qilmasligi kerak bo'lgan tasdiq maydoni (akkauntni o'chirish): matn yulduzcha bo'lib ko'rinadi */
 .input.masked { -webkit-text-security: disc; text-security: disc; font-family: inherit; }
@@ -1243,7 +1243,12 @@ a.plan-test-row:hover { border-style: solid; }
 .q-where { gap: 4px; }
 /* Natijalarim: test nomi to'liq ko'rinadi (qisqartirilmaydi); telefonda holat nom ostiga tushadi */
 .res-name > div:first-child { overflow-wrap: anywhere; }
-@media (max-width: 480px) { .res-item { flex-wrap: wrap; } .res-item .res-name { flex-basis: calc(100% - 90px); } .res-item > .status-dot, .res-item > .badge { margin-left: 56px; } }
+@media (max-width: 480px) {
+  .res-item { flex-wrap: wrap; position: relative; padding-right: 40px; }
+  .res-item .res-name { flex-basis: calc(100% - 64px); }
+  .res-item > .status-dot, .res-item > .badge { margin-left: 62px; }
+  .res-item > .chev { position: absolute; right: 14px; top: 50%; translate: 0 -50%; }
+}
 
 /* =========================================================
    Telefon: barmoq bilan boshqarish va tor ekranlar
@@ -1556,3 +1561,39 @@ svg .tm-in { animation: tm-fade .4s ease both; }
 .tm-ed-show { white-space: pre-wrap; overflow-wrap: anywhere; }
 .tm-ed-show.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .tm-ed-say { min-height: 38px; resize: vertical; }
+
+/* Alohida kartalar ro'yxati (Natijalarim, Xatolar analitikasi): har element — o'z kartasi */
+.card-list { display: flex; flex-direction: column; gap: 10px; }
+.card-list > .list-item { border-top-width: 1px; border-radius: var(--r-lg); padding: 14px 18px; min-height: 68px;
+  transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card-list > a.list-item:hover { background-color: var(--surface); transform: translateY(-1px); }
+.card-list > .list-item .chev { color: var(--faint); transition: transform .15s, color .15s; }
+.card-list > a.list-item:hover .chev { color: var(--primary); transform: translateX(2px); }
+.tile-pct { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.tile-green { background: var(--green-soft); color: var(--green); }
+.tile-yellow { background: var(--yellow-soft); color: var(--yellow); }
+.tile-red { background: var(--red-soft); color: var(--red); }
+@media (prefers-reduced-motion: reduce) { .card-list > .list-item, .card-list > .list-item .chev { transition: none; } .card-list > a.list-item:hover { transform: none; } }
+.test-exit { flex: none; white-space: nowrap; }
+@media (max-width: 640px) { .test-exit span { display: none; } .test-exit { padding-inline: 12px; } }
+/* Yangi darsda rejim tanlash (teacher.js): tanlanmaguncha dars mazmuni yashirin; JS ishlamasa 4 s dan keyin ochiladi */
+.lesson-layout.tm-veil { visibility: hidden; animation: tm-unveil 0s 4s forwards; }
+@keyframes tm-unveil { to { visibility: visible; } }
+.lesson-layout.tm-veil.tm-hold { animation: none; }
+.tm-choose-wrap { align-items: center; padding: 16px; }
+.tm-choose { border-radius: 20px; border: 1px solid var(--border); max-width: 560px; }
+.tm-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tm-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; padding: 16px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit;
+  transition: border-color .15s, box-shadow .15s; }
+.tm-choice:hover, .tm-choice:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); outline: none; }
+.tm-choice-ico { background: var(--primary-soft); color: var(--primary); }
+@media (max-width: 480px) { .tm-choice-grid { grid-template-columns: 1fr; } }
+
+/* Serif: dars matni, AI tutor javobi va sahifa sarlavhalari (interfeys — Inter) */
+.prose, .msg-ai .body { font-family: var(--serif); }
+.prose { font-size: 17.5px; line-height: 1.72; }
+.msg-ai .body { font-size: 16.5px; }
+.page-head h1, .lesson-h1, .prose h1, .prose h2, .prose h3, .focus-body > .stack > section > .stack > h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+.prose code, .prose pre, .msg-ai .body code, .msg-ai .body pre { font-family: var(--mono); }
+.prose .eyebrow { font-family: var(--font); }

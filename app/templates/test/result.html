@@ -60,7 +60,8 @@
 {% set failed = r.decision == "fail" %}{# blok o'zgaruvchilari boshqa blokdan ko'rinmaydi #}
 <footer class="focus-foot">
   <div class="focus-foot-inner">
-    <a class="btn btn-outline" href="{{ url_for('user.home') }}">{{ _("Bosh sahifa") }}</a>
+    {# Testdan chiqish (Tuzatish 02.12): dars va mavzu testidan — o'sha darsga, boshqasidan — «Testlar»ga #}
+    <a class="btn btn-outline test-exit" href="{{ r.exit_url or url_for('user.tests') }}" aria-label="{{ _('Testdan chiqish') }}">{{ icon("logout", "ico-sm") }}<span>{{ _("Testdan chiqish") }}</span></a>
     {% if r.kind == "lesson" and failed %}
     <a class="btn btn-primary grow" href="{{ r.lesson_url }}">{{ _("Darsni qayta o‘zlashtirish") }}</a>
     {% elif r.kind == "lesson" %}

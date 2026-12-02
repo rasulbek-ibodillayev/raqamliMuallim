@@ -893,6 +893,30 @@
   }
 
   document.querySelectorAll("[data-tm-start]").forEach(function (b) { b.addEventListener("click", function () { if (!state.active) start(); }); });
+
+  // Yangi dars (birorta dars testi topshirilmagan) birinchi ochilganda — rejimni so'raydi; javob shu qurilmada eslab qolinadi
+  var chooser = document.querySelector("[data-tm-choose]");
+  // Qayta o'zlashtirishda kalitga sabab bo'lgan test belgisi qo'shiladi: har yangi qaytishda yana so'raladi
+  var askKey = "asked:" + (root.dataset.resume || "") + (root.dataset.tmRound ? ":" + root.dataset.tmRound : "");
+  var layout = document.querySelector("[data-tm-layout]");
+  function unveil() { if (layout) layout.classList.remove("tm-veil", "tm-hold"); }
+  if (!(chooser && root.hasAttribute("data-tm-new") && !store.get(askKey))) unveil();
+  else {
+    var pick = function (mode) {
+      store.set(askKey, mode);
+      chooser.hidden = true;
+      unveil();                                         // mazmun rejim tanlangach paydo bo'ladi
+      document.removeEventListener("keydown", onKey, true);
+      if (mode === "teacher") start();
+    };
+    var onKey = function (e) { if (e.key === "Escape") { e.stopPropagation(); pick("student"); } };
+    chooser.querySelectorAll("[data-tm-pick]").forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.tmPick); }); });
+    chooser.addEventListener("click", function (e) { if (e.target === chooser) pick("student"); });
+    document.addEventListener("keydown", onKey, true);
+    if (layout) layout.classList.add("tm-hold");       // oyna ochiq ekan — zaxira (4 s) ochilish o'chiq
+    chooser.hidden = false;
+    chooser.querySelector("[data-tm-pick]").focus({ preventScroll: true });
+  }
   btnPlay.addEventListener("click", function () { if (state.playing) pause(); else resume(); });
   bar.querySelector("[data-tm-prev]").addEventListener("click", function () { jump(-1); });
   bar.querySelector("[data-tm-next]").addEventListener("click", function () { jump(1); });

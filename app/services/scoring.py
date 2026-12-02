@@ -3,8 +3,9 @@
 - Bitta javobli: to'g'ri — 100, aks holda 0.
 - Ko'p javobli: (to'g'ri belgilangan − noto'g'ri belgilangan) ÷ jami to'g'ri; manfiy bo'lsa 0.
 - Moslashtirish: har bir to'g'ri juftlik uchun teng ulush.
-- Ochiq javob: answer.value yoki answer.accept dan biriga teng bo'lsa 100. Katta-kichik harf, ortiqcha bo'sh joy
-  va tutuq belgisining yozilishi (o‘ / o' / oʻ) farqlanmaydi.
+- Ochiq javob: answer.value yoki answer.accept dan biriga teng bo'lsa 100. Katta-kichik harf, ortiqcha bo'sh joy,
+  tutuq belgisining yozilishi (o‘ / o' / oʻ), oxiridagi nuqta, sanoq asosi (1010₂ = 1010) va kasr vergul/nuqtasi
+  (2,5 = 2.5) farqlanmaydi; sonlar qiymati bo'yicha solishtiriladi (2.50 = 2.5).
 - Urinish foizi — savollar ballining o'rtachasi, butun songacha yaxlitlanadi; qaror shu yaxlitlangan foiz bo'yicha:
   < 70 — fail (qayta o'zlashtiriladi), 70–89 — warn (tavsiya bilan), ≥ 90 — pass.
 """
@@ -22,9 +23,18 @@ def _indexes(v) -> set[int]:
     return {x for x in v if isinstance(x, int) and not isinstance(x, bool)} if isinstance(v, list) else set()
 
 
+_NUM = re.compile(r"[-+]?\d+(?:\.\d+)?")
+
+
 def norm_text(s) -> str:
     s = re.sub(r"\s+", " ", str(s)).strip().casefold()
-    return re.sub("[‘’ʻʼ`']", "'", s)
+    s = re.sub("[‘’ʻʼ`']", "'", s)
+    s = re.sub(r"(?<=\d)\s*[₀-₉]+$", "", s).rstrip(".").strip()        # 1010₂ → 1010; oxiridagi nuqta
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s)                              # 2,5 → 2.5
+    if _NUM.fullmatch(s):                                              # 2.50 → 2.5, 007 → 7
+        n = float(s)
+        s = str(int(n)) if n.is_integer() else repr(n)
+    return s
 
 
 def grade(qtype: str, answer: dict, value) -> int:

@@ -18,7 +18,7 @@ from sqlalchemy import func, select
 
 from ..extensions import db
 from ..models import AttemptItem, Objection, Question, Subtopic, TestAttempt, Topic, User
-from . import archive, media, notify, recalc, seen, versions
+from . import archive, media, notify, recalc, scoring, seen, versions
 from . import question_bank as qb
 from .timefmt import when
 
@@ -74,9 +74,20 @@ def detail(question_id: int) -> dict | None:
         return None
     sub = db.session.get(Subtopic, q.subtopic_id)
     got = _answers(q) if q.type in ("single", "multiple", "open") else Counter()
-    total = sum(got.values())
-    right = set((q.answer or {}).get("keys", []))
     d = q.data or {}
+    typed: Counter = Counter()
+    if q.type == "single":               # o'quv testida yozilgan javob (typed_answer): mos variantga, qolgani — alohida
+        by_text = {scoring.norm_text(o): i for i, o in enumerate(d.get("options", [])) if isinstance(o, str)}
+        for v, n in list(got.items()):
+            if isinstance(v, str):
+                del got[v]
+                i = by_text.get(scoring.norm_text(v))
+                if i is None:
+                    typed[v] += n
+                else:
+                    got[i] += n
+    total = sum(got.values()) + sum(typed.values())
+    right = set((q.answer or {}).get("keys", []))
     rows = db.session.execute(
         select(Objection, User.first_name, User.last_name).join(User, User.id == Objection.user_id)
         .where(Objection.question_id == q.id, Objection.status == "review").order_by(Objection.created_at)).all()
@@ -87,7 +98,7 @@ def detail(question_id: int) -> dict | None:
                         for i, o in enumerate(d.get("options", []))],
             "pairs": [f"{left} — {d['right'][r]}" for left, r in zip(d.get("left", []), (q.answer or {}).get("pairs", []))],
             "value": (q.answer or {}).get("value"), "accept": (q.answer or {}).get("accept", []),
-            "given": [(str(v), n) for v, n in got.most_common(8)] if q.type == "open" else [],
+            "given": [(str(v), n) for v, n in (got if q.type == "open" else typed).most_common(8)],
             "objections": [{"who": f"{first} {last[:1]}.", "ini": (first[:1] + last[:1]).upper(), "reason": o.reason,
                             "note": o.text, "urgent": o.urgent, "when": when(o.created_at)} for o, first, last in rows]}
 

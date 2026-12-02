@@ -40,7 +40,8 @@ def _topic(title="M"):
 
 
 def _q(text, type_="single", **kw):
-    base = {"single": ({"options": ["a", "b", "c"]}, {"keys": [0]}), "multiple": ({"options": ["a", "b", "c"]}, {"keys": [0, 1]}),
+    # Bu fayl variantli mexanizmni (kalit, e'tiroz) tekshiradi: bitta javobli savol o'quv testida ham variantli
+    base = {"single": ({"options": ["a", "b", "c"], "typed": False}, {"keys": [0]}), "multiple": ({"options": ["a", "b", "c"]}, {"keys": [0, 1]}),
             "matching": ({"left": ["a", "b"], "right": ["c", "d"]}, {"pairs": [0, 1]}), "open": ({}, {"value": "45"})}[type_]
     return {"type": type_, "difficulty": "easy", "text": text, "data": base[0], "answer": base[1], **kw}
 
@@ -81,7 +82,9 @@ def _notes():
 @pytest.fixture()
 def lesson3(app, fresh_content):
     with app.app_context():
-        _load({"D": [_q("q1"), _q("q2"), _q("q3", "multiple")]})
+        # Kalit mexanizmi variantli savolda tekshiriladi (typed: False — o'quv testida ham variantli)
+        variant = {"options": ["a", "b", "c"], "typed": False}
+        _load({"D": [_q("q1", data=variant), _q("q2", data=variant), _q("q3", "multiple")]})
         yield
 
 
@@ -515,7 +518,7 @@ def test_teacher_mode_quiz(app, as_role):
     assert r.json["lesson"]["subs"][0]["blocks"][1]["data"]["options"] == ["Takrorlaydi", "To‘xtatadi"]
     html = as_role("user").get(f"/app/dars/{tid}").get_data(as_text=True)
     assert 'data-tm-block="quiz"' in html and "data-tm-quiz=" in html and "data-tm-ask" in html
-    assert ">Sikl nima qiladi?<" not in html                          # matnli rejimda chizilmaydi
+    assert ">Sikl nima qiladi?<" not in html                          # o'quvchi rejimida chizilmaydi
     assert "Darsdan chiqish" in html
     html = c.get("/ekspert/mavzular").get_data(as_text=True)
     assert "Nazorat savoli" in html

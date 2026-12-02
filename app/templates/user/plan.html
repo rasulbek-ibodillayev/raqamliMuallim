@@ -64,7 +64,7 @@
     <p class="xs muted">{{ _("Oldingi dars testidan keyin ochiladi.") }}</p>
     {% endif %}
     {% if dec in ["relearn", "recommend"] %}
-    <a class="btn {{ 'btn-primary' if dec == 'relearn' else 'btn-outline' }} btn-sm u-as-flex-start" href="{{ l.url }}">{{ icon("refresh", "ico-sm") }}{{ _("Darsni qayta o‘zlashtirish") }}</a>
+    <a class="btn {{ 'btn-primary' if dec == 'relearn' else 'btn-outline' }} btn-sm u-as-flex-start" href="{{ l.relearn_url or l.url }}">{{ icon("refresh", "ico-sm") }}{{ _("Darsni qayta o‘zlashtirish") }}</a>
     {% elif st == "current" %}
     <div class="row wrap row-sm">
       {# Dars testi dars oxiridan boshlanadi; darsi (bloklari) yo'q bo'lsa testga boshqa yo'l yo'q — faqat shunda tugma chiqadi #}
@@ -115,6 +115,11 @@
         <span class="time-chip num">≈ {{ p.min }} {{ _("daq") }}</span>
         {% if state == "done" %}<span class="num small strong {{ pct_cls(p.pct) }}">{{ p.pct }}%</span>{% if done_link %}{{ icon("chevron-right", "ico-sm chev") }}{% endif %}
         {% elif state == "due" %}<a class="btn btn-primary btn-sm" href="{{ p.url }}">{{ _("Boshlash") }}</a>
+        {% if p.type == "daily" %}{# Kunlik testni rad etish: ertangi kungacha rejadan yo'qoladi #}
+        <form action="{{ url_for('user.daily_skip') }}" method="post" x-data="rmForm()"
+              @submit.prevent="if (confirm({{ _('Bugungi kunlik test rad etilsinmi? Ertaga yangisi chiqadi.')|tojson|forceescape }})) submit($event)">
+          {{ csrf() }}<button class="btn btn-ghost btn-sm" type="submit" :disabled="busy">{{ _("Rad etish") }}</button>
+        </form>{% endif %}
         {% elif state == "started" %}<a class="btn btn-primary btn-sm" href="{{ p.url }}">{{ _("Davom ettirish") }}</a>{% endif %}
       </div>
     </{{ 'a' if done_link else 'div' }}>
@@ -166,7 +171,7 @@
         {% if state != "current" %}
         <div class="row wrap row-sm">
           {% if state == "done" %}
-          <a class="btn {{ 'btn-primary' if p.pct < solid_min else 'btn-outline' }} btn-sm" href="{{ p.url }}">{{ icon("refresh", "ico-sm") }}{{ _("Mavzuni qayta o‘zlashtirish") }}</a>
+          <a class="btn {{ 'btn-primary' if p.pct < solid_min else 'btn-outline' }} btn-sm" href="{{ p.relearn_url or p.url }}">{{ icon("refresh", "ico-sm") }}{{ _("Mavzuni qayta o‘zlashtirish") }}</a>
           {% if p.pct < solid_min %}<a class="btn btn-ghost btn-sm" href="{{ p.test_url }}">{{ _("Mavzu testini qayta topshirish") }}</a>{% endif %}
           {% else %}
           <span class="xs muted">{{ _("Avvalgi mavzular o‘zlashtirilgach ochiladi.") }}</span>

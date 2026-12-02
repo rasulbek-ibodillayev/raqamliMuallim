@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.extensions import db
-from app.models import AudioAsset, ContentBlock, Subtopic, Topic
+from app.models import AudioAsset, ContentBlock, Setting, Subtopic, Topic
 from app.services import tts
 
 TOPIC = "Python: shart operatorlari"
@@ -30,7 +30,22 @@ def azure(app, monkeypatch, tmp_path):
     app.config.update(AZURE_SPEECH_KEY="kalit", AZURE_SPEECH_REGION="westeurope", TTS_VOICE=None)
     monkeypatch.setattr(app, "instance_path", str(tmp_path))
     monkeypatch.setattr(tts.urllib.request, "urlopen", urlopen)
-    return sent
+    _switch(app, 1)                                     # admin «Darsda server ovozi»ni yoqqan
+    yield sent
+    _switch(app, None)
+
+
+def _switch(app, value):
+    with app.app_context():
+        row = db.session.get(Setting, "tts_on")
+        if value is None:
+            if row is not None:
+                db.session.delete(row)
+        elif row is None:
+            db.session.add(Setting(key="tts_on", value=value))
+        else:
+            row.value = value
+        db.session.commit()
 
 
 def _ids(app):
@@ -84,6 +99,19 @@ def test_voice_off_without_key(app, client):
     assert "data-tts-url" not in client.get(f"/app/dars/{tid}").get_data(as_text=True)
     r = client.post("/app/ovoz", json={"topic": tid, "text": "Amal"})
     assert r.status_code == 503 and r.json["error"] == "off"
+
+
+def test_voice_off_until_admin_enables(app, client, azure):
+    """Talab 2026-12-02: kalit bo'lsa ham, admin yoqmaguncha ovoz yaratilmaydi (darslar hali tayyor emas)."""
+    _switch(app, None)
+    tid, _bid = _ids(app)
+    assert "data-tts-url" not in client.get(f"/app/dars/{tid}").get_data(as_text=True)
+    r = client.post("/app/ovoz", json={"topic": tid, "text": "Amal"})
+    assert r.status_code == 503 and r.json["error"] == "off" and azure == []
+    with app.app_context():
+        assert tts.configured() and not tts.enabled()
+    _switch(app, 1)
+    assert "data-tts-url" in client.get(f"/app/dars/{tid}").get_data(as_text=True)
 
 
 def test_azure_errors(app, client, azure, monkeypatch):

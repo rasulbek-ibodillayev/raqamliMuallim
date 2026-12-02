@@ -51,21 +51,24 @@ def diagnostic_estimate() -> tuple[int, int]:
 
 
 def error_items(user_id: int, limit: int = 50) -> tuple[list[dict], int]:
-    """Tuzatilmagan xatolar, yangisi birinchi: ([{"q", "section", "meta", "rep", "rid"}], jami soni)."""
+    """Tuzatilmagan xatolar, yangisi birinchi: ([{"q", "section", "rep", "rid", "sid", "topic_id", "has_lesson"}], jami soni).
+    sid/topic_id — savol tegishli dars (kichik mavzu): «Xatolar analitikasi»dan shu darsga o'tiladi."""
     total = db.session.scalar(select(func.count()).select_from(ErrorItem).where(ErrorItem.user_id == user_id))
     # «Qayta xato»: savol takrorlanmaydi, shuning uchun shu kichik mavzuda nechta testda xato qilingani sanaladi
     times = (select(ErrorItem.subtopic_id, func.count(ErrorItem.last_attempt_id.distinct()).label("n"))
              .where(ErrorItem.user_id == user_id).group_by(ErrorItem.subtopic_id).subquery())
     rows = db.session.execute(
         select(Question.text, Subtopic.title, Topic.title, func.greatest(times.c.n, 1), ErrorItem.last_wrong_at,
-               ErrorItem.last_attempt_id)
+               ErrorItem.last_attempt_id, Subtopic.id, Topic.id,
+               select(ContentBlock.id).where(ContentBlock.subtopic_id == Subtopic.id, ContentBlock.is_active.is_(True)).exists())
         .join(times, times.c.subtopic_id == ErrorItem.subtopic_id)
         .join(Question, Question.id == ErrorItem.question_id).join(Subtopic, Subtopic.id == ErrorItem.subtopic_id)
         .join(Topic, Topic.id == Subtopic.topic_id)
         .where(ErrorItem.user_id == user_id)
         .order_by(ErrorItem.last_wrong_at.desc(), ErrorItem.question_id.desc()).limit(limit)).all()
-    return [{"q": text, "section": f"{top} · {sub}", "rep": n > 1, "when": when(at_), "wrong": n, "rid": rid}
-            for text, sub, top, n, at_, rid in rows], total
+    return [{"q": text, "section": f"{top} · {sub}", "rep": n > 1, "when": when(at_), "wrong": n, "rid": rid,
+             "sid": sid, "topic_id": tid, "has_lesson": blocks}
+            for text, sub, top, n, at_, rid, sid, tid, blocks in rows], total
 
 
 def lesson_scores(user_id: int, topic_id: int) -> dict[int, int]:
@@ -233,3 +236,21 @@ def lesson_view(topic_id: int) -> dict | None:
         part = parts.setdefault(sid, {"id": sid, "anchor": f"k{sid}", "name": stitle, "blocks": []})
         part["blocks"].append({"id": bid, "kind": kind, "data": data or {}, "audio_text": audio})
     return {"id": row[0], "name": row[1], "section": row[2], "parts": list(parts.values())}
+
+
+def relearn_token(user_id: int, topic_id: int) -> str | None:
+    """Mavzu «qayta o'zlashtirish»da bo'lsa — shu holatga sabab bo'lgan oxirgi mavzu testi yoki oraliq sinov id'si,
+    aks holda None. Darsda rejim har qaytishda bir marta so'raladi (teacher.js): yangi qaytish — yangi belgi (02.12)."""
+    p = db.session.get(UserTopicProgress, (user_id, topic_id))
+    if p is None or p.status != "relearn":
+        return None
+    by_items = select(AttemptItem.attempt_id).join(Question, Question.id == AttemptItem.question_id) \
+        .join(Subtopic, Subtopic.id == Question.subtopic_id).where(Subtopic.topic_id == topic_id)
+    aid = db.session.scalar(
+        select(TestAttempt.id).where(
+            TestAttempt.user_id == user_id, TestAttempt.status == "submitted",
+            ((TestAttempt.kind == "topic") & (TestAttempt.topic_id == topic_id))
+            | ((TestAttempt.kind == "interim") & TestAttempt.id.in_(by_items)))
+        .order_by(TestAttempt.finished_at.desc()).limit(1))
+    return f"r{aid or 0}"
+

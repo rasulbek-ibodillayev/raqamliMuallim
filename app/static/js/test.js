@@ -124,7 +124,9 @@ window.rmTestPlayer = function (cfg) {
 };
 
 /* Moslashtirish savoli: bitta javob faqat bitta atamaga. Biror atamaga tanlangan ta'rif boshqa atamalarning
-   ro'yxatidan olib tashlanadi (yashiriladi va o'chiriladi); tanlov bekor qilinsa yana paydo bo'ladi. */
+   ro'yxatidan olib tashlanadi (yashiriladi va o'chiriladi); tanlov bekor qilinsa yana paydo bo'ladi.
+   Javob tanlanganda faqat bitta bo'sh atama va bitta bo'sh javob qolsa — u o'zi qo'yiladi (Tuzatish 02.12).
+   Tanlov bekor qilinganda qo'yilmaydi (aks holda javobni almashtirib bo'lmasdi). */
 window.rmMatch = function () {
   return {
     init: function () {
@@ -132,9 +134,18 @@ window.rmMatch = function () {
       this.sync();
       window.addEventListener("rm-q-restored", function () { self.sync(); });
     },
-    sync: function () {
+    sync: function (ev) {
       var sels = Array.prototype.slice.call(this.$el.querySelectorAll("select"));
       var taken = sels.map(function (s) { return s.value; });
+      var empty = sels.filter(function (s) { return !s.value; });
+      if (ev && ev.target && ev.target.value && empty.length === 1) {
+        var free = Array.prototype.filter.call(empty[0].options, function (o) { return o.value && taken.indexOf(o.value) === -1; });
+        if (free.length === 1) {
+          empty[0].value = free[0].value;
+          empty[0].dispatchEvent(new Event("change", { bubbles: true }));   // javob saqlanadi (player.js), sync qayta ishlaydi
+          return;
+        }
+      }
       sels.forEach(function (s, i) {
         Array.prototype.forEach.call(s.options, function (o) {
           if (!o.value) return;

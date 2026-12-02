@@ -224,7 +224,7 @@ EN.update({
     'viloyat va tuman.': 'region and district.',
     'Administrator kiritadi:': 'Entered by the administrator:',
     'attestatsiya sanasi (o‘qituvchi uni o‘zgartira olmaydi).': 'attestation date (teachers cannot change it).',
-    'O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, matnli rejimda ko‘rinmaydi.': 'In teacher mode the lesson pauses here and asks a question to check attention. The answer is not saved, is not added to the test bank and is not shown in text mode.',
+    'O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, o‘quvchi rejimida ko‘rinmaydi.': 'In teacher mode the lesson pauses here and asks a question to check attention. The answer is not saved, is not added to the test bank and is not shown in student mode.',
     'Savol: masalan, funksiya qaysi so‘z bilan e’lon qilinadi?': 'Question: e.g., which keyword declares a function?',
     'Doiracha — to‘g‘ri javob. Ekranda variantlar aralashtirib ko‘rsatiladi.': 'The circle marks the correct answer. Options are shuffled on screen.',
     'O‘qituvchi rejimi ssenariysi': 'Teacher mode script',
@@ -241,7 +241,7 @@ EN.update({
     'To‘g‘ri javob yo‘q.': 'No correct answers.',
     'Darsdan chiqish': 'Leave lesson',
     'O‘qituvchi rejimi': 'Teacher mode',
-    'Matnli rejim': 'Text mode',
+    'O‘quvchi rejimi': 'Student mode',
     'Ovozni o‘chirish': 'Mute',
     'Tushunarli bo‘ldimi?': 'Was it clear?',
     'Savolingiz bo‘lsa, AI tutordan so‘rang. Keyin dars testini topshirish yoki davom etish mumkin.': 'If you have a question, ask the AI tutor. Then take the lesson test or continue.',
@@ -267,4 +267,51 @@ EN.update({
     'AI tutor hozir band': 'The AI tutor is busy right now',
     'AI tutor javob bera olmadi': 'The AI tutor could not answer',
     'AI tutor sahifasida so‘rab ko‘ring': 'Ask on the AI tutor page',
+})
+
+# Tuzatish 02.12: test oynasidan chiqish, xatodan darsga
+EN.update({
+    'Testdan chiqish': 'Leave test',
+    'Javoblar saqlanadi, testni keyin davom ettirasiz': 'Your answers are saved; continue the test later',
+    'Shu savol tegishli darsni ochish': 'Open the lesson this question belongs to',
+})
+
+# Yangi darsda rejim tanlash (2026-12-02)
+EN.update({
+    'Darsni qaysi rejimda o‘qiysiz?': 'How would you like to study this lesson?',
+    'Rejimni tepadagi tugma bilan istalgan payt almashtirishingiz mumkin.': 'You can switch modes any time with the button at the top.',
+    'Dars ovoz bilan tushuntiriladi: matn yozib boriladi, sxemalar chiziladi, oraliqda savol beriladi.': 'The lesson is explained by voice: text is typed out, diagrams are drawn, questions come along the way.',
+    'Darsni o‘zingiz o‘qiysiz: butun matn birdaniga ochiq.': 'You read the lesson yourself: all the text is shown at once.',
+})
+
+# Oraliq sinov qayta topshiriladi (2026-12-02)
+EN.update({
+    'Oldingi natija %(p)s%% — qayta topshiring. Topshirilmaguncha keyingi mavzu ochilmaydi': 'Previous result %(p)s%% — take it again. The next topic stays locked until you pass',
+})
+
+# Kunlik testni rad etish (2026-12-02)
+EN.update({
+    'Bugungi kunlik test rad etildi. Ertaga yangisi chiqadi': "Today's daily test was skipped. A new one appears tomorrow",
+    'Bugungisi rad etildi · ertaga yangisi': 'Skipped today · new one tomorrow',
+    'Bugungi kunlik test rad etilsinmi? Ertaga yangisi chiqadi.': "Skip today's daily test? A new one appears tomorrow.",
+    'Rad etish': 'Skip',
+})
+
+# Javob yoziladigan savollar (2026-12-02)
+EN.update({
+    'O‘quv testlarida javob yoziladi': 'Typed answer in learning tests',
+    'Avto': 'Auto',
+    'Ha, har doim': 'Yes, always',
+    'Yo‘q, variantli': 'No, multiple choice',
+    'Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System': 'Other accepted spellings, comma separated: DNS, Domain Name System',
+    'Qo‘shimcha to‘g‘ri yozilishlar': 'Other accepted spellings',
+    'Avto: to‘g‘ri javob son yoki 1–2 so‘zli qisqa matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Auto: if the correct answer is a number or a short 1–2 word text, learning tests show the question without options — the learner types the answer. Questions like «which of the following» and two-option questions keep their options. The attestation test always shows options.',
+})
+
+# Server ovozi admin yoqqach (2026-12-02)
+EN.update({
+    'Darsda server ovozi': 'Server voice in lessons',
+    '0 — o‘chiq, 1 — yoqilgan. Darslar yakunlanib tasdiqlangach yoqing: ovoz o‘quvchi darsni o‘qituvchi rejimida tinglaganda yaratiladi va Azure limitidan sarflanadi': '0 — off, 1 — on. Turn on once lessons are finished and approved: audio is created when a learner plays a lesson in teacher mode and uses the Azure quota',
+    'yoqilgan': 'on',
+    'kalit bor, o‘chiq — darslar tayyor bo‘lgach «Darsda server ovozi»ni 1 qiling': 'key present, off — set «Server voice in lessons» to 1 once lessons are ready',
 })
