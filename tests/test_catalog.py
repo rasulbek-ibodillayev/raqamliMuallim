@@ -59,6 +59,10 @@ def test_lesson_renders_blocks(app, client):
     assert "flowchart TD" in html                             # mermaid (SVG yo'q — matni)
     assert "<th>Amal</th>" in html and "<td>teng emas</td>" in html   # table
     assert 'href="#k' in html                                 # mundarija
+    # O'qituvchi rejimi (teacher.js): qadamlar bloklardan, boshqaruv paneli va oflayn kesh
+    assert "js/teacher.js" in html and "data-teacher" in html and "data-tm-bar" in html and "data-tm-checkcard" in html
+    assert 'data-tm-block="text"' in html and 'data-tm-block="table"' in html
+    assert client.get("/sw.js").get_data(as_text=True).count("/static/js/teacher.js") == 1
     assert client.get(f"/app/dars/{_topic_id(app, 'Sanoq sistemalari')}").status_code == 404
     assert client.get("/app/dars/999999").status_code == 404
 

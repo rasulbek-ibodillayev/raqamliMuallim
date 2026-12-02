@@ -460,12 +460,18 @@ def test_diagnostic_marks_known_topics(app, client):
 
 
 def test_interim_failure_returns_topics_to_relearn(app):
+    from app.services import plan
     with app.app_context():
-        _master(["Sanoq sistemalari"])
+        first = plan.all_topics()[:plan.INTERIM_EVERY]
+        _master([first[0]["name"]])
+        with pytest.raises(tb.Unavailable):                 # uchala mavzu o'zlashtirilmaguncha oraliq sinov yopiq
+            tb.get_or_start(_uid(), "interim")
+        _master([t["name"] for t in first[1:]])
         a, _ = tb.get_or_start(_uid(), "interim")
+        assert a.settings_snapshot["topic_ids"] == sorted(t["id"] for t in first)
         at.finish(a, 1)
         assert a.status == "submitted"
-        assert db.session.get(UserTopicProgress, (_uid(), _topic("Sanoq sistemalari"))).status == "relearn"
+        assert db.session.get(UserTopicProgress, (_uid(), first[0]["id"])).status == "relearn"
 
 
 # ---------------- Bekor qilish ----------------

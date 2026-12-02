@@ -167,7 +167,7 @@
         <div class="row wrap row-sm">
           {% if state == "done" %}
           <a class="btn {{ 'btn-primary' if p.pct < solid_min else 'btn-outline' }} btn-sm" href="{{ p.url }}">{{ icon("refresh", "ico-sm") }}{{ _("Mavzuni qayta o‘zlashtirish") }}</a>
-          <a class="btn btn-ghost btn-sm" href="{{ p.test_url }}">{{ _("Mavzu testini qayta topshirish") }}</a>
+          {% if p.pct < solid_min %}<a class="btn btn-ghost btn-sm" href="{{ p.test_url }}">{{ _("Mavzu testini qayta topshirish") }}</a>{% endif %}
           {% else %}
           <span class="xs muted">{{ _("Avvalgi mavzular o‘zlashtirilgach ochiladi.") }}</span>
           {% endif %}

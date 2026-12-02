@@ -329,10 +329,9 @@ def logout():
 def invite(token):
     """Ekspert taklifnomasi: admin bergan havola orqali ekspert parolni o'zi o'rnatadi va akkaunt yaratiladi."""
     from .. import invites
-    from ..services import admin_stats, admin_users, experts
+    from ..services import admin_users, experts
     state, inv = invites.read(token)
     ctx = {"state": state, "inv": inv, "via": invites.channel(inv.contact) if inv else None,
-           "areas": (admin_stats.section_titles(inv.areas) or [_("Barcha mavzular")]) if inv else [],
            "contact": (fmt_phone(inv.contact) if "@" not in inv.contact else inv.contact) if inv else None}
     if request.method == "GET" or state != "valid":
         return render_template("auth/invite.html", **ctx), (200 if state == "valid" else 410 if state in ("expired", "used") else 404)
@@ -354,7 +353,7 @@ def invite(token):
         db.session.add(user)
         try:
             db.session.flush()
-            experts.save(user.id, inv.perms, inv.areas)
+            experts.save(user.id, inv.perms)
             inv.used_at = _now()
             admin_users.log(user.id, "create", "expert", user.id)
             db.session.commit()
@@ -396,7 +395,7 @@ def invite_demo():
         return render_template("auth/invite.html", state="expired", inv=None, via=None, contact=None), 410
     if holat == "yaroqsiz":
         return redirect(url_for("auth.invite", token="buzilgan-havola"))
-    inv = invites.make("Nodira Saidova", "+998935551122", [], ["questions", "review"])
+    inv = invites.make("Nodira Saidova", "+998935551122", ["questions", "review"])
     db.session.commit()
     return redirect(url_for("auth.invite", token=invites.token(inv)))
 

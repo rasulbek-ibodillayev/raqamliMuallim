@@ -42,12 +42,11 @@
 
   <div class="table-wrap">
     <table class="table">
-      <thead><tr><th>{{ _("Ekspert") }}</th><th>{{ _("Yo‘nalishlar") }}</th><th>{{ _("Yaratgan") }}</th><th>{{ _("Tekshirgan") }}</th><th>{{ _("E’tiroz") }}</th><th>{{ _("Javob vaqti") }}</th><th>{{ _("Holat") }}</th><th></th></tr></thead>
+      <thead><tr><th>{{ _("Ekspert") }}</th><th>{{ _("Yaratgan") }}</th><th>{{ _("Tekshirgan") }}</th><th>{{ _("E’tiroz") }}</th><th>{{ _("Javob vaqti") }}</th><th>{{ _("Holat") }}</th><th></th></tr></thead>
       <tbody>
         {% for e in experts %}
         <tr>
           <td><div class="row row-sm"><span class="avatar u-w-32 u-h-32 u-fs-12">{{ e.ini }}</span><div><div class="nowrap strong">{{ e.name }}</div><div class="xs muted nowrap">{{ e.contact }} · {{ e.last }}</div></div></div></td>
-          <td><div class="row wrap g-6">{% for a in e.areas %}<span class="chip xs">{{ a }}</span>{% else %}<span class="xs muted">{{ _("Barcha mavzular") }}</span>{% endfor %}</div></td>
           <td class="num">{{ e.created }}</td>
           <td class="num">{{ e.reviewed }}</td>
           <td class="num">{{ e.objections }}</td>
@@ -56,14 +55,12 @@
           <td><button class="btn btn-ghost btn-sm" type="button" @click="open = open === {{ e.id }} ? null : {{ e.id }}" :aria-expanded="open === {{ e.id }}">{{ _("Boshqarish") }}{{ icon("chevron-down", "ico-sm") }}</button></td>
         </tr>
         <tr x-show="open === {{ e.id }}" x-cloak>
-          <td colspan="8">
+          <td colspan="7">
             <div class="grid u-cols-4a70e">
               <form class="stack stack-sm" method="post" action="{{ url_for('admin.expert_update', eid=e.id) }}">
                 {{ csrf() }}<input type="hidden" name="action" value="perms">
                 <span class="eyebrow">{{ _("Huquqlar") }}</span>
                 {% for k, label in perms %}<label class="check"><input type="checkbox" name="perms" value="{{ k }}" {{ 'checked' if k in e.perms }}><span>{{ label }}</span></label>{% endfor %}
-                <span class="eyebrow">{{ _("Mavzulari (belgilanmasa — hammasi)") }}</span>
-                <div class="row wrap g-6">{% for aid, title in areas %}<label class="check chip-check"><input type="checkbox" name="areas" value="{{ aid }}" {{ 'checked' if aid in e.area_ids }}><span>{{ title }}</span></label>{% endfor %}</div>
                 <div><button class="btn btn-outline btn-sm" type="submit">{{ _("Huquqlarni saqlash") }}</button></div>
               </form>
               <div class="stack stack-sm">
@@ -99,12 +96,8 @@
       {{ field_error("contact", errors) }}
       <span class="hint" id="x-contact-hint" x-text="kind === 'phone' ? {{ _('Ekspert shu raqam bilan kiradi. Taklif havolasini nusxalab, o‘ziga yuborasiz — parolni u o‘zi o‘rnatadi.')|tojson|forceescape }} : (kind === 'email' ? {{ _('Ekspert shu email bilan kiradi. Taklif havolasini nusxalab, o‘ziga yuborasiz — parolni u o‘zi o‘rnatadi.')|tojson|forceescape }} : {{ _('Ekspert shu telefon raqam yoki email bilan tizimga kiradi. Taklif havolasini nusxalab, o‘ziga yuborasiz.')|tojson|forceescape }})">{{ _("Ekspert shu telefon raqam yoki email bilan tizimga kiradi. Taklif havolasini nusxalab, o‘ziga yuborasiz.") }}</span></div>
     <fieldset class="fieldset-reset stack stack-sm">
-      <legend class="label">{{ _("Mavzulari (belgilanmasa — hammasi)") }}</legend>
-      <div class="row wrap g-6" @change="clear('areas')">{% for aid, title in areas %}<label class="check chip-check"><input type="checkbox" name="areas" value="{{ aid }}"><span>{{ title }}</span></label>{% endfor %}</div>
-      {{ field_error("areas", errors) }}
-    </fieldset>
-    <fieldset class="fieldset-reset stack stack-sm">
       <legend class="label">{{ _("Huquqlar") }}</legend>
+      <span class="hint">{{ _("Ekspert barcha mavzular bo‘yicha ishlaydi — faqat nima qila olishini belgilang.") }}</span>
       <div @change="clear('perms')">{% for k, label in perms %}<label class="check"><input type="checkbox" name="perms" value="{{ k }}" {{ 'checked' if k in ['questions', 'review'] }}><span>{{ label }}</span></label>{% endfor %}</div>
       {{ field_error("perms", errors) }}
     </fieldset>

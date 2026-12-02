@@ -251,7 +251,94 @@ def lesson_topic(topic_id):
     return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack,
                            open_n=len(gate) if pack is not None else open_lessons(gate), gate=gate, pass_min=m.PASS_MIN,
                            rids=catalog.lesson_result_ids(current_user.id, topic_id),
-                           all_passed=all(p is not None and p >= m.PASS_MIN for p in gate))
+                           all_passed=all(p is not None and p >= m.PASS_MIN for p in gate), tts_on=_tts_on())
+
+
+def _tts_on() -> bool:
+    from ..services import tts
+    return tts.enabled()
+
+
+@bp.post("/dars/tushuntir")
+def lesson_explain():
+    """«O'qituvchi rejimi»: «Tushunmadim» — vizual blokni AI boshqa usulda tushuntiradi (services/ai_tutor.py).
+    Kirish: {"block": id, "n": 1..3}. Javob: {ok, text} yoki {ok: false, error, tutor}."""
+    from flask import jsonify
+    from flask_login import current_user
+
+    from ..services import ai_tutor, limits
+    body = request.get_json(silent=True) or {}
+    try:
+        block_id, n = int(body.get("block")), int(body.get("n") or 1)
+    except (TypeError, ValueError):
+        return jsonify(ok=False, error=_("So‘rov noto‘g‘ri")), 400
+    found = ai_tutor.block_for(block_id)
+    if found is None:
+        return jsonify(ok=False, error=_("Blok topilmadi")), 404
+    tutor = url_for("user.tutor", mavzu=found[2].title, q=_("«%(t)s» darsidagi %(k)sni boshqacha tushuntiring",
+                                                             t=found[1].title, k=ai_tutor.KIND_NAME[found[0].kind].split(" (")[0]))
+    r = limits.take(("explain", current_user.id))
+    if r.blocked:
+        return jsonify(ok=False, error=_("Bir soatda juda ko‘p so‘raldi. %(t)s keyin urinib ko‘ring",
+                                         t=limits.wait_text(r.wait)), tutor=tutor), 429
+    try:
+        text = ai_tutor.explain(block_id, max(1, min(ai_tutor.TRIES, n)), current_user.id)
+    except ai_tutor.Unavailable as e:
+        limits.refund(("explain", current_user.id))
+        msg = {"off": _("AI tutor hozir ulanmagan"), "busy": _("AI tutor hozir band")}.get(e.reason, _("AI tutor javob bera olmadi"))
+        return jsonify(ok=False, error=msg + ". " + _("AI tutor sahifasida so‘rab ko‘ring"), tutor=tutor), 503
+    return jsonify(ok=True, text=text, last=n >= ai_tutor.TRIES, tutor=tutor)
+
+
+@bp.post("/ovoz")
+def lesson_voice():
+    """Server ovozi (services/tts.py): {"topic", "text", "fmt": webm|mp3, "block"?} → {ok, url}. Qurilmada o'zbekcha ovoz
+    bo'lmaganda pleyer har bo'lak uchun so'raydi; ovoz bir marta yaratiladi, keyin keshdan."""
+    from flask import jsonify
+    from flask_login import current_user
+
+    from ..services import limits, tts
+    body = request.get_json(silent=True) or {}
+    try:
+        topic_id = int(body.get("topic"))
+        block_id = int(body["block"]) if body.get("block") not in (None, "") else None
+    except (TypeError, ValueError):
+        return jsonify(ok=False, error="bad"), 400
+    text, fmt = body.get("text"), body.get("fmt") if body.get("fmt") in tts.FORMATS else "webm"
+    if not isinstance(text, str):
+        return jsonify(ok=False, error="bad"), 400
+    h = tts.text_hash(text, fmt)
+    asset = tts.by_hash(h)
+    if asset is None or not tts.file_path(asset).is_file():          # yangi yaratiladi — limit sanaladi
+        r = limits.take(("tts", current_user.id))
+        if r.blocked:
+            return jsonify(ok=False, error="limit"), 429
+    try:
+        asset, _new = tts.get(topic_id, text, fmt, block_id)
+    except tts.Rejected:
+        return jsonify(ok=False, error="text"), 403
+    except tts.Unavailable as e:
+        limits.refund(("tts", current_user.id))
+        return jsonify(ok=False, error=e.reason), 503
+    return jsonify(ok=True, url=url_for("user.lesson_voice_file", name=f"{asset.text_hash}.{asset.path.rsplit('.', 1)[-1]}"))
+
+
+@bp.get("/ovoz/<name>")
+def lesson_voice_file(name):
+    """Ovoz fayli: nomi — mazmun xeshi, o'zgarmaydi (brauzer bir yil keshlaydi)."""
+    from flask import abort, send_file
+
+    from ..services import tts
+    h, _sep, ext = name.partition(".")
+    asset = tts.by_hash(h)
+    if asset is None or ext not in tts.FORMATS or not asset.path.endswith("." + ext):
+        abort(404)
+    path = tts.file_path(asset)
+    if not path.is_file():
+        abort(404)
+    resp = send_file(path, mimetype=tts.FORMATS[ext][1], max_age=365 * 86400, conditional=True)
+    resp.headers["Cache-Control"] = "private, max-age=31536000, immutable"
+    return resp
 
 
 @bp.get("/reja")
@@ -504,7 +591,8 @@ def result_detail(rid):
     if not r or not is_dev():
         abort(404)
     from .test import SLUG_OF
-    retry = url_for("test.exam") if r["type"] == "exam" else url_for("test.question", turi=SLUG_OF.get(r["type"], "mavzu"))
+    retry = None if r["pct"] >= m.SOLID_MIN else (
+        url_for("test.exam") if r["type"] == "exam" else url_for("test.question", turi=SLUG_OF.get(r["type"], "mavzu")))
     return render_template("user/result_detail.html", r=r, questions=sample_review(), decision=m.DECISION,
                            test_types=m.TEST_TYPES, staged=r["type"] in m.STAGED_TYPES, retry=retry, sample=True)
 

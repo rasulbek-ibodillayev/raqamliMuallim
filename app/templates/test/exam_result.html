@@ -12,7 +12,7 @@
 {% block content %}
 {% set relearn = by_topic | selectattr(1, "lt", pass_min) | list %}
 {% set advise = by_topic | selectattr(1, "ge", pass_min) | selectattr(1, "lt", solid_min) | list %}
-<div class="stack stack-xl" x-data="{ f: 'all' }">
+<div class="stack stack-xl">
   <section class="items-center stack stack-lg center">
     {{ ring(pct, 148, "var(--green)" if pct >= solid_min else ("var(--blue)" if pct >= pass_min else "var(--red)"), _("natija")) }}
     <div class="stack stack-sm">
@@ -52,14 +52,8 @@
 
   {# ---------- Savollar ---------- #}
   <section class="stack">
-    <div class="row between wrap">
-      <h2 class="eyebrow">{{ _("Savollar va javoblaringiz") }}</h2>
-      <div class="seg">
-        <button type="button" :class="f === 'all' && 'active'" @click="f = 'all'">{{ _("Hammasi") }}</button>
-        <button type="button" :class="f === 'bad' && 'active'" @click="f = 'bad'">{{ _("Xato va javobsiz") }}</button>
-      </div>
-    </div>
-    {% with review_filter = "f" %}{% include "partials/answer_review.html" %}{% endwith %}
+    <h2 class="eyebrow">{{ _("Savollar va javoblaringiz") }}</h2>
+    {% include "partials/answer_review.html" %}
   </section>
 </div>
 {% endblock %}

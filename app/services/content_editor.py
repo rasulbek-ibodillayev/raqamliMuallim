@@ -5,7 +5,11 @@
 - Blok o'zgarsa versiyasi va mazmun xeshi (audio va AI kesh kaliti) yangilanadi, o'zgarmasa tegilmaydi.
 - O'chirish: savoli bor kichik mavzu, dars va mavzu o'chmaydi (savollar va natijalar unga bog'langan) — dars nashrdan
   olinadi. Yangi dars nashr qilinmagan holda yaratiladi.
-- Muharrir bilmaydigan turdagi bloklar (example, quiz) o'zgarmay qoladi.
+- Muharrir bilmaydigan turdagi bloklar (example) o'zgarmay qoladi.
+- Nazorat savoli (quiz): «O'qituvchi rejimi»da dars davomida beriladi — savol, 2–4 variant, to'g'ri javob raqami. Testlar
+  bankiga kirmaydi, javobi saqlanmaydi; matnli rejimda ko'rinmaydi.
+- «O'qituvchi rejimi» ssenariysi (data.say): blok bo'laklariga (gap, kod qatori, jadval qatori, chizma bosqichi) ekspert
+  yozgan izohlar ro'yxati; bo'laklash qoidasi static/js/tm-script.js da. Bo'sh qator — avtomatik matn.
 """
 import hashlib
 import re
@@ -17,10 +21,14 @@ from sqlalchemy import func, select
 from ..extensions import db
 from ..models import AuditLog, ContentBlock, Course, Question, Section, Subtopic, Topic
 from .content_import import _hash
+from . import tts
 from .question_templates import TEMPLATES
 
 NAME_MAX, TEXT_MAX, CODE_MAX, BLOCKS_MAX, SUBS_MAX = 120, 20_000, 10_000, 60, 40
-EDITABLE = ("text", "code", "image", "table", "mermaid", "formula", "video", "callout", "links")
+SAY_MAX, SAY_ITEMS = 600, 200                       # ssenariy: bitta izoh uzunligi va bo'laklar soni
+EDITABLE = ("text", "code", "image", "table", "mermaid", "formula", "video", "callout", "links", "quiz")
+TM_KINDS = ("text", "callout", "code", "table", "mermaid", "image", "formula")      # ssenariy yoziladigan bloklar
+QUIZ_Q, QUIZ_OPT, QUIZ_MIN, QUIZ_MAX = 300, 200, 2, 4    # nazorat savoli: savol va variant uzunligi, variantlar soni
 _IMG = re.compile(r"(uploads|img)/[\w./-]+\.(png|jpg|jpeg|webp|svg)")
 
 
@@ -194,9 +202,14 @@ def _to_form(kind: str, d: dict) -> dict:
     """Bazadagi data → muharrir maydonlari (jadval — matn ko'rinishida, birinchi qator sarlavha)."""
     if kind == "table":
         rows = ([d["head"]] if d.get("head") else []) + (d.get("rows") or [])
-        return {"title": d.get("title", ""), "body": "\n".join(" | ".join(str(c) for c in r) for r in rows), "head": bool(d.get("head"))}
+        return {"title": d.get("title", ""), "body": "\n".join(" | ".join(str(c) for c in r) for r in rows), "head": bool(d.get("head")),
+                "say": [x if isinstance(x, str) else "" for x in d.get("say") or []]}
     if kind == "links":
         return {"links": [{"title": x.get("title", ""), "url": x.get("url", "")} for x in d.get("links", [])]}
+    if kind == "quiz":
+        opts = [x if isinstance(x, str) else "" for x in d.get("options") or []]
+        return {"question": d.get("question") or "", "options": opts or ["", "", ""],
+                "answer": d.get("answer") if isinstance(d.get("answer"), int) else 0}
     if kind in EDITABLE:
         keys = {"text": ("title", "body"), "code": ("title", "code", "lang"), "image": ("src", "alt", "caption"),
                 "mermaid": ("title", "code", "alt"), "formula": ("title", "tex"), "video": ("title", "url"),
@@ -204,6 +217,8 @@ def _to_form(kind: str, d: dict) -> dict:
         out = {k: d.get(k) or "" for k in keys}
         if kind == "callout" and not out["body"]:
             out["body"] = d.get("text") or ""
+        if kind in TM_KINDS:
+            out["say"] = [x if isinstance(x, str) else "" for x in d.get("say") or []]
         return out
     return {"title": d.get("title", "")}
 
@@ -219,8 +234,26 @@ def _https(url: str, message: str) -> str:
     return url
 
 
+def _say(value) -> list[str]:
+    """Ssenariy: qatorlar ro'yxati (bo'sh — avtomatik matn); oxiridagi bo'sh qatorlar olib tashlanadi."""
+    items = [" ".join(x.split())[:SAY_MAX] if isinstance(x, str) else "" for x in (value if isinstance(value, list) else [])]
+    if len(items) > SAY_ITEMS:
+        raise EditError(_("Ssenariy juda uzun: %(n)s tadan ko‘p bo‘lak", n=SAY_ITEMS))
+    while items and not items[-1]:
+        items.pop()
+    return items
+
+
 def _clean(kind: str, d: dict, old: dict) -> dict:
     """Muharrir maydonlari → bazadagi data. Muharrirda yo'q kalitlar (masalan, svg) saqlanadi."""
+    if kind in TM_KINDS:
+        say = _say(d.get("say"))
+        out = _clean_fields(kind, {k: v for k, v in d.items() if k != "say"}, {k: v for k, v in old.items() if k != "say"})
+        return {**out, "say": say} if say else out
+    return _clean_fields(kind, d, old)
+
+
+def _clean_fields(kind: str, d: dict, old: dict) -> dict:
     if kind == "table":
         rows = [[c.strip()[:500] for c in line.split("|")] for line in _s(d, "body").split("\n") if line.strip()][:60]
         if not rows:
@@ -235,11 +268,13 @@ def _clean(kind: str, d: dict, old: dict) -> dict:
         if not links:
             raise EditError(_("Havola kiriting yoki blokni o‘chiring"))
         return {"links": links}
+    if kind == "quiz":
+        return _quiz(d)
     need = {"text": "body", "code": "code", "image": "src", "mermaid": "code", "formula": "tex", "video": "url", "callout": "body"}[kind]
-    out = {k: _s(d, k, CODE_MAX if k in ("code", "tex") else (TEXT_MAX if k == "body" else 300)) for k in _to_form(kind, {})}
+    out = {k: _s(d, k, CODE_MAX if k in ("code", "tex") else (TEXT_MAX if k == "body" else 300)) for k in _to_form(kind, {}) if k != "say"}
     if kind in ("code", "mermaid"):                     # kodda boshidagi bo'sh joylar ahamiyatli
         out["code"] = (d.get("code") if isinstance(d.get("code"), str) else "").strip("\n")[:CODE_MAX]
-    if not out[need].strip():
+    if not out[need].strip() and not (kind == "mermaid" and old.get("svg")):     # tayyor SVG bor — matni shart emas
         raise EditError({"image": _("Rasmni yuklang"), "video": _("Video havolasini kiriting")}.get(kind, _("Blok bo‘sh")))
     if kind == "video":
         _https(out["url"], _("Video havolasi https:// bilan boshlansin"))
@@ -249,10 +284,34 @@ def _clean(kind: str, d: dict, old: dict) -> dict:
         if not out["alt"]:
             raise EditError(_("Rasm tavsifini yozing (ko‘zi ojizlar uchun)"))
     out = {k: v for k, v in out.items() if v}
-    keep = {k: v for k, v in old.items() if k not in _to_form(kind, {}) and k != "text"}
+    keep = {k: v for k, v in old.items() if k not in _to_form(kind, {}) and k not in ("text", "say")}
     if kind == "mermaid" and old.get("code") != out.get("code"):
         keep.pop("svg", None)                           # eski chizma yangi sxemaga mos emas
     return {**keep, **out}
+
+
+def _quiz(d: dict) -> dict:
+    """Nazorat savoli: bo'sh variantlar tashlanadi, to'g'ri javob raqami qolganlar ichida qayta hisoblanadi."""
+    question = " ".join(_s(d, "question").split())[:QUIZ_Q]
+    if not question:
+        raise EditError(_("Nazorat savoli matnini yozing"))
+    raw = d.get("options") if isinstance(d.get("options"), list) else []
+    answer = d.get("answer") if isinstance(d.get("answer"), int) and not isinstance(d.get("answer"), bool) else -1
+    options, right = [], -1
+    for i, x in enumerate(raw[:QUIZ_MAX + 4]):
+        text = " ".join(x.split())[:QUIZ_OPT] if isinstance(x, str) else ""
+        if not text:
+            continue
+        if i == answer:
+            right = len(options)
+        options.append(text)
+    if not QUIZ_MIN <= len(options) <= QUIZ_MAX:
+        raise EditError(_("Nazorat savolida %(a)s–%(b)s ta variant bo‘lsin", a=QUIZ_MIN, b=QUIZ_MAX))
+    if len(set(o.casefold() for o in options)) != len(options):
+        raise EditError(_("Nazorat savoli variantlari takrorlanmasin"))
+    if right < 0:
+        raise EditError(_("Nazorat savolining to‘g‘ri javobini belgilang"))
+    return {"question": question, "options": options, "answer": right}
 
 
 def save_lesson(topic_id: int, payload: dict, actor_id: int) -> dict:
@@ -338,7 +397,9 @@ def _save_blocks(s: Subtopic, incoming, existing: dict[int, ContentBlock], actor
         else:
             if data != b.data:
                 b.data, b.version, b.content_hash = data, b.version + 1, _hash(kind, data)
+                tts.drop_for_blocks([b.id])             # eski matnning ovozi endi kerak emas
             b.position = pos
         kept.add(b.id)
+    tts.drop_for_blocks(existing.keys() - kept)
     for bid in existing.keys() - kept:
         db.session.delete(existing[bid])

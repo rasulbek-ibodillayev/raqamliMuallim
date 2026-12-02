@@ -54,7 +54,8 @@ def _attempts(user_id: int):
     """Foydalanuvchining barcha yakunlangan va boshlangan urinishlari (eskisidan)."""
     return db.session.execute(
         select(TestAttempt.id, TestAttempt.kind, TestAttempt.status, TestAttempt.topic_id, TestAttempt.subtopic_id,
-               TestAttempt.score_pct, TestAttempt.total, TestAttempt.started_at, TestAttempt.finished_at)
+               TestAttempt.score_pct, TestAttempt.total, TestAttempt.started_at, TestAttempt.finished_at,
+               TestAttempt.settings_snapshot)
         .where(TestAttempt.user_id == user_id, TestAttempt.status.in_(("submitted", "in_progress")))
         .order_by(TestAttempt.started_at, TestAttempt.id)).all()
 
@@ -133,14 +134,16 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
         return "started" if kind in open_kinds else "due"
 
     groups = [p.topics[i:i + INTERIM_EVERY] for i in range(0, len(p.topics) - INTERIM_EVERY + 1, INTERIM_EVERY)]
+    taken = _interim_attempts(groups, by_kind["interim"])
     for g, group in enumerate(groups):
         name = _("Oraliq sinov testi: %(a)s–%(b)s mavzular", a=g * INTERIM_EVERY + 1, b=(g + 1) * INTERIM_EVERY)
         n = sum(len(t["lessons"]) for t in group)
-        done = by_kind["interim"][g] if g < len(by_kind["interim"]) else None
+        done = taken.get(g)
         ready = all(t["state"] == "done" for t in group)
-        if done is not None:
+        # Uchala mavzu o'zlashtirilmaguncha oraliq sinov yopiq — oldin topshirilgan bo'lsa ham (Tuzatish 01.12.1)
+        if done is not None and ready:
             it = test("interim", name, "done", pct=int(done.score_pct), rid=done.id, min=n)
-        elif ready and g == len(by_kind["interim"]):
+        elif ready and all(k in taken for k in range(g)):
             it = test("interim", name, due_state("interim"), min=n, note=_("Topshirilmaguncha keyingi mavzu ochilmaydi"))
         else:
             end = max((t["start"] for t in group if t.get("start")), default=today)
@@ -193,6 +196,23 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
     _assemble(p, weekly)
     _summary(p, user, today, step, remaining)
     return p
+
+
+def _interim_attempts(groups: list[list[dict]], rows) -> dict[int, object]:
+    """Oraliq sinov urinishlari → guruh tartib raqami. Urinish o'z mavzulari bo'yicha (settings_snapshot.topic_ids)
+    bog'lanadi; mavzulari yozilmagan eski urinishlar bo'sh guruhlarga tartib bilan."""
+    keys = [sorted(t["id"] for t in g) for g in groups]
+    taken, legacy = {}, []
+    for r in rows:                                  # eskisidan: bir guruhda bir nechta bo'lsa, eng oxirgisi
+        ids = sorted((r.settings_snapshot or {}).get("topic_ids") or [])
+        if ids and ids in keys:
+            taken[keys.index(ids)] = r
+        elif not ids:
+            legacy.append(r)
+    for g in range(len(groups)):
+        if g not in taken and legacy:
+            taken[g] = legacy.pop(0)
+    return taken
 
 
 def _topic(t, pr, mastered, by_lesson, by_topic) -> dict:

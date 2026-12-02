@@ -48,10 +48,10 @@
       <span class="xs muted row row-sm"><span class="dot dot-red"></span>{{ _("xato javobingiz") }} <span class="dot dot-green"></span>{{ _("to‘g‘ri javob") }}</span></div>
     {% if r.total > questions|length %}<p class="xs muted">{{ _("Keyingi bosqichga o‘tmagan mavzularning %(n)s ta savoli berilmadi va 0 ball hisoblandi.", n=r.total - questions|length) }}</p>{% endif %}
     {% include "partials/answer_review.html" %}
-    <div class="row wrap row-sm">
-      <a class="btn btn-ai btn-sm" href="{{ url_for('user.tutor', q='Xatolarimni tushuntir') }}">{{ icon("sparkle", "ico-sm") }}{{ _("Xatolarimni tushuntir") }}</a>
-      <a class="btn btn-ghost btn-sm" href="{{ r.retry }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta topshirish") }}</a>
-    </div>
+    {% if r.retry or r.pct < 100 %}<div class="row wrap row-sm">
+      {% if r.pct < 100 %}<a class="btn btn-ai btn-sm" href="{{ url_for('user.tutor', q='Xatolarimni tushuntir') }}">{{ icon("sparkle", "ico-sm") }}{{ _("Xatolarimni tushuntir") }}</a>{% endif %}
+      {% if r.retry %}<a class="btn btn-ghost btn-sm" href="{{ r.retry }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta topshirish") }}</a>{% endif %}
+    </div>{% endif %}
   </section>
 </div>
 {% endblock %}

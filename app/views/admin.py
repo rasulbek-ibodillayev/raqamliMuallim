@@ -168,20 +168,13 @@ def _invite_view(i: ExpertInvite) -> dict:
 
 
 def _experts_ctx(**extra):
-    return {"experts": st.expert_rows(), "summary": st.expert_summary(), "perms": m.EXPERT_PERMS, "areas": au.sections(),
+    return {"experts": st.expert_rows(), "summary": st.expert_summary(), "perms": m.EXPERT_PERMS,
             "panel": "admin", "invites": [_invite_view(i) for i in invites.pending()], **extra}
 
 
 @bp.get("/ekspertlar")
 def experts():
     return render_template("admin/experts.html", **_experts_ctx())
-
-
-def _area_ids(values) -> list[int] | None:
-    """Tanlangan mavzular (bo'sh ro'yxat — hammasi); noma'lum id bo'lsa None."""
-    known = {i for i, _t in au.sections()}
-    ids = {int(v) for v in values if v.isdigit()}
-    return sorted(ids) if len(ids) == len(set(values)) and ids <= known else None
 
 
 def _perm_list(values) -> list[str]:
@@ -208,17 +201,16 @@ def expert_add():
     Ekspert havolani ochib, parolni o'zi o'rnatadi (auth.invite) — admin parolni bilmaydi."""
     raw = field("contact")
     contact = raw.lower() if "@" in raw else norm_phone(raw)
-    areas, perms = _area_ids(request.form.getlist("areas")), _perm_list(request.form.getlist("perms"))
+    perms = _perm_list(request.form.getlist("perms"))          # mavzu tanlanmaydi: ekspert barcha mavzular bo'yicha ishlaydi
     errors = validate({
         "name": (field("name"), lambda v: check_name(v.split()[0] if v else "", "first") or
                  (None if len(v.split()) >= 2 and len(v) <= 160 else _("Ism va familiyani kiriting"))),
         "contact": (raw, required, lambda v: check_email(v) if "@" in v else check_phone(v),
                     lambda v: _("Bu telefon yoki email bilan akkaunt allaqachon bor") if User.by_login(contact) else None),
-        "areas": (areas, lambda v: None if v is not None else _("Mavzular ro‘yxatdan tanlansin")),
         "perms": (perms, lambda v: None if v else _("Kamida bitta huquq bering")),
     })
     if not errors:
-        inv = invites.make(" ".join(field("name").split()), contact, areas, perms, current_user.id)
+        inv = invites.make(" ".join(field("name").split()), contact, perms, current_user.id)
         au.log(current_user.id, "send", "invite", inv.id)
         _mail_invite(inv)
         db.session.commit()
@@ -254,11 +246,9 @@ def expert_update(eid):
         au.log(current_user.id, action, "expert", eid)
         msg = _("Ekspert faoliyati to‘xtatildi") if action == "block" else _("Ekspert faollashtirildi")
     elif action == "perms":
-        perms, areas = _perm_list(request.form.getlist("perms")), _area_ids(request.form.getlist("areas"))
-        if areas is None:
-            abort(400)
-        ex.save(eid, perms, areas)
-        au.log(current_user.id, "perms", "expert", eid, {"perms": perms, "areas": areas})
+        perms = _perm_list(request.form.getlist("perms"))
+        ex.save(eid, perms)
+        au.log(current_user.id, "perms", "expert", eid, {"perms": perms})
         msg = _("Huquqlar saqlandi")
     else:
         abort(400)
@@ -269,8 +259,10 @@ def expert_update(eid):
 # ---------------- Sozlamalar ----------------
 
 def _settings_ctx(**extra):
+    from ..services import tts
+    n, size = tts.stats()
     return {"items": [(k, i, conf.get(k)) for k, i in conf.ITEMS.items()], "groups": {k: i.group for k, i in conf.ITEMS.items()},
-            "panel": "admin", **extra}
+            "panel": "admin", "voice": {"on": tts.enabled(), "n": n, "mb": round(size / tts.MB, 1)}, **extra}
 
 
 @bp.route("/sozlamalar", methods=["GET", "POST"])

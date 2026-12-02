@@ -32,7 +32,7 @@ def lessons_by_topic(topic_id: int | None = None) -> dict[int, list[dict]]:
     Dars — bloklari bor kichik mavzu; mavzuda bloklar umuman bo'lmasa — savollari bor kichik mavzular.
     testable — tasdiqlangan savoli bor (dars testini topshirish mumkin)."""
     blocks = select(ContentBlock.id).where(ContentBlock.subtopic_id == Subtopic.id, ContentBlock.is_active.is_(True),
-                                           ContentBlock.kind != "example").exists()
+                                           ContentBlock.kind.not_in(("example", "quiz"))).exists()
     asks = select(Question.id).where(Question.subtopic_id == Subtopic.id, Question.status == "approved").exists()
     q = select(Subtopic.topic_id, Subtopic.id, Subtopic.title, blocks, asks).order_by(Subtopic.position, Subtopic.id)
     if topic_id is not None:

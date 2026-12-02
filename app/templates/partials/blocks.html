@@ -1,7 +1,8 @@
 {# Dars bloklarini chizish (content_blocks). Hamma matn avtomatik ekranlanadi: bazadagi HTML bajarilmaydi.
    Sxema (mermaid): oldindan tayyorlangan SVG bo'lsa (data.svg) — <img> orqali (SVG ichidagi skriptlar ishlamaydi),
    aks holda sxema matni kod sifatida. Formula: KaTeX ulanguncha TeX matni. Video: CSP tashqi iframe'ga ruxsat
-   bermaydi, shuning uchun havola. «Yechimli masala» (example) darsda ko'rsatilmaydi (Tuzatish 24.11). #}
+   bermaydi, shuning uchun havola. «Yechimli masala» (example) darsda ko'rsatilmaydi (Tuzatish 24.11).
+   Nazorat savoli (quiz) ham chizilmaydi: uni faqat «O'qituvchi rejimi» dars davomida so'raydi (teacher.js, data-tm-quiz). #}
 {% macro paragraphs(text) %}{% for p in (text or "").split("\n\n") if p.strip() %}<p>{{ p }}</p>{% endfor %}{% endmacro %}
 
 {% macro render_block(b, part_name="") %}
@@ -36,7 +37,7 @@
 <section class="stack stack-sm"><h3>{{ _("Qo‘shimcha ma’lumot") }}</h3>
   <ul class="list-reset stack stack-sm">{% for x in d.links or [] if x.url and x.url.startswith("https://") %}<li><a class="link row row-sm" href="{{ x.url }}" target="_blank" rel="noopener noreferrer">{{ icon("link", "ico-sm") }}{{ x.title or x.url }}</a></li>{% endfor %}</ul>
 </section>
-{% elif b.kind in ("callout", "quiz") %}
+{% elif b.kind == "callout" %}
 <section class="alert alert-col">{% if d.title %}<div class="strong">{{ d.title }}</div>{% endif %}{{ paragraphs(d.body or d.text) }}</section>
 {% endif %}
 {% endmacro %}

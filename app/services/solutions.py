@@ -29,5 +29,5 @@ def for_attempt(user_id: int, attempt_uuid: uuidlib.UUID, pos: int) -> tuple[dic
         return None
     _snap, sid, tid = at._snapshots(a)[pos]
     has_lesson = db.session.scalar(select(ContentBlock.id).where(
-        ContentBlock.subtopic_id == sid, ContentBlock.is_active.is_(True), ContentBlock.kind != "example").limit(1))
+        ContentBlock.subtopic_id == sid, ContentBlock.is_active.is_(True), ContentBlock.kind.not_in(("example", "quiz"))).limit(1))
     return r, ((tid, sid) if has_lesson else None)

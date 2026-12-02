@@ -26,6 +26,8 @@
     {% include "partials/answer_review.html" %}
   </section>
 
+  {# Natija ≥ 90% — qayta topshirish taklif qilinmaydi (retry = None) #}
+  {% if retry %}
   <section class="card card-pad stack stack-sm">
     <div class="strong">{{ _("Testni qayta topshirish") }}</div>
     <p class="small muted">{{ _("Aynan shu savollar emas — shu turdagi va shu mavzulardan yangi savollar beriladi. Natija «Natijalarim» bo‘limiga yangi qator bo‘lib qo‘shiladi.") }}</p>
@@ -34,6 +36,9 @@
       <a class="btn btn-ai" href="{{ url_for('user.tutor', q='Xatolarimni tushuntir: ' ~ r.name) }}">{{ icon("sparkle", "ico-sm") }}{{ _("Xatolarimni tushuntir") }}</a>
     </div>
   </section>
+  {% elif r.pct < 100 %}
+  <div class="row wrap"><a class="btn btn-ai" href="{{ url_for('user.tutor', q='Xatolarimni tushuntir: ' ~ r.name) }}">{{ icon("sparkle", "ico-sm") }}{{ _("Xatolarimni tushuntir") }}</a></div>
+  {% endif %}
 </div>
 {% include "partials/objection_sheet.html" %}
 {% endblock %}

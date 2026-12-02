@@ -33,6 +33,8 @@ RULES: dict[str, tuple[int, int]] = {
     "secret": (5, 30 * MINUTE),           # maxfiy so'z: bitta akkauntga, IP'dan qat'i nazar (so'z paroldan kuchsizroq)
     "secret_day": (15, DAY),
     "pw": (5, 15 * MINUTE),
+    "explain": (30, HOUR),
+    "tts": (400, HOUR),                   # server ovozi: yangi yaratiladigan bo'laklar (keshdagisi sanalmaydi)                # «Tushunmadim»: AI tushuntirishi (bitta foydalanuvchi)
     "tg": (30, MINUTE),                   # Telegram bot: bitta foydalanuvchi xabarlari               # profilda joriy parol (kirgan foydalanuvchi)
 }
 

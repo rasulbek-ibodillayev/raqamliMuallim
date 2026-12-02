@@ -441,6 +441,74 @@ to'xtatilsa «Testlar» bo'limidan davom ettiriladi. Kunlik test ham birinchi ma
 parol menejeri parolni taklif qilmaydi. Sahifa almashish animatsiyasi bosishlarni ushlab qolmaydi (ilgari yangi sahifa ochilgan
 zahoti bosilgan tugma ishlamasdi).
 
+## 12. Darsda «O'qituvchi rejimi» (qaror 2026-12-01)
+
+Dars o'qituvchi tushuntirgandek beriladi: ekrandagi hamma narsani ovoz boshqaradi. Matn (sarlavhalar ham) harfma-harf yoziladi —
+inson o'qish tezligida (≈ 22 belgi/s, 1× da), ovozdan orqada qolmaydi; aytilayotgan so'z ajratiladi; sxema (SVG) qalam bilan
+chizilgandek chiziladi; kod qatorma-qator yoziladi; jadval qatorma-qator ochiladi. Subtitr yo'q (Tuzatish 01.12). Tepada
+«O'qituvchi rejimi» / «Matnli rejim» tugmasi; pastda: pauza, oldingi/keyingi qadam, tezlik 0,75–1,5×. Har kichik mavzu oxirida pauza (davom etish yoki AI tutor).
+Oddiy o'qish rejimi standart bo'lib qoladi; harakatni kamaytirish sozlamasida animatsiyasiz. Ekspert ovoz yozmaydi — faqat TTS.
+
+**Ovoz — birlashgan variant (xotira va AI limitini tejash):**
+1. Qurilmada o'zbekcha ovoz bo'lsa (masalan, Edge: Madina, Sardor) — brauzer o'zi o'qiydi (Web Speech API): server diski 0, limit 0.
+2. Bo'lmasa — server ovozi (Azure `uz-UZ`, Opus mono 16 kbit/s): blokning birinchi tinglanishida bir marta yaratiladi, diskda xesh
+   nomi bilan (bazada emas). Ovoz omborining yuqori chegarasi admin sozlamasida (masalan, 200 MB); to'lsa eng uzoq tinglanmagan ovoz
+   o'chiriladi va kerak bo'lganda qayta yaratiladi. Matn o'zgarsa eski fayl o'chadi.
+3. Tinglangan ovoz qurilma keshida qoladi: takroriy tinglash serverni ham, limitni ham sarflamaydi.
+
+Har tinglashda yaratish (saqlamaslik) rad etildi: AI limiti har tinglashga sarflanadi (10 daqiqalik dars ≈ 9 000 belgi; bepul limit
+oyiga 0,5 mln belgi ≈ butun sayt bo'yicha 55 ta tinglash) va oflayn ishlamaydi.
+
+Animatsiya — o'z JS/CSS (kutubxonasiz); ssenariy bloklardan avtomatik (matn → gaplar, kod → qatorlar, jadval → qatorlar), faqat
+ekspert o'zgartirgani saqlanadi (`audio_text`); karaoke sinxroni so'z chegaralari yoki matn uzunligi bo'yicha hisoblanadi.
+Nazorat pauzasidagi savol bankdan olinmaydi (takrorlanmaslik bitmapiga tegmaydi), javobi saqlanmaydi.
+
+**Dars davomidagi nazorat savoli (Tuzatish 01.12.3).** O'qituvchi kabi dars to'xtab, o'quvchidan qisqa savol so'raladi
+(savol + 2–4 variant); javobdan keyin karta yo'qoladi va dars o'zi davom etadi (to'g'ri — «To'g'ri!», xato — to'g'ri javob
+ko'rsatilib aytiladi). Manba: 1) ekspert yozgan savol — `quiz` bloki (`{question, options, answer}`), muharrirda istalgan
+joyga qo'yiladi; dars aynan shu joyda to'xtaydi; variantlar aralashtiriladi; matnli rejimda ko'rinmaydi; faqat savoldan
+iborat kichik mavzu dars hisoblanmaydi. 2) Ekspert savol qo'ymagan kichik mavzuda — avtomatik diqqat savoli: shu qismda
+aytilgan gapdan bitta so'z tushirib qoldiriladi, variantlar — shu qismdagi boshqa so'zlar (yordamchi so'zlarsiz). AI, server va
+xotira sarfi 0. Javob raqam tugmalari (1–4) bilan ham beriladi; «→» savolni o'tkazib yuboradi; javobsiz dars davom etmaydi.
+
+**Vizual ma'lumot: sekinroq va «Tushunarli / Tushunmadim» (Tuzatish 01.12.4).** Jadval, rasm, chizma, formula va kod 1,7 marta
+sekinroq ochiladi (ko'rish, tahlil va tushunish uchun). Blok to'liq ochilgach dars o'zi davom etmaydi: «Bu jadval tushunarli
+bo'ldimi?» — «Tushunarli, davom et» yoki «Tushunmadim». «Tushunmadim» — AI shu blokni boshqa usulda tushuntiradi (karta ichida,
+dars joyidan chiqmasdan; ovoz bo'lsa o'qib beradi); yana bosilsa — boshqa yo'l (1: hayotiy o'xshatish, 2: qadam-baqadam,
+3: savol-javob), 3-dan keyin AI tutor suhbati taklif qilinadi. So'rov matni faqat bazadagi blokdan tuziladi (brauzer matn
+yubormaydi), foydalanuvchi ma'lumoti xabarlarda yo'q — AI xizmati keshi bir blokning n-tushuntirishini hamma uchun BIR MARTA
+yaratadi (limit tejaladi). Cheklov: soatiga 30 so'rov. AI ulanmagan/band bo'lsa — AI tutor sahifasiga havola.
+Asosiy ilova → AI xizmati: `services/ai_tutor.py` (POST /v1/chat, profil quality, kind «tushuntirish»); 13d da SSE bilan
+almashtirilishi mumkin — AI sessiyasi bilan kelishiladi.
+
+**Ssenariy (2-bosqich, 2026-12-01).** `content_blocks.data.say` — qatorlar ro'yxati, har biri blokning bitta bo'lagiga mos:
+matn va eslatma — gaplar, kod — bo'sh bo'lmagan qatorlar, jadval — qatorlar (sarlavha ham), rasm va formula — bitta izoh,
+chizma — bosqichlar (N ta izoh bo'lsa, SVG elementlari N ta ketma-ket guruhga bo'linib chiziladi). Bo'sh qator — avtomatik matn
+(gapning o'zi, jadval katakchalari, rasm tavsifi; kod qatori ovozsiz). Bo'laklash qoidasi bitta joyda — `static/js/tm-script.js`:
+pleyer ham, muharrir ham shundan foydalanadi, shuning uchun izoh to'g'ri bo'lakka tushadi. Ekspert «Mavzular va darslar»
+muharririda har blok ostidagi «O'qituvchi rejimi ssenariysi» bo'limida yozadi va «Tinglab ko'rish» bilan eshitadi; matn qisqarib,
+ortib qolgan izohlar haqida ogohlantiriladi. Server: izoh ≤ 600 belgi, ≤ 200 bo'lak, oxiridagi bo'shlari olinadi, hammasi bo'sh
+bo'lsa kalit saqlanmaydi (xotira 0). Izoh o'zgarsa blok versiyasi va mazmun xeshi yangilanadi — 3-bosqichda ovoz kesh kaliti.
+Ssenariyli kod bloki qatorma-qator izoh bilan yoziladi. `audio_text` (butun blok uchun matn) ssenariy yo'q bo'lsagina ishlatiladi.
+
+Bosqichlar: 1) pilot — brauzer ovozi va ovozsiz (subtitr) rejim, `static/js/teacher.js` (bajarildi, 2026-12-01); 2) ssenariy
+formati va ekspert panelida tahrirlash (bajarildi, 2026-12-01); 3) server ovozi va ovoz ombori (bajarildi, 2026-12-02;
+Azure kaliti qo'shilgach haqiqiy ovoz bilan sinash kerak).
+
+**3-bosqich: server ovozi (2026-12-02).** Joyi — asosiy ilova (`services/tts.py`), `ai_service` emas: Azure TTS oddiy REST
+so'rov, LLM provayderlar zanjiri kerak emas; `audio_assets` jadvali, admin sozlamalari va fayl berish asosiy ilovada.
+Pleyer tartibi: qurilmadagi o'zbekcha ovoz (bepul) → server ovozi (Azure kaliti bo'lsa) → ovozsiz. Har bo'lak (gap, sarlavha,
+jadval qatori, pleyer iborasi) uchun `POST /app/ovoz {topic, block, text, fmt}` → fayl URL'i; fayl nomi — (ovoz, format,
+matn) xeshi, `instance/audio/` da; birinchi so'rovda yaratiladi, keyin diskdan; brauzer bir yil keshlaydi (immutable).
+Keyingi 2 bo'lak oldindan tayyorlanadi (gaplar orasida pauza bo'lmasin). Format: WebM Opus 16 kHz (eng kichik), uni
+o'ynatolmaydigan brauzerga MP3 32 kbit/s. So'z ajratish audio vaqti bo'yicha (Azure REST so'z chegarasini bermaydi).
+Himoya: faqat shu dars matnidagi so'zlardan iborat gap aytiladi (bloklar, sarlavhalar, pleyer iboralari) — begona matn
+(masalan, AI tushuntirishi) rad etiladi va ovozsiz ko'rsatiladi; yangi ovoz yaratish soatiga 400 ta (keshdagisi sanalmaydi).
+Ombor chegarasi — admin «Sozlamalar → AI va ovoz → Ovoz ombori» (standart 200 MB); to'lsa eng uzoq tinglanmagan ovozlar
+(`used_at`, kuniga bir marta yangilanadi) chegaraning 90% igacha o'chiriladi. Blok o'zgarsa yoki o'chsa uning ovozlari darhol
+o'chadi. Azure ulanmagan, kalit xato yoki limit tugagan bo'lsa — dars ovozsiz davom etadi (bitta so'rovdan keyin boshqa
+so'ralmaydi). Hali yo'q: ekspert muharriridagi «Tinglab ko'rish» faqat qurilma ovozida; oflayn paketga ovoz kirmaydi.
+
 ## Manbalar
 
 - Gemini: [hududlar](https://ai.google.dev/gemini-api/docs/available-regions), [narxlar](https://ai.google.dev/gemini-api/docs/pricing),

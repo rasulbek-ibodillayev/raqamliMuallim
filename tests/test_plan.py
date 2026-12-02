@@ -160,6 +160,20 @@ def test_interim_uses_its_own_group(ctx):
     assert pl.interim_topics(me().id) == [topic(i) for i in (4, 5, 6)]
 
 
+def test_interim_locked_until_group_mastered(ctx):
+    """Tuzatish 01.12.1: mavzular o'zlashtirilmaguncha oraliq sinov ochiq emas — oldin topshirilgan bo'lsa ham."""
+    master(1, 2)
+    with pytest.raises(tb.Unavailable):
+        run("interim")
+    master(3)
+    a = run("interim")
+    assert a.settings_snapshot["topic_ids"] == sorted(topic(i) for i in (1, 2, 3))
+    db.session.merge(UserTopicProgress(user_id=me().id, topic_id=topic(2), status="relearn", best_pct=50))
+    db.session.commit()
+    p = plan()
+    assert p.interims[0]["state"] == "locked" and "rid" not in p.interims[0]
+
+
 def test_monthly_due_after_30_days(ctx):
     master(1, 2)
     run("daily", days=29)

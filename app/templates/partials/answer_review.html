@@ -1,13 +1,28 @@
 {# Savollar va javoblar tahlili: foydalanuvchi tanlagani xato bo'lsa — qizil, to'g'ri javob — yashil. Qisman ball — sariq.
    Kontekst: questions — services/attempts.review: [{n, kind, topic, level?, q, code?, image?, table?, score, answered, ref,
    objected, why?, + yopiq/kop: options, mine[], right[]; moslash: pairs[{left, right, mine, ok}]; ochiq: mine_text, right_text}]
-   review_filter — Alpine o'zgaruvchisi nomi ('all' bo'lmasa, to'liq to'g'ri javoblar yashiriladi).
+   Filtr (Tuzatish 01.12.1): «Barcha javoblar» / «Xato javoblar» (xato, qisman, javobsiz) / «To‘g‘ri javoblar».
+   Hisobdan chiqarilgan savol faqat «Barcha»da ko'rinadi.
    «Yechimini ko'rish» (xato va qisman javoblarda) AI tutorni shu savol bilan ochadi: /app/tutor?savol=<ref>.
    Sahifada partials/objection_sheet.html ham bo'lishi kerak. #}
+{% set n_ok = questions | selectattr("score", "equalto", 100) | list | length %}
+{% set n_drop = questions | selectattr("dropped") | list | length %}
+{% set n_bad = questions | length - n_ok - n_drop %}
+<div class="stack" x-data="{ rf: 'all' }">
+{% if questions %}
+<div class="seg seg-wrap self-start" role="group" aria-label="{{ _('Javoblarni saralash') }}">
+  <button type="button" :class="rf === 'all' && 'active'" :aria-pressed="rf === 'all'" @click="rf = 'all'">{{ _("Barcha javoblar") }} <span class="num muted">{{ questions | length }}</span></button>
+  <button type="button" :class="rf === 'bad' && 'active'" :aria-pressed="rf === 'bad'" @click="rf = 'bad'">{{ _("Xato javoblar") }} <span class="num muted">{{ n_bad }}</span></button>
+  <button type="button" :class="rf === 'ok' && 'active'" :aria-pressed="rf === 'ok'" @click="rf = 'ok'">{{ _("To‘g‘ri javoblar") }} <span class="num muted">{{ n_ok }}</span></button>
+</div>
+<p class="small muted" x-show="rf === 'bad'" x-cloak{% if n_bad %} hidden{% endif %}>{{ _("Xato javob yo‘q — barchasi to‘g‘ri.") }}</p>
+<p class="small muted" x-show="rf === 'ok'" x-cloak{% if n_ok %} hidden{% endif %}>{{ _("To‘g‘ri javob yo‘q.") }}</p>
+{% endif %}
 <ol class="list-reset stack review-list">
   {% for r in questions %}
   {% set ok = r.score == 100 %}
-  <li class="card card-pad stack stack-sm review-q {{ 'is-ok' if ok else ('' if r.dropped else 'is-bad') }}" {% if ok and review_filter %}x-show="{{ review_filter }} === 'all'"{% endif %}>
+  {% set cat = "ok" if ok else ("drop" if r.dropped else "bad") %}
+  <li class="card card-pad stack stack-sm review-q {{ 'is-ok' if ok else ('' if r.dropped else 'is-bad') }}" x-show="rf === 'all' || rf === '{{ cat }}'">
     <div class="row between wrap">
       <span class="small muted">{{ r.n }}{{ _("-savol") }} · {{ r.topic }}{% if r.level %} · {{ r.level }}{% endif %}</span>
       {% if r.dropped %}{{ badge(_("Hisobdan chiqarilgan"), "gray") }}
@@ -58,3 +73,4 @@
   </li>
   {% endfor %}
 </ol>
+</div>

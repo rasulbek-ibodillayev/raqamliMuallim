@@ -33,7 +33,7 @@ Belgilar: ✅ tayyor, ⏳ navbatda. «Kutadi» ustunida shu bosqich sizning qays
 | 13e | ⏳ Yechimlar va usullar | Eski savollarni manbaga tayanib yechish, mustaqil tekshiruv, ekspertiza (bizning panel), yechish usullari bazasi | 13c |
 | 13f | ⏳ AI savol tuzish | Nazariy savollarni AI (usul + few-shot + manba), hisoblash savollarini shablon generator; validator → o'xshashlik → ikkinchi model → foydalanuvchiga beriladi va ekspertizaga tushadi | 13e |
 | 13g | ⏳ Dolzarblik vazni | Savol tipi va sessiya sanasi bo'yicha vazn (asosiy saytda): diagnostika, reja (`plan.py`) va 35 savollik testda; parametrlar admin sozlamasida | 13b |
-| 14 | ⏳ Ovoz | O'qib berish: Azure `uz-UZ`, Opus, xesh bo'yicha bir marta; savolni ovozda berish (nutqni aniqlash, yozuv saqlanmaydi) | B6 |
+| 14 | ⏳ Ovoz | O'qib berish: Azure `uz-UZ`, Opus, xesh bo'yicha bir marta — **darsda bajarildi (2026-12-02, `services/tts.py`; Azure kaliti kutilmoqda)**; savolni ovozda berish (nutqni aniqlash, yozuv saqlanmaydi) | B6 |
 | 15 | ⏳ Sertifikat | Bosma sahifa brauzerda PDF'ga saqlanadi (serverda PDF yo'q); `/s/<raqam>` bazadan tekshiradi; ixcham jadval (124 bayt), akkaunt o'chsa ham qoladi; ekspertizadagi savol bo'lsa kutadi | — |
 | 16 | ⏳ Ishga tushirish fayllari | Gunicorn (gthread), Nginx, systemd, Postgres sozlamalari, kunlik zaxira nusxa (`pg_dump`), log va Telegram ogohlantirishlari, deploy skripti | B7, B8 |
 | 17 | ⏳ Ishga tushirishdan oldin | `/ekranlar` va namunaviy akkauntlar o'chiriladi, CSP tekshiriladi, yuklama sinovi o'tkaziladi | 16 |

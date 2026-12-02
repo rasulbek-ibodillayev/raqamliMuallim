@@ -1,7 +1,7 @@
 {% extends "layouts/panel.html" %}
 {% block title %}{{ _("Mavzular va darslar") }}{% endblock %}
 {% block heading %}{{ _("Mavzular va darslar") }}{% endblock %}
-{% block page_js %}<script defer src="{{ url_for('static', filename='js/content-editor.js') }}"></script>{% endblock %}
+{% block page_js %}<script defer src="{{ url_for('static', filename='js/tm-script.js') }}"></script><script defer src="{{ url_for('static', filename='js/content-editor.js') }}"></script>{% endblock %}
 {% block content %}
 {#
   Mavzu (sections) → dars (topics) → kichik mavzu (subtopics) → bloklar. Servis: services/content_editor.py.
@@ -158,7 +158,46 @@
                       </div>
                     </template>
                     <button class="self-start btn btn-ghost btn-sm" type="button" @click="b.data.links.push({ title: '', url: '' })">{{ icon("plus", "ico-sm") }}{{ _("Havola biriktirish") }}</button></div></template>
+                  {# Nazorat savoli: o'qituvchi rejimida shu joyda dars to'xtab, o'quvchidan so'raladi (javobi saqlanmaydi) #}
+                  <template x-if="b.kind === 'quiz'"><div class="stack stack-sm">
+                    <p class="xs muted">{{ _("O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, matnli rejimda ko‘rinmaydi.") }}</p>
+                    <input class="input strong" x-model="b.data.question" maxlength="300" placeholder="{{ _('Savol: masalan, funksiya qaysi so‘z bilan e’lon qilinadi?') }}" aria-label="{{ _('Savol matni') }}">
+                    <template x-for="(o, oi) in b.data.options" :key="oi">
+                      <div class="row row-sm">
+                        <label class="check" :title="T.quizRight"><input type="radio" :name="'quiz-' + b.key" :value="oi" :checked="b.data.answer === oi" @change="b.data.answer = oi" :aria-label="T.quizRight + ' ' + (oi + 1)"></label>
+                        <input class="input grow" x-model="b.data.options[oi]" maxlength="200" :placeholder="T.quizOption + ' ' + (oi + 1)" :aria-label="T.quizOption + ' ' + (oi + 1)">
+                        <button class="icon-btn" type="button" @click="quizDrop(b, oi)" :disabled="b.data.options.length <= 2" aria-label="{{ _('Variantni o‘chirish') }}">{{ icon("x", "ico-sm") }}</button>
+                      </div>
+                    </template>
+                    <div class="row wrap row-sm"><span class="xs muted grow">{{ _("Doiracha — to‘g‘ri javob. Ekranda variantlar aralashtirib ko‘rsatiladi.") }}</span>
+                      <button class="btn btn-ghost btn-sm" type="button" x-show="b.data.options.length < 4" @click="b.data.options.push('')">{{ icon("plus", "ico-sm") }}{{ _("Variant qo‘shish") }}</button></div>
+                  </div></template>
                   <p class="xs muted" x-show="!known(b.kind)">{{ _("Bu blok muharrirda tahrirlanmaydi, o‘zgarmay saqlanadi.") }}</p>
+                  {# O'qituvchi rejimi ssenariysi (data.say): har bo'lak uchun o'qituvchi aytadigan matn — static/js/tm-script.js #}
+                  <template x-if="tmOn(b)"><details class="tm-ed">
+                    <summary class="row row-sm pointer summary-plain small strong">{{ icon("volume", "ico-sm") }}<span class="grow">{{ _("O‘qituvchi rejimi ssenariysi") }}</span><span class="xs muted num" x-text="tmCount(b)"></span></summary>
+                    <div class="stack stack-sm mt-8">
+                      <p class="xs muted" x-show="b.kind !== 'mermaid'">{{ _("Har bo‘lak ekranda chiqayotganda o‘qituvchi aytadigan matn. Bo‘sh qoldirilsa — avtomatik: gapning o‘zi, jadval katakchalari, rasm tavsifi; kod qatori ovozsiz yoziladi.") }}</p>
+                      <p class="xs muted" x-show="b.kind === 'mermaid'">{{ _("Chizma shu bosqichlarga teng bo‘linib chiziladi; har bosqich chizilayotganda izohi aytiladi. Bosqich yo‘q bo‘lsa — chizma tavsifi o‘qiladi.") }}</p>
+                      <template x-if="b.kind !== 'mermaid'"><ol class="list-reset stack stack-sm">
+                        <template x-for="(u, ui) in tmUnits(b)" :key="ui"><li class="tm-ed-row">
+                          <div class="xs muted tm-ed-show" :class="b.kind === 'code' && 'mono'" x-text="(ui + 1) + '. ' + (u.show || '—')"></div>
+                          <textarea class="textarea tm-ed-say" rows="1" maxlength="600" x-model="b.data.say[ui]" :placeholder="u.auto || T.tmSilent" :aria-label="T.tmSay + ' ' + (ui + 1)"></textarea>
+                        </li></template>
+                      </ol></template>
+                      <template x-if="b.kind === 'mermaid'"><ol class="list-reset stack stack-sm">
+                        <template x-for="(x, ui) in b.data.say" :key="ui"><li class="row row-sm">
+                          <textarea class="textarea tm-ed-say grow" rows="1" maxlength="600" x-model="b.data.say[ui]" :placeholder="ui ? T.tmStage + ' ' + (ui + 1) : (b.data.alt || T.tmStage + ' 1')" :aria-label="T.tmStage + ' ' + (ui + 1)"></textarea>
+                          <button class="icon-btn" type="button" @click="b.data.say.splice(ui, 1)" aria-label="{{ _('Bosqichni o‘chirish') }}">{{ icon("x", "ico-sm") }}</button>
+                        </li></template>
+                      </ol></template>
+                      <p class="xs t-yellow" x-show="tmExtra(b)" x-text="T.tmExtra.replace('{n}', tmExtra(b))"></p>
+                      <div class="row wrap row-sm">
+                        <button class="btn btn-ghost btn-sm" type="button" x-show="b.kind === 'mermaid'" @click="b.data.say.push('')">{{ icon("plus", "ico-sm") }}{{ _("Bosqich qo‘shish") }}</button>
+                        <button class="btn btn-ghost btn-sm" type="button" @click="tmListen(b)">{{ icon("play", "ico-sm") }}{{ _("Tinglab ko‘rish") }}</button>
+                      </div>
+                    </div>
+                  </details></template>
                 </div>
               </template>
               <div class="justify-center block-edit row wrap">

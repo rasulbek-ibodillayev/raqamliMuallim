@@ -16,7 +16,7 @@ window.rmContentEditor = function (cfg) {
       });
   }
   return {
-    topics: cfg.tree, sel: null, lesson: null, q: "", kinds: cfg.kinds, templates: cfg.templates,
+    T: T, topics: cfg.tree, sel: null, lesson: null, q: "", kinds: cfg.kinds, templates: cfg.templates,
     mode: "", value: "", target: null, err: "", busy: false, clean: "", lessonErr: "",
     init: function () {
       var self = this, p = new URLSearchParams(location.search), l = Number(p.get("dars"));
@@ -41,7 +41,10 @@ window.rmContentEditor = function (cfg) {
     leave: function () { return !this.dirty() || confirm(T.unsaved); },
     setLesson: function (l) {
       var n = 0;
-      l.subs.forEach(function (s) { s.key = ++n; s.open = l.subs.length < 4; s.blocks.forEach(function (b) { b.key = ++n; }); });
+      l.subs.forEach(function (s) {
+        s.key = ++n; s.open = l.subs.length < 4;
+        s.blocks.forEach(function (b) { b.key = ++n; if (rmTm.kinds.indexOf(b.kind) !== -1 && !Array.isArray(b.data.say)) b.data.say = []; });
+      });
       this.nextKey = n; this.lesson = l; this.lessonErr = ""; this.clean = JSON.stringify(this.body());
     },
     key: function () { return ++this.nextKey; },
@@ -108,8 +111,43 @@ window.rmContentEditor = function (cfg) {
     addBlock: function (s, kind) {
       var empty = { text: { title: "", body: "" }, code: { title: "", code: "", lang: "" }, image: { src: "", alt: "", caption: "" },
                     table: { title: "", body: "", head: true }, mermaid: { title: "", code: "", alt: "" }, formula: { title: "", tex: "" },
-                    video: { title: "", url: "" }, callout: { title: "", body: "" }, links: { links: [{ title: "", url: "" }] } };
-      s.blocks.push({ id: null, key: this.key(), kind: kind, data: JSON.parse(JSON.stringify(empty[kind])) });
+                    video: { title: "", url: "" }, callout: { title: "", body: "" }, links: { links: [{ title: "", url: "" }] },
+                    quiz: { question: "", options: ["", "", ""], answer: 0 } };
+      var data = JSON.parse(JSON.stringify(empty[kind]));
+      if (rmTm.kinds.indexOf(kind) !== -1) data.say = [];
+      s.blocks.push({ id: null, key: this.key(), kind: kind, data: data });
+    },
+
+    /* ---- O'qituvchi rejimi ssenariysi (data.say; bo'laklash — tm-script.js) ---- */
+    tmOn: function (b) { return rmTm.kinds.indexOf(b.kind) !== -1 && Array.isArray(b.data.say); },
+    tmUnits: function (b) { return rmTm.units(b.kind, b.data); },
+    tmFilled: function (b) { return b.data.say.filter(function (x) { return x && String(x).trim(); }).length; },
+    tmCount: function (b) {
+      var f = this.tmFilled(b);
+      return b.kind === "mermaid" ? (b.data.say.length || "") : (f ? f + " / " + this.tmUnits(b).length : "");
+    },
+    tmExtra: function (b) {                 // matn qisqarib, hech qaysi bo'lakka tushmay qolgan izohlar
+      if (b.kind === "mermaid") return 0;
+      return b.data.say.slice(this.tmUnits(b).length).filter(function (x) { return x && String(x).trim(); }).length;
+    },
+    tmListen: function (b) {
+      var parts = b.kind === "mermaid"
+        ? (this.tmFilled(b) ? b.data.say : [b.data.alt])
+        : this.tmUnits(b).map(function (u, i) { var x = b.data.say[i]; return x && String(x).trim() ? x : u.auto; });
+      var text = parts.filter(function (x) { return x && String(x).trim(); }).join(" ");
+      if (!text) return;
+      rmTm.voice().then(function (v) {
+        if (!v) { rmToast(T.tmNoVoice); return; }
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.voice = v; u.lang = v.lang;
+        speechSynthesis.speak(u);
+      });
+    },
+    /* ---- Nazorat savoli (quiz): o'qituvchi rejimida dars davomida beriladi ---- */
+    quizDrop: function (b, oi) {
+      b.data.options.splice(oi, 1);
+      if (b.data.answer === oi) b.data.answer = 0; else if (b.data.answer > oi) b.data.answer--;
     },
     known: function (k) { return this.kinds.some(function (x) { return x[0] === k; }); },
     icon: function (k) { var x = this.kinds.find(function (y) { return y[0] === k; }); return x ? x[1] : "note"; },

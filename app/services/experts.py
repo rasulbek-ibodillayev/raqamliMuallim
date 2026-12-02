@@ -1,7 +1,8 @@
-"""Ekspert huquqlari (expert_profiles): nima qila oladi (perms) va qaysi mavzularda (areas — sections id'lari).
+"""Ekspert huquqlari (expert_profiles): nima qila oladi (perms). Huquqlarni admin belgilaydi (8-bosqich).
 
-Qator bo'lmasa — hamma huquq; areas bo'sh bo'lsa — hamma mavzu. Huquqlarni admin belgilaydi (8-bosqich).
-Savollar bankini ko'rish hamma ekspertga ochiq (o'z mavzulari bo'yicha).
+Qator bo'lmasa — hamma huquq. Ekspert barcha mavzular bo'yicha ishlaydi (Tuzatish 01.12.1): mavzu bo'yicha cheklov
+olib tashlandi, expert_profiles.areas va expert_invites.areas ustunlari endi o'qilmaydi (eski qiymatlar e'tiborsiz).
+areas()/my_areas()/require_section() chaqiruvlari joyida qoldi — har doim «hammasi».
 """
 from flask import abort
 from flask_login import current_user
@@ -19,9 +20,8 @@ def perms(user: User) -> set[str]:
 
 
 def areas(user: User) -> set[int] | None:
-    """Ruxsat etilgan mavzular (sections) yoki None — hammasi."""
-    p = db.session.get(ExpertProfile, user.id)
-    return set(p.areas) if p is not None and p.areas else None
+    """Ruxsat etilgan mavzular: None — hammasi (ekspert barcha mavzular bo'yicha ishlaydi)."""
+    return None
 
 
 def my_areas() -> set[int] | None:
@@ -40,6 +40,6 @@ def require_section(section_id: int | None) -> None:
         abort(403)
 
 
-def save(user_id: int, perm_list, area_ids) -> None:
+def save(user_id: int, perm_list) -> None:
     """Commit qilmaydi."""
-    db.session.merge(ExpertProfile(user_id=user_id, perms=[p for p in PERMS if p in perm_list], areas=sorted(area_ids)))
+    db.session.merge(ExpertProfile(user_id=user_id, perms=[p for p in PERMS if p in perm_list], areas=[]))

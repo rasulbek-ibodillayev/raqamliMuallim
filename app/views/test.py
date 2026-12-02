@@ -196,8 +196,11 @@ def _lesson_url(a) -> str:
     return url_for("user.lesson_topic", topic_id=a.topic_id, _anchor=anchor)
 
 
-def retry_url(a) -> str:
-    """Xuddi shu turdagi yangi test (yangi savollar bilan)."""
+def retry_url(a) -> str | None:
+    """Xuddi shu turdagi yangi test (yangi savollar bilan). Natija ≥ 90% bo'lsa — None: qayta topshirish taklif qilinmaydi
+    (Tuzatish 01.12.1)."""
+    if a.score_pct is not None and a.score_pct >= scoring.SOLID_MIN:
+        return None
     if a.kind == "exam":
         return url_for("test.exam")
     args = {"turi": SLUG_OF[a.kind]}

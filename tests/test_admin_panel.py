@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from app import invites
 from app.cli import demo_user
 from app.extensions import db
-from app.models import (AuditLog, Certificate, DailyStat, ErrorItem, ExpertInvite, ExpertProfile, Notification, Question, QuestionStat, Section,
+from app.models import (AuditLog, Certificate, DailyStat, ErrorItem, ExpertInvite, ExpertProfile, Notification, Question, QuestionStat,
                         Setting, Subtopic, TestAttempt, User)
 from app.services import activity, admin_stats, notify, xlsx
 from app.services import admin_users as au
@@ -236,17 +236,15 @@ def test_expert_rights_and_block(app, as_role):
     with app.app_context():
         eid = demo_user("expert").id
         uid = demo_user("user").id
-        sec = db.session.scalar(select(Section.id).where(Section.title == "Dasturlash"))
     admin, expert = as_role("admin"), as_role("expert")
-    r = admin.post(f"/admin/ekspertlar/{eid}", data={"action": "perms", "perms": ["questions", "soxta"], "areas": [sec]})
+    r = admin.post(f"/admin/ekspertlar/{eid}", data={"action": "perms", "perms": ["questions", "soxta"]})
     assert r.status_code == 302
     with app.app_context():
         p = db.session.get(ExpertProfile, eid)
-        assert p.perms == ["questions"] and p.areas == [sec]
+        assert p.perms == ["questions"] and p.areas == []
     assert expert.get("/ekspert/etirozlar").status_code == 403
     html = admin.get("/admin/ekspertlar").get_data(as_text=True)
-    assert "Zuhra Qodirova" in html and '<span class="chip xs">Dasturlash</span>' in html
-    assert admin.post(f"/admin/ekspertlar/{eid}", data={"action": "perms", "areas": ["99999"]}).status_code == 400
+    assert "Zuhra Qodirova" in html and 'name="areas"' not in html                  # mavzu tanlanmaydi
     assert admin.post(f"/admin/ekspertlar/{uid}", data={"action": "block"}).status_code == 404      # o'qituvchi bu yerdan emas
     admin.post(f"/admin/ekspertlar/{eid}", data={"action": "block"})
     assert expert.get("/ekspert/").status_code == 302
@@ -256,7 +254,7 @@ def test_expert_rights_and_block(app, as_role):
 
 def test_invite_token_is_not_stored(app):
     with app.app_context():
-        inv = invites.make("Ali Valiyev", "ali@maktab.uz", [], ["questions"])
+        inv = invites.make("Ali Valiyev", "ali@maktab.uz", ["questions"])
         t = invites.token(inv)
         sig = t.split("-", 1)[1]
         assert sig not in str([getattr(inv, c.name) for c in ExpertInvite.__table__.columns])
@@ -268,11 +266,11 @@ def test_invite_token_is_not_stored(app):
         assert invites.read(t)[0] == "expired"
         invites.resend(inv)
         assert invites.read(t)[0] == "invalid" and invites.read(invites.token(inv))[0] == "valid"
-        again = invites.make("Ali Valiyev", "ali@maktab.uz", [], ["review"])
+        again = invites.make("Ali Valiyev", "ali@maktab.uz", ["review"])
         assert again.id == inv.id and again.perms == ["review"]
         inv.used_at = datetime.now(timezone.utc) - timedelta(days=31)
         db.session.flush()
-        invites.make("B C", "b@maktab.uz", [], [])
+        invites.make("B C", "b@maktab.uz", [])
         assert db.session.scalar(select(func.count()).select_from(ExpertInvite)) == 1             # ishlatilgani 30 kundan keyin o'chadi
         db.session.rollback()
 

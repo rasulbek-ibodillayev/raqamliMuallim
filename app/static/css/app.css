@@ -1500,3 +1500,59 @@ select.w-auto { max-width: 100%; }
 .logo-draw { width: min(220px, 70vw); height: auto; color: var(--primary); }
 .logo-draw.small { width: 84px; display: block; color: currentColor; }
 .ex-media { margin: 8px 0; }
+
+/* ---------- Darsda «O'qituvchi rejimi» (static/js/teacher.js) ---------- */
+.tm-start, .tm-only { flex: none; white-space: nowrap; }
+.tm-only { display: none; }
+.tm-on .tm-only { display: inline-flex; }
+.tm-pending, .tm-pending-block > .tm-pending { visibility: hidden; opacity: 0; }
+.tm-in { animation: tm-in .35s ease both; }
+@keyframes tm-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+svg .tm-in { animation: tm-fade .4s ease both; }
+@keyframes tm-fade { from { opacity: 0; } to { opacity: 1; } }
+.tm-c.tm-pending { opacity: 1; }                                    /* harf: faqat ko'rinmas, joyi saqlanadi */
+.tm-w { transition: background-color .2s, color .2s; border-radius: 4px; }
+.tm-w.tm-now { background: var(--primary-soft); box-shadow: 0 0 0 2px var(--primary-soft); }
+.tm-on .tm-caret { position: relative; }
+.tm-on .tm-caret::after { content: ""; position: absolute; right: -2px; top: .1em; width: 2px; height: 1em; background: var(--primary); animation: tm-caret .8s steps(1) infinite; }
+@keyframes tm-caret { 50% { opacity: 0; } }
+.tm-line { display: inline-block; min-height: 1em; }
+.tm-typing { animation: tm-type .5s steps(22, end) both; }
+@keyframes tm-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.tm-svg { display: block; height: auto; }
+.tm-drawing { transition: stroke-dashoffset .7s ease-in-out, fill-opacity .35s ease; fill-opacity: 0; }
+.tm-drawing.tm-filled { fill-opacity: 1; }
+.tm-outline { stroke: var(--primary); stroke-width: 1.5; }
+.tm-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, .08); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+.tm-bar-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.tm-bar-progress { position: absolute; top: -1px; left: 0; height: 3px; width: 0; background: var(--primary); transition: width .3s; }
+.tm-speed { min-width: 52px; font-variant-numeric: tabular-nums; }
+.tm-play { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--on-primary); border: 0; display: grid; place-items: center; cursor: pointer; flex: none; }
+.tm-play:hover { background: var(--primary-hover); }
+.tm-on .lesson-body { padding-bottom: 96px; }
+.tm-on .study-fab, .tm-on .focus-foot, .tm-on .tm-start { display: none; }
+.tm-check { border: 1px solid var(--primary-line); background: var(--primary-soft); }
+.lesson-leave { flex: none; padding-left: 8px; }
+.tm-leave { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
+.tm-ask { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 41; width: min(560px, calc(100% - 24px));
+  transform: translateX(-50%); border: 1px solid var(--primary-line); box-shadow: 0 12px 40px rgba(15, 23, 42, .18); animation: tm-ask-in .3s ease both; }
+.tm-ask.tm-ask-out { animation: tm-ask-out .35s ease both; }
+@keyframes tm-ask-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes tm-ask-out { to { opacity: 0; transform: translate(-50%, 12px); } }
+.tm-opt { justify-content: flex-start; text-align: left; white-space: normal; }
+.tm-opt-key { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; background: var(--primary-soft); color: var(--primary); }
+.tm-opt.is-right { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.tm-opt.is-wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+.tm-opt:disabled { opacity: 1; cursor: default; }
+.tm-look-ai { max-height: 42vh; overflow-y: auto; border-top: 1px dashed var(--border); padding-top: 8px; }
+.tm-look-ai p { margin: 0; }
+.t-ai { color: var(--primary); }
+.tm-gap { display: inline-block; min-width: 3.5em; border-bottom: 2px solid var(--primary); }
+@media (max-width: 640px) { .tm-bar-inner { gap: 8px; justify-content: flex-start; } .tm-leave { right: 12px; } }
+@media (prefers-reduced-motion: reduce) { .tm-in, .tm-typing, svg .tm-in, .tm-ask, .tm-ask.tm-ask-out { animation: none; } .tm-drawing { transition: none; } .tm-on .tm-caret::after { animation: none; } }
+.tm-ed { border-top: 1px dashed var(--border); padding-top: 8px; }
+.tm-ed-row { display: grid; gap: 4px; }
+.tm-ed-show { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tm-ed-show.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.tm-ed-say { min-height: 38px; resize: vertical; }

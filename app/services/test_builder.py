@@ -6,7 +6,7 @@
 | topic      | 2 × darslar soni; avval dars testlarida xato qilingan kichik mavzulardan                     |
 | daily      | 5 ta: ko'p xato qilinayotgan kichik mavzulardan, yetmasa o'rganilayotgan mavzulardan         |
 | errors     | tanlangan sonda, faqat xato qilingan (hali tuzatilmagan) kichik mavzulardan                  |
-| interim    | oxirgi 3 ta o'zlashtirilgan mavzu, har kichik mavzudan har bosqichda 1 ta (bosqichli)        |
+| interim    | rejadagi navbatdagi 3 mavzu (uchalasi o'zlashtirilgan), har kichik mavzudan har bosqichda 1 ta (bosqichli)        |
 | weekly     | o'zlashtirilgan mavzulardan 20 ta (bosqichli)                                                |
 | monthly    | o'zlashtirilgan mavzulardan 30 ta (bosqichli)                                                |
 | optional   | tanlangan mavzulardan 10/20/30 ta (bosqichli); o'zlashtirish foiziga ta'sir qilmaydi         |
@@ -215,11 +215,14 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
     elif kind in STAGED:
         subs = None
         if kind in ("interim", "weekly", "monthly"):
-            topics = None
             if kind == "interim":
                 from .plan import interim_topics
-                topics = interim_topics(user_id)          # rejadagi navbatdagi uchlik; navbat kelmagan bo'lsa — oxirgi 3 ta
-            topics = topics or _mastered(user_id, 3 if kind == "interim" else None)
+                topics = interim_topics(user_id)          # rejadagi navbatdagi uchlik: uchala mavzu o'zlashtirilgan bo'lishi shart
+                if not topics:                            # (Tuzatish 01.12.1) navbat kelmagan bo'lsa — test ochilmaydi
+                    raise Unavailable(_("Oraliq sinov navbati hali kelmagan — avval mavzularni o‘zlashtiring"))
+                topic_ids = topics
+            else:
+                topics = _mastered(user_id)
             if not topics:
                 raise Unavailable(_("Hali o‘zlashtirilgan mavzu yo‘q — bu test o‘zlashtirilgan mavzulardan tuziladi"))
             subs = _subtopics_of(topics)

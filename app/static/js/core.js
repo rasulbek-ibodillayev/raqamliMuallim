@@ -23,7 +23,17 @@ window.rmT = (function () {
     packRemove: "Yuklab olingan darslar o‘chirilsinmi?", packInfo: "{size} · {lessons} ta dars · {tests} ta test · {date} gacha",
     logoutPending: "{n} ta javob hali serverga yuborilmagan. Chiqsangiz, ular yo‘qoladi. Baribir chiqasizmi?",
     markAll: "{n} ta savol belgilanmagan: javob bering yoki «Bilmayman»ni bosing",
-    unanswered: "{n} ta savolga javob berilmagan (0 ball hisoblanadi). Baribir yakunlaysizmi?"
+    unanswered: "{n} ta savolga javob berilmagan (0 ball hisoblanadi). Baribir yakunlaysizmi?",
+    tmCode: "Kod namunasi", tmCheck: "Shu qism tugadi. Tushunarli bo‘ldimi?", tmPlay: "Davom ettirish", tmPause: "Pauza",
+    tmMute: "Ovozni o‘chirish", tmUnmute: "Ovozni yoqish",
+    tmAsk: "Savol", tmAskGap: "Diqqat: darsda aytilgan gapni to‘ldiring", tmAskGapSay: "Qaysi so‘z tushib qoldi?",
+    tmRight: "To‘g‘ri! Davom etamiz.", tmWrong: "To‘g‘ri javob: {a}",
+    tmLook: "Bu {k} tushunarli bo‘ldimi?", tmLookAgain: "Endi tushunarli bo‘ldimi?",
+    tmK_table: "jadval", tmK_image: "rasm", tmK_mermaid: "chizma", tmK_formula: "formula", tmK_code: "kod",
+    tmLookOk: "Tushunarli, davom et", tmLookOk2: "Endi tushunarli, davom et", tmLookNo: "Tushunmadim",
+    tmLookNo2: "Yana boshqacha tushuntir", tmLookWait: "AI tutor boshqacha tushuntiryapti…",
+    tmDone: "Dars tugadi. Endi dars testini topshirishingiz mumkin.",
+    tmNoVoice: "Bu qurilmada o‘zbekcha ovoz topilmadi — dars ovozsiz ko‘rsatiladi. Ovoz Microsoft Edge brauzerida bor"
   };
   var dict = null;
   return function (key, vars) {

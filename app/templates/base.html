@@ -55,7 +55,10 @@
     "packInfo": _("%(s)s · %(l)s ta dars · %(t)s ta test · %(d)s gacha", s="{size}", l="{lessons}", t="{tests}", d="{date}"),
     "logoutPending": _("%(n)s ta javob hali serverga yuborilmagan. Chiqsangiz, ular yo‘qoladi. Baribir chiqasizmi?", n="{n}"),
     "markAll": _("%(n)s ta savol belgilanmagan: javob bering yoki «Bilmayman»ni bosing", n="{n}"),
-    "unanswered": _("%(n)s ta savolga javob berilmagan (0 ball hisoblanadi). Baribir yakunlaysizmi?", n="{n}")
+    "unanswered": _("%(n)s ta savolga javob berilmagan (0 ball hisoblanadi). Baribir yakunlaysizmi?", n="{n}"),
+    "tmCode": _("Kod namunasi"), "tmCheck": _("Shu qism tugadi. Tushunarli bo‘ldimi?"), "tmPlay": _("Davom ettirish"), "tmPause": _("Pauza"),
+    "tmDone": _("Dars tugadi. Endi dars testini topshirishingiz mumkin."),
+    "tmNoVoice": _("Bu qurilmada o‘zbekcha ovoz topilmadi — dars ovozsiz ko‘rsatiladi. Ovoz Microsoft Edge brauzerida bor")
   }|tojson }}</script>
   {% with msgs = get_flashed_messages() %}{% if msgs %}<div hidden data-flash="{{ msgs|tojson|forceescape }}"></div>{% endif %}{% endwith %}
 </body>

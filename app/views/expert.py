@@ -425,7 +425,7 @@ def question_delete(qid):
 
 _BLOCKS = [("text", "note", _l("Matn")), ("code", "code", _l("Kod")), ("image", "image", _l("Rasm")), ("table", "table", _l("Jadval")),
            ("mermaid", "graph", _l("Chizma")), ("formula", "sigma", _l("Formula")), ("video", "play", _l("Video")),
-           ("callout", "info", _l("Eslatma")), ("links", "link", _l("Havolalar"))]
+           ("callout", "info", _l("Eslatma")), ("links", "link", _l("Havolalar")), ("quiz", "help", _l("Nazorat savoli"))]
 
 
 @bp.get("/mavzular")
@@ -437,7 +437,11 @@ def topics():
            "t": {"savedTopic": _("Mavzu saqlandi"), "savedLesson": _("Dars qo‘shildi"), "deleted": _("O‘chirildi"),
                  "saved": _("Dars saqlandi"), "unsaved": _("Saqlanmagan o‘zgarishlar yo‘qoladi. Davom etasizmi?"),
                  "hasQuestions": _("Bu kichik mavzuning savollari bor, o‘chirib bo‘lmaydi"),
-                 "confirmSub": _("Kichik mavzu bloklari bilan o‘chirilsinmi?")}}
+                 "confirmSub": _("Kichik mavzu bloklari bilan o‘chirilsinmi?"),
+                 "tmSilent": _("ovozsiz"), "tmSay": _("Izoh"), "tmStage": _("Chizma bosqichi"),
+                 "tmExtra": _("{n} ta izoh hech qaysi bo‘lakka to‘g‘ri kelmaydi (matn qisqargan) — tekshirib, o‘chiring"),
+                 "tmNoVoice": _("Bu brauzerda o‘zbekcha ovoz yo‘q. Microsoft Edge’da tinglab ko‘ring"),
+                 "quizRight": _("To‘g‘ri javob"), "quizOption": _("Variant")}}
     return render_template("expert/topics.html", panel="expert", cfg=cfg)
 
 

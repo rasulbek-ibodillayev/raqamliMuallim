@@ -27,6 +27,12 @@ def _base(config: dict | None) -> Flask:
     # Email (services/mail.py); SMTP_HOST yoki SMTP_FROM bo'lmasa — ulanmagan
     for k in ("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "SMTP_FROM"):
         app.config[k] = os.environ.get(k)
+    # AI xizmati (ai_service/, services/ai_tutor.py); bo'sh bo'lsa — ulanmagan
+    for k in ("AI_SERVICE_URL", "AI_SERVICE_KEY"):
+        app.config[k] = os.environ.get(k)
+    # Server ovozi (services/tts.py, Azure uz-UZ); kalit yoki hudud bo'sh bo'lsa — ulanmagan
+    for k in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "TTS_VOICE"):
+        app.config[k] = os.environ.get(k)
     from . import security
     security.configure(app, config or {})
     app.config.update(config or {})

@@ -6,7 +6,7 @@ from flask_babel import lazy_gettext as _l
 from sqlalchemy import Date, cast, func, select
 
 from ..extensions import db
-from ..models import (AuditLog, Certificate, DailyStat, ExpertProfile, Job, Objection, Question, QuestionStat, Section, Subtopic, TestAttempt,
+from ..models import (AuditLog, Certificate, DailyStat, ExpertProfile, Job, Objection, Question, QuestionStat, Subtopic, TestAttempt,
                       Topic, User, UserTopicProgress)
 from . import admin_users as au
 from . import experts as ex
@@ -149,11 +149,6 @@ def _attention(total: int) -> list[dict]:
     if queue:
         out.append({"url": "admin.experts", "icon": "sparkle", "cls": "t-blue", "title": _("%(n)s ta AI savoli tekshiruv kutmoqda", n=queue),
                     "sub": _("Tasdiqlanmagan savol hammaga berilmaydi")})
-    nodate = _count(User.exam_date.is_(None), User.is_active.is_(True))
-    if nodate:
-        out.append({"url": "admin.users", "args": {"sana": "yoq"}, "icon": "calendar", "cls": "t-red",
-                    "title": _("%(n)s ta foydalanuvchida attestatsiya sanasi kiritilmagan", n=nodate),
-                    "sub": _("Reja standart sur’atda tuziladi, prognoz sanasiz hisoblanmaydi")})
     return out
 
 
@@ -177,13 +172,11 @@ def expert_rows() -> list[dict]:
         select(Objection.expert_id, func.count(), func.avg(func.extract("epoch", Objection.decided_at - Objection.created_at)))
         .where(Objection.expert_id.is_not(None), Objection.decided_at.is_not(None)).group_by(Objection.expert_id))}
     rights = {p.user_id: p for p in db.session.scalars(select(ExpertProfile))}
-    titles = dict(au.sections())
     out = []
     for u in users:
         p, (n, h) = rights.get(u.id), obj.get(u.id, (0, None))
-        areas = [a for a in (p.areas if p else []) if a in titles]
         out.append({"id": u.id, "name": u.full_name, "ini": au.initials(u), "contact": au.contact(u), "active": u.is_active,
-                    "last": when(u.last_seen_at) or "—", "area_ids": areas, "areas": [titles[a] for a in areas],
+                    "last": when(u.last_seen_at) or "—",
                     "perms": list(p.perms) if p else list(ex.PERMS), "created": made.get(u.id, 0), "reviewed": seen.get(u.id, 0),
                     "objections": n, "resp": hours(h), "slow": h is not None and h > SLOW_HOURS})
     return out
@@ -267,7 +260,3 @@ def _note(x: AuditLog) -> str:
         if d.get(k):
             return str(d[k])[:120]
     return ""
-
-
-def section_titles(ids) -> list[str]:
-    return [t for (t,) in db.session.execute(select(Section.title).where(Section.id.in_(ids)).order_by(Section.position))]

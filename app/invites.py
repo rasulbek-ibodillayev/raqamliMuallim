@@ -36,7 +36,7 @@ def _same(a: str, b: str) -> bool:
 
 # ---------------- Ekspert taklifnomasi ----------------
 
-def make(name: str, contact: str, areas: list[int], perms: list[str], actor_id: int | None = None) -> ExpertInvite:
+def make(name: str, contact: str, perms: list[str], actor_id: int | None = None) -> ExpertInvite:
     """Shu manzilga avvalgi taklifnoma bo'lsa — yangilanadi (eski havola bekor bo'ladi). Commit qilmaydi."""
     db.session.execute(delete(ExpertInvite).where(ExpertInvite.used_at < datetime.now(timezone.utc) - timedelta(days=30)))
     inv = db.session.scalar(select(ExpertInvite).where(ExpertInvite.contact == contact))
@@ -45,7 +45,7 @@ def make(name: str, contact: str, areas: list[int], perms: list[str], actor_id: 
         db.session.add(inv)
     else:
         inv.nonce += 1
-    inv.name, inv.areas, inv.perms, inv.created_by = name, list(areas), list(perms), actor_id
+    inv.name, inv.areas, inv.perms, inv.created_by = name, [], list(perms), actor_id     # mavzu tanlanmaydi — hammasi
     inv.sent_at, inv.used_at = datetime.now(timezone.utc), None
     db.session.flush()
     return inv

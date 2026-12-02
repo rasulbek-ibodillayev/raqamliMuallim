@@ -8,7 +8,7 @@
    - PAGES: faqat o'qituvchi sahifalari (/app/, /test/) — oflayn ochish uchun. Eng ko'pi PAGE_LIMIT ta,
      eskisi o'chiriladi. Ekspert/admin panellari, kirish sahifalari va /api/ javoblari keshlanmaydi
      (shaxsiy yoki tez o'zgaradigan ma'lumot). Chiqishda (/chiqish) server Clear-Site-Data bilan hammasini tozalaydi. */
-var VERSION = "rm-v13";
+var VERSION = "rm-v19";
 var STATIC = VERSION + "-static", PAGES = VERSION + "-pages", PACK = "rm-pack", PAGE_LIMIT = 50;
 var CORE = [
   "/static/css/app.css",
@@ -17,6 +17,8 @@ var CORE = [
   "/static/js/learner.js",
   "/static/js/player.js",
   "/static/js/lesson.js",
+  "/static/js/tm-script.js",
+  "/static/js/teacher.js",
   "/static/js/test.js",
   "/static/js/offline.js",
   "/static/js/particles.js",
@@ -64,6 +66,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== location.origin || url.pathname.indexOf("/api/") === 0) return;
+  if (url.pathname.indexOf("/app/ovoz/") === 0) return;     // server ovozi: Range so'rovlari, brauzer HTTP keshi yetarli
   var name = bucket(req, url);
 
   e.respondWith(
