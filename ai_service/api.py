@@ -2,9 +2,9 @@
 import hmac
 import logging
 
-from flask import Flask, g, jsonify, request
+from flask import Flask, Response, g, jsonify, request
 
-from . import db, router, search
+from . import db, router, search, tutor
 from .config import EMBED_MODEL, Config
 
 ROLES = {"system", "user", "assistant"}
@@ -55,6 +55,8 @@ def create_app(cfg: Config) -> Flask:
 
     @app.before_request
     def _auth():
+        if request.endpoint == "oqim":                 # brauzer: imzoli token bilan (kalitsiz)
+            return None
         given = request.headers.get("X-Api-Key", "")
         if not hmac.compare_digest(given.encode(), cfg.api_key.encode()):
             return _error(401, "unauthorized")
@@ -134,5 +136,97 @@ def create_app(cfg: Config) -> Flask:
             return _error(503, "busy", retry_after=e.retry_after)
         except router.Unavailable:
             return _error(502, "unavailable")
+
+    def _tutor(kind: str):
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return _error(400, "json_required")
+        try:
+            params = tutor.clean_params(kind, body)
+        except tutor.BadParams as e:
+            return _error(400, "bad_params", field=str(e))
+        user = str(body["user"])[:64] if body.get("user") else None
+        if body.get("oqim"):
+            token = tutor.issue(conn(), cfg, kind, params, user)
+            return jsonify({"token": token, "url": f"/v1/oqim/{token}", "expires_in": int(tutor.TOKEN_TTL.total_seconds())})
+        try:
+            return jsonify(tutor.answer(conn(), cfg, kind, params, user))
+        except router.UserLimit:
+            return _error(429, "user_limit", limit=cfg.user_daily_limit)
+        except router.Busy as e:
+            return _error(503, "busy", retry_after=e.retry_after)
+        except router.Unavailable:
+            return _error(502, "unavailable")
+
+    @app.post("/v1/javob")
+    def javob():
+        """Foydalanuvchi savoliga javob (RAG + model). "oqim": true — token, aks holda tayyor bloklar."""
+        return _tutor("javob")
+
+    @app.post("/v1/tushuntirish")
+    def tushuntirish():
+        """Dars blokini n-usulda tushuntirish (hamma uchun bir marta keshlanadi)."""
+        return _tutor("tushuntirish")
+
+    @app.get("/v1/oqim/<token>")
+    def oqim(token: str):
+        c = db.connect(cfg.database_url)
+        row = tutor.redeem(c, cfg, token[:100])
+        if row is None:
+            c.close()
+            return _error(403, "bad_token")
+
+        def generate():
+            try:
+                yield from tutor.sse(c, cfg, row)
+            finally:
+                c.close()
+        # O'z ulanishi: g.conn so'rov tugashi bilan yopiladi, oqim esa undan keyin ham davom etadi
+        return Response(generate(), mimetype="text/event-stream",
+                        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.get("/v1/konspekt/<code>")
+    def konspekt(code: str):
+        row = tutor.get_konspekt(conn(), code[:16])
+        if row is None:
+            return _error(404, "not_found")
+        row["created_at"] = row["created_at"].isoformat()
+        return jsonify(row)
+
+    # ---------- Qoralamalar (ekspert paneli, 13e) ----------
+
+    @app.get("/v1/qoralama/<code>")
+    def qoralama(code: str):
+        """Bosh mavzu: dars qoralamalari, mavzu konspekti, AI savollari soni."""
+        from . import materials
+        return jsonify(materials.drafts(conn(), code[:16]))
+
+    @app.get("/v1/savollar")
+    def savollar():
+        """AI savollari: ?dan=<id> dan keyingilari (sahifa 200) yoki ?id=1,2,3 — shu savollarning hozirgi hukmi."""
+        from . import materials
+        ids = request.args.get("id")
+        if ids is not None:
+            try:
+                nums = [int(x) for x in ids.split(",") if x][:500]
+            except ValueError:
+                return _error(400, "bad_request")
+            return jsonify({"hukm": {str(k): v for k, v in materials.verdicts(conn(), nums).items()}})
+        after = request.args.get("dan", 0, type=int) or 0
+        limit = request.args.get("soni", materials.QUESTIONS_PAGE, type=int) or materials.QUESTIONS_PAGE
+        return jsonify({"savollar": materials.questions_after(conn(), max(0, after), limit)})
+
+    @app.post("/v1/chizma")
+    def chizma():
+        """Ekspert tahrirlagan Mermaid matni → SVG (saytda chizma faqat tayyor SVG bilan ko'rinadi)."""
+        from . import diagrams
+        body = request.get_json(silent=True)
+        code = body.get("code") if isinstance(body, dict) else None
+        if not isinstance(code, str) or not code.strip() or len(code) > 10_000:
+            return _error(400, "bad_request")
+        try:
+            return jsonify({"svg": diagrams.render(code)})
+        except diagrams.RenderError as e:
+            return _error(422, "render_error", xato=str(e))
 
     return app

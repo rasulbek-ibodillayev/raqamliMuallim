@@ -1,4 +1,4 @@
-# raqamliMuallim — yangi chat uchun xulosa (2026-12-02)
+# raqamliMuallim — yangi chat uchun xulosa (2026-12-03)
 
 PWA: informatika o'qituvchilarini attestatsiyaga tayyorlaydi (faqat informatika; pedagogika va metodika yo'q).
 Stek: Flask 3, Jinja2, Alpine.js, PostgreSQL 16 + pgvector (Docker: `raqamlimuallim-db-1`), SQLAlchemy 2, Alembic.
@@ -20,18 +20,37 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Token tejash: fayllarni skriptlar o'qiydi, Claude faqat qisqa hisobot va 3–5 namunani ko'radi.
 - Kompyuter qayta yoqilsa — avval Docker Desktop (baza konteynerda).
 
-## Holat
-- 1–12, 10b, 10c: commit va push qilingan. 13a (AI xizmati skeleti) — commit `9385f6c`, push qilingan.
-- **13b (manbalarni indekslash) — tugadi, commit qilinmagan.** 76 ta AI testi o'tadi (`.venv/Scripts/python -m pytest ai_service/tests -q`).
-  Migratsiyalar `002_indekslash`, `003_manba_vazni`, `004_embedding_bge_m3` `raqamli_ai` ga qo'llangan.
-- Indeks (2026-12-02): 103 fayl (100 done, 3 nusxa, xato yo'q), 5937 sahifa; 7936 bo'lak, 5040 savol (2719 kalitli);
-  hammasi embedding qilingan va mavzuga bog'langan. Zaxira: `zaxira/raqamli_ai-embedding-almashishidan-oldin-2026-12-02.dump`.
+## Holat (2026-12-03 kechqurun)
+- 1–12, 10b, 10c, 13a, 13b va frontend tuzatishlari (01.12, 02.12): commit va push qilingan, `backend` = `13999ae`.
+- **13c, 13d va 13e (davom etmoqda) — commit qilinmagan.** Faqat foydalanuvchi aytganda commit (o'zbekcha xabar).
+  Commitga kirmaydi: `.claude/launch.json` (vaqtincha `raqamliMuallim-sinov` va `ai-xizmat`), `zaxira/`,
+  `scripts/sinov_malumot.py`, `ai_service/manbalar/`.
+- Testlar: sayt 1352 ta (`.venv/Scripts/python -m pytest tests -q`, ~9 daqiqa — fonda), AI xizmati 184 ta
+  (`.venv/Scripts/python -m pytest ai_service/tests -q`, ~70 s). Ikkalasini bir vaqtda ishga tushirma.
+- Migratsiyalar: asosiy bazada `e9b2c4f7a613` (mavzular `code`); `raqamli_ai` da `006`–`010` qo'llangan.
+  Zaxiralar: `zaxira/raqamli-katalog-mavzulardan-oldin-2026-12-03.dump`, `zaxira/raqamli-darslar-katalogidan-oldin-2026-12-03.dump`.
+- Ishchi bazada sayt mavzulari = darslar katalogi: 12 bo'lim → 40 bosh mavzu → 286 dars. Nusxa baza
+  `raqamli_sinov_tekshiruv` (brauzer, 5001-port) shu holatdan olingan.
+- Fondagi ishlar to'xtagan (kunlik bepul limit tugadi, 2026-12-03 kech) — keyingi kun qayta ishga tushiriladi,
+  hammasi qolgan joydan davom etadi (ketma-ket, bitta-bitta):
+  1. `python -m ai_service dars` — 286 dan 86 tasi yozilgan (Flash-Lite 49, gpt-oss 21, qwen 16), 200 tasi qoldi.
+  2. `python -m ai_service savollar` — faqat qoralamasi bor darslar uchun (hozir 2 dars, 8 savol — sinov).
+  3. `python -m ai_service mavzu-konspekt` — faqat hamma darsi yozilgan bosh mavzu uchun (hozir 1.2.1a).
+  4. `python -m ai_service chizma` — yangi mermaid chizmalar → SVG.
+  `dars-boglash` tugagan (natija `docs/darslar-qamrovi.md`).
+  Holatni tekshirish: `ai_darslar`, `ai_savollar`, `ai_mavzu_konspekt` soni va `src_questions.lesson_by='llm'`.
 
 ## AI xizmati (`ai_service/`)
 - Alohida Flask jarayoni, 127.0.0.1:5100, `X-Api-Key`. Baza `raqamli_ai`, SQL migratsiyalar `sql/NNN_*.sql`.
-- Buyruqlar: `python -m ai_service ishga | migratsiya | tekshir | tozalash | kalit | spetsifikatsiya <pdf> <versiya> | indeks [papka] [--fayl NOM] [--qayta] [--max-rpm N]`.
-- API: `GET /v1/holat`, `POST /v1/chat`, `POST /v1/qidiruv {sorov, limit, mavzu}`.
-- `providers.json`: provayderlar zanjiri. Profillar: quality, verify, fast, vision.
+- Buyruqlar: `python -m ai_service ishga | migratsiya | tekshir | tozalash | kalit | spetsifikatsiya <pdf> <versiya> |
+  indeks [papka] [--fayl NOM] [--qayta] [--max-rpm N] | mavzu [--qamrov] | generator [tur] [--soni N] [--urug S] |
+  baseline [--soni 80] [--model M] [--k 4] [--faqat-kesh] | konspekt [kod ...] [--qayta] |
+  yechish [--soni N] [--mavzu K] [--hukm] | dars [kod ...] [--mavzu K] [--qayta] | savollar [kod ...] [--mavzu K] |
+  mavzu-konspekt [kod ...] [--qayta] | chizma [--qayta] | dars-boglash [--llm-qayta]`.
+- API: `GET /v1/holat`, `POST /v1/chat`, `POST /v1/qidiruv {sorov, limit, mavzu}`, `POST /v1/javob`,
+  `POST /v1/tushuntirish` ("oqim": true — token), `GET /v1/oqim/<token>` (kalitsiz, SSE), `GET /v1/konspekt/<kod>`.
+- `providers.json`: provayderlar zanjiri. Profillar: quality, verify, fast, vision, tutor (suhbat:
+  Flash-Lite → gpt-oss → Llama → Gemma; Gemma fikrlashi o'chmaydi, 40–60 s).
   vision = gemini-flash-lite → gemma → openrouter-nemotron-vl (`reasoning` o'chiq; OpenRouter bepul tarif ≈50 so'rov/kun).
   Har modelga `extra` (so'rov tanasiga qo'shimcha) berish mumkin.
 - Kalitlar `ai_service/.env` da: GEMINI, GROQ, OPENROUTER, CLOUDFLARE (MISTRAL pullik — ishlatilmaydi).
@@ -80,7 +99,128 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Faqat savol papkalarini qayta ishlash: `indeks attestatsiya_savollari namunaviy_savollar --qayta` (bo'laklar qayta
   embedding qilinmaydi, Cloudflare limiti tejaladi).
 
+## 2026-12-02: 13c (1)–(2) — mavzuga bog'lash
+- Katalog `spetsifikatsiya/2025.json`: mavzu ichida `kichik` (16 ta: 1.2.1–1.2.3, 2.2.1–2, 3.1.1–3, 4.1.1–2, 4.2.1–3,
+  5.3.1–2, 6.2.1–2, 9.1.1–2, 9.2.1–2), har bargda `kalit` (regex, `topics.keyword_text` — qavslar saqlanadi).
+  Tashqi toifalar: «P» pedagogika (125 savol), «E» Pascal/Delphi/Basic (212 savol).
+- `ingest/topics.py`: ball = kosinus − mavzuning jadval bo'yicha o'rtachasi (hub tuzatishi) + 0.07 × kalit (≤3).
+  `spec.load` yangi/o'zgargan mavzu embedding qilsa — `indeks` hammasini qayta bog'laydi.
+- `python -m ai_service mavzu [--qamrov]`: qayta bog'lash + aniqlik + qamrov. Namuna `baholash/mavzu_namuna.json`:
+  attestatsiya 191 savol (barg 92%), nazorat 50 savol boshqa manbadan (barg 82%, mavzu 84%).
+- Bug tuzatildi: variantsiz savol (2604 ta) embedding matni NULL → « » edi; `pipeline.QUESTION_TEXT` COALESCE bilan,
+  qayta embedding qilindi. «MOOC» 1266 → 116 savol.
+
+## 2026-12-02: 13c (3)–(4) — qamrov va generator
+- `python -m ai_service mavzu --qamrov` → [qamrov-hisoboti.md](qamrov-hisoboti.md): barg mavzu bo'yicha eski savollar,
+  kalitlilari, darslik bo'laklari, attestatsiyada (hammasi va 2024+) uchragani; ⚠ — kalitli savol < 15
+  (4.1.2 graflar, 5.3.2 JavaScript, 10.2 CSS). Attestatsiya 2024+ dagi pedagogika — 59 savol (fan savollari ~200).
+- `ai_service/generator.py`: 15 tur, `make(tur, seed)` → Question (matn, 4 variant, kalit, izoh, params); model yo'q,
+  urug' bir xil — savol bir xil. Noto'g'ri variantlar odatiy xatolardan. `for_topic("1.2")` — mavzu bo'yicha turlar.
+  `python -m ai_service generator [tur] [--soni N] [--urug S]`. Testlar kalitni boshqa usulda qayta hisoblaydi
+  (Fano tekshiruvidagi xatoni shu test topdi). Hali ilovaga ulanmagan (13f / test yig'ish).
+
+## 2026-12-02: 13c (5) — RAG baseline (13c yakunlandi)
+- `python -m ai_service baseline [--soni 80] [--model M] [--k 4] [--faqat-kesh]` → [rag-baseline.md](rag-baseline.md).
+  RAG faqat bilim papkalaridan (darslik, spetsifikatsiya) — savol bazasidagi kalit sizmaydi (testda tekshiriladi).
+- Gemma 503 bergani uchun groq-gpt-oss ishlatildi; Groq kunlik token limiti (~200k) 135/160 chaqiruvda tugadi,
+  hisobot `--faqat-kesh` bilan keshdagi javoblardan, ikkala rejimda javob bor 63 savol bo'yicha tuzildi.
+- Natija: manbasiz 77.8%, RAG bilan 76.2% (to'g'rilagan 1, buzgan 2); attestatsiya 76.7% → 70.0%.
+  Bo'lim 1 (sanoq, axborot o'lchovi) — 40%, lekin xatolarning kamida 5 tasida manba kaliti xato
+  (1100101₂=101, 8192 bit=1 KB, tasvir hajmi 202500, eng kichik yig'indi 3 va 4, Word Tab), 2 tasi blok-sxema rasmsiz
+  (`needs_image` belgisi qo'yilmagan). Haqiqiy aniqlik ~85%+.
+- Xulosa: darslik parchalari javob aniqligini oshirmaydi → RAG izoh va manba ko'rsatish uchun; model kalit xatosini
+  topa oladi → 13e da kalitni tekshirish (ikki model kelishmasa — ekspertizaga) foydali.
+
+## 2026-12-03: 13d — javob, tushuntirish, oqim va konspekt
+- AI xizmati: `tutor.py` (bloklar, so'rov tuzish, imzoli token, SSE, konspekt), `sql/005_oqim_konspekt.sql`
+  (`ai_streams`, `ai_konspekt`), `client.chat_stream`, `router.stream` (complete bilan bitta `_run` sikli).
+  Promptlar: `javob_v1`, `tushuntirish_v1` (oddiy matn — dars kartasi va ovoz uchun), `konspekt_v1`.
+- Jonli sinov (nusxa baza, brauzer): savol → 6 s da javob (jadval, kod, manbalar). Topilgan va tuzatilgan:
+  Gemma 4 fikrlashni `<thought>` bilan matnga qo'shadi va o'chirib bo'lmaydi (400 «Thinking budget is not supported»,
+  javob 40–60 s) → filtr + `tutor` profilida oxirida; Cloudflare oqimda sonni JSON son qilib yuboradi (`"content": 10`);
+  Groq qwen «Request too large» (429) butun bo'g'inni chetlatardi → endi `bad`.
+- Konspekt 1.2.3 jonli yozildi (Flash-Lite, 15 blok, 3 darslik manbasi). Qolgan 39 tasi: `python -m ai_service konspekt`
+  (tunda; ~40 so'rov).
+- Sayt: `services/ai_tutor.py` → `/v1/tushuntirish` (prompt endi xizmatda), `start_answer`, `stream_proxy`;
+  `/app/tutor/savol` (limit `tutor` 30/soat; kunlik 20 — xizmatda), `/app/tutor/oqim/<token>` (faqat ishlab chiqishda
+  ishlatiladi: serverda nginx `location /app/tutor/oqim/ { proxy_pass http://127.0.0.1:5100/v1/oqim/; proxy_buffering off; }`
+  — 16-bosqich); `tutor.js` oqim, bloklar, manbalar, AI ishlamasa darslik parchalari; `sw.js` → `rm-v21`, oqim keshlanmaydi.
+- `.claude/launch.json` ga vaqtincha `ai-xizmat` (port 5100) qo'shildi — commit qilinmaydi.
+
+## 2026-12-03: 13e boshlandi, mavzular katalogdan, ish reja
+- 13e (1): `ai_service/solver.py`, `sql/006_yechimlar.sql` (qo'llangan), `python -m ai_service yechish [--soni N]
+  [--mavzu K] [--paket 8] [--hukm]`: B (gpt-oss, paketda) → A (boshqa oila, RAG, qadam-baqadam) → C (kalitsizda
+  uchinchi oila) → J (ochiq savol solishtirish) → hukm. Har yechim darhol saqlanadi, uzilsa davom etadi. Sinov: 32 savol
+  yechildi (182-savolda kalit xatosi topildi), Gemma 503 va Groq limitlari — tunda yurgizish kerak. 40 konspekt yozildi.
+- Sayt mavzulari spetsifikatsiyadan: `code` ustuni (migratsiya `e9b2c4f7a613`), `flask katalog-yuklash
+  [--qolda-yaratilganni-ochirish]` (`services/spec_catalog.py`) — 12 bo'lim, 28 mavzu, 40 barg; eski qo'lda yaratilgan
+  mavzular o'chirildi, 34 savol va 67 generator ko'chdi. Zaxira `zaxira/raqamli-katalog-mavzulardan-oldin-2026-12-03.dump`.
+  Testlar eski `namuna_kontent.json` bilan ishlaydi. Sayt testlari 1349, AI 148.
+- 2026 kuz rasmlari (14 ta) → `Attestatsiya 2026 kuz (rasmlar).pdf` (sessiya 2026-10), indekslandi; 2 sahifa qo'lda
+  tuzatildi (fixes'da). O'qituvchini tayyorlash ish rejasi: [oquv-ish-reja.md](oquv-ish-reja.md).
+- Dars darajasidagi katalog: `ai_service/spetsifikatsiya/darslar-2025.json` ([darslar-katalogi.md](darslar-katalogi.md)) —
+  40 bosh mavzu, 286 dars (① 96, ② 100, ③ 71, ④ 19). Saytda: bo'lim → bosh mavzu (`topics`, kod `1.2.1a`) → dars
+  (`subtopics`, kod `1.2.1a.03`); `flask katalog-yuklash [--eskilarini-almashtirish]`, generatorlar
+  `spec_catalog.GENERATOR_LESSON` bo'yicha, ④ daraja `weight=0`, bo'limlar o'qish bosqichi tartibida, 18 ta
+  `topic_prerequisites`. Ishchi bazaga qo'llandi (zaxira `zaxira/raqamli-darslar-katalogidan-oldin-2026-12-03.dump`);
+  34 savoldan 23 tasi qo'lda aniq darsga qo'yildi.
+- Dars qoralamalari: `ai_service/lessons.py`, `sql/007_darslar.sql` (`ai_darslar`: content — tekshirilgan tuzilma,
+  blocks — sayt `content_blocks` shaklida), prompt `dars_v1`, `python -m ai_service dars [kod ...] [--mavzu K]
+  [--soni N] [--qayta]` (profil quality, daqiqasiga 6). Kontekst: darslik RAG, barg konspekti, 2 ta attestatsiya
+  savoli, bosh mavzu darslari ro'yxati. Matnda 1101_2 → 1101₂, * → ·. Yo'l-yo'lakay: `spec.current_version` endi
+  faqat «2025.json» kabi fayllarni oladi. Keyingi: ekspert paneli (dars qoralamasini ko'rish, tahrirlash, tasdiqlash →
+  saytdagi `content_blocks`), nazorat savollarini ikkinchi model bilan tekshirish.
+- Foydalanuvchi 40 mavzu / 286 dars tuzilishini tasdiqladi (2026-12-03). `ai_service/materials.py`, `sql/008`:
+  `python -m ai_service savollar` (darsga ①4/②6/③6/④4 savol, sayt formatida; boshqa oila kalitsiz yechadi →
+  tayyor / muammoli / tekshirilmadi, keyingi ishga tushirishda qayta tekshiriladi) va `mavzu-konspekt` (bosh mavzu:
+  mindmap, bo'limlar, jadval, mermaid chizmalar, yechish usullari, xatolar, takrorlash). Sinov 1.2.1a: tekshiruv
+  2 ta kalit xatosini ushladi (aynan uchta «1», 2A₁₆+1B₁₆). Saytda mermaid faqat `data.svg` bo'lsa chizma
+  bo'lib chiqadi — `python -m ai_service chizma [--qayta]` (`ai_service/diagrams.py`): `mmdc` (npm -g
+  @mermaid-js/mermaid-cli 12.2.0, foydalanuvchi ruxsati bilan o'rnatilgan) + o'rnatilgan Edge (Chromium yuklanmagan,
+  `AI_BROWSER` bilan almashtiriladi), theme default, htmlLabels o'chiq; xato bo'lsa blokka `svg_xato`.
+  Tungi zanjir: dars → savollar → mavzu-konspekt → chizma (loglar %TEMP%: dars-run.log, materiallar-run.log).
+- Test sahifasida sodda kalkulyator (savollar paneli ostida, `rmCalc`, eval'siz; `sw.js` → `rm-v22`).
+- Savollarni darsga bog'lash: `ai_service/lesson_link.py`, `sql/009` (`catalog_lessons` — dars embedding'i,
+  `src_questions.lesson_code/score/cos`), `sql/010` (`lesson_by` emb|llm, `lesson_note`), prompt `dars_tanlash_v1`.
+  Embedding barg ichida darsni yaxshi ajratmadi (1.2.2 da ~70%) → attestatsiya savollari (945) til modeli bilan:
+  dars raqami yoki 0 + «nima haqida» (katalog bo'shlig'i). Zanjir `dars_tanlash`: gpt-oss → qwen → Gemma → Flash-Lite
+  (Cloudflare llama bo'sh ro'yxat qaytaradi — chiqarilgan, kesh o'chiq). **Tugadi:** 945 attestatsiya savolidan
+  618 tasi darsga (2024+: 122), 327 tasi «mos dars yo'q» (izohi bilan — katalog bo'shlig'i yoki barg xato);
+  attestatsiya savoli tushmagan dars 122 ta, A belgisi bor-u savoli yo'q 95, A yo'q-u savoli bor 14.
+- Ekspert paneli nomlari 2026-12-03 dan: «Bo'lim» = sections, «Mavzu» = topics (bosh mavzu), «Dars» = subtopics
+  (muharrir, savol formasi, banki va navbat filtrlari, xabarlar; ru/en tarjimalari). O'qituvchi sahifalarida hali
+  «Kichik mavzu N» yozuvi qolgan.
+
+## 2026-12-03: ekspert paneli — AI qoralamalari (13e)
+- AI xizmati: `GET /v1/qoralama/<mavzu>` (dars qoralamalari, mavzu konspekti, savollar soni hukm bo'yicha),
+  `GET /v1/savollar?dan=<id>` (sahifa 200) va `?id=1,2` (hozirgi hukm), `POST /v1/chizma {code}` → SVG (mmdc).
+- Sayt `services/ai_drafts.py`: «Mavzular va darslar» muharririda mavzu ochilganda AI paneli (qoralamalar soni,
+  savollar hukmi, «Konspektni qo'shish»); har darsda «AI qoralamasi» (blok soni, model, sana, manbalar,
+  ogohlantirishlar — `svg_xato`, tashlangan `example`) va «Qoralamani qo'yish». Saqlanmaguncha bazaga hech narsa
+  yozilmaydi; tasdiqlash = saqlash + mavzuni nashr qilish.
+- Mavzu konspekti — mavzu oxiridagi alohida dars, kodi `<mavzu>.K`, weight 0 (testga kirmaydi, savolsiz — to'smaydi);
+  `katalog-yuklash --eskilarini-almashtirish` uni o'chirmaydi.
+- Chizma: qoralama SVG `svg_src` (Mermaid matni xeshi) bilan keladi — matn o'zgarmasa SVG saqlanadi, o'zgarsa saqlashda
+  AI xizmati qayta chizadi; xizmat ishlamasa saytda sxema matni. Muharrirda SVG ko'rinishi bor.
+- AI savollari: navbatda «Yangi AI savollarini olish» → source=ai, status=review, `sig=ai:<id>`, `data.ai_check`
+  (hukm, tekshiruvchi javobi va modeli; tasdiqlashda olib tashlanadi). Navbat tartibi: muammoli → tekshirilmagan →
+  tayyor. Kursor audit jurnalida (`ai_import`) — rad etilgan savol qayta kelmaydi; «tekshirilmadi» hukmi yangilanadi.
+- Nusxa baza `raqamli_sinov_tekshiruv` da sinaldi: 1.2.1a.01 qoralamasi va konspekt (3 chizma SVG bilan) saqlandi,
+  8 AI savoli navbatga tushdi.
+- Namunaviy akkauntlar (`app/cli.py` DEMO_USERS): ekspert `ekspert@raqamlimuallim.uz` / +998931234545, parol
+  `parol1234`, maxfiy so'z `informatika`; ishlab chiqishda `/_rol/expert`.
+
 ## Keyingi qadamlar
-1. 13c: [backend-reja.md](backend-reja.md) dagi 5 band; turlar va ustuvorlik — [oge-ege-manba-tahlili.md](oge-ege-manba-tahlili.md).
-   Birinchi: kichik mavzular, MOOC muammosi, pedagogika toifasi, kalit so'zlar va o'lchov.
-2. Commit — faqat foydalanuvchi aytganda (13b hali commit qilinmagan).
+1. Fondagi ishlar natijasini tekshirish: darslar, savollar (`muammoli` ulushi), konspektlar, chizmalar (`svg_xato`).
+2. `docs/darslar-qamrovi.md` tahlili: «mos dars topilmagan» attestatsiya savollaridan katalogga yetishmagan darslarni
+   qo'shish, A belgilarini haqiqiy ma'lumot bilan tuzatish (`darslar-2025.json` → `darslar-katalogi.md`,
+   `flask katalog-yuklash`, yangi darslar uchun `dars`/`savollar`). Katalog manbasi endi JSON (scratchpad'dagi
+   darslar.txt va build skripti vaqtinchalik edi).
+3. Ekspert paneli (13e) — asosiy oqim tayyor (yuqoridagi bo'lim). Qoldi: o'qituvchi sahifalarida «Kichik mavzu» →
+   «Dars»; `dars_v1` misollarni `callout` ga yozadi (`example` darsda ko'rsatilmaydi — shunday qolishi mumkin).
+4. Eski savollar yechimi (`yechish`) — tunda, qolgan ~4100 savol; natija ekspertizaga.
+5. Katalogda spetsifikatsiya savollari yig'indisi 36, PDF da «jami 35» — bitta bo'lim sonini tekshirish.
+6. Commit (13c, 13d, 13e) — faqat foydalanuvchi aytganda.
+7. 13f (AI savol tuzish, generator 2-navbat), 13g (dolzarblik vazni, `subtopics.weight` — ish rejaning 3-bo'limi).
+8. 16-bosqichda nginx: `location /app/tutor/oqim/ { proxy_pass http://127.0.0.1:5100/v1/oqim/; proxy_buffering off; }`,
+   AI xizmati gevent worker'lari bilan.

@@ -15,7 +15,7 @@ ENV = {"AI_API_KEY": API_KEY, "AI_DATABASE_URL": TEST_DB, "AI_QUEUE_WAIT": "0",
        "GEMINI_API_KEY": "g-key", "GROQ_API_KEY": "q-key"}
 _real_connect = db.connect          # api fiksturasi db.connect ni almashtiradi
 TABLES = ("ai_cache, ai_usage, provider_state, provider_counters, rag_chunks, rag_sources, rag_pages, spec_topics, "
-          "src_questions, src_question_occurrences")
+          "src_questions, src_question_occurrences, ai_streams, ai_konspekt, src_solutions, ai_darslar, ai_savollar, ai_mavzu_konspekt, catalog_lessons")
 
 
 def _connect():
@@ -64,11 +64,27 @@ class FakeProviders:
             raise answer
         return client.Completion(answer, 10, 5, "stop")
 
+    def stream(self, base_url, api_key, model, messages, **kw):
+        """Oqim: javob so'zma-so'z; ("uzilish", matn) — matnni berib, keyin oqim uziladi."""
+        self.calls.append(model)
+        self.last_messages = messages
+        queue = self.script.get(model)
+        answer = queue.pop(0) if queue else client.ProviderError("transient", "skript yo'q", 503)
+        if isinstance(answer, Exception):
+            raise answer
+        broken = isinstance(answer, tuple)
+        text = answer[1] if broken else answer
+        for word in text.split(" "):
+            yield word + " "
+        if broken:
+            raise client.ProviderError("transient", "oqim uzildi")
+
 
 @pytest.fixture()
 def fake(monkeypatch):
     f = FakeProviders()
     monkeypatch.setattr(client, "chat", f)
+    monkeypatch.setattr(client, "chat_stream", f.stream)
     return f
 
 

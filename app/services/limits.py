@@ -34,6 +34,7 @@ RULES: dict[str, tuple[int, int]] = {
     "secret_day": (15, DAY),
     "pw": (5, 15 * MINUTE),
     "explain": (30, HOUR),
+    "tutor": (30, HOUR),                  # AI tutor savoli (kunlik 20 talik limit — AI xizmatida, anonim xesh bo'yicha)
     "tts": (400, HOUR),                   # server ovozi: yangi yaratiladigan bo'laklar (keshdagisi sanalmaydi)                # «Tushunmadim»: AI tushuntirishi (bitta foydalanuvchi)
     "tg": (30, MINUTE),                   # Telegram bot: bitta foydalanuvchi xabarlari               # profilda joriy parol (kirgan foydalanuvchi)
 }

@@ -11,12 +11,72 @@
         {
           "kod": "1.1",
           "nom": "Informatika va axborot olami",
-          "tavsif": "- informatika va axborot tushunchasi;\n- axborot va raqamli texnologiyalar;\n- axborotli jarayonlar;\n- axborotni kodlash;\n- axborot o‘lchov birliklari;\n- axborotning kompyuterda tasvirlanishi;"
+          "tavsif": "- informatika va axborot tushunchasi;\n- axborot va raqamli texnologiyalar;\n- axborotli jarayonlar;\n- axborotni kodlash;\n- axborot o‘lchov birliklari;\n- axborotning kompyuterda tasvirlanishi;",
+          "kalit": [
+            "axborotli jarayon",
+            "axborot(?:ning)? xossa",
+            "axborot turlari",
+            "informatika fan"
+          ]
         },
         {
           "kod": "1.2",
           "nom": "Sanoq sistemalari va kodlash",
-          "tavsif": "- sanoq sistemalari tushunchasi;\n- sonlarni bir sanoq sistemasidan boshqa sanoq sistemasiga o‘tkazish;\n- turli sanoq sistemalarida arifmetik amallarning bajarish;\n- axborot hajmini o‘lchash;\n- matnli, grafik, audio va video axborotlarni kodlash va ularga doir topshiriqlarni bajara olish."
+          "tavsif": "- sanoq sistemalari tushunchasi;\n- sonlarni bir sanoq sistemasidan boshqa sanoq sistemasiga o‘tkazish;\n- turli sanoq sistemalarida arifmetik amallarning bajarish;\n- axborot hajmini o‘lchash;\n- matnli, grafik, audio va video axborotlarni kodlash va ularga doir topshiriqlarni bajara olish.",
+          "kichik": [
+            {
+              "kod": "1.2.1",
+              "nom": "Sanoq sistemalari: o'tkazish va arifmetika",
+              "tavsif": "sonlarni ikkilik, sakkizlik, o'n oltilik va boshqa sanoq sistemalariga o'tkazish; turli sanoq sistemalaridagi sonlarni taqqoslash, qo'shish va ayirish; sanoq sistemasi asosini topish",
+              "kalit": [
+                "sanoq sistema",
+                "ikkilik",
+                "sakkizlik",
+                "o'n oltilik",
+                "\\d\\((?:2|8|16|7)\\)",
+                "_\\{?(?:2|8|16)\\b",
+                "[₂₈₁₆]",
+                "\\d+ ?lik(?:dagi)?\\b",
+                "\\b[01]{3,},[01]+"
+              ]
+            },
+            {
+              "kod": "1.2.2",
+              "nom": "Axborot hajmi: matn, rasm, tovush, video",
+              "tavsif": "matn, grafik tasvir, tovush va video axborot hajmini hisoblash; piksel, rang chuqurligi, palitra, diskretlash chastotasi, kodlash chuqurligi; bit, bayt, kilobayt, megabayt",
+              "kalit": [
+                "hajm",
+                "\\bbayt",
+                "\\bkb\\b",
+                "\\bmb\\b",
+                "kilobayt",
+                "megabayt",
+                "piksel",
+                "palitra",
+                "diskretla",
+                "chastota",
+                "audio",
+                "stereo"
+              ]
+            },
+            {
+              "kod": "1.2.3",
+              "nom": "Kodlash va kombinatorika",
+              "tavsif": "Fano sharti, prefiks kodlar va kodni dekodlash; belgini kodlash uchun minimal bitlar soni; berilgan belgilardan tuziladigan kodlar va so'zlar soni",
+              "kalit": [
+                "fano",
+                "kod so'z",
+                "ikkilikdagi kod",
+                "ikkilik kod",
+                "prefiks",
+                "dekodla",
+                "nechta (?:kod|so'z|signal)",
+                "eng kam bit",
+                "minimal bit",
+                "kombinatsiya"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -30,12 +90,58 @@
         {
           "kod": "2.1",
           "nom": "Kompyuterning texnik ta’minoti",
-          "tavsif": "- kompyuterning rivojlanish tarixi;\n- kompyuter va uning tuzilishi;\n- kompyuterning qo‘shimcha qurilmalari;\n- xotira va axborotni saqlash qurilmalari;\n- klaviatura va sichqoncha bilan ishlash ko‘nikmalari;\n- mobil qurilmalar tavsifi;"
+          "tavsif": "- kompyuterning rivojlanish tarixi;\n- kompyuter va uning tuzilishi;\n- kompyuterning qo‘shimcha qurilmalari;\n- xotira va axborotni saqlash qurilmalari;\n- klaviatura va sichqoncha bilan ishlash ko‘nikmalari;\n- mobil qurilmalar tavsifi;",
+          "kalit": [
+            "protsessor",
+            "operativ xotira",
+            "\\bozu\\b",
+            "qattiq disk",
+            "monitor",
+            "printer",
+            "klaviatura",
+            "sichqoncha",
+            "fon neyman",
+            "tizimli blok",
+            "flesh",
+            "videokarta",
+            "ona plata"
+          ]
         },
         {
           "kod": "2.2",
           "nom": "Kompyuterning dasturiy ta’minoti",
-          "tavsif": "- kompyuterning dasturiy ta’minoti;\n- operatsion tizimlar;\n- xizmat ko‘rsatuvchi dasturlar;\n- fayl va papka tushunchasi va ularga doir topshiriqlarni bajara olish;\n- foydalanuvchi interfeysi."
+          "tavsif": "- kompyuterning dasturiy ta’minoti;\n- operatsion tizimlar;\n- xizmat ko‘rsatuvchi dasturlar;\n- fayl va papka tushunchasi va ularga doir topshiriqlarni bajara olish;\n- foydalanuvchi interfeysi.",
+          "kichik": [
+            {
+              "kod": "2.2.1",
+              "nom": "Dasturiy ta'minot va operatsion tizimlar",
+              "tavsif": "dasturiy ta'minot turlari, operatsion tizimlar, xizmat ko'rsatuvchi dasturlar (defragmentatsiya, arxivlash), foydalanuvchi interfeysi, Windows",
+              "kalit": [
+                "operatsion tizim",
+                "windows",
+                "linux",
+                "dasturiy ta'minot",
+                "fragment",
+                "arxivla",
+                "drayver",
+                "ish stoli"
+              ]
+            },
+            {
+              "kod": "2.2.2",
+              "nom": "Fayl yo'li va fayl nomi maskalari",
+              "tavsif": "fayl va papka, faylning to'liq nomi va yo'li, kengaytma; fayllarni qidirishda * va ? maskalari",
+              "kalit": [
+                "fayl(?:ning)? (?:to'liq )?nom",
+                "fayl yo'l",
+                "kengaytma",
+                "\\*\\.",
+                "fayl(?:lar)? nomi maska",
+                "papka",
+                "fayllarni qidir"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -49,7 +155,42 @@
         {
           "kod": "3.1",
           "nom": "Mantiq asoslari va sxemalar",
-          "tavsif": "- mantiq asoslari;\n- inversiya, konyuksiya, dizyunksiya, implikatsiya va ekvivalensiya mantiqiy amallari;\n- mantiqiy ifodalarni bajarish;\n- mantiqiy ifodalarning rostlik jadvalini tuzish;\n- mantiqiy sxemalar va ularga doir topshiriqlarni bajara olish;"
+          "tavsif": "- mantiq asoslari;\n- inversiya, konyuksiya, dizyunksiya, implikatsiya va ekvivalensiya mantiqiy amallari;\n- mantiqiy ifodalarni bajarish;\n- mantiqiy ifodalarning rostlik jadvalini tuzish;\n- mantiqiy sxemalar va ularga doir topshiriqlarni bajara olish;",
+          "kichik": [
+            {
+              "kod": "3.1.1",
+              "nom": "Mantiqiy amallar va ifoda qiymati",
+              "tavsif": "inversiya, konyunksiya, dizyunksiya, implikatsiya, ekvivalensiya; mantiqiy ifoda qiymatini hisoblash, teng kuchli ifodalar, mulohazalar rost yoki yolg'onligi",
+              "kalit": [
+                "mantiqiy ifoda",
+                "mantiqiy amal",
+                "konyunksiya",
+                "dizyunksiya",
+                "implikatsiya",
+                "ekvivalens",
+                "inversiya",
+                "\\b[abcxyz] (?:va|yoki|xor) (?:emas )?[abcxyz]\\b"
+              ]
+            },
+            {
+              "kod": "3.1.2",
+              "nom": "Rostlik jadvali",
+              "tavsif": "mantiqiy ifodaning rostlik jadvalini tuzish; rostlik jadvali fragmentiga mos ifodani topish",
+              "kalit": [
+                "rostlik jadval"
+              ]
+            },
+            {
+              "kod": "3.1.3",
+              "nom": "Mantiqiy sxemalar",
+              "tavsif": "mantiqiy elementlar (VA, YOKI, EMAS ventillari) va mantiqiy sxemalar; sxemaning chiqishini aniqlash",
+              "kalit": [
+                "mantiqiy sxema",
+                "ventil",
+                "mantiqiy element"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -63,12 +204,75 @@
         {
           "kod": "4.1",
           "nom": "Modellar va graflar",
-          "tavsif": "- masalalarni kompyuterda yechish bosqichlari;\n- model va uning turlari;\n- masala yechishda modellarning qo‘llanilishi;\n- graflardagi axborot modellari;\n- masalani hal qilishda graflardan foydalanish"
+          "tavsif": "- masalalarni kompyuterda yechish bosqichlari;\n- model va uning turlari;\n- masala yechishda modellarning qo‘llanilishi;\n- graflardagi axborot modellari;\n- masalani hal qilishda graflardan foydalanish",
+          "kichik": [
+            {
+              "kod": "4.1.1",
+              "nom": "Modellar va masala yechish bosqichlari",
+              "tavsif": "masalalarni kompyuterda yechish bosqichlari, model va uning turlari, axborot modellari",
+              "kalit": [
+                "\\bmodel",
+                "modellashtir"
+              ]
+            },
+            {
+              "kod": "4.1.2",
+              "nom": "Graflar va jadvallar",
+              "tavsif": "graf, uchlar va qirralar, yo'llar soni, eng qisqa yo'l, graf va masofalar jadvalining mosligi",
+              "kalit": [
+                "\\bgraf\\b",
+                "graf(?:da|ning|lar)",
+                "qirra",
+                "eng qisqa yo'l",
+                "yo'llar soni",
+                "aholi punkt"
+              ]
+            }
+          ]
         },
         {
           "kod": "4.2",
           "nom": "Algoritm turlari va tasvirlash",
-          "tavsif": "- algoritm tushunchasi va uning xossalari;\n- algoritm turlari va tasvirlash usullari;"
+          "tavsif": "- algoritm tushunchasi va uning xossalari;\n- algoritm turlari va tasvirlash usullari;",
+          "kichik": [
+            {
+              "kod": "4.2.1",
+              "nom": "Algoritm tushunchasi va xossalari",
+              "tavsif": "algoritm tushunchasi; diskretlilik, aniqlik, tushunarlilik, natijaviylik, ommaviylik xossalari; algoritm turlari: chiziqli, tarmoqlanuvchi, takrorlanuvchi",
+              "kalit": [
+                "algoritm(?:ning)? xossa",
+                "diskretlilik",
+                "ommaviylik",
+                "natijaviylik",
+                "tushunarlilik",
+                "algoritm turlari",
+                "algoritm(?:ning)? (?:tasvirlash|turlari|xossa)",
+                "algoritm (?:bu|deb)"
+              ]
+            },
+            {
+              "kod": "4.2.2",
+              "nom": "Blok-sxemalar",
+              "tavsif": "algoritmni blok-sxema bilan tasvirlash; blok-sxema bo'yicha natijani va vazifasini aniqlash, yetishmayotgan shartni topish",
+              "kalit": [
+                "blok-? ?s[e]?xema"
+              ]
+            },
+            {
+              "kod": "4.2.3",
+              "nom": "Ijrochilar: Robot, Toshbaqa, chizuvchi",
+              "tavsif": "ijrochi algoritmlari: labirintdagi Robot, Toshbaqa (LOGO) grafikasi, shaxmat taxtasidagi harakat, buyruqlar tizimi",
+              "kalit": [
+                "\\brobot",
+                "toshbaqa",
+                "\\blogo\\b",
+                "ijrochi",
+                "chizuvchi",
+                "shaxmat",
+                "labirint"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -82,17 +286,61 @@
         {
           "kod": "5.1",
           "nom": "Dasturlash asoslari",
-          "tavsif": "- dastur va dasturlash haqida;\n- dasturlash tillari;"
+          "tavsif": "- dastur va dasturlash haqida;\n- dasturlash tillari;",
+          "kalit": [
+            "dasturlash til",
+            "kompilyator",
+            "translyator",
+            "interpretator"
+          ]
         },
         {
           "kod": "5.2",
           "nom": "Scratch dasturlash muhiti",
-          "tavsif": "- Scratch dasturlash muhiti;\n- spraytlar bilan ishlash;\n- bloklar bilan ishlash;\n- tarmoqlanuvchi, takrorlanuvchi bloklarni qo‘llab amaliy masalalar yechish;\n- ovoz va matn bilan ishlash;\n- Scratch muhitida shakllar yaratish;\n- Scratch muhitida sodda animatsiyalar yaratish;\n- o‘zgaruvchilar va ro‘yxatlar bilan ishlash;"
+          "tavsif": "- Scratch dasturlash muhiti;\n- spraytlar bilan ishlash;\n- bloklar bilan ishlash;\n- tarmoqlanuvchi, takrorlanuvchi bloklarni qo‘llab amaliy masalalar yechish;\n- ovoz va matn bilan ishlash;\n- Scratch muhitida shakllar yaratish;\n- Scratch muhitida sodda animatsiyalar yaratish;\n- o‘zgaruvchilar va ro‘yxatlar bilan ishlash;",
+          "kalit": [
+            "scratch",
+            "sprayt",
+            "green flag",
+            "yashil bayroq",
+            "\\bskript"
+          ]
         },
         {
           "kod": "5.3",
           "nom": "Python va Javascript dasturlash tillari",
-          "tavsif": "- Python dasturlash tili;\n- Pythonda o‘zgaruvchilarni tavsiflash;\n- Pythonda xatoliklar bilan ishlash;\n- Pythonda ma’lumot turlari va ular bilan ishlash;\n- Pythonda operator va ifodalar;\n- Pythonda satrlar bilan ishlash;\n- Pythonda sodda va mantiqiy masalalarni dasturlash;\n- Pythonda tarmoqlanuvchi algoritmlarni dasturlash;\n- Pythonda takrorlanuvchi algoritmlarni dasturlash;\n- qism dasturlar: funksiyalar va protseduralar;\n- Funksiyalar va o‘zgaruvchilar;\n- Python dasturlash tili kutubxonasi;\n- Pythonda obyektga yo‘naltirilgan dasturlash. Sinf va obyekt tushunchalari;\n- Javascript dasturlash tili va uning imkoniyatlari;\n- Javascriptda o‘zgaruvchilarni tavsiflash;\n- sonli qilymatlar va arifmetik amallar;\n- satrli qiymatlar bilan ishlash;\n- Javascriptda shart va tanlov operatori bilan ishlash;\n- Javascriptda takrorlanuvchi algoritmlarni dasturlash;\n- funksiyalarni e’lon qilish va qo‘llash;\n- rekursiv funksiyalar;\n- Javascriptda massivlar bilan ishlash."
+          "tavsif": "- Python dasturlash tili;\n- Pythonda o‘zgaruvchilarni tavsiflash;\n- Pythonda xatoliklar bilan ishlash;\n- Pythonda ma’lumot turlari va ular bilan ishlash;\n- Pythonda operator va ifodalar;\n- Pythonda satrlar bilan ishlash;\n- Pythonda sodda va mantiqiy masalalarni dasturlash;\n- Pythonda tarmoqlanuvchi algoritmlarni dasturlash;\n- Pythonda takrorlanuvchi algoritmlarni dasturlash;\n- qism dasturlar: funksiyalar va protseduralar;\n- Funksiyalar va o‘zgaruvchilar;\n- Python dasturlash tili kutubxonasi;\n- Pythonda obyektga yo‘naltirilgan dasturlash. Sinf va obyekt tushunchalari;\n- Javascript dasturlash tili va uning imkoniyatlari;\n- Javascriptda o‘zgaruvchilarni tavsiflash;\n- sonli qilymatlar va arifmetik amallar;\n- satrli qiymatlar bilan ishlash;\n- Javascriptda shart va tanlov operatori bilan ishlash;\n- Javascriptda takrorlanuvchi algoritmlarni dasturlash;\n- funksiyalarni e’lon qilish va qo‘llash;\n- rekursiv funksiyalar;\n- Javascriptda massivlar bilan ishlash.",
+          "kichik": [
+            {
+              "kod": "5.3.1",
+              "nom": "Python",
+              "tavsif": "Python dasturlash tili: o'zgaruvchilar, shart operatorlari, sikllar, ro'yxatlar, satrlar, funksiyalar; dastur natijasini aniqlash",
+              "kalit": [
+                "python",
+                "print ?\\(",
+                "range ?\\(",
+                "\\bdef ",
+                "input ?\\(",
+                "\\belif\\b",
+                "\\blen ?\\(",
+                "\\bprint\\b",
+                "\\bfor \\w+ in\\b"
+              ]
+            },
+            {
+              "kod": "5.3.2",
+              "nom": "JavaScript",
+              "tavsif": "JavaScript dasturlash tili: let, const, sikllar, massivlar, satrlar, funksiyalar; dastur natijasini aniqlash",
+              "kalit": [
+                "javascript",
+                "\\blet ",
+                "\\bconst ",
+                "console log",
+                "===",
+                "\\bpush ?\\("
+              ]
+            }
+          ]
         }
       ]
     },
@@ -106,17 +354,55 @@
         {
           "kod": "6.1",
           "nom": "MS Word matn protsessori",
-          "tavsif": "- matn protsessori dasturi va uning interfeysi;\n- hujjatlarda formatlash uskunalari;\n- matn protsessori dasturida hujjat yaratish va tahrirlash;\n- hujjatlarda rasmlar bilan ishlash;\n- hujjatlarda jadvallar bilan ishlash;\n- hujjatlarda shakl va blok-sxemalar yaratish;\n- matematik formula va belgilarni joylashtirish;\n- hujjatga gipermurojaat o‘rnatish;"
+          "tavsif": "- matn protsessori dasturi va uning interfeysi;\n- hujjatlarda formatlash uskunalari;\n- matn protsessori dasturida hujjat yaratish va tahrirlash;\n- hujjatlarda rasmlar bilan ishlash;\n- hujjatlarda jadvallar bilan ishlash;\n- hujjatlarda shakl va blok-sxemalar yaratish;\n- matematik formula va belgilarni joylashtirish;\n- hujjatga gipermurojaat o‘rnatish;",
+          "kalit": [
+            "\\bword\\b",
+            "matn protsessor",
+            "smartart",
+            "abzas",
+            "shrift"
+          ]
         },
         {
           "kod": "6.2",
           "nom": "MS Excel elektron jadvali",
-          "tavsif": "- elektron jadvalning vazifalari va imkoniyatlari;\n- elektron jadvalning elementlari;\n- katakchalarga absolyut, nisbiy va aralash murojaat;\n- elektron jadvallarda matematik amallar va formulalar bilan ishlash;\n- elektron jadvallarda matematik va matnli funksiyalarni qo‘llash;\n- elektron jadvallar dasturida turli funksiyalarni qo‘llash;\n- diagramma, grafiklarni hosil qilish va tahrirlash;\n- ma’lumotlarni tanlash va saralash;"
+          "tavsif": "- elektron jadvalning vazifalari va imkoniyatlari;\n- elektron jadvalning elementlari;\n- katakchalarga absolyut, nisbiy va aralash murojaat;\n- elektron jadvallarda matematik amallar va formulalar bilan ishlash;\n- elektron jadvallarda matematik va matnli funksiyalarni qo‘llash;\n- elektron jadvallar dasturida turli funksiyalarni qo‘llash;\n- diagramma, grafiklarni hosil qilish va tahrirlash;\n- ma’lumotlarni tanlash va saralash;",
+          "kichik": [
+            {
+              "kod": "6.2.1",
+              "nom": "Formulalar, funksiyalar va havolalar",
+              "tavsif": "MS Excel: katakchalar, nisbiy, mutlaq va aralash havolalar, formulani ko'chirish, SUM, IF, ROUND, AVERAGE funksiyalari qiymati",
+              "kalit": [
+                "excel",
+                "katak",
+                "formula",
+                "\\$[a-z]+\\$?\\d",
+                "\\bsum ?\\(",
+                "\\bif ?\\(",
+                "round",
+                "average",
+                "elektron jadval"
+              ]
+            },
+            {
+              "kod": "6.2.2",
+              "nom": "Diagrammalar",
+              "tavsif": "elektron jadvaldagi ma'lumotlar bo'yicha diagramma; diagrammani jadvalga moslash",
+              "kalit": [
+                "diagramma"
+              ]
+            }
+          ]
         },
         {
           "kod": "6.3",
           "nom": "MS PowerPoint taqdimotlar",
-          "tavsif": "- kompyuterda taqdimotlar yaratish dasturlari, imkoniyatlari va interfeysi;\n- taqdimot dizayni bilan ishlash;\n- slaydlarda shakl, rasm, jadval va diagrammalar joylashtirish imkoniyatlari;\n- slaydlarga musiqa va video joylashtirish;\n- taqdimotlarda gipermatn va gipermurojaat hosil qilish;\n- taqdimotga animatsiya va o‘tish effektlarini o‘rnatish;"
+          "tavsif": "- kompyuterda taqdimotlar yaratish dasturlari, imkoniyatlari va interfeysi;\n- taqdimot dizayni bilan ishlash;\n- slaydlarda shakl, rasm, jadval va diagrammalar joylashtirish imkoniyatlari;\n- slaydlarga musiqa va video joylashtirish;\n- taqdimotlarda gipermatn va gipermurojaat hosil qilish;\n- taqdimotga animatsiya va o‘tish effektlarini o‘rnatish;",
+          "kalit": [
+            "power ?point",
+            "slayd",
+            "taqdimot"
+          ]
         }
       ]
     },
@@ -130,7 +416,16 @@
         {
           "kod": "7.1",
           "nom": "Ma’lumotlar bazasi va SQL",
-          "tavsif": "- ma’lumotlar bazasi va MBBT haqida tushuncha;\n- ma’lumotlar bazasi turlari;\n- MS Access dasturida ma’lumotlar bazasini yaratish;\n- ma’lumotlar bilan ishlash;\n- jadvallarni bir-biriga bog‘lash;\n- MS Access dasturida ma’lumotlarni so‘rovlar yordamida saralash;\n- standart SQL so‘rovlari (SELECT, INSERT, DELETE, UPDATE) bilan ishlay olish;\n- SQL so‘rovlarida mantiqiy amallarni qo‘llash;\n- IN, BETWEEN, LIKE operatorlari va agregat funksiyalar yordamida aralash SQL so‘rovlari yaratish;\n- so‘rovlarni saralash."
+          "tavsif": "- ma’lumotlar bazasi va MBBT haqida tushuncha;\n- ma’lumotlar bazasi turlari;\n- MS Access dasturida ma’lumotlar bazasini yaratish;\n- ma’lumotlar bilan ishlash;\n- jadvallarni bir-biriga bog‘lash;\n- MS Access dasturida ma’lumotlarni so‘rovlar yordamida saralash;\n- standart SQL so‘rovlari (SELECT, INSERT, DELETE, UPDATE) bilan ishlay olish;\n- SQL so‘rovlarida mantiqiy amallarni qo‘llash;\n- IN, BETWEEN, LIKE operatorlari va agregat funksiyalar yordamida aralash SQL so‘rovlari yaratish;\n- so‘rovlarni saralash.",
+          "kalit": [
+            "\\bsql\\b",
+            "\\bselect\\b",
+            "\\bwhere\\b",
+            "ma'lumotlar baza",
+            "\\baccess\\b",
+            "mbbt",
+            "\\bmaydon"
+          ]
         }
       ]
     },
@@ -144,17 +439,37 @@
         {
           "kod": "8.1",
           "nom": "Kompyuter grafikasi asoslari",
-          "tavsif": "- kompyuter grafikasi va uning turlari;\n- rang modellari va grafik formatlar;\n- grafik muharrirlar va ularning imkoniyatlari;\n- grafik muharrir interfeysi va uskunalar paneli;\n- grafik muharrirlarida sodda tasvirlar yaratish;\n- grafik muharrirlarida matn bilan ishlash;\n- grafik muharrirlarida sohani belgilash amallari;\n- grafik muharrirlarida qatlamlar bilan ishlash;\n- grafik muharrirlarida foto va rasmlarni qayta ishlash;"
+          "tavsif": "- kompyuter grafikasi va uning turlari;\n- rang modellari va grafik formatlar;\n- grafik muharrirlar va ularning imkoniyatlari;\n- grafik muharrir interfeysi va uskunalar paneli;\n- grafik muharrirlarida sodda tasvirlar yaratish;\n- grafik muharrirlarida matn bilan ishlash;\n- grafik muharrirlarida sohani belgilash amallari;\n- grafik muharrirlarida qatlamlar bilan ishlash;\n- grafik muharrirlarida foto va rasmlarni qayta ishlash;",
+          "kalit": [
+            "grafik muharrir",
+            "rastrli",
+            "vektorli",
+            "rang model",
+            "\\brgb\\b",
+            "\\bcmyk\\b",
+            "movavi",
+            "pencil2d",
+            "animatsiya",
+            "video muharrir"
+          ]
         },
         {
           "kod": "8.2",
           "nom": "Paint grafik muharriri",
-          "tavsif": "- Paint grafik muharriri haqida;\n- Paint grafik muharriri dastur interfeysi va uskunalar panelining imkoniyatlari;\n- tasvirlarni tahrirlash, kesish, burish kabi tahrirlash amallarini bajarish;"
+          "tavsif": "- Paint grafik muharriri haqida;\n- Paint grafik muharriri dastur interfeysi va uskunalar panelining imkoniyatlari;\n- tasvirlarni tahrirlash, kesish, burish kabi tahrirlash amallarini bajarish;",
+          "kalit": [
+            "\\bpaint\\b",
+            "paint ?net"
+          ]
         },
         {
           "kod": "8.3",
           "nom": "Adobe Photoshop",
-          "tavsif": "- Adobe Photoshop dasturi haqida va uning imkoniyatlari;\n- Adobe Photoshop dasturining interfeysi va uskunalar paneli;\n- Adobe Photoshop dasturida tasvirlar yaratish va tahrirlash;\n- Adobe Photoshop dasturida qatlamlar bilan ishlash;\n- Adobe Photoshop dasturida matnlar bilan ishlash;\n- matn va obyektlarda turli stil(usul)larni qo‘llash va ularga doir topshiriqlarni bajara olish."
+          "tavsif": "- Adobe Photoshop dasturi haqida va uning imkoniyatlari;\n- Adobe Photoshop dasturining interfeysi va uskunalar paneli;\n- Adobe Photoshop dasturida tasvirlar yaratish va tahrirlash;\n- Adobe Photoshop dasturida qatlamlar bilan ishlash;\n- Adobe Photoshop dasturida matnlar bilan ishlash;\n- matn va obyektlarda turli stil(usul)larni qo‘llash va ularga doir topshiriqlarni bajara olish.",
+          "kalit": [
+            "photoshop",
+            "qatlam"
+          ]
         }
       ]
     },
@@ -168,12 +483,78 @@
         {
           "kod": "9.1",
           "nom": "Kompyuter tarmoqlari va IP-manzillash",
-          "tavsif": "- kompyuter tarmoqlari tushunchasi va turlari;\n- tarmoq komponentlari va arxitekturasi;\n- aloqa vositalari;\n- tarmoq qurilmalari;\n- tarmoq topologiyasi;\n- tarmoqlarning ishlash prinsipi;\n- IP-manzillash, tarmoq maskasi, tarmoq manzilini aniqlash;"
+          "tavsif": "- kompyuter tarmoqlari tushunchasi va turlari;\n- tarmoq komponentlari va arxitekturasi;\n- aloqa vositalari;\n- tarmoq qurilmalari;\n- tarmoq topologiyasi;\n- tarmoqlarning ishlash prinsipi;\n- IP-manzillash, tarmoq maskasi, tarmoq manzilini aniqlash;",
+          "kichik": [
+            {
+              "kod": "9.1.1",
+              "nom": "Tarmoqlar: turlari, topologiya, qurilmalar",
+              "tavsif": "kompyuter tarmoqlari turlari (LAN, MAN, WAN), topologiya, tarmoq qurilmalari, protokollar, kommutatsiya",
+              "kalit": [
+                "\\blan\\b",
+                "\\bwan\\b",
+                "topologiya",
+                "marshrutizator",
+                "router",
+                "kommutator",
+                "protokol",
+                "kommutatsiya",
+                "\\btcp",
+                "tarmoq qurilma"
+              ]
+            },
+            {
+              "kod": "9.1.2",
+              "nom": "IP-manzil va tarmoq maskasi",
+              "tavsif": "IP-manzil tuzilishi, tarmoq maskasi, tarmoq manzili, uzellar soni, global va lokal manzillar, IP ni bo'laklardan tiklash",
+              "kalit": [
+                "\\bip\\b",
+                "ip-manzil",
+                "tarmoq maska",
+                "\\d+\\.\\d+\\.\\d+\\.\\d+",
+                "/\\d\\d\\b"
+              ]
+            }
+          ]
         },
         {
           "kod": "9.2",
           "nom": "Internet xizmatlari va xavfsizlik",
-          "tavsif": "- internetda ishlash asoslari;\n- qidiruv tizimlari va internetda ma’lumot izlash;\n- elektron pochta;\n- Bulutli hisoblash texnologiyalari;\n- axborot bilan ishlash madaniyati va mualliflik huquqi;\n- internet xavf-xatarlari va ulardan saqlanish;"
+          "tavsif": "- internetda ishlash asoslari;\n- qidiruv tizimlari va internetda ma’lumot izlash;\n- elektron pochta;\n- Bulutli hisoblash texnologiyalari;\n- axborot bilan ishlash madaniyati va mualliflik huquqi;\n- internet xavf-xatarlari va ulardan saqlanish;",
+          "kichik": [
+            {
+              "kod": "9.2.1",
+              "nom": "Internet xizmatlari va qidiruv",
+              "tavsif": "internet xizmatlari, brauzer, elektron pochta, bulutli texnologiyalar, qidiruv tizimlari va murakkab so'rovlar (VA, YOKI)",
+              "kalit": [
+                "qidiruv tizim",
+                "qidiruv so'rov",
+                "so'rovlar",
+                "brauzer",
+                "elektron pochta",
+                "bulut",
+                "\\burl\\b",
+                "domen"
+              ]
+            },
+            {
+              "kod": "9.2.2",
+              "nom": "Internet xavflari va mualliflik huquqi",
+              "tavsif": "fishing, farming, vishing, smishing, spam, firibgarlik; axborot bilan ishlash madaniyati va mualliflik huquqi, litsenziya",
+              "kalit": [
+                "fishing",
+                "farming",
+                "vishing",
+                "smishing",
+                "spam",
+                "firibgar",
+                "mualliflik",
+                "litsenziya",
+                "qonuniy foydalan",
+                "soxta sayt",
+                "tahdid"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -187,12 +568,28 @@
         {
           "kod": "10.1",
           "nom": "HTML va veb-sahifalar",
-          "tavsif": "- Veb-texnologiya asoslari. HTML tili;\n- Veb-sahifa foni va matnlar bilan ishlash;\n- Veb-sahifaga ro‘yxat va rasmlar qo‘shish;\n- Veb-sahifaga jadvalli ma’lumotlarni qo‘shish;\n- Veb-sahifaga formalar joylashtirish;\n- Veb-sahifaga gipermurojaat va iframe joylashtirish;\n- Veb-sahifaga audio va video joylashtirish;"
+          "tavsif": "- Veb-texnologiya asoslari. HTML tili;\n- Veb-sahifa foni va matnlar bilan ishlash;\n- Veb-sahifaga ro‘yxat va rasmlar qo‘shish;\n- Veb-sahifaga jadvalli ma’lumotlarni qo‘shish;\n- Veb-sahifaga formalar joylashtirish;\n- Veb-sahifaga gipermurojaat va iframe joylashtirish;\n- Veb-sahifaga audio va video joylashtirish;",
+          "kalit": [
+            "\\bhtml\\b",
+            "<table",
+            "<tr",
+            "<td",
+            "\\bteg",
+            "atribut"
+          ]
         },
         {
           "kod": "10.2",
           "nom": "Veb-dizayn va CSS",
-          "tavsif": "- Veb-sayt prototipini ishlab chiqish;\n- Veb-dizayn asoslari. CSS texnologiyasi;\n- ranglar bilan ishlash;\n- matnlar bilan ishlash;\n- ro‘yxatlar bilan ishlash;\n- bloklar bilan ishlash;\n- jadvallar bilan ishlash;\n- formalar bilan ishlash;\n- rasmlar bilan ishlash;\n- maketlar bilan ishlash."
+          "tavsif": "- Veb-sayt prototipini ishlab chiqish;\n- Veb-dizayn asoslari. CSS texnologiyasi;\n- ranglar bilan ishlash;\n- matnlar bilan ishlash;\n- ro‘yxatlar bilan ishlash;\n- bloklar bilan ishlash;\n- jadvallar bilan ishlash;\n- formalar bilan ishlash;\n- rasmlar bilan ishlash;\n- maketlar bilan ishlash.",
+          "kalit": [
+            "\\bcss\\b",
+            "style",
+            "margin",
+            "padding",
+            "font-size",
+            "color:"
+          ]
         }
       ]
     },
@@ -206,12 +603,32 @@
         {
           "kod": "11.1",
           "nom": "Axborot xavfsizligi va shifrlash",
-          "tavsif": "- axborot xavfsizligi va uni ta’minlash;\n- kompyuter xavfsizligi va antivirus dasturlari;\n- tarmoq xavfsizligi va axborotni xavfsizlantirish dasturlari;\n- axborotlarni himoyalash va zaxiralash usullari;"
+          "tavsif": "- axborot xavfsizligi va uni ta’minlash;\n- kompyuter xavfsizligi va antivirus dasturlari;\n- tarmoq xavfsizligi va axborotni xavfsizlantirish dasturlari;\n- axborotlarni himoyalash va zaxiralash usullari;",
+          "kalit": [
+            "antivirus",
+            "\\bvirus",
+            "firewall",
+            "brandmauer",
+            "xavfsizlik devori",
+            "shifrla",
+            "zaxira nusxa",
+            "troyan",
+            "\\bcherv"
+          ]
         },
         {
           "kod": "11.2",
           "nom": "Elektron hukumat va raqamli iqtisodiyot",
-          "tavsif": "- internet va raqamli dunyo;\n- Elektron imzo va elektron hujjat almashinuvi;\n- Elektron hukumat va Milliy axborot resurslari;\n- Elektron tijorat va elektron to‘lov tizimlari;\n- Blockchain texnologiyasi;"
+          "tavsif": "- internet va raqamli dunyo;\n- Elektron imzo va elektron hujjat almashinuvi;\n- Elektron hukumat va Milliy axborot resurslari;\n- Elektron tijorat va elektron to‘lov tizimlari;\n- Blockchain texnologiyasi;",
+          "kalit": [
+            "elektron imzo",
+            "blokcheyn",
+            "blockchain",
+            "elektron hukumat",
+            "elektron to'lov",
+            "elektron tijorat",
+            "kriptovalyuta"
+          ]
         }
       ]
     },
@@ -225,32 +642,124 @@
         {
           "kod": "12.1",
           "nom": "SMM texnologiyalari",
-          "tavsif": "- SMM (Social media marketing – ijtimoiy media marketing) haqida;\n- SMM platformalar bilan tanishish. Facebook tarmog‘i;\n- SMM platformalar bilan tanishish. YouTube sayti;\n- SMM platformalar bilan tanishish. Telegram tarmog‘i;\n- SMM platformalar bilan tanishish. Instagram tarmog‘i;\n- SMMni internet tizimida harakatlantirish;"
+          "tavsif": "- SMM (Social media marketing – ijtimoiy media marketing) haqida;\n- SMM platformalar bilan tanishish. Facebook tarmog‘i;\n- SMM platformalar bilan tanishish. YouTube sayti;\n- SMM platformalar bilan tanishish. Telegram tarmog‘i;\n- SMM platformalar bilan tanishish. Instagram tarmog‘i;\n- SMMni internet tizimida harakatlantirish;",
+          "kalit": [
+            "\\bsmm\\b",
+            "ijtimoiy tarmoq",
+            "telegram",
+            "facebook",
+            "youtube",
+            "instagram",
+            "kontent reja"
+          ]
         },
         {
           "kod": "12.2",
           "nom": "Kontentni boshqarish tizimlari (CMS)",
-          "tavsif": "- CMS (content management systems – kontentning boshqarish tizimlari) haqida;\n- CMS (WordPress, Joomla, Drupal) platformalari;"
+          "tavsif": "- CMS (content management systems – kontentning boshqarish tizimlari) haqida;\n- CMS (WordPress, Joomla, Drupal) platformalari;",
+          "kalit": [
+            "\\bcms\\b",
+            "wordpress",
+            "joomla",
+            "drupal"
+          ]
         },
         {
           "kod": "12.3",
           "nom": "Ta’limni boshqaruv tizimlari (LMS)",
-          "tavsif": "- LMS (Learning management systems – ta’limni boshqaruv tizimlari) haqida;\n- LMS (Schoology, iSpring Learn, Google Classroom, Moodle, LearnDash) platformalari turlari va vazifalari;"
+          "tavsif": "- LMS (Learning management systems – ta’limni boshqaruv tizimlari) haqida;\n- LMS (Schoology, iSpring Learn, Google Classroom, Moodle, LearnDash) platformalari turlari va vazifalari;",
+          "kalit": [
+            "\\blms\\b",
+            "moodle",
+            "google classroom",
+            "schoology",
+            "ispring",
+            "learndash"
+          ]
         },
         {
           "kod": "12.4",
           "nom": "Ochiq onlayn kurslar (MOOC)",
-          "tavsif": "- MOOC (massive open online courses – mashhur ochiq onlayn kurslar) haqida;\n- MOOC (Coursera, Khan Academy, Lektorium, EdX, Udemy) platformalari turlari va vazifalari;"
+          "tavsif": "- MOOC (massive open online courses – mashhur ochiq onlayn kurslar) haqida;\n- MOOC (Coursera, Khan Academy, Lektorium, EdX, Udemy) platformalari turlari va vazifalari;",
+          "kalit": [
+            "\\bmooc\\b",
+            "coursera",
+            "khan academy",
+            "\\bedx\\b",
+            "udemy",
+            "udacity",
+            "lektorium"
+          ]
         },
         {
           "kod": "12.5",
           "nom": "Web-Freelance",
-          "tavsif": "- Web-Freelance haqida tushuncha;\n- Freelance saytlari bilan tanishish;"
+          "tavsif": "- Web-Freelance haqida tushuncha;\n- Freelance saytlari bilan tanishish;",
+          "kalit": [
+            "freelance",
+            "frilans",
+            "upwork",
+            "fiverr",
+            "kwork"
+          ]
+        }
+      ]
+    },
+    {
+      "kod": "P",
+      "nom": "Pedagogika, metodika va kasbiy standart",
+      "tashqi": true,
+      "tavsif": "Spetsifikatsiyadan tashqari: attestatsiyada uchraydigan pedagogika va metodika savollari. Ilova bu mavzuni o'qitmaydi; savollar fan mavzulariga aralashmasligi uchun alohida toifa.",
+      "mavzular": [
+        {
+          "kod": "P.1",
+          "nom": "Pedagogika va metodika",
+          "tavsif": "o'qituvchi va o'quvchilar, dars turlari va usullari, ta'lim texnologiyalari, tarbiya turlari, sinf rahbari, ota-onalar bilan ishlash, baholash mezonlari, pedagogik vaziyat, kasbiy standart, mehnat vazifalari, pedagogning kasbiy rivojlanishi",
+          "kalit": [
+            "pedagog",
+            "o'qituvchi",
+            "sinf rahbar",
+            "tarbiya",
+            "\\bdars(?:da|ni|ning|lar)?\\b",
+            "ota-?ona",
+            "mehnat (?:vazifa|harakat)",
+            "kasbiy",
+            "ta'lim texnologiya",
+            "metodi?k",
+            "baholash"
+          ]
+        }
+      ]
+    },
+    {
+      "kod": "E",
+      "nom": "Eskirgan mavzular",
+      "tashqi": true,
+      "tavsif": "Spetsifikatsiya-2025 da yo'q, eski test bazalarida ko'p uchraydigan mavzular: Pascal, Turbo Pascal, Delphi, Basic, eski dastur versiyalari. Savollar o'qitilmaydi va AI savol tuzishda namuna bo'lmaydi.",
+      "mavzular": [
+        {
+          "kod": "E.1",
+          "nom": "Pascal, Delphi, Basic",
+          "tavsif": "Turbo Pascal va Pascal dasturlash tili, Delphi muhiti, forma va komponentlar (Memo, Button, Timer, Label), Basic tili, eski dasturlash muhitlari",
+          "kalit": [
+            "pascal",
+            "paskal",
+            "delphi",
+            "\\bbasic\\b",
+            "\\bbegin\\b",
+            "\\bwriteln?\\b",
+            "\\breadln?\\b",
+            "\\bmemo\\b",
+            "\\btimer\\b",
+            "\\btedit\\b",
+            "\\btbutton\\b"
+          ]
         }
       ]
     }
   ],
   "jami_savollar": 35,
   "manba": "Informatika va AT Spesifikatsiya-2025.pdf",
-  "versiya": "2025"
+  "versiya": "2025",
+  "_izoh_kichik": "2026-12-02 (13c): «kichik» — attestatsiya va EGE bazaviy topshiriq turlari bo'yicha bo'linish (docs/oge-ege-manba-tahlili.md, 4-bo'lim); «kalit» — mavzuga bog'lashdagi kalit so'zlar (uz.fold matniga regex). «P» (pedagogika) va «E» (eskirgan: Pascal, Delphi) — spetsifikatsiyadan tashqari (tashqi) toifalar."
 }

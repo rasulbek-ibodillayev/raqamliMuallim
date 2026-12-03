@@ -244,6 +244,18 @@ def test_player_has_navigator_dont_know_and_pause(app, newbie):
     assert "unanswered" not in html.split("rmTestPlayer")[1][:200]
 
 
+def test_player_has_calculator_under_navigator(app, newbie):
+    """Kalkulyator savollar paneli ostida; forma maydoni yo'q (javob sifatida saqlanmaydi), tugmalar formani yubormaydi."""
+    url, _u, _id = _diag(app, newbie)
+    html = newbie.get(url).text
+    side = html.split('class="q-side')[1]
+    assert side.index('class="q-nav') < side.index('x-data="rmCalc()"')
+    calc = side.split('x-data="rmCalc()"')[1].split("</section>")[0]
+    assert "<input" not in calc and "name=" not in calc
+    assert calc.count("<button") == calc.count('type="button"') >= 21
+    assert "Kalkulyator" in calc and "x<sup>y</sup>" in calc
+
+
 def test_dont_know_is_saved_and_scores_zero(app, newbie):
     _url, u, aid = _diag(app, newbie)
     r = newbie.post(f"/api/urinish/{u}/javoblar", json={"kind": "diagnostic", "answers": [{"pos": 0, "v": 1, "dk": True, "at": 5}]})

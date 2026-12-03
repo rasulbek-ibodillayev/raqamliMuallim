@@ -3,11 +3,11 @@
 - Savollar banki (bosh sahifa): bazadagi savollar, filtrlar, sahifalash; «Tekshiruv navbati» va «Savol qo'shish».
 - Tekshiruv navbati: AI tuzgan (source=ai, status=review) savollar. Ekspert tahrirlab tasdiqlaydi yoki rad etadi.
 - Savol muharriri: yangi savol yoki mavjudini tahrirlash (?id=), har tahrir yangi versiya.
-- Mavzular va darslar: mavzu, dars, kichik mavzu, bloklar va shablonlar (services/content_editor.py).
+- Mavzular va darslar: bo'lim, mavzu, dars, bloklar va shablonlar; AI qoralamalari (services/ai_drafts.py) (services/content_editor.py).
 - E'tirozlar: savol bo'yicha ko'rib chiqish, natijalarni qayta hisoblash (services/objection_review.py, recalc.py).
 
 Huquqlar (services/experts.py): har amal uchun perms (_NEED), mavzular bo'yicha areas. Ko'rish — hammaga, o'z mavzularida.
-Ekspert panelidagi atamalar: «Mavzu» = sections, «Dars» = topics, «Kichik mavzu» = subtopics.
+Ekspert panelidagi atamalar (darslar katalogi, 13e): «Bo'lim» = sections, «Mavzu» = topics, «Dars» = subtopics.
 """
 from flask import Blueprint, Response, abort, jsonify, redirect, render_template, request, url_for
 from flask_babel import gettext as _
@@ -18,6 +18,7 @@ from .. import mock as m
 from ..extensions import db
 from . import account
 from ..forms import field, required, respond, validate
+from ..services import ai_drafts
 from ..services import content_editor as ce
 from ..services import experts
 from ..services import media
@@ -38,7 +39,7 @@ account.register(bp, "expert")
 # Amal → kerakli huquq. Bu yerda yo'q sahifalar (savollar banki, profil) hamma ekspertga ochiq
 _NEED = {"queue": "review", "queue_decide": "review", "editor": "questions", "editor_save": "questions",
          "editor_preview": "questions", "excel_sample": "questions", "excel_import": "questions", "question_delete": "questions", "topics": "topics",
-         "topics_api": "topics", "lesson_get": "topics", "lesson_save": "topics", "lesson_image": "topics",
+         "topics_api": "topics", "lesson_get": "topics", "lesson_ai": "topics", "queue_ai_import": "review", "lesson_save": "topics", "lesson_image": "topics",
          "objections": "objections", "objection_decide": "objections", "objection_pause": "objections"}
 
 
@@ -118,6 +119,17 @@ def queue():
                            lessons=_lessons(ctx["content"], f.mavzu), **ctx)
 
 
+@bp.post("/navbat/ai-yuklash")
+def queue_ai_import():
+    """AI xizmatidagi yangi savollar navbatga (ikkinchi model hukmi bilan); «tekshirilmadi»lar hukmi yangilanadi."""
+    try:
+        r = ai_drafts.import_questions(current_user.id)
+    except ai_drafts.Unavailable:
+        return respond(redirect_to=url_for("expert.queue"), message=_("AI xizmati ishlamayapti — keyinroq urinib ko‘ring"))
+    return respond(redirect_to=url_for("expert.queue"),
+                   message=_("Yangi AI savollari: %(n)s ta, hukmi yangilangani: %(u)s ta", n=r["added"], u=r["updated"]))
+
+
 @bp.post("/navbat/<int:qid>")
 def queue_decide(qid):
     """Tasdiqlash (tahrirlangan holda) — savol bankka qo'shiladi; rad etish — o'chiriladi (berilgan bo'lsa arxivlanadi)."""
@@ -132,6 +144,7 @@ def queue_decide(qid):
     opts = [o.strip() for o in request.form.getlist("opt")]
     right = sorted({int(r) for r in request.form.getlist("right") if r.isdigit()})
     data, answer = dict(q.data or {}), dict(q.answer or {})
+    data.pop(ai_drafts.CHECK_KEY, None)                 # ikkinchi model tekshiruvi faqat navbat uchun
     errors = {}
     if q.type in ("single", "multiple") and opts:
         keep = [i for i, o in enumerate(opts) if o]
@@ -270,9 +283,9 @@ def _payload() -> tuple[dict | None, dict]:
     lessons = _lessons(tree, field("topic")) or []
     subs = next((l["subtopics"] for l in lessons if str(l["id"]) == field("lesson")), [])
     errors = validate({
-        "topic": (field("topic"), lambda v: None if lessons else _("Mavzuni tanlang")),
-        "lesson": (field("lesson"), lambda v: None if subs else _("Darsni tanlang")),
-        "subtopic": (field("subtopic"), lambda v: None if any(str(s["id"]) == v for s in subs) else _("Kichik mavzuni tanlang")),
+        "topic": (field("topic"), lambda v: None if lessons else _("Bo‘limni tanlang")),
+        "lesson": (field("lesson"), lambda v: None if subs else _("Mavzuni tanlang")),
+        "subtopic": (field("subtopic"), lambda v: None if any(str(s["id"]) == v for s in subs) else _("Darsni tanlang")),
         "level": (level, lambda v: None if v in qb.LEVEL_TO_DIFF else _("Qiyinlik darajasini tanlang")),
         "kind": (kind, lambda v: None if v in qb.KIND_TO_TYPE else _("Savol turini tanlang")),
         "format": (fmt, lambda v: None if v in m.Q_FORMATS else _("Savol formatini tanlang")),
@@ -440,15 +453,18 @@ def topics():
     cfg = {"tree": ce.tree(experts.my_areas()), "kinds": [(k, ic, str(label)) for k, ic, label in _BLOCKS],
            "templates": [(t.name, t.title) for t in TEMPLATES.values()],
            "urls": {"api": url_for("expert.topics_api"), "lesson": url_for("expert.lesson_get", tid=0),
+                    "ai": url_for("expert.lesson_ai", tid=0), "queue": url_for("expert.queue"),
                     "image": url_for("expert.lesson_image"), "static": url_for("static", filename="")},
-           "t": {"savedTopic": _("Mavzu saqlandi"), "savedLesson": _("Dars qo‘shildi"), "deleted": _("O‘chirildi"),
-                 "saved": _("Dars saqlandi"), "unsaved": _("Saqlanmagan o‘zgarishlar yo‘qoladi. Davom etasizmi?"),
-                 "hasQuestions": _("Bu kichik mavzuning savollari bor, o‘chirib bo‘lmaydi"),
-                 "confirmSub": _("Kichik mavzu bloklari bilan o‘chirilsinmi?"),
+           "t": {"savedTopic": _("Bo‘lim saqlandi"), "savedLesson": _("Mavzu qo‘shildi"), "deleted": _("O‘chirildi"),
+                 "saved": _("Mavzu saqlandi"), "unsaved": _("Saqlanmagan o‘zgarishlar yo‘qoladi. Davom etasizmi?"),
+                 "hasQuestions": _("Bu darsning savollari bor, o‘chirib bo‘lmaydi"),
+                 "confirmSub": _("Dars bloklari bilan o‘chirilsinmi?"),
                  "tmSilent": _("ovozsiz"), "tmSay": _("Izoh"), "tmStage": _("Chizma bosqichi"),
                  "tmExtra": _("{n} ta izoh hech qaysi bo‘lakka to‘g‘ri kelmaydi (matn qisqargan) — tekshirib, o‘chiring"),
                  "tmNoVoice": _("Bu brauzerda o‘zbekcha ovoz yo‘q. Microsoft Edge’da tinglab ko‘ring"),
-                 "quizRight": _("To‘g‘ri javob"), "quizOption": _("Variant")}}
+                 "quizRight": _("To‘g‘ri javob"), "quizOption": _("Variant"),
+                 "aiReplace": _("Darsdagi bloklar AI qoralamasi bilan almashtirilsinmi? Saqlamaguningizcha hech narsa yozilmaydi"),
+                 "aiPlaced": _("Qoralama qo‘yildi: tekshirib, tahrirlang va saqlang"), "konspekt": _("Mavzu konspekti")}}
     return render_template("expert/topics.html", panel="expert", cfg=cfg)
 
 
@@ -509,7 +525,19 @@ def topics_api():
 def lesson_get(tid):
     experts.require_section(_section_of_topic(tid))
     data = ce.lesson(tid)
-    return jsonify(ok=True, lesson=data) if data else (jsonify(ok=False, error=_("Dars topilmadi")), 404)
+    return jsonify(ok=True, lesson=data) if data else (jsonify(ok=False, error=_("Mavzu topilmadi")), 404)
+
+
+@bp.get("/mavzular/dars/<int:tid>/ai")
+def lesson_ai(tid):
+    """AI qoralamalari: darslar, mavzu konspekti, AI savollari soni (AI xizmatidan, services/ai_drafts.py)."""
+    experts.require_section(_section_of_topic(tid))
+    try:
+        return jsonify(ok=True, **ai_drafts.for_topic(tid))
+    except LookupError:
+        return jsonify(ok=False, error=_("Bu mavzu katalogdan emas: AI qoralamasi yo‘q")), 404
+    except ai_drafts.Unavailable:
+        return jsonify(ok=False, error=_("AI xizmati ishlamayapti — qoralamalarni keyinroq ko‘ring")), 503
 
 
 @bp.post("/mavzular/dars/<int:tid>")

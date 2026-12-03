@@ -30,6 +30,8 @@ def _base(config: dict | None) -> Flask:
     # AI xizmati (ai_service/, services/ai_tutor.py); bo'sh bo'lsa — ulanmagan
     for k in ("AI_SERVICE_URL", "AI_SERVICE_KEY"):
         app.config[k] = os.environ.get(k)
+    # AI tutor oqimi: serverda nginx shu yo'lni AI xizmatining /v1/oqim/ iga uzatadi (16-bosqich)
+    app.config["AI_STREAM_PREFIX"] = os.environ.get("AI_STREAM_PREFIX") or "/app/tutor/oqim/"
     # Server ovozi (services/tts.py, Azure uz-UZ); kalit yoki hudud bo'sh bo'lsa — ulanmagan
     for k in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "TTS_VOICE"):
         app.config[k] = os.environ.get(k)

@@ -47,6 +47,7 @@ def test_javob_va_tokenlar(sent):
 
 @pytest.mark.parametrize("error, kind, retry", [
     (_http_error(429, headers={"Retry-After": "7"}), "rate", 7.0),
+    (_http_error(429, b'{"error": "Request too large for model"}'), "bad", None),
     (_http_error(401), "auth", None), (_http_error(403), "auth", None),
     (_http_error(503), "transient", None), (_http_error(400), "bad", None),
     (urllib.error.URLError("dns"), "transient", None), (TimeoutError(), "transient", None),
@@ -105,3 +106,29 @@ def test_qoshimcha_parametr_va_rad_etish_sababi(sent):
         client.chat("https://x", "K", "m", [], extra={"reasoning": {"enabled": False}})
     assert box["body"]["reasoning"] == {"enabled": False}
     assert e.value.kind == "invalid" and "RECITATION" in str(e.value)
+
+
+def _sse(*pieces):
+    lines = [b"data: " + json.dumps({"choices": [{"delta": {"content": p}}]}).encode() + b"\n" for p in pieces]
+    return _Resp(b"".join(lines) + b"data: [DONE]\n")
+
+
+def test_oqim_va_fikrlash_qismi(monkeypatch):
+    sent = {}
+
+    def urlopen(req, timeout):
+        sent["body"] = json.loads(req.data)
+        return _sse("<tho", "ught>reja: avval", " hisobla</thou", "ght>\n1 bayt", " = ", 8, " bit")   # 8 — JSON son
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    parts = list(client.chat_stream("https://x", "K", "m", [{"role": "user", "content": "hi"}]))
+    assert "".join(parts) == "1 bayt = 8 bit" and sent["body"]["stream"] is True
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout: _sse("<think>faqat fikr"))
+    with pytest.raises(client.ProviderError) as e:                  # ko'rinadigan matn yo'q
+        list(client.chat_stream("https://x", "K", "m", []))
+    assert e.value.kind == "invalid"
+
+
+def test_oqimsiz_javobda_fikrlash_olib_tashlanadi(sent):
+    sent({"choices": [{"message": {"content": "<thought>x</thought>\nJavob"}}]})
+    assert client.chat("https://x", "K", "m", []).text == "Javob"
+    assert client.strip_thoughts("Salom <tho", partial=True) == "Salom "

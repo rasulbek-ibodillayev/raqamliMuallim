@@ -106,6 +106,7 @@
   {% endfor %}
   </div>
 
+  <div class="q-side stack">
   {# Savollar paneli: istalgan savolga qaytib, test yakunlanguncha javobni o'zgartirish mumkin #}
   <aside class="q-nav card card-pad stack stack-sm" aria-label="{{ _('Savollar') }}">
     <div class="row between"><span class="small strong">{{ _("Savollar") }}</span><span class="xs muted num"><span x-text="{{ qs|length }} - missing">0</span> / {{ qs|length }}</span></div>
@@ -116,6 +117,41 @@
     </div>
     <div class="q-legend xs muted"><span><i class="answered"></i>{{ _("Javob berilgan") }}</span><span><i class="dk"></i>{{ _("Bilmayman") }}</span><span><i></i>{{ _("Belgilanmagan") }}</span></div>
   </aside>
+
+  {# Sodda kalkulyator: testdan chiqmasdan hisoblash. Forma maydoni emas (javob sifatida saqlanmaydi), ifoda eval'siz
+     hisoblanadi (static/js/test.js: rmCalc). Klaviatura: raqamlar, + - * / ^ ( ), Enter, Backspace, Esc #}
+  <section class="calc card card-pad stack stack-sm" x-data="rmCalc()" aria-label="{{ _('Kalkulyator') }}"
+           tabindex="0" @keydown="key($event)">
+    <button type="button" class="row between calc-head" @click="toggle()" :aria-expanded="open.toString()">
+      <span class="small strong">{{ _("Kalkulyator") }}</span>{{ icon("chevron-down", "ico-sm calc-chev") }}</button>
+    <div class="stack stack-sm" x-show="open" x-cloak>
+      <div class="calc-screen num" aria-live="polite">
+        <div class="calc-expr xs muted" x-text="expr || ' '"></div>
+        <div class="calc-out" :class="err && 'calc-err'" x-text="err ? {{ _('Xato')|tojson|forceescape }} : out"></div>
+      </div>
+      <div class="calc-keys">
+        <button type="button" class="calc-fn" @click="clear()" aria-label="{{ _('Tozalash') }}">C</button>
+        <button type="button" class="calc-fn" @click="put('(')">(</button>
+        <button type="button" class="calc-fn" @click="put(')')">)</button>
+        <button type="button" class="calc-op" @click="put('/')" aria-label="{{ _('Bo‘lish') }}">÷</button>
+        <button type="button" @click="put('7')">7</button><button type="button" @click="put('8')">8</button>
+        <button type="button" @click="put('9')">9</button>
+        <button type="button" class="calc-op" @click="put('*')" aria-label="{{ _('Ko‘paytirish') }}">×</button>
+        <button type="button" @click="put('4')">4</button><button type="button" @click="put('5')">5</button>
+        <button type="button" @click="put('6')">6</button>
+        <button type="button" class="calc-op" @click="put('-')" aria-label="{{ _('Ayirish') }}">−</button>
+        <button type="button" @click="put('1')">1</button><button type="button" @click="put('2')">2</button>
+        <button type="button" @click="put('3')">3</button>
+        <button type="button" class="calc-op" @click="put('+')" aria-label="{{ _('Qo‘shish') }}">+</button>
+        <button type="button" class="calc-fn" @click="put('^')" aria-label="{{ _('Daraja') }}">x<sup>y</sup></button>
+        <button type="button" @click="put('0')">0</button>
+        <button type="button" @click="put('.')">.</button>
+        <button type="button" class="calc-fn" @click="back()" aria-label="{{ _('Oxirgi belgini o‘chirish') }}">⌫</button>
+        <button type="button" class="calc-eq" @click="equals()">=</button>
+      </div>
+    </div>
+  </section>
+  </div>
   </div>
 </form>
 {% endblock %}

@@ -18,11 +18,16 @@ def _priorities() -> dict[str, int]:
     return {k: int(v.get("ustuvorlik", 0)) for k, v in raw.items() if not k.startswith("_")}
 
 
-def search(conn, cfg: Config, query: str, *, limit: int = 8, topic: str | None = None, use_embedding: bool = True) -> dict:
+def search(conn, cfg: Config, query: str, *, limit: int = 8, topic: str | None = None, use_embedding: bool = True,
+           folders: list[str] | None = None) -> dict:
+    """folders — faqat shu papkalar (masalan bilim manbalari: savol bazasidagi javob kaliti RAG'ga sizmasin)."""
     norm = uz.fold(query)
     vector = embed.embed_texts(conn, cfg, [uz.clean(query)[0]]) if use_embedding else None
     topic_sql = "AND (c.topic_code = %(topic)s OR c.topic_code LIKE %(topic)s || '.%%')" if topic else ""
-    params = {"norm": norm, "topic": topic, "n": CANDIDATES, "vec": embed.vector_literal(vector[0]) if vector else None}
+    if folders:
+        topic_sql += " AND src.folder = ANY(%(folders)s)"
+    params = {"norm": norm, "topic": topic, "folders": folders, "n": CANDIDATES,
+              "vec": embed.vector_literal(vector[0]) if vector else None}
     with conn.transaction():
         conn.execute("SELECT set_config('pg_trgm.word_similarity_threshold', %s, true)", (str(TRGM_THRESHOLD),))
         text_hits = conn.execute(

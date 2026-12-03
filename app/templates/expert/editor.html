@@ -65,16 +65,16 @@
       {# ---- 1. Joylashuv va parametrlar ---- #}
       <div class="card card-pad stack">
         <div class="grid-2">
-          <div class="field"><label class="label" for="e-topic">{{ _("Mavzu") }}</label>
+          <div class="field"><label class="label" for="e-topic">{{ _("Bo‘lim") }}</label>
             <select class="select" id="e-topic" name="topic" x-model="topic" @change="lesson = ''; subtopic = ''; clear('topic')" aria-describedby="topic-err">
               <option value="">{{ _("Tanlang") }}</option>{% for t in content %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select>
             {{ field_error("topic", errors) }}</div>
-          <div class="field"><label class="label" for="e-lesson">{{ _("Dars") }}</label>
+          <div class="field"><label class="label" for="e-lesson">{{ _("Mavzu") }}</label>
             <select class="select" id="e-lesson" name="lesson" x-model="lesson" :disabled="!topic" @change="subtopic = ''; clear('lesson')" aria-describedby="lesson-err">
               <option value="">{{ _("Tanlang") }}</option><template x-for="l in lessons()" :key="l.id"><option :value="String(l.id)" x-text="l.name" :selected="String(l.id) === lesson"></option></template></select>
             {{ field_error("lesson", errors) }}</div>
         </div>
-        <div class="field"><label class="label" for="e-subtopic">{{ _("Kichik mavzu") }}</label>
+        <div class="field"><label class="label" for="e-subtopic">{{ _("Dars") }}</label>
           <select class="select" id="e-subtopic" name="subtopic" x-model="subtopic" :disabled="!lesson" @change="clear('subtopic')" aria-describedby="subtopic-err">
             <option value="">{{ _("Tanlang") }}</option><template x-for="s in subtopics()" :key="s.id"><option :value="String(s.id)" x-text="s.name" :selected="String(s.id) === subtopic"></option></template></select>
           {{ field_error("subtopic", errors) }}</div>

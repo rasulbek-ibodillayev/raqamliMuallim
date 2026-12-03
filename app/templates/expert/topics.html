@@ -4,19 +4,19 @@
 {% block page_js %}<script defer src="{{ url_for('static', filename='js/tm-script.js') }}"></script><script defer src="{{ url_for('static', filename='js/content-editor.js') }}"></script>{% endblock %}
 {% block content %}
 {#
-  Mavzu (sections) → dars (topics) → kichik mavzu (subtopics) → bloklar. Servis: services/content_editor.py.
-  Dars butunlay saqlanadi; boshqa ekspert orada saqlagan bo'lsa, xabar chiqadi va hech narsa bosilib ketmaydi.
+  Bo'lim (sections) → mavzu (topics) → dars (subtopics) → bloklar. Servis: services/content_editor.py.
+  Mavzu butunlay saqlanadi; boshqa ekspert orada saqlagan bo'lsa, xabar chiqadi va hech narsa bosilib ketmaydi.
 #}
 <script nonce="{{ csp_nonce }}">window.RM_EDITOR = {{ cfg|tojson }};</script>
 <div x-data="rmContentEditor(window.RM_EDITOR)">
-  {% call page_head(_("Mavzular va darslar"), _("Avval mavzu yarating, so‘ng uning ichida darslar qo‘shing")) %}
-  <button class="btn btn-primary btn-sm" type="button" @click="open('topic-new')" :aria-expanded="mode === 'topic-new'">{{ icon("plus", "ico-sm") }}{{ _("Mavzu yaratish") }}</button>
+  {% call page_head(_("Mavzular va darslar"), _("Avval bo‘lim yarating, so‘ng uning ichida mavzular va darslar qo‘shing")) %}
+  <button class="btn btn-primary btn-sm" type="button" @click="open('topic-new')" :aria-expanded="mode === 'topic-new'">{{ icon("plus", "ico-sm") }}{{ _("Bo‘lim yaratish") }}</button>
   {% endcall %}
 
   {# ---- Yangi mavzu kartasi ---- #}
   <form class="card card-pad stack stack-sm inline-card mb-16" x-show="mode === 'topic-new'" x-cloak x-transition @submit.prevent="saveTopic()">
-    <label class="label" for="new-topic">{{ _("Yangi mavzu nomi") }}</label>
-    <input class="input" id="new-topic" x-ref="newTopic" x-model="value" maxlength="120" placeholder="{{ _('Masalan: Python: sikllar') }}"
+    <label class="label" for="new-topic">{{ _("Yangi bo‘lim nomi") }}</label>
+    <input class="input" id="new-topic" x-ref="newTopic" x-model="value" maxlength="120" placeholder="{{ _('Masalan: Dasturlash asoslari') }}"
            :aria-invalid="!!err" aria-describedby="new-topic-err" @input="err = ''" @keydown.escape="close()">
     <p class="field-error" id="new-topic-err" x-show="err" x-text="err" role="alert"></p>
     <div class="row justify-end"><button class="btn btn-ghost" type="button" @click="close()">{{ _("Bekor qilish") }}</button>
@@ -26,16 +26,16 @@
   <div class="split">
     {# ---- Mavzular ---- #}
     <aside class="card u-p-12 stack stack-sm">
-      <div class="input-group"><span class="addon-plain addon">{{ icon("search", "ico-sm") }}</span><input class="input u-minh-40" x-model="q" placeholder="{{ _('Mavzu yoki dars qidirish') }}" aria-label="{{ _('Qidirish') }}"></div>
+      <div class="input-group"><span class="addon-plain addon">{{ icon("search", "ico-sm") }}</span><input class="input u-minh-40" x-model="q" placeholder="{{ _('Bo‘lim yoki mavzu qidirish') }}" aria-label="{{ _('Qidirish') }}"></div>
       <template x-for="t in filtered()" :key="t.id">
         <div class="tree-topic" :class="t.id === sel && 'active'">
           <button class="tree-item u-w-100p u-b-0 u-bg-none u-cur-pointer u-ta-left" type="button" @click="pick(t.id)" :aria-current="t.id === sel">
-            {{ icon("book", "ico-sm faint") }}<span class="grow strong" x-text="t.name"></span><span class="xs muted num" x-text="t.lessons.length + ' {{ _('dars') }}'"></span>
+            {{ icon("book", "ico-sm faint") }}<span class="grow strong" x-text="t.name"></span><span class="xs muted num" x-text="t.lessons.length + ' {{ _('mavzu') }}'"></span>
           </button>
         </div>
       </template>
-      <p class="xs muted center" x-show="!topics.length">{{ _("Hali mavzu yo‘q") }}</p>
-      <button class="btn btn-ghost btn-sm btn-block" type="button" @click="open('topic-new')">{{ icon("plus", "ico-sm") }}{{ _("Mavzu qo‘shish") }}</button>
+      <p class="xs muted center" x-show="!topics.length">{{ _("Hali bo‘lim yo‘q") }}</p>
+      <button class="btn btn-ghost btn-sm btn-block" type="button" @click="open('topic-new')">{{ icon("plus", "ico-sm") }}{{ _("Bo‘lim qo‘shish") }}</button>
     </aside>
 
     <section class="stack" x-show="topic()">
@@ -50,18 +50,18 @@
           </div>
         </div>
         <form class="stack stack-sm" x-show="mode === 'topic-edit'" x-cloak @submit.prevent="saveTopic()">
-          <label class="label" for="edit-topic">{{ _("Mavzu nomi") }}</label>
+          <label class="label" for="edit-topic">{{ _("Bo‘lim nomi") }}</label>
           <input class="input" id="edit-topic" x-ref="editTopic" x-model="value" maxlength="120" :aria-invalid="!!err" @input="err = ''" @keydown.escape="close()">
           <p class="field-error" x-show="err" x-text="err" role="alert"></p>
           <div class="row justify-end"><button class="btn btn-ghost" type="button" @click="close()">{{ _("Bekor qilish") }}</button>
             <button class="btn btn-primary" type="submit" :disabled="busy">{{ _("Saqlash") }}</button></div>
         </form>
         <div class="alert alert-red" x-show="mode === 'topic-delete'" x-cloak role="alertdialog">
-          {{ icon("alert") }}<span class="grow"><span x-text="err || {{ _('Mavzu va uning barcha darslari o‘chirilsinmi?')|tojson|forceescape }}"></span></span>
+          {{ icon("alert") }}<span class="grow"><span x-text="err || {{ _('Bo‘lim va uning barcha mavzulari o‘chirilsinmi?')|tojson|forceescape }}"></span></span>
           <button class="btn btn-ghost btn-sm" type="button" @click="close()">{{ _("Bekor qilish") }}</button>
           <button class="btn btn-danger btn-sm" type="button" x-show="!err" :disabled="busy" @click="deleteTopic()">{{ _("O‘chirish") }}</button>
         </div>
-        <p class="small muted"><span x-text="topic() && topic().lessons.length"></span> {{ _("ta dars · savollar bankiga avtomatik qo‘shilgan") }}</p>
+        <p class="small muted"><span x-text="topic() && topic().lessons.length"></span> {{ _("ta mavzu · savollar bankiga avtomatik qo‘shilgan") }}</p>
       </div>
 
       {# ---- Darslar ro'yxati ---- #}
@@ -71,25 +71,25 @@
             <div class="list-item">
               <span class="list-ico strong" x-text="i + 1"></span>
               <button class="grow u-b-0 u-bg-none u-ta-left u-cur-pointer u-p-0" type="button" @click="openLesson(l.id)">
-                <div x-text="l.name"></div><div class="sub"><span x-text="l.subs + ' {{ _('kichik mavzu') }} · ' + l.blocks + ' {{ _('blok') }} · ' + l.questions + ' {{ _('savol') }}'"></span><span class="t-yellow" x-show="!l.published"> · {{ _("nashr qilinmagan") }}</span></div>
+                <div x-text="l.name"></div><div class="sub"><span x-text="l.subs + ' {{ _('dars') }} · ' + l.blocks + ' {{ _('blok') }} · ' + l.questions + ' {{ _('savol') }}'"></span><span class="t-yellow" x-show="!l.published"> · {{ _("nashr qilinmagan") }}</span></div>
               </button>
               <button class="icon-btn" type="button" :disabled="i === 0" @click="move('topic', l.id, -1)" aria-label="{{ _('Yuqoriga') }}">{{ icon("arrow-up", "ico-sm") }}</button>
               <button class="icon-btn" type="button" @click="openLesson(l.id)" aria-label="{{ _('Tahrirlash') }}">{{ icon("edit", "ico-sm") }}</button>
               <button class="icon-btn" type="button" @click="open('lesson-delete', l.id)" aria-label="{{ _('O‘chirish') }}">{{ icon("trash", "ico-sm") }}</button>
             </div>
             <div class="list-item alert-inline" x-show="mode === 'lesson-delete' && target === l.id" x-cloak role="alertdialog">
-              <span class="grow small t-red"><span x-show="!err">{{ _("«") }}<span x-text="l.name"></span>{{ _("» darsi o‘chirilsinmi?") }}</span><span x-text="err"></span></span>
+              <span class="grow small t-red"><span x-show="!err">{{ _("«") }}<span x-text="l.name"></span>{{ _("» mavzusi o‘chirilsinmi?") }}</span><span x-text="err"></span></span>
               <button class="btn btn-ghost btn-sm" type="button" @click="close()">{{ _("Bekor qilish") }}</button>
               <button class="btn btn-danger btn-sm" type="button" x-show="!err" :disabled="busy" @click="deleteLesson(l)">{{ _("O‘chirish") }}</button>
             </div>
           </div>
         </template>
         <div class="list-item stack stack-sm u-ai-stretch">
-          <button class="btn btn-outline btn-sm u-as-flex-start" type="button" @click="open('lesson-new')" :aria-expanded="mode === 'lesson-new'">{{ icon("plus", "ico-sm") }}{{ _("Dars qo‘shish") }}</button>
+          <button class="btn btn-outline btn-sm u-as-flex-start" type="button" @click="open('lesson-new')" :aria-expanded="mode === 'lesson-new'">{{ icon("plus", "ico-sm") }}{{ _("Mavzu qo‘shish") }}</button>
           <form class="card card-pad stack stack-sm inline-card" x-show="mode === 'lesson-new'" x-cloak x-transition @submit.prevent="addLesson()">
-            <div class="row row-sm small"><span class="pk pk-topic">{{ icon("book", "ico-sm") }}{{ _("Mavzu") }}</span><b x-text="topic() && topic().name"></b></div>
-            <label class="label" for="new-lesson">{{ _("Yangi dars nomi") }}</label>
-            <input class="input" id="new-lesson" x-ref="newLesson" x-model="value" maxlength="120" placeholder="{{ _('Masalan: for sikli') }}"
+            <div class="row row-sm small"><span class="pk pk-topic">{{ icon("book", "ico-sm") }}{{ _("Bo‘lim") }}</span><b x-text="topic() && topic().name"></b></div>
+            <label class="label" for="new-lesson">{{ _("Yangi mavzu nomi") }}</label>
+            <input class="input" id="new-lesson" x-ref="newLesson" x-model="value" maxlength="120" placeholder="{{ _('Masalan: Python: sikllar') }}"
                    :aria-invalid="!!err" @input="err = ''" @keydown.escape="close()">
             <p class="field-error" x-show="err" x-text="err" role="alert"></p>
             <div class="row justify-end"><button class="btn btn-ghost" type="button" @click="close()">{{ _("Bekor qilish") }}</button>
@@ -101,8 +101,8 @@
       {# ---- Dars muharriri ---- #}
       <template x-if="lesson"><div class="stack">
         <div class="card card-pad stack stack-sm">
-          <button class="self-start btn btn-ghost btn-sm u-pl-0" type="button" @click="closeLesson()">{{ icon("arrow-left", "ico-sm") }}{{ _("Darslar ro‘yxati") }}</button>
-          <label class="label" for="l-name">{{ _("Dars nomi") }}</label>
+          <button class="self-start btn btn-ghost btn-sm u-pl-0" type="button" @click="closeLesson()">{{ icon("arrow-left", "ico-sm") }}{{ _("Mavzular ro‘yxati") }}</button>
+          <label class="label" for="l-name">{{ _("Mavzu nomi") }}</label>
           <input class="input" id="l-name" x-model="lesson.name" maxlength="120">
           <div class="row wrap">
             <label class="small row row-sm">{{ _("Taxminiy vaqt (daqiqa)") }} <input class="input-num input num" type="number" min="1" max="600" x-model.number="lesson.minutes"></label>
@@ -110,15 +110,49 @@
           </div>
         </div>
 
+        {# ---- AI qoralamalari (AI xizmatidan; saqlanmaguncha saytga hech narsa yozilmaydi) ---- #}
+        <div class="card card-pad stack stack-sm" x-show="ai" x-cloak>
+          <div class="row row-sm"><span class="ai-mark u-w-20 u-h-20 u-r-6"><svg class="ico u-w-12 u-h-12"><use href="#i-sparkle"/></svg></span>
+            <span class="strong grow">{{ _("AI qoralamalari") }}</span></div>
+          <p class="small muted" x-show="ai && ai.loading">{{ _("Yuklanmoqda…") }}</p>
+          <p class="small t-red" x-show="ai && ai.err" x-text="ai && ai.err"></p>
+          <template x-if="ai && !ai.loading && !ai.err"><div class="stack stack-sm">
+            <p class="small"><span>{{ _("Dars qoralamalari:") }}</span> <b class="num" x-text="draftCount()"></b>
+              <span class="muted" x-show="ai.missing > 0">· {{ _("hali yozilmagan:") }} <span class="num" x-text="ai.missing"></span></span></p>
+            <p class="small">{{ _("AI test savollari:") }}
+              <span class="badge badge-red" x-show="ai.questions.muammoli"><span>{{ _("muammoli") }}</span> <b class="num" x-text="ai.questions.muammoli"></b></span>
+              <span class="badge badge-gray" x-show="ai.questions.tekshirilmadi"><span>{{ _("tekshirilmagan") }}</span> <b class="num" x-text="ai.questions.tekshirilmadi"></b></span>
+              <span class="badge badge-green" x-show="ai.questions.tayyor"><span>{{ _("tayyor") }}</span> <b class="num" x-text="ai.questions.tayyor"></b></span>
+              <a class="link" :href="queueUrl">{{ _("Tekshiruv navbati") }}</a></p>
+            <div class="row wrap row-sm" x-show="ai.konspekt">
+              <span class="small grow">{{ _("Mavzu konspekti:") }} <b x-text="ai.konspekt && ai.konspekt.title"></b>
+                <span class="muted" x-show="hasKonspekt()">· {{ _("darslar oxirida qo‘shilgan") }}</span></span>
+              <button class="btn btn-outline btn-sm" type="button" x-show="!hasKonspekt()" @click="addKonspekt()">{{ icon("plus", "ico-sm") }}{{ _("Konspektni qo‘shish") }}</button>
+            </div>
+            <p class="xs muted">{{ _("Qoralama darsga qo‘yilgach tekshiring va tahrirlang. «Saqlash» bosilgach saytga yoziladi, mavzu nashr qilingach o‘qituvchilarga ko‘rinadi.") }}</p>
+          </div></template>
+        </div>
+
         <template x-for="(s, si) in lesson.subs" :key="s.key">
           <div class="card card-pad stack stack-sm">
             <div class="row row-sm">
               <button class="icon-btn" type="button" @click="s.open = !s.open" :aria-expanded="s.open" aria-label="{{ _('Ochish yoki yopish') }}">{{ icon("chevron-down", "ico-sm") }}</button>
-              <div class="grow"><div class="xs muted"><span x-text="si + 1"></span>-{{ _("kichik mavzu") }} · <span x-text="s.blocks.length + ' {{ _('blok') }} · ' + s.questions + ' {{ _('savol') }}'"></span></div>
-                <input class="input u-minh-40 strong" x-model="s.name" maxlength="120" placeholder="{{ _('Kichik mavzu nomi') }}" aria-label="{{ _('Kichik mavzu nomi') }}"></div>
+              <div class="grow"><div class="xs muted"><span x-text="si + 1"></span>-{{ _("dars") }} · <span x-text="s.blocks.length + ' {{ _('blok') }} · ' + s.questions + ' {{ _('savol') }}'"></span></div>
+                <input class="input u-minh-40 strong" x-model="s.name" maxlength="120" placeholder="{{ _('Dars nomi') }}" aria-label="{{ _('Dars nomi') }}"></div>
               <button class="icon-btn" type="button" @click="swap(lesson.subs, si, -1)" :disabled="si === 0" aria-label="{{ _('Yuqoriga') }}">{{ icon("arrow-up", "ico-sm") }}</button>
-              <button class="icon-btn" type="button" @click="removeSub(si)" :disabled="lesson.subs.length === 1" aria-label="{{ _('Kichik mavzuni o‘chirish') }}">{{ icon("trash", "ico-sm") }}</button>
+              <button class="icon-btn" type="button" @click="removeSub(si)" :disabled="lesson.subs.length === 1" aria-label="{{ _('Darsni o‘chirish') }}">{{ icon("trash", "ico-sm") }}</button>
             </div>
+            <template x-if="draft(s)"><div class="alert alert-col">
+              <div class="row wrap row-sm">
+                <span class="grow small"><b>{{ _("AI qoralamasi") }}</b> · <span x-text="draft(s).blocks.length + ' {{ _('blok') }}'"></span>
+                  · <span class="muted" x-text="draft(s).model + ', ' + draft(s).created"></span></span>
+                <button class="btn btn-outline btn-sm" type="button" @click="useDraft(s)">{{ icon("sparkle", "ico-sm") }}{{ _("Qoralamani qo‘yish") }}</button>
+              </div>
+              <p class="xs muted" x-show="draft(s).sources.length">{{ _("Manbalar:") }}
+                <span x-text="sourcesText(draft(s))"></span></p>
+              <template x-for="w in draft(s).warnings"><p class="xs t-yellow" x-text="w"></p></template>
+            </div></template>
+            <p class="xs muted" x-show="isKonspekt(s)">{{ _("Mavzu konspekti: darslar oxirida, testlarga kirmaydi.") }}</p>
             <div class="stack" x-show="s.open">
               <template x-for="(b, i) in s.blocks" :key="b.key">
                 <div class="p-14 card card-flat stack stack-sm">
@@ -135,7 +169,9 @@
                     <input class="input" x-model="b.data.lang" maxlength="30" placeholder="{{ _('Til: Python, JavaScript, HTML…') }}" aria-label="{{ _('Dasturlash tili') }}"></div></template>
                   <template x-if="b.kind === 'mermaid'"><div class="stack stack-sm">
                     <textarea class="textarea textarea-code" x-model="b.data.code" spellcheck="false" placeholder="flowchart TD; A --> B" aria-label="{{ _('Chizma') }}"></textarea>
-                    <input class="input" x-model="b.data.alt" maxlength="300" placeholder="{{ _('Chizma tavsifi (ko‘zi ojizlar uchun)') }}" aria-label="{{ _('Chizma tavsifi') }}"></div></template>
+                    <input class="input" x-model="b.data.alt" maxlength="300" placeholder="{{ _('Chizma tavsifi (ko‘zi ojizlar uchun)') }}" aria-label="{{ _('Chizma tavsifi') }}">
+                    <template x-if="svgUrl(b)"><img class="q-img-preview" :src="svgUrl(b)" :alt="b.data.alt"></template>
+                    <p class="xs muted" x-show="!svgUrl(b) && b.data.code">{{ _("Saqlanganda chizma qayta chiziladi (AI xizmati ishlamasa — saytda sxema matni ko‘rinadi).") }}</p></div></template>
                   <template x-if="b.kind === 'formula'"><textarea class="textarea textarea-code" x-model="b.data.tex" spellcheck="false" placeholder="N = 2^i" aria-label="{{ _('Formula') }}"></textarea></template>
                   <template x-if="b.kind === 'table'"><div class="stack stack-sm">
                     <textarea class="textarea textarea-code" x-model="b.data.body" placeholder="{{ _('Ustun 1 | Ustun 2 (har qator yangi satrda)') }}" aria-label="{{ _('Jadval') }}"></textarea>
@@ -216,7 +252,7 @@
           </div>
         </template>
 
-        <button class="btn btn-outline btn-sm self-start" type="button" @click="addSub()">{{ icon("plus", "ico-sm") }}{{ _("Kichik mavzu qo‘shish") }}</button>
+        <button class="btn btn-outline btn-sm self-start" type="button" @click="addSub()">{{ icon("plus", "ico-sm") }}{{ _("Dars qo‘shish") }}</button>
         <div class="alert alert-red" role="alert" x-show="lessonErr" x-cloak>{{ icon("alert") }}<span x-text="lessonErr"></span></div>
         <div class="row justify-end"><span class="small muted" x-show="dirty()">{{ _("Saqlanmagan o‘zgarishlar bor") }}</span>
           <button class="btn btn-primary" type="button" :disabled="busy" @click="save()">{{ _("Saqlash") }}</button></div>
@@ -225,8 +261,8 @@
 
     <section class="card empty" x-show="!topic()" x-cloak>
       <span class="empty-ico">{{ icon("book", "ico-lg") }}</span>
-      <h2>{{ _("Mavzu tanlang yoki yarating") }}</h2>
-      <button class="btn btn-primary mt-16" type="button" @click="open('topic-new')">{{ _("Mavzu yaratish") }}</button>
+      <h2>{{ _("Bo‘lim tanlang yoki yarating") }}</h2>
+      <button class="btn btn-primary mt-16" type="button" @click="open('topic-new')">{{ _("Bo‘lim yaratish") }}</button>
     </section>
   </div>
 </div>

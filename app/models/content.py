@@ -28,6 +28,7 @@ class Section(Timestamps, db.Model):
     course_id: Mapped[int] = mapped_column(PK, ForeignKey("courses.id", ondelete="CASCADE"), index=True)
     title: Mapped[str] = mapped_column(String(200))
     position: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    code: Mapped[str | None] = mapped_column(String(16), unique=True)   # spetsifikatsiya kodi (ai_service katalogi)
 
     course: Mapped[Course] = relationship(back_populates="sections")
     topics: Mapped[list["Topic"]] = relationship(back_populates="section", order_by="Topic.position")
@@ -42,6 +43,7 @@ class Topic(Timestamps, db.Model):
     position: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
     est_minutes: Mapped[int | None] = mapped_column(SmallInteger)         # rejadagi taxminiy vaqt
     is_published: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    code: Mapped[str | None] = mapped_column(String(16), unique=True)   # spetsifikatsiya kodi (ai_service katalogi)
 
     section: Mapped[Section] = relationship(back_populates="topics")
     subtopics: Mapped[list["Subtopic"]] = relationship(back_populates="topic", order_by="Subtopic.position")
@@ -64,6 +66,7 @@ class Subtopic(Timestamps, db.Model):
     weight: Mapped[int] = mapped_column(SmallInteger, default=1, server_default="1")  # testdagi savollar soni
     # Yangi savol qolmaganda ishlatiladigan shablonlar (services/question_templates.TEMPLATES kalitlari)
     generators: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
+    code: Mapped[str | None] = mapped_column(String(16), unique=True)   # spetsifikatsiya kodi (ai_service katalogi)
 
     topic: Mapped[Topic] = relationship(back_populates="subtopics")
 

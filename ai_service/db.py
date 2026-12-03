@@ -33,6 +33,7 @@ def cleanup(conn: psycopg.Connection, usage_days: int = 180) -> int:
     n = 0
     for sql in ("DELETE FROM ai_cache WHERE expires_at < now()",
                 "DELETE FROM provider_counters WHERE bucket < now() - interval '2 days'",
+                "DELETE FROM ai_streams WHERE expires_at < now() - interval '1 hour'",
                 f"DELETE FROM ai_usage WHERE created_at < now() - interval '{int(usage_days)} days'"):
         n += conn.execute(sql).rowcount
     return n

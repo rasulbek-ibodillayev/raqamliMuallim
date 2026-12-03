@@ -1,4 +1,4 @@
-"""«Mavzular va darslar» muharriri (ekspert): mavzu (sections) → dars (topics) → kichik mavzu (subtopics) → bloklar.
+"""«Mavzular va darslar» muharriri (ekspert): bo'lim (sections) → mavzu (topics) → dars (subtopics) → bloklar.
 
 - Dars butunlay saqlanadi (kichik mavzular, bloklar, shablonlar bitta so'rovda). Boshqa ekspert orada saqlagan bo'lsa (rev
   mos emas) — hech narsa yozilmaydi: birovning ishi jimgina bosilib ketmaydi.
@@ -84,7 +84,7 @@ def _unique(model, where, name: str, skip_id: int | None, message: str):
 
 def save_section(name, actor_id: int, section_id: int | None = None) -> Section:
     name = _name(name)
-    _unique(Section, Section.id.is_not(None), name, section_id, _("Bunday mavzu allaqachon bor"))
+    _unique(Section, Section.id.is_not(None), name, section_id, _("Bunday bo‘lim allaqachon bor"))
     if section_id is None:
         course = db.session.scalar(select(Course).where(Course.is_active.is_(True)).order_by(Course.id).limit(1))
         if course is None:
@@ -98,7 +98,7 @@ def save_section(name, actor_id: int, section_id: int | None = None) -> Section:
     else:
         s = db.session.get(Section, section_id)
         if s is None:
-            raise EditError(_("Mavzu topilmadi"))
+            raise EditError(_("Bo‘lim topilmadi"))
         s.title = name
     _audit(actor_id, "update" if section_id else "create", "section", s.id, {"title": name})
     db.session.commit()
@@ -109,8 +109,8 @@ def add_lesson(section_id: int, name, actor_id: int) -> Topic:
     """Yangi dars: nashr qilinmagan, bitta bo'sh kichik mavzu bilan."""
     name = _name(name)
     if db.session.get(Section, section_id) is None:
-        raise EditError(_("Mavzu topilmadi"))
-    _unique(Topic, Topic.section_id == section_id, name, None, _("Bu mavzuda bunday dars allaqachon bor"))
+        raise EditError(_("Bo‘lim topilmadi"))
+    _unique(Topic, Topic.section_id == section_id, name, None, _("Bu bo‘limda bunday mavzu allaqachon bor"))
     pos = db.session.scalar(select(func.coalesce(func.max(Topic.position), -1)).where(Topic.section_id == section_id)) + 1
     t = Topic(section_id=section_id, title=name, position=pos, is_published=False)
     db.session.add(t)
@@ -129,9 +129,9 @@ def _has_questions(*where) -> bool:
 def delete_section(section_id: int, actor_id: int) -> None:
     s = db.session.get(Section, section_id)
     if s is None:
-        raise EditError(_("Mavzu topilmadi"))
+        raise EditError(_("Bo‘lim topilmadi"))
     if _has_questions(Topic.section_id == section_id):
-        raise EditError(_("Bu mavzuning savollari bor, o‘chirib bo‘lmaydi. Darslarini nashrdan olishingiz mumkin"))
+        raise EditError(_("Bu bo‘limning savollari bor, o‘chirib bo‘lmaydi. Mavzularini nashrdan olishingiz mumkin"))
     _audit(actor_id, "delete", "section", s.id, {"title": s.title})
     db.session.execute(Section.__table__.delete().where(Section.id == section_id))
     db.session.commit()
@@ -140,9 +140,9 @@ def delete_section(section_id: int, actor_id: int) -> None:
 def delete_lesson(topic_id: int, actor_id: int) -> None:
     t = db.session.get(Topic, topic_id)
     if t is None:
-        raise EditError(_("Dars topilmadi"))
+        raise EditError(_("Mavzu topilmadi"))
     if _has_questions(Topic.id == topic_id):
-        raise EditError(_("Bu darsning savollari bor, o‘chirib bo‘lmaydi. Uni nashrdan olishingiz mumkin"))
+        raise EditError(_("Bu mavzuning savollari bor, o‘chirib bo‘lmaydi. Uni nashrdan olishingiz mumkin"))
     _audit(actor_id, "delete", "topic", t.id, {"title": t.title})
     db.session.execute(Topic.__table__.delete().where(Topic.id == topic_id))
     db.session.commit()
@@ -192,9 +192,12 @@ def lesson(topic_id: int) -> dict | None:
         Question.subtopic_id.in_([s.id for s in subs]), Question.status != "archived").group_by(Question.subtopic_id)).all())
     return {"id": t.id, "section_id": t.section_id, "name": t.title, "minutes": t.est_minutes, "published": t.is_published,
             "rev": _rev(t, subs, blocks),
-            "subs": [{"id": s.id, "name": s.title, "weight": s.weight, "generators": list(s.generators or []),
+            "code": t.code,
+            "subs": [{"id": s.id, "code": s.code, "name": s.title, "weight": s.weight, "generators": list(s.generators or []),
                       "questions": counts.get(s.id, 0),
-                      "blocks": [{"id": b.id, "kind": b.kind, "data": _to_form(b.kind, b.data or {})} for b in blocks.get(s.id, [])]}
+                      "blocks": [{"id": b.id, "kind": b.kind, "data": _to_form(b.kind, b.data or {}),
+                                  **({"svg": b.data["svg"]} if b.kind == "mermaid" and (b.data or {}).get("svg") else {})}
+                                 for b in blocks.get(s.id, [])]}
                      for s in subs]}
 
 
@@ -287,6 +290,12 @@ def _clean_fields(kind: str, d: dict, old: dict) -> dict:
     keep = {k: v for k, v in old.items() if k not in _to_form(kind, {}) and k not in ("text", "say")}
     if kind == "mermaid" and old.get("code") != out.get("code"):
         keep.pop("svg", None)                           # eski chizma yangi sxemaga mos emas
+        # Saytda sxema faqat tayyor SVG bilan chizma bo'ladi: AI qoralamasidagi SVG (matni o'sha bo'lsa) yoki qayta chizish
+        from . import ai_drafts
+        svg = d.get("svg") if ai_drafts.valid_svg(d.get("svg")) and d.get("svg_src") == ai_drafts.svg_src(out.get("code", "")) else None
+        svg = svg or (ai_drafts.render_svg(out["code"]) if out.get("code") else None)
+        if svg:
+            keep["svg"] = svg
     return {**keep, **out}
 
 
@@ -318,43 +327,50 @@ def save_lesson(topic_id: int, payload: dict, actor_id: int) -> dict:
     """Darsni butunlay saqlaydi. Natija — lesson() ko'rinishi (yangi rev bilan). Xato — EditError / Conflict."""
     t = db.session.scalar(select(Topic).where(Topic.id == topic_id).with_for_update())
     if t is None:
-        raise EditError(_("Dars topilmadi"))
+        raise EditError(_("Mavzu topilmadi"))
     subs = {s.id: s for s in db.session.scalars(select(Subtopic).where(Subtopic.topic_id == t.id)
                                                 .order_by(Subtopic.position, Subtopic.id))}
     blocks = _blocks(list(subs))
     if payload.get("rev") != _rev(t, subs.values(), blocks):
-        raise Conflict(_("Dars orada boshqa joyda o‘zgartirilgan. Sahifani yangilab, o‘zgarishlaringizni qayta kiriting"))
+        raise Conflict(_("Mavzu orada boshqa joyda o‘zgartirilgan. Sahifani yangilab, o‘zgarishlaringizni qayta kiriting"))
     incoming = payload.get("subs")
     if not isinstance(incoming, list) or not incoming or not all(isinstance(x, dict) for x in incoming):
-        raise EditError(_("Kamida bitta kichik mavzu bo‘lsin"))
+        raise EditError(_("Kamida bitta dars bo‘lsin"))
     if len(incoming) > SUBS_MAX:
-        raise EditError(_("Kichik mavzular juda ko‘p"))
+        raise EditError(_("Darslar juda ko‘p"))
 
     t.title = _name(payload.get("name"))
-    _unique(Topic, Topic.section_id == t.section_id, t.title, t.id, _("Bu mavzuda bunday dars allaqachon bor"))
+    _unique(Topic, Topic.section_id == t.section_id, t.title, t.id, _("Bu bo‘limda bunday mavzu allaqachon bor"))
     m = payload.get("minutes")
     t.est_minutes = m if isinstance(m, int) and not isinstance(m, bool) and 1 <= m <= 600 else None
     names, keep_subs = set(), set()
     for pos, x in enumerate(incoming):
         name = _name(x.get("name"))
         if name.lower() in names:
-            raise EditError(_("«%(n)s» kichik mavzusi ikki marta", n=name))
+            raise EditError(_("«%(n)s» darsi ikki marta", n=name))
         names.add(name.lower())
         s = subs.get(x.get("id"))
         if s is None:
-            s = Subtopic(topic_id=t.id, title=name, position=pos)
+            # Mavzu konspekti (AI qoralamasidan): kodi «<mavzu>.K», testlarga kirmaydi; mavzuda bitta
+            from .ai_drafts import konspekt_code
+            k = konspekt_code(t.code) if t.code and x.get("code") == konspekt_code(t.code) else None
+            if k and db.session.scalar(select(Subtopic.id).where(Subtopic.code == k)):
+                raise EditError(_("Mavzu konspekti allaqachon bor"))
+            s = Subtopic(topic_id=t.id, title=name, position=pos, code=k, **({"weight": 0} if k else {}))
             db.session.add(s)
             db.session.flush()
         keep_subs.add(s.id)
         w = x.get("weight")
         s.title, s.position = name, pos
         s.weight = w if isinstance(w, int) and not isinstance(w, bool) and 0 <= w <= 50 else s.weight
+        if s.code and s.code.endswith(".K"):            # mavzu konspekti testlarga kirmaydi
+            s.weight = 0
         gens = x.get("generators") if isinstance(x.get("generators"), list) else []
         s.generators = [g for g in TEMPLATES if g in gens]
         _save_blocks(s, x.get("blocks"), {b.id: b for b in blocks.get(s.id, [])}, actor_id)
     for sid in subs.keys() - keep_subs:
         if _has_questions(Subtopic.id == sid):
-            raise EditError(_("«%(n)s» kichik mavzusining savollari bor, o‘chirib bo‘lmaydi", n=subs[sid].title))
+            raise EditError(_("«%(n)s» darsining savollari bor, o‘chirib bo‘lmaydi", n=subs[sid].title))
         db.session.execute(Subtopic.__table__.delete().where(Subtopic.id == sid))
         db.session.expunge(subs[sid])
     published = bool(payload.get("published"))
@@ -363,7 +379,7 @@ def save_lesson(topic_id: int, payload: dict, actor_id: int) -> dict:
         if not db.session.scalar(select(ContentBlock.id).join(Subtopic, Subtopic.id == ContentBlock.subtopic_id)
                                  .where(Subtopic.topic_id == t.id, ContentBlock.is_active.is_(True)).limit(1)) \
                 and not _has_questions(Topic.id == t.id):
-            raise EditError(_("Bo‘sh darsni nashr qilib bo‘lmaydi: blok yoki savol qo‘shing"))
+            raise EditError(_("Bo‘sh mavzuni nashr qilib bo‘lmaydi: blok yoki savol qo‘shing"))
     t.is_published = published
     _audit(actor_id, "update", "topic", t.id, {"title": t.title, "published": published})
     db.session.commit()

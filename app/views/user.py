@@ -458,6 +458,42 @@ def tutor_solution(ref):
                    html=render_template("partials/solution.html", r=r, lesson_url=url))
 
 
+@bp.post("/tutor/savol")
+def tutor_ask():
+    """AI tutor savoli: {q, tarix?} → {ok, stream} (brauzer EventSource ochadi) yoki {ok: false, error}."""
+    from flask import jsonify
+    from flask_login import current_user
+
+    from ..services import ai_tutor, limits
+    body = request.get_json(silent=True) or {}
+    q = body.get("q")
+    if not isinstance(q, str) or not q.strip() or len(q) > ai_tutor.MAX_QUESTION:
+        return jsonify(ok=False, error=_("Savol bo‘sh yoki juda uzun")), 400
+    r = limits.take(("tutor", current_user.id))
+    if r.blocked:
+        return jsonify(ok=False, error=_("Bir soatda juda ko‘p so‘raldi. %(t)s keyin urinib ko‘ring",
+                                         t=limits.wait_text(r.wait))), 429
+    try:
+        stream = ai_tutor.start_answer(q, body.get("tarix"), _current_topic_name(), current_user.id)
+    except ai_tutor.Unavailable as e:
+        limits.refund(("tutor", current_user.id))
+        msg = {"off": _("AI tutor hozir ulanmagan"), "busy": _("AI tutor hozir band, birozdan keyin urinib ko‘ring")}
+        return jsonify(ok=False, error=msg.get(e.reason, _("AI tutor javob bera olmadi"))), 503
+    return jsonify(ok=True, stream=stream)
+
+
+@bp.get("/tutor/oqim/<token>")
+def tutor_stream(token):
+    """Ishlab chiqishda AI xizmatining SSE oqimini uzatadi; serverda bu yo'lni nginx o'zi xizmatga beradi."""
+    from flask import Response, abort
+
+    from ..services import ai_tutor
+    lines, status = ai_tutor.stream_proxy(token[:100])
+    if status != 200:
+        abort(403)
+    return Response(lines, mimetype="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 @bp.get("/tutor")
 def tutor():
     from .test import is_dev

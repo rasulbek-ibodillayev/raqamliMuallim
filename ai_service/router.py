@@ -183,12 +183,50 @@ def _valid(req: Request, text: str) -> bool:
 # --- asosiy -------------------------------------------------------------------------------------------------------------
 
 def complete(conn, cfg: Config, req: Request, *, sleep=time.sleep, clock=time.monotonic) -> dict:
+    """Butun javob bir martada. Busy / Unavailable / UserLimit — chaqiruvchiga."""
+    gen = _run(conn, cfg, req, False, sleep, clock)
+    while True:
+        try:
+            next(gen)
+        except StopIteration as done:
+            return done.value
+
+
+def stream(conn, cfg: Config, req: Request, *, sleep=time.sleep, clock=time.monotonic):
+    """Oqim: ("delta", matn) bo'laklari, bo'g'in oqim o'rtasida uzilsa ("reset", None) — keyingi bo'g'in boshidan yozadi;
+    oxirida ("done", natija) (complete bilan bir xil lug'at). Keshdagi javob bitta bo'lak bo'lib keladi.
+    json_mode bu yerda ishlatilmaydi (yarim JSON ko'rsatib bo'lmaydi)."""
+    gen = _run(conn, cfg, req, True, sleep, clock)
+    while True:
+        try:
+            yield next(gen)
+        except StopIteration as done:
+            yield "done", done.value
+            return
+
+
+def _call(cfg: Config, target: Target, req: Request, streaming: bool):
+    """(bo'laklar iteratori, Completion | None). Oqimsiz chaqiruvda iterator bo'sh, natija tayyor."""
+    provider = cfg.providers[target.provider]
+    if not streaming:
+        result = client.chat(provider.base_url, provider.api_key, target.model, req.messages,
+                             max_tokens=req.max_tokens, temperature=req.temperature, json_mode=req.json_mode,
+                             timeout=cfg.request_timeout, extra=target.extra)
+        return iter(()), result
+    return client.chat_stream(provider.base_url, provider.api_key, target.model, req.messages,
+                              max_tokens=req.max_tokens, temperature=req.temperature,
+                              timeout=cfg.request_timeout, extra=target.extra), None
+
+
+def _run(conn, cfg: Config, req: Request, streaming: bool, sleep, clock):
     req.messages = privacy.scrub_messages(req.messages)
     key = cache_key(req) if req.cache else None
     if key:
         hit = _cached(conn, key)
         if hit:
             _usage(conn, req, None, cache_hit=True)
+            if streaming:
+                yield "delta", hit["response"]
             return {"text": hit["response"], "target": hit["target"], "cached": True}
     if req.user_hash and used_today(conn, req.user_hash) >= cfg.user_daily_limit:
         raise UserLimit()
@@ -212,26 +250,32 @@ def complete(conn, cfg: Config, req: Request, *, sleep=time.sleep, clock=time.mo
             if not _acquire(conn, target, now):
                 waiting.append(60 - now.second)
                 continue
-            provider = cfg.providers[target.provider]
-            started = clock()
+            started, parts = clock(), []
             try:
-                result = client.chat(provider.base_url, provider.api_key, target.model, req.messages,
-                                     max_tokens=req.max_tokens, temperature=req.temperature, json_mode=req.json_mode,
-                                     timeout=cfg.request_timeout, extra=target.extra)
+                pieces, result = _call(cfg, target, req, streaming)
+                for piece in pieces:
+                    parts.append(piece)
+                    yield "delta", piece
             except client.ProviderError as e:
                 latency = int((clock() - started) * 1000)
                 _usage(conn, req, target, ok=False, error=e.kind, latency_ms=latency)
                 log.warning("AI %s: %s %s %s", target.id, e.kind, e.status or "", str(e)[:120])
+                if parts:
+                    yield "reset", None             # brauzer yozilganini o'chiradi, keyingi bo'g'in boshidan
                 if e.kind in ("rate", "transient"):
                     _cooldown(conn, target.id, e.retry_after, f"{e.kind} {e.status or ''} {e}",
                               MAX_COOLDOWN if e.kind == "rate" else MAX_TRANSIENT_COOLDOWN)
                     waiting.append(e.retry_after if e.retry_after is not None else BASE_COOLDOWN)
                 elif e.kind == "auth":
-                    _disable(conn, target.provider, provider.key_fingerprint, f"{e.status} {e}")
+                    _disable(conn, target.provider, cfg.providers[target.provider].key_fingerprint, f"{e.status} {e}")
                     tried.update(t.id for t in chain if t.provider == target.provider)
                 else:
                     tried.add(target.id)
                 continue
+            if result is None:                      # oqim: matn bo'laklardan, token soni taxminan (≈ 4 belgi)
+                text = "".join(parts)
+                result = client.Completion(text, sum(len(m["content"]) for m in req.messages
+                                                     if isinstance(m.get("content"), str)) // 4, len(text) // 4, "stop")
             latency = int((clock() - started) * 1000)
             tokens = (result.input_tokens, result.output_tokens)
             if not _valid(req, result.text):

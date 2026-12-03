@@ -6,13 +6,18 @@
   AI har bir mavzu va dars bo'yicha tuzgan savollar. «Yangi savol» tugmasi yo'q — bu yerda faqat tekshiruv:
   ekspert savol va javoblarni tahrirlab tasdiqlaydi (savollar bankiga qo'shiladi) yoki rad etadi (o'chiriladi).
 #}
-{% call page_head(_("Tekshiruv navbati"), total|string ~ " " ~ _("ta AI savoli tekshiruvni kutmoqda. Tasdiqlangani bankka qo‘shiladi, rad etilgani o‘chiriladi.")) %}{% endcall %}
+{% call page_head(_("Tekshiruv navbati"), total|string ~ " " ~ _("ta AI savoli tekshiruvni kutmoqda. Tasdiqlangani bankka qo‘shiladi, rad etilgani o‘chiriladi. Ikkinchi model bilan kelishmaganlari birinchi.")) %}
+  {% if can is not defined or "review" in can %}
+  <form action="{{ url_for('expert.queue_ai_import') }}" method="post">{{ csrf() }}
+    <button class="btn btn-outline" type="submit">{{ icon("sparkle", "ico-sm") }}{{ _("Yangi AI savollarini olish") }}</button></form>
+  {% endif %}
+{% endcall %}
 <div class="stack" x-data="{ gone: [] }">
   {# Filtrlar serverda qo'llanadi (JS'siz ham ishlaydi); tanlov o'zgarsa forma avtomatik yuboriladi #}
   <form class="row wrap row-sm" action="{{ url_for('expert.queue') }}" method="get" @change="if ($event.target.name === 'mavzu') $el.dars.value = ''; $el.requestSubmit()">
     <div class="minw-220 input-group grow"><span class="addon-plain addon">{{ icon("search", "ico-sm") }}</span><input class="input" name="q" value="{{ f.q }}" placeholder="{{ _('Savol matni bo‘yicha qidirish') }}" aria-label="{{ _('Qidirish') }}"></div>
-    <select class="w-auto select" name="mavzu" aria-label="{{ _('Mavzu') }}"><option value="">{{ _("Barcha mavzular") }}</option>{% for t in content %}<option value="{{ t.id }}" {{ 'selected' if f.mavzu == t.id|string }}>{{ t.name }}</option>{% endfor %}</select>
-    <select class="w-auto select" name="dars" aria-label="{{ _('Dars') }}" {{ 'disabled' if not lessons }}><option value="">{{ _("Barcha darslar") if lessons else _("Avval mavzuni tanlang") }}</option>{% for l in lessons or [] %}<option value="{{ l.id }}" {{ 'selected' if f.dars == l.id|string }}>{{ l.name }}</option>{% endfor %}</select>
+    <select class="w-auto select" name="mavzu" aria-label="{{ _('Bo‘lim') }}"><option value="">{{ _("Barcha bo‘limlar") }}</option>{% for t in content %}<option value="{{ t.id }}" {{ 'selected' if f.mavzu == t.id|string }}>{{ t.name }}</option>{% endfor %}</select>
+    <select class="w-auto select" name="dars" aria-label="{{ _('Mavzu') }}" {{ 'disabled' if not lessons }}><option value="">{{ _("Barcha mavzular") if lessons else _("Avval bo‘limni tanlang") }}</option>{% for l in lessons or [] %}<option value="{{ l.id }}" {{ 'selected' if f.dars == l.id|string }}>{{ l.name }}</option>{% endfor %}</select>
     <select class="w-auto select" name="daraja" aria-label="{{ _('Daraja') }}"><option value="">{{ _("Barcha darajalar") }}</option>{% for l in levels %}<option value="{{ l }}" {{ 'selected' if f.daraja == l }}>{{ _(l) }}</option>{% endfor %}</select>
     <noscript><button class="btn btn-outline" type="submit">{{ _("Filtrlash") }}</button></noscript>
   </form>
@@ -32,8 +37,8 @@
         <div class="stack q-where">
           <div class="row row-sm wrap small">
             <span class="ai-mark u-w-20 u-h-20 u-r-6"><svg class="ico u-w-12 u-h-12"><use href="#i-sparkle"/></svg></span>
-            <span class="pk pk-topic">{{ icon("book", "ico-sm") }}{{ _("Mavzu") }}</span><b>{{ q.section }}</b>
-            <span class="pk pk-lesson">{{ icon("note", "ico-sm") }}{{ _("Dars") }}</span><b>{{ q.topic }}</b> <span class="muted">· {{ q.subtopic }}</span>
+            <span class="pk pk-topic">{{ icon("book", "ico-sm") }}{{ _("Bo‘lim") }}</span><b>{{ q.section }}</b>
+            <span class="pk pk-lesson">{{ icon("note", "ico-sm") }}{{ _("Mavzu") }}</span><b>{{ q.topic }}</b> <span class="muted">· {{ _("Dars") }}: {{ q.subtopic }}</span>
           </div>
           <span class="xs muted">{{ _("AI yaratgan") }} · <span class="num">{{ q.created.strftime("%d.%m.%Y") }}</span> · {{ _(q.level) }} · {{ kinds[q.kind] }}</span>
         </div>
@@ -44,6 +49,15 @@
         <textarea class="textarea" name="text" x-show="edit" x-cloak x-model="text" aria-label="{{ _('Savol matni') }}" aria-describedby="q{{ q.id }}-text-err"></textarea>
         {{ field_error("text", {}, "q" ~ q.id ~ "-") }}
         {{ q.media }}
+        {% if q.ai_check %}{% set c = q.ai_check %}
+        {# Ikkinchi model (boshqa oila) savolni kalitni ko'rmasdan yechgan: javobi kalitga mos kelmasa — «muammoli» #}
+        <p class="row row-sm wrap small">
+          {% if c.verdict == "muammoli" %}<span class="badge badge-red">{{ icon("alert", "ico-sm") }}{{ _("Tekshiruvchi model kelishmadi") }}</span>
+          {% elif c.verdict == "tayyor" %}<span class="badge badge-green">{{ icon("check", "ico-sm") }}{{ _("Tekshiruvchi model tasdiqladi") }}</span>
+          {% else %}<span class="badge badge-gray">{{ _("Ikkinchi model tekshirmagan") }}</span>{% endif %}
+          {% if c.answer and c.verdict != "tayyor" %}<span class="muted">{{ _("Uning javobi:") }} <b>{{ c.answer }}</b>{% if c.model %} · {{ c.model }}{% endif %}</span>{% endif %}
+        </p>
+        {% endif %}
         <ul class="list-reset ans-list">
           <template x-for="(o, i) in opts" :key="i">
             <li class="ans" :class="right.includes(i) && 'ans-right'">

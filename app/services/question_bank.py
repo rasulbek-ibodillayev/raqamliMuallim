@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from flask import has_request_context, request
-from sqlalchemy import func, select, true, update
+from sqlalchemy import case, func, select, true, update
 
 from ..extensions import db
 from ..models import AuditLog, Question, QuestionStat, QuestionVersion, Section, Subtopic, Topic
@@ -113,8 +113,11 @@ def list_questions(f: Filters, page: int = 1, *, source: str | None = None, stat
     size = QUEUE_PAGE if source == "ai" else PAGE
     pages = max(1, -(-total // size))
     page = min(max(1, page), pages)
-    rows = db.session.execute(base.order_by(Question.updated_at.desc(), Question.id.desc())
-                              .offset((page - 1) * size).limit(size)).all()
+    order = [Question.updated_at.desc(), Question.id.desc()]
+    if source == "ai":                                  # AI savollari: ikkinchi model kelishmaganlari birinchi
+        verdict = Question.data["ai_check"]["verdict"].astext
+        order.insert(0, case((verdict == "muammoli", 0), (verdict == "tekshirilmadi", 1), else_=2))
+    rows = db.session.execute(base.order_by(*order).offset((page - 1) * size).limit(size)).all()
     return [_row(*r) for r in rows], total, pages, page
 
 
@@ -124,7 +127,17 @@ def _row(q: Question, sub: str, top: str, sec: str, answered: int | None, correc
     doubt = (answered or 0) >= 20 and ((q.difficulty == "easy" and pct < 50) or (q.difficulty == "hard" and pct > 90))
     return {"id": q.id, "text": q.text, "section": sec, "topic": top, "subtopic": sub, "status": q.status,
             "level": DIFF_TO_LEVEL[q.difficulty], "kind": TYPE_TO_KIND[q.type], "pct": pct, "doubt": doubt,
-            "source": q.source, "created": q.created_at, "media": media.render(q.data), "view": (q.data or {}).get("option_view"), **_options(q)}
+            "source": q.source, "created": q.created_at, "media": media.render(q.data), "ai_check": _ai_check(q), "view": (q.data or {}).get("option_view"), **_options(q)}
+
+
+def _ai_check(q: Question) -> dict | None:
+    """AI savoli: ikkinchi model hukmi va uning javobi (navbat kartasida ko'rsatiladi)."""
+    c = (q.data or {}).get("ai_check")
+    if not isinstance(c, dict):
+        return None
+    ans = c.get("answer")
+    shown = ", ".join(map(str, ans)) if isinstance(ans, list) else ("" if ans is None else str(ans))
+    return {"verdict": c.get("verdict") or "tekshirilmadi", "answer": shown[:300], "model": c.get("model") or ""}
 
 
 def _options(q: Question) -> dict:

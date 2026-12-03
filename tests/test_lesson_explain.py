@@ -47,16 +47,15 @@ def test_explain_calls_ai_with_block_content_only(app, client, monkeypatch):
     r = client.post("/app/dars/tushuntir", json={"block": bid, "n": 1})
     assert r.status_code == 200 and r.json["ok"] and r.json["text"].startswith("Jadvalni") and not r.json["last"]
     req = sent[0]
-    assert req["url"] == "http://127.0.0.1:5100/v1/chat" and req["key"] == "k"
+    assert req["url"] == "http://127.0.0.1:5100/v1/tushuntirish" and req["key"] == "k"
     body = req["body"]
-    assert body["kind"] == "tushuntirish" and body["cache"] is True and len(body["user"]) == 32
-    prompt = body["messages"][1]["content"]
-    assert "Amal" in prompt and "teng emas" in prompt and TOPIC in prompt          # jadval mazmuni bazadan
+    assert body["tur"] == "jadval" and body["n"] == 1 and len(body["user"]) == 32 and body["mavzu"] == TOPIC
+    assert "Amal" in body["blok"] and "teng emas" in body["blok"]                   # jadval mazmuni bazadan
     assert "Dilnoza" not in json.dumps(body, ensure_ascii=False)                     # shaxsiy ma'lumot yo'q
-    # Ikkinchi urinish — boshqa usul; xabarlar foydalanuvchiga bog'liq emas (AI keshi hamma uchun bitta)
+    # Ikkinchi urinish — boshqa usul; foydalanuvchidan tashqari hamma narsa bir xil (AI keshi hamma uchun bitta)
     client.post("/app/dars/tushuntir", json={"block": bid, "n": 2})
     client.post("/app/dars/tushuntir", json={"block": bid, "n": 1})
-    assert sent[1]["body"]["messages"] != body["messages"] and sent[2]["body"]["messages"] == body["messages"]
+    assert sent[1]["body"]["n"] == 2 and sent[2]["body"] == body
     assert client.post("/app/dars/tushuntir", json={"block": bid, "n": 9}).json["last"] is True
 
 
@@ -91,3 +90,41 @@ def test_describe_blocks():
     out = ai_tutor.describe(b)
     assert "Sarlavha: Sxema" in out and "Kirish · Natija" in out
     assert "x = 1" in ai_tutor.describe(ContentBlock(kind="code", data={"code": "x = 1", "say": ["Bir yoziladi"]}))
+
+
+# --- AI tutor savoli (13d): oqim manzili va ishlab chiqishdagi uzatgich ---
+
+def test_tutor_ask_returns_stream_url(app, client, monkeypatch):
+    sent = []
+
+    def urlopen(req, timeout):
+        sent.append(json.loads(req.data))
+        return _Resp(json.dumps({"token": "abc.def", "url": "/v1/oqim/abc.def"}).encode())
+    app.config.update(AI_SERVICE_URL="http://127.0.0.1:5100", AI_SERVICE_KEY="k")
+    monkeypatch.setattr(ai_tutor.urllib.request, "urlopen", urlopen)
+    tarix = [{"role": "user", "text": "Salom"}, {"role": "ai", "text": "Ha"}, {"role": "system", "text": "x"}, "y"]
+    r = client.post("/app/tutor/savol", json={"q": "Bayt necha bit?", "tarix": tarix})
+    assert r.status_code == 200 and r.json == {"ok": True, "stream": "/app/tutor/oqim/abc.def"}
+    body = sent[0]
+    assert body["savol"] == "Bayt necha bit?" and body["oqim"] is True and len(body["user"]) == 32
+    assert body["tarix"] == [{"role": "user", "text": "Salom"}, {"role": "ai", "text": "Ha"}]   # begona bandlar tashlanadi
+    assert client.post("/app/tutor/savol", json={"q": " "}).status_code == 400
+
+
+def test_tutor_ask_without_ai(app, client):
+    app.config.update(AI_SERVICE_URL=None, AI_SERVICE_KEY=None)
+    r = client.post("/app/tutor/savol", json={"q": "Bayt?"})
+    assert r.status_code == 503 and "ulanmagan" in r.json["error"]
+
+
+def test_tutor_stream_proxy(app, client, monkeypatch):
+    seen = []
+
+    def urlopen(url, timeout):
+        seen.append(url)
+        return _Resp(b'event: delta\ndata: {"t": "Bayt"}\n\nevent: bloklar\ndata: {"bloklar": [], "manbalar": []}\n\n')
+    app.config.update(AI_SERVICE_URL="http://127.0.0.1:5100", AI_SERVICE_KEY="k")
+    monkeypatch.setattr(ai_tutor.urllib.request, "urlopen", urlopen)
+    r = client.get("/app/tutor/oqim/abc.def")
+    assert r.status_code == 200 and r.mimetype == "text/event-stream"
+    assert seen == ["http://127.0.0.1:5100/v1/oqim/abc.def"] and "event: bloklar" in r.get_data(as_text=True)

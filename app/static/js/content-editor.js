@@ -2,6 +2,11 @@
    Daraxt har amaldan keyin serverdan yangilanadi; dars butunlay saqlanadi (rev — bir vaqtda tahrirlashdan himoya). */
 window.rmContentEditor = function (cfg) {
   var T = cfg.t;
+  /* Blok muharrirga tayyorlanadi: ssenariy ro'yxati; chizma — SVG qaysi matndan chizilgani (matn o'zgarsa ko'rinmaydi) */
+  function prep(b) {
+    if (rmTm.kinds.indexOf(b.kind) !== -1 && !Array.isArray(b.data.say)) b.data.say = [];
+    if (b.kind === "mermaid") b.svgCode = b.data.code;
+  }
   function token() { var m = document.querySelector('meta[name="csrf-token"]'); return m ? m.content : ""; }
   function call(url, body, form) {
     var h = { Accept: "application/json", "X-CSRFToken": token() };
@@ -16,8 +21,8 @@ window.rmContentEditor = function (cfg) {
       });
   }
   return {
-    T: T, topics: cfg.tree, sel: null, lesson: null, q: "", kinds: cfg.kinds, templates: cfg.templates,
-    mode: "", value: "", target: null, err: "", busy: false, clean: "", lessonErr: "",
+    T: T, queueUrl: cfg.urls.queue, topics: cfg.tree, sel: null, lesson: null, q: "", kinds: cfg.kinds, templates: cfg.templates,
+    mode: "", value: "", target: null, err: "", busy: false, clean: "", lessonErr: "", ai: null,
     init: function () {
       var self = this, p = new URLSearchParams(location.search), l = Number(p.get("dars"));
       var hit = this.topics.find(function (t) { return t.lessons.some(function (x) { return x.id === l; }); });
@@ -33,7 +38,7 @@ window.rmContentEditor = function (cfg) {
     body: function () {
       var l = this.lesson;
       return { rev: l.rev, name: l.name, minutes: Number(l.minutes) || null, published: !!l.published, subs: l.subs.map(function (s) {
-        return { id: s.id, name: s.name, weight: Number(s.weight), generators: s.generators,
+        return { id: s.id, code: s.code || null, name: s.name, weight: Number(s.weight), generators: s.generators,
                  blocks: s.blocks.map(function (b) { return { id: b.id, kind: b.kind, data: b.data }; }) };
       }) };
     },
@@ -43,7 +48,7 @@ window.rmContentEditor = function (cfg) {
       var n = 0;
       l.subs.forEach(function (s) {
         s.key = ++n; s.open = l.subs.length < 4;
-        s.blocks.forEach(function (b) { b.key = ++n; if (rmTm.kinds.indexOf(b.kind) !== -1 && !Array.isArray(b.data.say)) b.data.say = []; });
+        s.blocks.forEach(function (b) { b.key = ++n; prep(b); });
       });
       this.nextKey = n; this.lesson = l; this.lessonErr = ""; this.clean = JSON.stringify(this.body());
     },
@@ -52,8 +57,52 @@ window.rmContentEditor = function (cfg) {
     closeLesson: function () { if (this.leave()) this.lesson = null; },
     openLesson: function (id) {
       var self = this;
-      call(cfg.urls.lesson.replace("/0", "/" + id)).then(function (j) { self.setLesson(j.lesson); self.close(); window.scrollTo({ top: 0 }); })
-        .catch(function (e) { rmToast(e.message); });
+      call(cfg.urls.lesson.replace("/0", "/" + id)).then(function (j) {
+        self.setLesson(j.lesson); self.close(); window.scrollTo({ top: 0 }); self.loadAi();
+      }).catch(function (e) { rmToast(e.message); });
+    },
+
+    /* ---- AI qoralamalari (services/ai_drafts.py): dars qoralamasi, mavzu konspekti, AI savollari soni ---- */
+    loadAi: function () {
+      var self = this, l = this.lesson;
+      this.ai = null;
+      if (!l || !l.code) return;
+      this.ai = { loading: true, err: "" };
+      call(cfg.urls.ai.replace("/0/", "/" + l.id + "/")).then(function (j) {
+        if (self.lesson === l) self.ai = { loading: false, err: "", lessons: j.lessons, konspekt: j.konspekt, questions: j.questions, missing: j.missing };
+      }).catch(function (e) { if (self.lesson === l) self.ai = { loading: false, err: e.message }; });
+    },
+    draft: function (s) { return this.ai && this.ai.lessons && s.id ? this.ai.lessons[s.id] : null; },
+    sourcesText: function (d) {
+      return d.sources.map(function (x) { return x.nom + (x.betlar.length ? " (" + x.betlar.join(", ") + ")" : ""); }).join("; ");
+    },
+    draftCount: function () { return this.ai && this.ai.lessons ? Object.keys(this.ai.lessons).length : 0; },
+    copyBlocks: function (list) {
+      var self = this;
+      return JSON.parse(JSON.stringify(list)).map(function (b) { b.id = null; b.key = self.key(); prep(b); return b; });
+    },
+    useDraft: function (s) {
+      var d = this.draft(s);
+      if (!d || (s.blocks.length && !confirm(T.aiReplace))) return;
+      s.blocks = this.copyBlocks(d.blocks); s.open = true;
+      rmToast(T.aiPlaced);
+    },
+    hasKonspekt: function () {
+      var k = this.ai && this.ai.konspekt;
+      return !!k && (!!k.sub_id || this.lesson.subs.some(function (s) { return s.code === k.code; }));
+    },
+    addKonspekt: function () {
+      var k = this.ai && this.ai.konspekt;
+      if (!k || this.hasKonspekt()) return;
+      this.lesson.subs.push({ id: null, code: k.code, key: this.key(), name: T.konspekt, weight: 0, generators: [],
+                              questions: 0, blocks: this.copyBlocks(k.blocks), open: true });
+      rmToast(T.aiPlaced);
+    },
+    isKonspekt: function (s) { return !!s.code && /\.K$/.test(s.code); },
+    svgUrl: function (b) {
+      var svg = b.svg || b.data.svg;
+      if (!svg || b.data.code !== b.svgCode) return "";
+      return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
     },
     /* Ichki kartalar: topic-new | topic-edit | topic-delete | lesson-new | lesson-delete */
     open: function (mode, arg) {

@@ -1,5 +1,5 @@
 {
-  "_izoh": "Provayderlar zanjiri (talablar-va-yechimlar.md, 2 va 2a). Kalitlar faqat ai_service/.env da (key_env). Model nomlari va limitlarni `python -m ai_service tekshir` bilan solishtiring: limitlar provayder sahifasida o'zgarib turadi, bu yerdagilari ehtiyotkor qiymat. paid=true model faqat AI_ALLOW_PAID=1 bo'lsa ishlaydi.",
+  "_izoh": "yechim/tekshiruv — 13e eski savollarni yechish (solver.py): A yechim B dan boshqa oiladan olinadi. tutor — AI tutor suhbati (oqim): Gemma 4 fikrlashni o'chirib bo'lmaydi (40–60 s), shuning uchun oxirida. Provayderlar zanjiri (talablar-va-yechimlar.md, 2 va 2a). Kalitlar faqat ai_service/.env da (key_env). Model nomlari va limitlarni `python -m ai_service tekshir` bilan solishtiring: limitlar provayder sahifasida o'zgarib turadi, bu yerdagilari ehtiyotkor qiymat. paid=true model faqat AI_ALLOW_PAID=1 bo'lsa ishlaydi.",
   "providers": {
     "gemini":     {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY"},
     "groq":       {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
@@ -22,6 +22,9 @@
     "quality": ["gemini-flash-lite", "groq-gpt-oss", "gemma", "groq-qwen"],
     "verify":  ["groq-gpt-oss", "groq-qwen", "gemma", "cloudflare-llama"],
     "fast":    ["gemma", "groq-qwen", "cloudflare-llama", "gemini-flash-lite"],
+    "tutor":   ["gemini-flash-lite", "groq-gpt-oss", "cloudflare-llama", "gemma"],
+    "yechim":  ["gemma", "groq-qwen", "cloudflare-llama", "groq-gpt-oss"],
+    "tekshiruv": ["groq-gpt-oss", "groq-qwen", "cloudflare-llama", "gemma"],
     "vision":  ["gemini-flash-lite", "gemma", "groq-qwen", "openrouter-nemotron-vl", "cloudflare-qwen"]
   }
 }

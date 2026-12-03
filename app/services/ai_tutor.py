@@ -5,8 +5,12 @@ tushuntiradi (docs/talablar-va-yechimlar.md, 12-bo'lim, Tuzatish 01.12.4).
 - Xabarlarda foydalanuvchiga oid hech narsa yo'q, shuning uchun AI xizmati keshi (ai_cache) bir blokning n-tushuntirishini
   hamma o'quvchi uchun BIR MARTA yaratadi: keyingilar keshdan, AI limiti sarflanmaydi. Foydalanuvchi faqat HMAC xesh bilan
   (AI xizmatining kunlik limiti uchun) uzatiladi.
-- AI xizmati: AI_SERVICE_URL + AI_SERVICE_KEY (ai_service/, POST /v1/chat). Ulanmagan yoki band bo'lsa — Unavailable:
-  sahifa AI tutor suhbatini taklif qiladi. 13d (SSE, /v1/tushuntirish) tayyor bo'lganda shu modul ichi almashtiriladi.
+- AI xizmati: AI_SERVICE_URL + AI_SERVICE_KEY (ai_service/, 13d): `POST /v1/tushuntirish` (prompt xizmatda, versiyalangan),
+  `POST /v1/javob` ("oqim": true — imzoli token). Ulanmagan yoki band bo'lsa — Unavailable: sahifa AI tutor suhbatini
+  taklif qiladi.
+- AI tutor javobi oqim bilan: brauzer `AI_STREAM_PREFIX<token>` dan EventSource oladi. Serverda nginx shu yo'lni to'g'ridan-
+  to'g'ri AI xizmatining `/v1/oqim/` iga uzatadi (uzun oqim sayt worker'ini band qilmaydi); ishlab chiqishda esa
+  `/app/tutor/oqim/<token>` sayt ichidagi oddiy uzatgich (stream_proxy).
 """
 import hashlib
 import hmac
@@ -23,27 +27,13 @@ from ..models import ContentBlock, Subtopic, Topic
 
 VISUAL = ("table", "image", "mermaid", "formula", "code")
 TRIES = 3                                # bitta blokka nechta turli tushuntirish
-PROMPT_VERSION = "tushuntirish_v2"
 TIMEOUT = 40
 MAX_BLOCK = 4000                         # prompt ichidagi blok matni, belgi
+MAX_QUESTION = 2000
+HISTORY = 6                              # AI tutorga yuboriladigan oldingi xabarlar (qurilmadagi suhbatdan)
 
 KIND_NAME = {"table": "jadval", "image": "rasm", "mermaid": "chizma (sxema)", "formula": "formula", "code": "kod namunasi"}
-# Har urinish — boshqa yo'l: o'quvchi avvalgisini tushunmagan
-WAYS = {
-    1: "Hayotiy o'xshatish va kichik oddiy misol bilan tushuntir.",
-    2: "Avvalgi tushuntirish yetmadi. Endi butunlay boshqa yo'l tanla: qadam-baqadam, har bir qismini alohida, "
-       "nima uchun shunday ekanini ko'rsatib tushuntir.",
-    3: "Ikki tushuntirish ham yetmadi. Eng sodda tilda, 3–4 ta qisqa savol-javob ko'rinishida tushuntir, "
-       "oxirida bir jumlada asosiy fikrni yoz.",
-}
-SYSTEM = (
-    "Sen raqamliMuallim platformasidagi tajribali informatika o'qituvchisisan. O'quvchilaring — attestatsiyaga "
-    "tayyorlanayotgan informatika o'qituvchilari. Dars davomida o'quvchi ekrandagi {kind}ni tushunmadi. Uni boshqacha "
-    "tushuntir. Faqat o'zbek tilida (lotin yozuvi), 100–180 so'z, 2–5 ta qisqa xatboshi. Markdown sarlavha, jadval va "
-    "kod blokidan, ` va * belgilaridan foydalanma; kerak bo'lsa kodni bir qatorda oddiy matn qilib keltir. Salomlashma, "
-    "o'quvchiga murojaat qilib kirish so'zi yozma — darhol tushuntirishdan boshla. Blokni to'liq qayta ko'chirma, mazmunini tushuntir. "
-    "Darsdan tashqari mavzularga chiqma, o'ylab topilgan faktlar yozma."
-)
+SERVICE_KIND = {"table": "jadval", "image": "rasm", "mermaid": "chizma", "formula": "formula", "code": "kod"}
 
 
 class Unavailable(Exception):
@@ -103,17 +93,32 @@ def _context(b: ContentBlock) -> str:
     return " ".join(((prev.data or {}).get("body") or "").split())[:1200] if prev else ""
 
 
-def messages(b: ContentBlock, sub: Subtopic, topic: Topic, n: int) -> list[dict]:
-    ctx = _context(b)
-    user = (f"Dars: {topic.title}. Kichik mavzu: {sub.title}.\n"
-            + (f"Bu blokdan oldin darsda aytilgan: {ctx}\n" if ctx else "")
-            + f"\nO'quvchi tushunmagan {KIND_NAME[b.kind]}:\n{describe(b)}\n\n{WAYS[n]}")
-    return [{"role": "system", "content": SYSTEM.format(kind=KIND_NAME[b.kind])}, {"role": "user", "content": user}]
-
-
 def _user_hash(user_id: int) -> str:
     key = hashlib.sha256(("ai-user\0" + current_app.config["SECRET_KEY"]).encode()).digest()
     return hmac.new(key, str(user_id).encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def _post(path: str, body: dict | None, timeout: float = TIMEOUT) -> dict:
+    """AI xizmatiga so'rov (body=None — GET). Javob JSON; 422 javobi tanasi bilan Unavailable("error", body)."""
+    url, key = current_app.config.get("AI_SERVICE_URL"), current_app.config.get("AI_SERVICE_KEY")
+    if not url or not key:
+        raise Unavailable("off")
+    req = urllib.request.Request(url.rstrip("/") + path, method="GET" if body is None else "POST",
+                                 data=None if body is None else json.dumps(body, ensure_ascii=False).encode(),
+                                 headers={"Content-Type": "application/json", "X-Api-Key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise Unavailable("busy" if e.code in (429, 502, 503) else "error") from None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        raise Unavailable("off") from None
+
+
+def explain_params(b: ContentBlock, sub: Subtopic, topic: Topic, n: int) -> dict:
+    """AI xizmatiga faqat bazadagi blok mazmuni boradi (foydalanuvchiga oid hech narsa yo'q — kesh hamma uchun bitta)."""
+    return {"tur": SERVICE_KIND[b.kind], "n": n, "mavzu": topic.title, "kichik_mavzu": sub.title, "blok": describe(b),
+            "kontekst": _context(b), "topic_id": topic.id}
 
 
 def explain(block_id: int, n: int, user_id: int) -> str:
@@ -121,23 +126,51 @@ def explain(block_id: int, n: int, user_id: int) -> str:
     found = block_for(block_id)
     if found is None:
         raise LookupError(block_id)
-    url, key = current_app.config.get("AI_SERVICE_URL"), current_app.config.get("AI_SERVICE_KEY")
-    if not url or not key:
-        raise Unavailable("off")
-    b, sub, topic = found
-    body = {"profile": "quality", "kind": "tushuntirish", "user": _user_hash(user_id), "topic_id": topic.id,
-            "prompt_version": PROMPT_VERSION, "messages": messages(b, sub, topic, max(1, min(TRIES, n))),
-            "cache": True, "cache_ttl_days": 90, "max_tokens": 700, "temperature": 0.4}
-    req = urllib.request.Request(url.rstrip("/") + "/v1/chat", data=json.dumps(body, ensure_ascii=False).encode(),
-                                 method="POST", headers={"Content-Type": "application/json", "X-Api-Key": key})
-    try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            text = json.loads(r.read().decode()).get("text")
-    except urllib.error.HTTPError as e:
-        raise Unavailable("busy" if e.code in (429, 502, 503) else "error") from None
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
-        raise Unavailable("off") from None
-    text = (text or "").strip() if isinstance(text, str) else ""
+    data = _post("/v1/tushuntirish", explain_params(*found, max(1, min(TRIES, n))) | {"user": _user_hash(user_id)})
+    text = data.get("text")
+    text = text.strip() if isinstance(text, str) else ""
     if not text:
         raise Unavailable("error")
     return text
+
+
+def _history(raw) -> list[dict]:
+    """Qurilmadagi suhbatdan oxirgi xabarlar (matn sifatida, qisqartirilgan). Noto'g'ri bandlar tashlab yuboriladi."""
+    out = []
+    for h in (raw if isinstance(raw, list) else [])[-HISTORY:]:
+        if isinstance(h, dict) and h.get("role") in ("user", "ai") and isinstance(h.get("text"), str) and h["text"].strip():
+            out.append({"role": h["role"], "text": h["text"].strip()[:1500]})
+    return out
+
+
+def start_answer(question: str, history, topic: str | None, user_id: int) -> str:
+    """AI tutor savoli: AI xizmatida oqim so'rovi ochiladi, brauzer uchun oqim manzili qaytadi."""
+    data = _post("/v1/javob", {"savol": question.strip()[:MAX_QUESTION], "tarix": _history(history),
+                                "mavzu": (topic or "")[:200], "user": _user_hash(user_id), "oqim": True})
+    token = data.get("token")
+    if not isinstance(token, str) or not token:
+        raise Unavailable("error")
+    return current_app.config.get("AI_STREAM_PREFIX", "/app/tutor/oqim/") + token
+
+
+_OFF = 'event: xato\ndata: {"kod": "off"}\n\n'
+
+
+def stream_proxy(token: str):
+    """Ishlab chiqishda: AI xizmatining SSE oqimini o'zgartirmasdan uzatadi (serverda bu yo'lni nginx o'zi beradi).
+    (iterator, status) — xizmat ulanmagan bo'lsa iterator xato hodisasini beradi."""
+    url = current_app.config.get("AI_SERVICE_URL")
+    if not url:
+        return iter([_OFF]), 200
+    try:
+        resp = urllib.request.urlopen(url.rstrip("/") + "/v1/oqim/" + token, timeout=120)
+    except urllib.error.HTTPError as e:
+        return iter([]), e.code
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return iter([_OFF]), 200
+
+    def lines():
+        with resp:
+            for line in resp:
+                yield line
+    return lines(), 200

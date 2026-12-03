@@ -47,7 +47,7 @@ def test_bank_lists_database_questions_with_filters(app, expert):
     html = expert.get("/ekspert/?holat=review").get_data(as_text=True)
     assert "3A₁₆ sonini" in html and "DNS serverning" not in html
     assert "Savol topilmadi" in expert.get("/ekspert/?q=yo%27q+savol").get_data(as_text=True)
-    assert "kichik mavzuda savollar yetarli emas" in html          # namunada har darajada 4×weight yo'q
+    assert "darsda savollar yetarli emas" in html          # namunada har darajada 4×weight yo'q
 
 
 def test_create_question_saves_version_and_audit(app, expert):

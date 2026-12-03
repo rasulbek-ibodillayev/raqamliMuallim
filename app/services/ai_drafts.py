@@ -1,0 +1,171 @@
+"""AI qoralamalari ekspert panelida (13e): dars qoralamasi, bosh mavzu konspekti va AI test savollari.
+
+- Qoralamalar AI xizmatida (`raqamli_ai`): `GET /v1/qoralama/<mavzu kodi>`. Sayt ularni o'zi saqlamaydi — ekspert
+  «Mavzular va darslar» muharririda darsga qo'yadi, tahrirlaydi va saqlaydi; mavzu nashr qilingach saytda ko'rinadi.
+  Qoralama bloklari muharrir maydonlariga aylantiriladi (content_editor._to_form); muharrir bilmaydigan bloklar tashlanadi.
+- Mavzu konspekti — mavzu oxiridagi alohida dars (kodi `<mavzu>.K`, weight = 0: testlarga kirmaydi, savoli yo'q —
+  keyingi darslarni to'smaydi). Katalogni qayta yuklash uni o'chirmaydi (spec_catalog).
+- Chizma: qoralamadagi tayyor SVG `svg_src` (Mermaid matnining xeshi) bilan keladi — matn o'zgarmagan bo'lsa SVG saqlanadi,
+  o'zgargan bo'lsa saqlashda AI xizmati qayta chizadi (`POST /v1/chizma`); xizmat ishlamasa chizma matni ko'rinadi.
+- AI savollari «Tekshiruv navbati»ga yuklanadi (`import_questions`): source=ai, status=review, sig=`ai:<id>`,
+  `data.ai_check` — ikkinchi model tekshiruvi (hukm, uning javobi). Tasdiqlashda ai_check olib tashlanadi. Rad etilgan
+  savol qayta yuklanmaydi: kursor (oxirgi yuklangan id) audit jurnalida.
+"""
+import hashlib
+import urllib.parse
+
+from flask_babel import gettext as _
+from sqlalchemy import select
+
+from ..extensions import db
+from ..models import AuditLog, Question, QuestionVersion, Subtopic, Topic
+from .ai_tutor import Unavailable, _post
+from .content_import import check_question
+
+KONSPEKT_SUFFIX = ".K"
+SVG_MAX = 400_000
+VERDICTS = ("muammoli", "tekshirilmadi", "tayyor")
+CHECK_KEY = "ai_check"
+IMPORT_ACTION = "ai_import"
+TIMEOUT = 15
+RENDER_TIMEOUT = 90
+
+
+def konspekt_code(topic_code: str) -> str:
+    return topic_code + KONSPEKT_SUFFIX
+
+
+def is_konspekt(code: str | None) -> bool:
+    return bool(code) and code.endswith(KONSPEKT_SUFFIX)
+
+
+def svg_src(code: str) -> str:
+    return hashlib.sha256(code.strip("\n").encode()).hexdigest()[:16]
+
+
+def valid_svg(svg) -> bool:
+    return isinstance(svg, str) and len(svg) <= SVG_MAX and svg.lstrip().startswith("<svg")
+
+
+def _form_blocks(blocks) -> tuple[list[dict], list[str]]:
+    """Qoralama bloklari → muharrir bloklari (id'siz, ya'ni yangi). Ogohlantirishlar: chizilmagan sxema, tashlangan blok."""
+    from .content_editor import EDITABLE, _to_form
+    out, warn = [], []
+    for b in blocks if isinstance(blocks, list) else []:
+        kind, data = (b.get("kind"), b.get("data")) if isinstance(b, dict) else (None, None)
+        if kind not in EDITABLE or not isinstance(data, dict):
+            warn.append(_("«%(k)s» bloki muharrirda yo‘q — tashlandi", k=kind or "?"))
+            continue
+        form = _to_form(kind, data)
+        if kind == "mermaid":
+            if valid_svg(data.get("svg")):
+                form |= {"svg": data["svg"], "svg_src": svg_src(form.get("code", ""))}
+            elif data.get("svg_xato"):
+                warn.append(_("Chizma «%(t)s» SVG ga aylanmadi: %(e)s", t=form.get("title") or "—", e=str(data["svg_xato"])[:200]))
+        out.append({"kind": kind, "data": form})
+    return out, warn
+
+
+def _draft(d: dict) -> dict:
+    blocks, warn = _form_blocks(d.get("blocks"))
+    src = [{"nom": str(s.get("nom", ""))[:200], "betlar": [p for p in s.get("betlar") or [] if isinstance(p, int)][:10]}
+           for s in (d.get("sources") or [])[:10] if isinstance(s, dict)]
+    return {"title": d.get("title") or "", "level": d.get("level"), "blocks": blocks, "warnings": warn, "sources": src,
+            "created": (d.get("created_at") or "")[:16].replace("T", " "), "model": d.get("target") or ""}
+
+
+def for_topic(topic_id: int) -> dict:
+    """Muharrir uchun: {"lessons": {sub_id: qoralama}, "konspekt": qoralama|None, "questions": {hukm: soni}}.
+    Unavailable — AI xizmati ishlamayapti; LookupError — mavzu yo'q yoki katalog kodi yo'q."""
+    t = db.session.get(Topic, topic_id)
+    if t is None or not t.code:
+        raise LookupError(topic_id)
+    raw = _post("/v1/qoralama/" + urllib.parse.quote(t.code, safe=""), None, TIMEOUT)
+    subs = {s.code: s.id for s in db.session.scalars(select(Subtopic).where(Subtopic.topic_id == t.id)) if s.code}
+    lessons = {str(subs[d["lesson_code"]]): _draft(d) | {"code": d["lesson_code"]}
+               for d in raw.get("darslar") or [] if isinstance(d, dict) and d.get("lesson_code") in subs}
+    k = raw.get("konspekt")
+    code = konspekt_code(t.code)
+    konspekt = _draft(k) | {"code": code, "sub_id": subs.get(code)} if isinstance(k, dict) else None
+    counts = raw.get("savollar") if isinstance(raw.get("savollar"), dict) else {}
+    return {"lessons": lessons, "konspekt": konspekt, "questions": {v: int(counts.get(v) or 0) for v in VERDICTS},
+            "missing": sum(1 for c in subs if not is_konspekt(c)) - len(lessons)}
+
+
+def render_svg(code: str) -> str | None:
+    """Mermaid → SVG (AI xizmati). Ishlamasa yoki sxema xato bo'lsa None (saytda chizma matni ko'rinadi)."""
+    try:
+        svg = _post("/v1/chizma", {"code": code}, RENDER_TIMEOUT).get("svg")
+    except Unavailable:
+        return None
+    return svg if valid_svg(svg) else None
+
+
+# ---------------- AI savollari → Tekshiruv navbati ----------------
+
+def _cursor() -> int:
+    row = db.session.scalar(select(AuditLog).where(AuditLog.action == IMPORT_ACTION).order_by(AuditLog.id.desc()).limit(1))
+    return int((row.data or {}).get("last") or 0) if row else 0
+
+
+def _check(row: dict) -> dict:
+    return {"id": row["id"], "verdict": row.get("verdict") if row.get("verdict") in VERDICTS else "tekshirilmadi",
+            "answer": row.get("check_answer"), "model": row.get("check_target") or ""}
+
+
+def import_questions(actor_id: int | None = None, max_pages: int = 50) -> dict:
+    """Yangi AI savollarini navbatga yuklaydi va navbatdagi «tekshirilmadi»larning hukmini yangilaydi.
+    → {"added", "skipped", "no_lesson", "updated"}. Unavailable — AI xizmati ishlamayapti."""
+    rep = {"added": 0, "skipped": 0, "no_lesson": 0, "updated": 0}
+    last = _cursor()
+    subs = {s.code: s.id for s in db.session.scalars(select(Subtopic).where(Subtopic.code.is_not(None)))}
+    start = last
+    for _page in range(max_pages):
+        rows = _post(f"/v1/savollar?dan={last}", None, TIMEOUT).get("savollar") or []
+        if not rows:
+            break
+        for r in rows:
+            last = max(last, int(r["id"]))
+            q, sid = r.get("question") or {}, subs.get(r.get("lesson_code"))
+            if sid is None:
+                rep["no_lesson"] += 1
+                continue
+            sig = f"ai:{r['id']}"
+            if check_question(q) or db.session.scalar(select(Question.id).where(Question.sig == sig)):
+                rep["skipped"] += 1
+                continue
+            row = Question(subtopic_id=sid, type=q["type"], difficulty=q["difficulty"], text=q["text"].strip(),
+                           data={**(q.get("data") or {}), CHECK_KEY: _check(r)}, answer=q["answer"],
+                           explanation=q.get("explanation"), source="ai", status="review", sig=sig)
+            db.session.add(row)
+            db.session.flush()
+            db.session.add(QuestionVersion(question_id=row.id, version=1, change_note="ai"))
+            rep["added"] += 1
+    if last != start:
+        db.session.add(AuditLog(actor_id=actor_id, action=IMPORT_ACTION, entity="ai_savollar", entity_id=str(last),
+                                data={"last": last, **rep}))
+    rep["updated"] = _refresh_verdicts()
+    db.session.commit()
+    return rep
+
+
+def _refresh_verdicts() -> int:
+    """Navbatdagi «tekshirilmadi» savollar: AI xizmati keyin tekshirgan bo'lsa hukm yangilanadi."""
+    pending = list(db.session.scalars(select(Question).where(
+        Question.source == "ai", Question.status == "review", Question.data[CHECK_KEY]["verdict"].astext == "tekshirilmadi")))
+    by_id = {q.data[CHECK_KEY]["id"]: q for q in pending if isinstance(q.data[CHECK_KEY].get("id"), int)}
+    n, ids = 0, list(by_id)
+    for i in range(0, len(ids), 200):
+        got = _post("/v1/savollar?id=" + ",".join(map(str, ids[i:i + 200])), None, TIMEOUT).get("hukm") or {}
+        for key, row in got.items():
+            q = by_id.get(int(key))
+            if q is not None and row.get("verdict") in VERDICTS and row["verdict"] != "tekshirilmadi":
+                q.data = {**q.data, CHECK_KEY: _check(row | {"id": int(key)})}
+                n += 1
+    return n
+
+
+def check_info(q: Question) -> dict | None:
+    """Navbat kartasi uchun: ikkinchi model hukmi va uning javobi."""
+    c = (q.data or {}).get(CHECK_KEY)
+    return c if isinstance(c, dict) else None

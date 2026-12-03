@@ -71,6 +71,35 @@ def init_app(app):
                    f"{c['blocks']} blok, {c['questions']} savol. Avval bor bo'lgani uchun o'tkazilgan savollar: "
                    f"{r.skipped_questions}.")
 
+    @app.cli.command("katalog-yuklash")
+    @click.option("--versiya", default="2025", help="ai_service/spetsifikatsiya/<versiya>.json va darslar-<versiya>.json")
+    @click.option("--eskilarini-almashtirish", "replace", is_flag=True,
+                  help="Katalogda yo'q mavzu va kichik mavzularni o'chirish; savollar mos darsga ko'chadi.")
+    def load_catalog(versiya, replace):
+        """Sayt mavzularini spetsifikatsiya va darslar katalogidan yaratadi yoki yangilaydi (13e): bo'lim → bosh mavzu →
+        dars. Avval pg_dump bilan zaxira oling."""
+        from sqlalchemy import select
+
+        from .extensions import db
+        from .models import Course
+        from .services import spec_catalog
+        course = db.session.scalar(select(Course).order_by(Course.id))
+        if course is None:
+            raise click.ClickException("Kurs yo'q: avval `flask kontent-yuklash`")
+        lessons = spec_catalog.load_lessons(versiya)
+        try:
+            made = spec_catalog.sync(course, spec_catalog.load_catalog(versiya), lessons)
+            moved = spec_catalog.replace_old(lessons) if replace else None
+        except spec_catalog.CatalogError as e:
+            db.session.rollback()
+            raise click.ClickException(str(e))
+        db.session.commit()
+        click.echo(f"Yangi: {made['sections']} bo'lim, {made['topics']} mavzu, {made['subtopics']} dars.")
+        if moved:
+            d = moved["deleted"]
+            click.echo(f"O'chirildi: {d['sections']} bo'lim, {d['topics']} mavzu, {d['subtopics']} kichik mavzu. "
+                       f"Darsga ko'chirildi: {moved['questions']} savol, {moved['generators']} qo'shimcha generator.")
+
     @app.cli.command("eski-testlarni-siqish")
     def compress_attempts():
         """7 kundan eski yakunlangan testlarni siqadi: natijalar saqlanadi, joy kamayadi. Takroriy ishga tushirish xavfsiz."""

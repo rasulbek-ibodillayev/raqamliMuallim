@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .. import db, router
 from ..config import EMBED_MODEL, Config
-from . import chunker, embed, questions, sessions, spec, uz
+from . import chunker, embed, questions, sessions, spec, topics, uz
 from .llm import Caller, image_part, render_page
 from .readers import UnsupportedFile, docx_blocks, read
 
@@ -265,20 +265,8 @@ def index_questions(conn, cfg: Config, caller: Caller, path: Path, source_id: in
             "flags": dict(flags), **({"failed": failed} if failed else {})}
 
 
-# --- mavzuga bog'lash ------------------------------------------------------------------------------------------------
-
-def link_topics(conn, version: str) -> dict:
-    """Embedding bo'yicha eng yaqin kichik mavzu (LLM'siz). Ball 13c qamrov tahlilida tekshiriladi."""
-    n = {}
-    for table in ("rag_chunks", "src_questions"):
-        n[table] = conn.execute(
-            f"UPDATE {table} t SET topic_code = s.code, topic_score = s.score FROM ("
-            f"  SELECT t2.id, best.code, best.score FROM {table} t2 CROSS JOIN LATERAL ("
-            f"    SELECT code, 1 - (st.embedding <=> t2.embedding) AS score FROM spec_topics st "
-            f"    WHERE st.version = %s AND st.parent IS NOT NULL AND st.embedding IS NOT NULL "
-            f"    ORDER BY st.embedding <=> t2.embedding LIMIT 1) best "
-            f"  WHERE t2.embedding IS NOT NULL AND t2.topic_code IS NULL) s WHERE t.id = s.id", (version,)).rowcount
-    return n
+# Variantsiz savolda string_agg NULL — COALESCE'siz butun matn NULL bo'lib, " " embedding qilinardi (2026-12-02 gacha)
+QUESTION_TEXT = "text || coalesce(' ' || (SELECT string_agg(o, ' ') FROM jsonb_array_elements_text(options) o), '')"
 
 
 # --- asosiy ----------------------------------------------------------------------------------------------------------
@@ -331,13 +319,12 @@ def run(conn, cfg: Config, only: list[str] | None = None, file: str | None = Non
     _drop_orphans(conn)
     report["embedded"] = {
         "rag_chunks": embed.embed_pending(conn, cfg, "rag_chunks", "text"),
-        "src_questions": embed.embed_pending(conn, cfg, "src_questions",
-                                             "text || ' ' || (SELECT string_agg(o, ' ') FROM jsonb_array_elements_text(options) o)"),
+        "src_questions": embed.embed_pending(conn, cfg, "src_questions", QUESTION_TEXT),
     }
     try:
         version = spec.current_version()
-        spec.load(conn, cfg, version)                                  # embedding'i yo'q mavzular (model almashganda)
-        report["linked"] = link_topics(conn, version)
+        changed = spec.load(conn, cfg, version)        # yangi/o'zgargan mavzular va model almashganda — embedding
+        report["linked"] = topics.link(conn, version, everything=changed > 0)
     except FileNotFoundError:
         report["linked"] = "spetsifikatsiya katalogi yo'q"
     report["llm"] = {"calls": caller.calls, "cached": caller.cached}

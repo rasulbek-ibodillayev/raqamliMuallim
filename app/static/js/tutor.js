@@ -1,11 +1,54 @@
 /* raqamliMuallim — AI tutor sahifasi */
 
-/* AI tutor sahifasi: suhbatni tiklash, yangi savolni qo'shish va saqlash.
-   msgs — [{ role: "user" | "ai", html }] (namunadagi boshlang'ich suhbat serverdan keladi). */
+/* AI tutor sahifasi: suhbatni tiklash, savol yuborish, javobni oqim bilan ko'rsatish va saqlash.
+   msgs — [{ role: "user" | "ai", html, text }] (namunadagi boshlang'ich suhbat serverdan keladi).
+   Javob: POST /app/tutor/savol → {stream} → EventSource: delta (matn bo'lagi), reset (boshidan), bloklar (yakuniy
+   ko'rinish: AI xizmati Markdown'ni bloklarga aylantirgan), xato (AI ishlamasa — darslik parchalari). */
 window.rmTutor = function () {
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  // **qalin** va `kod` — matn avval tozalanadi, keyin faqat shu ikki belgi tegga aylanadi
+  function inline(s) {
+    return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  }
+  function plain(s) { return "<p>" + esc(s).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>") + "</p>"; }
+  function icon(name) { return '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+  function block(b) {
+    if (b.t === "p") return "<p>" + inline(b.text) + "</p>";
+    if (b.t === "h") return "<h3>" + inline(b.text) + "</h3>";
+    if (b.t === "list") {
+      var tag = b.ordered ? "ol" : "ul";
+      // start — kod bloki bilan bo'lingan raqamli ro'yxat davomi (3., 4., …)
+      return "<" + tag + (b.start ? ' start="' + (b.start | 0) + '"' : "") + ">" + b.items.map(function (i) { return "<li>" + inline(i) + "</li>"; }).join("") + "</" + tag + ">";
+    }
+    // Sayt kod bloki ko'rinishida (_ui.html code makrosi; ranglash — serverdagi bloklarda, bu yerda oddiy matn)
+    if (b.t === "code") return '<div class="code"><div class="code-head"><span>' + esc(b.lang || "Kod") + "</span></div><pre><code>" + esc(b.code) + "</code></pre></div>";
+    if (b.t === "table") {
+      return '<div class="table-wrap"><table class="table"><thead><tr>' +
+        b.head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        b.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>"; }).join("") +
+        "</tbody></table></div>";
+    }
+    return "";
+  }
+  function sources(list) {
+    return (list || []).map(function (s) {
+      var pages = s.betlar && s.betlar.length ? ", " + s.betlar.join(", ") + "-bet" : "";
+      return '<span class="source">' + icon("book") + esc(rmT("tutorSource") + " " + s.nom + pages) + "</span>";
+    }).join(" ");
+  }
+  function excerpts(list) {
+    return (list || []).map(function (p) {
+      return '<blockquote class="muted">' + esc(p.text) + "</blockquote>" +
+        '<span class="source">' + icon("book") + esc(rmT("tutorSource") + " " + p.nom + (p.bet ? ", " + p.bet + "-bet" : "")) + "</span>";
+    }).join("");
+  }
+  // Brauzerdan ketadigan suhbat: faqat matn, oxirgi xabarlar (server ham qisqartiradi)
+  function pastMsgs(msgs) {
+    return msgs.filter(function (m) { return !m.seed && m.text; }).slice(-6)
+      .map(function (m) { return { role: m.role, text: m.text.slice(0, 1500) }; });
+  }
   return {
-    msgs: [], restored: false, typing: false, startedAt: null,
+    msgs: [], restored: false, typing: false, startedAt: null, busy: false,
     init: function () {
       var self = this, saved = rmTutorStore.load();
       if (saved && saved.msgs.length) { this.msgs = saved.msgs; this.startedAt = saved.savedAt; this.restored = true; }
@@ -29,16 +72,68 @@ window.rmTutor = function () {
     ask: function (text) {
       var self = this;
       text = (text || "").trim();
-      if (!text) return;
-      this.msgs.push({ role: "user", html: esc(text) });
-      this.persist(); this.typing = true; this.scroll();
-      // Namunada AI javobi soxta; backendda /api/tutor oqim (stream) bilan javob qaytaradi
-      setTimeout(function () {
-        self.typing = false;
-        if (self.startedAt === null) return;            // javob kutilayotganda suhbat tozalandi
-        self.msgs.push({ role: "ai", html: "<p>" + esc(rmT("tutorDemo", { q: text.slice(0, 80) })) + "</p>" });
-        self.persist(); self.scroll();
-      }, 900);
+      if (!text || this.busy) return;
+      var past = pastMsgs(this.msgs);
+      this.msgs.push({ role: "user", html: esc(text), text: text });
+      this.persist(); this.typing = true; this.busy = true; this.scroll();
+      fetch("/app/tutor/savol", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json",
+                   "X-CSRFToken": (document.querySelector('meta[name="csrf-token"]') || {}).content || "" },
+        body: JSON.stringify({ q: text, tarix: past })
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (d.ok && d.stream) return self.listen(d.stream);
+          self.fail(d.error || rmT("tutorOff"));
+        })
+        .catch(function () { self.fail(rmT("offlineShort")); });
+    },
+    /* Oqim: javob kelishi bilan yoziladi, oxirida bloklar bilan almashtiriladi */
+    listen: function (url) {
+      var self = this, raw = "", msg = null, done = false;
+      var es = new EventSource(url);
+      function current() {
+        if (!msg) {
+          self.typing = false;
+          self.msgs.push({ role: "ai", html: "", text: "" });
+          msg = self.msgs[self.msgs.length - 1];
+        }
+        return msg;
+      }
+      function finish() { done = true; es.close(); self.busy = false; self.typing = false; self.persist(); self.scroll(); }
+      es.addEventListener("delta", function (e) {
+        raw += JSON.parse(e.data).t;
+        current().html = plain(raw);
+        self.scroll();
+      });
+      es.addEventListener("reset", function () { raw = ""; if (msg) msg.html = ""; });
+      es.addEventListener("bloklar", function (e) {
+        var d = JSON.parse(e.data), m = current();
+        m.html = d.bloklar.map(block).join("") + (d.manbalar.length ? '<div class="row wrap row-sm u-mt-8">' + sources(d.manbalar) + "</div>" : "");
+        m.text = raw;
+        finish();
+      });
+      es.addEventListener("xato", function (e) {
+        var d = JSON.parse(e.data), m = current();
+        var text = d.kod === "user_limit" ? rmT("tutorLimit", { n: d.limit }) : d.kod === "busy" ? rmT("tutorBusy") : rmT("tutorOff");
+        m.html = "<p>" + esc(text) + "</p>" + (d.parchalar && d.parchalar.length ? "<p>" + esc(rmT("tutorExcerpts")) + "</p>" + excerpts(d.parchalar) : "");
+        m.text = "";
+        finish();
+      });
+      // Ulanish uzildi (tarmoq, token eskirgan): EventSource o'zi qayta ulanmasin
+      es.onerror = function () {
+        if (done) return;
+        var m = current();
+        m.html = (raw ? plain(raw) : "") + "<p class=\"muted\">" + esc(rmT("tutorCut")) + "</p>";
+        m.text = raw;
+        finish();
+      };
+    },
+    fail: function (text) {
+      this.typing = false; this.busy = false;
+      this.msgs.push({ role: "ai", html: "<p>" + esc(text) + "</p>", text: "" });
+      this.persist(); this.scroll();
     },
     /* Test natijasidagi «Yechimini ko'rish»: savol va yechimi serverdan (shablonda tozalangan HTML) */
     solve: function (ref) {
@@ -60,6 +155,7 @@ window.rmTutor = function () {
     },
     send: function (ev) {
       var ta = ev.target.querySelector("textarea");
+      if (this.busy) return;
       this.ask(ta.value); ta.value = ""; ta.style.height = "auto";
     },
     reset: function () {

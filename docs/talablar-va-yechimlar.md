@@ -149,7 +149,11 @@ metodika savollari yo'q). Talablar manbasi: buyurtmachining «RAG promptlar.docx
   `pg_dump`). Progress, foydalanuvchilar, savollar banki va ekspertiza asosiy saytda qoladi.
 - **Shaxsiy ma'lumot** AI xizmatiga bormaydi: foydalanuvchi faqat anonim xesh bilan (limit uchun).
 - **Javob oqimi:** sayt 5 daqiqalik imzoli token beradi, brauzer SSE oqimini nginx orqali to'g'ridan-to'g'ri xizmatdan oladi
-  (uzun oqim sayt oqimlarini band qilmaydi).
+  (uzun oqim sayt oqimlarini band qilmaydi). **Bajarildi (13d):** token xizmatda chiqariladi — sayt `POST /v1/javob`
+  ("oqim": true) bilan so'rovni `ai_streams`ga qo'yadi (matn URL va nginx logiga tushmaydi), token = so'rov id + HMAC,
+  5 daqiqa, bir marta. Brauzer `/app/tutor/oqim/<token>` ni ochadi: serverda nginx uni xizmatning `/v1/oqim/` iga
+  beradi, ishlab chiqishda sayt o'zi uzatadi. Model cheklangan Markdown yozadi, xizmat uni dars bloklari kabi JSON
+  bloklarga aylantiradi (p, h, list, code, table) — HTML modeldan kelmaydi.
 - **AI ishlamasa** sayt ishlayveradi: reja algoritmdan, savollar bank va shablondan, tutor «AI vaqtincha ishlamayapti» deydi.
 
 **Yuklama (savol 2026-11-29: 2000 foydalanuvchi bir vaqtda).** Bepul limitlar (daqiqasiga o'nlab, kuniga yuzlab so'rov) bunday
@@ -166,6 +170,51 @@ cho'qqini o'zi ko'tarmaydi, shuning uchun AI'ga boradigan so'rovlar kamaytirilad
 6. *Hammasi ishlamasa:* RAG topgan darslik parchalari ko'rsatiladi (5-qator, «Modelsiz»).
 
 Uzun SSE ulanishlari uchun xizmat serverda asinxron worker'lar (gevent) bilan ishga tushiriladi (16-bosqich).
+
+**Savollardagi nuqsonlar (talab 2026-11-29: namunaviy va eski savollardagi muammolar bartaraf etilsin).** Asl matn (fayl, sahifa,
+xom matn) doim saqlanadi; har tuzatish sababi bilan yoziladi va qaytarib olinadi. Tartib — arzonidan qimmatiga:
+
+1. *Shakl (avtomatik, LLM'siz):* apostrof variantlari, lotin so'z ichidagi kirill harflar (va aksincha), qator oxiridagi bo'g'in
+   ko'chirish, ortiqcha bo'shliq, javob belgilari (`A)`, `a.`, `(A)`, `A-`) bir ko'rinishga, bir qatorga yopishgan variantlar,
+   sahifa sarlavhasi va reklama qatorlari (kanal, sayt nomlari), so'z ichidagi OCR chalkashligi (0/O, 1/l) — faqat so'zda, sonda emas.
+2. *Tuzilish:* variantsiz savol, 4 tadan boshqa variant, bir xil variantlar, kalit yo'q — belgi bilan. Fayl oxiridagi kalitlar
+   jadvali («1-A 2-C») savollarga avtomatik bog'lanadi.
+3. *Takrorlar:* fayllar orasidagi bir xil savol bitta bo'ladi, manbalari va sessiya sanalari ro'yxat bilan (dolzarblik vaznida
+   har sessiya hisobga kiradi).
+4. *Buzilgan matn (OCR):* faqat shunday belgilangan savolni model tiklaydi («mazmunni o'zgartirma»); sonlar, kod va formulalar
+   o'zgarmaganini skript tekshiradi, farq ekspertga ko'rsatiladi.
+5. *Mazmun xatosi (noto'g'ri kalit, ikki ma'noli savol):* ikki xil model mustaqil yechadi (2a, 3-g'oya); kalit bilan kelishmasa —
+   «muammoli», ekspertga birinchi navbatda. Kalit avtomatik almashtirilmaydi.
+6. *Rasmli savol* («rasmda…», «jadvalda…»): rasm PDF sahifasidan qirqib olinadi; topilmasa belgi.
+
+Hech bir savol tashlab ketilmaydi: tuzatib bo'lmagani belgi bilan saqlanadi va ekspert navbatiga tushadi.
+
+**Indekslash (13b, qaror 2026-11-29).** Manbalar ko'rigi (`python -m ai_service.ingest.survey`): 103 fayl, 5 757 sahifa;
+darsliklarda matn qatlami bor (faqat «Informatika 10-sinf 2017» to'liq skaner), savol fayllarining ko'pi skaner yoki rasm
+(≈290 sahifa + DOCX ichidagi rasmlar), kirillcha qismlar bor.
+
+- *OCR — Tesseract emas, vision model* (`vision` profili: Gemini Flash-Lite, Gemma 4, OpenRouter Nemotron VL). Sabab: test sahifasida jadval,
+  formula, kod, variantlar — vision tuzilmani (savol, variantlar, belgilangan javob) to'g'ridan-to'g'ri beradi; o'rnatish kerak
+  emas; ≈1000 so'rov bepul limitga sig'adi. Test sahifalari rangli (javob rang bilan belgilangan bo'lishi mumkin), darslik —
+  kulrang. Natija keshda abadiy: qayta ishga tushirish token sarflamaydi. Fondagi ish daqiqasiga 15 so'rovgacha.
+- *Savollarni ajratish:* model faqat ajratadi («matnni o'zgartirma, kalitni taxmin qilma»); tozalash va tekshirish —
+  `ingest/questions.py` (deterministik). DOCX'da qalin/rangli/tagiga chizilgan variant — kalit nomzodi. Kirillcha «В» va «Д»
+  belgisi ikki ma'noli (lotin harfiga o'xshash yoki kirill tartibi) — kalit olinmaydi, ekspert hal qiladi.
+- *Spetsifikatsiya katalogi* git'da: `ai_service/spetsifikatsiya/2025.json` (12 bo'lim, 28 kichik mavzu). Qoralamani model
+  tuzgan, hujjatdagi 160 bandning hammasi tavsiflarda borligi skript bilan tekshirildi. Kichik mavzu nomlari hujjatda yo'q —
+  model qisqa nom bergan. Bo'limlar bo'yicha savollar yig'indisi 36, hujjatdagi jami 35 — farq hujjatning o'zida.
+- *Mavzuga bog'lash:* embedding bo'yicha eng yaqin kichik mavzu va ball (LLM'siz). Aniqligi 13c'da o'lchanadi — birinchi
+  sinovda Photoshop savoli veb-dizaynga bog'langan, ya'ni faqat embedding yetarli emas (kalit so'zlar qo'shiladi).
+- *Sessiya sanasi* fayl nomidan; aniqlab bo'lmagani `manbalar/attestatsiya_savollari/sessiyalar.json` da qo'lda.
+  Fayl qayta ishlanmasdan yangilanadi. `repetitsiya` va `demo` alohida tur. Sanasi noma'lum fayllar (foydalanuvchi bilmaydi,
+  2026-11-30) sanasiz yoki faqat yil bilan qoladi.
+- *Manba vazni (qaror 2026-11-30):* `rag_sources.weight` = papka koeffitsiyenti × fayl turi koeffitsiyenti (`manbalar.json`,
+  `tur_koeffitsiyent`): repetitsiya va demo — 0.5, haqiqiy attestatsiya — 1.0. Dolzarblikda (13g) ishlatiladi.
+- *Rad etilgan sahifa (2026-11-30):* Gemini darslik matnini `RECITATION` filtri bilan qaytarmaydi (mualliflik ruxsati
+  borligini model bilmaydi). Zanjirga OpenRouter `nemotron-3.5-super-vl:free` qo'shildi (`reasoning` o'chiq, bepul tarif
+  akkauntga kuniga ≈50 so'rov). Bitta sahifa uchun jami kutish 15 daqiqa; o'qilmagan sahifa `failed`, fayl `partial` —
+  keyingi ishga tushirishda faqat shu sahifalar qayta uriniladi (qolgani keshdan). 503 dagi chetlatish 10 daqiqagacha.
+- *Qayta ishlash:* `python -m ai_service indeks [papka] [--fayl NOM] [--qayta]` — tozalash qoidalari o'zgarganda `--qayta`.
 
 **O'quv reja AI'da emas.** Reja deterministik algoritm (`plan.py`): ulushlar (`subtopics.weight`), mavzular ketma-ketligi
 (`topic_prerequisites`), diagnostika va dolzarblik vazni. AI faqat rejaga qisqa izoh yozishi mumkin. Sabab: bepul, barqaror, tekshiriladi.

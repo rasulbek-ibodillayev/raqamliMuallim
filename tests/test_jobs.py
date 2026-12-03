@@ -469,7 +469,7 @@ def test_expert_sees_running_out_lessons(app, as_role):
         db.session.commit()
         assert [r["id"] for r in stock.current()] == [sid] and stock.current(set()) == []
     html = e.get("/ekspert/").text
-    assert "1 ta kichik mavzuda o‘qituvchilarga yangi savol tugayapti" in html and name in html and "7 ta o‘qituvchida kam qoldi" in html
+    assert "1 ta darsda o‘qituvchilarga yangi savol tugayapti" in html and name in html and "7 ta o‘qituvchida kam qoldi" in html
 
 
 # ---------------- Admin ----------------
