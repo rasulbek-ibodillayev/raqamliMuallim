@@ -253,7 +253,10 @@ def lesson_topic(topic_id):
     if request.headers.get("X-RM-Pack") == "1":
         from ..services import offline
         pack = {sid: url_for("test.attempt", attempt_uuid=u) for sid, u in offline.page_tests(current_user.id, topic_id).items()}
-    return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack,
+    # Ekspert tasdiqlagan yechish usullari (13e) — AI xizmatidan, keshlangan; xizmat ishlamasa blok chiqmaydi
+    from ..services import solution_review
+    ways = solution_review.methods([p["code"] for p in lesson["parts"] if p.get("code")])
+    return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack, ways=ways,
                            open_n=len(gate) if pack is not None else open_lessons(gate), gate=gate, pass_min=m.PASS_MIN,
                            rids=catalog.lesson_result_ids(current_user.id, topic_id),
                            all_passed=all(p is not None and p >= m.PASS_MIN for p in gate), tts_on=_tts_on(),

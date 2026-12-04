@@ -1,0 +1,107 @@
+{% extends "layouts/panel.html" %}
+{% from "partials/ai_blocks.html" import ai_blocks, ai_text %}
+{% block title %}{{ _("Yechimlar") }}{% endblock %}
+{% block heading %}{{ _("Yechimlar") }}{% endblock %}
+{% block content %}
+{#
+  13e: eski (attestatsiya, repetitsiya) savollar — modellar mustaqil yechgan (A — manba bilan to'liq yechim, B/C —
+  kalitni ko'rmagan tekshiruvchilar). Ekspert kalitni tasdiqlaydi yoki tuzatadi, buzilgan savolni rad etadi;
+  tasdiqlangan yechim darsning «yechish usuli» bo'lishi mumkin (AI tutor uchun eng ustuvor manba, o'qituvchiga darsda).
+#}
+{% set roles = {"A": _("To‘liq yechim (manba bilan)"), "B": _("Tekshiruvchi model"), "C": _("Uchinchi model"), "J": _("Javoblarni solishtirish")} %}
+{% set verdicts = {"kalit_shubhali": (_("Kalit shubhali"), "red"), "farq": (_("Modellar kelishmadi"), "red"),
+                   "kalitsiz_farq": (_("Kalitsiz, kelishmadi"), "red"), "yechilmadi": (_("Yechilmadi"), "yellow"),
+                   "rasm": (_("Rasm kerak"), "yellow"), "kalitsiz_kelishgan": (_("Kalitsiz, kelishdi"), "green"),
+                   "kelishgan": (_("Kalit bilan kelishdi"), "green")} %}
+{% call page_head(_("Yechimlar ekspertizasi"), _("Eski savollarni modellar mustaqil yechgan. Kalitni tasdiqlang yoki tuzating; yaxshi yechimni darsning yechish usuli qiling — AI tutor unga birinchi tayanadi, o‘qituvchi darsda ko‘radi.")) %}{% endcall %}
+
+{% if errors %}<p class="alert alert-red">{{ errors.values()|join(" ") }}</p>{% endif %}
+{% if res is none %}
+<div class="card card-pad stack stack-sm"><p class="strong">{{ _("AI xizmati ishlamayapti") }}</p>
+  <p class="small muted">{{ _("Yechimlar AI xizmati bazasida saqlanadi. Xizmat ishga tushgach sahifani yangilang.") }}</p></div>
+{% else %}
+<nav class="row row-sm wrap" aria-label="{{ _('Holat') }}">
+  {% for key, label in (("kutmoqda", _("Kutmoqda")), ("tasdiqlandi", _("Tasdiqlangan")), ("rad", _("Rad etilgan"))) %}
+  <a class="btn btn-sm {{ 'btn-primary' if status == key else 'btn-outline' }}" href="{{ url_for('expert.solutions', holat=key) }}"
+     {{ 'aria-current=page' if status == key }}>{{ label }} <span class="num">{{ res.sonlar.get(key, 0) }}</span></a>
+  {% endfor %}
+</nav>
+
+<div class="stack">
+{% for q in res.savollar %}
+  {% set v = verdicts.get(q.verdict, (q.verdict, "gray")) %}
+  {% set choice = q.options and q.options|length >= 2 %}
+  {% set a = (q.yechimlar|selectattr("role", "equalto", "A")|list or [none])[0] %}
+  <article class="card" id="y{{ q.id }}">
+    <div class="card-head">
+      <div class="stack q-where">
+        <div class="row row-sm wrap small">
+          <span class="badge badge-{{ v[1] }}">{{ v[0] }}</span>
+          {% if q.where %}<span class="pk pk-lesson">{{ icon("note", "ico-sm") }}{{ _("Mavzu") }}</span><b>{{ q.where[0] }}</b>
+            <span class="muted">· {{ _("Dars") }}: {{ q.where[1] }}</span>
+          {% else %}<span class="muted">{{ _("Darsga bog‘lanmagan") }}</span>{% endif %}
+        </div>
+        {% if q.reasons %}<span class="xs muted">{{ q.reasons|join(" · ") }}</span>{% endif %}
+      </div>
+      <span class="xs muted num">#{{ q.id }}</span>
+    </div>
+    <div class="card-pad stack stack-sm">
+      <p class="strong sol-text">{{ q.text }}</p>
+      {% if q.rasm %}<img class="sol-img" src="{{ url_for('expert.solution_image', digest=q.rasm) }}" alt="{{ _('Savol rasmi (manba sahifasi)') }}" loading="lazy">{% endif %}
+      {% if choice %}
+      <ol class="sol-opts">{% for o in q.options %}<li class="{{ 'is-key' if q.answer and loop.index0 in (q.answer.get('keys') or []) }}"><b>{{ letters[loop.index0] }})</b> {{ o }}</li>{% endfor %}</ol>
+      {% endif %}
+      <p class="small">{{ _("Manbadagi kalit:") }} <b>{{ q.key_text or _("yo‘q") }}</b></p>
+
+      {% for s in q.yechimlar %}
+      <details class="sol-card" {{ 'open' if s.role == 'A' }}>
+        <summary class="row row-sm wrap small"><b>{{ roles.get(s.role, s.role) }}</b><span class="muted">{{ s.target }}</span>
+          <span>{{ _("Javob:") }} <b>{{ s.answer_text or "—" }}</b></span>
+          {% if q.answer %}<span class="badge badge-{{ 'green' if s.agree else 'red' }}">{{ _("kalitga mos") if s.agree else _("kalitdan farq") }}</span>{% endif %}
+          {% if s.method_source %}<span class="xs muted">{{ _("usul manbasi:") }} {{ s.method_source }}</span>{% endif %}
+        </summary>
+        {% if s.blocks %}{{ ai_blocks(s.blocks) }}{% endif %}
+      </details>
+      {% endfor %}
+
+      {% if q.expert_note %}<p class="small"><b>{{ _("Ekspert izohi:") }}</b> {{ q.expert_note }}</p>{% endif %}
+
+      {% if status == "kutmoqda" %}
+      <form class="stack stack-sm sol-form" action="{{ url_for('expert.solution_decide', qid=q.id, dan=after) }}" method="post"
+            x-data="{ ok: true, way: false }">
+        {{ csrf() }}
+        <div class="row row-sm wrap">
+          <label class="check"><input type="radio" name="holat" value="tasdiqlandi" checked @change="ok = true"><span>{{ _("Tasdiqlash") }}</span></label>
+          <label class="check"><input type="radio" name="holat" value="rad" @change="ok = false"><span>{{ _("Rad etish (savol buzilgan yoki fanga tegishli emas)") }}</span></label>
+        </div>
+        <fieldset class="stack stack-sm" x-show="ok">
+          <legend class="small strong">{{ _("To‘g‘ri javob") }}</legend>
+          {% if choice %}
+          <div class="row row-sm wrap">{% for o in q.options %}
+            <label class="check"><input type="checkbox" name="kalit" value="{{ loop.index0 }}" {{ 'checked' if q.answer and loop.index0 in (q.answer.get('keys') or []) }}> {{ letters[loop.index0] }}</label>
+          {% endfor %}</div>
+          {% else %}
+          <input class="input" name="kalit_qiymat" value="{{ q.key_text or (a.answer_text if a else '') or '' }}" maxlength="300" aria-label="{{ _('To‘g‘ri javob') }}">
+          {% endif %}
+          {% if q.lesson_code and a and a.blocks %}
+          <label class="check"><input type="checkbox" name="usul" value="1" x-model="way"> {{ _("Yechimni shu darsning yechish usuli qilish") }}</label>
+          <div class="stack stack-sm" x-show="way" x-cloak>
+            <input class="input" name="usul_nom" maxlength="200" value="{{ q.where[1] if q.where else '' }}" aria-label="{{ _('Usul nomi') }}" placeholder="{{ _('Usul nomi') }}">
+            <textarea class="textarea mono" name="usul_matn" rows="8" aria-label="{{ _('Usul matni') }}">{{ ai_text(a.blocks) }}</textarea>
+            <span class="xs muted">{{ _("Oddiy matn: «- » ro‘yxat, «1. » raqamli ro‘yxat, «### » sarlavha, ``` kod.") }}</span>
+          </div>
+          {% endif %}
+        </fieldset>
+        <textarea class="textarea" name="izoh" rows="2" maxlength="1000" placeholder="{{ _('Izoh (ixtiyoriy)') }}" aria-label="{{ _('Izoh') }}"></textarea>
+        <div><button class="btn btn-primary" type="submit">{{ _("Qarorni saqlash") }}</button></div>
+      </form>
+      {% endif %}
+    </div>
+  </article>
+{% else %}
+  <div class="card card-pad"><p class="muted">{{ _("Bu ro‘yxat bo‘sh.") }}</p></div>
+{% endfor %}
+</div>
+{% if res.keyingi %}<p><a class="btn btn-outline" href="{{ url_for('expert.solutions', holat=status, dan=res.keyingi) }}">{{ _("Keyingi sahifa") }}{{ icon("arrow-right", "ico-sm") }}</a></p>{% endif %}
+{% endif %}
+{% endblock %}

@@ -115,8 +115,15 @@
   }
 
   // Sxema: <img src="data:image/svg+xml;base64,…"> → xavfsiz inline SVG (faqat ruxsat etilgan teglar va atributlar)
-  var SVG_TAGS = /^(svg|g|rect|circle|ellipse|line|path|polyline|polygon|text|tspan|defs|marker|title|desc)$/;
-  var SVG_ATTR = /^(viewBox|width|height|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry|d|points|fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|font-family|font-size|font-weight|text-anchor|dominant-baseline|transform|opacity|fill-opacity|stroke-opacity|id|markerWidth|markerHeight|refX|refY|orient|marker-end|marker-start|preserveAspectRatio|xmlns)$/;
+  // Mermaid ranglari, shriftlari va to'ldirishi <style> va class orqali beriladi: ular saqlanadi (2026-12-04 — usiz mindmap
+  // qora shakllar bo'lib chiqqan edi). CSS dan tashqi url(), @import va expression() olib tashlanadi — hech narsa yuklanmaydi.
+  var SVG_TAGS = /^(svg|g|rect|circle|ellipse|line|path|polyline|polygon|text|tspan|defs|marker|title|desc|style)$/;
+  var SVG_ATTR = /^(viewBox|width|height|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry|d|dx|dy|points|fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|font-family|font-size|font-weight|font-style|text-anchor|dominant-baseline|alignment-baseline|transform|opacity|fill-opacity|stroke-opacity|id|class|style|markerWidth|markerHeight|markerUnits|refX|refY|orient|marker-end|marker-start|preserveAspectRatio|xmlns)$/;
+  var svgSeq = 0;
+  function safeCss(css) {
+    return css.replace(/@import[^;]*;?/gi, "").replace(/expression\s*\(/gi, "(")
+      .replace(/url\(\s*(['"]?)(?!#)[^)]*\)/gi, "none");
+  }
   function inlineSvg(img) {
     var m = /^data:image\/svg\+xml;base64,(.*)$/.exec(img.getAttribute("src") || "");
     if (!m) return null;
@@ -126,17 +133,20 @@
     var svgIn = doc.documentElement;
     if (!svgIn || svgIn.nodeName !== "svg") return null;
     var NS = "http://www.w3.org/2000/svg";
+    // Mermaid hamma sxemaga id="my-svg" beradi: sahifadagi bir nechta sxemaning uslublari aralashmasin
+    var uid = "tm-svg-" + (++svgSeq), own = new RegExp((svgIn.getAttribute("id") || "my-svg").replace(/[^\w-]/g, ""), "g");
     function copy(el) {
       if (!SVG_TAGS.test(el.nodeName)) return null;
       var out = document.createElementNS(NS, el.nodeName);
       Array.prototype.slice.call(el.attributes).forEach(function (a) {
         var v = a.value;
         if (!SVG_ATTR.test(a.name) || /url\(\s*['"]?(?!#)/i.test(v) || /javascript:/i.test(v)) return;
-        out.setAttribute(a.name, v);
+        if (a.name === "style") v = safeCss(v);
+        out.setAttribute(a.name, v.replace(own, uid));
       });
       Array.prototype.slice.call(el.childNodes).forEach(function (c) {
-        if (c.nodeType === 3) out.appendChild(document.createTextNode(c.textContent));
-        else if (c.nodeType === 1) { var k = copy(c); if (k) out.appendChild(k); }
+        if (c.nodeType === 3) out.appendChild(document.createTextNode(el.nodeName === "style" ? safeCss(c.textContent).replace(own, uid) : c.textContent));
+        else if (c.nodeType === 1 && el.nodeName !== "style") { var k = copy(c); if (k) out.appendChild(k); }
       });
       return out;
     }

@@ -183,4 +183,14 @@ def create_app(config: dict | None = None) -> Flask:
         """Oldindan tayyorlangan SVG sxemani <img src="data:..."> uchun (partials/blocks.html)."""
         return base64.b64encode((value or "").encode()).decode()
 
+    @app.template_filter("md_inline")
+    def md_inline(value):
+        """AI matnidagi **qalin** va `kod` (partials/ai_blocks.html): avval ekranlanadi, keyin faqat shu ikki belgi."""
+        import re
+
+        from markupsafe import Markup, escape
+        text = str(escape(value or ""))
+        text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+        return Markup(re.sub(r"`([^`]+)`", r"<code>\1</code>", text))
+
     return app

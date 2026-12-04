@@ -12,6 +12,7 @@
   savol qayta yuklanmaydi: kursor (oxirgi yuklangan id) audit jurnalida.
 """
 import hashlib
+import re
 import urllib.parse
 
 from flask_babel import gettext as _
@@ -113,10 +114,34 @@ def _check(row: dict) -> dict:
             "answer": row.get("check_answer"), "model": row.get("check_target") or ""}
 
 
+SIMILAR = 0.9     # matn + variantlar trigramlarining Jaccard o'xshashligi; shablon savollari (faqat sonlar farqli) — o'tadi
+_SPACE = re.compile(r"\s+")
+
+
+def _grams(text: str, data: dict | None) -> frozenset[str]:
+    opts = " ".join(str(x) for k in ("options", "left", "right") for x in ((data or {}).get(k) or []))
+    s = _SPACE.sub(" ", f"{text} {opts}".lower().replace("’", "'").replace("‘", "'")).strip()
+    return frozenset(s[i:i + 3] for i in range(max(1, len(s) - 2)))
+
+
+def similar(a: frozenset, b: frozenset) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _known(sid: int, cache: dict) -> list[frozenset]:
+    """Darsdagi arxivlanmagan savollar trigramlari (bir marta o'qiladi; yangi qo'shilganlari ham shu ro'yxatga)."""
+    if sid not in cache:
+        cache[sid] = [_grams(t, d) for t, d in db.session.execute(
+            select(Question.text, Question.data).where(Question.subtopic_id == sid, Question.status != "archived"))]
+    return cache[sid]
+
+
 def import_questions(actor_id: int | None = None, max_pages: int = 50) -> dict:
     """Yangi AI savollarini navbatga yuklaydi va navbatdagi «tekshirilmadi»larning hukmini yangilaydi.
-    → {"added", "skipped", "no_lesson", "updated"}. Unavailable — AI xizmati ishlamayapti."""
-    rep = {"added": 0, "skipped": 0, "no_lesson": 0, "updated": 0}
+    → {"added", "skipped", "similar", "no_lesson", "updated"}; similar — darsda deyarli bir xil savol bor
+    (trigram ≥ SIMILAR). Unavailable — AI xizmati ishlamayapti."""
+    rep = {"added": 0, "skipped": 0, "similar": 0, "no_lesson": 0, "updated": 0}
+    seen_grams: dict[int, list[frozenset]] = {}
     last = _cursor()
     subs = {s.code: s.id for s in db.session.scalars(select(Subtopic).where(Subtopic.code.is_not(None)))}
     start = last
@@ -134,6 +159,11 @@ def import_questions(actor_id: int | None = None, max_pages: int = 50) -> dict:
             if check_question(q) or db.session.scalar(select(Question.id).where(Question.sig == sig)):
                 rep["skipped"] += 1
                 continue
+            grams, known = _grams(q["text"], q.get("data")), _known(sid, seen_grams)
+            if any(similar(grams, k) >= SIMILAR for k in known):   # darsda deyarli bir xil savol bor (13f)
+                rep["similar"] += 1
+                continue
+            known.append(grams)
             row = Question(subtopic_id=sid, type=q["type"], difficulty=q["difficulty"], text=q["text"].strip(),
                            data={**(q.get("data") or {}), CHECK_KEY: _check(r)}, answer=q["answer"],
                            explanation=q.get("explanation"), source="ai", status="review", sig=sig)

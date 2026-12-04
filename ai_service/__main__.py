@@ -15,7 +15,7 @@
     python -m ai_service savollar [kod ...] [--mavzu K] [--soni N]   # darslar bo'yicha test savollari, tekshiruv bilan
     python -m ai_service mavzu-konspekt [kod ...] [--qayta]          # bosh mavzu konspektlari (chizmalar bilan)
     python -m ai_service chizma [--qayta]                           # mermaid chizmalari → SVG (mmdc + brauzer)
-    python -m ai_service dars-boglash                               # eski savollar → dars, docs/darslar-qamrovi.md
+    python -m ai_service dars-boglash [--keng-qayta] [--belgilar]   # eski savollar → dars, docs/darslar-qamrovi.md
     python -m ai_service yechish [--soni 50] [--mavzu K] [--paket 8] [--hukm]   # eski savollarni mustaqil yechish (13e)
 """
 import json

@@ -11,8 +11,11 @@
 | monthly    | o'zlashtirilgan mavzulardan 30 ta (bosqichli)                                                |
 | optional   | tanlangan mavzulardan 10/20/30 ta (bosqichli); o'zlashtirish foiziga ta'sir qilmaydi         |
 | diagnostic | barcha mavzular, har kichik mavzudan har bosqichda 1 ta (bosqichli)                          |
-| final      | xuddi shunday, lekin hamma mavzu o'zlashtirilgach (bosqichli)                                |
-| exam       | 35 ta bitta javobli savol, 120 daqiqa                                                        |
+| final      | hamma mavzu o'zlashtirilgach, 35 ta (exam_n) — bo'lim kvotasi va dolzarblik bo'yicha (bosqichli) |
+| exam       | 35 ta bitta javobli savol, 120 daqiqa — bo'lim kvotasi va dolzarblik bo'yicha                |
+
+Soni berilgan testlar (exam, final, weekly, monthly, optional) savollarni `by_relevance` bilan taqsimlaydi: bo'limlarga
+rasmiy kvota nisbatida, bo'lim ichida darsga dolzarblik vazni bilan (13g).
 
 Bosqichli test: oson → o'rta → qiyin. Mavzu shu bosqichda < 70% — keyingisiga o'tmaydi; 70–89% — o'tadi, darslarini
 takrorlash tavsiya etiladi; ≥ 90% — tavsiyasiz o'tadi (attempts._stage_verdict).
@@ -21,10 +24,11 @@ weight = 0 bo'lgan kichik mavzudan savol olinmaydi (dars testidan tashqari).
 Takroriy savol berilmaydi: reja foydalanuvchiga berilmagan savollar va shablon generator imkoniyatidan tuziladi. Yetmasa
 test qisqaroq bo'ladi, umuman qolmasa — Unavailable.
 """
+import random
 from dataclasses import dataclass, field
 
 from flask_babel import gettext as _
-from sqlalchemy import func, select, true
+from sqlalchemy import func, or_, select, true
 
 from ..extensions import db
 from ..models import (ErrorItem, Question, Section, Subtopic, TestAttempt, Topic, UserTopicProgress)
@@ -69,17 +73,74 @@ def allocate(n: int, order: list, avail: dict) -> dict:
     return {k: v for k, v in got.items() if v}
 
 
+def _largest_remainder(n: int, shares: dict, cap: dict) -> dict:
+    """n ni shares nisbatida butun sonlarga bo'ladi (eng katta qoldiq), hech biri cap dan oshmaydi; sig'magani
+    qolganlarga yana o'sha nisbatda o'tadi. Ulushlar musbat."""
+    got = {k: 0 for k in shares}
+    left = min(n, sum(cap.get(k, 0) for k in shares))
+    while left > 0:
+        open_ = [k for k in shares if got[k] < cap.get(k, 0)]
+        total = sum(shares[k] for k in open_)
+        exact = {k: left * shares[k] / total for k in open_}
+        add = {k: min(int(exact[k]), cap[k] - got[k]) for k in open_}
+        rest = left - sum(add.values())
+        for k in sorted(open_, key=lambda k: exact[k] - int(exact[k]), reverse=True):
+            if rest and got[k] + add[k] < cap[k]:
+                add[k] += 1
+                rest -= 1
+        for k, v in add.items():
+            got[k] += v
+        left -= sum(add.values())
+    return {k: v for k, v in got.items() if v}
+
+
+def by_relevance(n: int, avail: dict[int, int], rng: random.Random | None = None) -> dict[int, int]:
+    """Dolzarblik vazni (13g): n savol avval bo'limlarga rasmiy kvota nisbatida (sections.quota — spetsifikatsiya
+    taqsimoti; savoli yetmagan bo'limning qolgani boshqalarga o'tadi), bo'lim ichida esa har savol tasodifiy darsga
+    tushadi — ehtimoli 1 + α × dolzarblik (α = relevance_pct / 100, subtopics.relevance 0–100). Avval turli darslar:
+    bo'limning hamma darsi bir martadan olinmaguncha dars takrorlanmaydi (aylanalar). Kontent tartibidagi
+    navbat bilan taqsimlash birinchi darslarni ustun qo'yardi; bu yerda bo'limlar teng emas, rasmiy ulushda."""
+    if not avail or n <= 0:
+        return {}
+    rng = rng or random.Random()
+    alpha = conf.get("relevance_pct") / 100
+    rows = db.session.execute(select(Subtopic.id, Section.id, Section.quota, Subtopic.relevance)
+                              .join(Topic, Topic.id == Subtopic.topic_id).join(Section, Section.id == Topic.section_id)
+                              .where(Subtopic.id.in_(list(avail)))).all()
+    members: dict[int, list[int]] = {}
+    quota, weight = {}, {}
+    for sid, sec, q, rel in rows:
+        members.setdefault(sec, []).append(sid)
+        quota[sec] = q or 1                          # kvotasiz (qo'lda yaratilgan) bo'lim — teng ulush
+        weight[sid] = 1 + alpha * (rel or 0) / 100
+    per_section = _largest_remainder(n, quota, {s: sum(avail[x] for x in xs) for s, xs in members.items()})
+    plan: dict[int, int] = {}
+    for sec, m in per_section.items():
+        left, used = {x: avail[x] for x in members[sec]}, set()
+        for _i in range(m):
+            pool = [x for x, c in left.items() if c > 0 and x not in used]
+            if not pool:                     # bo'limning hamma darsi bir martadan olindi — yangi aylana
+                used.clear()
+                pool = [x for x, c in left.items() if c > 0]
+            x = rng.choices(pool, weights=[weight[p] for p in pool])[0]
+            plan[x] = plan.get(x, 0) + 1
+            left[x] -= 1
+            used.add(x)
+    return {s: plan[s] for s in avail if s in plan}       # kontent tartibida
+
+
 def _available(user_id: int, *, difficulty=None, types=None) -> dict[int, int]:
     """{kichik mavzu: yangi savollar soni + generator imkoniyati}, kontent tartibida.
 
-    Nashr qilingan mavzular, weight > 0 va tasdiqlangan savoli bor kichik mavzular; hech narsa qolmagani kirmaydi."""
+    Nashr qilingan mavzular, weight > 0 va tasdiqlangan (yoki AI zahirasida) savoli bor kichik mavzular; hech narsa
+    qolmagani kirmaydi."""
     fits = [c for c in (Question.difficulty == difficulty if difficulty else None,
                         Question.type.in_(types) if types else None) if c is not None]
     new = func.count(Question.id).filter(seen.is_new(user_id), *(fits or [true()]))
     q = (select(Subtopic.id, Subtopic.generators, new)
          .join(Question, Question.subtopic_id == Subtopic.id).join(Topic, Topic.id == Subtopic.topic_id)
          .join(Section, Section.id == Topic.section_id)
-         .where(Question.status == "approved", Topic.is_published.is_(True), Subtopic.weight > 0)
+         .where(or_(Question.status == "approved", seen.ai_reserve()), Topic.is_published.is_(True), Subtopic.weight > 0)
          .group_by(Subtopic.id, Section.id, Topic.id)
          .order_by(Section.position, Section.id, Topic.position, Topic.id, Subtopic.position, Subtopic.id))
     counts = {sid: n + generator.capacity(names, difficulty, types) for sid, names, n in db.session.execute(q)}
@@ -137,7 +198,7 @@ def _staged(user_id, subtopics: set[int] | None, *, n: int | None) -> tuple[list
         plans = {d: {s: 1 for s in a} for d, a in avail.items()}
     else:
         quota = allocate(n, list(DIFFICULTIES), {d: sum(a.values()) for d, a in avail.items()})
-        plans = {d: allocate(quota.get(d, 0), list(a), a) for d, a in avail.items()}
+        plans = {d: by_relevance(quota.get(d, 0), a) for d, a in avail.items()}
     parts, levels = [], []
     for d in DIFFICULTIES:
         picked = at.pick_questions(user_id, plans[d], d)
@@ -156,7 +217,12 @@ def _lesson(user_id: int, sid: int) -> list[at.Picked]:
     picked = picked[:LESSON_N]
     # Qolganiga bir javobli/ochiq shablon (xilma-xil bo'lsin), bo'lmasa — istalgani
     picked += at.make_new(sid, LESSON_N - len(picked), types=("single", "open"))
-    return picked + at.make_new(sid, LESSON_N - len(picked))
+    picked += at.make_new(sid, LESSON_N - len(picked))
+    if len(picked) < LESSON_N:                  # tasdiqlangan savol va shablon yetmadi — AI zahirasi (13f)
+        have = {p.question_id for p in picked}
+        more = [p for p in at.pick_from_bank(user_id, {sid: LESSON_N}, reserve=True) if p.question_id not in have]
+        picked += more[:LESSON_N - len(picked)]
+    return picked
 
 
 def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: int | None = None,
@@ -210,7 +276,7 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
         spec = Spec(kind, [at.pick_questions(user_id, plan)])
     elif kind == "exam":
         avail = {s: c for s, c in _available(user_id, types=("single",)).items() if s in mastered}
-        plan = allocate(conf.get("exam_n"), list(avail), avail)
+        plan = by_relevance(conf.get("exam_n"), avail)
         spec = Spec(kind, [at.pick_questions(user_id, plan, types=("single",))], seconds=conf.get("exam_minutes") * 60)
     elif kind in STAGED:
         subs = None
@@ -235,7 +301,8 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
                                        .where(Subtopic.topic_id == Topic.id, Question.status == "approved").exists())))
             if published - set(_mastered(user_id)):
                 raise Unavailable(_("Yakuniy diagnostika barcha mavzular o‘zlashtirilgach ochiladi"))
-        size = {"weekly": conf.get("weekly_n"), "monthly": conf.get("monthly_n"), "optional": n or 20}.get(kind)
+        size = {"weekly": conf.get("weekly_n"), "monthly": conf.get("monthly_n"), "optional": n or 20,
+                "final": conf.get("exam_n")}.get(kind)
         parts, levels = _staged(user_id, subs, n=size)
         spec = Spec(kind, parts, levels, settings={"topic_ids": sorted(topic_ids)} if topic_ids else {})
     else:

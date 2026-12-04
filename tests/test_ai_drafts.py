@@ -132,6 +132,15 @@ def test_draft_saved_with_svg_and_konspekt_lesson(app, as_role, ai):
     assert r.status_code == 200
     with app.app_context():
         assert db.session.scalar(select(Subtopic.code).where(Subtopic.title == "Yana")) is None
+        db.session.get(Topic, tid).is_published = True
+        db.session.commit()
+    # O'qituvchi sahifalarida konspekt — raqamsiz, dars testisiz, darslar soniga va «tayyor» hisobiga kirmaydi
+    u = as_role("user")
+    html = u.get(f"/app/dars/{tid}").get_data(as_text=True)
+    assert ">Dars 1<" in html and ">Konspekt<" in html and "Kichik mavzu" not in html
+    assert "1 ta dars" in html and html.count("lesson-test ") == 1
+    html = u.get(f"/app/bilim/{tid}").get_data(as_text=True)
+    assert ">Darslar<" in html and "Konspekt" not in html
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -197,3 +206,44 @@ def test_queue_import_when_ai_down(app, as_role, ai):
     ai.down = True
     r = as_role("expert").post("/ekspert/navbat/ai-yuklash", headers={"Accept": "application/json"})
     assert r.json["ok"] and "ishlamayapti" in r.json["message"]
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_qisman_toldirilgan_mavzu_rejadan_tushmaydi(app):
+    """Ekspert bitta darsga blok qo'ydi (savolsiz), boshqa darsda faqat savol bor — ikkalasi ham dars, mavzu rejada;
+    konspekt dars emas (2026-12-04: nusxa bazada «Sanoq sistemalari» rejadan tushib qolgan edi)."""
+    from app.services import catalog, plan
+    with app.app_context():
+        c = db.session.scalar(select(Course))
+        if c is None:
+            c = Course(slug="k", title="K")
+            db.session.add(c)
+            db.session.flush()
+        sec = Section(course_id=c.id, title="S", code="1")
+        db.session.add(sec)
+        db.session.flush()
+        t = Topic(section_id=sec.id, title="Sanoq", code="1.2.1a", is_published=True)
+        db.session.add(t)
+        db.session.flush()
+        a, b, k = (Subtopic(topic_id=t.id, title=n, code=f"1.2.1a.{x}", position=i)
+                   for i, (n, x) in enumerate((("Bloki bor", "01"), ("Savoli bor", "02"), ("Mavzu konspekti", "K"))))
+        db.session.add_all([a, b, k])
+        db.session.flush()
+        db.session.add_all([ContentBlock(subtopic_id=a.id, kind="text", data={"body": "Matn"}, content_hash="a" * 64),
+                            ContentBlock(subtopic_id=k.id, kind="text", data={"body": "Xarita"}, content_hash="b" * 64),
+                            Question(subtopic_id=b.id, type="single", difficulty="easy", text="1+1?",
+                                     data={"options": ["1", "2"]}, answer={"keys": [1]}, status="approved")])
+        db.session.flush()
+        got = catalog.lessons_by_topic(t.id)[t.id]
+        assert [(x["name"], x["has_blocks"], x["testable"]) for x in got] == [("Bloki bor", True, False),
+                                                                              ("Savoli bor", False, True)]
+        assert [x["name"] for x in plan.all_topics()] == ["Sanoq"]
+        db.session.rollback()
+
+
+def test_oxshash_savol_aniqlanadi():
+    g = ai_drafts._grams
+    base = g("2F₁₆ sonini o‘nlik sanoq sistemasida yozing.", {"options": ["47", "45", "31", "63"]})
+    same = g("2F₁₆  sonini o’nlik sanoq sistemasida yozing", {"options": ["47", "45", "31", "63"]})   # apostrof, bo'shliq
+    other = g("3A₁₆ sonini o‘nlik sanoq sistemasida yozing.", {"options": ["58", "56", "42", "60"]})  # shablon varianti
+    assert ai_drafts.similar(base, same) >= ai_drafts.SIMILAR > ai_drafts.similar(base, other)

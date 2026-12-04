@@ -191,6 +191,17 @@ def build(conn, cfg: Config, kind: str, params: dict, user_hash: str | None) -> 
         if chunks:
             user = ("Manba parchalari:\n" + "\n---\n".join(f"[{c['nom']}, {c['bet']}-bet]\n{c['text']}" for c in chunks)
                     + "\n\nSavol:\n" + user)
+        # Ekspert tasdiqlagan yechish usullari — eng ustuvor manba (13e, review.py); darslikdan oldin turadi
+        from .review import for_query
+        try:
+            ways = for_query(conn, f"{params['mavzu']} {params['savol']}")
+        except Exception:                               # usullar bo'lmasa ham javob beriladi
+            log.exception("usullar")
+            ways = []
+        if ways:
+            user = ("Ekspert tasdiqlagan yechish usullari (avvalo shularga tayan):\n"
+                    + "\n---\n".join(f"[{w['nom']}]\n{w['text']}" for w in ways) + "\n\n" + user)
+            chunks = [{"nom": f"Yechish usuli: {w['nom']}", "bet": None, "text": w["text"]} for w in ways] + chunks
         msgs.append({"role": "user", "content": user})
         # Erkin suhbat keshlanmaydi (talablar, 2-bo'lim): javob shaxsiy tarixga bog'liq
         return router.Request(profile="tutor", kind="javob", messages=msgs, user_hash=user_hash, cache=False,

@@ -3,7 +3,7 @@
 {% block title %}{{ _("Shart operatorlari") }}{% endblock %}
 {% block bar %}
 <a class="icon-btn" href="{{ url_for('user.plan') }}" aria-label="{{ _('Rejaga qaytish') }}">{{ icon("x") }}</a>
-<div class="grow"><div class="strong truncate">{{ _("Python: shart operatorlari") }}</div><div class="xs muted">{{ _("Mavzu 3 · 2 / 4 kichik mavzu") }}</div></div>
+<div class="grow"><div class="strong truncate">{{ _("Python: shart operatorlari") }}</div><div class="xs muted">{{ _("Mavzu 3 · 2 / 4 dars") }}</div></div>
 <button class="icon-btn fs-btn" type="button" data-fs-cycle aria-label="{{ _('Matn o‘lchamini o‘zgartirish') }}" title="{{ _('Matn o‘lchami') }}">{{ _("Aa") }}</button>
 <a class="icon-btn" href="{{ url_for('user.lesson', audio=1) }}" aria-label="{{ _('Ovozli tinglash') }}">{{ icon("volume") }}</a>
 {% endblock %}
@@ -50,7 +50,7 @@
   <p class="hint row row-sm no-print">{{ icon("info", "ico-sm") }}{{ _("Matnni belgilang — eslatmaga saqlash yoki AI’dan so‘rash mumkin.") }}</p>
   <section id="if" class="stack stack-lg" data-toc-section>
     <div class="prose">
-      <span class="eyebrow">{{ _("Kichik mavzu 1") }}</span>
+      <span class="eyebrow">{{ _("Dars %(n)s", n=1) }}</span>
       <h1 class="lesson-h1">{{ _("if operatori") }}</h1>
       <p class="{{ 'reading' if audio }}">{{ _("Shart operatori mantiqiy ifodaning rost (") }}<code>True</code>{{ _(") yoki yolg‘on (") }}<code>False</code>{{ _(") ekaniga qarab dasturni turli yo‘nalishga buradi.") }}</p>
       <p>{{ _("Shart bajarilsa, unga tegishli kod bloki ishga tushadi. Aks holda bu blok tashlab ketiladi.") }}</p>
@@ -62,7 +62,7 @@
   {% if open_n >= 2 %}
   <section id="ifelse" class="stack stack-lg" data-toc-section>
     <div class="prose">
-      <span class="eyebrow">{{ _("Kichik mavzu 2") }}</span>
+      <span class="eyebrow">{{ _("Dars %(n)s", n=2) }}</span>
       <h2>{{ _("if / else") }}</h2>
       <p>{{ _("Shart yolg‘on bo‘lganda boshqa amal bajarilishi kerak bo‘lsa,") }} <code>else</code> {{ _("qismi qo‘shiladi.") }}</p>
     </div>
@@ -103,7 +103,7 @@
   {% if open_n >= 3 %}
   <section id="elif" class="stack stack-lg" data-toc-section>
     <div class="prose">
-      <span class="eyebrow">{{ _("Kichik mavzu 3") }}</span>
+      <span class="eyebrow">{{ _("Dars %(n)s", n=3) }}</span>
       <h2>{{ _("elif zanjiri") }}</h2>
       <p>{{ _("Bir nechta shartni ketma-ket tekshirish kerak bo‘lsa,") }} <code>elif</code> {{ _("ishlatiladi. Python shartlarni yuqoridan pastga tekshiradi va birinchi rost chiqqan blokni bajaradi, qolganlarini tashlab ketadi.") }}</p>
     </div>
@@ -115,7 +115,7 @@
   {% if open_n >= 4 %}
   <section id="nested" class="stack stack-lg" data-toc-section>
     <div class="prose">
-      <span class="eyebrow">{{ _("Kichik mavzu 4") }}</span>
+      <span class="eyebrow">{{ _("Dars %(n)s", n=4) }}</span>
       <h2>{{ _("Ichma-ich shartlar") }}</h2>
       <p>{{ _("Bir shart ichida boshqa shartni tekshirish mumkin. Ichki blok faqat tashqi shart rost bo‘lgandagina ko‘rib chiqiladi. Chalkashmaslik uchun chekinishlarga (4 ta bo‘sh joy) e’tibor bering.") }}</p>
     </div>

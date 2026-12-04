@@ -29,6 +29,7 @@ class Section(Timestamps, db.Model):
     title: Mapped[str] = mapped_column(String(200))
     position: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
     code: Mapped[str | None] = mapped_column(String(16), unique=True)   # spetsifikatsiya kodi (ai_service katalogi)
+    quota: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")  # 35 savollik testdagi ulushi (13g)
 
     course: Mapped[Course] = relationship(back_populates="sections")
     topics: Mapped[list["Topic"]] = relationship(back_populates="section", order_by="Topic.position")
@@ -67,6 +68,7 @@ class Subtopic(Timestamps, db.Model):
     # Yangi savol qolmaganda ishlatiladigan shablonlar (services/question_templates.TEMPLATES kalitlari)
     generators: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
     code: Mapped[str | None] = mapped_column(String(16), unique=True)   # spetsifikatsiya kodi (ai_service katalogi)
+    relevance: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")  # bo'lim ichida dolzarblik, 0–100 (13g)
 
     topic: Mapped[Topic] = relationship(back_populates="subtopics")
 

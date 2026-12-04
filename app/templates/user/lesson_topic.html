@@ -1,12 +1,13 @@
 {% extends "layouts/focus.html" %}
 {% from "partials/blocks.html" import render_block with context %}
+{% from "partials/ai_blocks.html" import ai_blocks %}
 {# Bazadagi dars: mavzuning kichik mavzulari va ularning bloklari (content_blocks). Namunaviy dars: user/lesson.html #}
 {% block page_js %}<script defer src="{{ url_for('static', filename='js/lesson.js') }}"></script><script defer src="{{ url_for('static', filename='js/tm-script.js') }}"></script><script defer src="{{ url_for('static', filename='js/teacher.js') }}"></script><script defer src="{{ url_for('static', filename='js/offline.js') }}"></script>{% endblock %}
 {% block title %}{{ lesson.name }}{% endblock %}
 {% block bar %}
 {# Darsdan chiqish: ko'zga tashlanadigan, yozuvli tugma (kichik ekranda faqat belgi) #}
 <a class="btn btn-outline btn-sm lesson-leave" href="{{ url_for('user.topic', topic_id=lesson.id) }}" aria-label="{{ _('Darsdan chiqish') }}" title="{{ _('Darsdan chiqish') }}">{{ icon("arrow-left", "ico-sm") }}<span class="hide-sm">{{ _("Chiqish") }}</span></a>
-<div class="grow u-minw-0"><div class="strong truncate">{{ lesson.name }}</div><div class="xs muted truncate">{{ lesson.section }} · {{ _("%(n)s ta kichik mavzu", n=lesson.parts|length) }}</div></div>
+<div class="grow u-minw-0"><div class="strong truncate">{{ lesson.name }}</div><div class="xs muted truncate">{{ lesson.section }} · {{ _("%(n)s ta dars", n=lesson.parts|rejectattr("konspekt")|list|length) }}</div></div>
 {# O'qituvchi rejimi (teacher.js): yoqilganda «O'quvchi rejimi» tugmasi oddiy o'qishga qaytaradi #}
 <button class="btn btn-ai btn-sm tm-start no-print" type="button" data-tm-start>{{ _("O‘qituvchi rejimi") }}</button>
 <button class="btn btn-outline btn-sm tm-only no-print" type="button" data-tm-exit>{{ _("O‘quvchi rejimi") }}</button>
@@ -43,13 +44,30 @@
   {% set pct = pcts[loop.index0] %}
   <section id="{{ p.anchor }}" class="stack stack-lg" data-toc-section{% if pack is not none %} data-off-part="{{ p.id }}" data-off-ok="{{ '1' if gate[loop.index0] is not none and gate[loop.index0] >= pass_min }}" data-off-test="{{ (pack.get(p.id) or '').rsplit('/', 1)[-1] }}"{% endif %}>
     <div class="prose">
-      <span class="eyebrow">{{ _("Kichik mavzu %(n)s", n=loop.index) }}</span>
+      <span class="eyebrow">{% if p.konspekt %}{{ _("Konspekt") }}{% else %}{{ _("Dars %(n)s", n=loop.index) }}{% endif %}</span>
       {% if loop.first %}<h1 class="lesson-h1">{{ p.name }}</h1>{% else %}<h2>{{ p.name }}</h2>{% endif %}
     </div>
     {# data-tm-*: O'qituvchi rejimi (teacher.js) qadamlarni shu bloklardan tuzadi. data.say — ekspert ssenariysi (tm-script.js),
        audio_text — butun blok uchun ovozli matn #}
     {% for b in p.blocks %}<div data-tm-block="{{ b.kind }}" data-tm-id="{{ b.id }}"{% if b.data.say %} data-tm-script="{{ b.data.say|tojson|forceescape }}"{% endif %}{% if b.audio_text %} data-tm-say="{{ b.audio_text }}"{% endif %}{% if b.kind == "quiz" %} data-tm-quiz="{{ b.data|tojson|forceescape }}" hidden{% endif %}>{{ render_block(b, p.name) }}</div>{% endfor %}
-    {# Dars testi: har dars oxirida 3 savol (natija «Natijalarim»ga tushadi) #}
+    {# Ekspert tasdiqlagan yechish usullari (13e): attestatsiya savollarining tekshirilgan yechimlari #}
+    {% set my_ways = (ways or {}).get(p.code) or [] %}
+    {% if my_ways %}
+    <details class="ways no-print">
+      <summary>{{ icon("check-circle", "ico-sm") }} {{ _("Yechish usullari") }} · {{ my_ways|length }}</summary>
+      {% for w in my_ways %}
+      <div class="way stack stack-sm">
+        <div class="row row-sm"><b class="grow">{{ w.nom }}</b>
+          {% if current_user.role == "expert" %}
+          <form action="{{ url_for('expert.method_delete', mid=w.id) }}" method="post">{{ csrf() }}<button class="btn btn-ghost btn-sm" type="submit">{{ _("O‘chirish") }}</button></form>
+          {% endif %}</div>
+        {{ ai_blocks(w.bloklar) }}
+      </div>
+      {% endfor %}
+    </details>
+    {% endif %}
+    {# Dars testi: har dars oxirida 3 savol (natija «Natijalarim»ga tushadi); mavzu konspektida test yo'q #}
+    {% if not p.konspekt %}
     {% set passed = pct is not none and pct >= 70 %}{% set tag = "a" if passed else "div" %}
     <{{ tag }} class="lesson-test {{ 'is-done' if passed else 'is-current' }} no-print"{% if passed %} href="{{ url_for('user.result_detail', rid=rids[p.id]) }}" aria-label="{{ _('Dars testi') }}: {{ _('natijani ko‘rish') }}"{% endif %}>
       <span class="list-ico">{{ icon("clipboard", "ico-sm") }}</span>
@@ -59,6 +77,7 @@
       {% elif not testable[p.id] %}{% elif pack is not none %}{% if p.id in pack %}<a class="btn btn-primary btn-sm" href="{{ pack[p.id] }}" data-off-start>{{ _("Boshlash") }}</a><span class="xs muted" data-off-sent hidden>{{ _("Topshirildi. Natija internet tiklangach chiqadi") }}</span>{% endif %}
       {% else %}{% if pct is not none %}<a class="btn btn-ghost btn-sm" href="{{ url_for('user.result_detail', rid=rids[p.id]) }}">{{ _("Natija") }}</a>{% endif %}<a class="btn btn-primary btn-sm" href="{{ url_for('test.question', turi='dars', dars=p.id) }}">{{ _("Boshlash") if pct is none else _("Qayta topshirish") }}</a>{% endif %}
     </{{ tag }}>
+    {% endif %}
   </section>
   {% endfor %}
   {% if pack is not none %}
@@ -86,7 +105,7 @@
 </article>
 </div>
 
-{# O'qituvchi rejimi: kichik mavzu oxiridagi pauza va pastki boshqaruv paneli (teacher.js) #}
+{# O'qituvchi rejimi: dars oxiridagi pauza va pastki boshqaruv paneli (teacher.js) #}
 <div class="card card-pad stack stack-sm tm-check no-print" role="dialog" aria-labelledby="tm-check-title" data-tm-checkcard hidden>
   <div class="strong" id="tm-check-title">{{ _("Tushunarli bo‘ldimi?") }}</div>
   <p class="small muted">{{ _("Savolingiz bo‘lsa, AI tutordan so‘rang. Keyin dars testini topshirish yoki davom etish mumkin.") }}</p>

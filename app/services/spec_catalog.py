@@ -62,6 +62,9 @@ GENERATOR_LESSON = {
     "excel_icon": "6.2.1.01", "excel_pick": "6.2.1.01", "excel_match": "6.2.1.01",
     "ppt_icon": "6.3.01", "ppt_pick": "6.3.01", "ppt_match": "6.3.01",
     "paint_icon": "8.2.05", "paint_pick": "8.2.05", "paint_match": "8.2.05",
+    # 13f, generator 2-navbat — rasmli turlar
+    "flow_value": "4.2.2.05", "flow_count": "4.2.2.04", "robot_end": "4.2.3.02", "robot_cells": "4.2.3.02",
+    "graph_short": "4.1.2.03", "graph_paths": "4.1.2.04", "chart_cell": "6.2.2.03", "chart_share": "6.2.2.03",
 }
 
 
@@ -79,7 +82,8 @@ def load_lessons(version: str = VERSION) -> dict:
 
 def sections(catalog: dict) -> list[dict]:
     """Fan bo'limlari: [{kod, nom}] (tashqi bo'limlarsiz)."""
-    return [{"kod": s["kod"], "nom": s["nom"]} for s in catalog["bolimlar"] if not s.get("tashqi")]
+    return [{"kod": s["kod"], "nom": s["nom"], "savollar": s.get("savollar") or 0}
+            for s in catalog["bolimlar"] if not s.get("tashqi")]
 
 
 def lesson_leaf(topic: dict, lesson: dict) -> str:
@@ -134,11 +138,13 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
 
     topics = lessons["mavzular"]
     names = {s["kod"]: s["nom"] for s in sections(catalog)}
+    quota = {s["kod"]: s["savollar"] for s in sections(catalog)}
     order = []                                     # bo'limlar birinchi bosh mavzusining o'qish bosqichi tartibida
     for t in sorted(topics, key=lambda t: t["bosqich"]):
         if t["bolim"] not in order:
             order.append(t["bolim"])
-    sec = {code: upsert(Section, code, course_id=course.id, title=names[code], position=i) for i, code in enumerate(order)}
+    sec = {code: upsert(Section, code, course_id=course.id, title=names[code], position=i,
+                         quota=quota[code]) for i, code in enumerate(order)}
 
     gens: dict[str, list[str]] = {}
     for g, code in GENERATOR_LESSON.items():
@@ -152,10 +158,14 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
         by_code[t["kod"]] = topic
         for i, l in enumerate(t["darslar"]):
             sub = upsert(Subtopic, l["kod"], topic_id=topic.id, title=l["nom"], position=i,
-                         weight=0 if l["daraja"] >= OPTIONAL_LEVEL else 1)
+                         weight=0 if l["daraja"] >= OPTIONAL_LEVEL else 1,
+                         relevance=round(100 * float(l.get("dolzarblik") or 0)))
             want = [g for g in gens.get(l["kod"], []) if g not in sub.generators]
             if want:
                 sub.generators = sub.generators + want
+        konspekt = db.session.scalar(select(Subtopic).where(Subtopic.code == t["kod"] + ".K"))
+        if konspekt is not None:                   # ekspert qo'shgan mavzu konspekti — doim darslardan keyin
+            konspekt.position = len(t["darslar"])
     for t in topics:
         for p in t["oldin"]:
             key = (by_code[t["kod"]].id, by_code[p].id)

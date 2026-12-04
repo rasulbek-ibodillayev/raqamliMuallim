@@ -52,6 +52,7 @@ NAV = {
         ("expert.questions", _l("Savollar banki"), "database", None),
         ("expert.topics", _l("Mavzular va darslar"), "book", None),
         ("expert.objections", _l("E’tirozlar"), "flag", None),
+        ("expert.solutions", _l("Yechimlar"), "check-circle", None),
     ],
     # Admin: foydalanuvchilar, ekspertlar, statistika va tizim sozlamalari (kontent bilan ishlamaydi)
     "admin": [
@@ -110,7 +111,7 @@ TOPIC = {
 PLAN = [
     {"name": "Kompyuter arxitekturasi va mantiqiy asoslar", "state": "done", "note": "100%"},
     {"name": "Algoritmlash asoslari va blok-sxemalar", "state": "done", "note": "95%"},
-    {"name": "Python: shart operatorlari", "state": "current", "note": "3/4 kichik mavzu · 60% o‘qilgan", "min": 12},
+    {"name": "Python: shart operatorlari", "state": "current", "note": "3/4 dars · 60% o‘qilgan", "min": 12},
     {"name": "Python: sikllar (for, while)", "state": "confirm", "note": "Tasdiqlash mumkin — darsni o‘tkazib, testni topshiring", "min": 15},
     {"name": "Nazorat: oxirgi 3 ta mavzu", "state": "control", "note": "Majburiy oraliq nazorat", "min": 35},
     {"name": "Funksiyalar va modullar", "state": "locked", "note": "Avvalgi mavzulardan keyin ochiladi", "min": 45},

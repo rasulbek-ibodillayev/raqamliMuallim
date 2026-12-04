@@ -1,0 +1,32 @@
+{# AI xizmati bloklari (ai_service/tutor.blocks): p, h, list, code, table — serverda, ekranlangan matn.
+   Yechimlar ekspertizasi va darsdagi «Yechish usullari» uchun (brauzerdagi AI tutor — static/js/tutor.js). #}
+{% macro ai_blocks(bs) %}
+<div class="prose ai-blocks">
+{% for b in bs or [] %}
+  {% if b.t == "p" %}<p>{{ b.text|md_inline }}</p>
+  {% elif b.t == "h" %}<p class="strong">{{ b.text|md_inline }}</p>
+  {% elif b.t == "list" %}{% if b.ordered %}<ol>{% else %}<ul>{% endif %}{% for it in b["items"] or [] %}<li>{{ it|md_inline }}</li>{% endfor %}{% if b.ordered %}</ol>{% else %}</ul>{% endif %}
+  {% elif b.t == "code" %}<pre class="code-plain"><code>{{ b.code }}</code></pre>
+  {% elif b.t == "table" %}<div class="table-wrap"><table class="table"><thead><tr>{% for h in b.head or [] %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in b.rows or [] %}<tr>{% for c in r %}<td>{{ c|md_inline }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+  {% endif %}
+{% endfor %}
+</div>
+{% endmacro %}
+
+{# Bloklar → ekspert tahrirlaydigan matn (ai_service/review.blocks_text bilan bir xil) #}
+{% macro ai_text(bs) -%}
+{%- for b in bs or [] -%}
+{%- if not loop.first %}
+
+{% endif -%}
+{%- if b.t == "p" %}{{ b.text }}{% elif b.t == "h" %}### {{ b.text }}
+{%- elif b.t == "list" %}{% for it in b["items"] or [] %}{% if not loop.first %}
+{% endif %}{{ (loop.index ~ ". ") if b.ordered else "- " }}{{ it }}{% endfor %}
+{%- elif b.t == "code" %}```{{ b.lang }}
+{{ b.code }}
+```{% elif b.t == "table" %}| {{ (b.head or [])|join(" | ") }} |
+|{% for _h in b.head or [] %}---|{% endfor %}{% for r in b.rows or [] %}
+| {{ r|join(" | ") }} |{% endfor %}{% endif -%}
+{%- endfor -%}
+{%- endmacro %}

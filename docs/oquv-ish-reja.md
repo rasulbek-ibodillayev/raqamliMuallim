@@ -56,8 +56,9 @@ Bo'lim testdagi savollar soni (spetsifikatsiya) bo'lim ichida 2024+ attestatsiya
 (silliqlash bilan: uchramagan mavzu ham 0 bo'lmaydi). Bu son saytda kichik mavzu **vazni** (`subtopics.weight`,
 13g) va 35 savollik sinov testi taqsimoti uchun ishlatiladi.
 
-> ⚠ Katalogda bo'limlar yig'indisi 36, spetsifikatsiyada «jami 35». PDF bilan solishtirib bitta bo'lim sonini
-> tuzatish kerak (ehtimol 1-bo'lim 5 → 4 yoki 6-bo'lim).
+> Hal qilindi (2026-12-04): PDF jadvalida X bo'limga «4» yozilgan, lekin topshiriq qatorlari 3 ta; qatorlar jami 35.
+> X = 3. Saytda bo'lim kvotasi `sections.quota`, darsga bo'linishi — dolzarblik bo'yicha (13g). Quyidagi jadval
+> 36 bilan hisoblangan, nisbatlari o'zgarmaydi.
 
 | Ustuvorlik | Barglar (kutilgan savol) |
 |---|---|
@@ -225,12 +226,12 @@ shakllari (shulardan tashqari yangi shaklga ham tayyorlaydi); **U** — universa
 
 Har bosh mavzu kichik darslarga bo'linadi va soddadan murakkabga o'qitiladi. To'liq ro'yxat:
 [darslar-katalogi.md](darslar-katalogi.md) (manba — `ai_service/spetsifikatsiya/darslar-2025.json`):
-**40 bosh mavzu, 286 dars** (① tushuncha 96, ② qo'llash 100, ③ murakkab 71, ④ chuqurlashtirish 19).
+**40 bosh mavzu, 294 dars** (① tushuncha 101, ② qo'llash 103, ③ murakkab 71, ④ chuqurlashtirish 19; 2026-12-03 kech: +8 dars attestatsiya bo'shliqlaridan).
 Katta barglar bir nechta bosh mavzuga bo'lindi (1.2.1 → 1.2.1a/b, Python → 5.3.1a–d), 12-bo'limning kichik
 barglari bitta bosh mavzuga (12.0) birlashtirildi. Har darsda: kod (`1.2.1a.03`), daraja, mazmun, tushuntirish
 usullari, attestatsiya/EGE belgisi, spetsifikatsiya bargi.
 
-**Saytda:** bo'lim → bosh mavzu (`topics`, 40) → dars (`subtopics`, 286). Mavzu progressi, dars testi va mavzu
+**Saytda:** bo'lim → bosh mavzu (`topics`, 40) → dars (`subtopics`, 294). Mavzu progressi, dars testi va mavzu
 testi mavjud mexanizm bilan ishlaydi; savollar va generatorlar darsga bog'lanadi.
 
 ### 8.1. Har dars tuzilishi (10–15 daqiqa)
@@ -264,7 +265,7 @@ testi mavjud mexanizm bilan ishlaydi; savollar va generatorlar darsga bog'lanadi
    darsga ko'chadi.
 2. Eski savollar darsga bog'lanadi (AI xizmati, dars mazmuni bo'yicha) — dars testi uchun bank.
 3. AI dars qoralamasini 8.1 shabloni bo'yicha yozadi: darslik parchalari (RAG), mavzu konspekti, attestatsiya
-   namunalari; tunda, limitga sig'adigan tezlikda (~286 so'rov).
+   namunalari; tunda, limitga sig'adigan tezlikda (~294 so'rov).
 4. Ekspert «Mavzular va darslar» muharririda ko'rib tasdiqlaydi — faqat tasdiqlangan dars saytda chiqadi.
 5. Shablon generatorlari darslarga bog'lanadi; yetishmagan turlar — 13f.
 

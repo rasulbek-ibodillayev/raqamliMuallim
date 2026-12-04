@@ -32,7 +32,7 @@
   </section>
 
   <section class="card">
-    <div class="card-head"><span class="strong">{{ _("Kichik mavzular bo‘yicha") }}</span></div>
+    <div class="card-head"><span class="strong">{{ _("Darslar bo‘yicha") }}</span></div>
     <div class="list">
       {% for name, p, ok, n in by_sub %}
       <div class="list-item"><div class="grow stack stack-sm"><div class="row between"><span>{{ name }}</span><span class="num small">{{ p }}%</span></div>{{ progress(p, "green" if p >= 90 else ("yellow" if p >= 70 else "red"), "thin") }}</div></div>

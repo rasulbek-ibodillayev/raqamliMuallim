@@ -48,15 +48,22 @@ def plan_for_topic(topic_id: int) -> dict[int, int]:
 
 def pick_questions(user_id: int, plan: dict[int, int], difficulty: str | None = None,
                    types: tuple[str, ...] | None = None) -> list[Picked]:
-    """Reja bo'yicha savollar, kichik mavzular tartibida: avval bankdagi yangi savollar, yetmaganiga shablon generator.
+    """Reja bo'yicha savollar, kichik mavzular tartibida: avval bankdagi yangi savollar, yetmaganiga shablon generator,
+    undan keyin AI zahirasi (seen.ai_reserve).
 
     Generator tuzgan savollar sessiyaga qo'shiladi (commit urinish bilan birga)."""
     picked = pick_from_bank(user_id, plan, difficulty, types)
     have = Counter(p.subtopic_id for p in picked)
-    out = []
+    out, short = [], {}
     for sid, n in plan.items():
         out += [p for p in picked if p.subtopic_id == sid]
-        out += make_new(sid, n - have[sid], difficulty, types)
+        made = make_new(sid, n - have[sid], difficulty, types)
+        out += made
+        short[sid] = n - have[sid] - len(made)
+    reserve = pick_from_bank(user_id, short, difficulty, types, reserve=True)
+    if reserve:
+        order = {sid: i for i, sid in enumerate(plan)}
+        out = sorted(out + reserve, key=lambda p: order[p.subtopic_id])
     return out
 
 
@@ -66,14 +73,16 @@ def make_new(subtopic_id: int, n: int, difficulty=None, types=None) -> list[Pick
 
 
 def pick_from_bank(user_id: int, plan: dict[int, int], difficulty: str | None = None,
-                   types: tuple[str, ...] | None = None) -> list[Picked]:
-    """Bankdagi foydalanuvchiga berilmagan savollar (bazaga hech narsa yozmaydi)."""
+                   types: tuple[str, ...] | None = None, reserve: bool = False) -> list[Picked]:
+    """Bankdagi foydalanuvchiga berilmagan savollar (bazaga hech narsa yozmaydi). reserve — tasdiqlangan emas, AI
+    zahirasidan (seen.ai_reserve): qatorlar qulflanadi (SKIP LOCKED), bitta savol ikki kishiga bir vaqtda tushmasin."""
     plan = {sid: n for sid, n in plan.items() if n > 0}
     if not plan:
         return []
     rank = func.row_number().over(partition_by=Question.subtopic_id, order_by=func.random()).label("rn")
     q = (select(Question.id, Question.version, Question.subtopic_id, Question.type, Question.time_limit_s, rank)
-         .where(Question.subtopic_id.in_(plan), Question.status == "approved", seen.is_new(user_id)))
+         .where(Question.subtopic_id.in_(plan), seen.ai_reserve() if reserve else Question.status == "approved",
+                seen.is_new(user_id)))
     if difficulty:
         q = q.where(Question.difficulty == difficulty)
     if types:
@@ -88,6 +97,10 @@ def pick_from_bank(user_id: int, plan: dict[int, int], difficulty: str | None = 
         .where(ranked.c.rn <= limits.c.n)
         .order_by(ranked.c.subtopic_id, ranked.c.rn)
     ).all()
+    if reserve and rows:                    # boshqa foydalanuvchi shu payt olayotgan zahira savoli o'tkazib yuboriladi
+        mine = set(db.session.scalars(select(Question.id).where(Question.id.in_([r.id for r in rows]))
+                                      .with_for_update(skip_locked=True)))
+        rows = [r for r in rows if r.id in mine]
     order = {sid: i for i, sid in enumerate(plan)}
     picked = [Picked(r.id, r.version, r.subtopic_id, r.type, r.time_limit_s or DEFAULT_SECONDS) for r in rows]
     return sorted(picked, key=lambda p: order[p.subtopic_id])   # sorted barqaror: kichik mavzu ichidagi tartib saqlanadi

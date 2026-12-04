@@ -67,14 +67,14 @@ def init_app(app):
                 click.echo(f"  - {err}", err=True)
             raise click.ClickException(f"{path.name}: {len(e.errors)} ta xato, bazaga hech narsa yozilmadi")
         c = r.created
-        click.echo(f"Yangi: {c['sections']} bo'lim, {c['topics']} mavzu, {c['subtopics']} kichik mavzu, "
+        click.echo(f"Yangi: {c['sections']} bo'lim, {c['topics']} mavzu, {c['subtopics']} dars, "
                    f"{c['blocks']} blok, {c['questions']} savol. Avval bor bo'lgani uchun o'tkazilgan savollar: "
                    f"{r.skipped_questions}.")
 
     @app.cli.command("katalog-yuklash")
     @click.option("--versiya", default="2025", help="ai_service/spetsifikatsiya/<versiya>.json va darslar-<versiya>.json")
     @click.option("--eskilarini-almashtirish", "replace", is_flag=True,
-                  help="Katalogda yo'q mavzu va kichik mavzularni o'chirish; savollar mos darsga ko'chadi.")
+                  help="Katalogda yo'q mavzu va darslarni o'chirish; savollar mos darsga ko'chadi.")
     def load_catalog(versiya, replace):
         """Sayt mavzularini spetsifikatsiya va darslar katalogidan yaratadi yoki yangilaydi (13e): bo'lim → bosh mavzu →
         dars. Avval pg_dump bilan zaxira oling."""
@@ -97,7 +97,7 @@ def init_app(app):
         click.echo(f"Yangi: {made['sections']} bo'lim, {made['topics']} mavzu, {made['subtopics']} dars.")
         if moved:
             d = moved["deleted"]
-            click.echo(f"O'chirildi: {d['sections']} bo'lim, {d['topics']} mavzu, {d['subtopics']} kichik mavzu. "
+            click.echo(f"O'chirildi: {d['sections']} bo'lim, {d['topics']} mavzu, {d['subtopics']} dars. "
                        f"Darsga ko'chirildi: {moved['questions']} savol, {moved['generators']} qo'shimcha generator.")
 
     @app.cli.command("eski-testlarni-siqish")

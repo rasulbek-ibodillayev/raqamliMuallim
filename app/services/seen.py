@@ -7,6 +7,15 @@ from ..extensions import db
 from ..models import AttemptItem, Question, TestAttempt, UserSeen
 
 
+def ai_reserve():
+    """SQL sharti — AI zahirasi (13f, qaror 2026-11-24): `savollar` ishi oldindan tuzgan, ikkinchi model kalitni ko'rmay
+    yechib mos kelgan («tayyor»), ekspertizadagi va hali hech kimga berilmagan savol. Tasdiqlangan savol va shablon
+    tugaganda shu foydalanuvchiga beriladi; boshqalarga ekspert tasdiqlagach. Rad etilsa — recalc.drop va bildirishnoma."""
+    given = select(AttemptItem.question_id).where(AttemptItem.question_id == Question.id).exists()
+    return ((Question.source == "ai") & (Question.status == "review")
+            & (Question.data["ai_check"]["verdict"].astext == "tayyor") & ~given)
+
+
 def mark(user_id: int, question_ids: list[int]) -> None:
     """Savollarni «berilgan» deb belgilaydi. Commit qilmaydi; qator tranzaksiya oxirigacha qulflanadi."""
     if not question_ids:

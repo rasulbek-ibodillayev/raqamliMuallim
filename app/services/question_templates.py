@@ -10,7 +10,7 @@ tanlash — generator.py. Matnlar o'zbekcha kontent (tarjima qilinmaydi), boshqa
 import math
 from dataclasses import dataclass, field
 
-from . import ui_icons
+from . import figures, ui_icons
 
 LEVELS = ("easy", "medium", "hard")
 CODE_TEXT = "Quyidagi Python kodi natijasini aniqlang:"
@@ -897,3 +897,199 @@ def _program(prog: str, title: str):
 
 for _p, _t in ui_icons.PROGRAMS.items():
     _program(_p, _t)
+
+
+# ---------------- Rasmli turlar (13f, generator 2-navbat): blok-sxema, Robot, graf, diagramma ----------------
+# Chizma data.flow / robot / graph / chart da (figures.py); javob shu tavsifdan kod bilan hisoblanadi.
+
+FLOW_Q = "Blok-sxema bo‘yicha natijani aniqlang:"
+FLOW_OPS = {"a - b": lambda a, b: a - b, "b - a": lambda a, b: b - a, "a * 2": lambda a, b: a * 2, "b * 2": lambda a, b: b * 2,
+            "a + b": lambda a, b: a + b, "a * b": lambda a, b: a * b}
+FLOW_PAIRS = (("ayirma", "a - b", "b - a"), ("ikki", "a * 2", "b * 2"), ("aralash", "a + b", "a * b"))
+
+
+def _cells_near(r, w, h, right, extra):
+    """Robot savoli uchun chalg'ituvchi kataklar: oxirgi katakka yaqinlari va yo'ldagilar."""
+    x, y = "ABCDEFGHIJ".index(right[0]), int(right[1:]) - 1
+    near = [figures.cell(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1))
+            if 0 <= x + dx < w and 0 <= y + dy < h]
+    pool = [c for c in dict.fromkeys(extra + near) if c != right]
+    r.shuffle(pool)
+    return pool
+
+
+@template("flow_value", "Blok-sxema: natijani aniqlash", seconds=120)
+def flow_value(r, level):
+    if level == "easy":                                   # tarmoqlanish
+        a, b = r.sample(range(2, 40), 2)
+        name, ya, yb = r.choice(FLOW_PAIRS)
+        pick, other = (ya, yb) if a > b else (yb, ya)
+        m, alt = FLOW_OPS[pick](a, b), FLOW_OPS[other](a, b)
+        src = figures.flow_src([("boshlash",), ("kiritish", "a, b"), ("agar", "a > b", [("amal", f"m = {ya}")], [("amal", f"m = {yb}")]),
+                                ("chiqarish", "m"), ("tugash",)])
+        return _single(r, f"e{name}-{a}-{b}", f"{FLOW_Q} a = {a}, b = {b}.", m, [alt, a + b, abs(a - b) + 1, max(a, b)],
+                       f"a > b — {'rost' if a > b else 'yolg‘on'}, shuning uchun m = {pick} = {m}.", flow=src)
+    if level == "medium":                                 # yig'indi sikli
+        n, k, st = r.randint(4, 9), r.choice((1, 2, 3)), r.choice((1, 2))
+        s, i = 0, 1
+        while i <= n:
+            s, i = s + i * k, i + st
+        body = "s + i" if k == 1 else f"s + i * {k}"
+        src = figures.flow_src([("boshlash",), ("kiritish", "n"), ("amal", "s = 0"), ("amal", "i = 1"),
+                                ("sikl", "i <= n", [("amal", f"s = {body}"), ("amal", f"i = i + {st}")]), ("chiqarish", "s"), ("tugash",)])
+        less = sum(j * k for j in range(1, n, st))
+        return _single(r, f"m{n}-{k}-{st}", f"{FLOW_Q} n = {n}.", s, [less, s + k * (n + 1), s + 1, s - 1],
+                       f"i = 1, {1 + st}, … ≤ {n}: s = {s}.", flow=src)
+    n = r.randint(100, 9999)                              # raqamlar yig'indisi va tarmoqlanish
+    s = sum(int(c) for c in str(n))
+    out = s if s % 2 == 0 else s * 2
+    src = figures.flow_src([("boshlash",), ("kiritish", "n"), ("amal", "s = 0"),
+                            ("sikl", "n > 0", [("amal", "s = s + n % 10"), ("amal", "n = n // 10")]),
+                            ("agar", "s % 2 = 0", [("chiqarish", "s")], [("chiqarish", "s * 2")]), ("tugash",)])
+    return _single(r, f"h{n}", f"{FLOW_Q} n = {n}.", out, [s if out != s else s * 2, out + 1, math.prod(int(c) for c in str(n)), out - 2],
+                   f"Raqamlar yig‘indisi {s}, u {'juft' if s % 2 == 0 else 'toq'} — natija {out}.", flow=src)
+
+
+@template("flow_count", "Blok-sxema: sikl necha marta bajariladi (ochiq)", "open", seconds=120)
+def flow_count(r, level):
+    if level == "easy":
+        n, d = r.randint(10, 40), r.choice((2, 3, 4, 5))
+        cond, step, k = "n > 0", f"n = n - {d}", -(-n // d)
+    elif level == "medium":
+        n = r.randint(20, 500)
+        cond, step, k = "n > 1", "n = n // 2", max(0, n.bit_length() - 1)
+    else:
+        n, d = r.randint(30, 200), r.choice((3, 4, 6, 7))
+        cond, step = f"n % {d} ≠ 0", "n = n + 1"
+        k = (-n) % d
+        if k == 0:
+            raise ValueError("sikl bajarilmaydi")
+    src = figures.flow_src([("boshlash",), ("kiritish", "n"), ("amal", "k = 0"),
+                            ("sikl", cond, [("amal", step), ("amal", "k = k + 1")]), ("chiqarish", "k"), ("tugash",)])
+    return _open(f"{level[0]}{n}-{cond}-{step}", f"Blok-sxemada n = {n} kiritildi. Chiqarilgan k qiymatini (sikl necha marta bajarilganini) toping.",
+                 k, f"Shart «{cond}» rost bo‘lguncha «{step}» bajariladi: {k} marta.", flow=src)
+
+
+def _robot_prog(r, level) -> str:
+    moves = list(figures.MOVES)
+    if level == "easy":
+        return " ".join(r.choice(moves) for _i in range(r.randint(3, 5)))
+    inner = " ".join(r.sample(moves, 2))
+    if level == "medium":
+        return f"takrorla {r.randint(2, 4)} [ {inner} ] {r.choice(moves)}"
+    return f"{r.choice(moves)} takrorla {r.randint(2, 3)} [ takrorla 2 [ {r.choice(moves)} ] {inner} ]"
+
+
+def _robot(r, level):
+    """Maydondan chiqmaydigan dastur va boshlang'ich katak; yo'l."""
+    for _try in range(40):
+        w, h = r.randint(5, 7), r.randint(4, 6)
+        rb = {"w": w, "h": h, "start": figures.cell(r.randrange(w), r.randrange(h)), "prog": _robot_prog(r, level)}
+        try:
+            return rb, figures.robot_run(rb)
+        except ValueError:
+            continue
+    raise ValueError("mos dastur topilmadi")
+
+
+@template("robot_end", "Robot: dastur bajarilgach qaysi katakda", seconds=120)
+def robot_end(r, level):
+    rb, path = _robot(r, level)
+    end = figures.cell(*path[-1])
+    wrong = _cells_near(r, rb["w"], rb["h"], end, [figures.cell(*p) for p in path[1:-1]] + [rb["start"]])
+    return _single(r, f"{rb['w']}{rb['h']}{rb['start']}-{rb['prog']}", "Robot dasturni bajargach qaysi katakda bo‘ladi?",
+                   end, wrong, f"Robot yo‘li: {' → '.join(figures.cell(*p) for p in path)}.", robot=rb)
+
+
+@template("robot_cells", "Robot: bosib o‘tgan kataklar soni (ochiq)", "open", seconds=120)
+def robot_cells(r, level):
+    rb, path = _robot(r, "hard" if level == "hard" else "medium")
+    n = len(set(path))
+    return _open(f"{rb['w']}{rb['h']}{rb['start']}-{rb['prog']}",
+                 "Robot nechta turli katakda bo‘ladi (boshlang‘ich katak ham hisoblanadi, bir katak bir marta sanaladi)?",
+                 n, f"Yo‘l: {' → '.join(figures.cell(*p) for p in path)}; turli kataklar — {n} ta.", robot=rb)
+
+
+@template("graph_short", "Graf: eng qisqa yo‘l (ochiq)", "open", seconds=150)
+def graph_short(r, level):
+    k = {"easy": 4, "medium": 5, "hard": 6}[level]
+    nodes = list("ABCDEF"[:k])
+    edges = {(nodes[i - 1], nodes[i]) for i in range(1, k)}               # bog'langan bo'lishi uchun zanjir
+    while len(edges) < k - 1 + {"easy": 1, "medium": 3, "hard": 5}[level]:
+        a, b = sorted(r.sample(nodes, 2))
+        edges.add((a, b))
+    w = {e: r.randint(1, 9) for e in sorted(edges)}
+    dist = {v: math.inf for v in nodes}
+    dist["A"], todo = 0, set(nodes)
+    while todo:                                                            # Deykstra
+        u = min(todo, key=lambda v: dist[v])
+        todo.discard(u)
+        for (a, b), x in w.items():
+            for p, q in ((a, b), (b, a)):
+                if p == u and dist[u] + x < dist[q]:
+                    dist[q] = dist[u] + x
+    last = nodes[-1]
+    direct = w.get(("A", last))
+    if direct is not None and direct == dist[last] and level != "easy":
+        raise ValueError("to'g'ridan-to'g'ri yo'l — juda oson")
+    return _open("-".join(f"{a}{b}{x}" for (a, b), x in w.items()), f"Grafda qirralar uzunligi ko‘rsatilgan. A dan {last} gacha eng qisqa yo‘l uzunligini toping.",
+                 dist[last], f"Eng qisqa yo‘l uzunligi — {dist[last]}.", graph={"nodes": nodes, "edges": [[a, b, x] for (a, b), x in w.items()]})
+
+
+@template("graph_paths", "Graf: yo‘llar soni (ochiq)", "open", seconds=150)
+def graph_paths(r, level):
+    k = {"easy": 5, "medium": 6, "hard": 7}[level]
+    nodes = list("ABCDEFG"[:k])
+    edges = {(nodes[i], nodes[i + 1]) for i in range(k - 1)}
+    while len(edges) < k - 1 + {"easy": 2, "medium": 4, "hard": 6}[level]:
+        i, j = sorted(r.sample(range(k), 2))
+        edges.add((nodes[i], nodes[j]))
+    ways = {nodes[0]: 1}
+    for v in nodes[1:]:                                                    # tartib — topologik: yo'llar = kiruvchilar yig'indisi
+        ways[v] = sum(ways[a] for a, b in edges if b == v)
+    edges_l = sorted(edges)
+    return _open("".join(a + b for a, b in edges_l), f"Yo‘naltirilgan grafda {nodes[0]} dan {nodes[-1]} gacha nechta turli yo‘l bor?",
+                 ways[nodes[-1]], "Har uchga kiruvchi yo‘llar soni — undan oldingi uchlar sonlari yig‘indisi: "
+                 + ", ".join(f"{v} = {ways[v]}" for v in nodes) + ".", graph={"nodes": nodes, "edges": [[a, b] for a, b in edges_l], "directed": True})
+
+
+def _chart_values(r, n, total):
+    """n ta turli, kamida 5 ga farq qiladigan musbat qiymat, yig'indisi total."""
+    for _try in range(200):
+        cuts = sorted(r.sample(range(1, total), n - 1))
+        vals = [b - a for a, b in zip([0, *cuts], [*cuts, total])]
+        if min(vals) >= total // 12 and len({v for v in vals}) == n and all(abs(x - y) >= total // 20 for i, x in enumerate(vals) for y in vals[i + 1:]):
+            return vals
+    raise ValueError("qiymatlar topilmadi")
+
+
+@template("chart_cell", "Diagramma: sektor qaysi katakka mos", seconds=120)
+def chart_cell(r, level):
+    n = {"easy": 3, "medium": 4, "hard": 5}[level]
+    vals = _chart_values(r, n, r.choice((60, 100, 120, 200)))
+    cells = [f"A{i + 1}" for i in range(n)]
+    order = list(range(n))
+    r.shuffle(order)                                    # sektorlar raqami katak tartibidan farqli
+    labels = [str(order.index(i) + 1) for i in range(n)]
+    ask = r.randrange(n)
+    text = (f"Kataklarda: {', '.join(f'{c} = {v}' for c, v in zip(cells, vals))}. Shu qiymatlar bo‘yicha doiraviy diagramma qurildi. "
+            f"Diagrammadagi {labels[ask]}-sektor qaysi katak qiymatiga mos?")
+    wrong = [c for c in cells if c != cells[ask]] + ["B1", f"A{n + 1}"]
+    return _single(r, f"{n}-{'.'.join(map(str, vals))}-{''.join(labels)}-{ask}", text, cells[ask], wrong,
+                   f"{labels[ask]}-sektor — diagrammaning {round(100 * vals[ask] / sum(vals))}% i, bu {cells[ask]} = {vals[ask]}.",
+                   chart={"labels": labels, "values": vals})
+
+
+@template("chart_share", "Diagramma: sektor ulushi (ochiq)", "open", seconds=90)
+def chart_share(r, level):
+    n = {"easy": 3, "medium": 4, "hard": 5}[level]
+    total = r.choice((20, 50, 100, 200, 400))
+    vals = _chart_values(r, n, total)
+    ask = r.randrange(n)
+    pct = 100 * vals[ask] / total
+    if pct != int(pct):
+        raise ValueError("ulush butun emas")
+    cells = [f"A{i + 1}" for i in range(n)]
+    return _open(f"{total}-{'.'.join(map(str, vals))}-{ask}",
+                 f"Kataklarda: {', '.join(f'{c} = {v}' for c, v in zip(cells, vals))}. Doiraviy diagrammada {cells[ask]} sektori necha foizni egallaydi?",
+                 int(pct), f"{vals[ask]} ÷ {total} · 100 = {int(pct)}%.", chart={"labels": cells, "values": vals})

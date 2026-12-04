@@ -229,4 +229,59 @@ def create_app(cfg: Config) -> Flask:
         except diagrams.RenderError as e:
             return _error(422, "render_error", xato=str(e))
 
+    # --- 13e: eski savollar yechimlari ekspertizasi va yechish usullari (review.py) ---
+
+    @app.get("/v1/yechimlar")
+    def yechimlar():
+        """Navbat: ?holat=kutmoqda|tasdiqlandi|rad&dan=<ustuvorlik>,<id>&dars=<kod>."""
+        from . import review
+        after = None
+        if request.args.get("dan"):
+            try:
+                p, i = (int(x) for x in request.args["dan"].split(",", 1))
+                after = (p, i)
+            except ValueError:
+                return _error(400, "bad_request")
+        try:
+            return jsonify(review.queue(conn(), request.args.get("holat", "kutmoqda"), after,
+                                        lesson=(request.args.get("dars") or "")[:20] or None))
+        except review.BadDecision:
+            return _error(400, "bad_request")
+
+    @app.post("/v1/yechimlar/<int:qid>")
+    def yechim_qarori(qid: int):
+        """Ekspert qarori: {holat, ekspert, kalit?, izoh?, usul?: {nom, matn}}."""
+        from . import review
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return _error(400, "bad_request")
+        try:
+            return jsonify(review.decide(conn(), qid, body))
+        except LookupError:
+            return _error(404, "not_found")
+        except review.BadDecision as e:
+            return _error(400, "bad_request", maydon=str(e))
+
+    @app.get("/v1/usullar")
+    def usullar():
+        """?darslar=1.2.1a.03,1.2.1a.04 → {dars: [{id, nom, bloklar}]}."""
+        from . import review
+        codes = [c[:20] for c in (request.args.get("darslar") or "").split(",") if c][:50]
+        return jsonify({"usullar": review.methods(conn(), codes)})
+
+    @app.post("/v1/usullar/<int:mid>/ochirish")
+    def usul_ochirish(mid: int):
+        from . import review
+        return jsonify({"ochirildi": review.delete_method(conn(), mid)})
+
+    @app.get("/v1/rasm/<digest>")
+    def rasm(digest: str):
+        """Savol rasmi (manbalar/_rasmlar, sha256 nomi) — ekspertizada savolni rasm bilan ko'rish uchun."""
+        from . import review
+        path = review.image_path(digest)
+        if path is None:
+            return _error(404, "not_found")
+        return Response(path.read_bytes(), mimetype="image/png" if path.suffix == ".png" else "image/jpeg",
+                        headers={"Cache-Control": "private, max-age=86400"})
+
     return app

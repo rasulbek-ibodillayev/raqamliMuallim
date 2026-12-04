@@ -8,6 +8,7 @@
 | scratch      | Scratch bloklari: «kategoriya: matn», ichkari — 2 bo'sh joy        | "voqea: bayroq bosilganda\\nboshqaruv: [4] marta"   |
 | logo         | LOGO: {"src": buyruqlar, "show": drawing / code / both}           | {"src": "repeat 4 [fd 50 rt 90]", "show": "both"}  |
 | ui           | Dastur tugmalari (ui_icons): ["word.bold", …]                      |                                                    |
+| flow, robot, graph, chart | Blok-sxema, Robot, graf, doiraviy diagramma — figures.py             |                                                    |
 | option_view  | Variantlar ko'rinishi: code, logo (chizma) yoki ui (tugma)         | variant matni — kod, LOGO buyrug'i yoki tugma kodi |
 
 Serverda chiziladi: pleyer, attestatsiya oynasi, natija, AI tutor va oflayn sahifada bir xil, brauzerga kutubxona kerak emas.
@@ -19,10 +20,10 @@ import re
 from flask_babel import gettext as _
 from markupsafe import Markup, escape
 
-from . import ui_icons
+from . import figures, ui_icons
 from .highlight import LANGS, highlight, norm_lang
 
-KEYS = ("code", "lang", "html", "show", "sheet", "scratch", "logo", "ui")
+KEYS = ("code", "lang", "html", "show", "sheet", "scratch", "logo", "ui", *figures.KEYS)
 SHOWS = ("code", "result", "both")
 LOGO_SHOWS = ("drawing", "code", "both")
 OPTION_VIEWS = ("code", "logo", "ui")
@@ -59,6 +60,7 @@ def check(data: dict, qtype: str | None = None) -> list[str]:
             errs.append(f"data.logo: {{src, show}}, show — {', '.join(LOGO_SHOWS)} dan biri")
         else:
             errs += [f"data.logo: {e}" for e in _logo_errors(logo.get("src"))]
+    errs += figures.errors(data)
     ui = data.get("ui")
     if ui is not None and (not isinstance(ui, list) or not 1 <= len(ui) <= 12 or not all(ui_icons.valid(c) for c in ui)):
         errs.append("data.ui: 1–12 ta tugma kodi (masalan word.bold)")
@@ -113,6 +115,7 @@ def render(data: dict | None) -> Markup:
         out.append(_scratch(d["scratch"]))
     if d.get("logo"):
         out.append(_logo(d["logo"]))
+    out += figures.render(d)
     if d.get("diagram"):
         out.append(Markup('<div class="code"><div class="code-head"><span>{}</span></div><pre data-lang="plain"><code>{}</code></pre></div>')
                    .format(_("Sxema (Mermaid)"), d["diagram"]))

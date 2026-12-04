@@ -2,7 +2,7 @@
 
 Ko'rinishlar shablonlarga oddiy dict'lar beradi (ORM obyektlari emas): shablon bazaga qo'shimcha so'rov yubormaydi.
 """
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select, true
 
 from ..extensions import db
 from ..models import (AttemptItem, ContentBlock, ErrorItem, Question, Section, Subtopic, TestAttempt, Topic,
@@ -10,6 +10,7 @@ from ..models import (AttemptItem, ContentBlock, ErrorItem, Question, Section, S
 from .archive import rows as rows_of
 from .archive import scan
 from .timefmt import when
+from . import seen
 
 SOLID_MIN = 90
 PASS_PCT = 70   # kichik mavzu «tayyor» chegarasi (mavzu ochilish chegarasi bilan bir xil, TZ 7)
@@ -29,18 +30,27 @@ def topic_titles() -> list[dict]:
 def lessons_by_topic(topic_id: int | None = None) -> dict[int, list[dict]]:
     """{mavzu: [{"id", "name", "has_blocks", "testable"}]} — mavzuning darslari tartib bilan.
 
-    Dars — bloklari bor kichik mavzu; mavzuda bloklar umuman bo'lmasa — savollari bor kichik mavzular.
-    testable — tasdiqlangan savoli bor (dars testini topshirish mumkin)."""
+    Katalog mavzusida (darslari kodli) har kichik mavzu — dars: bloki yoki savoli bo'lsa ko'rsatiladi. Ekspert darslarni
+    birma-bir to'ldirganda savoli bor, hali bloksiz darslar ham qoladi — aks holda mavzu rejadan tushib qolardi
+    (2026-12-04). Qo'lda yaratilgan mavzuda: dars — bloklari bor kichik mavzu (qolganlari savol hovuzi), bloklar umuman
+    bo'lmasa — savollari borlar. Mavzu konspekti («.K») — dars emas.
+    testable — tasdiqlangan yoki AI zahirasida savoli bor (dars testini topshirish mumkin)."""
     blocks = select(ContentBlock.id).where(ContentBlock.subtopic_id == Subtopic.id, ContentBlock.is_active.is_(True),
                                            ContentBlock.kind.not_in(("example", "quiz"))).exists()
-    asks = select(Question.id).where(Question.subtopic_id == Subtopic.id, Question.status == "approved").exists()
-    q = select(Subtopic.topic_id, Subtopic.id, Subtopic.title, blocks, asks).order_by(Subtopic.position, Subtopic.id)
+    asks = select(Question.id).where(Question.subtopic_id == Subtopic.id,
+                                     or_(Question.status == "approved", seen.ai_reserve())).exists()
+    q = (select(Subtopic.topic_id, Subtopic.id, Subtopic.title, Subtopic.code, blocks, asks)
+         .where(func.coalesce(Subtopic.code, "").not_like("%.K")).order_by(Subtopic.position, Subtopic.id))
     if topic_id is not None:
         q = q.where(Subtopic.topic_id == topic_id)
     subs: dict[int, list[dict]] = {}
-    for tid, sid, name, b, a in db.session.execute(q):
+    coded: set[int] = set()
+    for tid, sid, name, code, b, a in db.session.execute(q):
         subs.setdefault(tid, []).append({"id": sid, "name": name, "has_blocks": b, "testable": a})
-    return {tid: ([x for x in xs if x["has_blocks"]] or [x for x in xs if x["testable"]]) for tid, xs in subs.items()}
+        if code:
+            coded.add(tid)
+    return {tid: ([x for x in xs if x["has_blocks"] or x["testable"]] if tid in coded else
+                  ([x for x in xs if x["has_blocks"]] or [x for x in xs if x["testable"]])) for tid, xs in subs.items()}
 
 
 def diagnostic_estimate() -> tuple[int, int]:
@@ -200,8 +210,9 @@ def topic_view(topic_id: int, user_id: int) -> dict | None:
     topic, section = row
     progress = db.session.get(UserTopicProgress, (user_id, topic_id))
     scores = subtopic_scores(user_id, topic_id)
-    subs = db.session.execute(select(Subtopic.id, Subtopic.title).where(Subtopic.topic_id == topic_id)
-                              .order_by(Subtopic.position, Subtopic.id)).all()
+    subs = db.session.execute(select(Subtopic.id, Subtopic.title).where(       # mavzu konspekti — natijasiz, sanalmaydi
+        Subtopic.topic_id == topic_id, Subtopic.code.is_distinct_from(f"{topic.code}.K") if topic.code else true())
+        .order_by(Subtopic.position, Subtopic.id)).all()
     subtopics = [{"id": sid, "name": title, "pct": scores.get(sid)} for sid, title in subs]
     scored = [s for s in subtopics if s["pct"] is not None]
     weak = min((s for s in scored if s["pct"] < PASS_PCT), key=lambda s: s["pct"], default=None)
@@ -218,7 +229,8 @@ def topic_view(topic_id: int, user_id: int) -> dict | None:
 
 
 def lesson_view(topic_id: int) -> dict | None:
-    """Dars: mavzu va kichik mavzular, har birida faol bloklar tartib bo'yicha. Bloklarsiz kichik mavzu ko'rsatilmaydi."""
+    """Dars: mavzu va kichik mavzular, har birida faol bloklar tartib bo'yicha. Bloklarsiz kichik mavzu ko'rsatilmaydi.
+    konspekt — mavzu konspekti («<mavzu>.K»): raqamsiz, dars testisiz, darslar soniga kirmaydi."""
     row = db.session.execute(
         select(Topic.id, Topic.title, Section.title).join(Section, Topic.section_id == Section.id)
         .where(Topic.id == topic_id, Topic.is_published.is_(True))
@@ -226,14 +238,15 @@ def lesson_view(topic_id: int) -> dict | None:
     if row is None:
         return None
     blocks = db.session.execute(
-        select(Subtopic.id, Subtopic.title, ContentBlock.id, ContentBlock.kind, ContentBlock.data, ContentBlock.audio_text)
+        select(Subtopic.id, Subtopic.title, Subtopic.code, ContentBlock.id, ContentBlock.kind, ContentBlock.data, ContentBlock.audio_text)
         .join(ContentBlock, ContentBlock.subtopic_id == Subtopic.id)
         .where(Subtopic.topic_id == topic_id, ContentBlock.is_active.is_(True), ContentBlock.kind != "example")
         .order_by(Subtopic.position, Subtopic.id, ContentBlock.position, ContentBlock.id)
     ).all()
     parts: dict[int, dict] = {}
-    for sid, stitle, bid, kind, data, audio in blocks:
-        part = parts.setdefault(sid, {"id": sid, "anchor": f"k{sid}", "name": stitle, "blocks": []})
+    for sid, stitle, code, bid, kind, data, audio in blocks:
+        part = parts.setdefault(sid, {"id": sid, "anchor": f"k{sid}", "name": stitle, "blocks": [], "code": code,
+                                      "konspekt": bool(code and code.endswith(".K"))})
         part["blocks"].append({"id": bid, "kind": kind, "data": data or {}, "audio_text": audio})
     return {"id": row[0], "name": row[1], "section": row[2], "parts": list(parts.values())}
 

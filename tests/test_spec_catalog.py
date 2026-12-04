@@ -71,12 +71,18 @@ def test_yuklash_va_eskilarini_almashtirish(app):
         assert out.exit_code == 0, out.output
         with app.app_context():
             assert _count(Subtopic, Subtopic.code == "1.2.1a.K") == 1                 # konspekt o'chmadi
+            n_1a = len(next(t for t in spec_catalog.load_lessons()["mavzular"] if t["kod"] == "1.2.1a")["darslar"])
+            assert db.session.scalar(select(Subtopic.position).where(Subtopic.code == "1.2.1a.K")) == n_1a   # oxirida
             assert _count(Section) == 12 and _count(Topic) == 40 and _count(Subtopic) == n_lessons + 1
             assert _count(Question) == n_q                                # savollar yo'qolmadi
             assert _count(Subtopic, Subtopic.code.is_(None)) == 0
             sub = db.session.scalar(select(Subtopic).where(Subtopic.code == "5.3.1a.05"))
             assert "py_elif" in sub.generators and sub.weight == 1
             assert db.session.scalar(select(Subtopic.weight).where(Subtopic.code == "1.2.1b.06")) == 0   # ④ daraja
+            # 13g: bo'lim kvotasi spetsifikatsiyadan (jami 35), dars dolzarbligi katalogdan (0–100)
+            assert db.session.scalar(select(func.sum(Section.quota))) == 35
+            rel = dict(db.session.execute(select(Subtopic.code, Subtopic.relevance)).all())
+            assert max(rel.values()) == 100 and all(0 <= v <= 100 for v in rel.values())
             # Bo'limlar o'qish bosqichi tartibida: mantiq (3) dasturlashdan (5) oldin, texnik ta'minot (2) keyin
             order = list(db.session.scalars(select(Section.code).order_by(Section.position)))
             assert order.index("3") < order.index("5") < order.index("2")

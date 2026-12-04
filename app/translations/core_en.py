@@ -416,3 +416,87 @@ EN.update({
     '%(n)s ta savol · bo‘lim, mavzu va darslar «Mavzular va darslar» sahifasidan avtomatik qo‘shiladi': '%(n)s questions · sections, topics and lessons come from the «Topics and lessons» page automatically',
     'Mavzu · dars': 'Topic · lesson',
 })
+
+# Foydalanuvchi sahifalari: «Kichik mavzu» → «Dars» (2026-12-04)
+EN.update({
+    '%(n)s ta dars': '%(n)s lessons',
+    'Dars %(n)s': 'Lesson %(n)s',
+    'Mavzu 3 · 2 / 4 dars': 'Topic 3 · lesson 2 of 4',
+    'Darslar': 'Lessons',
+    'Darslar bo‘yicha': 'By lesson',
+    '3 bosqich: oson → o‘rta → qiyin, har darsdan 1 ta savol': '3 stages: easy → medium → hard, 1 question from each lesson',
+})
+
+# 13g: dolzarblik vazni sozlamasi (2026-12-04)
+EN.update({
+    'Dolzarblik ta’siri': 'Relevance effect',
+    'Bo‘lim ichida eng dolzarb dars eng kamidan (1 + x/100) baravar ko‘p savol oladi; 0 — teng': 'Within a section the most relevant lesson gets (1 + x/100) times more questions than the least relevant; 0 — equal',
+})
+
+# 13f: o'xshash AI savollari (2026-12-04)
+EN.update({
+    'Yangi AI savollari: %(n)s ta, hukmi yangilangani: %(u)s ta, darsda o‘xshashi borligi uchun olinmagani: %(s)s ta': 'New AI questions: %(n)s, verdict updated: %(u)s, skipped as similar to a lesson question: %(s)s',
+})
+
+# 13f: rasmli savollar — blok-sxema, Robot, graf, diagramma (2026-12-04)
+EN.update({
+    'ha': 'yes',
+    'yo‘q': 'no',
+    'Kiritish:': 'Input:',
+    'Chiqarish:': 'Output:',
+    'Tugash': 'End',
+    'Blok-sxema': 'Flowchart',
+    'Robot maydoni, robot %(c)s katakda': 'Robot field, robot in cell %(c)s',
+    'Robot dasturi': 'Robot program',
+    'Graf': 'Graph',
+    'Doiraviy diagramma': 'Pie chart',
+})
+
+# 13e: yechimlar ekspertizasi va yechish usullari (2026-12-04)
+EN.update({
+    'AI xizmati ishlamayapti': 'The AI service is down',
+    'Bu ro‘yxat bo‘sh.': 'This list is empty.',
+    'Darsga bog‘lanmagan': 'Not linked to a lesson',
+    'Ekspert izohi:': 'Expert note:',
+    'Eski savollarni modellar mustaqil yechgan. Kalitni tasdiqlang yoki tuzating; yaxshi yechimni darsning yechish usuli qiling — AI tutor unga birinchi tayanadi, o‘qituvchi darsda ko‘radi.': "Models solved the old questions independently. Confirm or fix the key; make a good solution the lesson's solving method — the AI tutor relies on it first, and teachers see it in the lesson.",
+    'Javob:': 'Answer:',
+    'Javoblarni solishtirish': 'Answer comparison',
+    'Kalit bilan kelishdi': 'Agrees with the key',
+    'Kalit noto‘g‘ri yoki savol darsga bog‘lanmagan': 'The key is invalid or the question is not linked to a lesson',
+    'Kalit shubhali': 'Key is doubtful',
+    'Kalitsiz, kelishdi': 'No key, agreed',
+    'Kalitsiz, kelishmadi': 'No key, disagreed',
+    'Keyingi sahifa': 'Next page',
+    'Kutmoqda': 'Pending',
+    'Manbadagi kalit:': 'Source key:',
+    'Modellar kelishmadi': 'Models disagreed',
+    'Oddiy matn: «- » ro‘yxat, «1. » raqamli ro‘yxat, «### » sarlavha, ``` kod.': 'Plain text: «- » list, «1. » numbered list, «### » heading, ``` code.',
+    'Qarorni saqlash': 'Save decision',
+    'Qarorni tanlang': 'Choose a decision',
+    'Rad etildi': 'Rejected',
+    'Rad etilgan': 'Rejected',
+    'Rad etish (savol buzilgan yoki fanga tegishli emas)': 'Reject (the question is broken or off-subject)',
+    'Rasm kerak': 'Needs an image',
+    'Tasdiqlandi': 'Confirmed',
+    'Tasdiqlandi, usul darsga qo‘shildi': 'Confirmed, method added to the lesson',
+    'Tasdiqlangan': 'Confirmed',
+    'Tekshiruvchi model': 'Checking model',
+    'To‘liq yechim (manba bilan)': 'Full solution (with source)',
+    'Uchinchi model': 'Third model',
+    'Usul nomi va matnini yozing': 'Enter the method name and text',
+    'Usul o‘chirildi': 'Method deleted',
+    'Usul topilmadi': 'Method not found',
+    'Usul nomi': 'Method name',
+    'Usul matni': 'Method text',
+    'Holat': 'Status',
+    'Savol rasmi (manba sahifasi)': 'Question image (source page)',
+    'Yechilmadi': 'Not solved',
+    'Yechimlar': 'Solutions',
+    'Yechimlar AI xizmati bazasida saqlanadi. Xizmat ishga tushgach sahifani yangilang.': 'Solutions are stored in the AI service database. Refresh the page once the service is up.',
+    'Yechimlar ekspertizasi': 'Solution review',
+    'Yechimni shu darsning yechish usuli qilish': "Make this solution the lesson's solving method",
+    'Yechish usullari': 'Solving methods',
+    'kalitdan farq': 'differs from key',
+    'kalitga mos': 'matches key',
+    'usul manbasi:': 'method source:',
+})

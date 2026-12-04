@@ -75,3 +75,15 @@ def exam_end(data: dict) -> dict:
 @task("stock", _l("Savoli tugayotgan darslarni topish"), lane=SLOW, lease=1800, every=Daily(4, 0))
 def question_stock(_data: dict) -> dict:
     return stock.compute()
+
+
+@task("ai_savollar", _l("AI savollarini navbatga yuklash"), lane=SLOW, lease=1800, every=Daily(5, 0))
+def ai_questions(_data: dict) -> dict:
+    """Tungi `savollar` ishi tuzgan AI savollari ekspert navbatiga va AI zahirasiga (seen.ai_reserve) tushadi (13f).
+    AI xizmati ishlamasa — o'tkazib yuboriladi, ertaga qayta."""
+    from . import ai_drafts
+    from .ai_tutor import Unavailable
+    try:
+        return ai_drafts.import_questions()
+    except Unavailable:
+        return {"xato": "AI xizmati ishlamayapti"}

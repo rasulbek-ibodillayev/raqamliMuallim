@@ -636,3 +636,86 @@ RU.update({
     '%(n)s ta savol · bo‘lim, mavzu va darslar «Mavzular va darslar» sahifasidan avtomatik qo‘shiladi': '%(n)s вопросов · разделы, темы и уроки добавляются автоматически со страницы «Темы и уроки»',
     'Mavzu · dars': 'Тема · урок',
 })
+
+# Foydalanuvchi sahifalari: «Kichik mavzu» → «Dars» (2026-12-04)
+RU.update({
+    '%(n)s ta dars': 'Уроков: %(n)s',
+    'Dars %(n)s': 'Урок %(n)s',
+    'Mavzu 3 · 2 / 4 dars': 'Тема 3 · урок 2 из 4',
+    'Darslar': 'Уроки',
+    'Darslar bo‘yicha': 'По урокам',
+    '3 bosqich: oson → o‘rta → qiyin, har darsdan 1 ta savol': '3 этапа: лёгкий → средний → сложный, по 1 вопросу из каждого урока',
+})
+
+# 13g: dolzarblik vazni sozlamasi (2026-12-04)
+RU.update({
+    'Dolzarblik ta’siri': 'Влияние актуальности',
+    'Bo‘lim ichida eng dolzarb dars eng kamidan (1 + x/100) baravar ko‘p savol oladi; 0 — teng': 'Внутри раздела самый актуальный урок получает в (1 + x/100) раза больше вопросов, чем наименее актуальный; 0 — поровну',
+})
+
+# 13f: o'xshash AI savollari (2026-12-04)
+RU.update({
+    'Yangi AI savollari: %(n)s ta, hukmi yangilangani: %(u)s ta, darsda o‘xshashi borligi uchun olinmagani: %(s)s ta': 'Новых вопросов ИИ: %(n)s, обновлён вердикт: %(u)s, не взято из-за похожего вопроса в уроке: %(s)s',
+})
+
+# 13f: rasmli savollar — blok-sxema, Robot, graf, diagramma (2026-12-04)
+RU.update({
+    'ha': 'да',
+    'yo‘q': 'нет',
+    'Kiritish:': 'Ввод:',
+    'Chiqarish:': 'Вывод:',
+    'Tugash': 'Конец',
+    'Blok-sxema': 'Блок-схема',
+    'Robot maydoni, robot %(c)s katakda': 'Поле робота, робот в клетке %(c)s',
+    'Robot dasturi': 'Программа робота',
+    'Graf': 'Граф',
+    'Doiraviy diagramma': 'Круговая диаграмма',
+})
+
+# 13e: yechimlar ekspertizasi va yechish usullari (2026-12-04)
+RU.update({
+    'AI xizmati ishlamayapti': 'Сервис ИИ не работает',
+    'Bu ro‘yxat bo‘sh.': 'Этот список пуст.',
+    'Darsga bog‘lanmagan': 'Не привязан к уроку',
+    'Ekspert izohi:': 'Комментарий эксперта:',
+    'Eski savollarni modellar mustaqil yechgan. Kalitni tasdiqlang yoki tuzating; yaxshi yechimni darsning yechish usuli qiling — AI tutor unga birinchi tayanadi, o‘qituvchi darsda ko‘radi.': 'Старые вопросы независимо решили модели. Подтвердите или исправьте ключ; хорошее решение сделайте способом решения урока — ИИ-репетитор опирается на него в первую очередь, учитель видит его в уроке.',
+    'Javob:': 'Ответ:',
+    'Javoblarni solishtirish': 'Сравнение ответов',
+    'Kalit bilan kelishdi': 'Совпало с ключом',
+    'Kalit noto‘g‘ri yoki savol darsga bog‘lanmagan': 'Ключ неверен или вопрос не привязан к уроку',
+    'Kalit shubhali': 'Ключ сомнителен',
+    'Kalitsiz, kelishdi': 'Без ключа, совпало',
+    'Kalitsiz, kelishmadi': 'Без ключа, не совпало',
+    'Keyingi sahifa': 'Следующая страница',
+    'Kutmoqda': 'Ожидают',
+    'Manbadagi kalit:': 'Ключ в источнике:',
+    'Modellar kelishmadi': 'Модели не совпали',
+    'Oddiy matn: «- » ro‘yxat, «1. » raqamli ro‘yxat, «### » sarlavha, ``` kod.': 'Простой текст: «- » список, «1. » нумерованный список, «### » заголовок, ``` код.',
+    'Qarorni saqlash': 'Сохранить решение',
+    'Qarorni tanlang': 'Выберите решение',
+    'Rad etilgan': 'Отклонённые',
+    'Rad etish (savol buzilgan yoki fanga tegishli emas)': 'Отклонить (вопрос повреждён или не относится к предмету)',
+    'Rasm kerak': 'Нужна картинка',
+    'Tasdiqlandi': 'Подтверждено',
+    'Tasdiqlandi, usul darsga qo‘shildi': 'Подтверждено, способ добавлен к уроку',
+    'Tekshiruvchi model': 'Проверяющая модель',
+    'To‘g‘ri javob': 'Правильный ответ',
+    'To‘liq yechim (manba bilan)': 'Полное решение (с источником)',
+    'Uchinchi model': 'Третья модель',
+    'Usul nomi va matnini yozing': 'Укажите название и текст способа',
+    'Usul o‘chirildi': 'Способ удалён',
+    'Usul topilmadi': 'Способ не найден',
+    'Usul nomi': 'Название способа',
+    'Usul matni': 'Текст способа',
+    'Holat': 'Статус',
+    'Savol rasmi (manba sahifasi)': 'Картинка вопроса (страница источника)',
+    'Yechilmadi': 'Не решено',
+    'Yechimlar': 'Решения',
+    'Yechimlar AI xizmati bazasida saqlanadi. Xizmat ishga tushgach sahifani yangilang.': 'Решения хранятся в базе сервиса ИИ. Обновите страницу, когда сервис заработает.',
+    'Yechimlar ekspertizasi': 'Экспертиза решений',
+    'Yechimni shu darsning yechish usuli qilish': 'Сделать решение способом решения этого урока',
+    'Yechish usullari': 'Способы решения',
+    'kalitdan farq': 'отличается от ключа',
+    'kalitga mos': 'совпадает с ключом',
+    'usul manbasi:': 'источник способа:',
+})

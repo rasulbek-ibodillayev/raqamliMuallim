@@ -5,6 +5,7 @@
 - Savol muharriri: yangi savol yoki mavjudini tahrirlash (?id=), har tahrir yangi versiya.
 - Mavzular va darslar: bo'lim, mavzu, dars, bloklar va shablonlar; AI qoralamalari (services/ai_drafts.py) (services/content_editor.py).
 - E'tirozlar: savol bo'yicha ko'rib chiqish, natijalarni qayta hisoblash (services/objection_review.py, recalc.py).
+- Yechimlar: eski savollarning model yechimlari ekspertizasi, yechish usullari bazasi (services/solution_review.py, 13e).
 
 Huquqlar (services/experts.py): har amal uchun perms (_NEED), mavzular bo'yicha areas. Ko'rish — hammaga, o'z mavzularida.
 Ekspert panelidagi atamalar (darslar katalogi, 13e): «Bo'lim» = sections, «Mavzu» = topics, «Dars» = subtopics.
@@ -24,6 +25,7 @@ from ..services import experts
 from ..services import media
 from ..services import objection_review as rv
 from ..services import question_bank as qb
+from ..services import solution_review as sr
 from ..services import stock
 from ..services import ui_icons
 from ..services.highlight import LANGS
@@ -40,7 +42,8 @@ account.register(bp, "expert")
 _NEED = {"queue": "review", "queue_decide": "review", "editor": "questions", "editor_save": "questions",
          "editor_preview": "questions", "excel_sample": "questions", "excel_import": "questions", "question_delete": "questions", "topics": "topics",
          "topics_api": "topics", "lesson_get": "topics", "lesson_ai": "topics", "queue_ai_import": "review", "lesson_save": "topics", "lesson_image": "topics",
-         "objections": "objections", "objection_decide": "objections", "objection_pause": "objections"}
+         "objections": "objections", "objection_decide": "objections", "objection_pause": "objections",
+         "solutions": "review", "solution_decide": "review", "solution_image": "review", "method_delete": "review"}
 
 
 @bp.before_request
@@ -127,7 +130,8 @@ def queue_ai_import():
     except ai_drafts.Unavailable:
         return respond(redirect_to=url_for("expert.queue"), message=_("AI xizmati ishlamayapti — keyinroq urinib ko‘ring"))
     return respond(redirect_to=url_for("expert.queue"),
-                   message=_("Yangi AI savollari: %(n)s ta, hukmi yangilangani: %(u)s ta", n=r["added"], u=r["updated"]))
+                   message=_("Yangi AI savollari: %(n)s ta, hukmi yangilangani: %(u)s ta, darsda o‘xshashi borligi uchun olinmagani: %(s)s ta",
+                             n=r["added"], u=r["updated"], s=r["similar"]))
 
 
 @bp.post("/navbat/<int:qid>")
@@ -595,3 +599,54 @@ def objection_pause(qid):
     ok = rv.pause(qid, current_user.id, on)
     msg = (_("Savol testlardan vaqtincha to‘xtatildi") if on else _("Savol testlarga qaytarildi")) if ok else _("Savol holati o‘zgarmadi")
     return respond(redirect_to=url_for("expert.objections", id=qid), message=msg)
+
+
+# ---------------- Yechimlar ekspertizasi va yechish usullari (13e) ----------------
+
+@bp.get("/yechimlar")
+def solutions():
+    """Eski savollar: modellar mustaqil yechgan, hukm bo'yicha (kalit shubhali va kelishmaganlar birinchi)."""
+    status = request.args.get("holat") if request.args.get("holat") in ("kutmoqda", "tasdiqlandi", "rad") else "kutmoqda"
+    after = request.args.get("dan") or None
+    try:
+        data = sr.queue(status, after)
+    except sr.Unavailable:
+        data = None
+    return render_template("expert/solutions.html", res=data, status=status, after=after, letters=sr.LETTERS, **_ctx())
+
+
+@bp.post("/yechimlar/<int:qid>")
+def solution_decide(qid):
+    try:
+        out = sr.decide(qid, current_user.id, request.form)
+    except ValueError as e:
+        field_name = str(e)
+        msg = {"usul": _("Usul nomi va matnini yozing"), "kalit": _("Kalit noto‘g‘ri yoki savol darsga bog‘lanmagan")}.get(
+            field_name, _("Qarorni tanlang"))
+        return respond(errors={field_name: msg}, template="expert/solutions.html", res=None, status="kutmoqda",
+                       after=None, letters=sr.LETTERS, **_ctx())
+    except sr.Unavailable:
+        return respond(errors={"holat": _("AI xizmati ishlamayapti — keyinroq urinib ko‘ring")}, template="expert/solutions.html",
+                       res=None, status="kutmoqda", after=None, letters=sr.LETTERS, **_ctx())
+    msg = (_("Tasdiqlandi, usul darsga qo‘shildi") if out.get("usul_id") else
+           _("Tasdiqlandi") if out["holat"] == "tasdiqlandi" else _("Rad etildi"))
+    return respond(redirect_to=url_for("expert.solutions", dan=request.args.get("dan") or None), message=msg)
+
+
+@bp.get("/yechimlar/rasm/<digest>")
+def solution_image(digest):
+    got = sr.image(digest)
+    if got is None:
+        abort(404)
+    return Response(got[0], mimetype=got[1], headers={"Cache-Control": "private, max-age=86400"})
+
+
+@bp.post("/usullar/<int:mid>/ochirish")
+def method_delete(mid):
+    try:
+        ok = sr.delete_method(mid)
+    except sr.Unavailable:
+        return respond(errors={"usul": _("AI xizmati ishlamayapti — keyinroq urinib ko‘ring")}, template="expert/solutions.html",
+                       res=None, status="kutmoqda", after=None, letters=sr.LETTERS, **_ctx())
+    return respond(redirect_to=request.referrer or url_for("expert.solutions"),
+                   message=_("Usul o‘chirildi") if ok else _("Usul topilmadi"))

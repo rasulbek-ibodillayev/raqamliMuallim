@@ -31,6 +31,8 @@ ITEMS: dict[str, Item] = {
     "monthly_n": Item(30, 10, 90, "count", _l("Oylik test"), _l("Savollar soni (bosqichlarga teng bo‘linadi)"), _l("savol")),
     "exam_n": Item(35, 10, 100, "count", _l("Attestatsiya testi"), _l("Savollar soni"), _l("savol")),
     "exam_minutes": Item(120, 10, 300, "count", _l("Attestatsiya testi vaqti"), _l("Umumiy vaqt"), _l("daqiqa")),
+    "relevance_pct": Item(200, 0, 500, "count", _l("Dolzarblik ta’siri"),
+                          _l("Bo‘lim ichida eng dolzarb dars eng kamidan (1 + x/100) baravar ko‘p savol oladi; 0 — teng"), "%"),
     "monthly_days": Item(30, 14, 90, "plan", _l("Oylik test oralig‘i"), _l("Oxirgi oylik testdan keyin shuncha kun o‘tgach navbati keladi"), _l("kun")),
     "pace_days": Item(2, 1, 14, "plan", _l("Bitta mavzuga"), _l("Attestatsiya sanasi kiritilmagan bo‘lsa, reja shu sur’atda tuziladi"), _l("kun")),
     "reserve_days": Item(3, 0, 30, "plan", _l("Attestatsiyadan oldingi zaxira"), _l("Yakuniy diagnostika va takrorlash uchun"), _l("kun")),
