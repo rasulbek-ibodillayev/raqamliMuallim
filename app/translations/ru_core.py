@@ -742,3 +742,21 @@ RU.update({
     'diagnostikada o‘tildi': 'пройдено на диагностике',
     'Diagnostikada uchala bosqichda to‘g‘ri javob bergani uchun rejadan chiqarilgan:': 'Исключены из плана — верные ответы на всех трёх этапах диагностики:',
 })
+
+# 15: sertifikat (2026-12-05)
+RU.update({
+    '%(d)s dan boshlab amal qilmaydi.': 'Недействителен с %(d)s.',
+    '%(d)s gacha amal qiladi': 'действует до %(d)s',
+    'Amal qiladi': 'Действует до',
+    'amal qiladi': 'действует до',
+    'Muddati o‘tgan': 'Срок истёк',
+    'Sertifikat barcha mavzular o‘zlashtirilib, yakuniy diagnostika kamida 70%% bilan topshirilgach beriladi.': 'Сертификат выдаётся после освоения всех тем и прохождения итоговой диагностики не менее чем на 70%%.',
+    'Sertifikat berildi': 'Сертификат выдан',
+    'Sertifikat ekspertiza tugagach beriladi': 'Сертификат будет выдан после экспертизы',
+    'Sertifikat uchun kamida %(n)s%% kerak': 'Для сертификата нужно не менее %(n)s%%',
+    'Sertifikatni ochish': 'Открыть сертификат',
+    'Testda ekspertlar hali tekshirayotgan savol bor. Tekshiruv tugashi bilan sertifikat «Sertifikatlarim» bo‘limida paydo bo‘ladi.': 'В тесте есть вопрос, который ещё проверяют эксперты. Как только проверка закончится, сертификат появится в разделе «Мои сертификаты».',
+    'To‘liq ism sertifikatdagi QR-kod orqali ochilganda ko‘rinadi.': 'Полное имя видно при открытии по QR-коду сертификата.',
+    'Xato qilgan mavzularingizni takrorlab, yakuniy diagnostikani qayta topshiring.': 'Повторите темы с ошибками и пройдите итоговую диагностику снова.',
+    'sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: %(d)s).': 'сертификат действует 3 года с даты выдачи (дата выдачи: %(d)s).',
+})

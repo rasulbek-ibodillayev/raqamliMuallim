@@ -19,18 +19,20 @@
   {% elif state == "valid" %}
   <div class="alert alert-green" role="status">{{ icon("check-circle") }}<span><b>{{ _("Sertifikat haqiqiy.") }}</b> {{ _("raqamliMuallim platformasi tomonidan berilgan.") }}</span></div>
   <dl class="card list u-m-0">
-    <div class="list-item"><dt class="grow muted small">{{ _("Egasi") }}</dt><dd class="strong u-m-0">{{ me.last }} {{ me.first }}</dd></div>
+    <div class="list-item"><dt class="grow muted small">{{ _("Egasi") }}</dt><dd class="strong u-m-0">{{ v.name }}</dd></div>
     <div class="list-item"><dt class="grow muted small">{{ _("Kurs") }}</dt><dd class="small u-m-0 u-ta-right">{{ _("Informatika o‘qituvchilarini") }}<br>{{ _("attestatsiyaga tayyorlash") }}</dd></div>
-    <div class="list-item"><dt class="grow muted small">{{ _("Umumiy natija") }}</dt><dd class="strong num u-m-0">87%</dd></div>
-    <div class="list-item"><dt class="grow muted small">{{ _("Mavzular") }}</dt><dd class="num u-m-0">42 / 42</dd></div>
-    <div class="list-item"><dt class="grow muted small">{{ _("Berilgan sana") }}</dt><dd class="num u-m-0">20.12.2026</dd></div>
+    <div class="list-item"><dt class="grow muted small">{{ _("Umumiy natija") }}</dt><dd class="strong num u-m-0">{{ v.total }}%</dd></div>
+    <div class="list-item"><dt class="grow muted small">{{ _("Mavzular") }}</dt><dd class="num u-m-0">{{ v.n_topics }} / {{ v.n_topics }}</dd></div>
+    <div class="list-item"><dt class="grow muted small">{{ _("Berilgan sana") }}</dt><dd class="num u-m-0">{{ v.issued }}</dd></div>
+    <div class="list-item"><dt class="grow muted small">{{ _("Amal qiladi") }}</dt><dd class="num u-m-0">{{ v.expires }}</dd></div>
   </dl>
+  {% if v.masked %}<p class="xs muted">{{ _("To‘liq ism sertifikatdagi QR-kod orqali ochilganda ko‘rinadi.") }}</p>{% endif %}
   <p class="xs muted">{{ _("Sertifikat davlat attestatsiyasi hujjati hisoblanmaydi. U kursni to‘liq o‘zlashtirib, yakuniy diagnostikadan o‘tganlikni tasdiqlaydi.") }}</p>
 
   {% elif state == "expired" %}
   {# Sertifikat bekor qilinmaydi: u berilgan kundan boshlab 3 yil amal qiladi, keyin muddati o'tadi #}
-  <div class="alert alert-red" role="status">{{ icon("x-circle") }}<span><b>{{ _("Sertifikat muddati o‘tgan.") }}</b> {{ _("05.01.2026 dan boshlab amal qilmaydi.") }}</span></div>
-  <div class="card card-pad small"><span class="muted">{{ _("Sabab:") }}</span> {{ _("sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: 05.01.2023).") }}</div>
+  <div class="alert alert-red" role="status">{{ icon("x-circle") }}<span><b>{{ _("Sertifikat muddati o‘tgan.") }}</b> {{ _("%(d)s dan boshlab amal qilmaydi.", d=v.expires) }}</span></div>
+  <div class="card card-pad small"><span class="muted">{{ _("Sabab:") }}</span> {{ _("sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: %(d)s).", d=v.issued) }}</div>
 
   {% else %}
   <div class="alert alert-yellow" role="status">{{ icon("alert") }}<span><b>{{ _("Bunday raqamli sertifikat topilmadi.") }}</b> {{ _("Raqamni tekshirib, qayta kiriting.") }}</span></div>

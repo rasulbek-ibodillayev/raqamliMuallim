@@ -162,8 +162,12 @@ def attempt_result(attempt_uuid):
     qs = review_of(a)
     if a.kind == "exam":
         return _render_exam_result(qs, at.by_subtopic(a), a.total, int(a.score_pct), a.deadline_at is not None and a.finished_at >= a.deadline_at - timedelta(seconds=2))
+    cert = None
+    if a.kind == "final":
+        from ..services import certificates
+        cert = certificates.status(a)
     return render_template("test/result.html", r=summary(a), questions=qs, by_sub=at.by_subtopic(a),
-                           advice=at.advice(a) if at.is_staged(a) else None)
+                           advice=at.advice(a) if at.is_staged(a) else None, cert=cert)
 
 
 def type_names():

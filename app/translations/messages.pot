@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 07:39+0500\n"
+"POT-Creation-Date: 2026-12-05 17:17+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -121,7 +121,7 @@ msgid "O‘quv reja"
 msgstr ""
 
 #: app/mock.py:33 app/templates/test/exam_result.html:64
-#: app/templates/test/result.html:74 app/templates/user/more.html:10
+#: app/templates/test/result.html:93 app/templates/user/more.html:10
 #: app/templates/user/result_detail.html:3 app/templates/user/results.html:2
 #: app/templates/user/results.html:8
 msgid "Natijalarim"
@@ -177,7 +177,7 @@ msgstr ""
 msgid "E’tirozlarim"
 msgstr ""
 
-#: app/mock.py:47 app/templates/user/certificate_print.html:46
+#: app/mock.py:47 app/templates/user/certificate_print.html:35
 #: app/templates/user/certificates.html:2
 #: app/templates/user/certificates.html:4
 msgid "Sertifikatlarim"
@@ -317,7 +317,7 @@ msgstr ""
 msgid "Qabul qilindi"
 msgstr ""
 
-#: app/mock.py:335 app/views/expert.py:632
+#: app/mock.py:335 app/views/expert.py:634
 msgid "Rad etildi"
 msgstr ""
 
@@ -655,7 +655,7 @@ msgstr ""
 
 #: app/services/admin_stats.py:157 app/templates/expert/solutions.html:95
 #: app/templates/test/exam.html:129 app/templates/user/objections.html:50
-#: app/views/expert.py:466
+#: app/views/expert.py:468
 msgid "Izoh"
 msgstr ""
 
@@ -947,15 +947,15 @@ msgstr ""
 msgid "Chizma «%(t)s» SVG ga aylanmadi: %(e)s"
 msgstr ""
 
-#: app/services/attempts.py:487
+#: app/services/attempts.py:490
 msgid "Oson"
 msgstr ""
 
-#: app/services/attempts.py:487
+#: app/services/attempts.py:490
 msgid "O‘rta"
 msgstr ""
 
-#: app/services/attempts.py:487
+#: app/services/attempts.py:490
 msgid "Qiyin"
 msgstr ""
 
@@ -1003,7 +1003,7 @@ msgid "Bu bo‘limning savollari bor, o‘chirib bo‘lmaydi. Mavzularini nashrd
 msgstr ""
 
 #: app/services/content_editor.py:143 app/services/content_editor.py:330
-#: app/services/test_builder.py:332 app/views/expert.py:532
+#: app/services/test_builder.py:332 app/views/expert.py:534
 msgid "Mavzu topilmadi"
 msgstr ""
 
@@ -1032,7 +1032,7 @@ msgstr ""
 msgid "Havola kiriting yoki blokni o‘chiring"
 msgstr ""
 
-#: app/services/content_editor.py:281 app/views/expert.py:350
+#: app/services/content_editor.py:281 app/views/expert.py:352
 msgid "Rasmni yuklang"
 msgstr ""
 
@@ -1308,7 +1308,7 @@ msgid "Tugatilmagan testingiz bor"
 msgstr ""
 
 #: app/services/objection_review.py:123 app/views/expert.py:159
-#: app/views/expert.py:334
+#: app/views/expert.py:336
 msgid "To‘g‘ri javobni belgilang"
 msgstr ""
 
@@ -1316,7 +1316,7 @@ msgstr ""
 msgid "To‘g‘ri javob o‘zgarmadi. Boshqa variantni belgilang yoki boshqa qarorni tanlang"
 msgstr ""
 
-#: app/services/objection_review.py:127 app/views/expert.py:336
+#: app/services/objection_review.py:127 app/views/expert.py:338
 msgid "Ko‘p javobli savolda kamida 2 ta to‘g‘ri javob bo‘lsin"
 msgstr ""
 
@@ -1332,7 +1332,7 @@ msgstr ""
 msgid "E’tiroz topilmadi yoki allaqachon ko‘rib chiqilgan"
 msgstr ""
 
-#: app/services/objection_review.py:148 app/views/expert.py:625
+#: app/services/objection_review.py:148 app/views/expert.py:627
 msgid "Qarorni tanlang"
 msgstr ""
 
@@ -1341,7 +1341,7 @@ msgid "Xulosani yozing: u e’tiroz bildirganlarga yuboriladi"
 msgstr ""
 
 #: app/services/objections.py:41 app/templates/base.html:45
-#: app/views/expert.py:443 app/views/user.py:463
+#: app/views/expert.py:445 app/views/user.py:463
 msgid "Savol topilmadi"
 msgstr ""
 
@@ -1508,7 +1508,7 @@ msgstr ""
 msgid "Darsni davom ettirish"
 msgstr ""
 
-#: app/services/plan.py:370 app/templates/test/result.html:72
+#: app/services/plan.py:370 app/templates/test/result.html:91
 #: app/views/user.py:128
 msgid "Keyingi mavzu"
 msgstr ""
@@ -2364,7 +2364,7 @@ msgid "O‘chirish"
 msgstr ""
 
 #: app/templates/admin/jobs.html:30 app/templates/expert/editor.html:144
-#: app/templates/expert/topics.html:177 app/views/expert.py:450
+#: app/templates/expert/topics.html:177 app/views/expert.py:452
 msgid "Jadval"
 msgstr ""
 
@@ -2739,7 +2739,7 @@ msgid "Havola"
 msgstr ""
 
 #: app/templates/admin/user_detail.html:21
-#: app/templates/user/certificate_print.html:150
+#: app/templates/user/certificate_print.html:138
 msgid "ID"
 msgstr ""
 
@@ -3641,56 +3641,66 @@ msgstr ""
 msgid "Berilgan sana"
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:28
+#: app/templates/auth/verify_certificate.html:27
+msgid "Amal qiladi"
+msgstr ""
+
+#: app/templates/auth/verify_certificate.html:29
+msgid "To‘liq ism sertifikatdagi QR-kod orqali ochilganda ko‘rinadi."
+msgstr ""
+
+#: app/templates/auth/verify_certificate.html:30
 msgid "Sertifikat davlat attestatsiyasi hujjati hisoblanmaydi. U kursni to‘liq o‘zlashtirib, yakuniy diagnostikadan o‘tganlikni tasdiqlaydi."
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:32
+#: app/templates/auth/verify_certificate.html:34
 msgid "Sertifikat muddati o‘tgan."
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:32
-msgid "05.01.2026 dan boshlab amal qilmaydi."
+#: app/templates/auth/verify_certificate.html:34
+#, python-format
+msgid "%(d)s dan boshlab amal qilmaydi."
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:33
+#: app/templates/auth/verify_certificate.html:35
 #: app/templates/user/objections.html:38
 msgid "Sabab:"
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:33
-msgid "sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: 05.01.2023)."
+#: app/templates/auth/verify_certificate.html:35
+#, python-format
+msgid "sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: %(d)s)."
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:36
+#: app/templates/auth/verify_certificate.html:38
 msgid "Bunday raqamli sertifikat topilmadi."
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:36
+#: app/templates/auth/verify_certificate.html:38
 msgid "Raqamni tekshirib, qayta kiriting."
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:37
+#: app/templates/auth/verify_certificate.html:39
 msgid "Raqamni qayta kiritish"
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:43
+#: app/templates/auth/verify_certificate.html:45
 msgid "Sertifikat raqami"
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:45
+#: app/templates/auth/verify_certificate.html:47
 msgid "INF-2026-000123"
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:46
+#: app/templates/auth/verify_certificate.html:48
 msgid "Masalan: INF-2026-000123"
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:48
+#: app/templates/auth/verify_certificate.html:50
 msgid "Tekshirish"
 msgstr ""
 
-#: app/templates/auth/verify_certificate.html:51
+#: app/templates/auth/verify_certificate.html:53
 msgid "Raqam sertifikatning yuqori o‘ng burchagida: INF-2026-000123 ko‘rinishida."
 msgstr ""
 
@@ -3882,7 +3892,7 @@ msgstr ""
 
 #: app/templates/expert/editor.html:112 app/templates/expert/editor.html:172
 #: app/templates/expert/topics.html:168 app/templates/user/notes.html:74
-#: app/views/expert.py:450
+#: app/views/expert.py:452
 msgid "Kod"
 msgstr ""
 
@@ -3934,7 +3944,7 @@ msgstr ""
 msgid "Savolda ko‘rsatiladigan tugma(lar). Nomi ko‘rsatilmaydi."
 msgstr ""
 
-#: app/templates/expert/editor.html:134 app/views/expert.py:450
+#: app/templates/expert/editor.html:134 app/views/expert.py:452
 msgid "Rasm"
 msgstr ""
 
@@ -4067,7 +4077,7 @@ msgstr ""
 #: app/templates/expert/solutions.html:84
 #: app/templates/partials/answer_review.html:48
 #: app/templates/partials/answer_review.html:65
-#: app/templates/user/discussion.html:12 app/views/expert.py:469
+#: app/templates/user/discussion.html:12 app/views/expert.py:471
 msgid "To‘g‘ri javob"
 msgstr ""
 
@@ -4316,7 +4326,7 @@ msgstr ""
 #: app/templates/expert/questions.html:50
 #: app/templates/expert/questions.html:57 app/templates/expert/queue.html:21
 #: app/templates/test/question.html:146
-#: app/templates/user/certificate_print.html:150
+#: app/templates/user/certificate_print.html:138
 msgid "Daraja"
 msgstr ""
 
@@ -4347,7 +4357,7 @@ msgstr ""
 msgid "Tahrirlash"
 msgstr ""
 
-#: app/templates/expert/questions.html:72 app/views/expert.py:445
+#: app/templates/expert/questions.html:72 app/views/expert.py:447
 msgid "Savol o‘chirildi"
 msgstr ""
 
@@ -4740,7 +4750,7 @@ msgstr ""
 msgid "Dars matni…"
 msgstr ""
 
-#: app/templates/expert/topics.html:166 app/views/expert.py:450
+#: app/templates/expert/topics.html:166 app/views/expert.py:452
 msgid "Matn"
 msgstr ""
 
@@ -4752,8 +4762,8 @@ msgstr ""
 msgid "Dasturlash tili"
 msgstr ""
 
-#: app/templates/expert/topics.html:171 app/views/expert.py:355
-#: app/views/expert.py:359 app/views/expert.py:451
+#: app/templates/expert/topics.html:171 app/views/expert.py:357
+#: app/views/expert.py:361 app/views/expert.py:453
 msgid "Chizma"
 msgstr ""
 
@@ -4769,7 +4779,7 @@ msgstr ""
 msgid "Saqlanganda chizma qayta chiziladi (AI xizmati ishlamasa — saytda sxema matni ko‘rinadi)."
 msgstr ""
 
-#: app/templates/expert/topics.html:175 app/views/expert.py:451
+#: app/templates/expert/topics.html:175 app/views/expert.py:453
 msgid "Formula"
 msgstr ""
 
@@ -5603,7 +5613,7 @@ msgid "Attestatsiya testi natijasi"
 msgstr ""
 
 #: app/templates/test/exam_result.html:17 app/templates/test/stage.html:17
-#: app/templates/user/certificate_print.html:80
+#: app/templates/user/certificate_print.html:69
 msgid "natija"
 msgstr ""
 
@@ -5754,7 +5764,7 @@ msgstr ""
 msgid "Oxirgi belgini o‘chirish"
 msgstr ""
 
-#: app/templates/test/question.html:164 app/templates/test/result.html:64
+#: app/templates/test/question.html:164 app/templates/test/result.html:83
 msgid "Testdan chiqish"
 msgstr ""
 
@@ -5839,50 +5849,75 @@ msgstr ""
 msgid "Yaxshi natija. Xato qilgan qismlaringizni takrorlashni tavsiya qilamiz."
 msgstr ""
 
-#: app/templates/test/result.html:35
+#: app/templates/test/result.html:40
+msgid "Sertifikat berildi"
+msgstr ""
+
+#: app/templates/test/result.html:41
+msgid "Sertifikatni ochish"
+msgstr ""
+
+#: app/templates/test/result.html:43
+msgid "Sertifikat ekspertiza tugagach beriladi"
+msgstr ""
+
+#: app/templates/test/result.html:44
+msgid "Testda ekspertlar hali tekshirayotgan savol bor. Tekshiruv tugashi bilan sertifikat «Sertifikatlarim» bo‘limida paydo bo‘ladi."
+msgstr ""
+
+#: app/templates/test/result.html:46
+#, python-format
+msgid "Sertifikat uchun kamida %(n)s%% kerak"
+msgstr ""
+
+#: app/templates/test/result.html:47
+msgid "Xato qilgan mavzularingizni takrorlab, yakuniy diagnostikani qayta topshiring."
+msgstr ""
+
+#: app/templates/test/result.html:54
 msgid "Darslar bo‘yicha"
 msgstr ""
 
-#: app/templates/test/result.html:47 app/templates/user/result_detail.html:21
+#: app/templates/test/result.html:66 app/templates/user/result_detail.html:21
 msgid "Savollar va javoblar"
 msgstr ""
 
-#: app/templates/test/result.html:48
+#: app/templates/test/result.html:67
 #: app/templates/user/diagnostic_result.html:56
 #: app/templates/user/result_detail.html:22
 msgid "xato javobingiz"
 msgstr ""
 
-#: app/templates/test/result.html:48
+#: app/templates/test/result.html:67
 #: app/templates/user/diagnostic_result.html:56
 #: app/templates/user/result_detail.html:22
 msgid "to‘g‘ri javob"
 msgstr ""
 
-#: app/templates/test/result.html:49 app/templates/user/result_detail.html:25
+#: app/templates/test/result.html:68 app/templates/user/result_detail.html:25
 #, python-format
 msgid "Keyingi bosqichga o‘tmagan mavzularning %(n)s ta savoli berilmadi va 0 ball hisoblandi."
 msgstr ""
 
-#: app/templates/test/result.html:52 app/templates/user/result_detail.html:36
+#: app/templates/test/result.html:71 app/templates/user/result_detail.html:36
 #: app/templates/user/result_detail.html:40
 msgid "Xatolarimni tushuntir"
 msgstr ""
 
-#: app/templates/test/result.html:53 app/templates/user/lesson_topic.html:78
+#: app/templates/test/result.html:72 app/templates/user/lesson_topic.html:78
 #: app/templates/user/result_detail.html:35
 msgid "Qayta topshirish"
 msgstr ""
 
-#: app/templates/test/result.html:66 app/templates/user/plan.html:68
+#: app/templates/test/result.html:85 app/templates/user/plan.html:68
 msgid "Darsni qayta o‘zlashtirish"
 msgstr ""
 
-#: app/templates/test/result.html:68
+#: app/templates/test/result.html:87
 msgid "Keyingi dars"
 msgstr ""
 
-#: app/templates/test/result.html:70 app/templates/user/plan.html:176
+#: app/templates/test/result.html:89 app/templates/user/plan.html:176
 msgid "Mavzuni qayta o‘zlashtirish"
 msgstr ""
 
@@ -5919,224 +5954,203 @@ msgid "%(n)s-bosqichni boshlash"
 msgstr ""
 
 #: app/templates/user/certificate_print.html:2
-msgid "Sertifikat № INF-2026-000123"
+#: app/templates/user/certificate_print.html:43
+#: app/templates/user/certificate_print.html:60
+msgid "Sertifikat"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:16
-msgid "Sertifikatni tekshirish uchun QR-kod"
-msgstr ""
-
-#: app/templates/user/certificate_print.html:48
+#: app/templates/user/certificate_print.html:37
 msgid "Chop etish"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:49
+#: app/templates/user/certificate_print.html:38
 #: app/templates/user/notes.html:11
 msgid "PDF"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:49
+#: app/templates/user/certificate_print.html:38
 msgid "&nbsp;yuklab olish"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:54
-#: app/templates/user/certificate_print.html:71
-msgid "Sertifikat"
-msgstr ""
-
-#: app/templates/user/certificate_print.html:59
+#: app/templates/user/certificate_print.html:48
 msgid "raqamli"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:59
+#: app/templates/user/certificate_print.html:48
 msgid "Muallim"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:61
+#: app/templates/user/certificate_print.html:50
 msgid "INFORMATIKA · IT"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:67
+#: app/templates/user/certificate_print.html:56
 msgid "&lt;malaka_oshirish kurs=\"informatika\" /&gt;"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:74
+#: app/templates/user/certificate_print.html:63
 msgid "Ushbu sertifikat egasi"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:76
+#: app/templates/user/certificate_print.html:65
 msgid ""
 "Informatika va axborot texnologiyalari fani o‘qituvchilarini attestatsiyaga tayyorlash kursini\n"
 "        to‘liq o‘zlashtirgani va yakuniy diagnostikadan muvaffaqiyatli o‘tganini tasdiqlaydi."
 msgstr ""
 
-#: app/templates/user/certificate_print.html:81
-#: app/templates/user/certificate_print.html:141
+#: app/templates/user/certificate_print.html:70
+#: app/templates/user/certificate_print.html:130
 msgid "mavzular"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:82
+#: app/templates/user/certificate_print.html:71
 msgid "sana"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:89
+#: app/templates/user/certificate_print.html:78
 msgid "[F.I.Sh.]"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:89
+#: app/templates/user/certificate_print.html:78
 msgid "Platforma rahbari"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:93
+#: app/templates/user/certificate_print.html:82
 msgid "Muhr"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:110
+#: app/templates/user/certificate_print.html:99
 msgid "$ verify"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:110
-#: app/templates/user/certificate_print.html:170
-msgid "raqamlimuallim.uz/s/"
-msgstr ""
-
-#: app/templates/user/certificate_print.html:110
+#: app/templates/user/certificate_print.html:99
 msgid "QR-kodni skanerlab haqiqiyligini tekshiring"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:113
+#: app/templates/user/certificate_print.html:102
 msgid "Sertifikat davlat attestatsiyasi hujjati hisoblanmaydi. Mavzular bo‘yicha natijalar ilovada keltirilgan."
 msgstr ""
 
-#: app/templates/user/certificate_print.html:118
+#: app/templates/user/certificate_print.html:107
 msgid "Sertifikatga ilova"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:122
+#: app/templates/user/certificate_print.html:111
 msgid "sertifikat /"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:122
+#: app/templates/user/certificate_print.html:111
 msgid "/ ilova.json"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:123
+#: app/templates/user/certificate_print.html:112
 msgid "Natijalar hisoboti"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:124
+#: app/templates/user/certificate_print.html:113
 msgid "· Informatika va axborot texnologiyalari"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:126
+#: app/templates/user/certificate_print.html:115
 msgid "ILOVA · 1/1"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:142
-msgid "savollar"
-msgstr ""
-
-#: app/templates/user/certificate_print.html:143
-msgid "o‘qish vaqti"
-msgstr ""
-
-#: app/templates/user/certificate_print.html:143
-msgid "38 soat"
-msgstr ""
-
-#: app/templates/user/certificate_print.html:144
+#: app/templates/user/certificate_print.html:131
 msgid "berilgan"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:150
+#: app/templates/user/certificate_print.html:132
+msgid "amal qiladi"
+msgstr ""
+
+#: app/templates/user/certificate_print.html:138
 msgid "Mavzular bloki"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:150
+#: app/templates/user/certificate_print.html:138
 msgid "O‘zlashtirish"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:163
+#: app/templates/user/certificate_print.html:151
 msgid "A’lo"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:163
+#: app/templates/user/certificate_print.html:151
 msgid "Yaxshi"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:163
+#: app/templates/user/certificate_print.html:151
 msgid "Qoniqarli"
 msgstr ""
 
-#: app/templates/user/certificate_print.html:168
-msgid "sha256: 9f2c…a71e"
-msgstr ""
-
-#: app/templates/user/certificate_print.html:169
+#: app/templates/user/certificate_print.html:157
 msgid "Yakuniy diagnostika natijalari asosida avtomatik shakllantirilgan"
 msgstr ""
 
-#: app/templates/user/certificates.html:9
-#: app/templates/user/certificates.html:25
+#: app/templates/user/certificates.html:11
 msgid "Amalda"
 msgstr ""
 
-#: app/templates/user/certificates.html:10
-#: app/templates/user/certificates.html:26
-msgid "Informatika kursi sertifikati"
+#: app/templates/user/certificates.html:11
+msgid "Muddati o‘tgan"
 msgstr ""
 
 #: app/templates/user/certificates.html:12
-#: app/templates/user/certificates.html:28
+msgid "Informatika kursi sertifikati"
+msgstr ""
+
+#: app/templates/user/certificates.html:13
+#, python-format
+msgid "%(d)s gacha amal qiladi"
+msgstr ""
+
+#: app/templates/user/certificates.html:14
 msgid "umumiy natija"
 msgstr ""
 
-#: app/templates/user/certificates.html:17
+#: app/templates/user/certificates.html:20
+msgid "PDF yuklab olish"
+msgstr ""
+
+#: app/templates/user/certificates.html:23
+msgid "Havola nusxalandi ✓"
+msgstr ""
+
+#: app/templates/user/certificates.html:23
+msgid "Havolani ulashish"
+msgstr ""
+
+#: app/templates/user/certificates.html:24
+msgid "Tekshirish sahifasi"
+msgstr ""
+
+#: app/templates/user/certificates.html:30
 msgid "Hali sertifikat yo‘q"
 msgstr ""
 
-#: app/templates/user/certificates.html:18
-msgid "Sertifikat barcha mavzular o‘zlashtirilib, yakuniy diagnostika topshirilgach beriladi."
+#: app/templates/user/certificates.html:31
+#, python-format
+msgid "Sertifikat barcha mavzular o‘zlashtirilib, yakuniy diagnostika kamida 70%% bilan topshirilgach beriladi."
 msgstr ""
 
-#: app/templates/user/certificates.html:19 app/templates/user/optional.html:10
+#: app/templates/user/certificates.html:32 app/templates/user/optional.html:10
 #: app/templates/user/results.html:14
 msgid "O‘quv rejaga o‘tish"
 msgstr ""
 
-#: app/templates/user/certificates.html:27
-msgid "№ INF-2026-000123 · 20-dekabr, 2026"
-msgstr ""
-
-#: app/templates/user/certificates.html:34
-msgid "PDF yuklab olish"
-msgstr ""
-
-#: app/templates/user/certificates.html:38
-msgid "Havola nusxalandi ✓"
-msgstr ""
-
-#: app/templates/user/certificates.html:38
-msgid "Havolani ulashish"
-msgstr ""
-
-#: app/templates/user/certificates.html:39
-msgid "Tekshirish sahifasi"
-msgstr ""
-
-#: app/templates/user/certificates.html:45
+#: app/templates/user/certificates.html:37
 msgid "Keyingi sertifikat"
 msgstr ""
 
-#: app/templates/user/certificates.html:46
+#: app/templates/user/certificates.html:38
 msgid "Pedagogika va metodika kursi"
 msgstr ""
 
-#: app/templates/user/certificates.html:47
+#: app/templates/user/certificates.html:39
 msgid "Kurs keyinroq qo‘shiladi. Sertifikat yakuniy diagnostikadan so‘ng beriladi."
 msgstr ""
 
-#: app/templates/user/certificates.html:49
+#: app/templates/user/certificates.html:41
 msgid "Sertifikat davlat attestatsiyasi hujjati hisoblanmaydi. Haqiqiyligi QR-kod orqali tekshiriladi."
 msgstr ""
 
@@ -7609,11 +7623,11 @@ msgstr ""
 msgid "%(name)s uchun attestatsiya sanasi saqlandi"
 msgstr ""
 
-#: app/views/admin.py:152 app/views/expert.py:428
+#: app/views/admin.py:152 app/views/expert.py:430
 msgid "Excel faylni tanlang"
 msgstr ""
 
-#: app/views/admin.py:154 app/views/expert.py:430
+#: app/views/admin.py:154 app/views/expert.py:432
 msgid "Fayl .xlsx formatida bo‘lsin"
 msgstr ""
 
@@ -7759,11 +7773,11 @@ msgstr ""
 msgid "Kod boshqa emailga yuborilgan. Shu email uchun kodni qayta so‘rang"
 msgstr ""
 
-#: app/views/auth.py:203 app/views/user.py:849
+#: app/views/auth.py:203 app/views/user.py:864
 msgid "Viloyatni ro‘yxatdan tanlang"
 msgstr ""
 
-#: app/views/auth.py:204 app/views/user.py:850
+#: app/views/auth.py:204 app/views/user.py:865
 msgid "Tumanni ro‘yxatdan tanlang"
 msgstr ""
 
@@ -7863,11 +7877,11 @@ msgstr ""
 msgid "Parol yangilandi, akkauntingizga kirdingiz"
 msgstr ""
 
-#: app/views/auth.py:609
+#: app/views/auth.py:625
 msgid "Raqam formati: 3 harf, yil va 6 raqam. Masalan: INF-2026-000123"
 msgstr ""
 
-#: app/views/expert.py:131 app/views/expert.py:629 app/views/expert.py:649
+#: app/views/expert.py:131 app/views/expert.py:631 app/views/expert.py:651
 msgid "AI xizmati ishlamayapti — keyinroq urinib ko‘ring"
 msgstr ""
 
@@ -7884,227 +7898,227 @@ msgstr ""
 msgid "Savol rad etildi"
 msgstr ""
 
-#: app/views/expert.py:156 app/views/expert.py:332
+#: app/views/expert.py:156 app/views/expert.py:334
 msgid "Kamida 2 ta javob varianti bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:170
+#: app/views/expert.py:172
 msgid "Savol tasdiqlandi va savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:237
+#: app/views/expert.py:239
 msgid "Kodni kiriting"
 msgstr ""
 
-#: app/views/expert.py:246
+#: app/views/expert.py:248
 msgid "Excel kataklarini kiriting"
 msgstr ""
 
-#: app/views/expert.py:262
+#: app/views/expert.py:264
 #, python-format
 msgid "Format xatosi: %(e)s"
 msgstr ""
 
-#: app/views/expert.py:290
+#: app/views/expert.py:292
 msgid "Bo‘limni tanlang"
 msgstr ""
 
-#: app/views/expert.py:291
+#: app/views/expert.py:293
 msgid "Mavzuni tanlang"
 msgstr ""
 
-#: app/views/expert.py:292
+#: app/views/expert.py:294
 msgid "Darsni tanlang"
 msgstr ""
 
-#: app/views/expert.py:293
+#: app/views/expert.py:295
 msgid "Qiyinlik darajasini tanlang"
 msgstr ""
 
-#: app/views/expert.py:294
+#: app/views/expert.py:296
 msgid "Savol turini tanlang"
 msgstr ""
 
-#: app/views/expert.py:295
+#: app/views/expert.py:297
 msgid "Savol formatini tanlang"
 msgstr ""
 
-#: app/views/expert.py:296
+#: app/views/expert.py:298
 msgid "Vaqt 10–1800 soniya oralig‘ida bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:297
+#: app/views/expert.py:299
 msgid "Savol matnini kiriting"
 msgstr ""
 
-#: app/views/expert.py:316
+#: app/views/expert.py:318
 msgid "To‘g‘ri javobni kiriting"
 msgstr ""
 
-#: app/views/expert.py:324
+#: app/views/expert.py:326
 msgid "Kamida 2 ta to‘liq juftlik kiriting"
 msgstr ""
 
-#: app/views/expert.py:338
+#: app/views/expert.py:340
 msgid "Bitta to‘g‘ri javobni belgilang"
 msgstr ""
 
-#: app/views/expert.py:361
+#: app/views/expert.py:363
 msgid "Chizma matnini kiriting yoki rasmini yuklang"
 msgstr ""
 
-#: app/views/expert.py:365
+#: app/views/expert.py:367
 msgid "Jadvalni to‘ldiring"
 msgstr ""
 
-#: app/views/expert.py:402
+#: app/views/expert.py:404
 msgid "Savol yangilandi"
 msgstr ""
 
-#: app/views/expert.py:402
+#: app/views/expert.py:404
 msgid "Savol saqlandi va savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:436
+#: app/views/expert.py:438
 #, python-format
 msgid "%(n)s ta savol savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:451
+#: app/views/expert.py:453
 msgid "Video"
 msgstr ""
 
-#: app/views/expert.py:452
+#: app/views/expert.py:454
 msgid "Eslatma"
 msgstr ""
 
-#: app/views/expert.py:452
+#: app/views/expert.py:454
 msgid "Havolalar"
 msgstr ""
 
-#: app/views/expert.py:452
+#: app/views/expert.py:454
 msgid "Nazorat savoli"
 msgstr ""
 
-#: app/views/expert.py:462
+#: app/views/expert.py:464
 msgid "Bo‘lim saqlandi"
 msgstr ""
 
-#: app/views/expert.py:462
+#: app/views/expert.py:464
 msgid "Mavzu qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:462
+#: app/views/expert.py:464
 msgid "O‘chirildi"
 msgstr ""
 
-#: app/views/expert.py:463
+#: app/views/expert.py:465
 msgid "Mavzu saqlandi"
 msgstr ""
 
-#: app/views/expert.py:463
+#: app/views/expert.py:465
 msgid "Saqlanmagan o‘zgarishlar yo‘qoladi. Davom etasizmi?"
 msgstr ""
 
-#: app/views/expert.py:464
+#: app/views/expert.py:466
 msgid "Bu darsning savollari bor, o‘chirib bo‘lmaydi"
 msgstr ""
 
-#: app/views/expert.py:465
+#: app/views/expert.py:467
 msgid "Dars bloklari bilan o‘chirilsinmi?"
 msgstr ""
 
-#: app/views/expert.py:466
+#: app/views/expert.py:468
 msgid "ovozsiz"
 msgstr ""
 
-#: app/views/expert.py:466
+#: app/views/expert.py:468
 msgid "Chizma bosqichi"
 msgstr ""
 
-#: app/views/expert.py:467
+#: app/views/expert.py:469
 #, python-brace-format
 msgid "{n} ta izoh hech qaysi bo‘lakka to‘g‘ri kelmaydi (matn qisqargan) — tekshirib, o‘chiring"
 msgstr ""
 
-#: app/views/expert.py:468
+#: app/views/expert.py:470
 msgid "Bu brauzerda o‘zbekcha ovoz yo‘q. Microsoft Edge’da tinglab ko‘ring"
 msgstr ""
 
-#: app/views/expert.py:469
+#: app/views/expert.py:471
 msgid "Variant"
 msgstr ""
 
-#: app/views/expert.py:470
+#: app/views/expert.py:472
 msgid "Darsdagi bloklar AI qoralamasi bilan almashtirilsinmi? Saqlamaguningizcha hech narsa yozilmaydi"
 msgstr ""
 
-#: app/views/expert.py:471
+#: app/views/expert.py:473
 msgid "Qoralama qo‘yildi: tekshirib, tahrirlang va saqlang"
 msgstr ""
 
-#: app/views/expert.py:471
+#: app/views/expert.py:473
 msgid "Mavzu konspekti"
 msgstr ""
 
-#: app/views/expert.py:524
+#: app/views/expert.py:526
 msgid "Amal noto‘g‘ri"
 msgstr ""
 
-#: app/views/expert.py:542
+#: app/views/expert.py:544
 msgid "Bu mavzu katalogdan emas: AI qoralamasi yo‘q"
 msgstr ""
 
-#: app/views/expert.py:544
+#: app/views/expert.py:546
 msgid "AI xizmati ishlamayapti — qoralamalarni keyinroq ko‘ring"
 msgstr ""
 
-#: app/views/expert.py:561
+#: app/views/expert.py:563
 msgid "Rasmni tanlang"
 msgstr ""
 
-#: app/views/expert.py:591
+#: app/views/expert.py:593
 #, python-format
 msgid "Xulosa yuborildi, %(n)s ta natija qayta hisoblandi"
 msgstr ""
 
-#: app/views/expert.py:591
+#: app/views/expert.py:593
 msgid "Xulosa yuborildi"
 msgstr ""
 
-#: app/views/expert.py:600
+#: app/views/expert.py:602
 msgid "Savol testlardan vaqtincha to‘xtatildi"
 msgstr ""
 
-#: app/views/expert.py:600
+#: app/views/expert.py:602
 msgid "Savol testlarga qaytarildi"
 msgstr ""
 
-#: app/views/expert.py:600
+#: app/views/expert.py:602
 msgid "Savol holati o‘zgarmadi"
 msgstr ""
 
-#: app/views/expert.py:624
+#: app/views/expert.py:626
 msgid "Usul nomi va matnini yozing"
 msgstr ""
 
-#: app/views/expert.py:624
+#: app/views/expert.py:626
 msgid "Kalit noto‘g‘ri yoki savol darsga bog‘lanmagan"
 msgstr ""
 
-#: app/views/expert.py:631
+#: app/views/expert.py:633
 msgid "Tasdiqlandi, usul darsga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:632
+#: app/views/expert.py:634
 msgid "Tasdiqlandi"
 msgstr ""
 
-#: app/views/expert.py:652
+#: app/views/expert.py:654
 msgid "Usul o‘chirildi"
 msgstr ""
 
-#: app/views/expert.py:652
+#: app/views/expert.py:654
 msgid "Usul topilmadi"
 msgstr ""
 
@@ -8125,7 +8139,7 @@ msgstr ""
 msgid "%(n)s-bosqich"
 msgstr ""
 
-#: app/views/test.py:313
+#: app/views/test.py:317
 msgid "1-bosqich · Oson"
 msgstr ""
 
@@ -8254,47 +8268,47 @@ msgstr ""
 msgid "Ko‘rib chiqilgan e’tirozni o‘chirib bo‘lmaydi"
 msgstr ""
 
-#: app/views/user.py:858
+#: app/views/user.py:873
 msgid "Hudud saqlandi"
 msgstr ""
 
-#: app/views/user.py:870
+#: app/views/user.py:885
 msgid "Tasdiqlang: barcha ma’lumotlar o‘chiriladi"
 msgstr ""
 
-#: app/views/user.py:878
+#: app/views/user.py:893
 msgid "Akkauntingiz va ma’lumotlaringiz o‘chirildi"
 msgstr ""
 
-#: app/views/user.py:899
+#: app/views/user.py:914
 msgid "E’tirozingiz qabul qilindi. Ekspert xulosasi «E’tirozlarim» bo‘limida ko‘rinadi"
 msgstr ""
 
-#: app/views/user.py:905
+#: app/views/user.py:920
 msgid "Xabarni yozing"
 msgstr ""
 
-#: app/views/user.py:906
+#: app/views/user.py:921
 msgid "Xabar 2000 belgidan oshmasin"
 msgstr ""
 
-#: app/views/user.py:908
+#: app/views/user.py:923
 msgid "Fikringiz qo‘shildi"
 msgstr ""
 
-#: app/views/user.py:917
+#: app/views/user.py:932
 msgid "Qaydni yozing"
 msgstr ""
 
-#: app/views/user.py:917
+#: app/views/user.py:932
 msgid "Qayd 5000 belgidan oshmasin"
 msgstr ""
 
-#: app/views/user.py:918
+#: app/views/user.py:933
 msgid "Kod 5000 belgidan oshmasin"
 msgstr ""
 
-#: app/views/user.py:921
+#: app/views/user.py:936
 msgid "Eslatma saqlandi"
 msgstr ""
 

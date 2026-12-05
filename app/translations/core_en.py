@@ -523,3 +523,21 @@ EN.update({
     'diagnostikada o‘tildi': 'passed in diagnostic',
     'Diagnostikada uchala bosqichda to‘g‘ri javob bergani uchun rejadan chiqarilgan:': 'Removed from the plan — correct at all three diagnostic stages:',
 })
+
+# 15: sertifikat (2026-12-05)
+EN.update({
+    '%(d)s dan boshlab amal qilmaydi.': 'Not valid since %(d)s.',
+    '%(d)s gacha amal qiladi': 'valid until %(d)s',
+    'Amal qiladi': 'Valid until',
+    'amal qiladi': 'valid until',
+    'Muddati o‘tgan': 'Expired',
+    'Sertifikat barcha mavzular o‘zlashtirilib, yakuniy diagnostika kamida 70%% bilan topshirilgach beriladi.': 'The certificate is issued once all topics are mastered and the final diagnostic is passed with at least 70%%.',
+    'Sertifikat berildi': 'Certificate issued',
+    'Sertifikat ekspertiza tugagach beriladi': 'The certificate will be issued after expert review',
+    'Sertifikat uchun kamida %(n)s%% kerak': 'At least %(n)s%% is needed for a certificate',
+    'Sertifikatni ochish': 'Open certificate',
+    'Testda ekspertlar hali tekshirayotgan savol bor. Tekshiruv tugashi bilan sertifikat «Sertifikatlarim» bo‘limida paydo bo‘ladi.': 'The test has a question experts are still reviewing. Once the review is done, the certificate will appear under «My certificates».',
+    'To‘liq ism sertifikatdagi QR-kod orqali ochilganda ko‘rinadi.': "The full name is shown when opened via the certificate's QR code.",
+    'Xato qilgan mavzularingizni takrorlab, yakuniy diagnostikani qayta topshiring.': 'Review the topics you got wrong and retake the final diagnostic.',
+    'sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: %(d)s).': 'the certificate is valid for 3 years from the issue date (issued: %(d)s).',
+})

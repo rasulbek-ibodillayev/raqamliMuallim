@@ -586,15 +586,31 @@ def recover_confirm():
 
 
 # --- Sertifikatni tekshirish (ommaviy, QR-koddan) ---
-# Namunada: INF-2026-000123 — haqiqiy, INF-2023-000099 — muddati o‘tgan (sertifikat 3 yil amal qiladi), qolgani — topilmadi
+# Bazadan (services/certificates.py): 3 yil amal qiladi; QR havolasidagi kalit (?k=) bilan to'liq ism, usiz — bosh harflar.
+# Ishlab chiqishda namunaviy raqamlar (/ekranlar): INF-2026-000123 — haqiqiy, INF-2023-000099 — muddati o'tgan.
 _CERT_STATES = {"INF-2026-000123": "valid", "INF-2023-000099": "expired"}
 
 
 @bp.get("/s/<cert_no>")
 def verify_certificate(cert_no):
+    import hmac
+
+    from .. import mock
+    from ..services import certificates as cs
+    from .test import is_dev
     cert_no = cert_no.upper()
-    state = _CERT_STATES.get(cert_no, "missing")
-    return render_template("auth/verify_certificate.html", cert_no=cert_no, state=state), 200 if state != "missing" else 404
+    c = cs.find(cert_no)
+    if c is not None:
+        full = hmac.compare_digest(request.args.get("k", ""), cs.key(c))
+        v = cs.view(c, full_name=full)
+        state = "valid" if v["valid"] else "expired"
+    elif cert_no in _CERT_STATES and is_dev():
+        v, state = cs.sample_view(mock.CERT_TOPICS), _CERT_STATES[cert_no]
+        if state == "expired":
+            v = {**v, "no": cert_no, "issued": "05.01.2023", "expires": "05.01.2026", "valid": False}
+    else:
+        v, state = None, "missing"
+    return render_template("auth/verify_certificate.html", cert_no=cert_no, state=state, v=v), 200 if state != "missing" else 404
 
 
 @bp.get("/s")

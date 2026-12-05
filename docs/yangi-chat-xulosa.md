@@ -20,25 +20,23 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Token tejash: fayllarni skriptlar o'qiydi, Claude faqat qisqa hisobot va 3–5 namunani ko'radi.
 - Kompyuter qayta yoqilsa — avval Docker Desktop (baza konteynerda).
 
-## Holat (2026-12-04 kechqurun)
-- 1–12, 10b, 10c, 13a–13g: commit va push qilingan (2026-12-04, foydalanuvchi aytdi). Keyingi ish — yangi commitda;
-  faqat foydalanuvchi aytganda commit (o'zbekcha xabar).
-  Commitga kirmaydi: `.claude/launch.json` (vaqtincha `raqamliMuallim-sinov` va `ai-xizmat`), `zaxira/`,
-  `scripts/sinov_malumot.py`, `ai_service/manbalar/`.
-- Testlar: sayt ~1390 ta (`.venv/Scripts/python -m pytest tests -q`, ~9 daqiqa — fonda), AI xizmati ~192 ta
-  (`.venv/Scripts/python -m pytest ai_service/tests -q`, ~70 s). Ikkalasini bir vaqtda ishga tushirma.
-- Migratsiyalar: asosiy bazada `f3c7a9e2d418` (13g: `sections.quota`, `subtopics.relevance`) — nusxa bazada ham; `raqamli_ai` da `006`–`012` qo'llangan.
-  Zaxiralar: `zaxira/raqamli-katalog-mavzulardan-oldin-2026-12-03.dump`, `zaxira/raqamli-darslar-katalogidan-oldin-2026-12-03.dump`.
-- Ishchi bazada sayt mavzulari = darslar katalogi: 12 bo'lim → 40 bosh mavzu → 294 dars. Nusxa baza
-  `raqamli_sinov_tekshiruv` (brauzer, 5001-port) shu holatdan olingan.
-- Fondagi ishlar to'xtagan (kunlik bepul limit tugadi, 2026-12-03 kech) — keyingi kun qayta ishga tushiriladi,
-  hammasi qolgan joydan davom etadi (ketma-ket, bitta-bitta):
-  1. `python -m ai_service dars` — 294 dan 86 tasi yozilgan (Flash-Lite 49, gpt-oss 21, qwen 16), 208 tasi qoldi.
-  2. `python -m ai_service savollar` — faqat qoralamasi bor darslar uchun (hozir 2 dars, 8 savol — sinov).
-  3. `python -m ai_service mavzu-konspekt` — faqat hamma darsi yozilgan bosh mavzu uchun (hozir 1.2.1a).
-  4. `python -m ai_service chizma` — yangi mermaid chizmalar → SVG.
-  `dars-boglash` tugagan (natija `docs/darslar-qamrovi.md`).
-  Holatni tekshirish: `ai_darslar`, `ai_savollar`, `ai_mavzu_konspekt` soni va `src_questions.lesson_by='llm'`.
+## Holat (2026-12-05 kechqurun)
+- 1–12, 10b, 10c, 13a–13g, yangi diagnostika, attestatsiyada Y2 va 15 (sertifikat): commit va push qilingan
+  (`backend`, 2026-12-05). Keyingi ish — yangi commitda; faqat foydalanuvchi aytganda commit (o'zbekcha xabar).
+  Commitga kirmaydi: `.claude/launch.json` (vaqtincha `raqamliMuallim-sinov` va `ai-xizmat` — commitdan oldin
+  `git checkout`, keyin qaytariladi), `zaxira/`, `scripts/sinov_malumot.py`, `ai_service/manbalar/`.
+- Testlar: sayt 1392 ta (`.venv/Scripts/python -m pytest tests -q`, ~9 daqiqa — fonda), AI xizmati 192 ta
+  (`.venv/Scripts/python -m pytest ai_service/tests -q`, ~75 s). Bir vaqtda faqat bitta pytest (fondagi to'liq
+  jarayon ketayotganda kichik testni ham ishga tushirma — umumiy `raqamli_test` bazasi).
+- Migratsiyalar: asosiy va nusxa bazada `a7d2c9e4f150` (15: ixcham sertifikat); `raqamli_ai` da `006`–`012`.
+  Zaxiralar `zaxira/` da (oxirgisi `raqamli-sertifikatdan-oldin-2026-12-05.dump`).
+- Sayt mavzulari = darslar katalogi: 12 bo'lim → 40 mavzu → 294 dars. Nusxa baza `raqamli_sinov_tekshiruv`
+  (brauzer, 5001-port, `preview_start raqamliMuallim-sinov`); AI xizmati 5100-port (`preview_start ai-xizmat`).
+- Kompyuter qayta yoqilsa: Docker Desktop → fondagi zanjirni qayta ishga tushirish (qolgan joydan davom etadi):
+  `dars` → `savollar` → `mavzu-konspekt` → `chizma` (har biri `python -m ai_service <buyruq>`, PYTHONIOENCODING=utf-8).
+  2026-12-05 17:30 holati: `ai_darslar` 268/294, `ai_savollar` 8 (savollar hali boshlanmagan), mavzu konspekti 1,
+  eski savollar yechimi (`yechish`) 942 ta. Kompyuter ikki marta o'chib, ish to'xtagan — uyqu rejimini o'chirish kerak.
+  Holatni tekshirish: `ai_darslar`, `ai_savollar`, `ai_mavzu_konspekt` soni.
 
 ## AI xizmati (`ai_service/`)
 - Alohida Flask jarayoni, 127.0.0.1:5100, `X-Api-Key`. Baza `raqamli_ai`, SQL migratsiyalar `sql/NNN_*.sql`.
@@ -306,16 +304,29 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
   savollar to'g'ri javoblari bilan (xato — qizil, to'g'ri — yashil). Rejada «diagnostikada o'tildi».
 - Bosqichli test mexanikasi testlari (70/90, tavsiyalar) endi oraliq sinov bilan (`tests/test_test_flow.py`).
 
+## 2026-12-05: 15 — sertifikat
+- Berilishi: yakuniy diagnostika yakunlanganda (barcha mavzular o'zlashtirilgan), natija ≥ 70% (foydalanuvchi tanlovi).
+  Testda ekspertizadagi savol bo'lsa — kutadi; navbatda tasdiqlash yoki rad etishdan keyin `certificates.retry`.
+  Natija sahifasida: «Sertifikat berildi» / «ekspertiza tugagach» / «kamida 70% kerak».
+- Ixcham saqlash (talablar 7-bo'lim): `certificates` (id int, user_id, attempt_id unikal, layout_id, issued_on, token
+  bigint, score smallint, full_name, topic_scores bytea), `certificate_layouts` (mavzu nomlari). Migratsiya `a7d2c9e4f150`
+  (ishchi va nusxa bazada; zaxira `zaxira/raqamli-sertifikatdan-oldin-2026-12-05.dump`).
+- QR: `segno` (requirements.txt, foydalanuvchi ruxsati bilan), SVG `viewBox` bilan (`omitsize`) — CSS masshtablaydi.
+  QR havolasi `/s/<raqam>?k=<kalit>`: kalit bilan to'liq ism, usiz — bosh harflar (raqamlarni terib ism yig'ilmasin).
+- Sahifalar bazadan: «Sertifikatlarim» (ulashish — kalitli havola), `/app/sertifikat/<raqam>` (faqat egasiga), `/s/<raqam>`
+  (3 yil, muddati o'tgan holat). Ishlab chiqishda namunaviy raqamlar (INF-2026-000123, INF-2023-000099) — `/ekranlar`.
+  `sw.js` `rm-v28`.
+
 ## Keyingi qadamlar
 1. Fondagi ishlar natijasini tekshirish: darslar, savollar (`muammoli` ulushi), konspektlar, chizmalar (`svg_xato`).
 2. Katalog bo'shliqlari — bajarildi (yuqoridagi bo'lim). Yangi 8 dars qoralamasi `dars` navbatida (oddiy ishga
    tushirishda yoziladi); mazmuni o'zgargan darslarning eski qoralamalari — kerak bo'lsa `dars <kod> --qayta`.
    Katalog o'zgarsa: `dars-boglash --keng-qayta --belgilar`, keyin `flask katalog-yuklash`.
-3. Ekspert paneli (13e) — asosiy oqim tayyor (yuqoridagi bo'lim). Qoldi: o'qituvchi sahifalarida «Kichik mavzu» →
-   «Dars»; `dars_v1` misollarni `callout` ga yozadi (`example` darsda ko'rsatilmaydi — shunday qolishi mumkin).
+3. Ekspert paneli (13e) — tayyor. `dars_v1` misollarni `callout` ga yozadi (`example` darsda ko'rsatilmaydi — shunday
+   qolishi mumkin).
 4. Eski savollar yechimi (`yechish`) — tunda, qolgan ~4100 savol; natija ekspert «Yechimlar» sahifasiga tushadi.
 5. Spetsifikatsiya 36/35 — hal qilindi (X bo'lim 3).
 6. Commit — faqat foydalanuvchi aytganda.
-7. 13f bajarildi (zahira, o'xshashlik, rasmli turlar). 13g bajarildi (Y2 va diagnostika ham).
+7. 13f, 13g, 15 bajarildi. 14: dars ovozi tayyor (Azure kaliti kutilmoqda), savolni ovozda berish qolgan. Keyin 16–17.
 8. 16-bosqichda nginx: `location /app/tutor/oqim/ { proxy_pass http://127.0.0.1:5100/v1/oqim/; proxy_buffering off; }`,
    AI xizmati gevent worker'lari bilan.

@@ -163,6 +163,8 @@ def queue_decide(qid):
     if not errors:
         try:
             qb.save({**qb._snapshot(q), "text": text, "data": data, "answer": answer}, current_user.id, qid)
+            from ..services import certificates
+            certificates.retry(qid)                     # shu savolni kutayotgan yakuniy diagnostika — sertifikat
         except qb.FormError as e:
             errors = {"opt" if k != "text" else "text": v for k, v in e.errors.items()}
     return respond(errors=errors, template="expert/queue.html", items=[], page=1, pages=1, total=0, found=0, f={},

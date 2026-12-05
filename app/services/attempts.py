@@ -312,6 +312,9 @@ def finish(a: TestAttempt, stage: int | None = None, ended: datetime | None = No
     a.decision = scoring.decision(int(a.score_pct))
     a.status, a.finished_at = "submitted", ended or datetime.now(timezone.utc)
     progress.record(a, snaps)
+    if a.kind == "final":                                   # ≥ 70% — sertifikat (ekspertizadagi savol bo'lsa — keyin)
+        from . import certificates
+        certificates.issue(a)
     db.session.commit()
     return a
 

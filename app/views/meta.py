@@ -112,7 +112,7 @@ SCREENS = [
         ("user.discussion", "Muhokama (savol bo‘yicha)", {"namuna": 1}),
         ("user.objections", "E’tirozlarim", {}),
         ("user.certificates", "Sertifikatlarim", {"namuna": 1}),
-        ("user.certificate_print", "Sertifikat — bosma ko‘rinish", {}),
+        ("user.certificate_print", "Sertifikat — bosma ko‘rinish", {"cert_no": "INF-2026-000123"}),
         ("user.profile", "Profil", {}),
         ("user.help", "Yordam", {}),
     ]),

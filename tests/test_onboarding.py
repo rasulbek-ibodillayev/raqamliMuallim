@@ -182,15 +182,20 @@ def test_finished_diagnostic_opens_everything(app, newbie):
 
 
 def test_user_deletes_own_account(app, newbie):
-    from app.models import AuditLog, Certificate, Notification
+    from datetime import date
+
+    from app.models import AuditLog, Certificate, CertificateLayout, Notification
     from app.services import notify
     newbie.post("/app/boshlash", data={"choice": "plain"})
     with app.app_context():
         u = User.by_login(PHONE)
         uid = u.id
         notify.add(uid, notify.PASSWORD)
-        db.session.add(Certificate(user_id=uid, number="INF-2026-000777", verify_token="t" * 43, full_name="Malika Tursunova",
-                                   score_pct=91))
+        layout = CertificateLayout(topics=["Mantiq"])
+        db.session.add(layout)
+        db.session.flush()
+        db.session.add(Certificate(user_id=uid, layout_id=layout.id, issued_on=date(2026, 12, 5), token=1, score=91,
+                                   full_name="Malika Tursunova", topic_scores=bytes([91])))
         db.session.commit()
     r = newbie.post("/app/profil/ochirish", data={"confirm": "xato1234", "sure": "1"}, headers=JSON)
     assert r.status_code == 422 and "pw" in r.json["errors"]

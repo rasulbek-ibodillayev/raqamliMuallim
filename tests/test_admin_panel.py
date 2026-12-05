@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from app import invites
 from app.cli import demo_user
 from app.extensions import db
-from app.models import (AuditLog, Certificate, DailyStat, ErrorItem, ExpertInvite, ExpertProfile, Notification, Question, QuestionStat,
+from app.models import (AuditLog, Certificate, CertificateLayout, DailyStat, ErrorItem, ExpertInvite, ExpertProfile, Notification, Question, QuestionStat,
                         Setting, Subtopic, TestAttempt, User)
 from app.services import activity, admin_stats, notify, xlsx
 from app.services import admin_users as au
@@ -114,17 +114,19 @@ def test_deleted_account_leaves_only_certificates(app, as_role):
         uid = u.id
         a, _ = tb.get_or_start(uid, "lesson", subtopic_id=_sub("if operatori"))
         at.finish(a)
-        db.session.add(Certificate(user_id=uid, attempt_id=a.id, number="INF-2026-1", verify_token="t", full_name="Ism8 Familiya8",
-                                   score_pct=90, topic_scores=[{"n": "Mantiq", "p": 90}]))
+        layout = CertificateLayout(topics=["Mantiq"])
+        db.session.add(layout)
+        db.session.flush()
+        db.session.add(Certificate(user_id=uid, attempt_id=a.id, layout_id=layout.id, issued_on=date(2026, 12, 5), token=7,
+                                   score=90, full_name="Ism8 Familiya8", topic_scores=bytes([90])))
         notify.add(uid, notify.PASSWORD)
         db.session.commit()
-        day = db.session.scalar(select(Certificate.issued_at))
     r = as_role("admin").post(f"/admin/foydalanuvchilar/{uid}/holat", data={"action": "delete"}, headers=JSON)
     assert r.json["ok"] and "1 ta sertifikati saqlandi" in r.json["message"]
     with app.app_context():
         c = db.session.scalar(select(Certificate))
-        assert (c.user_id, c.attempt_id, c.number, c.full_name, c.score_pct, c.issued_at) == (None, None, "INF-2026-1", "Ism8 Familiya8", 90, day)
-        assert c.topic_scores == [{"n": "Mantiq", "p": 90}] and c.verify_token == "t"
+        assert (c.user_id, c.attempt_id, c.full_name, c.score, c.issued_on) == (None, None, "Ism8 Familiya8", 90, date(2026, 12, 5))
+        assert bytes(c.topic_scores) == bytes([90]) and c.token == 7
         # Boshqa hech bir jadvalda foydalanuvchi qatori qolmagan
         for table in db.metadata.sorted_tables:
             for col in table.columns:

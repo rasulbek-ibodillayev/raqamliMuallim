@@ -1,7 +1,8 @@
 """E'tirozlar, muhokamalar, konspekt, sertifikatlar."""
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import BigInteger, Boolean, DateTime, Float, ForeignKey, Identity, Index, Integer, SmallInteger, String, Text
+from sqlalchemy import (BigInteger, Boolean, Date, DateTime, Float, ForeignKey, Identity, Index, Integer, LargeBinary,
+                        SmallInteger, String, Text)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..extensions import db
@@ -81,19 +82,27 @@ class Note(Timestamps, db.Model):
     code: Mapped[str | None] = mapped_column(Text)
 
 
+class CertificateLayout(db.Model):
+    """Sertifikatdagi mavzular ro'yxati (nomlari tartib bilan) — bir marta saqlanadi; sertifikatda faqat foizlar."""
+    __tablename__ = "certificate_layouts"
+
+    id: Mapped[int] = mapped_column(SmallInteger, Identity(), primary_key=True)
+    topics: Mapped[list] = mapped_column(JSONB)                           # [mavzu nomi, …]
+    created_at: Mapped[datetime] = created_at()
+
+
 class Certificate(db.Model):
-    """O'zi yetarli: akkaunt o'chsa, ism, raqam, sana va natija qoladi (user_id va attempt_id NULL), tekshiruv ishlayveradi."""
+    """Ixcham (talablar 7-bo'lim, ~124 bayt): raqam id va yildan (INF-2026-000123), fayl yo'q — sahifa qatordan chiziladi,
+    brauzer PDF qiladi. O'zi yetarli: akkaunt o'chsa ism, sana va natija qoladi (user_id NULL), tekshiruv ishlayveradi.
+    token — QR havolasidagi 8 baytli tasodifiy son: usiz tekshiruv sahifasi ismni bosh harflar bilan ko'rsatadi."""
     __tablename__ = "certificates"
 
-    id: Mapped[int] = pk()
+    id: Mapped[int] = mapped_column(Integer, Identity(), primary_key=True)
     user_id: Mapped[int | None] = mapped_column(PK, ForeignKey("users.id", ondelete="SET NULL"), index=True)
-    attempt_id: Mapped[int | None] = mapped_column(PK, ForeignKey("test_attempts.id", ondelete="SET NULL"))
-    number: Mapped[str] = mapped_column(String(20), unique=True)          # RM-2026-000123
-    verify_token: Mapped[str] = mapped_column(String(43), unique=True)    # secrets.token_urlsafe(32), QR'da
+    attempt_id: Mapped[int | None] = mapped_column(PK, ForeignKey("test_attempts.id", ondelete="SET NULL"), unique=True)
+    layout_id: Mapped[int] = mapped_column(SmallInteger, ForeignKey("certificate_layouts.id"))
+    issued_on: Mapped[date] = mapped_column(Date)
+    token: Mapped[int] = mapped_column(BigInteger)
+    score: Mapped[int] = mapped_column(SmallInteger)                      # yakuniy diagnostika foizi
     full_name: Mapped[str] = mapped_column(String(170))                   # berilgan paytdagi ism (keyin o'zgarmaydi)
-    score_pct: Mapped[float] = mapped_column(Float)
-    topic_scores: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
-    pdf_path: Mapped[str | None] = mapped_column(String(300))
-    issued_at: Mapped[datetime] = created_at()
-    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    revoke_reason: Mapped[str | None] = mapped_column(String(300))
+    topic_scores: Mapped[bytes] = mapped_column(LargeBinary)              # layout tartibida, har mavzuga 1 bayt (0–100)

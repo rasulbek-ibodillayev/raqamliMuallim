@@ -31,6 +31,25 @@
     </div>
   </section>
 
+  {% if cert %}
+  {# Yakuniy diagnostika: sertifikat (services/certificates.status) #}
+  <section class="card card-pad row row-sm items-start">
+    <span class="ai-mark">{{ icon("award") }}</span>
+    <div class="grow stack stack-sm">
+      {% if cert.state == "issued" %}
+      <b>{{ _("Sertifikat berildi") }} · № {{ cert.number }}</b>
+      <a class="btn btn-primary btn-sm" style="align-self: flex-start" href="{{ url_for('user.certificate_print', cert_no=cert.number) }}">{{ icon("download", "ico-sm") }}{{ _("Sertifikatni ochish") }}</a>
+      {% elif cert.state == "waiting" %}
+      <b>{{ _("Sertifikat ekspertiza tugagach beriladi") }}</b>
+      <span class="small muted">{{ _("Testda ekspertlar hali tekshirayotgan savol bor. Tekshiruv tugashi bilan sertifikat «Sertifikatlarim» bo‘limida paydo bo‘ladi.") }}</span>
+      {% else %}
+      <b>{{ _("Sertifikat uchun kamida %(n)s%% kerak", n=cert.need) }}</b>
+      <span class="small muted">{{ _("Xato qilgan mavzularingizni takrorlab, yakuniy diagnostikani qayta topshiring.") }}</span>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
   <section class="card">
     <div class="card-head"><span class="strong">{{ _("Darslar bo‘yicha") }}</span></div>
     <div class="list">

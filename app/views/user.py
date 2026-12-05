@@ -776,14 +776,29 @@ def certificates():
 
     from ..extensions import db
     from ..models import Certificate
-    mine = list(db.session.scalars(select(Certificate).where(Certificate.user_id == current_user.id, Certificate.revoked_at.is_(None))
-                                   .order_by(Certificate.issued_at.desc())))
-    return render_template("user/certificates.html", topics=m.CERT_TOPICS, sample=_sample(), mine=mine)
+    from ..services import certificates as cs
+    mine = [cs.view(c) for c in db.session.scalars(select(Certificate).where(Certificate.user_id == current_user.id)
+                                                    .order_by(Certificate.issued_on.desc(), Certificate.id.desc()))]
+    sample = _sample() and not mine
+    return render_template("user/certificates.html", mine=mine, sample=cs.sample_view(m.CERT_TOPICS) if sample else None)
 
 
-@bp.get("/sertifikat/INF-2026-000123")
-def certificate_print():
-    return render_template("user/certificate_print.html", topics=m.CERT_TOPICS)
+@bp.get("/sertifikat/<cert_no>")
+def certificate_print(cert_no):
+    """Bosma ko'rinish (brauzer «PDF'ga saqlash»). Faqat egasiga; ishlab chiqishda namunaviy raqam — namuna."""
+    from flask import abort
+    from flask_login import current_user
+
+    from ..services import certificates as cs
+    from .test import is_dev
+    c = cs.find(cert_no)
+    if c is not None and c.user_id == current_user.id:
+        v = cs.view(c)
+    elif c is None and cert_no.upper() == cs.SAMPLE_NO and is_dev():
+        v = cs.sample_view(m.CERT_TOPICS)
+    else:
+        abort(404)
+    return render_template("user/certificate_print.html", v=v)
 
 
 @bp.get("/profil")

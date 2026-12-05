@@ -251,6 +251,9 @@ def reject(question_id: int, actor_id: int) -> bool:
     else:
         db.session.delete(q)   # question_versions ON DELETE CASCADE
     db.session.commit()
+    if used:                   # yakuniy diagnostika shu savolni kutayotgan bo'lsa — endi sertifikat (15)
+        from . import certificates
+        certificates.retry(question_id)
     return True
 
 
