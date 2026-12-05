@@ -8,6 +8,7 @@
     <div class="stack stack-sm">
       <h1>{{ _("Diagnostika yakunlandi") }}</h1>
       <p class="lead">{{ _("%(t)s ta mavzudan %(k)s tasini allaqachon bilasiz. Reja qolgan %(r)s ta mavzudan tuziladi.", t=topics, k=known, r=topics - known) }}</p>
+      {% if removed %}<p class="small muted">{{ _("To‘g‘ri javob bergan darslaringiz ham rejadan chiqarildi, lekin testlarda ulardan savollar beriladi.") }}</p>{% endif %}
     </div>
   </section>
 
@@ -22,6 +23,30 @@
       {% endfor %}
     </div>
   </section>
+
+  {% if levels is defined and levels %}
+  {# Har mavzu: qaysi bosqichgacha to'g'ri javob berdi; uchala bosqich to'g'ri — rejadan chiqarildi #}
+  <section class="card">
+    <div class="card-head"><span class="strong">{{ _("Mavzular bo‘yicha xulosa") }}</span>
+      <span class="small muted">{{ _("Rejadan chiqarildi: %(t)s ta mavzu, %(l)s ta dars", t=known, l=removed) }}</span></div>
+    <div class="list">
+      {% for t in levels %}
+      {% if t.solid %}{% set lab, cls = _("Mustahkam — rejadan chiqarildi"), "green" %}
+      {% elif t.level == 0 %}{% set lab, cls = _("O‘zlashtirish kerak: oson savolda xato"), "red" %}
+      {% elif t.level >= t.planned %}{% set lab, cls = _("Hamma savollarga to‘g‘ri, lekin qiyin savol bo‘lmadi — rejada qoladi"), "blue" %}
+      {% elif t.level == 1 %}{% set lab, cls = _("Boshlang‘ich: o‘rta savolda xato"), "yellow" %}
+      {% else %}{% set lab, cls = _("O‘rta: qiyin savolda xato"), "yellow" %}{% endif %}
+      <div class="list-item"><div class="grow stack stack-sm">
+        <div class="row between wrap"><span>{{ t.name }} <span class="xs muted">· {{ t.section }}</span></span>
+          <span class="badge badge-{{ cls }}">{{ lab }}</span></div>
+        <div class="row row-sm xs muted"><span>{{ _("Bosqichlar:") }}</span>
+          {% for k in range(3) %}<span class="dot dot-{{ 'green' if k < t.level else ('red' if k == t.level and k < t.planned else 'gray') }}"></span>{% endfor %}
+          {% if t.skipped %}<span>· {{ _("rejadan chiqarilgan darslar: %(n)s", n=t.skipped) }}</span>{% endif %}</div>
+      </div></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   {% include "partials/stage_advice.html" %}
 

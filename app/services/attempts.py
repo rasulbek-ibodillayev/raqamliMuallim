@@ -27,6 +27,8 @@ from .archive import rows as rows_of
 
 PARTIAL_TYPES = ("multiple", "matching")      # qisman ball beriladigan turlar
 DEFAULT_SECONDS = 60                          # savolda time_limit_s bo'lmasa
+COMBOS = 4                                    # attestatsiyada moslashtirish savoli — 4 ta kombinatsiya (Y2)
+LETTERS_LOWER = "abcdefghij"
 TYPE_TO_KIND = {"single": "yopiq", "multiple": "kop", "matching": "moslash", "open": "ochiq"}
 
 
@@ -219,6 +221,8 @@ def save_answers(a: TestAttempt, answers: list[dict], skew_ms: int = 0) -> list[
     belgilangan javob yozilmaydi (exam_clock); skew_ms — server va qurilma soati farqi."""
     from . import exam_clock
     saved = [x["pos"] for x in answers]
+    if a.kind == "exam":
+        answers = _exam_values(a, answers)
     answers = exam_clock.in_time(a, answers, skew_ms)
     if a.status != "in_progress":
         if not exam_clock.accepts_late(a):
@@ -292,7 +296,7 @@ def finish(a: TestAttempt, stage: int | None = None, ended: datetime | None = No
     for p in now_positions:
         snap, item = snaps[p][0], by_pos[p]
         v = (item.answer or {}).get("v")
-        item.score = scoring.grade(snap["type"], snap["answer"], v)
+        item.score = scoring.grade_in(a.kind, snap["type"], snap["answer"], v)
         item.answer = None if v is None else {"v": v}          # `at` faqat sinxronlash paytida kerak edi
 
     if is_staged(a):
@@ -345,6 +349,35 @@ def _next_stage(a: TestAttempt, snaps) -> bool:
     return False
 
 
+def diagnostic_levels(a: TestAttempt) -> dict[int, dict]:
+    """Diagnostika (yakunlangan): {mavzu: {"level", "planned", "ok_lessons", "solid"}}. level — ketma-ket to'g'ri javob
+    berilgan bosqichlar (0 — oson savolda xato yoki «Bilmayman»), planned — mavzuga tuzilgan bosqichlar; solid — uchala
+    bosqich to'g'ri (rejadan chiqadi), ok_lessons — to'g'ri javob berilgan savollar darslari (mavzu o'tmasa, shular
+    rejadan chiqadi, testlarda esa qoladi)."""
+    stages = (a.settings_snapshot or {}).get("stages") or []
+    items = rows_of(a)
+    snaps, by_pos, gone = _snapshots(a, items), {i.position: i for i in items}, dropped(a)
+    out: dict[int, dict] = {}
+    for k, st in enumerate(stages):
+        for pos in range(st["from"], st["to"]):
+            if pos not in snaps or pos in gone:
+                continue
+            _snap, sid, tid = snaps[pos]
+            t = out.setdefault(tid, {"planned": 0, "ok": {}, "ok_lessons": set()})
+            t["planned"] += 1
+            ok = (by_pos[pos].score or 0) == 100
+            t["ok"][k] = ok
+            if ok:
+                t["ok_lessons"].add(sid)
+    for t in out.values():
+        level = 0
+        while t["ok"].get(level):
+            level += 1
+        t["level"], t["solid"] = level, level == 3 and t["planned"] == 3
+        del t["ok"]
+    return out
+
+
 def advice(a: TestAttempt) -> dict:
     """Bosqichli test xulosasi: {"relearn": [mavzu nomi], "lessons": [{"name", "topic", "pct"}]}."""
     cfg = a.settings_snapshot
@@ -377,6 +410,12 @@ def play_view(a: TestAttempt) -> list[dict]:
              "media": media.render(data), "view": data.get("option_view"), "image": data.get("image"), "table": data.get("table")}
         if snap["type"] in ("single", "multiple"):
             q["options"] = data["options"]
+        elif snap["type"] == "matching" and a.kind == "exam":
+            # Attestatsiya oynasi (Y2): 4 ta moslik kombinatsiyasidan bittasi tanlanadi, haqiqiy imtihondagidek
+            perms, order = exam_combos(a, p, snap)
+            letters = [LETTERS_LOWER[order.index(r)] for r in range(len(order))]
+            q["options"] = [", ".join(f"{i + 1}–{letters[r]}" for i, r in enumerate(perm)) for perm in perms]
+            q["match"] = {"left": data["left"], "right": [data["right"][i] for i in order]}
         elif snap["type"] == "matching":
             q["pairs"] = data["left"]
             # O'ng ustun aralash tartibda (har urinishda bir xil); qiymat — asl indeks
@@ -391,7 +430,50 @@ def play_view(a: TestAttempt) -> list[dict]:
 
 def saved_answers(a: TestAttempt) -> dict[int, dict]:
     active = set(active_positions(a))
-    return {i.position: i.answer for i in a.items if i.answer and i.position in active}
+    out = {i.position: i.answer for i in a.items if i.answer and i.position in active}
+    if a.kind == "exam":                    # Y2: saqlangan moslik → oynadagi kombinatsiya raqami
+        snaps = _snapshots(a)
+        for pos, ans in out.items():
+            if snaps[pos][0]["type"] == "matching" and isinstance(ans.get("v"), list):
+                perms, _order = exam_combos(a, pos, snaps[pos][0])
+                out[pos] = {**ans, "v": perms.index(ans["v"]) if ans["v"] in perms else None}
+    return out
+
+
+def exam_combos(a: TestAttempt, pos: int, snap: dict) -> tuple[list[list[int]], list[int]]:
+    """Attestatsiyadagi moslashtirish savoli (Y2): (4 ta kombinatsiya — har chap qatorga o'ng ustunning asl indeksi,
+    o'ng ustunning ko'rinish tartibi). Urinish va savol o'rnidan deterministik: oyna, saqlash va tiklash bir xil ko'radi.
+    O'ng ustun tartibi — play_view dagi kabi birinchi aralashtirish."""
+    data, right = snap["data"], list(snap["answer"].get("pairs") or [])
+    n, k = len(data["right"]), len(data["left"])
+    rng = random.Random(f"{a.client_uuid}:{pos}")
+    order = list(range(n))
+    rng.shuffle(order)
+    perms = [right]
+    for _try in range(200):
+        if len(perms) == COMBOS:
+            break
+        cand = rng.sample(range(n), k)
+        if cand not in perms:
+            perms.append(cand)
+    rng.shuffle(perms)
+    return perms, order
+
+
+def _exam_values(a: TestAttempt, answers: list[dict]) -> list[dict]:
+    """Attestatsiya oynasi Y2 savoliga kombinatsiya raqamini yuboradi — u moslik javobiga aylantiriladi (baholash va
+    natija sahifasi oddiy moslashtirish kabi)."""
+    snaps = None
+    out = []
+    for x in answers:
+        if isinstance(x.get("v"), int) and not isinstance(x.get("v"), bool):
+            snaps = snaps or _snapshots(a)
+            snap = snaps.get(x.get("pos"), (None,))[0]
+            if snap is not None and snap["type"] == "matching":
+                perms, _order = exam_combos(a, x["pos"], snap)
+                x = {**x, "v": perms[x["v"]] if 0 <= x["v"] < len(perms) else None}
+        out.append(x)
+    return out
 
 
 def _titles(a: TestAttempt) -> dict[int, str]:

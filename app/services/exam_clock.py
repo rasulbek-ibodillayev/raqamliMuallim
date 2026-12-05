@@ -117,7 +117,7 @@ def add_late(a: TestAttempt, answers: list[dict]) -> None:
         if x["pos"] in gone:
             continue
         snap = snaps[x["pos"]][0]
-        item.score = scoring.grade(snap["type"], snap["answer"], x["v"])
+        item.score = scoring.grade_in(a.kind, snap["type"], snap["answer"], x["v"])
         if item.score == 100:
             db.session.execute(delete(ErrorItem).where(
                 ErrorItem.user_id == a.user_id, ErrorItem.question_id == item.question_id, ErrorItem.last_attempt_id == a.id)

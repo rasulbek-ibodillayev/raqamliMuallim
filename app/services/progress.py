@@ -7,7 +7,9 @@
 - Mavzu testi: best_pct — eng yaxshi natija; ≥ 90 — mustahkam, ≥ 70 — o'zlashtirilgan, < 70 — qayta o'zlashtirish.
   Bir marta o'zlashtirilgan mavzu mavzu testini qayta yomon topshirgani uchun pasaymaydi.
 - Oraliq sinov: < 70% chiqqan mavzular qayta o'zlashtirishga qaytadi.
-- Diagnostika: ≥ 90% chiqqan mavzu — mustahkam, "diagnostic" belgisi bilan (rejadan chiqariladi).
+- Diagnostika (har mavzudan bosqichda 1 savol): uchala bosqich to'g'ri — mustahkam, "diagnostic" belgisi bilan (rejadan
+  chiqariladi). Mavzu o'tmasa, to'g'ri javob berilgan savollar darslari "dars:<id>" belgisi bilan rejadan chiqadi (dars
+  o'tilgan hisoblanadi), testlarda esa savollari qoladi; mavzu «O'rganilmoqda» bo'ladi.
 """
 from collections import Counter
 from datetime import datetime, timezone
@@ -33,18 +35,17 @@ def record(a: TestAttempt, snaps: dict) -> None:
         _lesson(a)
     elif a.kind == "topic" and a.topic_id:
         _topic_result(_row(a.user_id, a.topic_id), int(a.score_pct))
-    elif a.kind in ("interim", "diagnostic"):
+    elif a.kind == "diagnostic":
+        _diagnostic(a)
+    elif a.kind == "interim":
         scores: dict[int, list[int]] = {}
         gone = set(a.settings_snapshot.get("dropped", []))
         for i in a.items:
             if i.position not in gone:
                 scores.setdefault(snaps[i.position][2], []).append(i.score or 0)
         for tid, sc in scores.items():
-            pct = scoring.percent(sc)
-            if a.kind == "interim" and pct < scoring.PASS_MIN:
+            if scoring.percent(sc) < scoring.PASS_MIN:
                 _row(a.user_id, tid).status = "relearn"
-            elif a.kind == "diagnostic" and pct >= scoring.SOLID_MIN:
-                _diagnosed(a.user_id, tid, pct)
 
 
 def upgrade(a: TestAttempt, items: list, snaps: dict, old_pct: float) -> None:
@@ -57,7 +58,9 @@ def upgrade(a: TestAttempt, items: list, snaps: dict, old_pct: float) -> None:
         if pct >= scoring.PASS_MIN and (p.status not in ("done", "solid") or (pct >= scoring.SOLID_MIN and p.status == "done")):
             p.status = "solid" if pct >= scoring.SOLID_MIN else "done"
             p.fail_streak = 0
-    elif a.kind in ("interim", "diagnostic"):
+    elif a.kind == "diagnostic":
+        _diagnostic(a)
+    elif a.kind == "interim":
         gone = set(a.settings_snapshot.get("dropped", []))
         scores: dict[int, list[int]] = {}
         for i in items:
@@ -68,11 +71,32 @@ def upgrade(a: TestAttempt, items: list, snaps: dict, old_pct: float) -> None:
                                          TestAttempt.status == "submitted", TestAttempt.finished_at > a.finished_at).limit(1))
         for tid, sc in scores.items():
             pct, p = scoring.percent(sc), db.session.get(UserTopicProgress, (a.user_id, tid))
-            if a.kind == "diagnostic" and pct >= scoring.SOLID_MIN:
-                _diagnosed(a.user_id, tid, pct)
-            elif a.kind == "interim" and not later and pct >= scoring.PASS_MIN and p is not None \
+            if not later and pct >= scoring.PASS_MIN and p is not None \
                     and p.status == "relearn" and (p.best_pct or 0) >= scoring.PASS_MIN:
                 p.status = "solid" if p.best_pct >= scoring.SOLID_MIN else "done"
+
+
+LESSON_FLAG = "dars:"
+
+
+def _diagnostic(a: TestAttempt) -> None:
+    """Diagnostika xulosasi mavzular bo'yicha (attempts.diagnostic_levels). Faqat yaxshilaydi (qayta hisoblashda ham)."""
+    from .attempts import diagnostic_levels
+    for tid, t in diagnostic_levels(a).items():
+        if t["solid"]:
+            _diagnosed(a.user_id, tid, 100)
+        elif t["ok_lessons"]:
+            p = _row(a.user_id, tid)
+            p.flags = sorted({*(p.flags or []), *(f"{LESSON_FLAG}{sid}" for sid in t["ok_lessons"])})
+            if p.status == "none":
+                p.status = "learn"
+            _lesson_pct(a.user_id, tid, p)
+
+
+def skipped(p: UserTopicProgress | None) -> set[int]:
+    """Diagnostikada to'g'ri javob berilgan, rejadan chiqarilgan darslar (o'tilgan hisoblanadi)."""
+    return {int(f[len(LESSON_FLAG):]) for f in (p.flags if p is not None else None) or []
+            if isinstance(f, str) and f.startswith(LESSON_FLAG) and f[len(LESSON_FLAG):].isdigit()}
 
 
 def _diagnosed(user_id: int, topic_id: int, pct: int) -> None:
@@ -102,14 +126,19 @@ def _topic_result(p: UserTopicProgress, pct: int) -> None:
 
 
 def _lesson(a: TestAttempt) -> None:
-    from .catalog import lesson_scores, lessons_by_topic
     db.session.flush()                                   # shu urinish natijasi ham hisobga olinsin
     p = _row(a.user_id, a.topic_id)
     if p.status == "none":
         p.status = "learn"
-    scores = lesson_scores(a.user_id, a.topic_id)
-    lessons = lessons_by_topic(a.topic_id).get(a.topic_id, [])
-    ok = sum(1 for x in lessons if not x["testable"] or scores.get(x["id"], 0) >= scoring.PASS_MIN)
+    _lesson_pct(a.user_id, a.topic_id, p)
+
+
+def _lesson_pct(user_id: int, topic_id: int, p: UserTopicProgress) -> None:
+    """lesson_pct — ≥ 70% topshirilgan yoki diagnostikada o'tilgan (skipped) darslar ulushi."""
+    from .catalog import lesson_scores, lessons_by_topic
+    scores, done = lesson_scores(user_id, topic_id), skipped(p)
+    lessons = lessons_by_topic(topic_id).get(topic_id, [])
+    ok = sum(1 for x in lessons if not x["testable"] or x["id"] in done or scores.get(x["id"], 0) >= scoring.PASS_MIN)
     p.lesson_pct = round(100 * ok / len(lessons)) if lessons else 0
 
 

@@ -82,7 +82,7 @@ def _grade(a: TestAttempt, snap: dict | None, qtype: str, answer: dict, value) -
         conv = typed_answer.convert({**snap, "answer": answer})
         if conv["type"] == "open":
             return scoring.grade("open", conv["answer"], value)
-    return scoring.grade(qtype, answer, value)
+    return scoring.grade_in(a.kind, qtype, answer, value)
 
 
 def drop(question_id: int) -> list[Change]:

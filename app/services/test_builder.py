@@ -10,9 +10,9 @@
 | weekly     | o'zlashtirilgan mavzulardan 20 ta (bosqichli)                                                |
 | monthly    | o'zlashtirilgan mavzulardan 30 ta (bosqichli)                                                |
 | optional   | tanlangan mavzulardan 10/20/30 ta (bosqichli); o'zlashtirish foiziga ta'sir qilmaydi         |
-| diagnostic | barcha mavzular, har kichik mavzudan har bosqichda 1 ta (bosqichli)                          |
+| diagnostic | har mavzudan har bosqichda 1 ta: oson → o'rta (to'g'rilar) → qiyin (to'g'rilar); 3/3 — rejadan chiqadi |
 | final      | hamma mavzu o'zlashtirilgach, 35 ta (exam_n) — bo'lim kvotasi va dolzarblik bo'yicha (bosqichli) |
-| exam       | 35 ta bitta javobli savol, 120 daqiqa — bo'lim kvotasi va dolzarblik bo'yicha                |
+| exam       | 35 ta: 30 bitta javobli + 5 moslashtirish (spetsifikatsiya), 120 daqiqa — kvota va dolzarblik |
 
 Soni berilgan testlar (exam, final, weekly, monthly, optional) savollarni `by_relevance` bilan taqsimlaydi: bo'limlarga
 rasmiy kvota nisbatida, bo'lim ichida darsga dolzarblik vazni bilan (13g).
@@ -24,6 +24,7 @@ weight = 0 bo'lgan kichik mavzudan savol olinmaydi (dars testidan tashqari).
 Takroriy savol berilmaydi: reja foydalanuvchiga berilmagan savollar va shablon generator imkoniyatidan tuziladi. Yetmasa
 test qisqaroq bo'ladi, umuman qolmasa — Unavailable.
 """
+import math
 import random
 from dataclasses import dataclass, field
 
@@ -94,12 +95,14 @@ def _largest_remainder(n: int, shares: dict, cap: dict) -> dict:
     return {k: v for k, v in got.items() if v}
 
 
-def by_relevance(n: int, avail: dict[int, int], rng: random.Random | None = None) -> dict[int, int]:
+def by_relevance(n: int, avail: dict[int, int], rng: random.Random | None = None,
+                 less: dict[int, int] | None = None) -> dict[int, int]:
     """Dolzarblik vazni (13g): n savol avval bo'limlarga rasmiy kvota nisbatida (sections.quota — spetsifikatsiya
     taqsimoti; savoli yetmagan bo'limning qolgani boshqalarga o'tadi), bo'lim ichida esa har savol tasodifiy darsga
     tushadi — ehtimoli 1 + α × dolzarblik (α = relevance_pct / 100, subtopics.relevance 0–100). Avval turli darslar:
     bo'limning hamma darsi bir martadan olinmaguncha dars takrorlanmaydi (aylanalar). Kontent tartibidagi
-    navbat bilan taqsimlash birinchi darslarni ustun qo'yardi; bu yerda bo'limlar teng emas, rasmiy ulushda."""
+    navbat bilan taqsimlash birinchi darslarni ustun qo'yardi; bu yerda bo'limlar teng emas, rasmiy ulushda.
+    less — {bo'lim id: n}: kvotadan ayiriladi (attestatsiya testida Y2 moslashtirish o'rni alohida olinadi)."""
     if not avail or n <= 0:
         return {}
     rng = rng or random.Random()
@@ -113,7 +116,18 @@ def by_relevance(n: int, avail: dict[int, int], rng: random.Random | None = None
         members.setdefault(sec, []).append(sid)
         quota[sec] = q or 1                          # kvotasiz (qo'lda yaratilgan) bo'lim — teng ulush
         weight[sid] = 1 + alpha * (rel or 0) / 100
-    per_section = _largest_remainder(n, quota, {s: sum(avail[x] for x in xs) for s, xs in members.items()})
+    cap = {s: sum(avail[x] for x in xs) for s, xs in members.items()}
+    for sec, k in (less or {}).items():
+        if sec in quota:
+            quota[sec] -= k
+    main = {s: q for s, q in quota.items() if q > 0}
+    per_section = _largest_remainder(n, main, cap) if main else {}
+    short = n - sum(per_section.values())
+    if short > 0:                                    # kvotali bo'limlarda savol yetmadi — qolganlaridan teng
+        rest = {s: 1 for s in members if cap[s] > per_section.get(s, 0)}
+        extra = _largest_remainder(short, rest, {s: cap[s] - per_section.get(s, 0) for s in rest}) if rest else {}
+        for sec, k in extra.items():
+            per_section[sec] = per_section.get(sec, 0) + k
     plan: dict[int, int] = {}
     for sec, m in per_section.items():
         left, used = {x: avail[x] for x in members[sec]}, set()
@@ -127,6 +141,42 @@ def by_relevance(n: int, avail: dict[int, int], rng: random.Random | None = None
             left[x] -= 1
             used.add(x)
     return {s: plan[s] for s in avail if s in plan}       # kontent tartibida
+
+
+def _exam(user_id: int, mastered: set[int]) -> list[at.Picked]:
+    """Attestatsiya testi spetsifikatsiya tarkibida: Y2 (moslashtirish) — o'z bo'limlaridan (II, VI, IX, XI, XII da
+    bittadan; exam_n boshqacha bo'lsa — nisbatda), qolgani Y1 (bitta javobli) — bo'lim kvotasidan Y2 o'rni ayirilib.
+    Moslashtirish savoli oynada 4 ta moslik kombinatsiyasi bo'lib chiqadi (attempts.exam_combos), baholash — to'liq
+    to'g'ri yoki 0 (scoring.grade_in). Bo'limda moslashtirish savoli bo'lmasa — o'rniga bitta javobli."""
+    from .spec_catalog import match_quota
+    n = conf.get("exam_n")
+    single = {s: c for s, c in _available(user_id, types=("single",)).items() if s in mastered}
+    match = {s: c for s, c in _available(user_id, types=("matching",)).items() if s in mastered}
+    y2, total = match_quota()
+    secs = dict(db.session.execute(select(Subtopic.id, Section.id).join(Topic, Topic.id == Subtopic.topic_id)
+                                   .join(Section, Section.id == Topic.section_id)
+                                   .where(Subtopic.id.in_(list(match)), Section.code.in_(list(y2)))).all()) if match and y2 else {}
+    codes = dict(db.session.execute(select(Section.id, Section.code).where(Section.id.in_(set(secs.values())))).all()) if secs else {}
+    want = round(sum(y2.values()) * n / total)
+    cap = {}
+    for sid, sec in secs.items():
+        cap[sec] = cap.get(sec, 0) + match[sid]
+    # Bo'limga o'z ulushidan ko'p Y2 tushmasin (savoli bor yagona bo'lim beshalasini olmasin)
+    cap = {sec: min(c, math.ceil(y2[codes[sec]] * n / total)) for sec, c in cap.items()}
+    slots = _largest_remainder(want, {sec: y2[codes[sec]] for sec in cap}, cap) if want and cap else {}
+    match_plan: dict[int, int] = {}
+    for sec, k in slots.items():
+        match_plan.update(by_relevance(k, {s: match[s] for s, x in secs.items() if x == sec}))
+    single_plan = by_relevance(n - sum(match_plan.values()), single, less=slots)
+    picked = at.pick_questions(user_id, single_plan, types=("single",)) + at.pick_questions(user_id, match_plan, types=("matching",))
+    order = {sid: i for i, sid in enumerate(_content_order({p.subtopic_id for p in picked}))}
+    return sorted(picked, key=lambda p: order[p.subtopic_id])       # bo'limlar tartibida, Y2 o'z bo'limi ichida
+
+
+def _content_order(sids: set[int]) -> list[int]:
+    return list(db.session.scalars(select(Subtopic.id).join(Topic, Topic.id == Subtopic.topic_id)
+                                   .join(Section, Section.id == Topic.section_id).where(Subtopic.id.in_(list(sids)))
+                                   .order_by(Section.position, Section.id, Topic.position, Topic.id, Subtopic.position, Subtopic.id)))
 
 
 def _available(user_id: int, *, difficulty=None, types=None) -> dict[int, int]:
@@ -185,9 +235,41 @@ def current_lesson(user_id: int) -> int | None:
     tid = current_topic(user_id)
     if tid is None:
         return None
-    scores = lesson_scores(user_id, tid)
+    from .progress import skipped
+    scores, done = lesson_scores(user_id, tid), skipped(db.session.get(UserTopicProgress, (user_id, tid)))
     subs = [x["id"] for x in lessons_by_topic(tid).get(tid, []) if x["testable"]]
-    return next((s for s in subs if scores.get(s, 0) < PASS_MIN), subs[0] if subs else None)
+    return next((s for s in subs if s not in done and scores.get(s, 0) < PASS_MIN), subs[0] if subs else None)
+
+
+def _per_topic(avail: dict[int, int], topics: set[int] | None = None, rng: random.Random | None = None) -> dict[int, int]:
+    """Har mavzudan bitta savol: mavzu darslaridan biri, ehtimoli 1 + α × dolzarblik (diagnostika). topics — faqat shu
+    mavzular (oldingi bosqichda savoli bor mavzular)."""
+    rng = rng or random.Random()
+    alpha = conf.get("relevance_pct") / 100
+    by_topic: dict[int, list[tuple[int, float]]] = {}
+    for sid, tid, rel in db.session.execute(select(Subtopic.id, Subtopic.topic_id, Subtopic.relevance)
+                                            .where(Subtopic.id.in_(list(avail)))):
+        if topics is None or tid in topics:
+            by_topic.setdefault(tid, []).append((sid, 1 + alpha * (rel or 0) / 100))
+    chosen = {rng.choices([x for x, _w in xs], weights=[w for _x, w in xs])[0] for xs in by_topic.values()}
+    return {sid: 1 for sid in avail if sid in chosen}                       # kontent tartibida
+
+
+def _diagnostic_parts(user_id: int) -> tuple[list, list]:
+    """Diagnostika: 1-bosqich — har mavzudan bitta oson savol, 2-bosqich — o'rta, 3-bosqich — qiyin. Keyingi bosqichga
+    faqat oldingisida savoli bo'lgan mavzular kiradi; xato yoki «Bilmayman» bo'lgan mavzu u yerda to'xtaydi
+    (attempts._next_stage: bosqichda < 70% — keyingi bosqich savollari o'tkazib yuboriladi)."""
+    topic_of = dict(db.session.execute(select(Subtopic.id, Subtopic.topic_id)).all())
+    parts, levels, allowed = [], [], None
+    for d in DIFFICULTIES:
+        plan = _per_topic(_available(user_id, difficulty=d), allowed)
+        picked = at.pick_questions(user_id, plan, d) if plan else []
+        if not picked:
+            break
+        parts.append(picked)
+        levels.append(d)
+        allowed = {topic_of[p.subtopic_id] for p in picked}
+    return parts, levels
 
 
 def _staged(user_id, subtopics: set[int] | None, *, n: int | None) -> tuple[list, list]:
@@ -275,9 +357,7 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
                 left -= sum(got.values())
         spec = Spec(kind, [at.pick_questions(user_id, plan)])
     elif kind == "exam":
-        avail = {s: c for s, c in _available(user_id, types=("single",)).items() if s in mastered}
-        plan = by_relevance(conf.get("exam_n"), avail)
-        spec = Spec(kind, [at.pick_questions(user_id, plan, types=("single",))], seconds=conf.get("exam_minutes") * 60)
+        spec = Spec(kind, [_exam(user_id, mastered)], seconds=conf.get("exam_minutes") * 60)
     elif kind in STAGED:
         subs = None
         if kind in ("interim", "weekly", "monthly"):
@@ -303,7 +383,7 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
                 raise Unavailable(_("Yakuniy diagnostika barcha mavzular o‘zlashtirilgach ochiladi"))
         size = {"weekly": conf.get("weekly_n"), "monthly": conf.get("monthly_n"), "optional": n or 20,
                 "final": conf.get("exam_n")}.get(kind)
-        parts, levels = _staged(user_id, subs, n=size)
+        parts, levels = _diagnostic_parts(user_id) if kind == "diagnostic" else _staged(user_id, subs, n=size)
         spec = Spec(kind, parts, levels, settings={"topic_ids": sorted(topic_ids)} if topic_ids else {})
     else:
         raise Unavailable(_("Test turi noto‘g‘ri"))

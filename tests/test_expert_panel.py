@@ -14,6 +14,7 @@ from app.services import archive, catalog, notify, objections
 from app.services import attempts as at
 from app.services import content_editor as ce
 from app.services import objection_review as rv
+from app.services import progress
 from app.services import question_bank as qb
 from app.services import test_builder as tb
 from app.services import xlsx
@@ -231,8 +232,10 @@ def test_staged_topic_passes_after_recalc(app, fresh_content):
         _object(a, "b-easy")
         assert rv.decide(_by_text("b-easy").id, _eid(), "key", "x", [1]) == 1
         assert a.score_pct == 100 and a.settings_snapshot["failed_topics"] == [] and at.advice(a) == {"relearn": [], "lessons": []}
+        # O'rta va qiyin savol berilmagan: mavzu rejada qoladi (rejadan chiqish — uchala bosqich to'g'ri, 2026-12-05),
+        # tuzatilgan oson savolning darsi esa diagnostikada o'tilgan hisoblanadi
         p = db.session.get(UserTopicProgress, (_uid(), _topic("B")))
-        assert p.status == "solid" and p.flags == ["diagnostic"]
+        assert p.status == "learn" and progress.skipped(p) == {_by_text("b-easy").subtopic_id}
 
 
 def test_topic_test_status_improves_but_interim_respects_later_failure(app, fresh_content):

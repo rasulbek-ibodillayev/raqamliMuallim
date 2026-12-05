@@ -719,3 +719,26 @@ RU.update({
     'kalitga mos': 'совпадает с ключом',
     'usul manbasi:': 'источник способа:',
 })
+
+# Diagnostika: har mavzudan bosqichda bitta savol, hisobot (2026-12-05)
+RU.update({
+    '1-bosqichda %(n)s ta mavzuning har biridan oson savol. Xato javob yoki «Bilmayman» — mavzu o‘zlashtiriladi deb belgilanadi va keyingi bosqichda undan savol berilmaydi. 2-bosqichda to‘g‘ri javob bergan mavzulardan o‘rta, 3-bosqichda qiyin savol.': 'На 1-м этапе — лёгкий вопрос по каждой из %(n)s тем. Неверный ответ или «Не знаю» — тема отмечается для изучения, и на следующем этапе вопросов по ней не будет. На 2-м этапе — средний вопрос по темам с верным ответом, на 3-м — сложный.',
+    '3 bosqich: oson → o‘rta → qiyin, har mavzudan bittadan savol': '3 этапа: лёгкий → средний → сложный, по одному вопросу на тему',
+    'Uchala bosqichda to‘g‘ri javob bergan mavzu o‘quv rejadan chiqariladi': 'Тема с верными ответами на всех трёх этапах исключается из учебного плана',
+    'Qolgan mavzularda to‘g‘ri javob bergan savollaringiz darslari ham rejadan chiqariladi; xato javob bergan va boshqa darslar qoladi. Testlarda esa barcha darslardan savol beriladi.': 'В остальных темах уроки вопросов с верным ответом тоже исключаются из плана; уроки с ошибками и остальные уроки остаются. В тестах вопросы даются по всем урокам.',
+    'Ko‘pi bilan %(n)s ta savol': 'Не более %(n)s вопросов',
+    'Javoblaringiz saqlanib boradi. Yakunda har mavzu bo‘yicha hisobot va savollar to‘g‘ri javoblari bilan ko‘rsatiladi': 'Ответы сохраняются. В конце — отчёт по каждой теме и вопросы с правильными ответами',
+    'Mavzular bo‘yicha xulosa': 'Итог по темам',
+    'Rejadan chiqarildi: %(t)s ta mavzu, %(l)s ta dars': 'Исключено из плана: тем — %(t)s, уроков — %(l)s',
+    'Mustahkam — rejadan chiqarildi': 'Прочно — исключено из плана',
+    'O‘zlashtirish kerak: oson savolda xato': 'Нужно изучить: ошибка в лёгком вопросе',
+    'Hamma savollarga to‘g‘ri, lekin qiyin savol bo‘lmadi — rejada qoladi': 'Все ответы верны, но сложного вопроса не было — остаётся в плане',
+    'Boshlang‘ich: o‘rta savolda xato': 'Начальный: ошибка в среднем вопросе',
+    'O‘rta: qiyin savolda xato': 'Средний: ошибка в сложном вопросе',
+    'Bosqichlar:': 'Этапы:',
+    'rejadan chiqarilgan darslar: %(n)s': 'исключено уроков: %(n)s',
+    'To‘g‘ri javob bergan darslaringiz ham rejadan chiqarildi, lekin testlarda ulardan savollar beriladi.': 'Уроки с вашими верными ответами тоже исключены из плана, но в тестах вопросы по ним будут.',
+    'Diagnostikada bu dars savoliga to‘g‘ri javob berdingiz — dars rejadan chiqarilgan. Xohlasangiz testni topshiring': 'На диагностике вы верно ответили на вопрос этого урока — урок исключён из плана. При желании пройдите тест',
+    'diagnostikada o‘tildi': 'пройдено на диагностике',
+    'Diagnostikada uchala bosqichda to‘g‘ri javob bergani uchun rejadan chiqarilgan:': 'Исключены из плана — верные ответы на всех трёх этапах диагностики:',
+})

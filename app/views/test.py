@@ -14,6 +14,7 @@ from datetime import timedelta
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 from flask_babel import gettext as _
 from flask_login import current_user
+from markupsafe import Markup
 
 from .. import mock as m
 from ..extensions import db
@@ -236,13 +237,22 @@ def _render_player(qs, cfg, *, name, stage_label, next_url=None, offline=False, 
                            exit_url=exit_url or url_for("user.tests"), to_lesson=bool(exit_url))
 
 
+def _match_lists(m) -> Markup:
+    """Y2 (moslashtirish) attestatsiya oynasida: chap ustun raqamlar, o'ng ustun harflar bilan; javob — kombinatsiya."""
+    if not m:
+        return Markup("")
+    left = Markup("").join(Markup("<li><b>{}.</b> {}</li>").format(i + 1, x) for i, x in enumerate(m["left"]))
+    right = Markup("").join(Markup("<li><b>{})</b> {}</li>").format("abcdefghij"[i], x) for i, x in enumerate(m["right"]))
+    return Markup('<div class="ex-match"><ol class="list-reset">{}</ol><ol class="list-reset">{}</ol></div>').format(left, right)
+
+
 def _render_exam(qs, state):
     """Attestatsiya oynasi: savollar JS'ga beriladi — to'g'ri javobsiz."""
     out = []
     for q in qs:
         img = q.get("image")
         out.append({"pos": q["pos"], "ref": q["ref"], "objected": q.get("objected", False), "topic": q["topic"],
-                    "text": q["text"], "media": str(media.of(q)), "table": q.get("table"),
+                    "text": q["text"], "media": str(media.of(q)) + str(_match_lists(q.get("match"))), "table": q.get("table"),
                     "options": [str(media.option(o, q.get("view"))) for o in q["options"]],
                     "image": {**img, "src": url_for("static", filename=img["src"])} if img else None})
     return render_template("test/exam.html", questions=out, state=state)

@@ -147,8 +147,8 @@ def diagnostic():
     from flask_login import current_user
 
     from ..services import catalog
-    lessons, minutes = catalog.diagnostic_estimate()
-    return render_template("user/diagnostic.html", lessons=lessons, minutes=minutes, first=current_user.starting,
+    topics, minutes = catalog.diagnostic_estimate()
+    return render_template("user/diagnostic.html", topics=topics, minutes=minutes, first=current_user.starting,
                            pending=_diag_pending())
 
 
@@ -176,7 +176,7 @@ def start():
     from ..services import test_builder as tb
     choice = field("choice")
     if choice not in ("diag", "plain"):
-        return respond(errors={"choice": _("Tanlang")}, template="user/diagnostic.html", lessons=0, minutes=0, first=True, pending=None)
+        return respond(errors={"choice": _("Tanlang")}, template="user/diagnostic.html", topics=0, minutes=0, first=True, pending=None)
     if current_user.start_mode != "tested":                     # diagnostika natijasi bor bo'lsa, reja undan tuzilaveradi
         current_user.start_mode = choice
     if choice == "plain":
@@ -202,10 +202,11 @@ def diagnostic_result():
     last = at.finished(current_user.id, "diagnostic", limit=1)
     if last:
         sections = catalog.attempt_by_section(last[0])
-        topics = sum(s["topics"] for s in sections)
-        known = sum(s["known"] for s in sections)
-        return render_template("user/diagnostic_result.html", pct=int(last[0].score_pct), sections=sections, topics=topics,
-                               known=known, questions=review_of(last[0]), advice=at.advice(last[0]))
+        levels = catalog.diagnostic_topics(last[0])
+        known = sum(1 for t in levels if t["solid"])
+        return render_template("user/diagnostic_result.html", pct=int(last[0].score_pct), sections=sections, topics=len(levels),
+                               known=known, levels=levels, removed=sum(t["skipped"] for t in levels),
+                               questions=review_of(last[0]), advice=at.advice(last[0]))
     if not is_dev():
         return redirect(url_for("user.diagnostic"))
     return render_template("user/diagnostic_result.html", pct=64, sections=m.SECTIONS, topics=42, known=18,
@@ -247,7 +248,12 @@ def lesson_topic(topic_id):
     pcts = [scores.get(p["id"]) for p in lesson["parts"]]
     # Savoli yo'q dars testsiz: u keyingi darslarni to'smaydi
     testable = {x["id"]: x["testable"] for x in catalog.lessons_by_topic(topic_id).get(topic_id, [])}
-    gate = [pct if testable.get(p["id"]) else 100 for p, pct in zip(lesson["parts"], pcts)]
+    # Diagnostikada to'g'ri javob berilgan dars (progress.skipped) o'tilgan hisoblanadi — keyingilarini to'smaydi
+    from ..extensions import db
+    from ..models import UserTopicProgress
+    from ..services.progress import skipped
+    known = skipped(db.session.get(UserTopicProgress, (current_user.id, topic_id)))
+    gate = [pct if testable.get(p["id"]) and p["id"] not in known else 100 for p, pct in zip(lesson["parts"], pcts)]
     # Oflayn paket (static/js/offline.js yuklaydi): hamma dars sahifada, keyingisi qurilmada dars testi yakunlangach ochiladi
     pack = None
     if request.headers.get("X-RM-Pack") == "1":
@@ -256,7 +262,7 @@ def lesson_topic(topic_id):
     # Ekspert tasdiqlagan yechish usullari (13e) — AI xizmatidan, keshlangan; xizmat ishlamasa blok chiqmaydi
     from ..services import solution_review
     ways = solution_review.methods([p["code"] for p in lesson["parts"] if p.get("code")])
-    return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack, ways=ways,
+    return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack, ways=ways, known=known,
                            open_n=len(gate) if pack is not None else open_lessons(gate), gate=gate, pass_min=m.PASS_MIN,
                            rids=catalog.lesson_result_ids(current_user.id, topic_id),
                            all_passed=all(p is not None and p >= m.PASS_MIN for p in gate), tts_on=_tts_on(),

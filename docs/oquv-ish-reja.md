@@ -256,6 +256,8 @@ testi mavjud mexanizm bilan ishlaydi; savollar va generatorlar darsga bog'lanadi
   generator va bank).
 - **Mavzu testi.** Bosh mavzu oxirida: har darsdan 1–2 savol, ③ daraja ustun.
 - **Oraliq sinov** — har bosqich oxirida; **yakuniy diagnostika** — 35 savol (3-bo'lim taqsimoti).
+- **Boshlang'ich diagnostika** — har mavzudan bosqichda bitta savol (oson → o'rta → qiyin, xato — mavzu to'xtaydi);
+  uchala bosqich to'g'ri — mavzu rejadan chiqadi, aks holda to'g'ri javob berilgan darslar chiqadi (testlarda qoladi).
 - **Takrorlash.** O'tilgan dars savoli 1, 3 va 7 kundan keyin kunlik testga qo'shiladi (`review_schedule`).
 - **④ daraja** — «Chuqurlashtirish»: ixtiyoriy, attestatsiya tayyorligi foiziga kirmaydi.
 

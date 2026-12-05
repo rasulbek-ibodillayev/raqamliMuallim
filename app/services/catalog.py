@@ -54,10 +54,11 @@ def lessons_by_topic(topic_id: int | None = None) -> dict[int, list[dict]]:
 
 
 def diagnostic_estimate() -> tuple[int, int]:
-    """(to'liq rejadagi darslar soni, diagnostika daqiqasi): har darsga 60 soniya (TZ; Tuzatish 4–5)."""
+    """(savoli bor mavzular soni, diagnostika daqiqasi): har mavzuga ko'pi bilan 3 savol (oson → o'rta → qiyin),
+    savolga ~1 daqiqa; odatda hamma mavzu 3-bosqichga yetmaydi — taxmin 2 daqiqa × mavzu."""
     published = set(db.session.scalars(select(Topic.id).where(Topic.is_published.is_(True))))
-    n = sum(len(xs) for tid, xs in lessons_by_topic().items() if tid in published)
-    return n, n
+    n = sum(1 for tid, xs in lessons_by_topic().items() if tid in published and any(x["testable"] for x in xs))
+    return n, 2 * n
 
 
 def error_items(user_id: int, limit: int = 50) -> tuple[list[dict], int]:
@@ -197,6 +198,20 @@ def attempt_by_section(a: TestAttempt) -> list[dict]:
         s["known"] += sum(scores) / len(scores) >= SOLID_MIN
     return [{"name": s["name"], "pct": round(s["sum"] / s["n"]), "topics": s["topics"], "known": s["known"]}
             for s in out.values()]
+
+
+def diagnostic_topics(a: TestAttempt) -> list[dict]:
+    """Diagnostika hisoboti mavzular bo'yicha (bo'lim va mavzu tartibida): [{"section", "name", "level", "planned",
+    "solid", "skipped"}]; skipped — rejadan chiqarilgan darslar soni (to'g'ri javob berilgan, mavzu o'tmagan)."""
+    from .attempts import diagnostic_levels
+    levels = diagnostic_levels(a)
+    if not levels:
+        return []
+    rows = db.session.execute(select(Topic.id, Topic.title, Section.title).join(Section, Section.id == Topic.section_id)
+                              .where(Topic.id.in_(list(levels))).order_by(Section.position, Section.id, Topic.position, Topic.id))
+    return [{"section": sec, "name": name, "level": levels[tid]["level"], "planned": levels[tid]["planned"],
+             "solid": levels[tid]["solid"], "skipped": 0 if levels[tid]["solid"] else len(levels[tid]["ok_lessons"])}
+            for tid, name, sec in rows]
 
 
 def topic_view(topic_id: int, user_id: int) -> dict | None:

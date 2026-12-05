@@ -8,10 +8,13 @@
     <p class="lead">{{ _("Diagnostika qaysi mavzularni bilishingizni aniqlaydi. Shunda reja faqat sizga kerakli mavzulardan tuziladi.") }}</p>
   </div>
   <ul class="list-reset card list">
-    <li class="list-item"><span class="list-ico">{{ icon("layers") }}</span><div class="grow"><div>{{ _("3 bosqich: oson → o‘rta → qiyin") }}</div><div class="sub">{{ _("Keyingi bosqich faqat yaxshi bilgan mavzularingizdan") }}</div></div></li>
-    {# Vaqt = to'liq o'quv rejadagi har bir dars savollariga ajratilgan vaqtlar yig'indisi (mock.diagnostic_estimate) #}
-    <li class="list-item"><span class="list-ico">{{ icon("clock") }}</span><div class="grow"><div>{{ _("Taxminan") }} <span class="num">{{ minutes }}</span> {{ _("daqiqa") }}</div><div class="sub">{{ _("To‘liq o‘quv rejadagi") }} <span class="num">{{ lessons }}</span> {{ _("ta dars savollari uchun ajratilgan vaqt") }}</div></div></li>
-    <li class="list-item"><span class="list-ico">{{ icon("pause") }}</span><div class="grow"><div>{{ _("To‘xtatib, keyin davom ettirish mumkin") }}</div><div class="sub">{{ _("Javoblaringiz saqlanib boradi") }}</div></div></li>
+    <li class="list-item"><span class="list-ico">{{ icon("layers") }}</span><div class="grow"><div>{{ _("3 bosqich: oson → o‘rta → qiyin, har mavzudan bittadan savol") }}</div>
+      <div class="sub">{{ _("1-bosqichda %(n)s ta mavzuning har biridan oson savol. Xato javob yoki «Bilmayman» — mavzu o‘zlashtiriladi deb belgilanadi va keyingi bosqichda undan savol berilmaydi. 2-bosqichda to‘g‘ri javob bergan mavzulardan o‘rta, 3-bosqichda qiyin savol.", n=topics) }}</div></div></li>
+    <li class="list-item"><span class="list-ico">{{ icon("check-circle") }}</span><div class="grow"><div>{{ _("Uchala bosqichda to‘g‘ri javob bergan mavzu o‘quv rejadan chiqariladi") }}</div>
+      <div class="sub">{{ _("Qolgan mavzularda to‘g‘ri javob bergan savollaringiz darslari ham rejadan chiqariladi; xato javob bergan va boshqa darslar qoladi. Testlarda esa barcha darslardan savol beriladi.") }}</div></div></li>
+    {# Vaqt: har mavzuga ko'pi bilan 3 savol, odatda ~2 daqiqa (catalog.diagnostic_estimate) #}
+    <li class="list-item"><span class="list-ico">{{ icon("clock") }}</span><div class="grow"><div>{{ _("Taxminan") }} <span class="num">{{ minutes }}</span> {{ _("daqiqa") }}</div><div class="sub">{{ _("Ko‘pi bilan %(n)s ta savol", n=topics * 3) }}</div></div></li>
+    <li class="list-item"><span class="list-ico">{{ icon("pause") }}</span><div class="grow"><div>{{ _("To‘xtatib, keyin davom ettirish mumkin") }}</div><div class="sub">{{ _("Javoblaringiz saqlanib boradi. Yakunda har mavzu bo‘yicha hisobot va savollar to‘g‘ri javoblari bilan ko‘rsatiladi") }}</div></div></li>
   </ul>
   {% if first %}<div class="alert" role="note">{{ icon("info") }}<span>{{ _("Tanlashdan oldin bilib oling: diagnostika natijasidan shaxsiy reja tuziladi, rad etsangiz — fan bo‘yicha umumiy reja.") }}</span></div>{% endif %}
   <form class="stack stack-sm" action="{{ url_for('user.start') }}" method="post">

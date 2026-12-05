@@ -500,3 +500,26 @@ EN.update({
     'kalitga mos': 'matches key',
     'usul manbasi:': 'method source:',
 })
+
+# Diagnostika: har mavzudan bosqichda bitta savol, hisobot (2026-12-05)
+EN.update({
+    '1-bosqichda %(n)s ta mavzuning har biridan oson savol. Xato javob yoki «Bilmayman» — mavzu o‘zlashtiriladi deb belgilanadi va keyingi bosqichda undan savol berilmaydi. 2-bosqichda to‘g‘ri javob bergan mavzulardan o‘rta, 3-bosqichda qiyin savol.': "Stage 1: an easy question from each of %(n)s topics. A wrong answer or «I don't know» marks the topic for study, and it gets no question at the next stage. Stage 2: a medium question for topics answered correctly, stage 3: a hard one.",
+    '3 bosqich: oson → o‘rta → qiyin, har mavzudan bittadan savol': '3 stages: easy → medium → hard, one question per topic',
+    'Uchala bosqichda to‘g‘ri javob bergan mavzu o‘quv rejadan chiqariladi': 'A topic answered correctly at all three stages is removed from the study plan',
+    'Qolgan mavzularda to‘g‘ri javob bergan savollaringiz darslari ham rejadan chiqariladi; xato javob bergan va boshqa darslar qoladi. Testlarda esa barcha darslardan savol beriladi.': 'In other topics, lessons of correctly answered questions are also removed from the plan; lessons with mistakes and the rest stay. Tests still include questions from all lessons.',
+    'Ko‘pi bilan %(n)s ta savol': 'At most %(n)s questions',
+    'Javoblaringiz saqlanib boradi. Yakunda har mavzu bo‘yicha hisobot va savollar to‘g‘ri javoblari bilan ko‘rsatiladi': 'Your answers are saved. At the end you get a report per topic and the questions with correct answers',
+    'Mavzular bo‘yicha xulosa': 'Summary by topic',
+    'Rejadan chiqarildi: %(t)s ta mavzu, %(l)s ta dars': 'Removed from the plan: %(t)s topics, %(l)s lessons',
+    'Mustahkam — rejadan chiqarildi': 'Solid — removed from the plan',
+    'O‘zlashtirish kerak: oson savolda xato': 'Needs study: wrong on the easy question',
+    'Hamma savollarga to‘g‘ri, lekin qiyin savol bo‘lmadi — rejada qoladi': 'All correct, but there was no hard question — stays in the plan',
+    'Boshlang‘ich: o‘rta savolda xato': 'Basic: wrong on the medium question',
+    'O‘rta: qiyin savolda xato': 'Intermediate: wrong on the hard question',
+    'Bosqichlar:': 'Stages:',
+    'rejadan chiqarilgan darslar: %(n)s': 'lessons removed: %(n)s',
+    'To‘g‘ri javob bergan darslaringiz ham rejadan chiqarildi, lekin testlarda ulardan savollar beriladi.': 'Lessons you answered correctly were removed from the plan too, but tests will still include them.',
+    'Diagnostikada bu dars savoliga to‘g‘ri javob berdingiz — dars rejadan chiqarilgan. Xohlasangiz testni topshiring': "You answered this lesson's question correctly in the diagnostic — the lesson is removed from the plan. Take the test if you like",
+    'diagnostikada o‘tildi': 'passed in diagnostic',
+    'Diagnostikada uchala bosqichda to‘g‘ri javob bergani uchun rejadan chiqarilgan:': 'Removed from the plan — correct at all three diagnostic stages:',
+})

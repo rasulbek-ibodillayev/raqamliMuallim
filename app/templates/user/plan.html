@@ -27,7 +27,7 @@
   <div class="row between wrap items-start">
     <div><h2 id="ps-title" class="text-h3">{{ _("O‘zlashtirish holati") }}</h2>
       <p class="xs muted">{{ s.done }} / {{ s.total }} {{ _("mavzu o‘zlashtirildi · o‘rtacha") }} {{ s.avg }}%</p>
-      {% if excluded %}<p class="xs muted">{{ _("Diagnostikada ≥ 90%% chiqqani uchun rejadan chiqarilgan:") }} {{ excluded|map(attribute="name")|join(", ") }}</p>{% endif %}</div>
+      {% if excluded %}<p class="xs muted">{{ _("Diagnostikada uchala bosqichda to‘g‘ri javob bergani uchun rejadan chiqarilgan:") }} {{ excluded|map(attribute="name")|join(", ") }}</p>{% endif %}</div>
     <span class="small muted row row-sm">{{ icon("calendar", "ico-sm") }}{% if s.exam %}{{ _("Attestatsiya") }} {{ s.exam }} · {{ s.days_left }} {{ _("kun") }}{% else %}{{ _("Attestatsiya sanasi belgilanmagan") }}{% endif %}</span>
   </div>
   <div class="grid-3 plan-stats">
@@ -45,6 +45,7 @@
     {{ icon("lock" if st == "locked" else "note", "ico-sm") }}<span class="grow">{{ l.name }}</span>
     {% if l.pct is not none %}<span class="lesson-bar">{{ progress(l.pct, "green" if l.pct >= 90 else ("yellow" if l.pct >= 70 else "red"), "thin") }}</span>
     <span class="num small {{ pct_cls(l.pct) }}">{{ l.pct }}%</span>
+    {% elif l.diag %}<span class="xs t-green">{{ _("diagnostikada o‘tildi") }}</span>
     {% elif st == "current" %}<span class="xs t-blue">{{ _("hozir") }}</span>{% endif %}
     {{ icon("chevron-down", "ico-sm faint chev-rot") }}
   </summary>
@@ -149,8 +150,9 @@
       <div class="plan-topic-body">
         {% set ls = namespace(open=state == "current", blocked=false) %}
         {% for l in p.lessons %}
-          {% if state != "current" %}{% set st = "done" if l.pct is not none else "locked" %}
+          {% if state != "current" %}{% set st = "done" if l.pct is not none or l.diag else "locked" %}
           {% elif l.pct is not none %}{% set st = "done" %}{% if decide(l.pct) == "relearn" %}{% set ls.blocked = true %}{% endif %}
+          {% elif l.diag %}{% set st = "done" %}
           {% elif ls.open and not ls.blocked %}{% set st = "current" %}{% set ls.open = false %}
           {% else %}{% set st = "locked" %}{% endif %}
           {{ lesson_row(p, l, state, st) }}

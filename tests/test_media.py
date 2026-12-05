@@ -287,7 +287,9 @@ def test_exam_gets_rendered_media_without_names(app, client):
         conf.save({"exam_n": 100}, demo_user("admin").id)
         db.session.commit()
         from tests.conftest import master
-        master()
+        # Faqat media savollari bor mavzular: 100 o'rin ularning hamma darsini qamraydi (taqsimot dolzarblik bo'yicha
+        # tasodifiy — 13g, hamma mavzu o'zlashtirilsa ba'zi darslar tushmay qolishi mumkin)
+        master(["Ofis dasturlari oynasi", "Veb texnologiyalar"])
     html = client.get("/test/sinov", follow_redirects=True).get_data(as_text=True)
     assert "web-preview" in html and "xl-grid" in html and "ui-btn" in html and "word.align" not in html and '"right"' not in html
 

@@ -12,6 +12,7 @@ from app.extensions import db
 from app.models import ErrorItem, Objection, Question, Subtopic, TestAttempt, Topic, UserTopicProgress
 from app.services import attempts as at
 from app.services import catalog
+from app.services import progress
 from app.services import test_builder as tb
 from app.services.content_import import load
 from app.views.test import TYPE_SLUGS
@@ -417,10 +418,12 @@ def test_stage_pages(app, staged, as_role):
     assert c.get(f"/test/urinish/{u}/natija").status_code == 302                           # hali yakunlanmagan
 
 
-def _staged_lessons(n, kind="diagnostic"):
-    """Bitta mavzu, n ta dars, har birida oson va o'rta bittadan savol; boshlangan bosqichli test."""
+def _staged_lessons(n):
+    """Bitta mavzu, n ta dars, har birida oson va o'rta bittadan savol; boshlangan bosqichli test (har darsdan bosqichda
+    1 ta — oraliq sinov kabi; diagnostika endi mavzudan bittadan oladi, tests/test_diagnostic.py)."""
     _load({"M": {f"d{i}": [_q(f"e{i}"), _q(f"m{i}", difficulty="medium")] for i in range(n)}})
-    return tb.get_or_start(_uid(), kind)[0]
+    parts, levels = tb._staged(_uid(), None, n=None)
+    return at.create(_uid(), tb.Spec("interim", parts, levels))
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -460,6 +463,7 @@ def test_recommended_lesson_listed_until_lesson_test_90(app, as_role):
         assert sorted(r["lesson"] for r in catalog.recommended_lessons(uid)) == ["d0", "d1"]
         _load({"M": {"d0": [_q(f"x{i}") for i in range(6)]}})        # savol takrorlanmaydi: ikkita dars testiga yangilari
         sid = _sub("d0")
+        master()                                                     # reja boshlangan: bosh sahifada «yangi foydalanuvchi» emas
     c = as_role("user")
     for url in ("/app/", "/app/xatolar"):
         html = c.get(url).get_data(as_text=True)
@@ -503,12 +507,19 @@ def test_diagnostic_marks_known_topics(app, client):
             _answer(a)
             at.finish(a, a.stage)
         assert a.score_pct == 100
-        rows = db.session.scalars(select(UserTopicProgress)).all()
-        assert rows and all(p.status == "solid" and p.flags == ["diagnostic"] for p in rows)
+        # Uchala bosqich to'g'ri — rejadan chiqadi; qiyin savoli yo'q mavzu — darslari chiqadi, o'zi rejada qoladi
+        levels = at.diagnostic_levels(a)
+        rows = {p.topic_id: p for p in db.session.scalars(select(UserTopicProgress))}
+        for tid, t in levels.items():
+            if t["planned"] == 3:
+                assert rows[tid].status == "solid" and rows[tid].flags == ["diagnostic"]
+            else:
+                assert rows[tid].status == "learn" and progress.skipped(rows[tid]) == t["ok_lessons"]
+        left = sum(1 for t in levels.values() if not t["solid"])
         u = a.client_uuid
     r = client.get(f"/test/urinish/{u}/natija", follow_redirects=True)
     html = r.get_data(as_text=True)
-    assert r.request.path == "/app/diagnostika/natija" and "Reja qolgan 0 ta mavzudan" in html
+    assert r.request.path == "/app/diagnostika/natija" and f"Reja qolgan {left} ta mavzudan" in html
 
 
 def test_interim_failure_returns_topics_to_relearn(app):

@@ -61,6 +61,16 @@ def grade(qtype: str, answer: dict, value) -> int:
     return 0
 
 
+WHOLE = {"exam": ("matching",), "diagnostic": ("matching", "multiple")}
+
+
+def grade_in(kind: str, qtype: str, answer: dict, value) -> int:
+    """Test turiga qarab qisman ballsiz: attestatsiyada moslashtirish (Y2) va diagnostikada ko'p javobli/moslashtirish —
+    to'liq to'g'ri yoki 0 (diagnostikada har qanday xato mavzuni shu bosqichda to'xtatadi)."""
+    score = grade(qtype, answer, value)
+    return (100 if score == 100 else 0) if qtype in WHOLE.get(kind, ()) else score
+
+
 def percent(scores: list[int]) -> int:
     """Savollar bali (0..100) → urinish foizi."""
     return _half_up(sum(scores) / len(scores)) if scores else 0

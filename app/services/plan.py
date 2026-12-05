@@ -1,6 +1,6 @@
 """Shaxsiy o'quv reja, tayyorlik prognozi va bosh sahifadagi keyingi qadam — bazadagi natijalardan.
 
-Rejaga tasdiqlangan savollari bor, nashr qilingan mavzular kontent tartibida kiradi. Diagnostikada ≥ 90% chiqqan mavzular
+Rejaga tasdiqlangan savollari bor, nashr qilingan mavzular kontent tartibida kiradi. Diagnostikada uchala bosqichdan o‘tgan mavzular
 (user_topic_progress.flags: "diagnostic", status hali ham o'zlashtirilgan) rejadan chiqariladi.
 
 - Joriy mavzu — hali o'zlashtirilmagan birinchi mavzu; undan keyingilari yopiq (taxminiy sana bilan).
@@ -29,6 +29,7 @@ from ..models import AttemptItem, Question, Section, Subtopic, TestAttempt, Topi
 from . import catalog
 from . import settings as conf
 from . import test_builder as tb
+from .progress import skipped
 from .scoring import PASS_MIN
 from .timefmt import TASHKENT, day_month, when
 from .timefmt import now as tk_now
@@ -247,9 +248,11 @@ def _topic(t, pr, mastered, by_lesson, by_topic) -> dict:
     est = t["est"] or LESSON_MIN * len(t["lessons"])
     each = max(2, round(est / len(t["lessons"])))
     lessons = []
+    known = skipped(pr)                       # diagnostikada to'g'ri javob berilgan darslar — rejadan chiqqan
     for x in t["lessons"]:
         r = _result(by_lesson.get(x["id"])) or {"pct": None, "rid": None, "when": None, "n": tb.LESSON_N, "tries": None}
-        lessons.append({**x, **r, "min": each, "ok": not x["testable"] or (r["pct"] is not None and r["pct"] >= PASS_MIN)})
+        lessons.append({**x, **r, "min": each, "diag": x["id"] in known,
+                        "ok": not x["testable"] or x["id"] in known or (r["pct"] is not None and r["pct"] >= PASS_MIN)})
     ok = sum(1 for x in lessons if x["ok"])
     left = len(lessons) - ok
     return {"kind": "topic", "id": t["id"], "name": t["name"], "section": t["section"], "lessons": lessons,

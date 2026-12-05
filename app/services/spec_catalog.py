@@ -12,6 +12,7 @@ kirmaydi (`weight = 0`). Shablon generatorlari `GENERATOR_LESSON` bo'yicha darsg
 `replace_old` — katalogda yo'q kichik mavzu, mavzu va bo'limlarni o'chiradi. Ulardagi savollar o'z bargi ichida
 mazmuni eng yaqin darsga ko'chadi (`best_lesson`), urinishlar havolasi ham. Ko'chirib bo'lmasa — hech narsa o'chmaydi.
 """
+import functools
 import json
 import re
 from pathlib import Path
@@ -74,6 +75,14 @@ class CatalogError(ValueError):
 
 def load_catalog(version: str = VERSION) -> dict:
     return json.loads((CATALOG_DIR / f"{version}.json").read_text(encoding="utf-8"))
+
+
+@functools.lru_cache(maxsize=4)
+def match_quota(version: str = VERSION) -> tuple[dict[str, int], int]:
+    """({bo'lim kodi: Y2 moslashtirish topshiriqlari soni}, jami topshiriqlar) — attestatsiya testi tarkibi (13g)."""
+    cat = load_catalog(version)
+    return ({x["kod"]: int(x.get("moslashtirish") or 0) for x in cat["bolimlar"] if x.get("moslashtirish")},
+            int(cat.get("jami_savollar") or 35))
 
 
 def load_lessons(version: str = VERSION) -> dict:

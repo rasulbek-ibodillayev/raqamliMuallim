@@ -282,6 +282,30 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Haqiqiy navbat: 483 savol (459 — «rasm kerak», 24 — model yechimi bilan). Sinov qarori (#182 — kalit A, to'g'risi
   D «romb») brauzerda tekshirilib, AI bazasida avvalgi holatiga qaytarildi — ekspert o'zi ko'radi.
 
+## 2026-12-05: attestatsiya testida Y2 (moslashtirish)
+- Spetsifikatsiya VI jadvali: 35 topshiriq = 30 Y1 (bitta javob) + 5 Y2 (moslashtirish, II, VI, IX, XI, XII da
+  bittadan). `2025.json` bo'limlarida `moslashtirish`, `spec_catalog.match_quota()`.
+- `test_builder._exam`: Y2 o'z bo'limidan (bo'limga ulushidan ko'p emas; exam_n boshqacha bo'lsa — nisbatda), qolgani
+  Y1 `by_relevance(..., less=Y2 o'rinlari)`; moslashtirish savoli yo'q bo'lsa — o'rniga bitta javobli.
+- Oynada Y2: chap ustun raqamlar, o'ng — harflar, 4 ta kombinatsiya variant (`attempts.exam_combos`, urinish uuid va
+  o'rindan deterministik; o'ng ustun tartibi play_view bilan bir xil). Yuborilgan variant raqami moslik javobiga
+  aylanadi (`_exam_values`), tiklashda qaytib raqamga (`saved_answers`). Baholash attestatsiyada to'liq yoki 0
+  (`scoring.grade_in` — attempts.finish, exam_clock, recalc). `sw.js` `rm-v27`.
+
+## 2026-12-05: diagnostika — foydalanuvchi qoidasi bo'yicha
+- 1-bosqich: har mavzudan bitta oson savol (dars dolzarblik vazni bilan tanlanadi, `test_builder._diagnostic_parts`).
+  Xato yoki «Bilmayman» — mavzu «o'zlashtirish kerak», keyingi bosqichda undan savol yo'q. 2-bosqich: to'g'ri javob
+  berilgan mavzulardan o'rta, 3-bosqich: qiyin. Ko'p javobli va moslashtirish diagnostikada to'liq yoki 0
+  (`scoring.grade_in`, WHOLE) — har qanday xato mavzuni to'xtatadi.
+- Xulosa (`attempts.diagnostic_levels`): uchala bosqich to'g'ri (va uchala bosqichda savol bo'lgan) — mustahkam,
+  "diagnostic" belgisi, rejadan chiqadi. Qolgan mavzularda to'g'ri javob berilgan savollar darslari
+  `user_topic_progress.flags` ga «dars:<id>» (`progress.skipped`) — reja, dars sahifasi, joriy dars va lesson_pct
+  ularni o'tilgan deb biladi; mavzu «O'rganilmoqda»; testlarda bu darslardan savol beriladi.
+- Taklif sahifasi qoidalarni oldindan aytadi (mavzular soni, ko'pi bilan 3 × mavzu savol, ~2 daqiqa × mavzu).
+  Natija sahifasida «Mavzular bo'yicha xulosa» (har mavzu darajasi, bosqichlar nuqtalari, chiqarilgan darslar soni) va
+  savollar to'g'ri javoblari bilan (xato — qizil, to'g'ri — yashil). Rejada «diagnostikada o'tildi».
+- Bosqichli test mexanikasi testlari (70/90, tavsiyalar) endi oraliq sinov bilan (`tests/test_test_flow.py`).
+
 ## Keyingi qadamlar
 1. Fondagi ishlar natijasini tekshirish: darslar, savollar (`muammoli` ulushi), konspektlar, chizmalar (`svg_xato`).
 2. Katalog bo'shliqlari — bajarildi (yuqoridagi bo'lim). Yangi 8 dars qoralamasi `dars` navbatida (oddiy ishga
@@ -292,7 +316,6 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 4. Eski savollar yechimi (`yechish`) — tunda, qolgan ~4100 savol; natija ekspert «Yechimlar» sahifasiga tushadi.
 5. Spetsifikatsiya 36/35 — hal qilindi (X bo'lim 3).
 6. Commit — faqat foydalanuvchi aytganda.
-7. 13f bajarildi (zahira, o'xshashlik, rasmli turlar). 13g bajarildi; qoldi: attestatsiya testida 5 ta Y2 (moslashtirish),
-   boshlang'ich diagnostika hajmi (darslar ko'payganda har darsdan 1 × 3 bosqich juda uzun bo'ladi).
+7. 13f bajarildi (zahira, o'xshashlik, rasmli turlar). 13g bajarildi (Y2 va diagnostika ham).
 8. 16-bosqichda nginx: `location /app/tutor/oqim/ { proxy_pass http://127.0.0.1:5100/v1/oqim/; proxy_buffering off; }`,
    AI xizmati gevent worker'lari bilan.
