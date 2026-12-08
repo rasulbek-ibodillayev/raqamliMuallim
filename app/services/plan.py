@@ -29,7 +29,7 @@ from ..models import AttemptItem, Question, Section, Subtopic, TestAttempt, Topi
 from . import catalog
 from . import settings as conf
 from . import test_builder as tb
-from .progress import skipped
+from .progress import redo, skipped
 from .scoring import PASS_MIN
 from .timefmt import TASHKENT, day_month, when
 from .timefmt import now as tk_now
@@ -174,12 +174,13 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
 
     last_daily = by_kind["daily"][-1] if by_kind["daily"] else None
     daily_done = last_daily is not None and last_daily.finished_at.astimezone(TASHKENT).date() == today
-    # Kunlik test o'zlashtirilgan mavzulardan: birinchi mavzu o'zlashtirilmaguncha qulf
+    # Kunlik test faqat o'zlashtirilgan darslardan (talab 06.12): birinchi dars o'zlashtirilmaguncha qulf
+    from .test_builder import mastered_lessons
     daily_skipped = user.daily_skip_on == today and "daily" not in open_kinds
-    daily_state = "done" if daily_done else ("skipped" if daily_skipped else
-                                             (due_state("daily") if any_mastered or "daily" in open_kinds else "locked"))
+    daily_open = any_mastered or "daily" in open_kinds or bool(mastered_lessons(user.id))
+    daily_state = "done" if daily_done else ("skipped" if daily_skipped else (due_state("daily") if daily_open else "locked"))
     p.daily = test("daily", _("Kunlik test"), daily_state, min=conf.get("daily_n"),
-                   note=_("Ko‘p xato qilayotgan mavzulardan") if daily_state != "locked" else _("Birinchi mavzu o‘zlashtirilgach ochiladi"),
+                   note=_("O‘zlashtirilgan darslardan, avval xato qilinganlari") if daily_state != "locked" else _("Birinchi dars o‘zlashtirilgach ochiladi"),
                    **(last("daily") if daily_done else {}))
 
     weekly = None
@@ -249,10 +250,14 @@ def _topic(t, pr, mastered, by_lesson, by_topic) -> dict:
     each = max(2, round(est / len(t["lessons"])))
     lessons = []
     known = skipped(pr)                       # diagnostikada to'g'ri javob berilgan darslar — rejadan chiqqan
+    again = redo(pr)                          # mavzu testida xato — qayta o'zlashtiriladi (dars rejasi 06.12)
     for x in t["lessons"]:
         r = _result(by_lesson.get(x["id"])) or {"pct": None, "rid": None, "when": None, "n": tb.LESSON_N, "tries": None}
-        lessons.append({**x, **r, "min": each, "diag": x["id"] in known,
-                        "ok": not x["testable"] or x["id"] in known or (r["pct"] is not None and r["pct"] >= PASS_MIN)})
+        if x["id"] in again:
+            r = {**r, "pct": None}
+        lessons.append({**x, **r, "min": each, "diag": x["id"] in known and x["id"] not in again, "redo": x["id"] in again,
+                        "ok": x["id"] not in again and (not x["testable"] or x["id"] in known
+                                                        or (r["pct"] is not None and r["pct"] >= PASS_MIN))})
     ok = sum(1 for x in lessons if x["ok"])
     left = len(lessons) - ok
     return {"kind": "topic", "id": t["id"], "name": t["name"], "section": t["section"], "lessons": lessons,

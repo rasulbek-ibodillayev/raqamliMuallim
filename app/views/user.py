@@ -8,6 +8,28 @@ from ..forms import OBJECTION_REASONS, REGIONS, check_district, field, required,
 bp = Blueprint("user", __name__, url_prefix="/app")
 
 
+@bp.app_template_global()
+def lesson_links(rows) -> dict:
+    """{kichik mavzu: dars havolasi} — xato javob berilgan savoldan o'z darsiga o'tish (talab 06.12). Dars oqimi bo'lsa —
+    oqim sahifasi, bloklari bo'lsa — dars sahifasidagi o'sha dars, aks holda mavzu sahifasi; nashr qilinmagan mavzu — yo'q."""
+    from sqlalchemy import select
+
+    from ..extensions import db
+    from ..models import ContentBlock, Subtopic, Topic
+    from ..services import lesson_flow as lf
+    sids = {r["sid"] for r in rows if r.get("sid")}
+    if not sids:
+        return {}
+    tids = dict(db.session.execute(select(Subtopic.id, Subtopic.topic_id).join(Topic, Topic.id == Subtopic.topic_id)
+                                   .where(Subtopic.id.in_(sids), Topic.is_published.is_(True))).all())
+    flow = lf.with_flow(list(tids))
+    blocks = set(db.session.scalars(select(ContentBlock.subtopic_id).where(ContentBlock.subtopic_id.in_(list(tids)),
+                                                                          ContentBlock.is_active.is_(True)).distinct()))
+    return {sid: url_for("user.lesson_flow", sid=sid) if sid in flow
+            else url_for("user.lesson_topic", topic_id=tid, _anchor=f"k{sid}") if sid in blocks
+            else url_for("user.topic", topic_id=tid) for sid, tid in tids.items()}
+
+
 def _recommended():
     from flask_login import current_user
 
@@ -20,8 +42,12 @@ def _recommended():
 
 
 def _plan_urls(p):
-    """Reja elementlariga havolalar (servis URL bilmaydi)."""
+    """Reja elementlariga havolalar (servis URL bilmaydi). Masala turlari bor dars (dars oqimi) — oqim sahifasiga."""
+    from ..services import lesson_flow as lf
+    flow = lf.with_flow(x["id"] for t in p.topics for x in t["lessons"])
     for t in p.topics:
+        if any(x["id"] in flow for x in t["lessons"]):
+            t["has_lesson"] = True
         base = url_for("user.lesson_topic" if t["has_lesson"] else "user.topic", topic_id=t["id"])
         t["url"], t["test_url"] = base, url_for("test.question", turi="mavzu", mavzu=t["id"])
         # «Qayta o'zlashtirish» havolalari: ?qayta=<natija> — darsda rejim yana so'raladi (Tuzatish 02.12)
@@ -32,6 +58,9 @@ def _plan_urls(p):
             x["relearn_url"] = (url_for("user.lesson_topic", topic_id=t["id"], qayta=x["rid"], _anchor=f"k{x['id']}")
                                 if x["has_blocks"] and x.get("rid") else x["url"])
             x["test_url"] = url_for("test.question", turi="dars", dars=x["id"]) if x["testable"] else None
+            if x["id"] in flow:                      # dars oqimi: dars — kirish savoli, nazariya, mashq, oxirida test
+                x["flow"], x["has_blocks"] = True, True
+                x["url"] = x["relearn_url"] = url_for("user.lesson_flow", sid=x["id"])
     from .test import SLUG_OF
     for i in [*p.items, *p.interims, p.monthly, p.daily, p.final]:
         if i and i["kind"] == "test":
@@ -233,6 +262,29 @@ def topic(topic_id):
     return render_template("user/topic.html", t=t, status=m.STATUS, pass_pct=catalog.PASS_PCT)
 
 
+@bp.route("/oqim/<int:sid>", methods=["GET", "POST"])
+def lesson_flow(sid):
+    """Dars oqimi masala turlari bo'yicha (services/lesson_flow.py): kirish savoli → nazariya → usul → yarim yechilgan →
+    to'liq masala; turlar tugagach dars testi. POST — javob yoki «Davom etish», keyin shu sahifaga qaytadi."""
+    from flask import abort, redirect
+    from flask_login import current_user
+
+    from ..extensions import db
+    from ..models import Subtopic, Topic
+    from ..services import lesson_flow as lf
+    sub = db.session.get(Subtopic, sid)
+    topic = db.session.get(Topic, sub.topic_id) if sub else None
+    if sub is None or not topic.is_published or not lf.types_of(sid):
+        abort(404)
+    if request.method == "POST":
+        if request.form.get("action") == "qayta":          # «Takrorlash»: dars boshidan, oldingi natijalarsiz
+            lf.restart(current_user.id, sid)
+        else:
+            lf.act(current_user.id, sid, request.form)
+        return redirect(url_for("user.lesson_flow", sid=sid))
+    return render_template("user/lesson_flow.html", v=lf.screen(current_user.id, sid), sub=sub, topic=topic, tts_on=_tts_on())
+
+
 @bp.get("/dars/<int:topic_id>")
 def lesson_topic(topic_id):
     """Mavzu darsi: kichik mavzular va ularning bloklari bazadan (content_blocks)."""
@@ -251,8 +303,11 @@ def lesson_topic(topic_id):
     # Diagnostikada to'g'ri javob berilgan dars (progress.skipped) o'tilgan hisoblanadi — keyingilarini to'smaydi
     from ..extensions import db
     from ..models import UserTopicProgress
-    from ..services.progress import skipped
-    known = skipped(db.session.get(UserTopicProgress, (current_user.id, topic_id)))
+    from ..services.progress import redo, skipped
+    prow = db.session.get(UserTopicProgress, (current_user.id, topic_id))
+    known = skipped(prow)
+    again = redo(prow)                        # mavzu testida xato qilingan darslar — qayta o'zlashtiriladi
+    pcts = [None if p["id"] in again else pct for p, pct in zip(lesson["parts"], pcts)]
     gate = [pct if testable.get(p["id"]) and p["id"] not in known else 100 for p, pct in zip(lesson["parts"], pcts)]
     # Oflayn paket (static/js/offline.js yuklaydi): hamma dars sahifada, keyingisi qurilmada dars testi yakunlangach ochiladi
     pack = None
@@ -262,7 +317,10 @@ def lesson_topic(topic_id):
     # Ekspert tasdiqlagan yechish usullari (13e) — AI xizmatidan, keshlangan; xizmat ishlamasa blok chiqmaydi
     from ..services import solution_review
     ways = solution_review.methods([p["code"] for p in lesson["parts"] if p.get("code")])
+    from ..services import lesson_flow as lf
+    flows = lf.progress(current_user.id, [p["id"] for p in lesson["parts"] if p.get("flow")])
     return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack, ways=ways, known=known,
+                           flows=flows,
                            open_n=len(gate) if pack is not None else open_lessons(gate), gate=gate, pass_min=m.PASS_MIN,
                            rids=catalog.lesson_result_ids(current_user.id, topic_id),
                            all_passed=all(p is not None and p >= m.PASS_MIN for p in gate), tts_on=_tts_on(),
@@ -293,11 +351,13 @@ def lesson_explain():
 
     from ..services import ai_tutor, limits
     body = request.get_json(silent=True) or {}
-    try:
-        block_id, n = int(body.get("block")), int(body.get("n") or 1)
+    try:                                   # dars bloki — son; dars oqimi nazariyasi bloki — «t<tur>-<n>»
+        raw = body.get("block")
+        block_id = raw if isinstance(raw, str) and ai_tutor.FLOW_REF.match(raw) else int(raw)
+        n = int(body.get("n") or 1)
     except (TypeError, ValueError):
         return jsonify(ok=False, error=_("So‘rov noto‘g‘ri")), 400
-    found = ai_tutor.block_for(block_id)
+    found = ai_tutor.find_block(block_id)
     if found is None:
         return jsonify(ok=False, error=_("Blok topilmadi")), 404
     tutor = url_for("user.tutor", mavzu=found[2].title, q=_("«%(t)s» darsidagi %(k)sni boshqacha tushuntiring",
@@ -676,9 +736,9 @@ def errors():
 
     from ..services import catalog
     items, total = catalog.error_items(current_user.id)
-    for e in items:                                   # savol tegishli darsga (kichik mavzu joyiga); darsi yo'q bo'lsa — mavzuga
-        e["url"] = (url_for("user.lesson_topic", topic_id=e["topic_id"], _anchor=f"k{e['sid']}") if e["has_lesson"]
-                    else url_for("user.topic", topic_id=e["topic_id"]))
+    links = lesson_links(items)                       # savol tegishli darsga (dars oqimi, dars joyi); darsi yo'q — mavzuga
+    for e in items:
+        e["url"] = links.get(e["sid"]) or url_for("user.topic", topic_id=e["topic_id"])
     return render_template("user/errors.html", recommended=_recommended(), items=items, total=total)
 
 

@@ -44,6 +44,8 @@ class Question(Timestamps, db.Model):
     version: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
     time_limit_s: Mapped[int | None] = mapped_column(SmallInteger)
     sig: Mapped[str | None] = mapped_column(String(120))                 # shablon savoli: "shablon:parametrlar"
+    # Masala turi (dars oqimi, 06.12): kirish, yarim yechilgan, to'liq masala va testlar shu turdan
+    ptype_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("problem_types.id", ondelete="SET NULL"), index=True)
     author_id: Mapped[int | None] = mapped_column(PK, ForeignKey("users.id", ondelete="SET NULL"))
     reviewer_id: Mapped[int | None] = mapped_column(PK, ForeignKey("users.id", ondelete="SET NULL"))
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

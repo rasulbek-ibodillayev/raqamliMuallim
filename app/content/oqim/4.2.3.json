@@ -1,0 +1,1796 @@
+{
+ "mavzu": "4.2.3",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_4_2_3.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "4.2.3.01",
+   "turlar": [
+    {
+     "nom": "Ijrochi va buyruqlar tizimi",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "O‘quv ijrochilari: Robot (katakli maydonda yuradi, bo‘yaydi; shartlar — «yuqori bo‘sh», «chap devor»), Toshbaqa (LOGO: FD — oldinga, BK — orqaga, RT — o‘ngga burilish, LT — chapga, PU — qalamni ko‘tarish, PD — tushirish, REPEAT — takrorlash), Chizuvchi (Siljit(a, b) — vektor bo‘yicha), Muharrir (satrdagi bo‘lakni almashtirish). Har ijrochining o‘z buyruqlar tizimi (IBT) bor; IBT da yo‘q buyruqni bajarmaydi; devorga urilsa — «buzilish»."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "LOGO da RT 90 nima qiladi?",
+        "options": [
+         "toshbaqani o‘ngga 90° buradi",
+         "90 qadam oldinga yuradi",
+         "qalamni ko‘taradi",
+         "90 marta takrorlaydi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: RT — right turn.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "FD/BK — masofa; RT/LT — burchak.",
+        "PU — chizmasdan yurish; PD — chizish.",
+        "Robot shartlari — devor/bo‘sh."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "LOGO da FD 50 nima qiladi?",
+       "data": {
+        "options": [
+         "50 birlik oldinga yuradi",
+         "50° buriladi",
+         "50 marta takrorlaydi",
+         "qalamni ko‘taradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "FD — forward.",
+        "Javob: 50 birlik oldinga yuradi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "LOGO da PU buyrug‘idan keyin toshbaqa yursa nima bo‘ladi?",
+       "data": {
+        "options": [
+         "iz qoldirmaydi",
+         "iz qoldiradi",
+         "to‘xtaydi",
+         "orqaga qaytadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Pen up — qalam ko‘tarilgan.",
+        "Javob: iz qoldirmaydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "LOGO da LT 45 nima qiladi?",
+       "data": {
+        "options": [
+         "chapga 45° buriladi",
+         "o‘ngga 45° buriladi",
+         "45 qadam yuradi",
+         "45 marta takrorlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "LT — left turn.",
+        "Javob: chapga 45° buriladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Robot devorga duch kelsa nima bo‘ladi?",
+       "data": {
+        "options": [
+         "buziladi (dastur bajarilmaydi)",
+         "devorni teshib o‘tadi",
+         "orqaga qaytadi",
+         "sakrab o‘tadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Xatolik holati.",
+        "Javob: buziladi (dastur bajarilmaydi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Chizuvchining Siljit(3, −2) buyrug‘i nima qiladi?",
+       "data": {
+        "options": [
+         "x bo‘yicha +3, y bo‘yicha −2 ga siljiydi",
+         "3 ta chiziq chizadi",
+         "3° buriladi",
+         "−2 marta takrorlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Vektor.",
+        "Javob: x bo‘yicha +3, y bo‘yicha −2 ga siljiydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Muharrir ijrochisi nima bilan ishlaydi?",
+       "data": {
+        "options": [
+         "belgilar satri (matn) bilan",
+         "rasm bilan",
+         "tovush bilan",
+         "katakli maydon bilan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Satr almashtirish.",
+        "Javob: belgilar satri (matn) bilan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "LOGO da BK 30 nima qiladi?",
+       "data": {
+        "options": [
+         "30 birlik orqaga yuradi",
+         "30° buriladi",
+         "30 marta takrorlaydi",
+         "qalamni tushiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "BK — back.",
+        "Javob: 30 birlik orqaga yuradi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Robotning «bo‘ya» buyrug‘i nima qiladi?",
+       "data": {
+        "options": [
+         "turgan katakni bo‘yaydi",
+         "butun maydonni bo‘yaydi",
+         "devorni bo‘yaydi",
+         "qo‘shni katakka o‘tadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Paint.",
+        "Javob: turgan katakni bo‘yaydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Toshbaqa boshlang‘ich holatda qayerga qaragan (odatda)?",
+       "data": {
+        "options": [
+         "yuqoriga (shimolga)",
+         "pastga",
+         "chapga",
+         "o‘ngga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "LOGO da boshlang‘ich yo‘nalish — yuqori.",
+        "Javob: yuqoriga (shimolga)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "REPEAT 4 [FD 10 RT 90] buyrug‘idagi «4» nimani bildiradi?",
+       "data": {
+        "options": [
+         "takrorlashlar soni",
+         "burchak",
+         "masofa",
+         "rang"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "REPEAT n — n marta.",
+        "Javob: takrorlashlar soni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "LOGO da qalamni qayta tushirish buyrug‘i qaysi?",
+       "data": {
+        "options": [
+         "PD (pen down)",
+         "PU (pen up)",
+         "FD (forward)",
+         "RT (right)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "PD — chizish rejimi.",
+        "Javob: PD (pen down)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Toshbaqa ijrochisida chapga burilish buyrug‘i qaysi?",
+    "data": {
+     "options": [
+      "LT (left turn)",
+      "RT (right turn)",
+      "FD (forward)",
+      "PU (pen up)"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "LT — chapga, RT — o‘ngga.",
+     "Javob: LT (left turn)."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.3.02",
+   "turlar": [
+    {
+     "nom": "Robot ijrochisi",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Siljishlarni qo‘shing",
+        "body": "Robot buyruqlari: YUQORIGA, PASTGA, CHAPGA, O‘NGGA (bitta katak), shartlar: «yuqori bo‘sh» va h.k. Devorsiz maydonda yakuniy joy — gorizontal siljishlar yig‘indisi (o‘ng +, chap −) va vertikal siljishlar yig‘indisi (yuqori +, past −). TAKRORLA n [ … ] — tana siljishi n ga ko‘paytiriladi. Labirint masalalarida har katakdan dasturni ijro etib, devorga urilmasdan boshlang‘ich katakka qaytishini tekshiring. Testda tez yo‘l: avval bir martalik tana siljishini toping."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "O‘NGGA 3, YUQORIGA 2, CHAPGA 1. Robot qayerda?",
+        "options": [
+         "2 o‘ngda, 2 yuqorida",
+         "3 o‘ngda, 2 yuqorida",
+         "1 chapda, 2 yuqorida",
+         "4 o‘ngda, 2 yuqorida"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: x = 3 − 1 = 2, y = 2.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Vektor yig‘indisi",
+       "qadamlar": [
+        "O‘ng/chap siljishlarni qo‘shing (x).",
+        "Yuqori/past siljishlarni qo‘shing (y).",
+        "TAKRORLA — tanani n ga ko‘paytiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Robot katakli maydonda (devorsiz) O‘NGGA 3, YUQORIGA 2, CHAPGA 5 dasturini bajardi («YUQORIGA 3» — 3 katak). Boshlang‘ich katakka nisbatan qayerda to‘xtadi?",
+       "data": {
+        "options": [
+         "2 katak chapda, 2 katak yuqorida",
+         "2 katak o‘ngda, 2 katak pastda",
+         "1 katak chapda, 2 katak yuqorida",
+         "2 katak chapda, 1 katak yuqorida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Gorizontal siljishlar yig‘indisi: -2, vertikal: 2.",
+        "Javob: 2 katak chapda, 2 katak yuqorida."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Robot katakli maydonda (devorsiz) TAKRORLA 4 [YUQORIGA 2, O‘NGGA] dasturini bajardi («YUQORIGA 3» — 3 katak). Boshlang‘ich katakka nisbatan qayerda to‘xtadi?",
+       "data": {
+        "options": [
+         "4 katak o‘ngda, 8 katak yuqorida",
+         "8 katak o‘ngda, 4 katak yuqorida",
+         "4 katak chapda, 8 katak pastda",
+         "5 katak o‘ngda, 8 katak yuqorida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Gorizontal siljishlar yig‘indisi: 4, vertikal: 8.",
+        "Javob: 4 katak o‘ngda, 8 katak yuqorida."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Robot katakli maydonda (devorsiz) TAKRORLA 3 [PASTGA 3, CHAPGA 2, YUQORIGA] dasturini bajardi («YUQORIGA 3» — 3 katak). Boshlang‘ich katakka nisbatan qayerda to‘xtadi?",
+       "data": {
+        "options": [
+         "6 katak chapda, 6 katak pastda",
+         "6 katak o‘ngda, 6 katak yuqorida",
+         "5 katak chapda, 6 katak pastda",
+         "6 katak chapda, 7 katak pastda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Gorizontal siljishlar yig‘indisi: -6, vertikal: -6.",
+        "Javob: 6 katak chapda, 6 katak pastda."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Robot har bir o‘tgan katagini (boshlang‘ich ham) bo‘yaydi. Dastur: O‘NGGA 3, YUQORIGA 2, CHAPGA 3, PASTGA 2. Nechta turli katak bo‘yaladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "Robot yo‘lini chizib, takrorlangan kataklarni bir marta sanaymiz.",
+        "Turli kataklar: 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Robot har bir o‘tgan katagini (boshlang‘ich ham) bo‘yaydi. Dastur: TAKRORLA 4 [O‘NGGA, YUQORIGA]. Nechta turli katak bo‘yaladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Robot yo‘lini chizib, takrorlangan kataklarni bir marta sanaymiz.",
+        "Turli kataklar: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Robot O‘NGGA 5, YUQORIGA 3, CHAPGA 2, PASTGA 7 dasturini bajardi. Boshlang‘ich katakka qaytish uchun eng kamida nechta bir katakli qadam kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Siljish: x = 3, y = -4.",
+        "Qadamlar: |3| + |-4| = 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Robot YUQORIGA 4, O‘NGGA 4, PASTGA dasturini bajardi. Boshlang‘ich katakka qaytish uchun eng kamida nechta bir katakli qadam kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Siljish: x = 4, y = 3.",
+        "Qadamlar: |4| + |3| = 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Robot har bir o‘tgan katagini (boshlang‘ich ham) bo‘yaydi. Dastur: O‘NGGA 4, CHAPGA 2, YUQORIGA 3. Nechta turli katak bo‘yaladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Robot yo‘lini chizib, takrorlangan kataklarni bir marta sanaymiz.",
+        "Turli kataklar: 8."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«<Yuqori tomon bo‘sh> YUQORIGA» qanday bajariladi?",
+       "data": {
+        "options": [
+         "yuqori bo‘sh ekan robot yuqoriga yuradi, devorga yetganda keyingi buyruqqa o‘tadi",
+         "robot bir marta yuqoriga yuradi",
+         "robot devorni buzadi",
+         "robot pastga qaytadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shartli takrorlash.",
+        "Javob: yuqori bo‘sh ekan robot yuqoriga yuradi, devorga yetganda keyingi buyruqqa o‘tadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Robot katakli maydonda (devorsiz) TAKRORLA 2 [O‘NGGA 2, PASTGA 2, CHAPGA] dasturini bajardi («YUQORIGA 3» — 3 katak). Boshlang‘ich katakka nisbatan qayerda to‘xtadi?",
+       "data": {
+        "options": [
+         "2 katak o‘ngda, 4 katak pastda",
+         "4 katak chapda, 2 katak yuqorida",
+         "2 katak chapda, 4 katak yuqorida",
+         "3 katak o‘ngda, 4 katak pastda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Gorizontal siljishlar yig‘indisi: 2, vertikal: -4.",
+        "Javob: 2 katak o‘ngda, 4 katak pastda."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Robot CHAPGA 3, PASTGA 4, O‘NGGA 6, YUQORIGA dasturini bajardi. Boshlang‘ich katakka qaytish uchun eng kamida nechta bir katakli qadam kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Siljish: x = 3, y = -3.",
+        "Qadamlar: |3| + |-3| = 6."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Robot katakli maydonda (devorsiz) PASTGA 2, CHAPGA 3, YUQORIGA 4, O‘NGGA dasturini bajardi («YUQORIGA 3» — 3 katak). Boshlang‘ich katakka nisbatan qayerda to‘xtadi?",
+    "data": {
+     "options": [
+      "2 katak chapda, 2 katak yuqorida",
+      "2 katak o‘ngda, 2 katak pastda",
+      "1 katak chapda, 2 katak yuqorida",
+      "2 katak chapda, 1 katak yuqorida"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Gorizontal siljishlar yig‘indisi: -2, vertikal: 2.",
+     "Javob: 2 katak chapda, 2 katak yuqorida."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.3.03",
+   "turlar": [
+    {
+     "nom": "Toshbaqa (LOGO): asosiy buyruqlar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Yo‘nalishni kuzating",
+        "body": "Toshbaqa boshida yuqoriga qaragan. FD a — qaragan tomonga a birlik, BK a — teskari tomonga; RT k — o‘ngga k°, LT k — chapga. To‘g‘ri burchakli yo‘llarda yakuniy nuqta — gorizontal va vertikal siljishlar; masofa — Pifagor: √(x² + y²). Burilishlar yig‘indisi: RT +, LT −, 360 ga qoldiq. PU dan keyingi yurish chizilmaydi. Testda tez yo‘l: har FD dan oldin yo‘nalishni (yuqori/o‘ng/past/chap) yozib boring."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "FD 30 RT 90 FD 40. Boshlang‘ich nuqtadan masofa?",
+        "options": [
+         "50",
+         "70",
+         "10",
+         "35"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: √(30² + 40²) = 50.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Yo‘nalishlar jadvali",
+       "qadamlar": [
+        "Har buyruqdan keyingi yo‘nalishni yozing.",
+        "FD/BK larni x va y siljishlarga ajrating.",
+        "Masofa — Pifagor; uzunlik — qalam tushgan yo‘llar yig‘indisi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Toshbaqa (boshida yuqoriga qaragan) FD 30 RT 90 FD 40 buyruqlarini bajardi. Boshlang‘ich nuqtadan qanday masofada to‘xtadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "50"
+       },
+       "qadamlar": [
+        "Yakuniy nuqta: (40; 30).",
+        "Masofa: √(40² + 30²) = 50."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Toshbaqa (boshida yuqoriga qaragan) FD 60 RT 90 FD 80 buyruqlarini bajardi. Boshlang‘ich nuqtadan qanday masofada to‘xtadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100"
+       },
+       "qadamlar": [
+        "Yakuniy nuqta: (80; 60).",
+        "Masofa: √(80² + 60²) = 100."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Toshbaqa (boshida yuqoriga qaragan) FD 50 RT 90 FD 24 RT 90 FD 18 buyruqlarini bajardi. Boshlang‘ich nuqtadan qanday masofada to‘xtadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "40"
+       },
+       "qadamlar": [
+        "Yakuniy nuqta: (24; 32).",
+        "Masofa: √(24² + 32²) = 40."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Toshbaqa (boshida yuqoriga qaragan) FD 10 LT 90 FD 10 LT 90 FD 10 buyruqlarini bajardi. Boshlang‘ich nuqtadan qanday masofada to‘xtadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "Yakuniy nuqta: (-10; 0).",
+        "Masofa: √(-10² + 0²) = 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Toshbaqa FD 40 PU FD 20 PD RT 90 FD 30 buyruqlarini bajardi. Chizilgan chiziqlar uzunliklari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "70"
+       },
+       "qadamlar": [
+        "Qalam tushirilgan holatdagi FD/BK masofalarini qo‘shamiz.",
+        "Jami: 70."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Toshbaqa RT 90 RT 45 LT 30 RT 120 buyruqlarini bajardi. Boshlang‘ich yo‘nalishdan o‘ngga necha gradusga burilgan (0 dan 359 gacha)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "225"
+       },
+       "qadamlar": [
+        "RT ni qo‘shamiz, LT ni ayiramiz, 360 ga bo‘lib qoldiqni olamiz.",
+        "Javob: 225°."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Toshbaqa LT 90 LT 90 RT 45 buyruqlarini bajardi. Boshlang‘ich yo‘nalishdan o‘ngga necha gradusga burilgan (0 dan 359 gacha)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "225"
+       },
+       "qadamlar": [
+        "RT ni qo‘shamiz, LT ni ayiramiz, 360 ga bo‘lib qoldiqni olamiz.",
+        "Javob: 225°."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Toshbaqa (boshida yuqoriga qaragan) FD 70 BK 30 RT 90 FD 30 buyruqlarini bajardi. Boshlang‘ich nuqtadan qanday masofada to‘xtadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "50"
+       },
+       "qadamlar": [
+        "Yakuniy nuqta: (30; 40).",
+        "Masofa: √(30² + 40²) = 50."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Toshbaqa FD 25 RT 90 BK 25 PU LT 90 FD 50 buyruqlarini bajardi. Chizilgan chiziqlar uzunliklari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "50"
+       },
+       "qadamlar": [
+        "Qalam tushirilgan holatdagi FD/BK masofalarini qo‘shamiz.",
+        "Jami: 50."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Toshbaqa (boshida yuqoriga qaragan) RT 90 FD 5 LT 90 FD 12 buyruqlarini bajardi. Boshlang‘ich nuqtadan qanday masofada to‘xtadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Yakuniy nuqta: (5; 12).",
+        "Masofa: √(5² + 12²) = 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Toshbaqa RT 200 RT 250 buyruqlarini bajardi. Boshlang‘ich yo‘nalishdan o‘ngga necha gradusga burilgan (0 dan 359 gacha)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "90"
+       },
+       "qadamlar": [
+        "RT ni qo‘shamiz, LT ni ayiramiz, 360 ga bo‘lib qoldiqni olamiz.",
+        "Javob: 90°."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "Toshbaqa (boshida yuqoriga qaragan) FD 90 RT 90 FD 120 buyruqlarini bajardi. Boshlang‘ich nuqtadan qanday masofada to‘xtadi?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "150"
+    },
+    "qadamlar": [
+     "Yakuniy nuqta: (120; 90).",
+     "Masofa: √(120² + 90²) = 150."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.3.04",
+   "turlar": [
+    {
+     "nom": "LOGO: REPEAT va muntazam ko‘pburchaklar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "360 / n",
+        "body": "Muntazam n-burchak: REPEAT n [FD a RT 360/n]. Tashqi burilish burchagi 360/n (uchburchak 120°, kvadrat 90°, oltiburchak 60°); ichki burchak 180 − 360/n. Perimetr n · a. Agar burilish k° bo‘lsa va 360 ga bo‘linmasa, toshbaqa n = 360/EKUB(360, k) tomondan keyin qaytadi (masalan, 144° — besh qirrali yulduz). Testda tez yo‘l: REPEAT soni × burilish = 360 bo‘lsa — yopiq muntazam ko‘pburchak."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Oltiburchak chizish uchun burilish burchagi?",
+        "options": [
+         "60",
+         "120",
+         "90",
+         "45"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 360 / 6 = 60.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Formulalar",
+       "qadamlar": [
+        "Tashqi burchak = 360 / n.",
+        "Ichki burchak = 180 − 360 / n.",
+        "Perimetr = n · a."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 3 [FD 50 RT 120] buyrug‘i qanday shakl chizadi? Uning perimetrini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "150"
+       },
+       "qadamlar": [
+        "3 marta 120° burilish — jami 360°: muntazam 3-burchak.",
+        "Perimetr: 3 · 50 = 150."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 6 [FD 30 RT 60] buyrug‘i qanday shakl chizadi? Uning perimetrini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "180"
+       },
+       "qadamlar": [
+        "6 marta 60° burilish — jami 360°: muntazam 6-burchak.",
+        "Perimetr: 6 · 30 = 180."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 8 [FD 25 RT 45] buyrug‘i qanday shakl chizadi? Uning perimetrini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "200"
+       },
+       "qadamlar": [
+        "8 marta 45° burilish — jami 360°: muntazam 8-burchak.",
+        "Perimetr: 8 · 25 = 200."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 5 [FD 40 RT 72] buyrug‘i qanday shakl chizadi? Uning perimetrini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "200"
+       },
+       "qadamlar": [
+        "5 marta 72° burilish — jami 360°: muntazam 5-burchak.",
+        "Perimetr: 5 · 40 = 200."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "REPEAT 20 [FD 50 RT 144] buyrug‘ida toshbaqa birinchi marta boshlang‘ich nuqtaga necha tomondan keyin qaytadi (chizilgan shakl necha tomonli)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Har tomondan keyin 144° burilish; jami burilish 360° ga karrali bo‘lganda qaytadi.",
+        "n = 360 / EKUB(360, 144) = 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 20 [FD 50 RT 72] buyrug‘ida toshbaqa birinchi marta boshlang‘ich nuqtaga necha tomondan keyin qaytadi (chizilgan shakl necha tomonli)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Har tomondan keyin 72° burilish; jami burilish 360° ga karrali bo‘lganda qaytadi.",
+        "n = 360 / EKUB(360, 72) = 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 20 [FD 50 RT 40] buyrug‘ida toshbaqa birinchi marta boshlang‘ich nuqtaga necha tomondan keyin qaytadi (chizilgan shakl necha tomonli)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Har tomondan keyin 40° burilish; jami burilish 360° ga karrali bo‘lganda qaytadi.",
+        "n = 360 / EKUB(360, 40) = 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Muntazam to‘qqizburchak chizish uchun RT burchagi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "40"
+       },
+       "qadamlar": [
+        "360 / 9 = 40."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Muntazam o‘nburchakning ichki burchagi necha gradus?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "144"
+       },
+       "qadamlar": [
+        "Tashqi: 360 / 10 = 36.",
+        "Ichki: 180 − 36 = 144."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "REPEAT 3 [FD 40 RT 90 FD 40 RT 90] qanday shakl chizadi?",
+       "data": {
+        "options": [
+         "kvadrat (ustma-ust chiziladi)",
+         "uchburchak",
+         "oltiburchak",
+         "to‘g‘ri chiziq"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har takror 180° buriladi: 2 takror — kvadrat; 3-si birinchi yarmini qayta chizadi.",
+        "Javob: kvadrat (ustma-ust chiziladi)."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 12 [FD 10 RT 30] chizgan shakl perimetri?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "120"
+       },
+       "qadamlar": [
+        "12 · 10 = 120 (muntazam 12-burchak)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "REPEAT 4 [FD 40 RT 90] buyrug‘i qanday shakl chizadi? Uning perimetrini toping.",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "160"
+    },
+    "qadamlar": [
+     "4 marta 90° burilish — jami 360°: muntazam 4-burchak.",
+     "Perimetr: 4 · 40 = 160."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.3.05",
+   "turlar": [
+    {
+     "nom": "Ichma-ich REPEAT va shakldan buyruqni topish",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ichki shakl × burish",
+        "body": "REPEAT m [REPEAT n [FD a RT 360/n] RT k] — n-burchak m marta chiziladi, har safar k° burilib (gul naqsh). m · k = 360 bo‘lsa naqsh to‘liq aylana bo‘ylab tekis taqsimlanadi. Chizilgan kesmalar soni m · n, yo‘l uzunligi m · n · a. Shakldan buyruq topish: ichki ko‘pburchakni (necha tomon, burchak 360/n) va nusxalar sonini (m = 360/k) aniqlang. Testda tez yo‘l: tashqi burish × tashqi REPEAT = 360 ni tekshiring."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "REPEAT 6 [REPEAT 3 [FD 20 RT 120] RT 60] da nechta uchburchak?",
+        "options": [
+         "6",
+         "3",
+         "18",
+         "2"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: tashqi REPEAT 6 — 6 ta uchburchak.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ikki daraja",
+       "qadamlar": [
+        "Ichki REPEAT — qaysi ko‘pburchak (n va 360/n).",
+        "Tashqi REPEAT — nechta nusxa, burish k.",
+        "m · k = 360 — to‘liq gul."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 8 [REPEAT 4 [FD 50 LT 90] RT 45] chizganda toshbaqa jami qancha masofa yuradi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1600"
+       },
+       "qadamlar": [
+        "8 · 4 · 50 = 1600."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 5 [REPEAT 3 [FD 30 RT 120] RT 72] da nechta kesma chiziladi (ustma-ust tushganini alohida sanang)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "5 · 3 = 15."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT m [REPEAT 6 [FD 10 RT 60] RT 30] gul naqsh to‘liq aylanasi uchun m qanday?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "m · 30 = 360.",
+        "m = 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 10 [REPEAT 4 [FD 20 RT 90] RT k] naqsh to‘liq aylana bo‘ylab tekis taqsimlanishi uchun k necha gradus?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "36"
+       },
+       "qadamlar": [
+        "10 · k = 360.",
+        "k = 36."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "8 ta kvadratdan iborat gul (har kvadrat oldingisidan 45° burilgan, tomoni 50) qaysi buyruq bilan chiziladi?",
+       "data": {
+        "options": [
+         "REPEAT 8 [REPEAT 4 [FD 50 LT 90] RT 45]",
+         "REPEAT 8 [REPEAT 4 [FD 50 LT 45] RT 90]",
+         "REPEAT 4 [REPEAT 8 [FD 50 LT 90] RT 45]",
+         "REPEAT 8 [REPEAT 4 [FD 50 LT 90]] RT 45"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ichki — kvadrat (4 × 90°), tashqi — 8 × 45° = 360°.",
+        "Javob: REPEAT 8 [REPEAT 4 [FD 50 LT 90] RT 45]."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "6 ta muntazam uchburchakdan iborat naqsh (har biri 60° burilgan) qaysi buyruq?",
+       "data": {
+        "options": [
+         "REPEAT 6 [REPEAT 3 [FD 40 RT 120] RT 60]",
+         "REPEAT 6 [REPEAT 3 [FD 40 RT 60] RT 120]",
+         "REPEAT 3 [REPEAT 6 [FD 40 RT 120] RT 60]",
+         "REPEAT 6 [REPEAT 3 [FD 40 RT 120]] RT 60"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ichki — uchburchak (120°), tashqi 6 × 60°.",
+        "Javob: REPEAT 6 [REPEAT 3 [FD 40 RT 120] RT 60]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "REPEAT 4 [REPEAT 5 [FD 10 RT 72] RT 90] chizganda toshbaqa jami necha gradus o‘ngga buriladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1800"
+       },
+       "qadamlar": [
+        "Ichki: 5 · 72 = 360; tashqi burish 90.",
+        "4 · (360 + 90) = 1800."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 3 [REPEAT 4 [FD 15 RT 90] RT 120] da nechta kvadrat chiziladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Tashqi REPEAT 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 12 [REPEAT 2 [FD 40 RT 90 FD 20 RT 90] RT 30] chizganda yo‘l uzunligi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1440"
+       },
+       "qadamlar": [
+        "Ichki: 2 · (40 + 20) = 120.",
+        "12 · 120 = 1440."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "REPEAT 36 [REPEAT 4 [FD 30 RT 90] RT 10] qanday naqsh hosil qiladi?",
+       "data": {
+        "options": [
+         "36 ta kvadratdan iborat aylana naqsh",
+         "bitta katta kvadrat",
+         "36 burchakli ko‘pburchak",
+         "to‘g‘ri chiziq"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "36 · 10 = 360 — kvadratlar aylana bo‘ylab.",
+        "Javob: 36 ta kvadratdan iborat aylana naqsh."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 9 [REPEAT 3 [FD 25 RT 120] RT 40] da nechta uchburchak chiziladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Tashqi REPEAT 9 (9 · 40 = 360)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "LOGO. Shakl: 8 ta kvadrat (tomoni 50), har biri oldingisidan 45° burilgan holda bir nuqta atrofida joylashgan. Shaklni hosil qiladigan buyruqni aniqlang.",
+    "data": {
+     "options": [
+      "REPEAT 8 [REPEAT 4 [FD 50 LEFT 90] RIGHT 45]",
+      "REPEAT 8 [REPEAT 4 [FD 50 LEFT 45] RIGHT 90]",
+      "REPEAT 4 [REPEAT 8 [FD 50 LEFT 90] RIGHT 45]",
+      "REPEAT 8 [REPEAT 4 [FD 50 LEFT 90]] RIGHT 45"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Ichki — kvadrat (4 × 90°); tashqi — 8 nusxa, 8 × 45° = 360°.",
+     "Javob: REPEAT 8 [REPEAT 4 [FD 50 LEFT 90] RIGHT 45]."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.3.06",
+   "turlar": [
+    {
+     "nom": "Toshbaqa: perimetr, yuz va nuqtalar soni",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "To‘rtburchak: a · b va (a − 1)(b − 1)",
+        "body": "REPEAT 2 [FD a RT 90 FD b RT 90] — a × b to‘g‘ri to‘rtburchak: perimetr 2(a + b), yuz a · b. Butun koordinatali nuqtalar: chiziq ustida 2(a + b), ichida (chegarasiz) (a − 1)(b − 1), chegarasi bilan (a + 1)(b + 1). Kvadrat uchun a = b. Testda tez yo‘l: avval shakl o‘lchamlarini buyruqdan o‘qing, keyin formulani qo‘llang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "REPEAT 2 [FD 4 RT 90 FD 3 RT 90]: ichidagi butun nuqtalar (chegarasiz)?",
+        "options": [
+         "6",
+         "12",
+         "20",
+         "14"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: (4 − 1)(3 − 1) = 6.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Formulalar",
+       "qadamlar": [
+        "O‘lchamlar: a va b.",
+        "Yuz a · b, perimetr 2(a + b).",
+        "Ichki nuqtalar (a − 1)(b − 1); chegara bilan (a + 1)(b + 1)."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 2 [FD 12 RT 90 FD 7 RT 90] chizgan shakl yuzi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "84"
+       },
+       "qadamlar": [
+        "12 · 7 = 84."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 4 [FD 9 RT 90] chizgan kvadrat ichidagi butun koordinatali nuqtalar soni (chegaradagilar hisobga olinmaydi)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "64"
+       },
+       "qadamlar": [
+        "(9 − 1)² = 64."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 2 [FD 10 RT 90 FD 6 RT 90] chizgan shakl ichida va chegarasida jami nechta butun nuqta?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "77"
+       },
+       "qadamlar": [
+        "(10 + 1)(6 + 1) = 77."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 2 [FD 15 RT 90 FD 8 RT 90] perimetri?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "46"
+       },
+       "qadamlar": [
+        "2 · (15 + 8) = 46."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 2 [FD 20 RT 90 FD 5 RT 90] ichidagi butun nuqtalar (chegarasiz)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "76"
+       },
+       "qadamlar": [
+        "19 · 4 = 76."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 4 [FD 6 RT 90] chizgan kvadrat chegarasidagi butun nuqtalar soni?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "Perimetr bo‘ylab: 4 · 6 = 24."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Toshbaqa REPEAT 2 [FD 8 RT 90 FD 3 RT 90] ni chizdi, keyin REPEAT 2 [FD 3 RT 90 FD 8 RT 90] ni ham shu nuqtadan. Ikkala shakl birlashmasining yuzi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "39"
+       },
+       "qadamlar": [
+        "Birinchisi yuqoriga 8, o‘ngga 3; ikkinchisi yuqoriga 3, o‘ngga 8.",
+        "Kesishma 3 × 3: 24 + 24 − 9 = 39."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Kvadrat yuzi 49. U REPEAT 4 [FD a RT 90] bilan chizilgan. a = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "a² = 49.",
+        "a = 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "REPEAT 2 [FD 5 RT 90 FD 5 RT 90] REPEAT 2 [FD 10 RT 90 FD 10 RT 90] (ikkalasi bir nuqtadan). Katta kvadratning kichigidan tashqaridagi qismi yuzi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "75"
+       },
+       "qadamlar": [
+        "Kichik kvadrat katta kvadrat ichida (bir burchakdan).",
+        "100 − 25 = 75."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 2 [FD 7 RT 90 FD 4 RT 90] ichidagi (chegarasiz) butun nuqtalar?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "18"
+       },
+       "qadamlar": [
+        "6 · 3 = 18."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "REPEAT 3 [FD 30 RT 120] chizgan uchburchak perimetri?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "90"
+       },
+       "qadamlar": [
+        "3 · 30 = 90."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "REPEAT 2 [FD 8 RT 90 FD 5 RT 90] chizgan shakl ichidagi (chegarasiz) butun koordinatali nuqtalar soni?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "28"
+    },
+    "qadamlar": [
+     "(8 − 1)(5 − 1) = 28."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.3.07",
+   "turlar": [
+    {
+     "nom": "Chizuvchi va Muharrir ijrochilari",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Vektorlar va satr almashtirish",
+        "body": "Chizuvchi: Siljit(a, b) — nuqtani (x, y) dan (x + a, y + b) ga ko‘chiradi; Takrorla n [ … ] — tana siljishi n marta qo‘shiladi; oxirgi nuqta — barcha siljishlar yig‘indisi. Muharrir: almashtir(v, w) — satrdagi birinchi v ni w bilan almashtiradi; topildi(v) — v satrda bormi. «Toki … ekan» siklida qoidalar har safar yuqoridan tekshiriladi. Testda tez yo‘l: Muharrirda satr uzunligi yoki belgilar soni har almashtirishda qanday o‘zgarishini hisoblang — hammasini yozib chiqish shart emas."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Siljit(2, 3) Siljit(−1, 4). Oxirgi nuqta?",
+        "options": [
+         "(1, 7)",
+         "(3, 7)",
+         "(1, −1)",
+         "(2, 3)"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: (2 − 1, 3 + 4).",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Chizuvchi",
+       "qadamlar": [
+        "Tana siljishlarini qo‘shing.",
+        "Takrorlar soniga ko‘paytiring.",
+        "Tashqi buyruqlarni qo‘shing."
+       ]
+      },
+      {
+       "nom": "Muharrir",
+       "qadamlar": [
+        "Har aylanishda birinchi mos qoidani toping.",
+        "Birinchi uchragan joyni almashtiring.",
+        "Hech qoida mos kelmaguncha davom eting."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Chizuvchi (0, 0) nuqtadan Takrorla 5 [Siljit(3, -1) Siljit(-1, 2)] dasturini bajardi. Oxirgi nuqtaning x va y koordinatalari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "x = 10, y = 5.",
+        "x + y = 15."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Chizuvchi (0, 0) nuqtadan Siljit(1, 1) Takrorla 4 [Siljit(2, 2) Siljit(-3, 1)] dasturini bajardi. Oxirgi nuqtaning x va y koordinatalari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "x = -3, y = 13.",
+        "x + y = 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Chizuvchi (0, 0) nuqtadan Siljit(-3, 5) Takrorla 7 [Siljit(1, -2)] dasturini bajardi. Oxirgi nuqtaning x va y koordinatalari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "-5"
+       },
+       "qadamlar": [
+        "x = 4, y = -9.",
+        "x + y = -5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Chizuvchi (0, 0) nuqtadan Takrorla 3 [Siljit(4, 1) Siljit(-2, -3) Siljit(1, 1)] dasturini bajardi. Oxirgi nuqtaning x va y koordinatalari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "x = 9, y = -3.",
+        "x + y = 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Muharrir ijrochisi «11111111111111111111» satriga dasturni qo‘llaydi: toki shartlardan biri bajarilar ekan — agar topildi(111) bo‘lsa almashtir(111, 2); agar topildi(22) bo‘lsa almashtir(22, 1) (har aylanishda birinchi mos qoida, birinchi uchragan joy). Natijada satr uzunligi qancha?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Almashtirishlarni ketma-ket bajaramiz.",
+        "Natija: «211», uzunligi 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Muharrir «111111111111111» satriga dasturni qo‘llaydi: toki shartlardan biri bajarilar ekan — agar topildi(11) bo‘lsa almashtir(11, 2); agar topildi(222) bo‘lsa almashtir(222, 1). Natija satrini yozing.",
+       "data": {
+        "hint": "Satrni kiriting"
+       },
+       "answer": {
+        "value": "221"
+       },
+       "qadamlar": [
+        "Ketma-ket almashtirishlar natijasi: «221»."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Muharrir ijrochisi «222222222211111» satriga dasturni qo‘llaydi: toki shartlardan biri bajarilar ekan — agar topildi(21) bo‘lsa almashtir(21, 12); agar topildi(11) bo‘lsa almashtir(11, 2) (har aylanishda birinchi mos qoida, birinchi uchragan joy). Natijada satr uzunligi qancha?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Almashtirishlarni ketma-ket bajaramiz.",
+        "Natija: «1222222222222», uzunligi 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Muharrir «111111111111111111111111111111» satriga dasturni qo‘llaydi: toki shartlardan biri bajarilar ekan — agar topildi(111) bo‘lsa almashtir(111, 22); agar topildi(222) bo‘lsa almashtir(222, 1). Natijadagi «1» lar soni?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Natija: «11».",
+        "«1» lar: 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Muharrir ijrochisi «1212121212» satriga dasturni qo‘llaydi: toki shartlardan biri bajarilar ekan — agar topildi(12) bo‘lsa almashtir(12, 21); agar topildi(211) bo‘lsa almashtir(211, 1) (har aylanishda birinchi mos qoida, birinchi uchragan joy). Natijada satr uzunligi qancha?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Almashtirishlarni ketma-ket bajaramiz.",
+        "Natija: «21», uzunligi 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Chizuvchi Takrorla n [Siljit(3, 2) Siljit(−1, −1)] ni bajarib (0, 0) dan (10, 5) ga keldi. n = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Bir takror: (2, 1).",
+        "n · 2 = 10 → n = 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Muharrir «333333333333» satriga dasturni qo‘llaydi: toki shartlardan biri bajarilar ekan — agar topildi(33) bo‘lsa almashtir(33, 4); agar topildi(44) bo‘lsa almashtir(44, 3). Natija satrini yozing.",
+       "data": {
+        "hint": "Satrni kiriting"
+       },
+       "answer": {
+        "value": "34"
+       },
+       "qadamlar": [
+        "Ketma-ket almashtirishlar natijasi: «34»."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Chizuvchi (0, 0) nuqtadan Takrorla 6 [Siljit(2, -1) Siljit(-1, 3)] dasturini bajardi. Oxirgi nuqtaning x va y koordinatalari yig‘indisi?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "18"
+    },
+    "qadamlar": [
+     "x = 6, y = 12.",
+     "x + y = 18."
+    ]
+   }
+  }
+ ]
+}

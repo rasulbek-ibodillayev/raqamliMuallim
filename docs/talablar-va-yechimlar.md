@@ -566,7 +566,7 @@ so'ralmaydi). Hali yo'q: ekspert muharriridagi «Tinglab ko'rish» faqat qurilma
 
 Taxmin bilan variant belgilash o'zlashtirish foizini oshirmasin: o'quv testlarida (dars, mavzu, oraliq, kunlik, haftalik,
 oylik, ixtiyoriy, xatolar ustida ishlash, diagnostika, yakuniy diagnostika) bitta javobli savol, to'g'ri javobi qisqa bo'lsa —
-son yoki 20 belgigacha 1–2 so'z — variantlarsiz beriladi, o'quvchi javobni yozadi. «Attestatsiya testi» — doim variantli
+son yoki 3 belgigacha matn (06.12: uzunroq matnli javob — doim yopiq test) — variantlarsiz beriladi, o'quvchi javobni yozadi. «Attestatsiya testi» — doim variantli
 (haqiqiy attestatsiya interfeysi). Aylantirilmaydi: ikki variantli (ha/yo'q), variantlarga ishora qiluvchi
 («quyidagilardan qaysi biri»), «barcha javoblar to'g'ri» kabi javoblar, rasmli variantlar. Ko'p javobli va moslashtirish —
 variantli (tasodifan to'g'ri topish ehtimoli past).
@@ -577,6 +577,48 @@ qayta hisoblash odatdagi ochiq savol kabi ishlaydi; oldin boshlangan testlar o'z
 `data.typed` (avto / ha / yo'q) va `data.typed_accept` (qo'shimcha to'g'ri yozilishlar). Solishtirish: katta-kichik harf,
 bo'shliq, o‘/g‘ tutuq belgisi, oxiridagi nuqta, sanoq asosi (1010₂), kasr vergul/nuqtasi farqlanmaydi; sonlar qiymati
 bo'yicha (2.50 = 2.5). Xotira: qo'shimcha joy yo'q (faqat ekspert o'zgartirgan savolda bitta belgi).
+
+## 14. Mukammallashtirilgan dars tuzilmasi (qaror 2026-12-05, «dars reja.docx»)
+
+Mavzular tartibi taklifga mos (spetsifikatsiya → attestatsiya savollari → darsliklar → EGE/OGE → qo'shimcha savollar;
+osondan qiyinga, ①–④ daraja, `topic_prerequisites`; attestatsiyada tushmagan, lekin spetsifikatsiyadagi darslar ham bor).
+Dars ichi yangi tuzilmada — AI qoralamasi `dars_v2` (`ai_service/lessons.py`, `prompts/dars_v2.md`):
+0) 2–3 o'lchanadigan maqsad («… qila olasiz») va darsdagi masala turlari; 1) takrorlash va bashorat savoli («Bilmayman»,
+ballsiz, bashorat javobi tushuntirishdan keyin); 2) 2–4 bo'lak — hayotiy misol → aniq misol → qoida, «Diqqat!», ko'rgazma
+(jadval/sxema/kod, kuzatish jadvali), har bo'lakdan keyin tekshiruv savoli (har variantga izoh); 3) 2–4 yechilgan namuna
+(qadam nomlari, kuzatish jadvali, «nega?» savoli) va xatoli namuna; 4) yarim yechilgan A/B (bo'sh joy) → C (faqat qadam
+nomlari), Parsons; 5) 🟢🟡🔴 mustaqil masala — 3 bosqichli maslahat, tipik noto'g'ri javobga sababli izoh, yechim;
+6) tipik xatolar, xulosa, dars testi (avvalgidek, bankdan). Modelga darsga bog'langan savollar (attestatsiya oldin, 10 ta,
+kalit bilan) va ekspert tasdiqlagan usullar beriladi — masala turlari shulardan.
+
+**Blok turlari optimallashtirildi:** yangi blok turi va migratsiya yo'q. Matn, ko'rgazma va namunalar — mavjud `text`,
+`callout`, `table`, `mermaid`, `code`. Barcha interaktiv qismlar — bitta `quiz` bloki, `data.type` bilan: `choice`
+(variantli: `why` izohlar, `idk`, `later`), `fill` (`text` da [[javob|muqobil]], `choices` — variantdan tanlash, `lang` — kod),
+`order` (`lines` to'g'ri tartibda), `self` (`answer` — namunaviy javob, `code` — xatoli namuna), `task` (`level`, `answer`,
+`accept`, `hints`, `errors` [{answer, why}], `solution`). Eski nazorat savoli (`type`siz) — `choice`. Mashq endi darsning
+o'zida, ikkala rejimda ko'rinadi (avval faqat o'qituvchi rejimida so'ralardi); o'qituvchi rejimi mashqqa yetganda savolni
+aytadi va javobni kutadi. Javob qurilmada tekshiriladi (`static/js/practice.js`, solishtirish qoidasi 13-bo'limdagidek),
+serverga yuborilmaydi va saqlanmaydi — xotira 0. Muharrirda har tur uchun forma (`content_editor._quiz`, `_quiz_form`).
+Keyinroq: dasturlash darslarida kod ishga tushiriladigan muhit (Pyodide, faqat shu darsda yuklanadi) — alohida qaror.
+
+## 15. Dars oqimi masala turlari bo'yicha va sodda tushuntirish (qaror 2026-12-06, «dars reja 06.12.docx»)
+
+- Dars — masala turlari: kirish savoli → nazariya → yechish usuli → yarim yechilgan → mustaqil masala; dars va mavzu testi
+  har turdan bittadan, < 70% — qayta (mavzuda faqat xato qilingan darslar). Kontent: `app/content/oqim/<mavzu>.json`,
+  `flask oqim-yuklash`. Mavzular birma-bir: foydalanuvchi to'liq tekshiradi, keyin keyingisi.
+- Matnli javobi 3 belgidan uzun savol — yopiq (variantli) test; yoziladigan javob faqat son yoki 3 belgigacha matn.
+- Tushuntirish uslubi: ilmiy atamalar o'rniga sodda so'zlar, har tushuncha kundalik hayotiy misol bilan boshlanadi,
+  atama oxirida beriladi (testda so'ralgani uchun qoladi). Qo'lda yoziladigan oqim kontenti va AI dars/tushuntirish
+  promptlari (dars_v1, dars_v2, tushuntirish_v1) shu qoidaga amal qiladi.
+- Nazariya bosqichi oldingi dars kabi: «O'qituvchi rejimi» / «O'quvchi rejimi» (teacher.js, umumiy oynalar —
+  partials/teacher_ui.html), jadvaldan keyin «Tushunarli, davom et» / «Tushunmadim» (AI blokni boshqacha tushuntiradi;
+  oqim bloki — «t<tur>-<n>»), har turda o'tilgan qismdan «Aqliy hujum» savoli (nazariyadagi quiz bloki, practice.js).
+  O'qituvchi rejimidagi o'quvchidan har nazariyada rejim yana so'raladi: bosish brauzerda ovozga ruxsat beradi.
+- Kunlik test faqat o'zlashtirilgan darslardan (`test_builder.mastered_lessons`: o'zlashtirilgan mavzu darslari, dars
+  testi ≥ 70%, diagnostikada o'tilgan; «qayta:» darslar kirmaydi), birinchi dars o'zlashtirilgach ochiladi.
+- Natija tahlilida xato savoldan o'z darsiga «Darsga o'tish» (dars oqimi / dars joyi / mavzu); «Xatolarim» ham shunday.
+- 1.1 yakuni: katalog mazmuni to'liq (tarix, ma'lumot–axborot–bilim, KiB, SI va katta ma'lumotlar) + «Informatika STEM
+  5-7» 2-mavzusidan uzatish tezligi va alifbo quvvati turlari va savollari: 18 tur.
 
 ## Manbalar
 

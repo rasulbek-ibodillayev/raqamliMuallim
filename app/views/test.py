@@ -208,7 +208,12 @@ def _lesson_url(a) -> str:
     anchor = None
     if a.subtopic_id in ids:
         k = ids.index(a.subtopic_id)
-        anchor = f"k{ids[k if a.decision == 'fail' else min(k + 1, len(ids) - 1)]}"
+        target = ids[k if a.decision == 'fail' else min(k + 1, len(ids) - 1)]
+        anchor = f"k{target}"
+        # Dars oqimi (08.12): dars testidan to'g'ridan-to'g'ri darsga — yiqilsa shu dars (boshidan), o'tsa keyingisi
+        from ..services import lesson_flow as lf
+        if a.kind == "lesson" and (a.decision == "fail" or target != a.subtopic_id) and lf.with_flow([target]):
+            return url_for("user.lesson_flow", sid=target)
     # Yiqilgan bo'lsa — qayta o'zlashtirish: darsda rejim yana so'raladi (?qayta=<urinish>, Tuzatish 02.12)
     extra = {"qayta": a.id} if a.decision == "fail" else {}
     return url_for("user.lesson_topic", topic_id=a.topic_id, _anchor=anchor, **extra)

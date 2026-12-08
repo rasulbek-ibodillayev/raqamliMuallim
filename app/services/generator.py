@@ -43,9 +43,12 @@ def _candidates(names: list[str], difficulty: str | None, n: int) -> dict[str, t
     return out
 
 
-def make(subtopic_id: int, n: int, difficulty: str | None = None, types=None) -> list[Question]:
-    """n tagacha yangi savol tuzadi va bankka qo'shadi (commit qilmaydi). Shablon yo'q yoki tugagan bo'lsa kamroq."""
-    names = matching(db.session.scalar(select(Subtopic.generators).where(Subtopic.id == subtopic_id)), difficulty, types)
+def make(subtopic_id: int, n: int, difficulty: str | None = None, types=None, *, names: list[str] | None = None,
+         ptype_id: int | None = None) -> list[Question]:
+    """n tagacha yangi savol tuzadi va bankka qo'shadi (commit qilmaydi). Shablon yo'q yoki tugagan bo'lsa kamroq.
+    names — faqat shu shablonlar (dars oqimida masala turining generatori), ptype_id — savol shu turga bog'lanadi."""
+    names = matching(names if names is not None else
+                     db.session.scalar(select(Subtopic.generators).where(Subtopic.id == subtopic_id)), difficulty, types)
     if not names or n <= 0:
         return []
     # Bir vaqtda ikki so'rov bir xil savol tuzmasin (tranzaksiya oxirigacha)
@@ -65,7 +68,7 @@ def make(subtopic_id: int, n: int, difficulty: str | None = None, types=None) ->
             used[t.name] += 1
             made.append(Question(subtopic_id=subtopic_id, type=t.type, difficulty=level, text=m.text, data=m.data,
                                  answer=m.answer, explanation=m.why, source="template", status="approved",
-                                 version=1, time_limit_s=t.seconds, sig=sig))
+                                 version=1, time_limit_s=t.seconds, sig=sig, ptype_id=ptype_id))
         if len(made) >= n:
             break
     db.session.add_all(made)

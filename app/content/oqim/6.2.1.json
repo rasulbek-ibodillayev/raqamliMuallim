@@ -1,0 +1,3736 @@
+{
+ "mavzu": "6.2.1",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_6_2_1.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "6.2.1.01",
+   "turlar": [
+    {
+     "nom": "Excel oynasi: kitob, varaq, katak",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Excel fayli — kitob (.xlsx), u varaqlardan (list) iborat; yangi kitobda Excel 2013+ — 1 ta varaq (2007/2010 — 3 ta). Ustunlar — harflar (A … XFD, 16 384 ta), qatorlar — raqamlar (1 048 576). Katak manzili — ustun + qator (B3). Diapazon A1:C4 — 3 ustun × 4 qator = 12 katak. Formulalar qatori (fx) — faol katak mazmuni. Katakni tahrirlash — F2 yoki 2 marta bosish. Varaqni qayta nomlash — yorlig‘ida o‘ng tugma → «Переименовать» (yoki 2 marta bosish)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "B2:C5 diapazonida nechta katak bor?",
+        "options": [
+         "8",
+         "6",
+         "10",
+         "4"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 2 ustun × 4 qator = 8.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Diapazon kataklari = ustunlar soni × qatorlar soni.",
+        "F2 — tahrirlash; fx — formulalar qatori.",
+        "Kitob — .xlsx, varaqlar — pastdagi yorliqlar."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A1:D3 diapazonida nechta katak bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "4 ustun × 3 qator = 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "C2:E10 diapazonida nechta katak bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "27"
+       },
+       "qadamlar": [
+        "3 ustun × 9 qator = 27."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Katakdagi ma’lumotni tahrirlash tugmasi?",
+       "data": {
+        "options": [
+         "F2 tugmasi",
+         "F5 tugmasi",
+         "F7 tugmasi",
+         "F12 tugmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Edit cell — F2.",
+        "Javob: F2 tugmasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Excel 2016 da yangi kitob nechta varaq bilan ochiladi?",
+       "data": {
+        "options": [
+         "1 ta varaq",
+         "3 ta varaq",
+         "5 ta varaq",
+         "varaqsiz"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "2013+ — 1 ta (2007/2010 — 3 ta).",
+        "Javob: 1 ta varaq."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Excel fayli (2007+) kengaytmasi?",
+       "data": {
+        "options": [
+         "«.xlsx» kengaytmasi",
+         "«.docx» kengaytmasi",
+         "«.csv» kengaytmasi (asosiy)",
+         "«.pptx» kengaytmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Workbook.",
+        "Javob: «.xlsx» kengaytmasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Varaqni qayta nomlash usuli?",
+       "data": {
+        "options": [
+         "varaq yorlig‘ida o‘ng tugma → «Переименовать»",
+         "F2 bosish",
+         "Ctrl+N",
+         "Fayl → Сведения"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rename sheet.",
+        "Javob: varaq yorlig‘ida o‘ng tugma → «Переименовать»."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faol katak mazmuni qayerda ko‘rinadi?",
+       "data": {
+        "options": [
+         "formulalar qatorida (fx)",
+         "holat satrida",
+         "varaq yorlig‘ida",
+         "lentada"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Formula bar.",
+        "Javob: formulalar qatorida (fx)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Katak manzili qanday yoziladi?",
+       "data": {
+        "options": [
+         "ustun harfi va qator raqami (B3)",
+         "qator raqami va ustun harfi (3B)",
+         "faqat raqam",
+         "faqat harf"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "A1 uslubi.",
+        "Javob: ustun harfi va qator raqami (B3)."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A ustunidan Z ustunigacha nechta ustun?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "26"
+       },
+       "qadamlar": [
+        "Lotin alifbosi — 26 harf."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "AA ustuni qaysi ustundan keyin keladi?",
+       "data": {
+        "options": [
+         "Z ustunidan",
+         "A ustunidan",
+         "AZ ustunidan",
+         "B ustunidan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Z dan keyin AA, AB …",
+        "Javob: Z ustunidan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Kitobga yangi varaq qo‘shish tugmalari?",
+       "data": {
+        "options": [
+         "Shift+F11",
+         "Ctrl+N",
+         "F11",
+         "Alt+F1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "New sheet.",
+        "Javob: Shift+F11."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022-mart",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "MS Excel elektron jadvalida B2:C5 ifoda nechta katakni belgilaydi?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "8"
+    },
+    "qadamlar": [
+     "2 ustun (B, C) × 4 qator (2–5).",
+     "8 katak."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.02",
+   "turlar": [
+    {
+     "nom": "Ma’lumot turlari va formatlar",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Katakka son, matn, sana/vaqt, formula (= bilan boshlanadi) kiritiladi. Son o‘ngga, matn chapga tekislanadi (standart). Formatlar (Ctrl+1 — «Формат ячеек»): Общий, Числовой (o‘nli xonalar), Денежный, Финансовый, Дата, Время, Процентный (0,25 → 25%), Дробный, Экспоненциальный, Текстовый. ##### — ustun tor, son sig‘madi. Sana — ichida son (1.1.1900 dan kunlar). CSV — vergul/nuqta-vergul bilan ajratilgan matn fayl."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Katakda ##### ko‘rinsa bu nimani bildiradi?",
+        "options": [
+         "ustun kengligi yetmaydi",
+         "formula xato",
+         "katak bo‘sh",
+         "matn juda uzun"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: son sig‘madi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Son — o‘ngga, matn — chapga.",
+        "Ctrl+1 — Формат ячеек.",
+        "Foiz formati qiymatni 100 ga ko‘paytirib ko‘rsatadi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "0,25 qiymatli katakka «Процентный» format berildi. Katakda necha foiz ko‘rinadi (faqat sonni yozing)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "25"
+       },
+       "qadamlar": [
+        "Foiz formati: × 100.",
+        "25%."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Формат ячеек» oynasi tugmalari?",
+       "data": {
+        "options": [
+         "Ctrl+1",
+         "Ctrl+F",
+         "Ctrl+P",
+         "F4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Format Cells.",
+        "Javob: Ctrl+1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Formula nima bilan boshlanadi?",
+       "data": {
+        "options": [
+         "= belgisi bilan",
+         "# belgisi bilan",
+         "! belgisi bilan",
+         "@ belgisi bilan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Formula — =.",
+        "Javob: = belgisi bilan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kiritilgan son katakda standart holda qanday tekislanadi?",
+       "data": {
+        "options": [
+         "o‘ngga",
+         "chapga",
+         "markazga",
+         "kenglik bo‘yicha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Raqamlar — o‘ngga.",
+        "Javob: o‘ngga."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Pul (so‘m) ko‘rinishidagi format?",
+       "data": {
+        "options": [
+         "«Денежный» (pul)",
+         "«Процентный»",
+         "«Дата»",
+         "«Текстовый»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Currency.",
+        "Javob: «Денежный» (pul)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Excel sanani ichida qanday saqlaydi?",
+       "data": {
+        "options": [
+         "son sifatida (kunlar tartib raqami)",
+         "matn sifatida",
+         "rasm sifatida",
+         "formula sifatida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Serial date.",
+        "Javob: son sifatida (kunlar tartib raqami)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Son matn sifatida saqlanishi uchun qaysi format?",
+       "data": {
+        "options": [
+         "«Текстовый»",
+         "«Общий»",
+         "«Числовой»",
+         "«Экспоненциальный»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Text format.",
+        "Javob: «Текстовый»."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "1 234 567 «Экспоненциальный» formatda qanday ko‘rinadi?",
+       "data": {
+        "options": [
+         "1,23E+06",
+         "1234567",
+         "1,23%",
+         "12,3E+05"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Scientific.",
+        "Javob: 1,23E+06."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kasrdagi o‘nli xonalar sonini oshirish tugmasi qayerda?",
+       "data": {
+        "options": [
+         "Главная → Число → «Увеличить разрядность»",
+         "Вставка → Таблица",
+         "Вид → Масштаб",
+         "Данные → Сортировка"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Increase decimal.",
+        "Javob: Главная → Число → «Увеличить разрядность»."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "CSV fayl nima?",
+       "data": {
+        "options": [
+         "qiymatlari vergul (yoki nuqta-vergul) bilan ajratilgan matn fayl",
+         "rasm fayli",
+         "Excel makrosi",
+         "arxiv"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Comma-separated values.",
+        "Javob: qiymatlari vergul (yoki nuqta-vergul) bilan ajratilgan matn fayl."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kiritilgan matn katakda standart holda qanday tekislanadi?",
+       "data": {
+        "options": [
+         "chapga",
+         "o‘ngga",
+         "markazga",
+         "yuqoriga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Matn — chapga.",
+        "Javob: chapga."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Katakdagi 0,35 qiymati 35% ko‘rinishida chiqishi uchun qaysi format tanlanadi?",
+    "data": {
+     "options": [
+      "«Процентный»",
+      "«Денежный»",
+      "«Дробный»",
+      "«Текстовый»"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Foiz formati ×100 qilib % qo‘shadi.",
+     "Javob: «Процентный»."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.03",
+   "turlar": [
+    {
+     "nom": "Formulalar va amallar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "= ifoda",
+        "body": "Formula «=» bilan boshlanadi: =A1+B1*2. Amallar: + − * / ^ (daraja), % (foiz), & (matnlarni ulash); taqqoslash = <> < > <= >= natijasi ИСТИНА/ЛОЖЬ. Ustuvorlik: qavs → ^ → * / → + − → & → taqqoslash. Katakda natija, formulalar qatorida formula ko‘rinadi. Xatolar: #ДЕЛ/0! — nolga bo‘lish, #ИМЯ? — noma’lum nom, #ЗНАЧ! — noto‘g‘ri tur, #ССЫЛКА! — yo‘q katak."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "A1 = 4, B1 = 5. =A1+B1*2 = ?",
+        "options": [
+         "14",
+         "18",
+         "13",
+         "10"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 5 · 2 = 10, 4 + 10 = 14.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Hisoblash",
+       "qadamlar": [
+        "Kataklar qiymatini qo‘ying.",
+        "Ustuvorlik bo‘yicha hisoblang.",
+        "Taqqoslash natijasi — ИСТИНА/ЛОЖЬ."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 16, B1 = 8, C1 = 3, D1 = 4. =(A1+B1)/C1-D1 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 4, B1 = 5. =A1+B1*2^2 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 24."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 4, B1 = 6, C1 = 3. =(A1+B1)*C1/2 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 15."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 4, B1 = 5, C1 = 6. =A1*B1>C1*10 formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "ЛОЖЬ",
+         "ИСТИНА",
+         "20",
+         "60"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: ЛОЖЬ."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 7, B1 = 5. =A1^2-B1^2 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 24."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 50, B1 = 4, C1 = 50. =A1/B1+C1% formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 12, B1 = 34. =A1&B1 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "1234"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 1234."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "=A1/0 formulasi qanday xato beradi?",
+       "data": {
+        "options": [
+         "#ДЕЛ/0!",
+         "#ИМЯ?",
+         "#ЗНАЧ!",
+         "#ССЫЛКА!"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nolga bo‘lish.",
+        "Javob: #ДЕЛ/0!."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Tomoni A1 va balandligi B1 bo‘lgan parallelogramm yuzini hisoblovchi formula?",
+       "data": {
+        "options": [
+         "=A1*B1",
+         "=A1+B1",
+         "=(A1+B1)*2",
+         "=A1*B1/2"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "S = a · h.",
+        "Javob: =A1*B1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Noto‘g‘ri yozilgan funksiya nomi qanday xato beradi?",
+       "data": {
+        "options": [
+         "#ИМЯ?",
+         "#ДЕЛ/0!",
+         "#Н/Д",
+         "#ЧИСЛО!"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Name error.",
+        "Javob: #ИМЯ?."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 9, B1 = 3, C1 = 8. =(A1-B1)*(A1+B1)/C1 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 9."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "MS Excel. A1 katakda A (tomon), B1 katakda B (balandlik) natural sonlar. Parallelogramm yuzini to‘g‘ri hisoblaydigan formula?",
+    "data": {
+     "options": [
+      "=A1*B1",
+      "=A1+B1",
+      "=(A1+B1)*2",
+      "=A1*B1/2"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "S = a · h.",
+     "Javob: =A1*B1."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.04",
+   "turlar": [
+    {
+     "nom": "Nisbiy, mutlaq va aralash havolalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "$ — qotirish",
+        "body": "Havola turlari: nisbiy A1 (ko‘chirilganda ustun ham, qator ham siljiydi), mutlaq $A$1 (o‘zgarmaydi), aralash $A1 (ustun qotgan, qator siljiydi) va A$1 (qator qotgan). F4 — havola turini almashtirish. Ko‘chirishda: formula necha ustun o‘ngga/chapga va necha qator pastga/yuqoriga ko‘chsa, nisbiy qismlar shuncha siljiydi. Masalan, E14 dagi =B$6 → H28: ustun +3 (B → E), qator qotgan: =E$6."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "C3 dagi formula D5 ga ko‘chsa (+1 ustun, +2 qator)",
+        "head": [
+         "C3 da",
+         "D5 da"
+        ],
+        "rows": [
+         [
+          "=A1",
+          "=B3"
+         ],
+         [
+          "=$A$1",
+          "=$A$1"
+         ],
+         [
+          "=$A1",
+          "=$A3"
+         ],
+         [
+          "=A$1",
+          "=B$1"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Mutlaq havola qaysi?",
+        "options": [
+         "$B$2",
+         "B2",
+         "$B2",
+         "B$2"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: ikkala qism qotgan.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Siljitish",
+       "qadamlar": [
+        "Ko‘chish masofasini toping: Δustun, Δqator.",
+        "$ siz qismlarga Δ ni qo‘shing.",
+        "$ li qismlarni o‘zgartirmang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. C3 katakdagi «=A1*$B$1» formulasi C6 katakka nusxalandi. C6 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=A4*$B$1",
+         "=A1*$B$1",
+         "=A4*B4",
+         "=A4*B1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =A4*$B$1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. C2 katakdagi «=$A2+B$1» formulasi E5 katakka nusxalandi. E5 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=$A5+D$1",
+         "=$A2+B$1",
+         "=C5+D4",
+         "=A5+D1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =$A5+D$1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. A6 katakdagi «=SUM(A1:A5)» formulasi C6 katakka nusxalandi. C6 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=SUM(C1:C5)",
+         "=SUM(A1:A5)",
+         "=SUM(D1:D5)",
+         "=SUM(E1:E5)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =SUM(C1:C5)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "MS Excel. B2 katakdagi «=A$1*$A2» formulasi D4 katakka nusxalandi. D4 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=C$1*$A4",
+         "=A$1*$A2",
+         "=C3*C4",
+         "=C1*A4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =C$1*$A4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. C3 katakdagi «=B3*B1» formulasi C6 katakka nusxalandi. C6 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=B6*B4",
+         "=B3*B1",
+         "=C6*C4",
+         "=D6*D4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =B6*B4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. E2 katakdagi «=$C$2-D2» formulasi E7 katakka nusxalandi. E7 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=$C$2-D7",
+         "=$C$2-D2",
+         "=C7-D7",
+         "=C2-D7"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =$C$2-D7."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Havola turini almashtirish (A1 → $A$1 → A$1 → $A1) tugmasi?",
+       "data": {
+        "options": [
+         "F4 tugmasi",
+         "F2 tugmasi",
+         "F9 tugmasi",
+         "Ctrl+$ tugmalari"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "F4.",
+        "Javob: F4 tugmasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Barcha ishchilar uchun bir xil soliq stavkasi B1 da. C3 ga =B3*B1 yozilib C6 gacha to‘ldirildi. Nima noto‘g‘ri?",
+       "data": {
+        "options": [
+         "B1 mutlaq bo‘lishi kerak: =B3*$B$1",
+         "hammasi to‘g‘ri",
+         "B3 mutlaq bo‘lishi kerak",
+         "formula C1 ga yozilishi kerak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "To‘ldirishda B1 → B2, B3 … siljib ketadi.",
+        "Javob: B1 mutlaq bo‘lishi kerak: =B3*$B$1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. B1 katakdagi «=A1+$A$1» formulasi B4 katakka nusxalandi. B4 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=A4+$A$1",
+         "=A1+$A$1",
+         "=A4+A4",
+         "=A4+A1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =A4+$A$1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "MS Excel. D1 katakdagi «=SUM($A1:C1)» formulasi D3 katakka nusxalandi. D3 dagi formula qanday bo‘ladi?",
+       "data": {
+        "options": [
+         "=SUM($A3:C3)",
+         "=SUM($A1:C1)",
+         "=SUM(A3:C3)",
+         "=SUM($A3:D3)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+        "Javob: =SUM($A3:C3)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "MS Excel. E14 katakdagi «=B$6» formulasi H28 katakka nusxalandi. H28 dagi formula qanday bo‘ladi?",
+    "data": {
+     "options": [
+      "=E$6",
+      "=B$6",
+      "=E20",
+      "=E6"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Nisbiy havola ko‘chish masofasiga siljiydi, $ oldidagi qism (ustun yoki qator) qotib qoladi.",
+     "Javob: =E$6."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.05",
+   "turlar": [
+    {
+     "nom": "Formulani ko‘chirish va qiymat",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ko‘chir, keyin hisobla",
+        "body": "Savol «ko‘chirilgan formula qiymati nechaga teng» bo‘lsa: 1) ko‘chish masofasini toping; 2) nisbiy havolalarni siljiting ($ li qism — joyida); 3) yangi formulani jadval qiymatlari bilan hisoblang (bo‘sh katak — 0). Matnli katak arifmetikada xato beradi, SUM da esa e’tiborga olinmaydi. Testda tez yo‘l: avval yangi formulani to‘liq yozib oling — xatoning asosiy manbai siljitishda."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "A1 = 2, A2 = 5, B1 = =A1*3. B1 ni B2 ga nusxalasa B2 = ?",
+        "options": [
+         "15",
+         "6",
+         "10",
+         "7"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: =A2*3 = 15.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ikki qadam",
+       "qadamlar": [
+        "Yangi formulani yozing (siljitish).",
+        "Qiymatlarni qo‘yib hisoblang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 6, B1 = 0, C1 = 12, A2 = -2, B2 = 7, C2 = 5, A3 = 4, B3 = -9, C3 = 8. D5 katakdagi =$B$1+$A2*B2 formulasi C6 katakka nusxalandi. C6 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "16"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun -1, qator +1; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =$B$1+$A3*A3.",
+        "Qiymat: 16."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 1, A2 = 2, A3 = 3, A4 = 4, A5 = 5. B1 katakdagi =$A$1+A2 formulasi B4 katakka nusxalandi. B4 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +0, qator +3; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =$A$1+A5.",
+        "Qiymat: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 4, A2 = 7, A3 = 9. B1 katakdagi =A1*2 formulasi B3 katakka nusxalandi. B3 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "18"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +0, qator +2; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =A3*2.",
+        "Qiymat: 18."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 3, B1 = 10, B2 = 5, C1 = 2, C2 = 8. C2 katakdagi =A1+B$1 formulasi D3 katakka nusxalandi. D3 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +1, qator +1; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =B2+C$1.",
+        "Qiymat: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 2, B1 = 3, A2 = 4, B2 = 6. C1 katakdagi =$A1*B1 formulasi C2 katakka nusxalandi. C2 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +0, qator +1; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =$A2*B2.",
+        "Qiymat: 24."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 1, A2 = 2, A3 = 3, B1 = 10, B2 = 20, B3 = 30. B4 katakdagi =SUM(A1:A3) formulasi C4 katakka nusxalandi. C4 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "60"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +1, qator +0; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =SUM(B1:B3).",
+        "Qiymat: 60."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 5, B1 = 6, B2 = 7, B3 = 8, B4 = 9, C1 = 1. C3 katakdagi =A$1+$B2 formulasi D5 katakka nusxalandi. D5 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +1, qator +2; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =B$1+$B4.",
+        "Qiymat: 15."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 4, B1 = 9, A2 = 3, B2 = 11, A3 = 6, B3 = 2. C1 katakdagi =MAX(A1:B2)-A1 formulasi C2 katakka nusxalandi. C2 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +0, qator +1; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =MAX(A2:B3)-A2.",
+        "Qiymat: 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 3, B1 = 2, B2 = 5, B3 = 7. C1 katakdagi =$A$1*B1 formulasi C3 katakka nusxalandi. C3 dagi qiymat nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "21"
+       },
+       "qadamlar": [
+        "Ko‘chirish: ustun +0, qator +2; $ belgili qism o‘zgarmaydi.",
+        "Yangi formula: =$A$1*B3.",
+        "Qiymat: 21."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Bo‘sh katakka havola arifmetik formulada qanday qiymat sifatida olinadi?",
+       "data": {
+        "options": [
+         "nol (0) sifatida",
+         "#ЗНАЧ! xatosi sifatida",
+         "bir (1) sifatida",
+         "matn sifatida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bo‘sh — 0.",
+        "Javob: nol (0) sifatida."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-aprel",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "MS Excel. A1 = 6, B1 = 0, C1 = 12, A2 = -2, B2 = 7, C2 = 5. E5 katakdagi =SUM($A$1:$B$1)+$A$2*C2 formulasi D4 katakka nusxalandi. D4 dagi qiymat nechaga teng?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "6"
+    },
+    "qadamlar": [
+     "Ko‘chirish: ustun -1, qator -1; $ belgili qism o‘zgarmaydi.",
+     "Yangi formula: =SUM($A$1:$B$1)+$A$2*B1.",
+     "Qiymat: 6."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.13",
+   "turlar": [
+    {
+     "nom": "Avtoto‘ldirish va progressiya",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Qadamni toping",
+        "body": "Ikki katak (A1 = 5, B1 = 6) belgilanib marker bilan tortilsa — arifmetik progressiya: qadam = B1 − A1; n-katak = A1 + (n − 1) · qadam. Ustun tartib raqami: A — 1, Z — 26, AA — 27, BA — 53. Bitta son tortilsa — nusxalanadi (Ctrl bilan — progressiya). Formula tortilsa — nisbiy havolalar siljiydi (FAKTR(A1) → FAKTR(B1) …). «Прогрессия» oynasi: qadam va chegaraviy qiymat — chegaradan oshmaguncha yoziladi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "A1 = 2, B1 = 5 tortilsa E1 = ?",
+        "options": [
+         "14",
+         "11",
+         "17",
+         "20"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: qadam 3, E — 5-katak: 2 + 4 · 3 = 14.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Formula",
+       "qadamlar": [
+        "Qadam = 2-qiymat − 1-qiymat.",
+        "Katak tartib raqami n (ustun harfidan).",
+        "Qiymat = boshlang‘ich + (n − 1) · qadam."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A1 = 5, B1 = 6 belgilanib marker bilan BA1 gacha tortildi. BA1 dagi qiymat?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "57"
+       },
+       "qadamlar": [
+        "Qadam 1; BA — 53-ustun.",
+        "5 + 52 · 1 = 57."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A1 = 2, B1 = 3 belgilanib AA1 gacha tortildi. AA1 = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "28"
+       },
+       "qadamlar": [
+        "AA — 27-ustun.",
+        "2 + 26 = 28."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A1 = 4, B1 = 5 belgilanib BA1 gacha tortildi. BA1 = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "56"
+       },
+       "qadamlar": [
+        "BA — 53-ustun.",
+        "4 + 52 = 56."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "A1 = 1, A2 = ФАКТР(A1), B1 = 2, B2 = ФАКТР(B1). A1:B2 belgilanib F2 gacha tortildi. F2 = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "720"
+       },
+       "qadamlar": [
+        "1-qator: 1, 2, 3, … F1 = 6.",
+        "F2 = ФАКТР(F1) = 720."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "A1 = 1, A2 = ФАКТР(A1), B1 = 2, B2 = ФАКТР(B1). A1:B2 belgilanib J2 gacha tortildi. J2 = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3628800"
+       },
+       "qadamlar": [
+        "J1 = 10.",
+        "J2 = 10! = 3 628 800."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A1 = 1 dan boshlab qadam 3 bilan pastga to‘ldirildi (A1, A2, …). 70 soni qaysi qatorda?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "n-qator: 1 + (n − 1) · 3 = 70.",
+        "n = 24."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A1 = 1, qadam 2. 61 soni nechanchi qatorda?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "31"
+       },
+       "qadamlar": [
+        "1 + (n − 1) · 2 = 61.",
+        "n = 31."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A1 = 1, «Прогрессия»: qadam 3, chegaraviy qiymat 100 (ustun bo‘yicha). Nechta katak to‘ldiriladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "34"
+       },
+       "qadamlar": [
+        "1, 4, …, 100.",
+        "34 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A1 = 10, B1 = 7 belgilanib F1 gacha tortildi. F1 = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "-5"
+       },
+       "qadamlar": [
+        "Qadam −3; F — 6-katak.",
+        "10 − 15 = −5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Z ustuni nechanchi ustun?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "26"
+       },
+       "qadamlar": [
+        "A — 1, …, Z — 26."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A1 = 3 (bitta katak) Ctrl bosilmasdan E1 gacha tortildi. E1 = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Bitta son — nusxalanadi."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "A1 = 1 kiritilib, A ustuni bo‘ylab qadam 3 bilan arifmetik progressiya to‘ldirildi. 100 soni qaysi katakda (masalan, A10)?",
+    "data": {
+     "hint": "Katak manzilini kiriting"
+    },
+    "answer": {
+     "value": "A34"
+    },
+    "qadamlar": [
+     "n-katak: 1 + (n − 1) · 3 = 100.",
+     "n = 34 — A34."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.06",
+   "turlar": [
+    {
+     "nom": "Statistik funksiyalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "СУММ, СРЗНАЧ, МАКС, МИН, СЧЁТ",
+        "body": "СУММ (SUM) — yig‘indi, СРЗНАЧ (AVERAGE) — o‘rta arifmetik, МАКС (MAX), МИН (MIN), СЧЁТ (COUNT) — sonli kataklar soni, СЧЁТЗ — bo‘sh bo‘lmaganlar. Argumentlar nuqta-vergul bilan: =МАКС(19;20;23), diapazon — A1:B5. Matnli va bo‘sh kataklar СУММ, СРЗНАЧ, СЧЁТ da hisobga olinmaydi. Testda: СРЗНАЧ ning maxraji — faqat sonli kataklar soni."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "=МАКС(19;20;23) = ?",
+        "options": [
+         "23",
+         "19",
+         "62",
+         "20"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: eng kattasi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Funksiya",
+       "qadamlar": [
+        "Argumentlardagi sonlarni yozing.",
+        "Funksiyani qo‘llang.",
+        "Matn va bo‘sh kataklarni tashlang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 10, A2 = 20, A3 = 30, A4 = 40. =СРЗНАЧ(A1:A4) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "25"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 25."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 3, B1 = 4, A2 = 5, B2 = 6. =СУММ(A1:B2) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "18"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 18."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 7, B1 = -2, C1 = 5. =МИН(A1:C1)+МАКС(A1:C1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 3, A2 = olma, A3 = 5, A4 = , A5 = 8. =СЧЁТ(A1:A5) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 6, A2 = matn, A3 = 9, A4 = 3. =СРЗНАЧ(A1:A4) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 4, A2 = 8, A3 = 12. =СУММ(A1:A3)/СЧЁТ(A1:A3) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 15, B1 = 3, A2 = 9, B2 = 21. =МАКС(A1:B2)-МИН(A1:B2) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "18"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 18."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 1, A2 = 2, A3 = 3. =СУММ(A1:A3;10) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "16"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 16."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "СРЗНАЧ funksiyasi nimani hisoblaydi?",
+       "data": {
+        "options": [
+         "belgilangan kataklardagi sonlarning o‘rta arifmetigini",
+         "yig‘indini",
+         "eng kattasini",
+         "kataklar sonini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "AVERAGE.",
+        "Javob: belgilangan kataklardagi sonlarning o‘rta arifmetigini."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 5, B1 = 7, C1 = 9. =СРЗНАЧ(A1:C1)*СЧЁТ(A1:C1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "21"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 21."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "MS Excel dasturida =МАКС(19;20;23) natijasi?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "23"
+    },
+    "qadamlar": [
+     "Eng katta qiymat — 23."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.07",
+   "turlar": [
+    {
+     "nom": "Mantiqiy funksiyalar: ЕСЛИ, И, ИЛИ",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "ЕСЛИ(shart; rost bo‘lsa; yolg‘on bo‘lsa)",
+        "body": "=ЕСЛИ(shart; A; B) — shart rost bo‘lsa A, aks holda B. И (AND) — hamma shart rost; ИЛИ (OR) — kamida bittasi; НЕ (NOT). Ichma-ich: =ЕСЛИ(B2<=150000; B2−10%*B2; ЕСЛИ(B2<=200000; B2−20%*B2; B2−30%*B2)) — birinchi rost shartdagi qiymat. Matnli natija qo‘shtirnoqda. Mantiqiy funksiya natijasi — ИСТИНА/ЛОЖЬ."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "=ЕСЛИ(5>3; \"ha\"; \"yo‘q\") = ?",
+        "options": [
+         "ha",
+         "yo‘q",
+         "ИСТИНА",
+         "5"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: shart rost.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ichkaridan",
+       "qadamlar": [
+        "Ichki shartlarni (И/ИЛИ) hisoblang.",
+        "ЕСЛИ tarmog‘ini tanlang.",
+        "Ichma-ich ЕСЛИ da birinchi rost shartda to‘xtang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 180000. =ЕСЛИ(B2<=150000;B2-10%*B2;ЕСЛИ(B2<=200000;B2-20%*B2;B2-30%*B2)) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "144000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 144000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 250000 (xarid summasi). C2 dagi chegirmali narx formulasi: =ЕСЛИ(B2<=150000;B2-10%*B2;ЕСЛИ(B2<=200000;B2-20%*B2;B2-30%*B2)). C2 = ?",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "175000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 175000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 4, B1 = -3. =ЕСЛИ(И(A1>0;B1>0);A1*B1;A1+B1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 4, B1 = 12. =ЕСЛИ(ИЛИ(A1>10;B1>10);1;0) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 3, B1 = 2. =ИЛИ(A1>5;B1<0) formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "ЛОЖЬ",
+         "ИСТИНА",
+         "0",
+         "#ЗНАЧ!"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: ЛОЖЬ."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 7. =И(A1>=0;A1<=10) formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "ИСТИНА",
+         "ЛОЖЬ",
+         "7",
+         "1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: ИСТИНА."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 17. =ЕСЛИ(ОСТАТ(A1;2)=0;\"juft son\";\"toq son\") formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "toq son",
+         "juft son",
+         "1",
+         "ИСТИНА"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: toq son."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 11, B1 = 9, C1 = 4, D1 = -5. =ЕСЛИ(ИЛИ(КОРЕНЬ(B1)=ОСТАТ(A1;C1);ЗНАК(D1)+1<0);\"Java\";\"Python\") formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "Java",
+         "Python",
+         "ИСТИНА",
+         "3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: Java."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "A1 (x) nuqta [B1; C1] kesmaga tegishli bo‘lsa «YES», aks holda «NO» chiqaruvchi formula?",
+       "data": {
+        "options": [
+         "=ЕСЛИ(И(A1>=B1;A1<=C1);\"YES\";\"NO\")",
+         "=ЕСЛИ(ИЛИ(A1>=B1;A1<=C1);\"YES\";\"NO\")",
+         "=ЕСЛИ(A1>=B1;\"YES\";\"NO\")",
+         "=И(A1>B1;\"YES\")"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ikkala shart ham kerak — И.",
+        "Javob: =ЕСЛИ(И(A1>=B1;A1<=C1);\"YES\";\"NO\")."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 6, B1 = 15. =ЕСЛИ(A1>B1;A1-B1;B1-A1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 9."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = -4. =ЕСЛИ(НЕ(A1>0);\"manfiy\";\"musbat\") formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "manfiy",
+         "musbat",
+         "ЛОЖЬ",
+         "-4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: manfiy."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "MS Excel. «Korzinka» chegirmasi: C2 = =ЕСЛИ(B2<=150000;B2-10%*B2;ЕСЛИ(B2<=200000;B2-20%*B2;B2-30%*B2)). Xarid B2 = 190000. C2 = ?",
+    "data": {
+     "hint": "Natijani kiriting"
+    },
+    "answer": {
+     "value": "152000"
+    },
+    "qadamlar": [
+     "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+     "Natija: 152000."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.08",
+   "turlar": [
+    {
+     "nom": "Shartli hisoblash: СЧЁТЕСЛИ, СУММЕСЛИ",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Shart bo‘yicha sanash va qo‘shish",
+        "body": "=СЧЁТЕСЛИ(diapazon; \"shart\") — shartga mos kataklar soni (\">5\", \"<=0\", \"<>3\", aniq qiymat). =СУММЕСЛИ(diapazon; \"shart\") — mos kataklar yig‘indisi (uchinchi argument bilan boshqa ustundan). Shart qo‘shtirnoqda yoziladi. Testda tez yo‘l: diapazondagi sonlarni yozib, shartga mosini belgilang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "A1:A5 = 3, 8, 1, 9, 5. =СЧЁТЕСЛИ(A1:A5;\">4\") = ?",
+        "options": [
+         "3",
+         "2",
+         "4",
+         "22"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 8, 9, 5.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Belgilash",
+       "qadamlar": [
+        "Diapazon qiymatlarini yozing.",
+        "Shartga moslarini belgilang.",
+        "Sanang yoki qo‘shing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 3, A2 = 8, A3 = 1, A4 = 9, A5 = 5. =СЧЁТЕСЛИ(A1:A5;\">4\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 3, A2 = 8, A3 = 1, A4 = 9, A5 = 5. =СУММЕСЛИ(A1:A5;\">4\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "22"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 22."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = -4, A2 = -1, B1 = 8, B2 = 5. =СЧЁТЕСЛИ(A1:B2;\"<7\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = -2, A2 = 2, A3 = 1, A4 = 3, A5 = -4, A6 = 6. =СУММЕСЛИ(A1:A6;\"<0\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "-6"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: -6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 2, A2 = 5, A3 = 2, A4 = 7, A5 = 2, A6 = 1. =СЧЁТЕСЛИ(A1:A6;\"<>2\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 10, A2 = 9, A3 = 15, A4 = 10. =СЧЁТЕСЛИ(A1:A4;\">=10\")*10 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 30."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 1, A2 = 3, A3 = 5, A4 = 2, A5 = 4. =СУММЕСЛИ(A1:A5;\">=3\")-СЧЁТЕСЛИ(A1:A5;\">=3\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 0, B1 = 3, C1 = 0, A2 = 5, B2 = 0, C2 = 1. =СЧЁТЕСЛИ(A1:C2;\"=0\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faqat 5 dan katta sonlar yig‘indisi uchun qaysi formula?",
+       "data": {
+        "options": [
+         "=СУММЕСЛИ(A1:A10;\">5\")",
+         "=СЧЁТЕСЛИ(A1:A10;\">5\")",
+         "=СУММ(A1:A10>5)",
+         "=ЕСЛИ(A1:A10>5)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "SUMIF.",
+        "Javob: =СУММЕСЛИ(A1:A10;\">5\")."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ro‘yxatda «a’lo» so‘zi necha marta uchrashini sanash?",
+       "data": {
+        "options": [
+         "=СЧЁТЕСЛИ(B1:B30;\"a’lo\")",
+         "=СЧЁТ(B1:B30)",
+         "=СУММ(B1:B30;\"a’lo\")",
+         "=ДЛСТР(B1:B30)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Matn sharti.",
+        "Javob: =СЧЁТЕСЛИ(B1:B30;\"a’lo\")."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 5, A2 = 6, A3 = 5, A4 = 4. =СУММЕСЛИ(A1:A4;\"<>5\") formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 10."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "MS Excel. A1 = -2, A2 = 2, A3 = 1, A4 = 3, A5 = -4, A6 = 6. =СЧЁТЕСЛИ(A1:A6;\">0\") formulasi natijasini aniqlang.",
+    "data": {
+     "hint": "Natijani kiriting"
+    },
+    "answer": {
+     "value": "4"
+    },
+    "qadamlar": [
+     "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+     "Natija: 4."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.09",
+   "turlar": [
+    {
+     "nom": "Matematik funksiyalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "КОРЕНЬ, ABS, ЦЕЛОЕ, ОСТАТ, СТЕПЕНЬ, ЗНАК, ОКРУГЛ",
+        "body": "КОРЕНЬ(x) — kvadrat ildiz; ABS(x) — modul; ЦЕЛОЕ(x) — pastga butun (ЦЕЛОЕ(−6,985) = −7); ОСТАТ(a; b) — qoldiq (ishorasi b niki: ОСТАТ(−7; 3) = 2); СТЕПЕНЬ(a; n) — daraja; ЗНАК(x) — 1, 0 yoki −1; ОКРУГЛ(x; n) — n xonagacha yaxlitlash; ФАКТР — faktorial; НОД/НОК — EKUB/EKUK; ПРОИЗВЕД — ko‘paytma; LN, LOG10, SIN, COS (radianda). Testda: ЦЕЛОЕ manfiy sonda kattaroq modulga ketadi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "=ЦЕЛОЕ(-6,985) = ?",
+        "options": [
+         "-7",
+         "-6",
+         "7",
+         "6"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: pastga (−∞ ga) yaxlitlash.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Funksiyalar",
+       "qadamlar": [
+        "Ichki funksiyalardan boshlang.",
+        "ЦЕЛОЕ — pastga, ОКРУГЛ — eng yaqiniga.",
+        "ОСТАТ — bo‘luvchi ishorasida."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. =ЦЕЛОЕ(-6,985)+МАКС(15;25;3) formulasi natijasi?",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "18"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 18."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = -2, B1 = -1, B2 = 9, B3 = -4. =КОРЕНЬ(B2)+СУММ(B2:B3)-ABS(B1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A2 = 25, B2 = 10, C2 = 45. =НОК(КОРЕНЬ(A2);ПРОИЗВЕД(B2;2);ЗНАК(C2)) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "20"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 20."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = -7, A2 = -1, B1 = 7, B2 = 5. =СТЕПЕНЬ(2*A2;B2-2) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "-8"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: -8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "MS Excel. =ОСТАТ(-7;3) natijasi?",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 3.46. =ОКРУГЛ(A1;1)*10 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "35"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 35."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = -12, B1 = -5. =ЗНАК(A1)*ABS(B1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "-5"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: -5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 6. =ФАКТР(A1)/ФАКТР(A1-2) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 30."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = 12, B1 = 18. =НОД(A1;B1)+НОК(A1;B1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "42"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 42."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 47, B1 = 5. =ЦЕЛОЕ(A1/B1)+ОСТАТ(A1;B1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 11."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi ifodalardan qaysilari to‘g‘ri yozilgan: =COS(67), =LN(50)/LN(10), =SIN(COS(1))?",
+       "data": {
+        "options": [
+         "hammasi to‘g‘ri",
+         "faqat =COS(67)",
+         "faqat =LN(50)/LN(10)",
+         "hech biri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Uchala formula ham sintaksis jihatdan to‘g‘ri.",
+        "Javob: hammasi to‘g‘ri."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "MS Excel. A1 = −2, B1 = −1, B2 = 9, B3 = −4. D1 dagi =КОРЕНЬ(B2)+СУММ(B2:B3)-ABS(B1) formulasi natijasi?",
+    "data": {
+     "hint": "Natijani kiriting"
+    },
+    "answer": {
+     "value": "7"
+    },
+    "qadamlar": [
+     "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+     "Natija: 7."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.14",
+   "turlar": [
+    {
+     "nom": "Matn funksiyalari",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "ДЛСТР, ЛЕВСИМВ, ПРАВСИМВ, ПСТР, СЦЕПИТЬ",
+        "body": "ДЛСТР(matn) — belgilar soni (probel ham); ЛЕВСИМВ(matn; n) — chapdan n belgi; ПРАВСИМВ(matn; n) — o‘ngdan n belgi; ПСТР(matn; i; n) — i-o‘rindan n belgi; СЦЕПИТЬ(…) yoki & — ulash; ПРОПИСН — katta harflar; СТРОЧН — kichik; ЗНАЧЕН — matnni songa; НАЙТИ(nima; qayerda) — o‘rni. Testda tez yo‘l: matn harflari ostiga 1 dan raqam yozing."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "=ПСТР(\"informatika\";3;4) = ?",
+        "options": [
+         "form",
+         "info",
+         "nfor",
+         "orma"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 3-harfdan 4 ta: f-o-r-m.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Raqamlash",
+       "qadamlar": [
+        "Harflarni 1 dan raqamlang.",
+        "Funksiya bo‘yicha belgilarni oling.",
+        "Ulashni oxirida bajaring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = Avtomexanik. =ДЛСТР(A1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 11."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = Avtomexanik. =ПСТР(A1;2;4) formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "vtom",
+         "Avto",
+         "tome",
+         "vtomex"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: vtom."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = informatika. =ЛЕВСИМВ(A1;3)&ПРАВСИМВ(A1;2) formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "infka",
+         "infoka",
+         "inf ka",
+         "informa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: infka."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. =ДЛСТР(\"Axborot \")+ДЛСТР(ЛЕВСИМВ(\"Algoritm\";5)) natijasi?",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 13."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = raqamli. =ПРОПИСН(ЛЕВСИМВ(A1;4)) formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "RAQA",
+         "raqa",
+         "RAQAMLI",
+         "Raqa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: RAQA."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = Ali, B1 = Valiyev. =ДЛСТР(СЦЕПИТЬ(A1;B1)) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = attestatsiya. =ПСТР(A1;ДЛСТР(A1)-2;3) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "iya"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: iya."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ДЛСТР funksiyasining vazifasi?",
+       "data": {
+        "options": [
+         "matndagi belgilar sonini sanaydi",
+         "matnni katta harflarga o‘tkazadi",
+         "matndan bo‘lak ajratadi",
+         "matnlarni ulaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "LEN.",
+        "Javob: matndagi belgilar sonini sanaydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Matn ko‘rinishidagi sonni songa o‘tkazuvchi funksiya?",
+       "data": {
+        "options": [
+         "ЗНАЧЕН (VALUE)",
+         "ТЕКСТ (TEXT)",
+         "ДЛСТР (LEN)",
+         "СЦЕПИТЬ (CONCATENATE)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "VALUE.",
+        "Javob: ЗНАЧЕН (VALUE)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. A1 = Toshkent. =ПРАВСИМВ(A1;3)&ЛЕВСИМВ(A1;1) formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "entT",
+         "Tosent",
+         "kentT",
+         "TentT"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: entT."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Exceldagi =СЦЕПИТЬ(ПСТР(\"olimpiada\";5;3);\"n\";ПРАВСИМВ(\"kino\";3)) formulasi qiymatini toping.",
+    "data": {
+     "options": [
+      "pianino",
+      "piakino",
+      "limpnino",
+      "pianin"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+     "Natija: pianino."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.10",
+   "turlar": [
+    {
+     "nom": "Formula qiymatini hisoblash (aralash)",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Bog‘liq kataklar",
+        "body": "Murakkab savollarda katak boshqa katakdagi formulaga bog‘liq: avval bog‘liq kataklarni hisoblang (D2 = E1*2, E1 = D1+5 …), keyin so‘ralganini. «Qaysi formula 9 beradi» savolida har variantni hisoblang. Rus nomlari: ЕСЛИ (IF), СУММ (SUM), МАКС, МИН, КОРЕНЬ (SQRT), ОСТАТ (MOD), ЦЕЛОЕ (INT), СТЕПЕНЬ (POWER), СЧЁТЕСЛИ (COUNTIF), НОК (LCM). Testda tez yo‘l: avval eng oson variantlarni hisoblab chiqarib tashlang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "D1 = 10, E1 = =D1+5, D2 = =E1*2. D2 = ?",
+        "options": [
+         "30",
+         "15",
+         "20",
+         "25"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: E1 = 15, D2 = 30.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Bog‘liqlik zanjiri",
+       "qadamlar": [
+        "So‘ralgan katak qaysi kataklarga bog‘liqligini yozing.",
+        "Ularni pastdan yuqoriga hisoblang.",
+        "Natijani tekshiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. D1 = 10, E1 = =D1+5, D2 = =E1*2, F1 = =КОРЕНЬ(D2-14). F1 qiymati?",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "A1 = −4, A2 = −1, B1 = 8, B2 = 5. Natijasi 9 bo‘ladigan formula?",
+       "data": {
+        "options": [
+         "=МАКС(ABS(A1)+B2;A2+B1)",
+         "=СТЕПЕНЬ(B2;A1+1)",
+         "=МИН(-A1-B2;A2-B1)",
+         "=СЧЁТЕСЛИ(A1:B2;\"<7\")"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "МАКС(4 + 5; −1 + 8) = МАКС(9; 7) = 9; qolganlari 0,008; −9; 3.",
+        "Javob: =МАКС(ABS(A1)+B2;A2+B1)."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = -4, A2 = -1, B1 = 8, B2 = 5. =МИН(ABS(A1)+B2;ABS(A2)+B1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = -4, A2 = -1, B1 = 8, B2 = 5. =ABS(A1+B2)+A2+B1 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 75, B1 = 50, C1 = 25. =СУММ(A1:C1)/C1/2 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. C2 = Avtomexanik. =ПСТР(C2;2;4) formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "vtom",
+         "Avto",
+         "tome",
+         "mexa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: vtom."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 4, B1 = 5, C1 = 6. =ЕСЛИ(C1-A1>B1-A1;5;7) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 100, B1 = 500, C1 = 1000. =ЕСЛИ(C1-A1>B1-A1;5;7) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = -4, A2 = -1, B1 = 8, B2 = 5. =МАКС(A1+B1;ABS(A2)+B2) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 2, A2 = =A1*3, A3 = =A2-1, B1 = =A3/5. =СУММ(A1:A3)*B1 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. A1 = 3, B1 = 16. =ЕСЛИ(A1>B1;СТЕПЕНЬ(A1;2);КОРЕНЬ(B1)) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 4."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "A1 = −4, A2 = −1, B1 = 8, B2 = 5 bo‘lsin. Natijasi 9 ga teng bo‘ladigan formulani aniqlang.",
+    "data": {
+     "options": [
+      "=МАКС(ABS(A1)+B2;A2+B1)",
+      "=СТЕПЕНЬ(B2;A1+1)",
+      "=МИН(-A1-B2;A2-B1)",
+      "=СЧЁТЕСЛИ(A1:B2;\"<7\")"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "МАКС(9; 7) = 9; СТЕПЕНЬ(5; −3) = 0,008; МИН(−1; −9) = −9; СЧЁТЕСЛИ = 3.",
+     "Javob: =МАКС(ABS(A1)+B2;A2+B1)."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.11",
+   "turlar": [
+    {
+     "nom": "Saralash, filtr va shartli formatlash",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "«Данные» yorlig‘i: Сортировка (A→Я o‘sish, Я→A kamayish; bir necha daraja — avval bir ustun, keyin boshqasi), Фильтр (Ctrl+Shift+L — ustun sarlavhasida tugma; mos kelmagan qatorlar yashiriladi, o‘chirilmaydi), Расширенный фильтр (shartlar oralig‘i bilan). Shartli formatlash — «Главная → Условное форматирование»: shart bajarilgan kataklarga rang (gistogramma, rang shkalasi, belgilar). Diagrammalar — «Вставка»: gistogramma, grafik, doiraviy (bitta qator ma’lumot ulushlari)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Filtr qo‘llanganda mos kelmagan qatorlar nima bo‘ladi?",
+        "options": [
+         "yashiriladi (o‘chirilmaydi)",
+         "o‘chiriladi",
+         "boshqa varaqqa ko‘chadi",
+         "qizil bo‘ladi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: vaqtincha yashiriladi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Saralash/filtr — «Данные»; shartli formatlash — «Главная».",
+        "Filtr qatorlarni yashiradi.",
+        "Doiraviy diagramma — ulushlar."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Filtrni yoqish tugmalari?",
+       "data": {
+        "options": [
+         "Ctrl+Shift+L",
+         "Ctrl+F",
+         "Ctrl+L",
+         "Alt+F"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "AutoFilter.",
+        "Javob: Ctrl+Shift+L."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Familiyalarni alifbo bo‘yicha tartiblash?",
+       "data": {
+        "options": [
+         "Данные → Сортировка (А→Я)",
+         "Вставка → Таблица",
+         "Вид → Порядок",
+         "Формулы → Сортировка"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Sort A–Z.",
+        "Javob: Данные → Сортировка (А→Я)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "50 dan katta sonlarni qizil rangga bo‘yash?",
+       "data": {
+        "options": [
+         "Условное форматирование (shartli formatlash)",
+         "Фильтр",
+         "Сортировка",
+         "Проверка данных"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Conditional formatting.",
+        "Javob: Условное форматирование (shartli formatlash)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Har bir mintaqaning umumiy savdodagi ulushini ko‘rsatish uchun qaysi diagramma?",
+       "data": {
+        "options": [
+         "doiraviy diagramma",
+         "chiziqli grafik",
+         "nuqtali diagramma",
+         "gistogramma"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Pie — ulushlar.",
+        "Javob: doiraviy diagramma."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Vaqt bo‘yicha o‘zgarishni ko‘rsatish uchun qulay diagramma?",
+       "data": {
+        "options": [
+         "grafik (chiziqli)",
+         "doiraviy",
+         "halqasimon",
+         "piramida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Line chart.",
+        "Javob: grafik (chiziqli)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ikki darajali saralash nima?",
+       "data": {
+        "options": [
+         "avval bir ustun bo‘yicha, teng qiymatlarda ikkinchisi bo‘yicha",
+         "ikki marta bosish",
+         "faqat raqamlarni",
+         "ikki varaqni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Multi-level sort.",
+        "Javob: avval bir ustun bo‘yicha, teng qiymatlarda ikkinchisi bo‘yicha."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Kirish qiymatini cheklash (masalan, faqat 1–5) qayerda?",
+       "data": {
+        "options": [
+         "Данные → Проверка данных",
+         "Главная → Шрифт",
+         "Вид → Сетка",
+         "Вставка → Символ"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Data validation.",
+        "Javob: Данные → Проверка данных."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Diagramma qaysi yorliqdan qo‘yiladi?",
+       "data": {
+        "options": [
+         "Вставка",
+         "Данные",
+         "Формулы",
+         "Рецензирование"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Insert → Chart.",
+        "Javob: Вставка."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kamayish tartibida saralash?",
+       "data": {
+        "options": [
+         "Я→А (yoki «по убыванию»)",
+         "А→Я",
+         "Фильтр",
+         "Группировать"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Descending.",
+        "Javob: Я→А (yoki «по убыванию»)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Filtrda faqat «9-A» sinf o‘quvchilarini ko‘rsatish uchun nima qilinadi?",
+       "data": {
+        "options": [
+         "«Sinf» ustuni filtrida faqat «9-A» belgilanadi",
+         "qolgan qatorlar o‘chiriladi",
+         "saralash qilinadi",
+         "shartli formatlash qo‘yiladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Filtr — tanlash.",
+        "Javob: «Sinf» ustuni filtrida faqat «9-A» belgilanadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Rang shkalasi (цветовая шкала) qaysi vositaga tegishli?",
+       "data": {
+        "options": [
+         "shartli formatlash",
+         "filtr",
+         "saralash",
+         "diagramma"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Color scales.",
+        "Javob: shartli formatlash."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Jadvalda faqat «Toshkent» shahridagi xaridorlar qatorlarini vaqtincha ko‘rsatish uchun nima qilinadi?",
+    "data": {
+     "options": [
+      "Фильтр (filtr) qo‘llanadi",
+      "Сортировка qilinadi",
+      "boshqa qatorlar o‘chiriladi",
+      "shartli formatlash qo‘yiladi"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Filtr — yashiradi, o‘chirmaydi.",
+     "Javob: Фильтр (filtr) qo‘llanadi."
+    ]
+   }
+  },
+  {
+   "kod": "6.2.1.12",
+   "turlar": [
+    {
+     "nom": "Jadvalda sonlarni qayta ishlash",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Amaliy jadvallar",
+        "body": "Amaliy masalalar: chegirma, soliq, oylik, ball, o‘rtacha. Foiz: B2 * 13% yoki B2 * 0,13; chegirmadan keyingi narx B2 − B2 * 10% = B2 * 0,9. Bir nechta ustundan natija: =СРЗНАЧ(B2:D2), =ОКРУГЛ(…;0). Shartli narx — ichma-ich ЕСЛИ. Testda tez yo‘l: formulani so‘z bilan ayting («150 ming gacha 10% chegirma»), keyin hisoblang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Narx 200 000, chegirma 20%. To‘lanadigan summa?",
+        "options": [
+         "160000",
+         "180000",
+         "40000",
+         "196000"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 200 000 · 0,8.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Foiz",
+       "qadamlar": [
+        "Foiz → kasr (13% = 0,13).",
+        "Chegirma: summa · (1 − p).",
+        "Soliq: summa · p."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. B2 = 120000. =B2-10%*B2 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "108000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 108000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. B1 = 0.13, B3 = 5000000. =B3*$B$1 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "650000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 650000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 95, C2 = 88, D2 = 91. =ОКРУГЛ(СРЗНАЧ(B2:D2);0) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "91"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 91."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 95, C2 = 88, D2 = 85. =ЕСЛИ(СРЗНАЧ(B2:D2)>=90;\"a’lo\";\"yaxshi\") formulasi natijasini aniqlang.",
+       "data": {
+        "options": [
+         "yaxshi",
+         "a’lo",
+         "90",
+         "ИСТИНА"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: yaxshi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 30000, B3 = 45000, B4 = 25000, C1 = 0.15. =СУММ(B2:B4)*(1-C1) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "85000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 85000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. B2 = 12000, C2 = 3, B3 = 8500, C3 = 2. =B2*C2+B3*C3 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "53000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 53000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "MS Excel. B2 = 1200000. =ЕСЛИ(B2>=1000000;B2*5%;0) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "60000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 60000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 100000, C2 = 7500. =ЦЕЛОЕ(B2/C2) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 150000. =ЕСЛИ(B2<=150000;B2-10%*B2;ЕСЛИ(B2<=200000;B2-20%*B2;B2-30%*B2)) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "135000"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 135000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "MS Excel. B2 = 54000, C2 = 45000. =(B2-C2)/C2*100 formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "20"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 20."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "MS Excel. B2 = 23450. =ОКРУГЛ(B2*112%;-2) formulasi natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting"
+       },
+       "answer": {
+        "value": "26300"
+       },
+       "qadamlar": [
+        "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+        "Natija: 26300."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "MS Excel. Soliq stavkasi B1 = 13% (0,13). B3 = 3200000 (oylik). C3 = =B3*$B$1. Soliq summasi?",
+    "data": {
+     "hint": "Natijani kiriting"
+    },
+    "answer": {
+     "value": "416000"
+    },
+    "qadamlar": [
+     "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
+     "Natija: 416000."
+    ]
+   }
+  }
+ ]
+}

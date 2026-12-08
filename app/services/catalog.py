@@ -5,7 +5,7 @@ Ko'rinishlar shablonlarga oddiy dict'lar beradi (ORM obyektlari emas): shablon b
 from sqlalchemy import func, or_, select, true
 
 from ..extensions import db
-from ..models import (AttemptItem, ContentBlock, ErrorItem, Question, Section, Subtopic, TestAttempt, Topic,
+from ..models import (AttemptItem, ContentBlock, ErrorItem, ProblemType, Question, Section, Subtopic, TestAttempt, Topic,
                       UserTopicProgress)
 from .archive import rows as rows_of
 from .archive import scan
@@ -258,12 +258,25 @@ def lesson_view(topic_id: int) -> dict | None:
         .where(Subtopic.topic_id == topic_id, ContentBlock.is_active.is_(True), ContentBlock.kind != "example")
         .order_by(Subtopic.position, Subtopic.id, ContentBlock.position, ContentBlock.id)
     ).all()
+    # Masala turlari bor darslar (dars oqimi, lesson_flow) — bloksiz bo'lsa ham ko'rsatiladi: nazariya turlarda
+    flows = db.session.execute(
+        select(Subtopic.id, Subtopic.title, Subtopic.code, Subtopic.position)
+        .where(Subtopic.topic_id == topic_id, select(ProblemType.id).where(ProblemType.subtopic_id == Subtopic.id).exists())).all()
+    order = {sid: pos for sid, _t, _c, pos in flows}
     parts: dict[int, dict] = {}
     for sid, stitle, code, bid, kind, data, audio in blocks:
         part = parts.setdefault(sid, {"id": sid, "anchor": f"k{sid}", "name": stitle, "blocks": [], "code": code,
-                                      "konspekt": bool(code and code.endswith(".K"))})
+                                      "konspekt": bool(code and code.endswith(".K")), "flow": sid in order})
         part["blocks"].append({"id": bid, "kind": kind, "data": data or {}, "audio_text": audio})
-    return {"id": row[0], "name": row[1], "section": row[2], "parts": list(parts.values())}
+    for sid, stitle, code, _pos in flows:
+        parts.setdefault(sid, {"id": sid, "anchor": f"k{sid}", "name": stitle, "blocks": [], "code": code, "konspekt": False,
+                               "flow": True})
+    if flows:
+        pos = dict(db.session.execute(select(Subtopic.id, Subtopic.position).where(Subtopic.id.in_(list(parts)))).all())
+        ordered = sorted(parts.values(), key=lambda x: (pos.get(x["id"], 0), x["id"]))
+    else:
+        ordered = list(parts.values())
+    return {"id": row[0], "name": row[1], "section": row[2], "parts": ordered}
 
 
 def relearn_token(user_id: int, topic_id: int) -> str | None:

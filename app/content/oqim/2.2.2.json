@@ -1,0 +1,2248 @@
+{
+ "mavzu": "2.2.2",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_2_2_2.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "2.2.2.01",
+   "turlar": [
+    {
+     "nom": "Fayl, papka va fayl nomi qoidalari",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Fayl — diskda nomlangan ma’lumotlar to‘plami; papka (katalog) — fayllar va boshqa papkalarni guruhlaydi. Fayl nomi ikki qismdan: nom va kengaytma, nuqta bilan ajratiladi (hisobot.docx); kengaytma fayl turini bildiradi. Windows da nomda 9 ta belgi taqiqlangan: \\ / : * ? \" < > | — qolganlari ($, &, #, !, probel, raqamlar) mumkin; nom uzunligi 255 belgigacha. Bitta papkada bir xil nomli ikki fayl bo‘lmaydi. Testda: variantlarda taqiqlangan belgini qidiring."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Qaysi belgi Windows fayl nomida taqiqlangan?",
+        "options": [
+         "?",
+         "$",
+         "&",
+         "#"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: \\ / : * ? \" < > | — taqiqlangan.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Har variantda \\ / : * ? \" < > | belgilarini qidiring.",
+        "Taqiqlangan belgi bor — nom noto‘g‘ri.",
+        "$, &, #, !, _ va probel — ruxsat."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Quyidagilardan qaysi biri Windows da to‘g‘ri fayl nomi?",
+       "data": {
+        "options": [
+         "hisobot_2026!.txt",
+         "hisobot:2026.txt",
+         "his*obot.txt",
+         "hisobot|2026.txt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ikki nuqta, yulduzcha, | — taqiqlangan.",
+        "Javob: hisobot_2026!.txt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fayl nomi odatda necha qismdan iborat?",
+       "data": {
+        "options": [
+         "ikki: nom va kengaytma",
+         "bitta: faqat nom",
+         "uchta: disk, nom, kengaytma",
+         "to‘rtta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "nom.kengaytma",
+        "Javob: ikki: nom va kengaytma."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kengaytma nimani bildiradi?",
+       "data": {
+        "options": [
+         "fayl turini",
+         "fayl hajmini",
+         "yaratilgan sanani",
+         "disk nomini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        ".docx — Word hujjati.",
+        "Javob: fayl turini."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Papka nima?",
+       "data": {
+        "options": [
+         "fayllar va boshqa papkalarni guruhlovchi katalog",
+         "fayl turi",
+         "dastur nomi",
+         "disk bo‘limi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Papka = katalog.",
+        "Javob: fayllar va boshqa papkalarni guruhlovchi katalog."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Bitta papkada bir xil nomli ikkita fayl bo‘lishi mumkinmi?",
+       "data": {
+        "options": [
+         "yo‘q, nomlar takrorlanmaydi",
+         "ha, istalgancha",
+         "faqat kengaytmasi yo‘q bo‘lsa",
+         "faqat Savatda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bir papka ichida nom yagona.",
+        "Javob: yo‘q, nomlar takrorlanmaydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Windows da fayl nomining eng katta uzunligi taxminan qancha?",
+       "data": {
+        "options": [
+         "255 belgi",
+         "8 belgi",
+         "11 belgi",
+         "1024 belgi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Uzun nomlar — 255 tagacha.",
+        "Javob: 255 belgi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi nom noto‘g‘ri?",
+       "data": {
+        "options": [
+         "ma’ruza<1>.docx",
+         "ma’ruza 1.docx",
+         "ma’ruza_1.docx",
+         "ma’ruza#1.docx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "< va > taqiqlangan.",
+        "Javob: ma’ruza<1>.docx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Taqiqlangan belgilar to‘plami qaysi qatorda?",
+       "data": {
+        "options": [
+         "\\ / : * ? \" < > |",
+         "$ & # @ !",
+         "_ - + = ~",
+         "( ) [ ] { }"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "9 ta belgi.",
+        "Javob: \\ / : * ? \" < > |."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi fayl nomi to‘g‘ri?",
+       "data": {
+        "options": [
+         "$informatika&",
+         "informatika?",
+         "info:rmatika",
+         "inform*atika"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "$ va & ruxsat etilgan.",
+        "Javob: $informatika&."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "«dars.reja.txt» faylining kengaytmasi nima (nuqtasiz yozing)?",
+       "data": {
+        "hint": "Kengaytmani kiriting"
+       },
+       "answer": {
+        "value": "txt"
+       },
+       "qadamlar": [
+        "Kengaytma — oxirgi nuqtadan keyingi qism.",
+        "Javob: txt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fayl nomida probel (bo‘sh joy) bo‘lishi mumkinmi?",
+       "data": {
+        "options": [
+         "ha, mumkin",
+         "yo‘q, taqiqlangan",
+         "faqat boshida",
+         "faqat kengaytmada"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Probel ruxsat etilgan.",
+        "Javob: ha, mumkin."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Fayl nomi to‘g‘ri yozilgan qatorni toping.",
+    "data": {
+     "options": [
+      "$informatika&",
+      "informatika?",
+      "info:rmatika",
+      "inform*atika"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "? : * — taqiqlangan; $ va & ruxsat etilgan.",
+     "Javob: $informatika&."
+    ]
+   }
+  },
+  {
+   "kod": "2.2.2.02",
+   "turlar": [
+    {
+     "nom": "Fayl turlari va kengaytmalar",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Kengaytma bo‘yicha fayl turi: video — .avi, .mp4, .mov, .wmv, .mkv, .mpg; audio — .mp3, .wav, .mid, .flac, .aac, .ogg; rasm — .jpg, .png, .gif, .bmp, .tiff; matn/hujjat — .txt, .doc(x), .rtf, .pdf; jadval — .xlsx; taqdimot — .pptx; arxiv — .zip, .rar, .7z; bajariluvchi — .exe, .bat, .com; veb-sahifa — .html. Fayl ikki marta bosilsa, kengaytmaga bog‘langan dastur ochiladi (.doc — Word). Testda: qatordagi har bir kengaytmani tekshiring — bitta begonasi bo‘lsa, qator noto‘g‘ri."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": ".flac qanday fayl?",
+        "options": [
+         "audio",
+         "video",
+         "rasm",
+         "arxiv"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: FLAC — siqilgan audio (sifat yo‘qotmasdan).",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Qatordagi har kengaytmani turiga ajrating.",
+        "Bitta begona kengaytma — butun qator noto‘g‘ri.",
+        "Chalg‘ituvchilar: .mp3 (audio) videolar ichida, .tiff (rasm) audiolar ichida."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faqat audio fayllari kengaytmalari keltirilgan qatorni toping.",
+       "data": {
+        "options": [
+         ".wav, .mid, .flac, .mp3, .aac",
+         ".wav, .mp3, .avi, .aac",
+         ".mp3, .mpeg, .flac, .3gp",
+         ".mid, .mp4, .ogg, .wav"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Audio: .mp3, .wav, .mid, .flac …; boshqa turdagi kengaytma aralashgan qator — noto‘g‘ri.",
+        "Javob: .wav, .mid, .flac, .mp3, .aac."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faqat rasm fayllari kengaytmalari keltirilgan qatorni toping.",
+       "data": {
+        "options": [
+         ".jpg, .gif, .png",
+         ".rar, .zip, .png",
+         ".rtf, .docx, .jpg",
+         ".mp3, .mp4, .gif"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rasm: .jpg, .png, .gif, .bmp …; boshqa turdagi kengaytma aralashgan qator — noto‘g‘ri.",
+        "Javob: .jpg, .gif, .png."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faqat arxiv fayllari kengaytmalari keltirilgan qatorni toping.",
+       "data": {
+        "options": [
+         ".zip, .rar, .7z",
+         ".zip, .exe, .rar",
+         ".rtf, .txt, .7z",
+         ".mov, .zip, .bmp"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Arxiv: .zip, .rar, .7z …; boshqa turdagi kengaytma aralashgan qator — noto‘g‘ri.",
+        "Javob: .zip, .rar, .7z."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Faqat video fayllari kengaytmalari keltirilgan qatorni toping.",
+       "data": {
+        "options": [
+         ".avi, .mkv, .mp4",
+         ".avi, .mp3, .mp4",
+         ".mkv, .tiff, .wmv",
+         ".mpg, .mov, .wav"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Video: .avi, .mp4, .mov, .wmv …; boshqa turdagi kengaytma aralashgan qator — noto‘g‘ri.",
+        "Javob: .avi, .mkv, .mp4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«.doc» kengaytmali faylni ikki marta bosilsa nima bo‘ladi?",
+       "data": {
+        "options": [
+         "Microsoft Word ochilib, hujjat yuklanadi",
+         "Excel ochiladi",
+         "fayl o‘chadi",
+         "fayl arxivlanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kengaytma dasturga bog‘langan.",
+        "Javob: Microsoft Word ochilib, hujjat yuklanadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Bajariluvchi (dastur) fayl kengaytmasi qaysi?",
+       "data": {
+        "options": [
+         ".exe",
+         ".txt",
+         ".jpg",
+         ".mp3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Executable — .exe.",
+        "Javob: .exe."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Elektron jadval fayli kengaytmasi qaysi?",
+       "data": {
+        "options": [
+         ".xlsx",
+         ".pptx",
+         ".docx",
+         ".html"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Excel — .xlsx.",
+        "Javob: .xlsx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Taqdimot fayli kengaytmasi qaysi?",
+       "data": {
+        "options": [
+         ".pptx",
+         ".xlsx",
+         ".rtf",
+         ".bmp"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "PowerPoint — .pptx.",
+        "Javob: .pptx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Veb-sahifa fayli kengaytmasi qaysi?",
+       "data": {
+        "options": [
+         ".html",
+         ".exe",
+         ".wav",
+         ".zip"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "HyperText Markup Language.",
+        "Javob: .html."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Audiofayl nima?",
+       "data": {
+        "options": [
+         "raqamli shakldagi tovush axborotini saqlovchi fayl",
+         "tasvirli fayl",
+         "matnli hujjat",
+         "arxivlangan fayl"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Audio — tovush.",
+        "Javob: raqamli shakldagi tovush axborotini saqlovchi fayl."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Qaysi kengaytma rasm faylini bildirmaydi?",
+       "data": {
+        "options": [
+         ".wav",
+         ".bmp",
+         ".png",
+         ".tiff"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        ".wav — audio.",
+        "Javob: .wav."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "PDF formatidagi fayl qaysi turga kiradi?",
+       "data": {
+        "options": [
+         "hujjat (sahifali matn)",
+         "audio",
+         "video",
+         "arxiv"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Portable Document Format.",
+        "Javob: hujjat (sahifali matn)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Faqat videofayllar formatlari keltirilgan javobni aniqlang.",
+    "data": {
+     "options": [
+      "*.mpg, *.mov, *.wmv",
+      "*.mp3, *.wav, *.tiff",
+      "*.png, *.mp4, *.pptx",
+      "*.mp3, *.wmv, *.mov"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     ".mp3 — audio, .png — rasm, .pptx — taqdimot.",
+     "Javob: *.mpg, *.mov, *.wmv."
+    ]
+   }
+  },
+  {
+   "kod": "2.2.2.03",
+   "turlar": [
+    {
+     "nom": "Papkalar daraxti va to‘liq yo‘l",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Diskdan faylgacha",
+        "body": "Faylning to‘liq nomi (yo‘li): disk\\papka\\…\\papka\\fayl.kengaytma. C:\\ — diskning bosh (ildiz) katalogi; undan keyingi papkalar — katalog ostilari; fayl nomidan oldingi oxirgi papka — joriy katalog (fayl joylashgan); oxirgi qism — fayl nomi; nuqtadan keyin — kengaytma, undan oldin — xususiy nom. Testda tez yo‘l: yo‘lni \\ bo‘yicha qismlarga bo‘ling va har qismga vazifasini yozing."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "C:\\Program Files\\PostgreSQL\\school.sql",
+        "head": [
+         "Qism",
+         "Vazifasi"
+        ],
+        "rows": [
+         [
+          "C:",
+          "diskning bosh katalogi"
+         ],
+         [
+          "Program Files",
+          "bosh katalogning katalog ostisi"
+         ],
+         [
+          "PostgreSQL",
+          "fayl joylashgan joriy katalog"
+         ],
+         [
+          "school.sql",
+          "fayl nomi (school — xususiy nom, sql — kengaytma)"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "D:\\Maktab\\9-sinf\\jadval.xlsx da joriy katalog qaysi?",
+        "options": [
+         "9-sinf",
+         "Maktab",
+         "D:",
+         "jadval.xlsx"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: fayl nomidan oldingi oxirgi papka.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Qismlarga bo‘lish",
+       "qadamlar": [
+        "Yo‘lni \\ belgisi bo‘yicha bo‘ling.",
+        "Birinchisi — disk (bosh katalog), oxirgisi — fayl nomi.",
+        "Fayl nomidan oldingi — joriy katalog; o‘rtadagilar — katalog ostilari."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faylning to‘liq nomi D:\\Maktab\\9-sinf\\jadval.xlsx. Fayl joylashgan (joriy) katalog qaysi?",
+       "data": {
+        "options": [
+         "9-sinf",
+         "D:",
+         "jadval.xlsx",
+         "Maktab"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "To‘liq nomda fayl nomidan oldingi oxirgi papka — joriy katalog.",
+        "Javob: 9-sinf."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Faylning to‘liq nomi C:\\Users\\Ali\\Hujjatlar\\Ish\\reja.docx. Fayl diskning bosh katalogidan necha daraja ichkarida (nechta papka ichida)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Disk va fayl nomi orasidagi papkalar: Users, Ali, Hujjatlar, Ish.",
+        "Javob: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Faylning to‘liq nomi E:\\Foto\\2026\\Yoz\\dengiz.jpg. Faylning kengaytmasi nima (nuqtasiz yozing)?",
+       "data": {
+        "hint": "Kengaytmani kiriting"
+       },
+       "answer": {
+        "value": "jpg"
+       },
+       "qadamlar": [
+        "Kengaytma — oxirgi nuqtadan keyingi qism.",
+        "Javob: jpg."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faylning to‘liq nomi C:\\Dasturlar\\Python\\loyiha\\main.py. Faylning nomi (kengaytmasi bilan) qaysi?",
+       "data": {
+        "options": [
+         "main.py",
+         "main",
+         "loyiha",
+         "C:\\Dasturlar\\Python\\loyiha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Fayl nomi — oxirgi \\ dan keyingi qism.",
+        "Javob: main.py."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Faylning to‘liq nomi D:\\Kutubxona\\Badiiy\\roman.pdf. Fayl joylashgan papkaning to‘liq yo‘li qaysi?",
+       "data": {
+        "options": [
+         "D:\\Kutubxona\\Badiiy",
+         "D:\\Kutubxona\\Badiiy\\roman.pdf",
+         "D:\\Kutubxona",
+         "Kutubxona\\Badiiy"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "To‘liq yo‘l — diskdan joriy katalogacha.",
+        "Javob: D:\\Kutubxona\\Badiiy."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Faylning to‘liq nomi C:\\A\\B\\C\\D\\E\\fayl.txt. Fayl diskning bosh katalogidan necha daraja ichkarida (nechta papka ichida)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Disk va fayl nomi orasidagi papkalar: A, B, C, D, E.",
+        "Javob: 5."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Faylning to‘liq nomi F:\\Musiqa\\Klassika\\Motsart\\sonata.mp3. Fayl joylashgan (joriy) katalog qaysi?",
+       "data": {
+        "options": [
+         "Motsart",
+         "F:",
+         "sonata.mp3",
+         "Musiqa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "To‘liq nomda fayl nomidan oldingi oxirgi papka — joriy katalog.",
+        "Javob: Motsart."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Faylning to‘liq nomi C:\\Windows\\System32\\drivers\\etc\\hosts.txt. Fayl joylashgan papkaning to‘liq yo‘li qaysi?",
+       "data": {
+        "options": [
+         "C:\\Windows\\System32\\drivers\\etc",
+         "C:\\Windows\\System32\\drivers\\etc\\hosts.txt",
+         "C:\\Windows",
+         "Windows\\System32\\drivers\\etc"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "To‘liq yo‘l — diskdan joriy katalogacha.",
+        "Javob: C:\\Windows\\System32\\drivers\\etc."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Qaysi yozuv C diskining bosh (ildiz) katalogini bildiradi?",
+       "data": {
+        "options": [
+         "C:\\ (disk harfi, ikki nuqta, teskari chiziq)",
+         "C:\\Users",
+         "\\Users\\C",
+         "C.\\"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bosh katalog — disk harfi, ikki nuqta va \\.",
+        "Javob: C:\\ (disk harfi, ikki nuqta, teskari chiziq)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "C:\\Program Files\\PostgreSQL\\school.sql yo‘lida «Program Files» nima?",
+       "data": {
+        "options": [
+         "bosh katalogning katalog ostisi",
+         "fayl joylashgan joriy katalog",
+         "fayl nomi",
+         "diskning bosh katalogi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ildizdan keyingi birinchi papka — katalog osti.",
+        "Javob: bosh katalogning katalog ostisi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«school.sql» faylida «school» nima?",
+       "data": {
+        "options": [
+         "faylning xususiy nomi",
+         "kengaytma",
+         "joriy katalog",
+         "disk nomi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nuqtadan oldingi qism — xususiy nom.",
+        "Javob: faylning xususiy nomi."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Faylning to‘liq nomi C:\\Program Files\\PostgreSQL\\school.sql. Moslikni toping: 1) C: 2) Program Files 3) PostgreSQL 4) school.sql; a) fayl joylashgan joriy katalog b) diskning bosh katalogi c) fayl nomi d) bosh katalogning katalog osti e) faylning xususiy nomi",
+    "data": {
+     "options": [
+      "1-b, 2-d, 3-a, 4-c",
+      "1-b, 2-a, 3-d, 4-e",
+      "1-b, 2-d, 3-e, 4-c",
+      "1-a, 2-b, 3-d, 4-e"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "school.sql — to‘liq fayl nomi (c); xususiy nom — faqat school.",
+     "Javob: 1-b, 2-d, 3-a, 4-c."
+    ]
+   }
+  },
+  {
+   "kod": "2.2.2.04",
+   "turlar": [
+    {
+     "nom": "Fayl ko‘chirilganda yoki papka nomi o‘zgarganda yo‘l",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Nom saqlanadi, yo‘l almashadi",
+        "body": "Fayl ko‘chirilsa nomi o‘zgarmaydi, yangi to‘liq nom = yangi papka yo‘li + \\ + fayl nomi. Papka ko‘chirilsa yoki qayta nomlansa, uning ichidagi hamma fayllar yo‘li ham o‘zgaradi. «Bir daraja yuqoriga» — joriy katalogning ota papkasiga. Nusxa (kopiya) olinsa — asl fayl joyida qoladi, nusxa yangi papkada. Testda tez yo‘l: avval fayl nomini ajratib oling, keyin unga yangi yo‘lni ulang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "C:\\A\\f.txt fayli D:\\B ga ko‘chirildi. Yangi nomi?",
+        "options": [
+         "D:\\B\\f.txt",
+         "D:\\B\\A\\f.txt",
+         "C:\\B\\f.txt",
+         "D:\\f.txt"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: yangi papka + fayl nomi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ulash",
+       "qadamlar": [
+        "Fayl nomini (oxirgi qismni) ajrating.",
+        "Yangi papkaning to‘liq yo‘lini yozing.",
+        "Ularni \\ bilan ulang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "C:\\Hujjatlar\\Ish\\reja.docx fayli D:\\Arxiv papkasiga ko‘chirildi. Faylning yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "D:\\Arxiv\\reja.docx",
+         "D:\\Arxiv\\Ish\\reja.docx",
+         "C:\\Hujjatlar\\Ish\\reja.docx",
+         "D:\\Arxiv\\Hujjatlar\\Ish\\reja.docx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ko‘chirilganda fayl nomi saqlanadi, yo‘l — yangi papkaning yo‘li.",
+        "Javob: D:\\Arxiv\\reja.docx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "E:\\Foto\\2025\\oila.jpg fayli E:\\Albom\\Eski papkasiga ko‘chirildi. Faylning yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "E:\\Albom\\Eski\\oila.jpg",
+         "E:\\Albom\\Eski\\2025\\oila.jpg",
+         "E:\\Foto\\2025\\oila.jpg",
+         "E:\\Albom\\Eski\\Foto\\2025\\oila.jpg"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ko‘chirilganda fayl nomi saqlanadi, yo‘l — yangi papkaning yo‘li.",
+        "Javob: E:\\Albom\\Eski\\oila.jpg."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "C:\\Users\\Ali\\Desktop\\test.py fayli C:\\Users\\Ali\\Loyiha\\src papkasiga ko‘chirildi. Faylning yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "C:\\Users\\Ali\\Loyiha\\src\\test.py",
+         "C:\\Users\\Ali\\Loyiha\\src\\Desktop\\test.py",
+         "C:\\Users\\Ali\\Desktop\\test.py",
+         "C:\\Users\\Ali\\Loyiha\\src\\Users\\Ali\\Desktop\\test.py"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ko‘chirilganda fayl nomi saqlanadi, yo‘l — yangi papkaning yo‘li.",
+        "Javob: C:\\Users\\Ali\\Loyiha\\src\\test.py."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "D:\\Maktab\\9-sinf\\Algebra\\test.docx fayli bir daraja yuqoridagi papkaga ko‘chirildi. Yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "D:\\Maktab\\9-sinf\\test.docx",
+         "D:\\Maktab\\9-sinf\\Algebra\\test_up.docx",
+         "D:\\Maktab\\test.docx",
+         "D:\\Maktab\\9-sinf\\Algebra\\..\\test"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bir daraja yuqori — joriy katalogning ota papkasi.",
+        "Javob: D:\\Maktab\\9-sinf\\test.docx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "C:\\Dasturlar\\Python\\eski\\main.py fayli bir daraja yuqoridagi papkaga ko‘chirildi. Yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "C:\\Dasturlar\\Python\\main.py",
+         "C:\\Dasturlar\\Python\\eski\\main_up.py",
+         "C:\\Dasturlar\\main.py",
+         "C:\\Dasturlar\\Python\\eski\\..\\main"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bir daraja yuqori — joriy katalogning ota papkasi.",
+        "Javob: C:\\Dasturlar\\Python\\main.py."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "C:\\Maktab\\Sinf9\\Fizika\\lab1.docx faylidagi «Sinf9» papkasi «Sinf10» deb qayta nomlandi. Faylning yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "C:\\Maktab\\Sinf10\\Fizika\\lab1.docx",
+         "C:\\Maktab\\Sinf9\\Fizika\\lab1.docx",
+         "C:\\Maktab\\Sinf10\\Sinf9\\Fizika\\lab1.docx",
+         "C:\\Maktab\\Sinf9\\Fizika\\Sinf10\\lab1.docx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Papka nomi o‘zgarsa, uning ichidagi barcha fayllar yo‘lida ham o‘zgaradi.",
+        "Javob: C:\\Maktab\\Sinf10\\Fizika\\lab1.docx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "D:\\Ish\\Hisobot\\2026\\yanvar.xlsx faylidagi «Hisobot» papkasi «Hisobotlar» deb qayta nomlandi. Faylning yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "D:\\Ish\\Hisobotlar\\2026\\yanvar.xlsx",
+         "D:\\Ish\\Hisobot\\2026\\yanvar.xlsx",
+         "D:\\Ish\\Hisobotlar\\Hisobot\\2026\\yanvar.xlsx",
+         "D:\\Ish\\Hisobot\\2026\\Hisobotlar\\yanvar.xlsx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Papka nomi o‘zgarsa, uning ichidagi barcha fayllar yo‘lida ham o‘zgaradi.",
+        "Javob: D:\\Ish\\Hisobotlar\\2026\\yanvar.xlsx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fayldan nusxa olib boshqa papkaga qo‘yilsa, asl fayl qayerda bo‘ladi?",
+       "data": {
+        "options": [
+         "eski joyida qoladi",
+         "o‘chib ketadi",
+         "Savatga tushadi",
+         "yangi papkaga ko‘chadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nusxa olish — asl joyida qoladi, ko‘chirish — joyidan ketadi.",
+        "Javob: eski joyida qoladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Papka ko‘chirilsa uning ichidagi fayllarga nima bo‘ladi?",
+       "data": {
+        "options": [
+         "ular ham papka bilan birga ko‘chadi",
+         "eski joyda qoladi",
+         "o‘chib ketadi",
+         "nomi o‘zgaradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Papka — butun tarkibi bilan.",
+        "Javob: ular ham papka bilan birga ko‘chadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "F:\\Musiqa\\pop\\qo‘shiq.mp3 fayli F:\\Musiqa\\Saralangan papkasiga ko‘chirildi. Faylning yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "F:\\Musiqa\\Saralangan\\qo‘shiq.mp3",
+         "F:\\Musiqa\\Saralangan\\pop\\qo‘shiq.mp3",
+         "F:\\Musiqa\\pop\\qo‘shiq.mp3",
+         "F:\\Musiqa\\Saralangan\\Musiqa\\pop\\qo‘shiq.mp3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ko‘chirilganda fayl nomi saqlanadi, yo‘l — yangi papkaning yo‘li.",
+        "Javob: F:\\Musiqa\\Saralangan\\qo‘shiq.mp3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "E:\\Kitoblar\\Badiiy\\Roman\\Tarixiy\\kitob.pdf fayli bir daraja yuqoridagi papkaga ko‘chirildi. Yangi to‘liq nomi qaysi?",
+       "data": {
+        "options": [
+         "E:\\Kitoblar\\Badiiy\\Roman\\kitob.pdf",
+         "E:\\Kitoblar\\Badiiy\\Roman\\Tarixiy\\kitob_up.pdf",
+         "E:\\Kitoblar\\Badiiy\\kitob.pdf",
+         "E:\\Kitoblar\\Badiiy\\Roman\\Tarixiy\\..\\kitob"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bir daraja yuqori — joriy katalogning ota papkasi.",
+        "Javob: E:\\Kitoblar\\Badiiy\\Roman\\kitob.pdf."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "C:\\Program Files\\PostgreSQL\\school.sql fayli D:\\Zaxira papkasiga ko‘chirildi. Faylning yangi to‘liq nomi qaysi?",
+    "data": {
+     "options": [
+      "D:\\Zaxira\\school.sql",
+      "D:\\Zaxira\\PostgreSQL\\school.sql",
+      "C:\\Program Files\\PostgreSQL\\school.sql",
+      "D:\\Zaxira\\Program Files\\PostgreSQL\\school.sql"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Ko‘chirilganda fayl nomi saqlanadi, yo‘l — yangi papkaning yo‘li.",
+     "Javob: D:\\Zaxira\\school.sql."
+    ]
+   }
+  },
+  {
+   "kod": "2.2.2.05",
+   "turlar": [
+    {
+     "nom": "Fayl nomi maskalari: * va ?",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Belgima-belgi solishtiring",
+        "body": "Maska — fayllarni guruhlab qidirish shabloni. «?» — aynan bitta istalgan belgi; «*» — istalgan sondagi belgilar (hech narsa ham). Qolgan belgilar o‘z o‘rnida aynan turishi kerak. *.txt — barcha .txt fayllar; ???.* — nomi 3 belgili fayllar; a*.doc? — a bilan boshlanib, kengaytmasi doc va yana bitta belgi (docx, docm). Testda tez yo‘l: avval uzunlikni tekshiring (? lar soni), keyin qat’iy harflar o‘rnini."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "Misollar",
+        "head": [
+         "Maska",
+         "Mos",
+         "Mos emas"
+        ],
+        "rows": [
+         [
+          "*.txt",
+          "a.txt, reja.txt",
+          "reja.doc"
+         ],
+         [
+          "???.*",
+          "abc.doc",
+          "abcd.doc"
+         ],
+         [
+          "a*b.?x",
+          "ab.ex, axyb.tx",
+          "ab.txt"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "?a*.txt maskasiga qaysi nom mos?",
+        "options": [
+         "data.txt",
+         "art.txt",
+         "tab.doc",
+         "a.txt"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: d — ?, a — a, ta — *.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Solishtirish",
+       "qadamlar": [
+        "Nom va kengaytmani alohida tekshiring.",
+        "? — bitta belgi o‘rni, * — istalgan qism.",
+        "Qat’iy harflar o‘z joyida bo‘lishini tekshiring."
+       ]
+      },
+      {
+       "nom": "Variantlarni chiqarish",
+       "qadamlar": [
+        "Uzunligi mos kelmaydigan nomlarni tashlang.",
+        "Kengaytmasi mos kelmaydiganlarni tashlang.",
+        "Qolganini harfma-harf tekshiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Quyidagi fayl nomlaridan qaysi biri ??mp?a*.* maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "template.sys",
+         "incomplate.txt",
+         "company.doc",
+         "temperature.dll"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; template.sys — yagona mos keladigan.",
+        "Javob: template.sys."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi fayl nomlaridan qaysi biri *o??.* maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "password.doc",
+         "world.doc",
+         "loader.docx",
+         "around.dxt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; password.doc — yagona mos keladigan.",
+        "Javob: password.doc."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Quyidagi fayl nomlaridan qaysi biri ?a*.txt maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "data.txt",
+         "art.txt",
+         "tab.doc",
+         "a.txt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; data.txt — yagona mos keladigan.",
+        "Javob: data.txt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi fayl nomlaridan qaysi biri *.d?c maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "reja.doc",
+         "reja.docx",
+         "reja.dc",
+         "reja.dxcx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; reja.doc — yagona mos keladigan.",
+        "Javob: reja.doc."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Quyidagi fayl nomlaridan qaysi biri a?b*.* maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "axb.txt",
+         "ab.txt",
+         "acdb.txt",
+         "bab.doc"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; axb.txt — yagona mos keladigan.",
+        "Javob: axb.txt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi fayl nomlaridan qaysi biri *e?t*.?? maskasiga mos kelmaydigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "text.txt",
+         "test.py",
+         "ent.js",
+         "rest.cs"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; text.txt — yagona mos kelmaydigan.",
+        "Javob: text.txt."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Papkada fayllar: a.txt, b.doc, c.txt, txt.doc, d.txt.bak. Ulardan nechtasi *.txt maskasiga mos keladi? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Mos keladiganlar: a.txt, c.txt.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Papkada fayllar: abc.doc, ab.txt, abcd.py, xyz.c, 123.zip. Ulardan nechtasi ???.* maskasiga mos keladi? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Mos keladiganlar: abc.doc, xyz.c, 123.zip.",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Papkada fayllar: data.txt, java.doc, ana.py, aab.c, bar.zip. Ulardan nechtasi *a?.* maskasiga mos keladi? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Mos keladiganlar: aab.c, bar.zip.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi fayl nomlaridan qaysi biri s*r?.??? maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "sorry.txt",
+         "server.log",
+         "sort.py",
+         "start.docx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; sorry.txt — yagona mos keladigan.",
+        "Javob: sorry.txt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«*» belgisi maskada nimani bildiradi?",
+       "data": {
+        "options": [
+         "istalgan sondagi (bo‘sh ham) belgilarni",
+         "aynan bitta belgini",
+         "faqat raqamlarni",
+         "faqat nuqtani"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "* — ko‘p belgi, ? — bitta.",
+        "Javob: istalgan sondagi (bo‘sh ham) belgilarni."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Quyidagi fayl nomlaridan qaysi biri *oo?.* maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+    "data": {
+     "options": [
+      "room.txt",
+      "robot.py",
+      "world.doc",
+      "photo1.jpg"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Har nomni maskaga belgima-belgi solishtiramiz; room.txt — yagona mos keladigan.",
+     "Javob: room.txt."
+    ]
+   }
+  },
+  {
+   "kod": "2.2.2.06",
+   "turlar": [
+    {
+     "nom": "Maskalar bo‘yicha murakkab masalalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Shart bo‘yicha maska tanlash",
+        "body": "Murakkab savollarda: berilgan fayllardan aynan kerakli guruhni ajratadigan maskani topish yoki ko‘p belgili maskaga (??mp?a*.*?*) mos nomni topish. Usul: har maskani har faylga sinab ko‘ring — kerakli fayllarning hammasi mos, qolganlarining birortasi ham mos kelmasligi shart. «*?*» — kamida bitta belgi; «.*» — nuqta albatta bo‘lishi kerak. Testda tez yo‘l: «ortiqcha» fayl tanlaydigan maskani darhol chiqarib tashlang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "*.?? maskasi qaysi kengaytmali fayllarni tanlaydi?",
+        "options": [
+         "ikki belgili (.py, .js)",
+         "istalgan kengaytmali",
+         "uch belgili",
+         "kengaytmasiz"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: ?? — aynan ikki belgi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Sinab chiqish",
+       "qadamlar": [
+        "Har maskani fayllar ro‘yxatiga qo‘llang.",
+        "Kerakli fayl tanlanmasa yoki ortiqcha fayl tanlansa — maska noto‘g‘ri.",
+        "Faqat kerakli to‘plamni beradigani — javob."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Papkada fayllar: data.txt, date.txt, dart.txt, data.doc, dat.txt. Quyidagi maskalardan qaysi biri faqat data.txt, date.txt fayllarini tanlaydi?",
+       "data": {
+        "options": [
+         "dat?.txt",
+         "da*.txt",
+         "d*t*.*",
+         "dat*.*"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har maskani barcha fayllarga sinab ko‘ramiz; faqat dat?.txt kerakli to‘plamni beradi.",
+        "Javob: dat?.txt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Papkada fayllar: a1.py, a2.py, a10.py, b1.py, a1.pyc. Quyidagi maskalardan qaysi biri faqat a1.py, a2.py fayllarini tanlaydi?",
+       "data": {
+        "options": [
+         "a?.py",
+         "a*.py",
+         "?1.py",
+         "a?.py*"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har maskani barcha fayllarga sinab ko‘ramiz; faqat a?.py kerakli to‘plamni beradi.",
+        "Javob: a?.py."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Papkada fayllar: rasm1.jpg, rasm2.png, rasm1.txt, foto.jpg, rasm12.jpg. Quyidagi maskalardan qaysi biri faqat rasm1.jpg, rasm2.png fayllarini tanlaydi?",
+       "data": {
+        "options": [
+         "rasm?.??g",
+         "rasm?.?n?",
+         "rasm*.*g",
+         "*.?p?"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har maskani barcha fayllarga sinab ko‘ramiz; faqat rasm?.??g kerakli to‘plamni beradi.",
+        "Javob: rasm?.??g."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Papkada fayllar: a.b, .txt, x., ab.cd, abc. Ulardan nechtasi *?.?* maskasiga mos keladi? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Mos keladiganlar: a.b, ab.cd.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Quyidagi fayl nomlaridan qaysi biri *a?*.*? maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "papka.zip",
+         "a.txt",
+         "da.c",
+         "xa.y"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; papka.zip — yagona mos keladigan.",
+        "Javob: papka.zip."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Papkada fayllar: ab.doc, a.doc, abc.d, xy.txt, abcd.docx. Ulardan nechtasi ?*?.d* maskasiga mos keladi? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Mos keladiganlar: ab.doc, abc.d, abcd.docx.",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi fayl nomlaridan qaysi biri *1?.* maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "rasm12.jpg",
+         "rasm1.jpg",
+         "rasm21.jpg",
+         "1.jpg"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; rasm12.jpg — yagona mos keladigan.",
+        "Javob: rasm12.jpg."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Papkada fayllar: hisob2025.xlsx, hisob2026.xlsx, hisob2026.docx, hisob26.xlsx, reja2025.xlsx. Quyidagi maskalardan qaysi biri faqat hisob2025.xlsx, hisob2026.xlsx fayllarini tanlaydi?",
+       "data": {
+        "options": [
+         "hisob20??.xlsx",
+         "hisob*.xls?",
+         "*20??.*",
+         "hisob??.xlsx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har maskani barcha fayllarga sinab ko‘ramiz; faqat hisob20??.xlsx kerakli to‘plamni beradi.",
+        "Javob: hisob20??.xlsx."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Papkada fayllar: a.txt, b, c.d.e, f.. Ulardan nechtasi *.* maskasiga mos keladi? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Mos keladiganlar: a.txt, c.d.e, f..",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi fayl nomlaridan qaysi biri ??*.?? maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+       "data": {
+        "options": [
+         "abc.py",
+         "ab.txt",
+         "a.js",
+         "abc.c"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har nomni maskaga belgima-belgi solishtiramiz; abc.py — yagona mos keladigan.",
+        "Javob: abc.py."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«?*» maskasi nechta belgidan iborat nomlarni tanlaydi?",
+       "data": {
+        "options": [
+         "kamida bitta belgili",
+         "aynan bitta belgili",
+         "bo‘sh nomlarni ham",
+         "faqat ikki belgili"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "? — bitta majburiy, * — qolgani (bo‘sh ham).",
+        "Javob: kamida bitta belgili."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2024-aprel",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "Quyidagi fayl nomlaridan qaysi biri ??mp?a*.*?* maskasiga mos keladigan? (* — istalgan sondagi (bo‘sh ham) belgi, ? — aynan bitta belgi)",
+    "data": {
+     "options": [
+      "template.sys",
+      "incomplate.txt",
+      "company.doc",
+      "temperature.dll"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Har nomni maskaga belgima-belgi solishtiramiz; template.sys — yagona mos keladigan.",
+     "Javob: template.sys."
+    ]
+   }
+  },
+  {
+   "kod": "2.2.2.07",
+   "turlar": [
+    {
+     "nom": "Windows qidiruv operatorlari",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Provodnik (File Explorer) qidiruv maydonida: *.pdf — barcha pdf fayllar; test* — nomi «test» bilan boshlanadiganlar; name:test — nomida «test» bor fayllar; ext:.docx yoki kind:document — tur bo‘yicha; date: (datemodified:) — o‘zgartirilgan sana bo‘yicha (date:2026, date:today); size:>10MB yoki size:large — hajm bo‘yicha; «…» qo‘shtirnoq — aniq ibora; AND, OR, NOT — shartlarni birlashtirish. Testda: operator nomi nimani filtrlashini bildiradi (name — nom, date — sana, size — hajm, kind — tur)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "size:>100MB yozuvi nimani topadi?",
+        "options": [
+         "hajmi 100 Mbaytdan katta fayllarni",
+         "nomida 100MB bor fayllarni",
+         "100 ta faylni",
+         "2026-yilgi fayllarni"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: size — hajm bo‘yicha filtr.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Operator nomini o‘qing: name — nom, date — sana, size — hajm, kind/ext — tur.",
+        "* — istalgan qism: test* — boshlanadi, *test — tugaydi.",
+        "OR — biri, AND — ikkalasi, NOT — istisno."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "*.pdf yozuvi nimani qidiradi?",
+       "data": {
+        "options": [
+         "barcha .pdf kengaytmali fayllarni",
+         "nomi pdf bo‘lgan papkani",
+         "faqat bitta pdf faylni",
+         "pdf so‘zi bor matnni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "* — istalgan nom.",
+        "Javob: barcha .pdf kengaytmali fayllarni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "test* yozuvi nimani qidiradi?",
+       "data": {
+        "options": [
+         "nomi «test» bilan boshlanuvchi fayllarni",
+         "nomi aynan «test» bo‘lgan fayllarni",
+         "«test» bilan tugaydigan fayllarni",
+         "barcha .test fayllarni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "* oxirida — boshlanish sharti.",
+        "Javob: nomi «test» bilan boshlanuvchi fayllarni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "date:2026 yozuvi nimani qiladi?",
+       "data": {
+        "options": [
+         "2026-yilga tegishli fayllarni saralaydi",
+         "2026 ta faylni ko‘rsatadi",
+         "nomida 2026 bor fayllarni topadi",
+         "hajmi 2026 bayt fayllarni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "date — sana bo‘yicha.",
+        "Javob: 2026-yilga tegishli fayllarni saralaydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "kind:music yozuvi nimani topadi?",
+       "data": {
+        "options": [
+         "musiqa (audio) fayllarini",
+         "«music» nomli papkani",
+         "video fayllarni",
+         "katta fayllarni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "kind — fayl turi.",
+        "Javob: musiqa (audio) fayllarini."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Faqat .docx fayllarni topish uchun qaysi yozuv to‘g‘ri?",
+       "data": {
+        "options": [
+         "ext:.docx",
+         "size:.docx",
+         "date:.docx",
+         "name:docx*size"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "ext — kengaytma.",
+        "Javob: ext:.docx."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Aniq iborani qidirish uchun so‘zlar nima bilan o‘raladi?",
+       "data": {
+        "options": [
+         "qo‘shtirnoq bilan",
+         "yulduzcha bilan",
+         "so‘roq belgisi bilan",
+         "qavs bilan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "\"yillik hisobot\".",
+        "Javob: qo‘shtirnoq bilan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "hisobot OR reja yozuvi nimani topadi?",
+       "data": {
+        "options": [
+         "nomida hisobot yoki reja bor fayllarni",
+         "ikkalasi ham bor fayllarni",
+         "hech birini",
+         "faqat reja fayllarini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "OR — yoki.",
+        "Javob: nomida hisobot yoki reja bor fayllarni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "date:today yozuvi nimani topadi?",
+       "data": {
+        "options": [
+         "bugun o‘zgartirilgan fayllarni",
+         "bugungi sanani",
+         "eng eski fayllarni",
+         "barcha fayllarni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "today — bugun.",
+        "Javob: bugun o‘zgartirilgan fayllarni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "hisobot NOT 2025 yozuvi nimani topadi?",
+       "data": {
+        "options": [
+         "nomida hisobot bor, lekin 2025 yo‘q fayllarni",
+         "hisobot va 2025 ikkalasi bor fayllarni",
+         "faqat 2025 fayllarini",
+         "hech narsani"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "NOT — istisno.",
+        "Javob: nomida hisobot bor, lekin 2025 yo‘q fayllarni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qidiruv maydoniga *.jpg OR *.png yozilsa nima topiladi?",
+       "data": {
+        "options": [
+         "barcha jpg va png rasmlar",
+         "faqat jpg rasmlar",
+         "hech narsa",
+         "nomida OR bor fayllar"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "OR — ikkala tur.",
+        "Javob: barcha jpg va png rasmlar."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Windows 11 da fayllarni qidirish odatda qayerda bajariladi?",
+       "data": {
+        "options": [
+         "Provodnik (File Explorer) qidiruv maydonida",
+         "Savatda",
+         "BIOS da",
+         "vazifalar panelidagi soatda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Explorer — o‘ng yuqoridagi qidiruv maydoni.",
+        "Javob: Provodnik (File Explorer) qidiruv maydonida."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Qidiruv parametrlarini tavsifi bilan moslang: 1) *.pdf 2) test* 3) Date: 2026… 4) Name: test; a) nomi aynan «test» bo‘lgan fayllar (kengaytmasi har qanday) b) faqat 2026-yilga tegishli fayllar c) nomi «test» bilan boshlanuvchi fayllar d) barcha .pdf hujjatlar",
+    "data": {
+     "options": [
+      "1 - d, 2 - c, 3 - b, 4 - a",
+      "1 - d, 2 - a, 3 - b, 4 - c",
+      "1 - c, 2 - d, 3 - b, 4 - a",
+      "1 - a, 2 - c, 3 - b, 4 - d"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "* oxirida — boshlanish; Name: — nom bo‘yicha.",
+     "Javob: 1 - d, 2 - c, 3 - b, 4 - a."
+    ]
+   }
+  }
+ ]
+}

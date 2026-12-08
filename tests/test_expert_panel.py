@@ -503,8 +503,8 @@ def test_teacher_mode_scenario(app, as_role):
 
 
 def test_teacher_mode_quiz(app, as_role):
-    """Nazorat savoli (quiz): bo'sh variantlar tashlanadi, javob raqami qayta hisoblanadi; darsda ko'rinmaydi, faqat
-    o'qituvchi rejimiga uzatiladi; faqat savoldan iborat kichik mavzu dars hisoblanmaydi."""
+    """Mashq (quiz): bo'sh variantlar tashlanadi, javob raqami qayta hisoblanadi; darsda ikkala rejimda ko'rinadi
+    (practice.js); faqat mashqdan iborat kichik mavzu dars hisoblanmaydi."""
     c = as_role("expert")
     sec = _api(c, op="section_save", name="S").json["id"]
     tid = _api(c, op="lesson_add", section_id=sec, name="Sikllar").json["id"]
@@ -520,11 +520,11 @@ def test_teacher_mode_quiz(app, as_role):
         assert quiz.data == {"question": "Sikl nima qiladi?", "options": ["Takrorlaydi", "To‘xtatadi"], "answer": 0}
     assert r.json["lesson"]["subs"][0]["blocks"][1]["data"]["options"] == ["Takrorlaydi", "To‘xtatadi"]
     html = as_role("user").get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert 'data-tm-block="quiz"' in html and "data-tm-quiz=" in html and "data-tm-ask" in html
-    assert ">Sikl nima qiladi?<" not in html                          # o'quvchi rejimida chizilmaydi
+    assert 'data-tm-block="quiz"' in html and "data-practice=" in html and 'data-type="choice"' in html
+    assert "<p>Sikl nima qiladi?</p>" in html and "js/practice.js" in html
     assert "Darsdan chiqish" in html
     html = c.get("/ekspert/mavzular").get_data(as_text=True)
-    assert "Nazorat savoli" in html
+    assert "Mashq" in html and "Mustaqil masala" in html
     with app.app_context():
         from app.services import catalog
         d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
@@ -533,6 +533,32 @@ def test_teacher_mode_quiz(app, as_role):
         assert c.post(f"/ekspert/mavzular/dars/{tid}", json=d).status_code == 200
         names = {x["name"]: x["has_blocks"] for x in catalog.lessons_by_topic(tid)[tid]}
         assert names == {"for": True}                                  # «faqat savol» dars sifatida chiqmaydi
+
+
+def test_quiz_types_clean_and_form():
+    """Mashq turlari: muharrir maydonlari → bazadagi data → muharrir maydonlari (ro'yxatlar matn qatorlari)."""
+    from app.services import content_editor as ce
+    fill = ce._quiz({"type": "fill", "title": " Yarim yechilgan ", "question": "To'ldiring", "text": "s = [[0]]\nprint([[s|s ]])",
+                     "lang": "python", "choices_t": "0 | 1\ns | i"})
+    assert fill == {"type": "fill", "title": "Yarim yechilgan", "question": "To'ldiring", "text": "s = [[0]]\nprint([[s|s ]])",
+                    "lang": "python", "choices": [["0", "1"], ["s", "i"]]}
+    assert ce._quiz(ce._quiz_form(fill)) == fill
+    order = ce._quiz({"type": "order", "lines_t": "s = 0\nfor i in r:\n    s += i\n"})
+    assert order["lines"] == ["s = 0", "for i in r:", "    s += i"] and ce._quiz(ce._quiz_form(order)) == order
+    task = ce._quiz({"type": "task", "level": 2, "question": "1010₂ = ?", "reply": " 10 ", "accept_t": "10₁₀\n",
+                     "hints_t": "h1\nh2", "errors_t": "5 => oxirgi razryad\nnotugri", "solution": "8 + 2"})
+    assert task == {"type": "task", "level": 2, "question": "1010₂ = ?", "answer": "10", "accept": ["10₁₀"],
+                    "hints": ["h1", "h2"], "errors": [{"answer": "5", "why": "oxirgi razryad"}], "solution": "8 + 2"}
+    assert ce._quiz(ce._quiz_form(task)) == task
+    self_ = ce._quiz({"type": "self", "question": "Xatoni toping", "code": "x = 1\n", "lang": "python", "reply": "x = 2"})
+    assert self_ == {"type": "self", "question": "Xatoni toping", "code": "x = 1", "lang": "python", "answer": "x = 2"}
+    choice = ce._quiz({"type": "choice", "title": "Bashorat", "question": "Q", "options": ["a", "", "b"], "answer": 2,
+                       "why": ["wa", "", "wb"], "idk": True, "later": True})
+    assert choice == {"type": "choice", "question": "Q", "options": ["a", "b"], "answer": 1, "title": "Bashorat",
+                      "why": ["wa", "wb"], "idk": True, "later": True}
+    assert ce._quiz(ce._quiz_form(choice)) == choice
+    assert ce._quiz(ce._quiz_form({"question": "S?", "options": ["a", "b"], "answer": 0})) == \
+        {"question": "S?", "options": ["a", "b"], "answer": 0}            # oddiy savol avvalgi ko'rinishda
 
 
 @pytest.mark.parametrize("block,err", [
@@ -546,10 +572,15 @@ def test_teacher_mode_quiz(app, as_role):
     ({"kind": "image", "data": {"src": "uploads/q/ab.png", "alt": ""}}, "tavsifini"),
     ({"kind": "table", "data": {"body": "\n \n"}}, "Jadval"),
     ({"kind": "nomalum", "data": {}}, "turi"),
-    ({"kind": "quiz", "data": {}}, "savoli matnini"),
+    ({"kind": "quiz", "data": {}}, "Savol matnini"),
     ({"kind": "quiz", "data": {"question": "S?", "options": ["a", ""], "answer": 0}}, "variant"),
     ({"kind": "quiz", "data": {"question": "S?", "options": ["a", "A"], "answer": 0}}, "takrorlanmasin"),
-    ({"kind": "quiz", "data": {"question": "S?", "options": ["a", "b", ""], "answer": 2}}, "to‘g‘ri javobini"),
+    ({"kind": "quiz", "data": {"question": "S?", "options": ["a", "b", ""], "answer": 2}}, "To‘g‘ri javobni"),
+    ({"kind": "quiz", "data": {"type": "fill", "text": "bo'sh joysiz"}}, "[[javob]]"),
+    ({"kind": "quiz", "data": {"type": "fill", "text": "x = [[1]]", "choices_t": "2 | 3"}}, "variant"),
+    ({"kind": "quiz", "data": {"type": "order", "lines_t": "a\nb"}}, "qator"),
+    ({"kind": "quiz", "data": {"type": "self", "question": "Nega?"}}, "Namunaviy"),
+    ({"kind": "quiz", "data": {"type": "task", "question": "1+1?"}}, "to‘g‘ri javobini"),
     ({"kind": "text", "data": "matn"}, "bo‘sh"),
     ("blok", "noto‘g‘ri"),
 ])

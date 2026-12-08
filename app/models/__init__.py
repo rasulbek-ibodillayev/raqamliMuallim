@@ -2,9 +2,9 @@
 from .ai import AudioAsset
 from .codes import CodeRequest
 from .community import Certificate, CertificateLayout, Discussion, Note, Notification, Objection
-from .content import ContentBlock, Course, Section, Subtopic, Topic, TopicPrerequisite
+from .content import ContentBlock, Course, ProblemType, Section, Subtopic, Topic, TopicPrerequisite
 from .jobs import Job
-from .progress import ErrorItem, MethodStat, ReviewSchedule, UserTopicProgress
+from .progress import ErrorItem, LessonState, MethodStat, ReviewSchedule, UserTopicProgress
 from .questions import Question, QuestionStat, QuestionVersion
 from .system import AuditLog, DailyStat, ExpertInvite, RateLimit, Setting
 from .testing import AttemptItem, TestAttempt, UserSeen
@@ -14,5 +14,5 @@ __all__ = [
     "AttemptItem", "AudioAsset", "AuditLog", "Certificate", "CertificateLayout", "CodeRequest", "ContentBlock",
     "Course", "DailyStat", "Discussion", "ErrorItem", "ExpertInvite", "ExpertProfile", "Job", "MethodStat", "Note", "Notification", "Objection", "Question", "QuestionStat", "QuestionVersion",
     "RateLimit", "ReviewSchedule", "Section", "Setting", "Subtopic", "TestAttempt", "Topic",
-    "TopicPrerequisite", "User", "UserSeen", "UserTopicProgress",
+    "TopicPrerequisite", "User", "UserSeen", "UserTopicProgress", "ProblemType", "LessonState",
 ]

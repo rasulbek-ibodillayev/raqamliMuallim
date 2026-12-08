@@ -1,5 +1,5 @@
 """Kontent ierarxiyasi: kurs → bo'lim → mavzu → kichik mavzu → dars bloklari."""
-from sqlalchemy import (BigInteger, Boolean, CheckConstraint, ForeignKey, Index, Integer, SmallInteger,
+from sqlalchemy import (BigInteger, Boolean, CheckConstraint, ForeignKey, Identity, Index, Integer, SmallInteger,
                         String, Text, true)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -104,3 +104,20 @@ class ContentBlock(Timestamps, db.Model):
     author_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"))
 
     subtopic: Mapped[Subtopic] = relationship()
+
+
+class ProblemType(db.Model):
+    """Darsdagi masala turi (dars rejasi 06.12): kirish savoli → nazariya → yechish usuli → yarim yechilgan masala →
+    to'liq masala (services/lesson_flow.py). Savollar `questions.ptype_id` bilan, yechim qadamlari `data.steps` da.
+    theory — dars bloklari ({kind, data}, partials/blocks.html chizadi); methods — [{title, steps: [..]}] (bir nechta usul)."""
+    __tablename__ = "problem_types"
+
+    id: Mapped[int] = mapped_column(Integer, Identity(), primary_key=True)
+    subtopic_id: Mapped[int] = mapped_column(PK, ForeignKey("subtopics.id", ondelete="CASCADE"), index=True)
+    position: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    title: Mapped[str] = mapped_column(String(200))
+    theory: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
+    methods: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
+    generator: Mapped[str | None] = mapped_column(String(40))        # savollar tugasa — shablon (question_templates)
+    # hisob — to'liq oqim (usul, yarim yechilgan, to'liq masala); bilim — qisqa: kirish → eslatma → 2 ta to'g'ri javob (06.12)
+    kind: Mapped[str] = mapped_column(String(8), default="hisob", server_default="hisob")

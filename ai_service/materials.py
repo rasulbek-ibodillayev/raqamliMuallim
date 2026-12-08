@@ -158,9 +158,10 @@ def _lesson_text(conn, code: str) -> str:
     row = conn.execute("SELECT content FROM ai_darslar WHERE lesson_code = %s", (code,)).fetchone()
     if not row:
         return ""
-    c = row["content"]
-    parts = [c.get("maqsad", "")] + [f"{x['sarlavha']}: {x['matn']}" for x in c.get("tushuntirish", [])]
-    parts += [f"Misol: {m['shart']} Javob: {m['javob']}" for m in c.get("misollar", [])]
+    c = row["content"]                                  # dars_v1 (maqsad, tushuntirish, misollar) yoki dars_v2
+    parts = [c.get("maqsad", ""), *(f"Maqsad: {x}" for x in c.get("maqsadlar", []))]
+    parts += [f"{x['sarlavha']}: {x['matn']}" for x in c.get("tushuntirish", []) + c.get("bolaklar", [])]
+    parts += [f"Misol: {m['shart']} Javob: {m['javob']}" for m in c.get("misollar", []) + c.get("namunalar", [])]
     return "\n".join(p for p in parts if p)[:LESSON_CHARS]
 
 

@@ -213,6 +213,25 @@ def test_daily_prefers_errors(app):
         assert len(per) == 5 and per.count(_sub("B")) == 3
 
 
+@pytest.mark.usefixtures("fresh_content")
+def test_daily_only_from_mastered_lessons(app):
+    """Talab 06.12: kunlik test faqat o'zlashtirilgan darslardan; birinchi dars o'zlashtirilgach ochiladi."""
+    with app.app_context():
+        _load({"M": {"A": [_q(f"a{i}") for i in range(9)], "B": [_q(f"b{i}") for i in range(9)]}})
+        uid, a_id, b_id = _uid(), _sub("A"), _sub("B")
+        with pytest.raises(tb.Unavailable):
+            tb.build(uid, "daily")
+        att, _ = tb.get_or_start(uid, "lesson", subtopic_id=a_id)          # A darsi ≥ 70% bilan topshirildi
+        at.save_answers(att, [{"pos": p, "at": 1, "v": _right(sn)} for p, (sn, *_x) in at._snapshots(att).items()])
+        at.finish(at.get(att.client_uuid, lock=True))
+        bad = db.session.scalar(select(Question).where(Question.text == "b0"))
+        db.session.add(ErrorItem(user_id=uid, subtopic_id=b_id, question_id=bad.id))   # B — xato bor, lekin o'zlashtirilmagan
+        db.session.commit()
+        assert tb.mastered_lessons(uid) == {a_id}
+        per = {p.subtopic_id for p in tb.build(uid, "daily").parts[0]}
+        assert per == {a_id}
+
+
 # ---------------- Baholash va progress ----------------
 
 def test_lesson_result_partial_credit_and_progress(app, client):
@@ -236,7 +255,9 @@ def test_lesson_result_partial_credit_and_progress(app, client):
     assert html.count("objection-sent.window") == 1 and "Mening javobim ham to‘g‘ri" in html
     assert client.get(f"/test/urinish/{u}").location.endswith("/natija")     # yakunlangan test qayta ochilmaydi
     assert "Dars testi: if operatori" in client.get("/app/natijalar").get_data(as_text=True)
-    assert "Qisman: 67%" in client.get(f"/app/natijalar/{rid}").get_data(as_text=True)
+    detail = client.get(f"/app/natijalar/{rid}").get_data(as_text=True)
+    assert "Qisman: 67%" in detail
+    assert "Darsga o‘tish" in detail and f"/app/dars/{tid}#k{sid}" in detail       # xato savoldan o'z darsiga (06.12)
     assert "89%" in client.get(f"/app/dars/{tid}").get_data(as_text=True)
 
 

@@ -330,7 +330,7 @@ def test_empty_plan(app, as_role):
 def test_tests_page_schedule(ctx, as_role):
     c = as_role("user")
     html = c.get("/app/testlar").get_data(as_text=True)
-    assert "Mavzu testi: T1" in html and "Yakuniy diagnostika" in html and "Birinchi mavzu o‘zlashtirilgach ochiladi" in html
+    assert "Mavzu testi: T1" in html and "Yakuniy diagnostika" in html and "Birinchi dars o‘zlashtirilgach ochiladi" in html
     for s in ("T1a", "T1b"):
         run("lesson", subtopic_id=sub(s))
     assert f"/test/savol?turi=mavzu&amp;mavzu={topic(1)}" in c.get("/app/testlar").get_data(as_text=True)

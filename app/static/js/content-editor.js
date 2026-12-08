@@ -161,7 +161,9 @@ window.rmContentEditor = function (cfg) {
       var empty = { text: { title: "", body: "" }, code: { title: "", code: "", lang: "" }, image: { src: "", alt: "", caption: "" },
                     table: { title: "", body: "", head: true }, mermaid: { title: "", code: "", alt: "" }, formula: { title: "", tex: "" },
                     video: { title: "", url: "" }, callout: { title: "", body: "" }, links: { links: [{ title: "", url: "" }] },
-                    quiz: { question: "", options: ["", "", ""], answer: 0 } };
+                    quiz: { type: "choice", title: "", question: "", options: ["", "", ""], answer: 0, why: ["", "", ""], idk: false,
+                            later: false, text: "", lang: "", code: "", choices_t: "", lines_t: "", reply: "", level: 1,
+                            accept_t: "", hints_t: "", errors_t: "", solution: "" } };
       var data = JSON.parse(JSON.stringify(empty[kind]));
       if (rmTm.kinds.indexOf(kind) !== -1) data.say = [];
       s.blocks.push({ id: null, key: this.key(), kind: kind, data: data });
@@ -196,6 +198,7 @@ window.rmContentEditor = function (cfg) {
     /* ---- Nazorat savoli (quiz): o'qituvchi rejimida dars davomida beriladi ---- */
     quizDrop: function (b, oi) {
       b.data.options.splice(oi, 1);
+      if (Array.isArray(b.data.why)) b.data.why.splice(oi, 1);
       if (b.data.answer === oi) b.data.answer = 0; else if (b.data.answer > oi) b.data.answer--;
     },
     known: function (k) { return this.kinds.some(function (x) { return x[0] === k; }); },

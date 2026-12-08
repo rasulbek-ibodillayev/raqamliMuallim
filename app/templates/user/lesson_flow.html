@@ -1,0 +1,185 @@
+{% extends "layouts/focus.html" %}
+{% from "partials/blocks.html" import render_block with context %}
+{% from "partials/teacher_ui.html" import teacher_ui with context %}
+{# Dars oqimi masala turlari bo'yicha (services/lesson_flow.py, dars rejasi 06.12). v — lesson_flow.screen.
+   Nazariya bosqichi — oldingi dars kabi: «O'qituvchi rejimi» / «O'quvchi rejimi» (teacher.js), jadvaldan keyin
+   «Tushunarli, davom et» / «Tushunmadim», oraliqda «Aqliy hujum» savoli (quiz bloki, practice.js) #}
+{% set theory = v.stage == 1 and not v.fb and not v.done %}
+{% block page_js %}<script defer src="{{ url_for('static', filename='js/calc.js') }}"></script>{% if theory %}<script defer src="{{ url_for('static', filename='js/tm-script.js') }}"></script><script defer src="{{ url_for('static', filename='js/practice.js') }}"></script><script defer src="{{ url_for('static', filename='js/teacher.js') }}"></script>{% endif %}{% endblock %}
+{% block title %}{{ sub.title }}{% endblock %}
+{% block bar %}
+<a class="btn btn-outline btn-sm" href="{{ url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ sub.id) }}">{{ icon("arrow-left", "ico-sm") }}<span class="hide-sm">{{ _("Darslar") }}</span></a>
+<div class="grow u-minw-0"><div class="strong truncate">{{ sub.title }}</div><div class="xs muted truncate">{{ topic.title }}</div></div>
+{% if theory %}
+<button class="btn btn-ai btn-sm tm-start no-print" type="button" data-tm-start>{{ _("O‘qituvchi rejimi") }}</button>
+<button class="btn btn-outline btn-sm tm-only no-print" type="button" data-tm-exit>{{ _("O‘quvchi rejimi") }}</button>
+<button class="icon-btn no-print" type="button" data-tm-mute aria-pressed="false" aria-label="{{ _('Ovozni o‘chirish') }}" title="{{ _('Ovozni o‘chirish') }}">{{ icon("volume") }}</button>
+{% endif %}
+{% endblock %}
+
+{% set bilim = v.type and v.type.kind == "bilim" %}
+{% set stage_names = [_("Kirish savoli"), _("Eslatma") if bilim else _("Nazariya"), _("Yechish usuli"), _("Yarim yechilgan masala"), _("Mashq") if bilim else _("Mustaqil masala")] %}
+
+{% macro answer_form(q, label) %}
+<form class="stack stack-sm" method="post" action="{{ url_for('user.lesson_flow', sid=sub.id) }}">
+  {{ csrf() }}<input type="hidden" name="action" value="javob">
+  {% if q.type == "single" %}
+  <fieldset class="stack stack-sm"><legend class="sr-only">{{ _("Javobni tanlang") }}</legend>
+    {% for o in q.options %}<label class="check fl-opt"><input type="radio" name="v" value="{{ o.k }}" required><span><b>{{ "ABCDEFGH"[loop.index0] }})</b> {{ o.html }}</span></label>{% endfor %}
+  </fieldset>
+  {% elif q.type == "multiple" %}
+  <fieldset class="stack stack-sm"><legend class="small muted">{{ _("Bir nechta to‘g‘ri javob bo‘lishi mumkin") }}</legend>
+    {% for o in q.options %}<label class="check fl-opt"><input type="checkbox" name="v" value="{{ o.k }}"><span><b>{{ "ABCDEFGH"[loop.index0] }})</b> {{ o.html }}</span></label>{% endfor %}
+  </fieldset>
+  {% else %}
+  <label class="label" for="fl-v">{{ label }}</label>
+  <input class="input" id="fl-v" name="v" autocomplete="off" required {% if q.hint %}aria-describedby="fl-hint"{% endif %}>
+  {% if q.hint %}<span class="hint" id="fl-hint">{{ q.hint }}</span>{% endif %}
+  {% endif %}
+  <div class="row row-sm wrap">
+    <button class="btn btn-primary" type="submit">{{ _("Javob berish") }}</button>
+    <button class="btn btn-ghost" type="submit" name="dk" value="1" formnovalidate>{{ icon("help", "ico-sm") }}{{ _("Bilmayman") }}</button>
+  </div>
+</form>
+{% endmacro %}
+
+{% macro question_body(q) %}
+<p class="strong fl-text">{{ q.text }}</p>
+{% if q.media %}<div class="stack">{{ q.media }}</div>{% endif %}
+{% if q.image %}<img class="q-image" src="{{ url_for('static', filename=q.image.src) }}" alt="{{ q.image.alt or '' }}">{% endif %}
+{% endmacro %}
+
+{% macro next_button(text, form_id=None) %}
+<form method="post" action="{{ url_for('user.lesson_flow', sid=sub.id) }}"{% if form_id %} id="{{ form_id }}"{% endif %}>{{ csrf() }}<input type="hidden" name="action" value="davom">
+  <button class="btn btn-primary" type="submit" autofocus>{{ text or _("Davom etish") }}{{ icon("arrow-right", "ico-sm") }}</button></form>
+{% endmacro %}
+
+{% macro methods_and_entry() %}
+{% if v.entry %}
+<div class="stack stack-sm fl-entry">
+  <span class="small muted">{{ _("Boshidagi savol:") }}</span>
+  {{ question_body(v.entry.question) }}
+</div>
+{% endif %}
+{# Bir nechta usul bo'lsa — tanlab ko'rish (JS'siz birinchisi ochiq, qolganlari yig'ilgan) #}
+{% for m in v.methods %}
+<details class="fl-method" {{ 'open' if loop.first }}>
+  <summary class="strong">{{ _("%(n)s-usul", n=loop.index) if v.methods|length > 1 else (_("Testda qanday topiladi") if bilim else _("Yechish usuli")) }}: {{ m.title }}</summary>
+  <ol class="fl-steps">{% for s in m.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+</details>
+{% endfor %}
+{% if v.entry %}
+<div class="stack stack-sm">
+  <span class="small strong">{{ _("Shu savolning yechimi") }}</span>
+  <ol class="fl-steps">{% for s in v.entry.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  <p class="small">{{ _("Javob:") }} <b class="t-green">{{ v.entry.right }}</b></p>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="stack stack-lg fl-wrap">
+  {# Masala turlari: bilgan (0-bosqichda to'g'ri) — yashil, o'tilgan — belgi, joriy — ajratilgan #}
+  <ol class="list-reset row row-sm wrap fl-types" aria-label="{{ _('Masala turlari') }}">
+    {% for t in v.types %}
+    <li class="fl-type {{ 'is-done' if v.done or loop.index0 < v.pos else ('is-current' if loop.index0 == v.pos else '') }}">
+      <span class="fl-num">{% if v.done or loop.index0 < v.pos %}{{ icon("check", "ico-sm") }}{% else %}{{ loop.index }}{% endif %}</span>{{ t }}
+      {% if loop.index0 in v.known %}<span class="xs t-green">· {{ _("bilasiz") }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+
+  {% if v.done and v.skipped %}
+  {# Dars attestatsiya savoliga to'g'ri javob bilan o'tildi (08.12) #}
+  <section class="card card-pad stack stack-sm" role="status">
+    <div class="alert alert-green">{{ icon("check-circle") }}<span><b>{{ _("To‘g‘ri!") }}</b> {{ _("Bu darsni bilasiz — dars o‘tilgan hisoblanadi.") }}</span></div>
+    {% if v.fb and v.fb.question %}{{ question_body(v.fb.question) }}
+    <p class="small">{{ _("To‘g‘ri javob:") }} <b class="t-green">{{ v.fb.right }}</b></p>
+    {% if v.fb.steps %}<ol class="fl-steps">{% for s in v.fb.steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}{% endif %}
+    <div class="row row-sm wrap">
+      {% if v.next %}<a class="btn btn-primary" href="{{ url_for('user.lesson_flow', sid=v.next) if v.next_flow else url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ v.next) }}">{{ _("Keyingi darsga") }}{{ icon("arrow-right", "ico-sm") }}</a>
+      {% else %}<a class="btn btn-primary" href="{{ url_for('user.lesson_topic', topic_id=topic.id) }}">{{ _("Darslar ro‘yxatiga") }}</a>{% endif %}
+    </div>
+  </section>
+
+  {% elif v.done and not v.fb %}
+  <section class="card card-pad stack stack-sm center items-center">
+    <span class="ai-mark lg">{{ icon("check-circle") }}</span>
+    <h1>{{ _("Masala turlari o‘zlashtirildi") }}</h1>
+    <p class="lead">{{ _("Endi dars testi: har turdan bittadan savol. 70%% va undan yuqori bo‘lsa — keyingi dars, aks holda dars qaytadan o‘tiladi (savollar takrorlanmaydi).") }}</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('test.question', turi='dars', dars=sub.id) }}">{{ _("Dars testini boshlash") }}</a>
+  </section>
+
+  {% elif v.fb %}{% set f = v.fb %}
+  <section class="card card-pad stack stack-sm" role="status">
+    {% if f.ok %}<div class="alert alert-green">{{ icon("check-circle") }}<span><b>{{ _("To‘g‘ri!") }}</b>
+      {% if f.known %}{{ _("Bu turni bilasiz — keyingisiga o‘tamiz.") }}{% elif v.done or v.stage == 0 %}{{ _("Bu tur o‘zlashtirildi — keyingisiga o‘tamiz.") }}{% endif %}</span></div>
+    {% elif f.dk %}<div class="alert alert-yellow">{{ icon("info") }}<span>{{ _("Hechqisi yo‘q — hozir o‘rganamiz.") }}</span></div>
+    {% elif not f.reveal %}<div class="alert alert-red">{{ icon("x-circle") }}<span><b>{{ _("Noto‘g‘ri.") }}</b> {% if f.mine %}{{ _("Javobingiz:") }} {{ f.mine }}.{% endif %} {{ _("Hozir mavzuni tushuntiramiz — yechimini ham ko‘rasiz.") }}</span></div>
+    {% else %}<div class="alert alert-red">{{ icon("x-circle") }}<span><b>{{ _("Noto‘g‘ri.") }}</b> {% if f.mine %}{{ _("Javobingiz:") }} {{ f.mine }}{% endif %}</span></div>{% endif %}
+    {% if f.question %}{{ question_body(f.question) }}{% endif %}
+    {% if f.reveal %}
+    <p class="small">{{ _("To‘g‘ri javob:") }} <b class="t-green">{{ f.right }}</b></p>
+    {% if f.steps %}<ol class="fl-steps">{% for s in f.steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
+    {% endif %}
+    <div>{{ next_button() }}</div>
+  </section>
+
+  {% else %}
+  {# Hisob savoli (javob son) — testdagidek o'ng tomonda kalkulyator (telefonda — savol ostida) #}
+  {% set calc = v.question is defined and v.question and v.question.calc and v.stage in (0, 3, 4) %}
+  {% if calc %}<div class="q-layout"><div class="q-main">{% endif %}
+  <section class="card card-pad stack stack-sm">
+    {% if v.stage == 0 and v.att is defined %}<span class="eyebrow">{{ _("Attestatsiya savoli") }} · {{ _("dars boshida") }}</span>
+    {% else %}<span class="eyebrow">{{ _("%(n)s-tur", n=v.type.n) }} · {{ v.type.title }} · {{ stage_names[v.stage] }}</span>{% endif %}
+
+    {% if v.stage == 0 and v.att is defined %}
+    {% if v.att.manba %}<p class="small"><b>{{ _("Manba:") }}</b> {{ v.att.manba }}</p>{% endif %}
+    <p class="small muted">{{ _("Dars shu savoldan boshlanadi. To‘g‘ri ishlasangiz, keyingi darsga o‘tamiz; bilmasangiz — mavzuni tushuntiramiz.") }}</p>
+    {{ question_body(v.question) }}
+    {{ answer_form(v.question, _("Javobingiz")) }}
+
+    {% elif v.stage == 0 %}
+    <p class="small muted">{{ _("Avval bilimingizni tekshiramiz. To‘g‘ri ishlasangiz, bu turga to‘xtalmaymiz.") }}</p>
+    {{ question_body(v.question) }}
+    {{ answer_form(v.question, _("Javobingiz")) }}
+
+    {% elif v.stage == 1 %}
+    {# data-tm-*: teacher.js qadamlarni shu bloklardan tuzadi; «t<tur>-<n>» — «Tushunmadim»da AI tushuntiradigan blok #}
+    <div class="fl-theory tm-veil" data-tm-layout>
+    <article class="stack stack-lg" data-teacher data-practice-gate data-tm-new data-tm-again data-resume="oqim-{{ sub.id }}" data-tm-next="#fl-next"
+             data-tutor-url="{{ url_for('user.tutor', mavzu=sub.title) }}" data-explain-url="{{ url_for('user.lesson_explain') }}"
+             data-topic-id="{{ topic.id }}"{% if tts_on %} data-tts-url="{{ url_for('user.lesson_voice') }}"{% endif %}>
+      <section class="stack stack-lg" data-toc-section>
+        <div class="prose"><h2>{{ v.type.title }}</h2></div>
+        {% for b in v.theory %}<div data-tm-block="{{ b.kind }}" data-tm-id="t{{ v.type.id }}-{{ loop.index0 }}">{{ render_block(b, v.type.title) }}</div>{% endfor %}
+        {# data-tm-tail: o'qituvchi rejimida eslatma tugagach («Tushunarli bo'ldimi?» bilan) ochiladi; o'quvchi rejimida —
+           «Aqliy hujum»ga javobdan keyin (practice.js) #}
+        {% if bilim %}<div class="stack stack-sm" data-tm-tail>{{ methods_and_entry() }}</div>{% endif %}
+        <div data-tm-end>{{ next_button(_("Mashq qilish") if bilim else _("Yechish usuliga o‘tish"), "fl-next") }}</div>
+      </section>
+    </article>
+    </div>
+
+    {% elif v.stage == 2 %}
+    {{ methods_and_entry() }}
+    <div>{{ next_button(_("Mashq qilish")) }}</div>
+
+    {% elif v.stage == 3 %}
+    <p class="small muted">{{ _("Yechim boshlab berilgan — davom ettiring va javobni kiriting.") }}</p>
+    {{ question_body(v.question) }}
+    <ol class="fl-steps fl-given">{% for s in v.question.steps %}<li>{{ s }}</li>{% endfor %}<li class="muted">…</li></ol>
+    {{ answer_form(v.question, _("Javobingiz")) }}
+
+    {% elif v.stage == 4 %}
+    {% if bilim %}<p class="small muted">{{ _("Mashq: %(n)s ta to‘g‘ri javobdan keyin keyingi turga o‘tamiz. To‘g‘ri javoblar: %(k)s / %(n)s.", n=v.need, k=v.ok_n) }}</p>
+    {% else %}<p class="small muted">{{ _("Endi o‘zingiz to‘liq yeching.") }}</p>{% endif %}
+    {{ question_body(v.question) }}
+    {{ answer_form(v.question, _("Javobingiz")) }}
+    {% endif %}
+  </section>
+  {% if calc %}</div><div class="q-side stack">{% include "partials/calculator.html" %}</div></div>{% endif %}
+  {% endif %}
+</div>
+{% if theory %}{{ teacher_ui(url_for('user.tutor', mavzu=sub.title), url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ sub.id),
+                            _("Savolingiz bo‘lsa, AI tutordan so‘rang. Keyin yechish usuliga o‘tamiz.")) }}{% endif %}
+{% endblock %}

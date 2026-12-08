@@ -2,7 +2,8 @@
    Sxema (mermaid): oldindan tayyorlangan SVG bo'lsa (data.svg) — <img> orqali (SVG ichidagi skriptlar ishlamaydi),
    aks holda sxema matni kod sifatida. Formula: KaTeX ulanguncha TeX matni. Video: CSP tashqi iframe'ga ruxsat
    bermaydi, shuning uchun havola. «Yechimli masala» (example) darsda ko'rsatilmaydi (Tuzatish 24.11).
-   Nazorat savoli (quiz) ham chizilmaydi: uni faqat «O'qituvchi rejimi» dars davomida so'raydi (teacher.js, data-tm-quiz). #}
+   Mashq (quiz): savol matni serverda, interaktiv qismi practice.js da (data-practice); javob qurilmada tekshiriladi va
+   saqlanmaydi. O'qituvchi rejimi mashqqa yetganda to'xtab, javobni kutadi (teacher.js). #}
 {% macro paragraphs(text) %}{% for p in (text or "").split("\n\n") if p.strip() %}<p>{{ p }}</p>{% endfor %}{% endmacro %}
 
 {% macro render_block(b, part_name="") %}
@@ -36,6 +37,15 @@
 {% elif b.kind == "links" %}
 <section class="stack stack-sm"><h3>{{ _("Qo‘shimcha ma’lumot") }}</h3>
   <ul class="list-reset stack stack-sm">{% for x in d.links or [] if x.url and x.url.startswith("https://") %}<li><a class="link row row-sm" href="{{ x.url }}" target="_blank" rel="noopener noreferrer">{{ icon("link", "ico-sm") }}{{ x.title or x.url }}</a></li>{% endfor %}</ul>
+</section>
+{% elif b.kind == "quiz" %}
+{% set t = d.type if d.type in ("choice", "fill", "order", "self", "task") else "choice" %}
+<section class="practice stack stack-sm" data-practice="{{ d|tojson|forceescape }}" data-type="{{ t }}">
+  <div class="row row-sm xs practice-head">{{ icon("help", "ico-sm") }}<span class="strong">{{ d.title or {"choice": _("Savol"), "fill": _("Bo‘sh joyni to‘ldiring"), "order": _("Qatorlarni tartiblang"), "self": _("O‘zingizni tekshiring"), "task": _("Masala")}[t] }}</span></div>
+  {% if d.question %}<div class="prose practice-q">{{ paragraphs(d.question) }}</div>{% endif %}
+  {% if t == "self" and d.code %}{{ code(d.code, d.lang or "Python") }}{% endif %}
+  <div class="stack stack-sm" data-practice-body></div>
+  <p class="small practice-msg" data-practice-msg role="status" aria-live="polite"></p>
 </section>
 {% elif b.kind == "callout" %}
 <section class="alert alert-col">{% if d.title %}<div class="strong">{{ d.title }}</div>{% endif %}{{ paragraphs(d.body or d.text) }}</section>

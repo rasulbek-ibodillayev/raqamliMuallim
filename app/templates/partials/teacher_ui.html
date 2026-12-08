@@ -1,0 +1,67 @@
+{# O'qituvchi rejimi (teacher.js) oynalari: tushunarli bo'ldimi, nazorat savoli, vizual blokdan keyin «Tushunarli, davom et»,
+   rejim tanlash va pastki boshqaruv paneli. Dars sahifasi (user/lesson_topic.html) va dars oqimi (user/lesson_flow.html) #}
+{% macro teacher_ui(tutor_url, leave_url, check_text=None) %}
+{# O'qituvchi rejimi: dars oxiridagi pauza va pastki boshqaruv paneli (teacher.js) #}
+<div class="card card-pad stack stack-sm tm-check no-print" role="dialog" aria-labelledby="tm-check-title" data-tm-checkcard hidden>
+  <div class="strong" id="tm-check-title">{{ _("Tushunarli bo‘ldimi?") }}</div>
+  <p class="small muted">{{ check_text or _("Savolingiz bo‘lsa, AI tutordan so‘rang. Keyin dars testini topshirish yoki davom etish mumkin.") }}</p>
+  <div class="row wrap row-sm">
+    <button class="btn btn-primary btn-sm" type="button" data-tm-continue>{{ _("Davom etish") }}{{ icon("arrow-right", "ico-sm") }}</button>
+    <a class="btn btn-ai btn-sm" href="{{ tutor_url }}" data-tm-tutor>{{ icon("sparkle", "ico-sm") }}{{ _("AI tutordan so‘rash") }}</a>
+  </div>
+</div>
+{# Nazorat savoli: dars to'xtaydi, javobdan keyin karta yo'qoladi va dars davom etadi (javob saqlanmaydi) #}
+<div class="card card-pad stack stack-sm tm-ask no-print" role="dialog" aria-labelledby="tm-ask-q" data-tm-ask hidden>
+  <div class="row row-sm xs muted">{{ icon("help", "ico-sm") }}<span data-tm-ask-label>{{ _("Savol") }}</span></div>
+  <div class="strong" id="tm-ask-q" data-tm-ask-q></div>
+  <div class="stack stack-sm" data-tm-ask-opts role="group" aria-labelledby="tm-ask-q"></div>
+  <p class="small" data-tm-ask-msg role="status" aria-live="polite"></p>
+</div>
+{# Vizual blokdan keyin (jadval, rasm, chizma, formula, kod): «Tushunarli, davom et» yoki «Tushunmadim» — AI tutor shu blokni
+   boshqa usulda tushuntiradi (POST /app/dars/tushuntir, services/ai_tutor.py) #}
+<div class="card card-pad stack stack-sm tm-ask tm-look no-print" role="dialog" aria-labelledby="tm-look-q" data-tm-look hidden>
+  <div class="row row-sm xs muted">{{ icon("eye", "ico-sm") }}<span>{{ _("Shoshilmang: diqqat bilan ko‘rib chiqing") }}</span></div>
+  <div class="strong" id="tm-look-q" data-tm-look-q></div>
+  <div class="stack stack-sm tm-look-ai" data-tm-look-ai hidden>
+    <div class="row row-sm xs t-ai">{{ icon("sparkle", "ico-sm") }}<span>{{ _("AI tutor boshqacha tushuntiradi") }}</span></div>
+    <div class="small stack stack-sm" data-tm-look-text aria-live="polite"></div>
+  </div>
+  <div class="row wrap row-sm">
+    <button class="btn btn-primary btn-sm" type="button" data-tm-look-ok><span data-tm-look-ok-t>{{ _("Tushunarli, davom et") }}</span>{{ icon("arrow-right", "ico-sm") }}</button>
+    <button class="btn btn-ai btn-sm" type="button" data-tm-look-no>{{ icon("sparkle", "ico-sm") }}<span data-tm-look-no-t>{{ _("Tushunmadim") }}</span></button>
+    <a class="btn btn-ghost btn-sm" href="{{ tutor_url }}" data-tm-look-tutor hidden>{{ _("AI tutor bilan suhbat") }}</a>
+  </div>
+</div>
+{# Yangi darsni birinchi ochganda: qaysi rejimda o'qiladi (teacher.js; bir marta, shu qurilmada) #}
+<div class="sheet-backdrop tm-choose-wrap no-print" data-tm-choose hidden>
+  <div class="sheet stack stack-lg tm-choose" role="dialog" aria-modal="true" aria-labelledby="tm-choose-t">
+    <div class="sheet-grip"></div>
+    <div class="stack stack-sm">
+      <h2 id="tm-choose-t">{{ _("Darsni qaysi rejimda o‘qiysiz?") }}</h2>
+      <p class="small muted">{{ _("Rejimni tepadagi tugma bilan istalgan payt almashtirishingiz mumkin.") }}</p>
+    </div>
+    <div class="tm-choice-grid">
+      <button class="tm-choice" type="button" data-tm-pick="teacher">
+        <span class="list-ico tm-choice-ico">{{ icon("volume") }}</span>
+        <span class="strong">{{ _("O‘qituvchi rejimi") }}</span>
+        <span class="small muted">{{ _("Dars ovoz bilan tushuntiriladi: matn yozib boriladi, sxemalar chiziladi, oraliqda savol beriladi.") }}</span>
+      </button>
+      <button class="tm-choice" type="button" data-tm-pick="student">
+        <span class="list-ico tm-choice-ico">{{ icon("book") }}</span>
+        <span class="strong">{{ _("O‘quvchi rejimi") }}</span>
+        <span class="small muted">{{ _("Darsni o‘zingiz o‘qiysiz: butun matn birdaniga ochiq.") }}</span>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="tm-bar no-print" data-tm-bar hidden role="region" aria-label="{{ _('O‘qituvchi rejimi') }}">
+  <div class="tm-bar-progress" data-tm-progress></div>
+  <div class="tm-bar-inner">
+    <button class="icon-btn" type="button" data-tm-prev aria-label="{{ _('Oldingi qadam') }}">{{ icon("arrow-left") }}</button>
+    <button class="tm-play" type="button" data-tm-play aria-label="{{ _('Pauza') }}"><svg class="ico" aria-hidden="true"><use href="#i-pause"></use></svg></button>
+    <button class="icon-btn" type="button" data-tm-next aria-label="{{ _('Keyingi qadam') }}">{{ icon("arrow-right") }}</button>
+    <button class="btn btn-ghost btn-sm tm-speed" type="button" data-tm-speed aria-label="{{ _('Tezlik') }}">1×</button>
+  </div>
+  <a class="btn btn-outline btn-sm tm-leave" href="{{ leave_url }}" aria-label="{{ _('Darsdan chiqish') }}" title="{{ _('Darsdan chiqish') }}">{{ icon("logout", "ico-sm") }}<span class="hide-sm">{{ _("Darsdan chiqish") }}</span></a>
+</div>
+{% endmacro %}

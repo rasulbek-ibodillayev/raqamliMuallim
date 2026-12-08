@@ -34,7 +34,10 @@ def record(a: TestAttempt, snaps: dict) -> None:
     if a.kind == "lesson" and a.topic_id:
         _lesson(a)
     elif a.kind == "topic" and a.topic_id:
-        _topic_result(_row(a.user_id, a.topic_id), int(a.score_pct))
+        p = _row(a.user_id, a.topic_id)
+        _topic_result(p, int(a.score_pct))
+        if a.score_pct < scoring.PASS_MIN:          # faqat xato qilingan darslar qayta (dars rejasi 06.12)
+            _redo_lessons(a, p, snaps)
     elif a.kind == "diagnostic":
         _diagnostic(a)
     elif a.kind == "interim":
@@ -77,6 +80,23 @@ def upgrade(a: TestAttempt, items: list, snaps: dict, old_pct: float) -> None:
 
 
 LESSON_FLAG = "dars:"
+REDO_FLAG = "qayta:"
+
+
+def redo(p: UserTopicProgress | None) -> set[int]:
+    """Mavzu testida xato qilingan, qayta o'zlashtiriladigan darslar (yangi dars testi ≥ 70% bilan yopiladi)."""
+    return {int(f[len(REDO_FLAG):]) for f in (p.flags if p is not None else None) or []
+            if isinstance(f, str) and f.startswith(REDO_FLAG) and f[len(REDO_FLAG):].isdigit()}
+
+
+def _redo_lessons(a: TestAttempt, p: UserTopicProgress, snaps: dict) -> None:
+    from . import lesson_flow
+    gone = set(a.settings_snapshot.get("dropped", []))
+    wrong = {snaps[i.position][1] for i in a.items if i.position not in gone and (i.score or 0) < 100}
+    for sid in wrong:
+        lesson_flow.reset(a.user_id, sid)
+    p.flags = sorted({*(p.flags or []), *(f"{REDO_FLAG}{sid}" for sid in wrong)})
+    _lesson_pct(a.user_id, a.topic_id, p)
 
 
 def _diagnostic(a: TestAttempt) -> None:
@@ -130,15 +150,22 @@ def _lesson(a: TestAttempt) -> None:
     p = _row(a.user_id, a.topic_id)
     if p.status == "none":
         p.status = "learn"
+    if a.subtopic_id and a.score_pct is not None:
+        if a.score_pct >= scoring.PASS_MIN:              # qayta o'zlashtirilgan dars yopildi
+            p.flags = [f for f in (p.flags or []) if f != f"{REDO_FLAG}{a.subtopic_id}"]
+        else:                                            # dars oqimi boshidan (savollar takrorlanmaydi)
+            from . import lesson_flow
+            lesson_flow.reset(a.user_id, a.subtopic_id)
     _lesson_pct(a.user_id, a.topic_id, p)
 
 
 def _lesson_pct(user_id: int, topic_id: int, p: UserTopicProgress) -> None:
     """lesson_pct — ≥ 70% topshirilgan yoki diagnostikada o'tilgan (skipped) darslar ulushi."""
     from .catalog import lesson_scores, lessons_by_topic
-    scores, done = lesson_scores(user_id, topic_id), skipped(p)
+    scores, done, again = lesson_scores(user_id, topic_id), skipped(p), redo(p)
     lessons = lessons_by_topic(topic_id).get(topic_id, [])
-    ok = sum(1 for x in lessons if not x["testable"] or x["id"] in done or scores.get(x["id"], 0) >= scoring.PASS_MIN)
+    ok = sum(1 for x in lessons if x["id"] not in again and (
+        not x["testable"] or x["id"] in done or scores.get(x["id"], 0) >= scoring.PASS_MIN))
     p.lesson_pct = round(100 * ok / len(lessons)) if lessons else 0
 
 

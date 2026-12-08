@@ -163,7 +163,7 @@ LEARN_PLAN = [
                  _L("elif zanjiri", mn=6), _L("Ichma-ich shartlar", mn=6)],
      "test": None},
     {"kind": "test", "type": "daily", "name": "Kunlik test", "state": "done", "pct": 80, "min": 3, "rid": 9,
-     "note": "Ko‘p xato qilayotgan mavzulardan"},
+     "note": "O‘zlashtirilgan darslardan, avval xato qilinganlari"},
     {"kind": "test", "type": "weekly", "name": "Haftalik test", "state": "due", "min": 20,
      "note": "Bugun yakshanba · o‘zlashtirilgan mavzulardan"},
     {"kind": "topic", "id": 5, "name": "Python: sikllar (for, while)", "state": "locked", "date": "24-noyabr", "min": 45,

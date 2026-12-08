@@ -71,6 +71,25 @@ def init_app(app):
                    f"{c['blocks']} blok, {c['questions']} savol. Avval bor bo'lgani uchun o'tkazilgan savollar: "
                    f"{r.skipped_questions}.")
 
+    @app.cli.command("oqim-yuklash")
+    @click.argument("mavzular", nargs=-1)
+    def load_flow(mavzular):
+        """Dars oqimi kontenti (masala turlari, dars rejasi 06.12): app/content/oqim/<mavzu>.json. Mavzu berilmasa — hammasi.
+
+        Avval fayl tekshiriladi: xato bo'lsa shu mavzu yozilmaydi. Qayta yuklash xavfsiz (o'zgargan savol — yangi versiya)."""
+        from .services import flow_content as fc
+        codes = mavzular or sorted(p.stem for p in fc.DIR.glob("*.json"))
+        for code in codes:
+            try:
+                r = fc.load(fc.read(code))
+            except FileNotFoundError:
+                raise click.ClickException(f"{code}: fayl yo'q ({fc.DIR})")
+            except fc.FlowError as e:
+                for err in e.errors[:50]:
+                    click.echo(f"  - {err}", err=True)
+                raise click.ClickException(f"{code}: {len(e.errors)} ta xato, bazaga yozilmadi")
+            click.echo(f"{code}: {r['turlar']} tur, yangi savol {r['savollar']}, yangilangan {r['yangilandi']}, arxivlangan {r['arxivlandi']}")
+
     @app.cli.command("katalog-yuklash")
     @click.option("--versiya", default="2025", help="ai_service/spetsifikatsiya/<versiya>.json va darslar-<versiya>.json")
     @click.option("--eskilarini-almashtirish", "replace", is_flag=True,

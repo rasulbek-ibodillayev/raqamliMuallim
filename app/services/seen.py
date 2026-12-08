@@ -52,3 +52,10 @@ def ever_given(question_id: int) -> bool:
     item = select(AttemptItem.attempt_id).where(AttemptItem.question_id == question_id).limit(1)
     return (db.session.scalar(item) is not None
             or db.session.scalar(given_to(question_id).limit(1)) is not None)
+
+
+def last_seen(user_id: int):
+    """SQL ifoda: savol shu foydalanuvchiga oxirgi marta berilgan test boshlangan vaqt (berilmagan bo'lsa NULL).
+    Zaxira tugaganda eng uzoq vaqt oldin ko'rilgan savolni tanlash uchun (test_builder._by_type)."""
+    return (select(func.max(TestAttempt.started_at)).join(AttemptItem, AttemptItem.attempt_id == TestAttempt.id)
+            .where(TestAttempt.user_id == user_id, AttemptItem.question_id == Question.id).correlate(Question).scalar_subquery())

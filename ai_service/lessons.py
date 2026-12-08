@@ -1,10 +1,15 @@
-"""13e: dars qoralamalari — darslar katalogi (spetsifikatsiya/darslar-<versiya>.json) bo'yicha, 8.1 shablonida.
+"""13e: dars qoralamalari — darslar katalogi (spetsifikatsiya/darslar-<versiya>.json) bo'yicha, `dars_v2` tuzilmasida
+(«dars reja.docx», 2026-12-05: mukammallashtirilgan dars tuzilmasi).
 
 Har dars uchun modelga: dars nomi, mazmuni, darajasi, oldingi va keyingi dars, darslik parchalari (RAG, faqat bilim
-manbalari), barg konspekti (bor bo'lsa) va attestatsiyada tushgan 2 ta o'xshash savol (namuna). Model tuzilgan JSON
-qaytaradi; u tekshiriladi va sayt dars bloklariga (`content_blocks.kind/data`) aylantiriladi:
-maqsad (callout) → tushuntirish (text) → ko'rgazma (table / mermaid / code) → misollar (callout) → tipik xatolar
-(callout) → xulosa (text) → nazorat savollari (quiz). Saytda faqat ekspert tasdig'idan keyin ko'rsatiladi.
+manbalari), barg konspekti (bor bo'lsa), shu darsga bog'langan attestatsiya va namunaviy savollar (masala turlari shulardan)
+va ekspert tasdiqlagan yechish usullari. Model tuzilgan JSON qaytaradi; u tekshiriladi va sayt dars bloklariga
+(`content_blocks.kind/data`) aylantiriladi:
+maqsadlar → takrorlash va bashorat savoli → tushuntirish bo'laklari (har biri ko'rgazma va tekshiruv savoli bilan) →
+bashorat javobi → yechilgan namunalar (qadam nomlari, kuzatish jadvali, «nega?») → xatoli namuna → yarim yechilgan masalalar
+(A, B — bo'sh joy, C — qadam nomlari) va Parsons → mustaqil amaliyot (3 daraja, maslahatlar, xato sabablari) → tipik
+xatolar → xulosa. Interaktiv qismlar — `quiz` bloki turlari (choice, fill, order, self, task): javobi qurilmada
+tekshiriladi va saqlanmaydi. Saytda faqat ekspert tasdig'idan keyin ko'rsatiladi.
 
     python -m ai_service dars [dars_kodi ...] [--mavzu 1.2.1a] [--soni N] [--qayta] [--max-rpm 6]
 
@@ -26,9 +31,11 @@ CATALOG = Path(__file__).resolve().parent / "spetsifikatsiya" / "darslar-{v}.jso
 VERSION = "2025"
 RAG_K = 4
 KONSPEKT_CHARS = 1800
+LESSON_QUESTIONS = 10
 TEXT_MAX = 1500
 MAX_WAIT = 900
 _MERMAID = re.compile(r"^(flowchart|graph)\s+(TD|TB|LR|BT|RL)\b")
+_BLANK = re.compile(r"\[\[([^\[\]\n]{1,200})\]\]")
 
 
 class BadLesson(ValueError):
@@ -79,6 +86,44 @@ def _samples(conn, lesson: dict, n: int = 2) -> list[str]:
     return out
 
 
+def _answer_text(qtype: str, options: list, answer) -> str:
+    if not isinstance(answer, dict):
+        return ""
+    keys = [k for k in answer.get("keys") or [] if isinstance(k, int) and 0 <= k < len(options)]
+    if keys:
+        return ", ".join("ABCDEFGH"[k] for k in keys)
+    return str(answer.get("value") or "")[:200]
+
+
+def _lesson_questions(conn, lesson: dict, n: int = LESSON_QUESTIONS) -> list[str]:
+    """Shu darsga bog'langan savollar (attestatsiyadagisi oldin, kalitlisi oldin, turli savollar — xesh tartibida).
+    Darsga bog'langan savol bo'lmasa — bargdagi o'xshash attestatsiya savollari (_samples)."""
+    rows = conn.execute(
+        "SELECT q.qtype, q.text, q.options, q.answer, bool_or(s.session_kind = 'attestatsiya') AS att "
+        "FROM src_questions q LEFT JOIN src_question_occurrences o ON o.question_id = q.id "
+        "LEFT JOIN rag_sources s ON s.id = o.source_id "
+        "WHERE q.lesson_code = %s AND q.verdict IS DISTINCT FROM 'tashqi' GROUP BY q.id "
+        "ORDER BY bool_or(s.session_kind = 'attestatsiya') DESC NULLS LAST, (q.answer IS NOT NULL) DESC, md5(q.id::text) "
+        "LIMIT %s", (lesson["kod"], n)).fetchall()
+    if not rows:
+        return _samples(conn, lesson)
+    out = []
+    for r in rows:
+        opts = r["options"] or []
+        key = _answer_text(r["qtype"], opts, r["answer"])
+        out.append(("[attestatsiya] " if r["att"] else "") + r["text"][:600]
+                   + ("\n" + "\n".join(f"{'ABCDEFGH'[i]}) {o}" for i, o in enumerate(opts[:8])) if opts else "")
+                   + (f"\nJavob: {key}" if key else ""))
+    return out
+
+
+def _methods(conn, code: str, n: int = 3) -> list[str]:
+    from .review import blocks_text
+    rows = conn.execute("SELECT title, blocks FROM ai_usullar WHERE lesson_code = %s ORDER BY id LIMIT %s",
+                        (code, n)).fetchall()
+    return [f"{r['title']}\n{blocks_text(r['blocks'])[:1200]}" for r in rows]
+
+
 def build_request(conn, cfg: Config, lesson: dict) -> tuple[router.Request, list[dict]]:
     system, pv = prompt("dars")
     chunks = tutor._context(conn, cfg, f"{lesson['nom']}. {lesson['mazmun']}", topic=lesson["barg"], k=RAG_K)
@@ -89,19 +134,22 @@ def build_request(conn, cfg: Config, lesson: dict) -> tuple[router.Request, list
              f"Tavsiya etilgan ko'rgazma: {', '.join(lesson['usullar']) or 'matn'}",
              "Bosh mavzu darslari (har biri alohida yoziladi — boshqa darslar mavzusini shu darsga olib kirma):\n"
              + "\n".join(lesson["royxat"]),
-             f"Oldingi dars: {lesson['oldingi'] or '— (bosh mavzuning birinchi darsi)'}",
+             f"Oldingi dars: {lesson['oldingi'] or '— (bosh mavzuning birinchi darsi: takrorlash = null)'}",
              f"Keyingi dars: {lesson['keyingi'] or '— (oxirgi dars)'}"]
     kons = _konspekt(conn, lesson["barg"])
     if kons:
         parts.append("Mavzu konspekti:\n" + kons)
     if chunks:
         parts.append("Darslik parchalari:\n" + "\n---\n".join(f"[{c['nom']}, {c['bet']}-bet]\n{c['text']}" for c in chunks))
-    samples = _samples(conn, lesson)
-    if samples:
-        parts.append("Attestatsiyada tushgan savollar (namuna):\n" + "\n---\n".join(samples))
+    questions = _lesson_questions(conn, lesson)
+    if questions:
+        parts.append("Shu darsga oid savollar (masala turlarini shulardan aniqla):\n" + "\n---\n".join(questions))
+    methods = _methods(conn, lesson["kod"])
+    if methods:
+        parts.append("Ekspert tasdiqlagan yechish usullari:\n" + "\n---\n".join(methods))
     req = router.Request(profile="quality", kind="dars", json_mode=True, cache=False, prompt_version=pv,
-                         required_keys=("maqsad", "tushuntirish", "misollar", "mashq", "xulosa"),
-                         max_tokens=5000, temperature=0.3,
+                         required_keys=("maqsadlar", "bolaklar", "namunalar", "amaliyot", "xulosa"),
+                         max_tokens=12000, temperature=0.3,
                          messages=[{"role": "system", "content": system}, {"role": "user", "content": "\n\n".join(parts)}])
     return req, chunks
 
@@ -123,36 +171,44 @@ def _str(v, limit: int = TEXT_MAX) -> str:
     return prose(" ".join(str(v).split()))[:limit] if isinstance(v, (str, int, float)) and str(v).strip() else ""
 
 
+def _text(v, limit: int = TEXT_MAX) -> str:
+    """Qatorlari saqlanadigan matn (qadamlar, kod): har qator ichidagi bo'shliqlar ixchamlanadi."""
+    if not isinstance(v, str):
+        return ""
+    lines = [" ".join(x.split()) for x in v.strip().split("\n")]
+    return prose("\n".join(lines).strip())[:limit]
+
+
+def _code(v, limit: int = 3000) -> str:
+    return v.strip("\n")[:limit] if isinstance(v, str) and v.strip() else ""
+
+
 def _lines(v, limit: int = 500) -> list[str]:
     return [s for s in (_str(x, limit) for x in (v if isinstance(v, list) else [])) if s]
 
 
-def validate(data: dict) -> dict:
-    """Model JSON → tozalangan tuzilma. Majburiy qismlar yetishmasa BadLesson."""
-    out = {"maqsad": _str(data.get("maqsad"), 600), "kirish_savoli": _str(data.get("kirish_savoli"), 400)}
-    out["tushuntirish"] = [{"sarlavha": _str(x.get("sarlavha"), 200), "matn": _str(x.get("matn"))}
-                           for x in data.get("tushuntirish") or [] if isinstance(x, dict) and _str(x.get("matn"))][:6]
-    out["misollar"] = [{"shart": _str(x.get("shart"), 800), "yechim": _lines(x.get("yechim"))[:10],
-                        "javob": _str(x.get("javob"), 300)}
-                       for x in data.get("misollar") or [] if isinstance(x, dict) and _str(x.get("shart"))][:3]
-    quiz = []
-    for x in data.get("mashq") or []:
-        if not isinstance(x, dict):
-            continue
-        opts = _lines(x.get("variantlar"), 300)
-        right = x.get("togri")
-        if _str(x.get("savol")) and 3 <= len(opts) <= 6 and len(set(opts)) == len(opts) \
-                and isinstance(right, int) and not isinstance(right, bool) and 0 <= right < len(opts):
-            quiz.append({"savol": _str(x.get("savol"), 600), "variantlar": opts, "togri": right,
-                         "izoh": _str(x.get("izoh"), 600)})
-    out["mashq"] = quiz[:4]
-    out["xatolar"] = _lines(data.get("xatolar"))[:5]
-    out["xulosa"] = _lines(data.get("xulosa"))[:5]
-    out["korgazma"] = _visual(data.get("korgazma"))
-    missing = [k for k in ("maqsad", "tushuntirish", "misollar", "mashq", "xulosa") if not out[k]]
-    if missing:
-        raise BadLesson("yetishmaydi: " + ", ".join(missing))
+def _choice(v, why: bool = True) -> dict | None:
+    """Variantli savol: 3–6 xil variant, to'g'ri javob indeksi; izohlar soni variantlarga teng bo'lmasa tashlanadi."""
+    if not isinstance(v, dict):
+        return None
+    q, opts, right = _str(v.get("savol"), 800), _lines(v.get("variantlar"), 300), v.get("togri")
+    if not q or not 3 <= len(opts) <= 6 or len({o.casefold() for o in opts}) != len(opts) \
+            or not isinstance(right, int) or isinstance(right, bool) or not 0 <= right < len(opts):
+        return None
+    out = {"savol": q, "variantlar": opts, "togri": right}
+    notes = [_str(x, 400) for x in v.get("izohlar") or []] if why and isinstance(v.get("izohlar"), list) else []
+    if len(notes) == len(opts) and any(notes):
+        out["izohlar"] = notes
     return out
+
+
+def _table(v) -> dict | None:
+    if not isinstance(v, dict):
+        return None
+    head = _lines(v.get("ustunlar"), 200)[:8]
+    rows = [[_str(c, 300) for c in r][:len(head)] for r in v.get("qatorlar") or [] if isinstance(r, list)][:30]
+    rows = [(r + [""] * len(head))[:len(head)] for r in rows if any(r)]
+    return {"ustunlar": head, "qatorlar": rows} if head and rows else None
 
 
 def _visual(v) -> dict | None:
@@ -160,42 +216,180 @@ def _visual(v) -> dict | None:
         return None
     kind, title = v.get("tur"), _str(v.get("sarlavha"), 200)
     if kind == "jadval":
-        head = _lines(v.get("ustunlar"), 200)[:8]
-        rows = [[_str(c, 300) for c in r][:len(head)] for r in v.get("qatorlar") or [] if isinstance(r, list)][:30]
-        rows = [(r + [""] * len(head))[:len(head)] for r in rows if any(r)]
-        return {"tur": "jadval", "sarlavha": title, "ustunlar": head, "qatorlar": rows} if head and rows else None
+        t = _table(v)
+        return {"tur": "jadval", "sarlavha": title, **t} if t else None
     if kind == "sxema":
         code = str(v.get("mermaid") or "").strip()
         return {"tur": "sxema", "sarlavha": title, "mermaid": code[:3000]} if _MERMAID.match(code) else None
     if kind == "kod":
-        code = str(v.get("kod") or "").strip("\n")
-        return {"tur": "kod", "sarlavha": title, "til": _str(v.get("til"), 20).lower() or "python",
-                "kod": code[:3000]} if code.strip() else None
+        code = _code(v.get("kod"))
+        return {"tur": "kod", "sarlavha": title, "til": _str(v.get("til"), 20).lower() or "python", "kod": code} if code else None
     return None
 
 
+def _fill(v: dict) -> dict | None:
+    """Bo'sh joyli matn: [[javob|muqobil]]; tanlov (bo'lsa) — har bo'sh joyga variantlar, to'g'risi ichida bo'lishi shart."""
+    code = bool(v.get("kod"))
+    text = _code(v.get("matn")) if code else _text(v.get("matn"), 3000)
+    blanks = _BLANK.findall(text)
+    if not blanks or len(blanks) > 12:
+        return None
+    out = {"bosqich": _str(v.get("bosqich"), 1).upper() or "A", "shart": _str(v.get("shart"), 800), "matn": text,
+           "til": (_str(v.get("til"), 20).lower() or "python") if code else ""}
+    choices = v.get("tanlov")
+    if isinstance(choices, list) and len(choices) == len(blanks):
+        clean = [_lines(c, 200)[:5] for c in choices]
+        if all(2 <= len(c) and b.split("|")[0].strip() in c for c, b in zip(clean, blanks)):
+            out["tanlov"] = clean
+    return out
+
+
+def validate(data: dict) -> dict:
+    """Model JSON → tozalangan tuzilma. Majburiy qismlar yetishmasa BadLesson."""
+    out = {"maqsadlar": _lines(data.get("maqsadlar"), 300)[:3],
+           "takrorlash": _choice(data.get("takrorlash")),
+           "bashorat": _choice(data.get("bashorat"), why=False),
+           "masala_turlari": _lines(data.get("masala_turlari"), 200)[:6],
+           "bashorat_javobi": _str(data.get("bashorat_javobi"), 600)}
+    out["bolaklar"] = [{"sarlavha": _str(x.get("sarlavha"), 200), "matn": _str(x.get("matn")),
+                        "diqqat": _str(x.get("diqqat"), 400), "korgazma": _visual(x.get("korgazma")),
+                        "tekshiruv": _choice(x.get("tekshiruv"))}
+                       for x in data.get("bolaklar") or [] if isinstance(x, dict) and _str(x.get("matn"))][:5]
+    examples = []
+    for x in data.get("namunalar") or []:
+        if not isinstance(x, dict) or not _str(x.get("shart")):
+            continue
+        steps = [{"nom": _str(s.get("nom"), 200), "matn": _str(s.get("matn"), 800)}
+                 for s in x.get("qadamlar") or [] if isinstance(s, dict) and (_str(s.get("nom")) or _str(s.get("matn")))][:10]
+        why = x.get("nega") if isinstance(x.get("nega"), dict) else {}
+        examples.append({"sarlavha": _str(x.get("sarlavha"), 200), "shart": _str(x.get("shart"), 1000), "qadamlar": steps,
+                         "kod": _code(x.get("kod")), "til": _str(x.get("til"), 20).lower() or "python",
+                         "kuzatish": _table(x.get("kuzatish")), "javob": _str(x.get("javob"), 300),
+                         "nega": {"savol": _str(why.get("savol"), 400), "javob": _str(why.get("javob"), 800)}
+                         if _str(why.get("savol")) and _str(why.get("javob")) else None})
+    out["namunalar"] = examples[:4]
+    bad = data.get("xatoli_namuna") if isinstance(data.get("xatoli_namuna"), dict) else {}
+    out["xatoli_namuna"] = {"shart": _str(bad.get("shart"), 800), "yechim": _code(bad.get("yechim")),
+                            "til": _str(bad.get("til"), 20).lower(), "izoh": _str(bad.get("izoh"), 800)} \
+        if _code(bad.get("yechim")) and _str(bad.get("izoh")) else None
+    half = []
+    for x in data.get("yarim") or []:
+        if not isinstance(x, dict):
+            continue
+        if _str(x.get("bosqich"), 1).upper() == "C":
+            if (_text(x.get("matn")) or _str(x.get("shart"))) and _code(x.get("javob")):
+                half.append({"bosqich": "C", "shart": _str(x.get("shart"), 800), "matn": _text(x.get("matn"), 2000),
+                             "javob": _code(x.get("javob"))})
+        elif (f := _fill(x)):
+            half.append(f)
+    out["yarim"] = half[:4]
+    order = data.get("tartib") if isinstance(data.get("tartib"), dict) else {}
+    rows = [r.rstrip() for r in order.get("qatorlar") or [] if isinstance(r, str) and r.strip()][:10]
+    out["tartib"] = {"shart": _str(order.get("shart"), 600), "qatorlar": [r[:300] for r in rows],
+                     "til": _str(order.get("til"), 20).lower()} if 3 <= len(rows) and len(set(rows)) == len(rows) else None
+    tasks = []
+    for x in data.get("amaliyot") or []:
+        if not isinstance(x, dict) or not _str(x.get("shart")) or not _str(x.get("javob")):
+            continue
+        level = x.get("daraja") if x.get("daraja") in (1, 2, 3) else len(tasks) + 1
+        tasks.append({"daraja": min(level, 3), "shart": _str(x.get("shart"), 1000), "javob": _str(x.get("javob"), 200),
+                      "qabul": _lines(x.get("qabul"), 200)[:6], "maslahatlar": _lines(x.get("maslahatlar"), 600)[:3],
+                      "xatolar": [{"javob": _str(e.get("javob"), 200), "sabab": _str(e.get("sabab"), 400)}
+                                  for e in x.get("xatolar") or []
+                                  if isinstance(e, dict) and _str(e.get("javob")) and _str(e.get("sabab"))][:4],
+                      "yechim": _text(x.get("yechim"), 1500)})
+    out["amaliyot"] = tasks[:4]
+    out["xatolar"] = _lines(data.get("xatolar"))[:5]
+    out["xulosa"] = _lines(data.get("xulosa"))[:5]
+    missing = [k for k in ("maqsadlar", "bolaklar", "namunalar", "amaliyot", "xulosa") if not out[k]]
+    if missing:
+        raise BadLesson("yetishmaydi: " + ", ".join(missing))
+    return out
+
+
+def _quiz_choice(c: dict, title: str, **extra) -> dict:
+    data = {"type": "choice", "title": title, "question": c["savol"], "options": c["variantlar"], "answer": c["togri"]}
+    if c.get("izohlar"):
+        data["why"] = c["izohlar"]
+    return {"kind": "quiz", "data": data | extra}
+
+
+def _visual_block(v: dict) -> dict:
+    if v["tur"] == "jadval":
+        return {"kind": "table", "data": {"title": v["sarlavha"], "head": v["ustunlar"], "rows": v["qatorlar"]}}
+    if v["tur"] == "sxema":
+        return {"kind": "mermaid", "data": {"title": v["sarlavha"], "code": v["mermaid"]}}
+    return {"kind": "code", "data": {"title": v["sarlavha"], "code": v["kod"], "lang": v["til"]}}
+
+
+LEVELS = {1: "🟢 Asosiy masala", 2: "🟡 O'rta masala", 3: "🔴 Ko'chirish masalasi"}
+HALF = {"A": "Yarim yechilgan masala (A): oxirgi qadamni yozing", "B": "Yarim yechilgan masala (B): yarmini yozing",
+        "C": "Yarim yechilgan masala (C): yechimni o'zingiz yozing"}
+
+
 def to_blocks(c: dict) -> list[dict]:
-    """Tuzilma → sayt bloklari (content_blocks: kind + data)."""
-    goal = c["maqsad"] + (f"\n\nEslab ko'ring: {c['kirish_savoli']}" if c["kirish_savoli"] else "")
-    blocks = [{"kind": "callout", "data": {"title": "Dars maqsadi", "body": goal}}]
-    blocks += [{"kind": "text", "data": {"title": x["sarlavha"], "body": x["matn"]}} for x in c["tushuntirish"]]
-    v = c["korgazma"]
-    if v and v["tur"] == "jadval":
-        blocks.append({"kind": "table", "data": {"title": v["sarlavha"], "head": v["ustunlar"], "rows": v["qatorlar"]}})
-    elif v and v["tur"] == "sxema":
-        blocks.append({"kind": "mermaid", "data": {"title": v["sarlavha"], "code": v["mermaid"]}})
-    elif v and v["tur"] == "kod":
-        blocks.append({"kind": "code", "data": {"title": v["sarlavha"], "code": v["kod"], "lang": v["til"]}})
-    for i, m in enumerate(c["misollar"], 1):
-        steps = "\n".join(f"{j}. {s}" for j, s in enumerate(m["yechim"], 1))
-        body = m["shart"] + (f"\n\nYechim:\n{steps}" if steps else "") + (f"\n\nJavob: {m['javob']}" if m["javob"] else "")
-        blocks.append({"kind": "callout", "data": {"title": f"Misol {i}", "body": body}})
+    """Tuzilma → sayt bloklari (content_blocks: kind + data). Interaktiv qismlar — quiz bloki turlari."""
+    blocks = [{"kind": "callout", "data": {"title": "Dars maqsadi",
+                                           "body": "Dars oxirida siz:\n\n" + "\n\n".join("• " + x for x in c["maqsadlar"])
+                                           + (f"\n\nDarsdagi masala turlari: {'; '.join(c['masala_turlari'])}."
+                                              if c["masala_turlari"] else "")}}]
+    if c["takrorlash"]:
+        blocks.append(_quiz_choice(c["takrorlash"], "Takrorlash savoli", idk=True))
+    if c["bashorat"]:
+        blocks.append(_quiz_choice(c["bashorat"], "Bashorat qiling", idk=True, later=True))
+    for x in c["bolaklar"]:
+        blocks.append({"kind": "text", "data": {"title": x["sarlavha"], "body": x["matn"]}})
+        if x["diqqat"]:
+            blocks.append({"kind": "callout", "data": {"title": "Diqqat!", "body": x["diqqat"]}})
+        if x["korgazma"]:
+            blocks.append(_visual_block(x["korgazma"]))
+        if x["tekshiruv"]:
+            blocks.append(_quiz_choice(x["tekshiruv"], "Tekshiruv savoli"))
+    if c["bashorat"] and c["bashorat_javobi"]:
+        blocks.append({"kind": "callout", "data": {"title": "Bashorat savoliga javob", "body": c["bashorat_javobi"]}})
+    for i, m in enumerate(c["namunalar"], 1):
+        title = f"Namuna {i}" + (f": {m['sarlavha']}" if m["sarlavha"] else "")
+        steps = [f"{s['nom']}" + (f" — {s['matn']}" if s["matn"] and s["nom"] else s["matn"]) for s in m["qadamlar"]]
+        body = "\n\n".join([m["shart"], *steps] + ([f"Javob: {m['javob']}"] if m["javob"] else []))
+        blocks.append({"kind": "text", "data": {"title": title, "body": body}})
+        if m["kod"]:
+            blocks.append({"kind": "code", "data": {"title": f"Namuna {i}: kod", "code": m["kod"], "lang": m["til"]}})
+        if m["kuzatish"]:
+            blocks.append({"kind": "table", "data": {"title": f"Namuna {i}: kuzatish jadvali",
+                                                     "head": m["kuzatish"]["ustunlar"], "rows": m["kuzatish"]["qatorlar"]}})
+        if m["nega"]:
+            blocks.append({"kind": "quiz", "data": {"type": "self", "title": "O'zingizga tushuntiring",
+                                                    "question": m["nega"]["savol"], "answer": m["nega"]["javob"]}})
+    bad = c["xatoli_namuna"]
+    if bad:
+        blocks.append({"kind": "quiz", "data": {"type": "self", "title": "Xatoni toping", "question": bad["shart"]
+                                                or "Bu yechimda xato bor. Uni toping va tuzating.", "code": bad["yechim"],
+                                                "lang": bad["til"], "answer": bad["izoh"]}})
+    for h in c["yarim"]:
+        if h["bosqich"] == "C":
+            blocks.append({"kind": "quiz", "data": {"type": "self", "title": HALF["C"],
+                                                    "question": "\n\n".join(x for x in (h["shart"], h["matn"]) if x),
+                                                    "answer": h["javob"]}})
+        else:
+            data = {"type": "fill", "title": HALF.get(h["bosqich"], HALF["A"]), "question": h["shart"], "text": h["matn"]}
+            if h["til"]:
+                data["lang"] = h["til"]
+            if h.get("tanlov"):
+                data["choices"] = h["tanlov"]
+            blocks.append({"kind": "quiz", "data": data})
+    if c["tartib"]:
+        blocks.append({"kind": "quiz", "data": {"type": "order", "title": "Qatorlarni to'g'ri tartibga soling",
+                                                "question": c["tartib"]["shart"], "lines": c["tartib"]["qatorlar"],
+                                                **({"lang": c["tartib"]["til"]} if c["tartib"]["til"] else {})}})
+    for t in sorted(c["amaliyot"], key=lambda t: t["daraja"]):
+        data = {"type": "task", "title": LEVELS[t["daraja"]], "level": t["daraja"], "question": t["shart"],
+                "answer": t["javob"], "accept": t["qabul"], "hints": t["maslahatlar"],
+                "errors": [{"answer": e["javob"], "why": e["sabab"]} for e in t["xatolar"]], "solution": t["yechim"]}
+        blocks.append({"kind": "quiz", "data": {k: v for k, v in data.items() if v or k == "level"}})
     if c["xatolar"]:
         blocks.append({"kind": "callout", "data": {"title": "Tipik xatolar",
-                                                   "body": "\n".join("• " + x for x in c["xatolar"])}})
-    blocks.append({"kind": "text", "data": {"title": "Xulosa", "body": "\n".join("• " + x for x in c["xulosa"])}})
-    blocks += [{"kind": "quiz", "data": {"question": q["savol"], "options": q["variantlar"], "answer": q["togri"]}}
-               for q in c["mashq"]]
+                                                   "body": "\n\n".join("• " + x for x in c["xatolar"])}})
+    blocks.append({"kind": "text", "data": {"title": "Xulosa", "body": "\n\n".join("• " + x for x in c["xulosa"])}})
     return blocks
 
 

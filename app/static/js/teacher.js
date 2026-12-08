@@ -170,17 +170,19 @@
     try { var a = JSON.parse(el.dataset.tmScript || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
 
-  // Nazorat savoli (ekspert yozgan, quiz bloki): {question, options, answer}
-  function quizStep(el) {
-    var q;
-    try { q = JSON.parse(el.dataset.tmQuiz || "null"); } catch (e) { q = null; }
-    if (!q || !q.question || !Array.isArray(q.options) || q.options.length < 2 || !q.options[q.answer]) return [];
-    return [{ kind: "ask", say: q.question, units: [], q: { text: q.question, options: q.options, answer: q.answer, label: rmT("tmAsk") } }];
+  // Mashq (quiz bloki, practice.js): o'qituvchi savolni aytadi va o'quvchi javob berguncha (rm-practice hodisasi)
+  // yoki «Keyingi qadam» bosilguncha kutadi
+  function practiceStep(el) {
+    var box = el.querySelector("[data-practice]");
+    if (!box) return [];
+    var head = box.querySelector(".practice-head"), q = box.querySelector(".practice-q");
+    var text = [head && head.textContent.trim(), q && q.textContent.trim()].filter(Boolean).join(". ");
+    return [{ say: text, units: [el], kind: "fade", min: 800, block: el, wait: box }];
   }
 
   function blockSteps(el) {
     var kind = el.dataset.tmBlock, steps = [];
-    if (kind === "quiz") return quizStep(el);
+    if (kind === "quiz") return practiceStep(el);
     if (!el.firstElementChild) return steps;                     // ko'rsatilmaydigan blok (masalan, yechimli masala)
     var sc = script(el), has = sc.some(function (x) { return typeof x === "string" && x.trim(); });
     function say(k, auto) { var x = sc[k]; return typeof x === "string" && x.trim() ? x.trim() : auto; }
@@ -192,7 +194,7 @@
     }
     if (whole) return [{ say: whole, units: [el], kind: "block", min: 1500, block: el }];
     var n = 0;                                                    // bo'lak raqami (tm-script.js tartibida)
-    if (kind === "text" || kind === "callout" || kind === "quiz") {
+    if (kind === "text" || kind === "callout") {
       head();
       if (kind !== "text" && el.querySelector(".strong")) {
         var t = el.querySelector(".strong");
@@ -293,12 +295,14 @@
     var eb = sec.querySelector(".prose .eyebrow");
     if (h) steps.push({ say: h.textContent.trim(), units: charify(eb).concat(charify(h)), kind: "words", box: h, block: h.parentNode });
     sec.querySelectorAll("[data-tm-block]").forEach(function (b) { steps = steps.concat(blockSteps(b)); });
-    if (!steps.some(function (x) { return x.kind === "ask"; })) {
+    if (!steps.some(function (x) { return x.kind === "ask" || x.wait; })) {
       var auto = autoAsk(steps);
       if (auto) steps.push(auto);
     }
     var test = sec.querySelector(".lesson-test");
-    steps.push({ say: rmT("tmCheck"), units: [test].filter(Boolean), kind: "check", block: test, section: sec });
+    // Dars oqimi: usul va kirish savoli yechimi (data-tm-tail) — tushuntirish tugagach, tekshiruv bilan birga ochiladi
+    var tail = Array.prototype.slice.call(sec.querySelectorAll("[data-tm-tail]"));
+    steps.push({ say: rmT("tmCheck"), units: [test].concat(tail).filter(Boolean), kind: "check", block: test, section: sec });
     return steps;
   }
 
@@ -538,6 +542,11 @@
       if (!state.steps[k].done) { showStepAt(state.steps[k], 1); state.steps[k].done = true; }
     }
     var step = state.steps[state.i];
+    // Mashq (dars oqimi): oyna qadam boshlanishi bilan ochiladi — sahifada oldin ko'rinib, keyin oynaga o'tmasin
+    if (step.wait && !step.wait.dataset.solved && step.wait.closest("[data-practice-gate]") && window.rmPractice) {
+      showStepAt(step, 1);
+      window.rmPractice.open(step.wait);
+    }
     prog.style.width = Math.round(100 * state.i / state.steps.length) + "%";
     var focus = step.box || step.units.filter(Boolean)[0] || step.block;
     if (focus && focus.scrollIntoView && !inView(focus)) {
@@ -568,6 +577,13 @@
         if (state.run !== run || !state.playing) return;
         showStepAt(step, 1);
         if (step.look) { look(step); return; }           // vizual blok: o'quvchi o'zi davom ettiradi
+        if (step.wait && !step.wait.dataset.solved) {    // mashq: javob berilgach davom etadi
+          if (step.wait.closest("[data-practice-gate]") && window.rmPractice) window.rmPractice.open(step.wait);   // oynada
+          step.wait.addEventListener("rm-practice", function () {
+            if (state.run === run && state.playing && state.steps[state.i] === step) play(state.i + 1);
+          }, { once: true });
+          return;
+        }
         play(state.i + 1);
       }, wait + (step.kind === "words" ? 120 : 260));
     });
@@ -731,7 +747,8 @@
       method: "POST", signal: cur.ctl ? cur.ctl.signal : undefined,
       headers: { "Content-Type": "application/json", Accept: "application/json",
                  "X-CSRFToken": (document.querySelector('meta[name="csrf-token"]') || {}).content || "" },
-      body: JSON.stringify({ block: Number(cur.step.look.id), n: n })
+      // Dars bloki — son (content_blocks.id); dars oqimi nazariyasi bloki — «t<tur>-<n>» (lesson_flow.html)
+      body: JSON.stringify({ block: /^\d+$/.test(cur.step.look.id || "") ? Number(cur.step.look.id) : cur.step.look.id, n: n })
     }).then(function (r) { return r.json().catch(function () { return { ok: false, error: rmT("badServer") }; }); })
       .then(function (j) {
         if (looking !== cur) return;
@@ -774,7 +791,7 @@
     state.playing = false;
     setPlayIcon();
     if (engine().voice && step.say) speak(engine(), step.say, state.rate, 0, function () {}, function () {});
-    var test = step.section && step.section.querySelector(".lesson-test");
+    var test = step.section && step.section.querySelector(".lesson-test, [data-tm-end]");
     if (test) test.before(checkCard);                   // kichik mavzu oxirida, dars testi oldida
     checkCard.hidden = false;
     if (!inView(checkCard)) checkCard.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
@@ -786,6 +803,9 @@
 
   function cont() {
     checkCard.hidden = true;
+    // Dars oqimi: nazariya tugadi — «Davom etish» keyingi bosqichga o'tkazadi (forma serverga yuboriladi)
+    var nextForm = root.dataset.tmNext && document.querySelector(root.dataset.tmNext);
+    if (nextForm && state.i + 1 >= state.steps.length) { finish(); nextForm.requestSubmit ? nextForm.requestSubmit() : nextForm.submit(); return; }
     state.playing = true;
     setPlayIcon();
     play(state.i + 1);
@@ -910,7 +930,11 @@
   var askKey = "asked:" + (root.dataset.resume || "") + (root.dataset.tmRound ? ":" + root.dataset.tmRound : "");
   var layout = document.querySelector("[data-tm-layout]");
   function unveil() { if (layout) layout.classList.remove("tm-veil", "tm-hold"); }
-  if (!(chooser && root.hasAttribute("data-tm-new") && !store.get(askKey))) unveil();
+  // Dars oqimi (data-tm-again): o'qituvchi rejimidagi o'quvchidan har nazariyada yana so'raladi — tanlov bosilishi ovozga
+  // ruxsat beradi (brauzer sahifa ochilishi bilan ovoz chiqarishga yo'l qo'ymaydi); o'quvchi rejimidagini qayta bezovta qilmaydi
+  var asked = store.get(askKey);
+  if (asked && root.hasAttribute("data-tm-again") && store.get("mode") === "teacher") asked = null;
+  if (!(chooser && root.hasAttribute("data-tm-new") && !asked)) unveil();
   else {
     var pick = function (mode) {
       store.set(askKey, mode);

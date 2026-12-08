@@ -21,7 +21,9 @@ def snap(text, opts, key=0, **data):
 @pytest.mark.parametrize("s,ok", [
     (snap("Kod natijasi?", ["10", "15", "4", "5"], 1), True),                                 # son
     (snap("Quyidagi Python kodi natijasini aniqlang:", ["10", "15", "4", "5"], 1), True),     # «quyidagi» — kodga ishora
-    (snap("Rasmdagi topologiya?", ["Shina", "Halqa", "Yulduz", "To‘liq"], 2), True),          # qisqa so'z
+    (snap("Rasmdagi topologiya?", ["Shina", "Halqa", "Yulduz", "To‘liq"], 2), False),         # 3 belgidan uzun matn — yopiq
+    (snap("Asosiy qurol?", ["kompyuter", "axborot", "algoritm", "dastur"]), False),           # 06.12 skrinshot
+    (snap("Qaysi o‘lchov?", ["Kb", "Mb", "Gb", "Tb"], 1), True),                              # 3 belgigacha matn
     (snap("Quyidagilardan qaysi biri kirish qurilmasi?", ["Klaviatura", "Monitor", "Printer", "Karnay"]), False),
     (snap("Rost yoki yolg‘on?", ["Ha", "Yo‘q"]), False),                                        # ikki variant
     (snap("Qaysi to‘g‘ri?", ["Barcha javoblar to‘g‘ri", "a", "b", "c"]), False),

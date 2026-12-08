@@ -451,7 +451,7 @@ def question_delete(qid):
 
 _BLOCKS = [("text", "note", _l("Matn")), ("code", "code", _l("Kod")), ("image", "image", _l("Rasm")), ("table", "table", _l("Jadval")),
            ("mermaid", "graph", _l("Chizma")), ("formula", "sigma", _l("Formula")), ("video", "play", _l("Video")),
-           ("callout", "info", _l("Eslatma")), ("links", "link", _l("Havolalar")), ("quiz", "help", _l("Nazorat savoli"))]
+           ("callout", "info", _l("Eslatma")), ("links", "link", _l("Havolalar")), ("quiz", "help", _l("Mashq"))]
 
 
 @bp.get("/mavzular")

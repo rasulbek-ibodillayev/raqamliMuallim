@@ -1,4 +1,4 @@
-# raqamliMuallim — yangi chat uchun xulosa (2026-12-03)
+# raqamliMuallim — yangi chat uchun xulosa (2026-12-06)
 
 PWA: informatika o'qituvchilarini attestatsiyaga tayyorlaydi (faqat informatika; pedagogika va metodika yo'q).
 Stek: Flask 3, Jinja2, Alpine.js, PostgreSQL 16 + pgvector (Docker: `raqamlimuallim-db-1`), SQLAlchemy 2, Alembic.
@@ -20,23 +20,25 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Token tejash: fayllarni skriptlar o'qiydi, Claude faqat qisqa hisobot va 3–5 namunani ko'radi.
 - Kompyuter qayta yoqilsa — avval Docker Desktop (baza konteynerda).
 
-## Holat (2026-12-05 kechqurun)
+## Holat (2026-12-06)
 - 1–12, 10b, 10c, 13a–13g, yangi diagnostika, attestatsiyada Y2 va 15 (sertifikat): commit va push qilingan
-  (`backend`, 2026-12-05). Keyingi ish — yangi commitda; faqat foydalanuvchi aytganda commit (o'zbekcha xabar).
+  (`backend`, c4ec415, 2026-12-05). dars_v2 va 13h (dars oqimi, 1.1 kontenti, 06.12 tuzatishlari, 1.1 qayta qurilishi) — **commit
+  qilinmagan**, ishchi papkada; faqat foydalanuvchi aytganda commit (o'zbekcha xabar).
   Commitga kirmaydi: `.claude/launch.json` (vaqtincha `raqamliMuallim-sinov` va `ai-xizmat` — commitdan oldin
   `git checkout`, keyin qaytariladi), `zaxira/`, `scripts/sinov_malumot.py`, `ai_service/manbalar/`.
-- Testlar: sayt 1392 ta (`.venv/Scripts/python -m pytest tests -q`, ~9 daqiqa — fonda), AI xizmati 192 ta
+- Testlar: sayt 1407 ta (06.12 kech hammasi o'tdi) (`.venv/Scripts/python -m pytest tests -q`, ~9 daqiqa — fonda), AI xizmati 192 ta
   (`.venv/Scripts/python -m pytest ai_service/tests -q`, ~75 s). Bir vaqtda faqat bitta pytest (fondagi to'liq
-  jarayon ketayotganda kichik testni ham ishga tushirma — umumiy `raqamli_test` bazasi).
-- Migratsiyalar: asosiy va nusxa bazada `a7d2c9e4f150` (15: ixcham sertifikat); `raqamli_ai` da `006`–`012`.
-  Zaxiralar `zaxira/` da (oxirgisi `raqamli-sertifikatdan-oldin-2026-12-05.dump`).
+  jarayon ketayotganda kichik testni ham ishga tushirma, kodni ham tahrirlama — soxta xatolar chiqadi).
+- Migratsiyalar: ishchi bazada `c3f7a2d9e815` (masala turi xili: hisob/bilim); `raqamli_ai` da `006`–`012`.
+  Nusxa baza 06.12 kech o'chirilgan — kerak bo'lsa `CREATE DATABASE raqamli_sinov_tekshiruv TEMPLATE raqamli`.
+  Zaxiralar `zaxira/` da (oxirgisi `raqamli-bilim-turidan-oldin-2026-12-06.dump`; eski 1.1 kontenti
+  `zaxira/oqim-1.1-eski-2026-12-06.json`).
 - Sayt mavzulari = darslar katalogi: 12 bo'lim → 40 mavzu → 294 dars. Nusxa baza `raqamli_sinov_tekshiruv`
   (brauzer, 5001-port, `preview_start raqamliMuallim-sinov`); AI xizmati 5100-port (`preview_start ai-xizmat`).
-- Kompyuter qayta yoqilsa: Docker Desktop → fondagi zanjirni qayta ishga tushirish (qolgan joydan davom etadi):
-  `dars` → `savollar` → `mavzu-konspekt` → `chizma` (har biri `python -m ai_service <buyruq>`, PYTHONIOENCODING=utf-8).
-  2026-12-05 17:30 holati: `ai_darslar` 268/294, `ai_savollar` 8 (savollar hali boshlanmagan), mavzu konspekti 1,
-  eski savollar yechimi (`yechish`) 942 ta. Kompyuter ikki marta o'chib, ish to'xtagan — uyqu rejimini o'chirish kerak.
-  Holatni tekshirish: `ai_darslar`, `ai_savollar`, `ai_mavzu_konspekt` soni.
+- AI fondagi zanjiri (`dars` → `savollar` → `mavzu-konspekt` → `chizma`) 06.12 tugadi: savollar qayta tekshirildi —
+  843 tayyor, 109 muammoli, 306 tekshirilmagan; 36 mavzu konspekti; 87 SVG, 1 xato (9.1.1). Qayta ishga tushirish:
+  `python -m ai_service <buyruq>`, PYTHONIOENCODING=utf-8 (qolgan joydan davom etadi). Kompyuter uyqu rejimiga ketsa
+  ish to'xtaydi.
 
 ## AI xizmati (`ai_service/`)
 - Alohida Flask jarayoni, 127.0.0.1:5100, `X-Api-Key`. Baza `raqamli_ai`, SQL migratsiyalar `sql/NNN_*.sql`.
@@ -317,8 +319,170 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
   (3 yil, muddati o'tgan holat). Ishlab chiqishda namunaviy raqamlar (INF-2026-000123, INF-2023-000099) — `/ekranlar`.
   `sw.js` `rm-v28`.
 
+## 2026-12-05 kech: dars_v2 — mukammallashtirilgan dars tuzilmasi («dars reja.docx»)
+- Qaror: [talablar-va-yechimlar.md](talablar-va-yechimlar.md), 14-bo'lim. `prompts/dars_v2.md`, `lessons.py` (darsga bog'langan
+  savollar va usullar kontekstda, `validate`/`to_blocks` v2), `materials._lesson_text` ikkala versiyani o'qiydi.
+- Sayt: `quiz` bloki turlari (choice/fill/order/self/task) — `content_editor._quiz`, muharrir formasi, `partials/blocks.html`,
+  `static/js/practice.js`, `teacher.js` (mashqda kutadi), CSS, i18n (ru/en), `sw.js` `rm-v31`.
+- Sinov: 4 dars (1.2.1a.03, 4.2.2.04, 5.3.1b.05, 6.2.1.10) `dars_v2` bilan yozildi va nusxa bazaga qo'yildi (nusxa bazada
+  ular mavzuda birinchi o'ringa qo'yilgan — `position = -1`). Foydalanuvchi sinovidan keyin — 294 darsni `dars` bilan
+  qayta yozish (prompt versiyasi almashgani uchun oddiy `dars` hammasini qayta yozadi).
+
+## 2026-12-06: dars oqimi masala turlari bo'yicha (13h, dars rejasi 06.12)
+- Foydalanuvchi qoidasi (Desktop/«dars reja 06.12.docx»): har dars — masala turlari; har tur uchun 0) kirish savoli
+  (attestatsiyaga o'xshash, imkon qadar ochiq; to'g'ri — tur o'tkazib yuboriladi, xato/«Bilmayman» — o'rgatiladi),
+  1) qisqa nazariya, 2) yechish usuli (bir nechta bo'lsa tanlab ko'rish) va kirish savolining yechimi, 3) yarim
+  yechilgan masala (xato — yechim ko'rsatilib yana 3), 4) shu turdagi to'liq masala (to'g'ri — keyingi tur, xato — 1).
+  Turlar tugagach dars testi — har turdan bittadan, ≥ 70% keyingi dars, aks holda dars qaytadan (savollar
+  takrorlanmaydi). Mavzu testi — har darsning har turidan bittadan; < 70% — faqat xato qilingan darslar qayta
+  (`user_topic_progress.flags` «qayta:<id>», dars testi ≥ 70% bilan yopiladi).
+- Kod: `services/lesson_flow.py` (holat `lesson_states`, savol tanlash — tur, ochiq afzal, yarim uchun `data.steps`,
+  ko'rilgani berilmaydi, tugasa turning generatori), `/app/oqim/<dars>` (`user/lesson_flow.html`, JS'siz forma), dars
+  sahifasida tur kartasi, `test_builder._by_type`, `progress` (reset va «qayta»). Turi yo'q darslar — avvalgidek.
+- Kontent: `app/content/oqim/<mavzu>.json` (format — `services/flow_content.py`), `flask oqim-yuklash [mavzu]`
+  (tekshiradi; qayta yuklash xavfsiz, o'zgargan savol yangi versiya). 1.1 yuklangan (ishchi va nusxa baza): 7 dars,
+  13 tur, 65 savol (Claude yozgan, source=ai, approved). Ish tartibi: foydalanuvchi 1.1 ni to'liq tekshiradi →
+  kamchiliklar tuzatiladi → keyingi mavzu.
+- Migratsiya `b8e3f1a6c702` (zaxira `zaxira/raqamli-dars-oqimidan-oldin-2026-12-06.dump`). `sw.js` `rm-v29`.
+- Keyingi tuzatishlar (06.12, foydalanuvchi fikrlari): matnli javobi 3 belgidan uzun savol — yopiq test
+  (`typed_answer.MAX_LEN = 3`, oqim kontentida tekshiriladi); oqimda variantlar o'quvchi bo'yicha aralashtiriladi;
+  test ochilganda «Testni boshlash» oynasi — bosish to'liq ekranni yoqadi (brauzer avtomatikka ruxsat bermaydi);
+  tushuntirish sodda so'zlar va kundalik misollar bilan (promptlar ham); nazariyada O'qituvchi/O'quvchi rejimi,
+  «Tushunarli, davom et»/«Tushunmadim» (oqim bloki «t<tur>-<n>»), har turda «Aqliy hujum» (quiz); umumiy oynalar
+  `partials/teacher_ui.html`; kunlik test faqat o'zlashtirilgan darslardan (`test_builder.mastered_lessons`);
+  natijada xato savoldan «Darsga o'tish» (`views/user.lesson_links`); reja havolalari oqimga.
+- 1.1 yakunlandi: 18 tur, har turda ≥ 10 savol (jami ~180), katalog mazmuni to'liq + «Informatika STEM 5-7» (Desktop)
+  2-mavzusidan uzatish va alifbo quvvati. Nusxa bazada o'quvchi sifatida boshidan oxirigacha o'tildi (skript bilan):
+  7 dars, 18 tur, dars testlari, mavzu testi 18 savol, kunlik test, «Darsga o'tish». Foydalanuvchi sinab, xulosa beradi.
+- 06.12 oxirida foydalanuvchi so'rovi bilan ishchi bazada (5000-port) namunaviy o'qituvchining 1.1 natijalari tozalandi
+  (zaxira `zaxira/raqamli-1.1-tozalashdan-oldin-2026-12-06.dump`): 4 dars testi, 6 oqim holati, mavzu progressi,
+  178 savolning «ko'rilgan» belgisi. Foydalanuvchi http://localhost:5000/app/dars/15 dan noldan sinaydi va xulosa beradi.
+- Ish skriptlari (scratchpad, vaqtinchalik): `e2e_1_1.py` (nusxa bazada 1.1 ni o'quvchi sifatida to'liq o'tish,
+  `FLASK_RUN_FROM_CLI=true`, login `session_transaction` bilan), `toldirish_1_1.py`, `sodda_1_1.py`.
+  Kontentni nusxa bazaga yuklash: `DATABASE_URL=<…/raqamli_sinov_tekshiruv> flask oqim-yuklash 1.1`.
+- Hali yo'q: ekspert panelida tur kontentini tahrirlash; savollar tugasa AI zahirasi tur bo'yicha (hozir generator,
+  bo'lmasa ko'rilgan savol).
+
+## 2026-12-06 kech: 1.1 attestatsiyaga yo'naltirib qayta qurildi
+- Foydalanuvchi maqsadi: sayt — attestatsiya savollariga tayyorlanish; masalalarni qulay usulda ishlashni o'rgatish,
+  ortiqcha ma'lumot bilan chalg'itmaslik. Tahlil: 1116 attestatsiya savolidan 1.1 ga 9 tasi (2024+: 261 dan 1),
+  1.1.04–07 ga hech biri; eski 1.1 da 18 tur, ~180 savol edi. Qoidalar xotirada (lesson-content-style).
+- Javob shakli: son yoki ≤ 3 belgili javob — ochiq, qolgani — yopiq. `flow_content.validate` faylda tekshiradi
+  (`typed_answer.applies` bo'lsa — «ochiq savol bo'lsin»), `lesson_flow._snap` bankdagi/generator savolini oqimda ham
+  ochiq beradi. Javobdagi harf endi o'quvchi ko'rgan (aralashtirilgan) tartibda.
+- Tur xili `problem_types.kind` (migratsiya `c3f7a2d9e815`), faylda `"tur": "hisob" | "bilim"`. Bilim — qisqa oqim:
+  kirish → eslatma (nazariya + «Testda qanday topiladi» + kirish savoli yechimi bitta sahifada) → mashq, jami 2 ta
+  to'g'ri javob (`BILIM_OK`), xatoda yechim ko'rsatilib mashqda qoladi. Hisob — avvalgi to'liq oqim.
+- Nazariya matni (text, callout) bir turda ≤ 900 belgi (`THEORY_CHARS`). Savol sig'i endi tur nomidan
+  (`oqim:<dars>:<slug>:<n>`); fayldan chiqqan oqim savollari arxivlanadi; tur nomlari/soni o'zgarsa darsdagi oqim
+  holatlari boshidan. Natija ekranida «Bu turni bilasiz» faqat kirish savoli to'g'ri bo'lsa.
+- Yangi 1.1: 9 tur (7 bilim, 2 hisob), 65 savol, nazariya 200–420 belgi. 1.1.01 — ta'rifdan atamani topish
+  (kalit so'z: fan/kompyuter → informatika, usul va vositalar → AT, boshqarish → kibernetika) va tarkib/olimlar;
+  1.1.02 — turlari, xossalari; 1.1.03 — jarayonlar; 1.1.04 — kodlash; 1.1.05 — birliklar (hisob, zinapoya va 2 ning
+  darajalari); 1.1.06 — N = 2ⁱ (hisob); 1.1.07 — axborotlashgan jamiyat. I = K·i va uzatish tezligi 1.2.2 ga
+  o'tadi (1.2.2 yozilganda). Yechim qadamlarida variant o'rniga tayanilmaydi (variantlar aralashtiriladi).
+- Ishchi bazaga yuklandi (178 eski savol arxivlandi); foydalanuvchining 1.1 oqim holatlari boshidan (dars testlari
+  tarixi qoldi: 1.1.01 — 100%, 1.1.02 — 67%). Nusxa bazada brauzerda tekshirildi: kirish → eslatma → mashq 0/2 →
+  to'g'ri javob; 1.1.05 da sonli javob ochiq maydon.
+
+## 2026-12-08: 1.2.1a «Sanoq sistemalari» — dars oqimi
+- Foydalanuvchi qarori: yangi qoidalar 1-bo'lim mavzulariga katalog tartibida (1.1 → 1.2.1a → 1.2.1b → 1.2.2 → 1.2.3),
+  har mavzudan keyin foydalanuvchi tekshiradi.
+- Kontent `scripts/oqim_1_2_1a.py` bilan yoziladi (javob va yechim qadamlari kod bilan hisoblanadi, qo'lda hisob xatosi
+  yo'q; commit qilinadi) → `app/content/oqim/1.2.1a.json`. 11 tur (1 bilim, 10 hisob), 87 savol; 5 turda zaxira
+  generator (bin_dec_open, dec_bin, bin_add, hex_bin, hex_dec_open, dec_hex). Ketma-ket bo'lish va guruhlash yechimida
+  har bo'lish/raqam alohida qadam — yarim yechilgan masalada faqat boshi ko'rinadi.
+- Attestatsiya tahlili (45 savol): 09 aralash ifoda 17, 07 o'n oltilik 13, 03–04 ikkilik 9, 05 sakkizlik 4. Ketma-ket
+  yozish, baholar o'rtachasi, taqqoslash, kasr — 1.2.1b ga. Manba kaliti xato: 1001111₂·100₂ + 200₈ = 444 = 1BC₁₆
+  (manbada 268₁₆).
+- Ishchi bazaga yuklandi (zaxira `zaxira/raqamli-1.2.1a-oqimdan-oldin-2026-12-08.dump`); nusxa bazada brauzerda: kirish →
+  nazariya → usul (ikki usul, kirish savoli yechimi) → yarim yechilgan masala. Foydalanuvchi sinaydi.
+
+## 2026-12-08: dars attestatsiya savolidan boshlanadi
+- Foydalanuvchi qoidasi: har dars haqiqiy attestatsiya savoliga asoslanadi va shu savol bilan boshlanadi. To'g'ri —
+  dars o'tilgan («dars:<id>», `lesson_flow._skip_lesson`), «Keyingi darsga»; xato yoki «Bilmayman» — dars
+  tushuntiriladi: turlar kirish savolisiz nazariyadan, savol o'z turining usul bosqichida yechimi bilan; reset (dars
+  testi < 70%) qayta so'ramaydi.
+- Kontent: dars ichida `attestatsiya` = {manba, tur, savol}; sig «oqim:<dars>:att», ptype NULL, data.att. Haqiqiy savol
+  bo'lmasa — namunaviy to'plam, u ham bo'lmasa «Attestatsiyaga o'xshash savol» (1.1.03, 1.1.06, 1.1.07, 1.2.1a.06).
+  1.1 qurilishi endi `scripts/oqim_1_1.py` da (1.2.1a — `scripts/oqim_1_2_1a.py`).
+- Sarlavha «Attestatsiya savoli · dars boshida» + «Manba: …». Dars sahifasi va rejadagi «o'tilgan» yozuvi diagnostika
+  va attestatsiya savoli uchun umumiy. Testlar 1408 (08.12 hammasi o'tdi).
+- Ishchi bazada foydalanuvchining 1.1 natijalari uchinchi marta tozalandi (zaxira
+  `zaxira/raqamli-1.1-uchinchi-tozalashdan-oldin-2026-12-08.dump`). Nusxa bazada brauzerda: to'g'ri javob → «Bu darsni
+  bilasiz», keyingi dars; «Bilmayman» → 1-tur eslatmasi, savol 2-turda.
+
+## 2026-12-08: «Aqliy hujum» oynada
+- Dars oqimi nazariyasida (`data-practice-gate`) mashq oynada (sheet) chiqadi: mashqdan keyingi qism yashirin
+  (`.practice-gated`), mashqning o'zi ham sahifada yashirin (`.practice-pending`); o'quvchi rejimida matn oxiridagi «Davom etish» bilan yoki o'qituvchi
+  rejimida mashq qadami boshlanishi bilan (`teacher.js` → `rmPractice.open`) ochiladi; javobdan keyin natija oynada, «Davom etish»
+  bilan oyna yopiladi, mashq joyiga qaytadi, keyingi qism ochilib unga aylantiriladi (o'qituvchi shundan keyin davom
+  etadi). `practice.js`, `app.css`, `sw.js` `rm-v33`. Brauzerda ikkala rejimda tekshirildi. Oddiy dars sahifasida
+  (lesson_topic) mashq avvalgidek.
+
+## 2026-12-08: foydalanuvchi sinovidan tuzatishlar (dars ↔ test, kamida 3 savol, «Takrorlash»)
+- Dars testi (oqim darsi) kamida 3 savol (`test_builder._by_type(at_least=LESSON_N)`): har turdan bittadan, qolgani
+  attestatsiya savoli turidan, keyin boshqa turlardan. Har dars attestatsiya turiga 4 tadan shu tipdagi savol qo'shildi
+  (1.1 — 93 savol, 1.2.1a — 123; 1.2.1a dagilari kod bilan hisoblanadi). Kartada «Dars testi · ≥ 3 savol».
+- «Takrorlash» — POST `action=qayta` (`lesson_flow.restart`): shu dars testlari, xatolar, takrorlash jadvali,
+  «dars:/qayta:» belgilari o'chadi, dars nazariyadan; ko'rilgan savollar qoladi — test savollari boshqa. Tasdiq:
+  `form[data-confirm]` (core.js). `sw.js` `rm-v34`.
+- Attestatsiya savoli bilan o'tilgan dars kartasi: «Dars boshidagi attestatsiya savoliga to'g'ri javob berdingiz —
+  dars o'tilgan. Darsni o'qish uchun «Takrorlash»ni bosing» (avval «Barcha turlar o'zlashtirildi» chalg'itardi).
+- Test natijasidan: yiqilsa «Darsni qayta o'zlashtirish» → shu darsning oqimi (nazariyadan), o'tsa «Keyingi dars» →
+  keyingi dars oqimi (`views/test._lesson_url`). Nusxa bazada brauzerda tekshirildi. Testlar 1409.
+
+## 2026-12-08: hamma darslarni 1.1 kabi yaratish (foydalanuvchi topshirig'i) va tekshiruv skripti
+- Topshiriq: o'quv reja (40 mavzu, 294 dars) bo'yicha hamma darslar 1.1 qoidalari bilan, katalog tartibida; har mavzu
+  tayyor bo'lgach `scripts/oqim_tekshir.py` bilan tekshiriladi va ishchi bazaga yuklanadi.
+- `scripts/oqim_tekshir.py [mavzu ...] [--qoldir]`: Docker'dagi bazani tekshiradi/yoqadi, `raqamli` dan nusxa
+  (`raqamli_sinov_tekshiruv`; ishchi sayt to'xtatilgan bo'lishi kerak), kontentni yuklaydi, tuzilma (attestatsiya savoli,
+  tur ≥ 6 savol, takror matn) va ikki sinov o'quvchisi bilan har dars: A — attestatsiya savoliga to'g'ri → o'tilgan;
+  B — «Bilmayman» → turlar nazariyadan, to'g'ri javoblar → dars testi ≥ 3 (oqimda ko'rilmagan) → 100% → «Takrorlash» →
+  natija tozalangan, yangi test boshqa savollardan; mavzu testi. Hisobot, xato bo'lsa chiqish kodi 1.
+- Skript topgan mahsulot xatosi tuzatildi: oxirgi turning oxirgi javobidan keyin natija ekrani ko'rsatilmay «turlar
+  o'zlashtirildi»ga o'tib ketardi (`lesson_flow.screen`/`act`, shablon).
+- Bilim turidagi «Testda qanday topiladi» va kirish savoli yechimi (`data-tm-tail`) o'qituvchi rejimida tushuntirish
+  tugagach ochiladi (avval darhol ko'rinardi). `sw.js` `rm-v35`.
+- Tayyor mavzular (hammasi skriptdan 0 xato bilan o'tgan, ishchi bazada): 1.1 (7 dars), 1.2.1a (9), 1.2.1b (8 dars,
+  10 tur, 96+8 savol; `scripts/oqim_1_2_1b.py`). Manba kalit xatolari: 17967 (to'g'risi 3 va 4), 663 (to'g'risi FFC0),
+  18106 (−7|5 = −3).
+- 08.12 kechqurun qo'shildi (hammasi skriptdan 0 xato, ishchi bazada): 1.2.2 (10 dars), 1.2.3 (9), 2.1 (10), 2.2.1 (7),
+  2.2.2 (7), 3.1.1 (9), 3.1.2 (6), 3.1.3 (5), 4.1.1 (5), 4.1.2 (6), 4.2.1 (7), 4.2.2 (7), 4.2.3 (7), 5.1 (6), 5.2 (8),
+  5.3.1a (6), 5.3.1b (6), 5.3.1c (5), 5.3.1d (6), 5.3.2 (8), 6.1 (12), 6.2.1 (14), 6.2.2 (4), 6.3 (8), 7.1 (11; SQL — sqlite3),
+  8.1 (6), 8.2 (5), 8.3 (5), 9.1.1 (7), 9.1.2 (7; IP — ipaddress), 9.2.1 (7), 9.2.2 (5). 5-bo'limda kod savollari `data.code` (Python — `PY`, natija
+  Python'da bajarib olinadi; JavaScript — `JS`, Node.js bilan), Scratch — `data.scratch` (pleyerda bloklar chiziladi).
+  6.2.1 Excel formulalari `scripts/oqim_6_2_1.py` dagi kichik hisoblagich (`xl`, rus nomlari, `shift` — $ havolalar) bilan. Umumiy yordamchilar —
+  `scripts/oqim_yordam.py` (O, S, SQ, T, TB, Q, A, M, tur, bilim, yoz); har mavzu `scripts/oqim_<kod>.py`.
+- Yangi qoida (tekshiruv skriptida ham): darsda jami ≥ 10 savol — oqim (~4) + dars testi (3) + «Takrorlash»dagi boshqa
+  test (3) + mavzu testi (1); bitta turli darsda turga 10–11 savol. Oldingi 1.2.1b/1.2.2/1.2.3 shu qoidaga to'ldirildi.
+- `oqim_tekshir.py` endi boshqa tekshiruv nusxa bazadan foydalanayotgan bo'lsa ishga tushmaydi (ikki tekshiruv bir-birining
+  bazasini o'chirib yuborgan edi).
+- Manba kalit xatolari (kontentda hisoblangan javob): 1.2.2 — 530 (70 bayt), 643 (5 s); 3.1.1 — 18735 (7), 19490
+  (4 – noto'g'ri); 4.2.2 — 182 (romb); 5.2 — 17973 (Z shakl); 6.1 — 153 (Tab); 6.3 — 157 (Ctrl+F12). Ishlatilmagan buzuq savollar: 18294 (mask), 19466 (qarindoshlik), 18223/18245.
+- Rasmli haqiqiy savollar (blok-sxema, graf, labirint, LOGO shakli) matnli ko'rinishda «Attestatsiyaga o'xshash savol»
+  sifatida berildi.
+- Zaxiralar: `zaxira/raqamli-1.2.2-oqimdan-oldin-2026-12-08.dump`, `zaxira/raqamli-2-bolim-oqimdan-oldin-2026-12-08.dump`.
+
+## 2026-12-08 (kech): hamma mavzular yakunlandi, sinov ma'lumotlari o'chirildi
+- Qo'shildi: 10.1 (10 dars) va 10.2 (8) — `scripts/oqim_10.py` (HTML formatlash teglar steki — html.parser, jadval
+  kataklari va kengliklari, rim sonlari kod bilan); 11.1 (7), 11.2 (5), 12.0 (9) — `scripts/oqim_11_12.py` (Sezar,
+  Atbash, Vigenere, RSA kod bilan). Manba kalit xatolari: 19192 (to'g'risi 121), 511 (to'g'risi 15 px).
+- 40 mavzuning hammasi `oqim_tekshir.py` dan o'tdi; 294 dars ishchi bazada, har darsda ≥ 10 savol. Dars testi zaxirasi:
+  yangi savol tugasa eng uzoq ko'rilmagan savol olinadi (`test_builder._by_type`, `seen.last_seen`), test
+  `test_dars_testi_zaxira_tugasa_ham_tuziladi`.
+- Darslar orasidagi hisob savollarida kalkulator avtomatik, testdagidek o'ngda (`lesson_flow._needs_calc`,
+  `partials/calculator.html`, `static/js/calc.js`, `sw.js` rm-v36).
+- Ishchi bazadagi sinov ma'lumotlari o'chirildi (zaxira `zaxira/raqamli-sinov-malumot-ochirishdan-oldin-2026-12-08.dump`):
+  test urinishlari va javoblari, dars holatlari, progress, xatolar, ko'rilganlar, kunlik va savol statistikasi, cheklovlar;
+  namunaviy o'qituvchi hisobining `start_mode` i tozalandi. Namunaviy hisoblar (o'qituvchi, ekspert, admin), kontent va
+  audit jurnali saqlandi.
+
 ## Keyingi qadamlar
-1. Fondagi ishlar natijasini tekshirish: darslar, savollar (`muammoli` ulushi), konspektlar, chizmalar (`svg_xato`).
+0. **Hozirgi ish:** 40 mavzu (294 dars) dars oqimi tayyor va ishchi bazada. Foydalanuvchi o'zi ro'yxatdan o'tib
+   tizimni to'liq tekshiradi (diagnostika → reja yoki umumiy reja); topgan kamchiliklarini tuzatish. Mavzu kontentini
+   o'zgartirish: `scripts/oqim_<kod>.py` → `oqim_tekshir.py <kod>` → `flask oqim-yuklash <kod>` (xotira: lesson-content-style).
+1. Fondagi ishlar natijasini ko'rib chiqish: 109 muammoli savol, 306 tekshirilmagan, chizma xatosi 9.1.1.
 2. Katalog bo'shliqlari — bajarildi (yuqoridagi bo'lim). Yangi 8 dars qoralamasi `dars` navbatida (oddiy ishga
    tushirishda yoziladi); mazmuni o'zgargan darslarning eski qoralamalari — kerak bo'lsa `dars <kod> --qayta`.
    Katalog o'zgarsa: `dars-boglash --keng-qayta --belgilar`, keyin `flask katalog-yuklash`.

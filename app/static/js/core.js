@@ -39,6 +39,7 @@ window.rmT = (function () {
     tmLookOk: "Tushunarli, davom et", tmLookOk2: "Endi tushunarli, davom et", tmLookNo: "Tushunmadim",
     tmLookNo2: "Yana boshqacha tushuntir", tmLookWait: "AI tutor boshqacha tushuntiryapti…",
     tmDone: "Dars tugadi. Endi dars testini topshirishingiz mumkin.",
+    pCheck: "Tekshirish", pNext: "Davom etish", pRight: "To‘g‘ri!", pIdk: "Bilmayman", pLater: "Javobingiz qabul qilindi. To‘g‘ri javobni tushuntirishdan keyin bilib olasiz.", pAnswerIs: "To‘g‘ri javob: {a}", pChoose: "Tanlang", pBlank: "{n}-bo‘sh joy", pBlanksBad: "{n} ta bo‘sh joy noto‘g‘ri. Qayta urinib ko‘ring", pShowAnswer: "Javobni ko‘rsatish", pShown: "To‘g‘ri javob ko‘rsatildi. Uni diqqat bilan ko‘rib chiqing.", pUp: "Yuqoriga", pDown: "Pastga", pOrderOk: "Tartib to‘g‘ri!", pOrderBad: "{n} ta qator o‘z joyida emas", pYour: "Javobingizni yozing…", pShowModel: "Namunaviy javobni ko‘rish", pModel: "Namunaviy javob", pCompare: "Javobingizni namunaviy javob bilan solishtiring.", pAnswer: "Javob", pHint: "Maslahat {n}", pSolution: "Yechim", pTry: "Noto‘g‘ri. Qayta urinib ko‘ring yoki maslahatni oching",
     tmNoVoice: "Bu qurilmada o‘zbekcha ovoz topilmadi — dars ovozsiz ko‘rsatiladi. Ovoz Microsoft Edge brauzerida bor"
   };
   var dict = null;
@@ -368,3 +369,9 @@ window.rmPwGate = function (url) {
     window.rmSetFontSize(order[(order.indexOf(cur) + 1) % order.length]);
   });
 })();
+
+/* Tasdiq so'raladigan forma (masalan, darsni «Takrorlash» — oldingi natijalar o'chadi): <form data-confirm="matn"> */
+document.addEventListener("submit", function (e) {
+  var f = e.target;
+  if (f && f.dataset && f.dataset.confirm && !window.confirm(f.dataset.confirm)) e.preventDefault();
+}, true);

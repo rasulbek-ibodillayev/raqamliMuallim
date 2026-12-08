@@ -5,6 +5,8 @@
    Hisobdan chiqarilgan savol faqat «Barcha»da ko'rinadi.
    «Yechimini ko'rish» (xato va qisman javoblarda) AI tutorni shu savol bilan ochadi: /app/tutor?savol=<ref>.
    Sahifada partials/objection_sheet.html ham bo'lishi kerak. #}
+{# Xato savoldan o'z darsiga o'tish (talab 06.12): views/user.py lesson_links #}
+{% set lesson_url = lesson_links(questions) %}
 {% set n_ok = questions | selectattr("score", "equalto", 100) | list | length %}
 {% set n_drop = questions | selectattr("dropped") | list | length %}
 {% set n_bad = questions | length - n_ok - n_drop %}
@@ -68,6 +70,7 @@
     {% if not ok and r.why %}<div class="card card-flat small u-p-12-14 u-c-text2"><b>{{ _("Izoh.") }}</b> {{ r.why }}</div>{% endif %}
     <div class="row wrap row-sm">
       {% if not ok %}<a class="btn btn-ai btn-sm" href="{{ url_for('user.tutor', savol=r.solve or r.ref) }}">{{ icon("sparkle", "ico-sm") }}{{ _("Yechimini ko‘rish") }}</a>{% endif %}
+      {% if not ok and lesson_url.get(r.sid) %}<a class="btn btn-outline btn-sm" href="{{ lesson_url[r.sid] }}">{{ icon("book", "ico-sm") }}{{ _("Darsga o‘tish") }}</a>{% endif %}
       {# E'tiroz — faqat xato, qisman to'g'ri yoki javobsiz savolga (Tuzatish 02.12); yuborilgani holati bilan ko'rinadi #}
       {% if (not ok and not r.dropped) or r.objected %}{{ objection_btn(r.ref, r.q, "self-start", r.objected) }}{% endif %}
     </div>

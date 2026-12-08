@@ -311,7 +311,7 @@ EN.update({
     'Yo‘q, variantli': 'No, multiple choice',
     'Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System': 'Other accepted spellings, comma separated: DNS, Domain Name System',
     'Qo‘shimcha to‘g‘ri yozilishlar': 'Other accepted spellings',
-    'Avto: to‘g‘ri javob son yoki 1–2 so‘zli qisqa matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Auto: if the correct answer is a number or a short 1–2 word text, learning tests show the question without options — the learner types the answer. Questions like «which of the following» and two-option questions keep their options. The attestation test always shows options.',
+    'Avto: to‘g‘ri javob son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Auto: if the correct answer is a number or a text of up to 3 characters, learning tests show the question without options — the learner types the answer. Questions like «which of the following» and two-option questions keep their options. The attestation test always shows options.',
 })
 
 # Server ovozi admin yoqqach (2026-12-02)
@@ -540,4 +540,159 @@ EN.update({
     'To‘liq ism sertifikatdagi QR-kod orqali ochilganda ko‘rinadi.': "The full name is shown when opened via the certificate's QR code.",
     'Xato qilgan mavzularingizni takrorlab, yakuniy diagnostikani qayta topshiring.': 'Review the topics you got wrong and retake the final diagnostic.',
     'sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: %(d)s).': 'the certificate is valid for 3 years from the issue date (issued: %(d)s).',
+})
+
+EN.update({
+    'Savol': 'Question',
+    'Bo‘sh joyni to‘ldiring': 'Fill in the blanks',
+    'Qatorlarni tartiblang': 'Put the lines in order',
+    'O‘zingizni tekshiring': 'Check yourself',
+    'Masala': 'Problem',
+    'Mashq': 'Exercise',
+    'Mashq turi': 'Exercise type',
+    'Variantli savol': 'Multiple choice',
+    'Bo‘sh joyni to‘ldirish': 'Fill in the blanks',
+    'Qatorlarni tartiblash': 'Line ordering',
+    'O‘zini tekshirish (namunaviy javob)': 'Self-check (model answer)',
+    'Mustaqil masala': 'Independent problem',
+    'Sarlavha (ixtiyoriy): Tekshiruv savoli, Bashorat…': 'Title (optional): Check question, Prediction…',
+    'Mashq sarlavhasi': 'Exercise title',
+    'Darsda ko‘rinadi, o‘qituvchi rejimida dars shu joyda javobni kutadi. Javob saqlanmaydi, testlar bankiga kirmaydi.': 'Shown in the lesson; in teacher mode the lesson waits here for an answer. The answer is not saved and is not added to the test bank.',
+    'Savol yoki masala sharti': 'Question or problem statement',
+    'Izoh: nega to‘g‘ri yoki qaysi xatodan': 'Note: why it is correct or which mistake it comes from',
+    'Variant izohi': 'Option note',
+    '«Bilmayman» varianti': "“I don't know” option",
+    'Bashorat: javob keyin ochiladi': 'Prediction: the answer is revealed later',
+    'Bo‘sh joyli matn': 'Text with blanks',
+    'Bo‘sh joy: [[javob]], bir nechta to‘g‘ri yozuv: [[javob|muqobil]]. Kod bo‘lsa tilini yozing.': 'Blank: [[answer]], several correct spellings: [[answer|alternative]]. For code, enter the language.',
+    'Variantlardan tanlash (ixtiyoriy): har bo‘sh joyga bir qator, variantlar | bilan': 'Choose from options (optional): one line per blank, options separated by |',
+    'Bo‘sh joy variantlari': 'Blank options',
+    'Qatorlar to‘g‘ri tartibda (har biri yangi satrda) — ekranda aralashtiriladi': 'Lines in the correct order (one per line) — shuffled on screen',
+    'Qatorlar': 'Lines',
+    'Kod yoki yechim (ixtiyoriy, masalan xatoli namuna)': 'Code or solution (optional, e.g. an example with a mistake)',
+    'Namunaviy javob': 'Model answer',
+    '🟢 Asosiy': '🟢 Basic',
+    '🟡 O‘rta': '🟡 Intermediate',
+    '🔴 Ko‘chirish': '🔴 Transfer',
+    'To‘g‘ri javob (qisqa: son, so‘z, ifoda)': 'Correct answer (short: number, word, expression)',
+    'Boshqa to‘g‘ri yozuvlar (har biri yangi satrda)': 'Other correct spellings (one per line)',
+    'Boshqa to‘g‘ri yozuvlar': 'Other correct spellings',
+    'Maslahatlar (3 ta, har biri yangi satrda): yo‘naltirish → aniq ko‘rsatma → deyarli tayyor yechim': 'Hints (3, one per line): direction → specific instruction → almost complete solution',
+    'Maslahatlar': 'Hints',
+    'Tipik xato javoblar: javob => sababi (har biri yangi satrda)': 'Typical wrong answers: answer => reason (one per line)',
+    'Tipik xato javoblar': 'Typical wrong answers',
+    'Yechim': 'Solution',
+    'Kod tili (ixtiyoriy): Python, Pascal…': 'Code language (optional): Python, Pascal…',
+    'Bo‘sh joyni [[javob]] ko‘rinishida belgilang': 'Mark a blank as [[answer]]',
+    'Bo‘sh joylar %(n)s tadan oshmasin': 'No more than %(n)s blanks',
+    'Variantlar qatorlari soni bo‘sh joylar soniga teng bo‘lsin (%(n)s ta)': 'The number of option lines must equal the number of blanks (%(n)s)',
+    'Har bo‘sh joy variantlarida kamida 2 ta variant va to‘g‘ri javob bo‘lsin': 'Each blank needs at least 2 options including the correct one',
+    'Tartiblash uchun %(a)s–%(b)s ta har xil qator yozing': 'Enter %(a)s–%(b)s different lines for ordering',
+    'Mashq savolini yozing': 'Enter the exercise question',
+    'Namunaviy javobni yozing': 'Enter the model answer',
+    'Masalaning to‘g‘ri javobini yozing': 'Enter the correct answer to the problem',
+    'Savol matnini yozing': 'Enter the question text',
+    'Savolda %(a)s–%(b)s ta variant bo‘lsin': 'A question needs %(a)s–%(b)s options',
+    'Variantlar takrorlanmasin': 'Options must not repeat',
+    'To‘g‘ri javobni belgilang': 'Mark the correct answer',
+    'Tekshirish': 'Check',
+    'To‘g‘ri!': 'Correct!',
+    'Bilmayman': "I don't know",
+    'Javobingiz qabul qilindi. To‘g‘ri javobni tushuntirishdan keyin bilib olasiz.': "Your answer is saved. You'll find out the correct answer after the explanation.",
+    'To‘g‘ri javob: %(a)s': 'Correct answer: %(a)s',
+    'Tanlang': 'Choose',
+    '%(n)s-bo‘sh joy': 'Blank %(n)s',
+    '%(n)s ta bo‘sh joy noto‘g‘ri. Qayta urinib ko‘ring': '%(n)s blank(s) wrong. Try again',
+    'Javobni ko‘rsatish': 'Show answer',
+    'To‘g‘ri javob ko‘rsatildi. Uni diqqat bilan ko‘rib chiqing.': 'The correct answer is shown. Study it carefully.',
+    'Yuqoriga': 'Up',
+    'Pastga': 'Down',
+    'Tartib to‘g‘ri!': 'The order is correct!',
+    '%(n)s ta qator o‘z joyida emas': '%(n)s line(s) out of place',
+    'Javobingizni yozing…': 'Write your answer…',
+    'Namunaviy javobni ko‘rish': 'See the model answer',
+    'Javobingizni namunaviy javob bilan solishtiring.': 'Compare your answer with the model answer.',
+    'Javob': 'Answer',
+    'Maslahat %(n)s': 'Hint %(n)s',
+    'Noto‘g‘ri. Qayta urinib ko‘ring yoki maslahatni oching': 'Incorrect. Try again or open a hint',
+})
+
+# Dars oqimi masala turlari bo'yicha (2026-12-06)
+EN.update({
+    '%(a)s / %(b)s tur': '%(a)s / %(b)s types',
+    '%(n)s-tur': 'Type %(n)s',
+    '%(n)s-usul': 'Method %(n)s',
+    'Avval bilimingizni tekshiramiz. To‘g‘ri ishlasangiz, bu turga to‘xtalmaymiz.': 'First we check what you know. Solve it correctly and we skip this type.',
+    'Barcha turlar o‘zlashtirildi — dars testini topshiring': 'All types mastered — take the lesson test',
+    'Bir nechta to‘g‘ri javob bo‘lishi mumkin': 'There may be several correct answers',
+    'Boshidagi savol:': 'The opening question:',
+    'Eslatma': 'Reminder',
+    'Testda qanday topiladi': 'How to spot it in a test',
+    'Mashq: %(n)s ta to‘g‘ri javobdan keyin keyingi turga o‘tamiz. To‘g‘ri javoblar: %(k)s / %(n)s.': 'Practice: after %(n)s correct answers we move to the next type. Correct answers: %(k)s / %(n)s.',
+    'Bu tur o‘zlashtirildi — keyingisiga o‘tamiz.': 'This type is mastered — moving on.',
+    'Bu darsni bilasiz — dars o‘tilgan hisoblanadi.': 'You know this lesson — it counts as completed.',
+    'Keyingi darsga': 'Next lesson',
+    'Darslar ro‘yxatiga': 'Back to lessons',
+    'Attestatsiya savoli': 'Attestation question',
+    'Dars shu savoldan boshlanadi. To‘g‘ri ishlasangiz, keyingi darsga o‘tamiz; bilmasangiz — mavzuni tushuntiramiz.': 'The lesson starts with this question. Answer correctly and we move to the next lesson; otherwise we explain the topic.',
+    'Hozir mavzuni tushuntiramiz — yechimini ham ko‘rasiz.': 'Now we will explain the topic — you will see the solution too.',
+    'Bu dars savoliga to‘g‘ri javob berdingiz (diagnostika yoki dars boshidagi attestatsiya savoli) — dars o‘tilgan. Xohlasangiz testni topshiring': "You answered this lesson's question correctly (diagnostic or the attestation question at the start) — the lesson is completed. You may still take the test",
+    'savolga to‘g‘ri javob — o‘tildi': 'answered correctly — completed',
+    'dars boshida': 'at the start of the lesson',
+    'Manba:': 'Source:',
+    'Dars boshidagi attestatsiya savoliga to‘g‘ri javob berdingiz — dars o‘tilgan. Darsni o‘qish uchun «Takrorlash»ni bosing': 'You answered the attestation question at the start correctly — the lesson is completed. To study it, press «Repeat»',
+    'Dars boshidan boshlanadi, oldingi natijalari o‘chadi. Davom etasizmi?': 'The lesson will start over and its previous results will be deleted. Continue?',
+    'Bu turni bilasiz — keyingisiga o‘tamiz.': 'You know this type — moving on.',
+    'Darsni boshlash': 'Start the lesson',
+    'Endi dars testi: har turdan bittadan savol. 70%% va undan yuqori bo‘lsa — keyingi dars, aks holda dars qaytadan o‘tiladi (savollar takrorlanmaydi).': 'Now the lesson test: one question per type. 70%% or more — next lesson, otherwise the lesson starts over (questions are not repeated).',
+    'Endi o‘zingiz to‘liq yeching.': 'Now solve it fully yourself.',
+    'Har bir masala turi: kirish savoli, nazariya, yechish usuli, mashq': 'Each problem type: opening question, theory, solving method, practice',
+    'Hechqisi yo‘q — hozir o‘rganamiz.': "No problem — let's learn it now.",
+    'Javob berish': 'Answer',
+    'Javobingiz': 'Your answer',
+    'Javobingiz:': 'Your answer:',
+    'Kirish savoli': 'Opening question',
+    'Masala turlari bo‘yicha dars': 'Lesson by problem types',
+    'Masala turlari o‘zlashtirildi': 'Problem types mastered',
+    'Mashq qilish': 'Practise',
+    'Nazariya': 'Theory',
+    'Noto‘g‘ri.': 'Incorrect.',
+    'Shu savolning yechimi': 'Solution of this question',
+    'Takrorlash': 'Review',
+    'To‘g‘ri javob:': 'Correct answer:',
+    'Yarim yechilgan masala': 'Half-solved problem',
+    'Yechim boshlab berilgan — davom ettiring va javobni kiriting.': 'The solution is started — continue and enter the answer.',
+    'Yechish usuli': 'Solving method',
+    'Yechish usuliga o‘tish': 'Go to the solving method',
+    'bilasiz': 'known',
+    'Dars testi masala turlari o‘zlashtirilgach ochiladi': 'The lesson test opens once the problem types are mastered',
+    'Masala turlari': 'Problem types',
+})
+
+# Dars oqimi masala turlari bo'yicha (2026-12-06)
+EN.update({
+    'Masala turlari bo‘yicha: kirish savoli, nazariya, yechish usuli, mashq; oxirida dars testi.': 'By problem types: opening question, theory, solving method, practice; lesson test at the end.',
+})
+
+# Test boshlanishi — to'liq ekran (2026-12-06)
+EN.update({
+    'Test to‘liq ekranda o‘tadi: ekranda faqat savollar qoladi.': 'The test runs in full screen: only the questions stay on screen.',
+    'To‘liq ekransiz davom etish': 'Continue without full screen',
+})
+
+# Dars oqimi: o'qituvchi rejimi (2026-12-06)
+EN.update({
+    'Savolingiz bo‘lsa, AI tutordan so‘rang. Keyin yechish usuliga o‘tamiz.': 'If you have questions, ask the AI tutor. Then we move on to the solving method.',
+})
+
+# Kunlik test va xatodan darsga (2026-12-06)
+EN.update({
+    'Darsga o‘tish': 'Go to the lesson',
+    'Kunlik test birinchi dars o‘zlashtirilgach ochiladi: savollar faqat o‘zlashtirilgan darslardan tuziladi': 'The daily test opens once the first lesson is mastered: questions come only from mastered lessons',
+})
+
+# Kunlik test va xatodan darsga (2026-12-06)
+EN.update({
+    'O‘zlashtirilgan darslardan, avval xato qilinganlari': 'From mastered lessons, mistakes first',
+    'Birinchi dars o‘zlashtirilgach ochiladi': 'Opens once the first lesson is mastered',
 })

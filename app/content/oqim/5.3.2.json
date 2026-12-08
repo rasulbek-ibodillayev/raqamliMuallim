@@ -1,0 +1,2330 @@
+{
+ "mavzu": "5.3.2",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_5_3_2.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "5.3.2.01",
+   "turlar": [
+    {
+     "nom": "JavaScript bilan tanishuv",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "JavaScript (JS) — veb-sahifalarni interaktiv qiladigan til; brauzerda (va Node.js da serverda) interpretator bilan bajariladi. HTML ga <script> tegi bilan ulanadi (ichida yoki src=\"fayl.js\"). Natija chiqarish: console.log() — konsolga, alert() — oyna, document.write() — sahifaga. Izoh: // bir qatorli, /* … */ ko‘p qatorli. Buyruqlar oxirida «;» (ixtiyoriy, lekin tavsiya). Katta-kichik harf farqlanadi. Java bilan aloqasi yo‘q — boshqa til."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "JavaScript kodini HTML ga qaysi teg bilan ulanadi?",
+        "options": [
+         "<script>",
+         "<style>",
+         "<link>",
+         "<js>"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: <script>.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Chiqarish: console.log — konsol, alert — oyna.",
+        "<script> — JS, <style> — CSS.",
+        "Izoh: // va /* */."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Konsolga natija chiqaruvchi buyruq qaysi?",
+       "data": {
+        "options": [
+         "console.log()",
+         "print()",
+         "echo()",
+         "cout <<"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "JS da console.log.",
+        "Javob: console.log()."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Brauzerda xabar oynasini chiqaruvchi funksiya?",
+       "data": {
+        "options": [
+         "alert()",
+         "console.log()",
+         "prompt.write()",
+         "msg()"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "alert — ogohlantirish oynasi.",
+        "Javob: alert()."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "JavaScript da bir qatorli izoh qanday yoziladi?",
+       "data": {
+        "options": [
+         "// izoh",
+         "# izoh",
+         "<!-- izoh",
+         "-- izoh"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "// — JS, # — Python.",
+        "Javob: // izoh."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "JavaScript qayerda bajariladi?",
+       "data": {
+        "options": [
+         "brauzerda (va Node.js muhitida)",
+         "faqat printerda",
+         "faqat Excel da",
+         "faqat BIOS da"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Brauzer dvigateli.",
+        "Javob: brauzerda (va Node.js muhitida)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "JavaScript va Java bir xil tilmi?",
+       "data": {
+        "options": [
+         "yo‘q, ular turli tillar",
+         "ha, bir xil",
+         "JavaScript — Java ning yangi versiyasi",
+         "Java — JavaScript ning qisqasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nomi o‘xshash, xolos.",
+        "Javob: yo‘q, ular turli tillar."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Tashqi JS faylni ulash qaysi yozuv?",
+       "data": {
+        "options": [
+         "<script src=\"app.js\"></script>",
+         "<link href=\"app.js\">",
+         "<style src=\"app.js\">",
+         "<js file=\"app.js\">"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "src atributi.",
+        "Javob: <script src=\"app.js\"></script>."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "JS da katta-kichik harf farqlanadimi?",
+       "data": {
+        "options": [
+         "ha (Name va name — har xil)",
+         "yo‘q",
+         "faqat satrlarda",
+         "faqat funksiyalarda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Case-sensitive.",
+        "Javob: ha (Name va name — har xil)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Foydalanuvchidan matn so‘raydigan oyna funksiyasi?",
+       "data": {
+        "options": [
+         "prompt()",
+         "alert()",
+         "confirm.log()",
+         "input()"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "prompt — kiritish.",
+        "Javob: prompt()."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ko‘p qatorli izoh qanday yoziladi?",
+       "data": {
+        "options": [
+         "/* izoh */",
+         "// izoh //",
+         "<!-- izoh -->",
+         "## izoh ##"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "/* … */.",
+        "Javob: /* izoh */."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Sahifaga to‘g‘ridan yozuvchi usul qaysi?",
+       "data": {
+        "options": [
+         "document.write()",
+         "console.log()",
+         "alert()",
+         "window.print()"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "document — sahifa obyekti.",
+        "Javob: document.write()."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Node.js nima?",
+       "data": {
+        "options": [
+         "JavaScript ni brauzerdan tashqarida (serverda) bajaruvchi muhit",
+         "brauzer turi",
+         "CSS kutubxonasi",
+         "ma’lumotlar bazasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Server JS.",
+        "Javob: JavaScript ni brauzerdan tashqarida (serverda) bajaruvchi muhit."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "JavaScript da natijani brauzer konsoliga chiqaruvchi buyruq qaysi?",
+    "data": {
+     "options": [
+      "console.log()",
+      "print()",
+      "document.close()",
+      "echo()"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "console.log — konsol.",
+     "Javob: console.log()."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.2.02",
+   "turlar": [
+    {
+     "nom": "O‘zgaruvchilar va turlar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "let, const, var",
+        "body": "O‘zgaruvchi e’loni: let (o‘zgaradi, blok ichida), const (o‘zgarmas), var (eski, funksiya ichida). Turlar: number (butun va kasr bir tur), string, boolean, undefined (qiymat berilmagan), null, object, array. typeof x — tur nomi. Satr + son = satr («5» + 3 = «53»), lekin «5» − 3 = 2, «5» * 2 = 10. == turni moslab solishtiradi («5» == 5 — true), === tur bilan (false). Number(«12») — son, String(5) — satr."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "console.log('5' + 3) natijasi?",
+        "options": [
+         "53",
+         "8",
+         "xato",
+         "'5'3"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: + satr bilan — ulash.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Tur o‘zgarishi",
+       "qadamlar": [
+        "+ da bitta satr bo‘lsa — ulash.",
+        "−, *, / — songa aylantiradi.",
+        "=== — tur ham teng bo‘lishi kerak."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log('5' + 3)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "53"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 53."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log('5' - 3)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log('5' * '4')",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "20"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 20."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "number",
+         "float",
+         "double",
+         "int"
+        ],
+        "code": "console.log(typeof 3.14)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: number."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "true false",
+         "true true",
+         "false true",
+         "false false"
+        ],
+        "code": "console.log('5' == 5, '5' === 5)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: true false."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "undefined",
+         "null",
+         "number",
+         "object"
+        ],
+        "code": "let x;\nconsole.log(typeof x)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: undefined."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(1 + 2 + '3')",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "33"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 33."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log('1' + 2 + 3)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "123"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 123."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(Number('12') + 8)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "20"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 20."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur qanday natija beradi?",
+       "data": {
+        "options": [
+         "TypeError (const qayta o‘zgartirilmaydi)",
+         "10",
+         "20",
+         "undefined"
+        ],
+        "code": "const a = 10;\na = 20;\nconsole.log(a);",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "const — o‘zgarmas.",
+        "Javob: TypeError (const qayta o‘zgartirilmaydi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "object",
+         "array",
+         "list",
+         "number"
+        ],
+        "code": "console.log(typeof [1, 2])",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: object."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "hint": "Natijani kiriting",
+     "code": "console.log('7' + 2 - 1)",
+     "lang": "javascript"
+    },
+    "answer": {
+     "value": "71"
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Konsolga chiqadi: 71."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.2.03",
+   "turlar": [
+    {
+     "nom": "Operatorlar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Arifmetik, taqqoslash, mantiqiy, bitli",
+        "body": "+ − * / % ** (daraja); / — har doim kasr bo‘lishi mumkin (7 / 2 = 3.5), butun qism — Math.floor(7 / 2) yoki Math.trunc. ++ va −−: x++ — avval qiymat, keyin oshirish; ++x — avval oshirish. Taqqoslash: ===, !==, <, >=. Mantiqiy: && (va), || (yoki), ! (inkor). Bitli: & | ^ ~ << >>; ~x = −x − 1 (~18 = −19). Qisqa yozuv: x += 3. Testda: x++ va ++x farqiga e’tibor bering."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "console.log(7 % 3 + 2 ** 3) = ?",
+        "options": [
+         "9",
+         "17",
+         "10",
+         "8"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 1 + 8.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ustuvorlik",
+       "qadamlar": [
+        "** → * / % → + −.",
+        "Taqqoslash → && → ||.",
+        "x++ — eski qiymat qaytadi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(7 % 3 + 2 ** 3)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(~25)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "-26"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: -26."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(7 / 2)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "3,5"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 3.5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(Math.floor(7 / 2))",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let x = 5;\nlet y = x++ + ++x;\nconsole.log(y)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let a = 10;\na += 5;\na *= 2;\nconsole.log(a)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 30."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(6 & 3, 6 | 3)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "2 7"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 2 7."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "true",
+         "false",
+         "1",
+         "undefined"
+        ],
+        "code": "console.log(true && false || !false)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: true."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "false",
+         "true",
+         "1",
+         "undefined"
+        ],
+        "code": "console.log(5 > 3 > 1)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: false."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(2 ** 3 ** 2)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "512"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 512."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log(-7 % 3)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "-1"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: -1."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022-mart",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "hint": "Natijani kiriting",
+     "code": "console.log(~18)",
+     "lang": "javascript"
+    },
+    "answer": {
+     "value": "-19"
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Konsolga chiqadi: -19."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.2.04",
+   "turlar": [
+    {
+     "nom": "if/else va switch",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Shartlar",
+        "body": "if (shart) { … } else if (…) { … } else { … } — Python elif kabi birinchi rost tarmoq. Ternar: shart ? a : b. switch (x) { case 1: … break; default: … } — x qiymati case bilan === bo‘yicha solishtiriladi; break bo‘lmasa keyingi case lar ham bajariladi («tushib ketish»). Rost bo‘lmagan qiymatlar: 0, '', null, undefined, NaN, false. Testda: switch da break yo‘qligiga qarang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "let x = 2; switch(x){case 1: s='a'; case 2: s='b'; case 3: s='c';} s = ?",
+        "options": [
+         "c",
+         "b",
+         "a",
+         "undefined"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: break yo‘q — 3-case gacha tushadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Tarmoq tanlash",
+       "qadamlar": [
+        "Shartlarni yuqoridan tekshiring.",
+        "switch: mos case dan boshlab break gacha bajariladi.",
+        "Ternar: shart rost — birinchi qiymat."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let x = 2, s = '';\nswitch (x) {\n  case 1: s += 'a';\n  case 2: s += 'b';\n  case 3: s += 'c';\n}\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "bc"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: bc."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let x = 2, s = '';\nswitch (x) {\n  case 1: s += 'a'; break;\n  case 2: s += 'b'; break;\n  default: s += 'z';\n}\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "b"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: b."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let b = 78;\nlet h = b >= 86 ? 5 : b >= 71 ? 4 : 3;\nconsole.log(h)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "yo‘q",
+         "bor",
+         "0",
+         "false"
+        ],
+        "code": "let n = 0;\nif (n) {\n  console.log('bor');\n} else {\n  console.log('yo‘q');\n}",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: yo‘q."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "rook",
+         "king",
+         "queen",
+         "pawn"
+        ],
+        "code": "let a = 12, b = 6;\nif (a > 15 && b < 8) console.log('king');\nif (a === b) console.log('queen');\nelse if (a > 10 || b % 3 === 0) console.log('rook');\nelse console.log('pawn');",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: rook."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "iliq",
+         "salqin",
+         "issiq",
+         "sovuq"
+        ],
+        "code": "let t = 25, s;\nif (t < 0) s = 'sovuq';\nelse if (t < 20) s = 'salqin';\nelse if (t < 30) s = 'iliq';\nelse s = 'issiq';\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: iliq."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "satr",
+         "son",
+         "son satr",
+         "undefined"
+        ],
+        "code": "let x = '5';\nswitch (x) {\n  case 5: console.log('son'); break;\n  case '5': console.log('satr'); break;\n}",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: satr."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let x = 7;\nconsole.log(x % 2 === 0 ? 'juft' : 'toq')",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "toq"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: toq."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let k = 3, r = '';\nswitch (k) {\n  case 3: r += 'x';\n  case 4: r += 'y'; break;\n  case 5: r += 'z';\n}\nconsole.log(r)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "xy"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: xy."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "bo‘sh",
+         "to‘la",
+         "''",
+         "false"
+        ],
+        "code": "let s = '';\nconsole.log(s ? 'to‘la' : 'bo‘sh')",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: bo‘sh."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let a = 5;\nif (a > 3) { a++; if (a > 5) a += 10; } else a--;\nconsole.log(a)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "16"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 16."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "hint": "Natijani kiriting",
+     "code": "let x = 1, s = '';\nswitch (x) {\n  case 1: s += 'a';\n  case 2: s += 'b'; break;\n  case 3: s += 'c';\n}\nconsole.log(s)",
+     "lang": "javascript"
+    },
+    "answer": {
+     "value": "ab"
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Konsolga chiqadi: ab."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.2.05",
+   "turlar": [
+    {
+     "nom": "for va while sikllari",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Sikllar",
+        "body": "for (let i = 0; i < n; i++) { … } — boshlang‘ich; shart; qadam. while (shart) { … }, do { … } while (shart) — kamida bir marta. break — chiqish, continue — keyingi aylanish. for (const x of massiv) — elementlar, for (const k in obyekt) — kalitlar. Satr ham massivdek: s[i], s.length. Testda tez yo‘l: Python dagi range ga o‘xshatib yozing: for (i = 2; i <= 10; i += 2) — 2, 4, …, 10 (10 ham)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "for (let i = 1; i <= 4; i++) s += i; (s = 0) s = ?",
+        "options": [
+         "10",
+         "6",
+         "4",
+         "15"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 1 + 2 + 3 + 4.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Aylanishlar",
+       "qadamlar": [
+        "i ning qiymatlarini yozing (shart <= bo‘lsa chegara kiradi).",
+        "Har aylanishda tanani bajaring.",
+        "break/continue ga e’tibor bering."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let s = 0;\nfor (let i = 1; i <= 10; i += 3) s += i;\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "22"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 22."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "3;1;-1;-3;",
+         "3;1;-1;-3;-5;",
+         "3;1;-1;",
+         "1;-1;-3;"
+        ],
+        "code": "let out = '';\nfor (let n = 3; n > -5; n -= 2) out += n + ';';\nconsole.log(out)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 3;1;-1;-3;."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "const a = 'Sinfda 2026-yil 15 nafar o‘quvchi 38 ball oldi';\nlet s = '';\nfor (let i = 0; i < a.length; i++) {\n  const t = a[i];\n  if (t >= '0' && t <= '9') {\n    const son = Number(t);\n    if (son === 0) continue;\n    if (son % 2 === 0) s = s + t;\n    else s = t + s;\n  }\n}\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "3512268"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 3512268."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let x = 90;\nwhile (x < 100) x += 3;\nconsole.log(x)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "102"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 102."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let i = 0;\ndo { i += 5; } while (i < 3);\nconsole.log(i)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let s = 0;\nfor (let i = 0; i < 10; i++) {\n  if (i % 3 === 0) continue;\n  s += i;\n}\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "27"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 27."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let k = 0;\nfor (let i = 0; i < 4; i++)\n  for (let j = 0; j < i; j++) k++;\nconsole.log(k)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let n = 2026, s = 0;\nwhile (n > 0) { s += n % 10; n = Math.floor(n / 10); }\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let p = 1;\nfor (const x of [2, 3, 4]) p *= x;\nconsole.log(p)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 24."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let i = 0;\nwhile (true) { i++; if (i * i > 50) break; }\nconsole.log(i)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 8."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "amlo",
+         "olma",
+         "amlo ",
+         "OLMA"
+        ],
+        "code": "let s = '';\nfor (const ch of 'olma') s = ch + s;\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: amlo."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "hint": "Natijani kiriting",
+     "code": "const a = 'Assalomu alaykum 609 nafar edik yana 132 nafarga oshdik';\nlet s = '';\nfor (let i = 0; i < a.length; i++) {\n  const text = a[i];\n  if (text >= '0' && text <= '9') {\n    const son = Number(text);\n    if (son === 0) { continue; }\n    if (son % 2 === 0) { s = s + text; }\n    else { s = text + s; }\n  }\n}\nconsole.log(s)",
+     "lang": "javascript"
+    },
+    "answer": {
+     "value": "31962"
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Konsolga chiqadi: 31962."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.2.06",
+   "turlar": [
+    {
+     "nom": "Dastur natijasini kuzatish",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "O‘zgaruvchilar jadvali",
+        "body": "Murakkab sikl va shartlar aralashgan dasturda har aylanish uchun barcha o‘zgaruvchilarni jadvalga yozing. Shart sikl boshida tekshiriladi — sikl ichida o‘zgaruvchi chegaradan o‘tsa ham aylanish oxirigacha bajariladi. Bir nechta if ketma-ket — har biri alohida tekshiriladi. console.log(a, b, c) — probel bilan. Testda tez yo‘l: variantlarni oxirgi o‘zgaruvchi bo‘yicha solishtirib, keraksizlarini tashlang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "let n = 1; while (n < 10) n *= 3; n = ?",
+        "options": [
+         "27",
+         "9",
+         "10",
+         "3"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 1 → 3 → 9 → 27.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Jadval",
+       "qadamlar": [
+        "Ustunlar: aylanish, har o‘zgaruvchi.",
+        "Shartni aylanish boshida tekshiring.",
+        "Oxirgi qatordagi qiymatlar — javob."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "42 46 9",
+         "40 20 7",
+         "36 26 6",
+         "41 26 6"
+        ],
+        "code": "let k = 0, s = 0, n = 10;\nwhile (n < 40) {\n  n += k + 3;\n  if (n % 4 === 0) { s += n; k += 2; }\n  else { s -= k; k += 1; }\n  if (s > 30) n -= 5;\n}\nconsole.log(n, s, k)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 42 46 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let a = 1, b = 1;\nfor (let i = 0; i < 5; i++) { const c = a + b; a = b; b = c; }\nconsole.log(b)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let x = 100, c = 0;\nwhile (x > 1) { x = Math.floor(x / 3); c++; }\nconsole.log(c)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "25 11",
+         "16 9",
+         "20 9",
+         "25 9"
+        ],
+        "code": "let s = 0, i = 1;\nwhile (s < 20) { s += i; i += 2; }\nconsole.log(s, i)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 25 11."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "10 22",
+         "3 8",
+         "5 11",
+         "8 3"
+        ],
+        "code": "let a = 3, b = 8;\nfor (let i = 0; i < 3; i++) { const t = a; a = b - a; b = t + b; }\nconsole.log(a, b)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 10 22."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let m = 0;\nfor (const v of [4, -2, 9, 0, 7]) if (v > m) m = v;\nconsole.log(m)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let n = 12, d = 0;\nfor (let i = 1; i <= n; i++) if (n % i === 0) d++;\nconsole.log(d)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let s = '';\nfor (let i = 1; i <= 3; i++) s += String(i).repeat(i);\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "122333"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 122333."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let x = 0;\nfor (let i = 0; i < 5; i++) { if (i === 3) break; x += i * 2; }\nconsole.log(x)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let a = [1, 2, 3, 4, 5], s = 0;\nfor (let i = a.length - 1; i >= 0; i -= 2) s += a[i];\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let t = 50;\nwhile (t > 0) { t -= 7; if (t % 2 === 0) t -= 1; }\nconsole.log(t)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "-5"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: -5."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "options": [
+      "41 20 7",
+      "40 20 7",
+      "36 26 6",
+      "41 26 6"
+     ],
+     "code": "let k = 0;\nlet s = 0;\nlet n = 7;\nwhile (n < 40) {\n  n += k + 3;\n  if (n % 4 === 0) {\n    s += n;\n    k += 2;\n  } else {\n    s -= k;\n    k += 1;\n  }\n  if (s > 30) {\n    n -= 5;\n  }\n}\nconsole.log(n, s, k);",
+     "lang": "javascript"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Konsolga chiqadi: 41 20 7."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.2.07",
+   "turlar": [
+    {
+     "nom": "Massivlar va funksiyalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Massiv metodlari va funksiya",
+        "body": "Massiv: let a = [3, 5, 7]; a.length; a.push(x) — oxiriga, a.pop() — oxirgisini olib tashlaydi, a.shift()/unshift — boshidan; a.indexOf(x), a.includes(x), a.join('-'), a.slice(1, 3) (yangi massiv), a.splice (joyida o‘zgartiradi), a.reverse(), a.sort() (standart — satr sifatida: [10, 9, 1].sort() → [1, 10, 9]). Funksiya: function f(n, m = 5) { return … } yoki const f = (x) => x * 2. Parametrga qiymat berilmasa — standart qiymat."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "let a = [3, 5, 7]; a.push(9); a.length = ?",
+        "options": [
+         "4",
+         "3",
+         "9",
+         "24"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: oxiriga bitta qo‘shildi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Massiv",
+       "qadamlar": [
+        "push/pop — oxiri, shift/unshift — boshi.",
+        "slice — nusxa, splice — o‘zgartiradi.",
+        "Funksiyada standart parametrni hisobga oling."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let a = [4, 5, 9];\na.push(a[0]);\na.pop();\na[1] = a[1] * 2;\nlet s = 0;\nfor (let i = 0; i < a.length; i++) {\n  if (a[i] % 2 === 0) s += a[i];\n  else s -= a[i];\n}\nconsole.log(s)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "function my_fun(n, m = 5) {\n  let a = 0;\n  if (m > n) a = 3 * m + n;\n  else a = 2 * n + m;\n  return a;\n}\nconst x = my_fun(8, 6);\nconst y = my_fun(7);\nconsole.log(3 * x + 4 * y)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "142"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 142."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[ 1, 10, 9 ]",
+         "[ 1, 9, 10 ]",
+         "[ 10, 9, 1 ]",
+         "[ 9, 10, 1 ]"
+        ],
+        "code": "console.log([10, 9, 1].sort())",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: [ 1, 10, 9 ]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "const a = [1, 2, 3, 4, 5];\nconsole.log(a.slice(1, 3).join('-'))",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "2-3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 2-3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "const f = x => x * x + 1;\nconsole.log(f(f(2)))",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "26"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 26."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "const a = [4, 8, 15, 16];\nconsole.log(a.indexOf(15) + a.length)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "const a = [1, 2, 3];\nconst b = a;\nb.push(4);\nconsole.log(a.length)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "console.log([1, 2, 3, 4].filter(x => x % 2 === 0).reduce((s, x) => s + x, 0))",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "function f(n) { return n <= 1 ? 1 : n * f(n - 1); }\nconsole.log(f(5))",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "120"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 120."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[ 10, 2, 8 ]",
+         "[ 5, 1, 4 ]",
+         "[ 10, 2, 8, 0 ]",
+         "[ 2, 10, 8 ]"
+        ],
+        "code": "console.log([5, 1, 4].map(x => x * 2))",
+        "lang": "javascript"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: [ 10, 2, 8 ]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "let a = [1, 2, 3, 4, 5];\na.splice(1, 2);\nconsole.log(a.length)",
+        "lang": "javascript"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Konsolga chiqadi: 3."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-aprel",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "hint": "Natijani kiriting",
+     "code": "let a = [3, 5, 7];\na.push(a[0]);\na.pop();\na[1] = a[1] * 2;\nlet s = 0;\nfor (let i = 0; i < a.length; i++) {\n  if (a[i] % 2 === 0) {\n    s += a[i];\n  } else {\n    s -= a[i];\n  }\n}\nconsole.log(s);",
+     "lang": "javascript"
+    },
+    "answer": {
+     "value": "0"
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Konsolga chiqadi: 0."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.2.08",
+   "turlar": [
+    {
+     "nom": "DOM va hodisalar",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "DOM (Document Object Model) — sahifa elementlarining daraxti; JS u orqali sahifani o‘zgartiradi. Element topish: document.getElementById('id'), querySelector('.klass'), querySelectorAll. O‘zgartirish: el.innerHTML / textContent (mazmun), el.style.color (uslub), el.value (forma maydoni), classList.add. Hodisalar: onclick, onchange, onmouseover, onload; addEventListener('click', f). Hodisa — foydalanuvchi harakati (bosish, yozish, sichqoncha) yoki sahifa yuklanishi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "id bo‘yicha element topuvchi metod?",
+        "options": [
+         "document.getElementById()",
+         "document.getByName()",
+         "window.find()",
+         "console.get()"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: getElementById.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Topish: getElementById, querySelector.",
+        "O‘zgartirish: innerHTML, textContent, style, value.",
+        "Hodisa: onclick, addEventListener."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "DOM nima?",
+       "data": {
+        "options": [
+         "sahifa elementlarining obyektlar daraxti",
+         "ma’lumotlar bazasi",
+         "CSS fayli",
+         "brauzer nomi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Document Object Model.",
+        "Javob: sahifa elementlarining obyektlar daraxti."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Tugma bosilganda ishlaydigan hodisa?",
+       "data": {
+        "options": [
+         "onclick",
+         "onload",
+         "onchange",
+         "onmouseover"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "click — bosish.",
+        "Javob: onclick."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Element matnini o‘zgartirish xususiyati?",
+       "data": {
+        "options": [
+         "textContent (yoki innerHTML)",
+         "style",
+         "id",
+         "length"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Mazmun.",
+        "Javob: textContent (yoki innerHTML)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Element rangini qizil qilish?",
+       "data": {
+        "options": [
+         "el.style.color = 'red'",
+         "el.color = 'red'",
+         "el.text = 'red'",
+         "el.class = 'red'"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "style orqali.",
+        "Javob: el.style.color = 'red'."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sahifa to‘liq yuklanganda ishlaydigan hodisa?",
+       "data": {
+        "options": [
+         "onload",
+         "onclick",
+         "onkeydown",
+         "onblur"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "load — yuklanish.",
+        "Javob: onload."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "CSS selektor bo‘yicha birinchi elementni topuvchi metod?",
+       "data": {
+        "options": [
+         "document.querySelector()",
+         "document.getElementById()",
+         "document.write()",
+         "alert()"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "querySelector('.k').",
+        "Javob: document.querySelector()."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Forma maydonidagi kiritilgan qiymat qaysi xususiyatda?",
+       "data": {
+        "options": [
+         "value",
+         "innerHTML",
+         "style",
+         "id"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "input.value.",
+        "Javob: value."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Hodisa tinglovchisini qo‘shish metodi?",
+       "data": {
+        "options": [
+         "addEventListener()",
+         "addEvent()",
+         "listen()",
+         "onEvent()"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "el.addEventListener('click', f).",
+        "Javob: addEventListener()."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sichqoncha element ustiga kelganda qaysi hodisa?",
+       "data": {
+        "options": [
+         "onmouseover",
+         "onclick",
+         "onload",
+         "onsubmit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "mouse over.",
+        "Javob: onmouseover."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Elementga CSS klass qo‘shish?",
+       "data": {
+        "options": [
+         "el.classList.add('klass')",
+         "el.class += 'klass'",
+         "el.style.add('klass')",
+         "el.addClass('klass')"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "classList.",
+        "Javob: el.classList.add('klass')."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "innerHTML va textContent farqi?",
+       "data": {
+        "options": [
+         "innerHTML HTML teglarni ham talqin qiladi, textContent — faqat matn",
+         "farqi yo‘q",
+         "textContent rasm qo‘yadi",
+         "innerHTML faqat raqam oladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "HTML vs matn.",
+        "Javob: innerHTML HTML teglarni ham talqin qiladi, textContent — faqat matn."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "id=\"natija\" bo‘lgan element matnini «Salom» ga o‘zgartiruvchi to‘g‘ri kod qaysi?",
+    "data": {
+     "options": [
+      "document.getElementById('natija').textContent = 'Salom'",
+      "document.natija = 'Salom'",
+      "getElementById('natija') = 'Salom'",
+      "document.write('natija', 'Salom')"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Elementni topib, textContent ga yozamiz.",
+     "Javob: document.getElementById('natija').textContent = 'Salom'."
+    ]
+   }
+  }
+ ]
+}

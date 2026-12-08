@@ -1,0 +1,2234 @@
+{
+ "mavzu": "11.1",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_11_1.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "11.1.01",
+   "turlar": [
+    {
+     "nom": "Axborot xavfsizligi",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Axborot xavfsizligi — ma’lumotning maxfiyligi (ruxsatsiz shaxs o‘qiy olmasligi), yaxlitligi (ruxsatsiz o‘zgartirilmasligi) va foydalanuvchanligi (kerak paytda mavjudligi)ni ta’minlash (CIA uchligi). Tahdidlar: zararli dasturlar, fishing, parolni topish, DoS hujum, ijtimoiy muhandislik, tasodifiy o‘chirish. Himoya: xavfsizlik devori (firewall/brandmauer — trafikni filtrlaydi), antivirus, shifrlash, zaxira nusxa, kuchli parol va ikki bosqichli autentifikatsiya, yangilanishlar. Konsepsiya bosqichlari: himoya qilinadigan resurslarni aniqlash → tahdidlarni belgilash → zaifliklarni baholash → talablarni aniqlash → tizimni nazorat qilish."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Firewall (brandmauer) nima?",
+        "options": [
+         "tarmoq trafigini filtrlovchi va bloklovchi qurilma yoki dastur",
+         "virus turi",
+         "shifrlash algoritmi",
+         "zaxira nusxa dasturi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: xavfsizlik devori.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Maxfiylik, yaxlitlik, foydalanuvchanlik.",
+        "Firewall — trafik filtri.",
+        "Fishing — soxta sayt/xat orqali parol o‘g‘irlash."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Axborot xavfsizligining uch asosiy xususiyati?",
+       "data": {
+        "options": [
+         "maxfiylik, yaxlitlik, foydalanuvchanlik",
+         "tezlik, hajm, narx",
+         "rang, shrift, o‘lcham",
+         "kirish, chiqish, saqlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "CIA.",
+        "Javob: maxfiylik, yaxlitlik, foydalanuvchanlik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Soxta sayt yoki xat orqali parol va karta ma’lumotlarini o‘g‘irlash?",
+       "data": {
+        "options": [
+         "fishing",
+         "spam",
+         "brandmauer",
+         "arxivlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Phishing.",
+        "Javob: fishing."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ma’lumot ruxsatsiz o‘zgartirilmaganini bildiruvchi xususiyat?",
+       "data": {
+        "options": [
+         "yaxlitlik",
+         "maxfiylik",
+         "foydalanuvchanlik",
+         "siqilganlik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Integrity.",
+        "Javob: yaxlitlik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Serverni so‘rovlar bilan to‘ldirib, ishdan chiqarish hujumi?",
+       "data": {
+        "options": [
+         "DoS (xizmatdan voz kechish) hujumi",
+         "fishing hujumi",
+         "Sezar hujumi",
+         "arxiv hujumi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "DoS.",
+        "Javob: DoS (xizmatdan voz kechish) hujumi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ishonchli parol misoli?",
+       "data": {
+        "options": [
+         "K7#mq!r2Zt",
+         "123456",
+         "parol",
+         "qwerty"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Strong password.",
+        "Javob: K7#mq!r2Zt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ikki bosqichli autentifikatsiya?",
+       "data": {
+        "options": [
+         "parol + SMS kod (yoki ilova kodi)",
+         "ikki marta parol",
+         "faqat login",
+         "faqat barmoq izi (doim)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "2FA.",
+        "Javob: parol + SMS kod (yoki ilova kodi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Insonni aldab ma’lumot olish usuli?",
+       "data": {
+        "options": [
+         "ijtimoiy muhandislik",
+         "kriptografiya",
+         "arxivlash",
+         "formatlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Social engineering.",
+        "Javob: ijtimoiy muhandislik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Tarmoqning adaptiv xavfsizligi elementi bo‘lmagan?",
+       "data": {
+        "options": [
+         "xavf-xatarlarni yo‘q qilish",
+         "zaifliklarni tahlil qilish",
+         "hujumlarni aniqlash",
+         "xavfsizlikni baholash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Adaptiv xavfsizlik — tahlil, aniqlash, baholash.",
+        "Javob: xavf-xatarlarni yo‘q qilish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ma’lumot kerak paytda mavjud bo‘lishi?",
+       "data": {
+        "options": [
+         "foydalanuvchanlik",
+         "maxfiylik",
+         "yaxlitlik",
+         "anonimlik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Availability.",
+        "Javob: foydalanuvchanlik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Konsepsiyaning birinchi bosqichi?",
+       "data": {
+        "options": [
+         "himoya qilinadigan axborot va resurslarni aniqlash",
+         "antivirus o‘rnatish",
+         "parolni almashtirish",
+         "serverni o‘chirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Konsepsiya.",
+        "Javob: himoya qilinadigan axborot va resurslarni aniqlash."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ochiq Wi-Fi da bank ilovasidan foydalanish xavfi?",
+       "data": {
+        "options": [
+         "ma’lumotlar tutib olinishi mumkin",
+         "hech qanday xavf yo‘q",
+         "telefon tezlashadi",
+         "batareya tejaladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Public Wi-Fi.",
+        "Javob: ma’lumotlar tutib olinishi mumkin."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2024-aprel",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Quyida berilgan ta’riflardan qaysi biri «Xavfsizlik devori» — Firewall (yoki Brandmauer) atamasini to‘g‘ri ifodalaydi?",
+    "data": {
+     "options": [
+      "tarmoq trafigini bloklash va filtrlash uchun mo‘ljallangan, tarmoqqa kirishni boshqaruvchi qurilma yoki dasturiy ta’minot",
+      "mavjud xavf natijasida bo‘lishi mumkin bo‘lgan hujum turi",
+      "o‘z-o‘zidan ko‘payuvchi, axborot va dasturlarga zarar yetkazuvchi dastur",
+      "kompyuterdagi ma’lumotlarni o‘chirish yoki zararlashdan himoyalash"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Firewall — trafik filtri va kirishni boshqaruvchi."
+    ]
+   }
+  },
+  {
+   "kod": "11.1.02",
+   "turlar": [
+    {
+     "nom": "Zararli dasturlar va antiviruslar",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Zararli dasturlar: virus (fayllarga yopishib ko‘payadi), chuvalchang (worm — tarmoq orqali o‘zi tarqaladi; replikator), troyan (foydali dastur niqobida), josus dastur (spyware), reklama (adware), shifrlovchi tovlamachi (ransomware), keylogger (tugmalarni yozib oladi). Ta’siri bo‘yicha: xavfsiz, xavfli, o‘ta xavfli. Stels viruslar o‘zini yashiradi (antivirusni chalg‘itadi), polimorf viruslar kodini o‘zgartiradi. Antiviruslar: Kaspersky, ESET NOD32, Avast, Windows Defender — signatura (namuna) va evristik tahlil bilan topadi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Tarmoq orqali o‘zi tarqaladigan zararli dastur?",
+        "options": [
+         "chuvalchang (worm)",
+         "troyan",
+         "adware",
+         "antivirus"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: worm.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Virus — faylga yopishadi; worm — tarmoqda tarqaladi; troyan — niqoblangan.",
+        "Ransomware — shifrlab pul talab qiladi.",
+        "Antivirus — signatura + evristika."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Foydali dastur niqobidagi zararli dastur?",
+       "data": {
+        "options": [
+         "troyan",
+         "chuvalchang",
+         "makrovirus",
+         "brauzer"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Trojan.",
+        "Javob: troyan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fayllarni shifrlab, to‘lov talab qiladigan dastur?",
+       "data": {
+        "options": [
+         "ransomware (tovlamachi)",
+         "adware",
+         "keylogger",
+         "firewall"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ransomware.",
+        "Javob: ransomware (tovlamachi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Klaviaturada bosilgan tugmalarni yozib oluvchi?",
+       "data": {
+        "options": [
+         "keylogger",
+         "spyware antivirus",
+         "arxivator",
+         "drayver"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Keylogger.",
+        "Javob: keylogger."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Viruslar ta’siri bo‘yicha turlari?",
+       "data": {
+        "options": [
+         "xavfsiz, xavfli va o‘ta xavfli",
+         "katta, o‘rta, kichik",
+         "ochiq, yopiq",
+         "tez, sekin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Classification.",
+        "Javob: xavfsiz, xavfli va o‘ta xavfli."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Tarmoqqa zarar keltiruvchi (ko‘payuvchi) viruslar nomi?",
+       "data": {
+        "options": [
+         "replikatorlar (chuvalchanglar)",
+         "makroviruslar",
+         "stels",
+         "troyanlar"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Worms.",
+        "Javob: replikatorlar (chuvalchanglar)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Stels viruslar o‘zini qanday himoya qiladi?",
+       "data": {
+        "options": [
+         "ko‘rinmas ishlab, antivirusni chalg‘itadi",
+         "o‘zini o‘chiradi",
+         "faqat rasm faylda",
+         "parol so‘raydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Stealth.",
+        "Javob: ko‘rinmas ishlab, antivirusni chalg‘itadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kodini har safar o‘zgartiradigan virus?",
+       "data": {
+        "options": [
+         "polimorf virus",
+         "stels virus",
+         "makrovirus",
+         "boot virus"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Polymorphic.",
+        "Javob: polimorf virus."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Word/Excel hujjatlaridagi makroslarda yashovchi?",
+       "data": {
+        "options": [
+         "makrovirus",
+         "boot virus",
+         "chuvalchang",
+         "rootkit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Macro.",
+        "Javob: makrovirus."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Antivirus dasturi misoli?",
+       "data": {
+        "options": [
+         "ESET NOD32",
+         "WinRAR",
+         "Photoshop",
+         "Notepad"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Antivirus.",
+        "Javob: ESET NOD32."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Antivirusning ma’lum viruslarni namunasi bo‘yicha topish usuli?",
+       "data": {
+        "options": [
+         "signatura tahlili",
+         "evristik tahlil",
+         "defragmentatsiya",
+         "formatlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Signature.",
+        "Javob: signatura tahlili."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Reklama ko‘rsatib bezovta qiluvchi dastur?",
+       "data": {
+        "options": [
+         "adware",
+         "spyware",
+         "worm",
+         "firewall"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Adware.",
+        "Javob: adware."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Kompyuter viruslari ta’sir qilishi bo‘yicha qanday turlarga bo‘linadi?",
+    "data": {
+     "options": [
+      "xavfsiz, xavfli va o‘ta xavfli",
+      "faylli, yuklovchi va makro",
+      "katta, o‘rta va kichik",
+      "ochiq va yopiq"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Ta’sir bo‘yicha — xavfsiz, xavfli, o‘ta xavfli.",
+     "Javob: xavfsiz, xavfli va o‘ta xavfli."
+    ]
+   }
+  },
+  {
+   "kod": "11.1.03",
+   "turlar": [
+    {
+     "nom": "Identifikatsiya, autentifikatsiya va avtorizatsiya",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Identifikatsiya — foydalanuvchi o‘zini tanitadi (login, karta, biometrik belgi). Autentifikatsiya — haqiqatan o‘sha shaxs ekani tekshiriladi (parol, SMS kod, barmoq izi). Avtorizatsiya — tizim bergan huquqlar (qaysi fayl/funksiyaga ruxsat). Tartib: identifikatsiya → autentifikatsiya → avtorizatsiya. Dinamik (bir martalik) parol — har kirishda yangi (OTP). Biometrik: barmoq izi, yuz, ko‘z qorachig‘i, ovoz."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Login kiritish qaysi jarayon?",
+        "options": [
+         "identifikatsiya",
+         "autentifikatsiya",
+         "avtorizatsiya",
+         "shifrlash"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: o‘zini tanitish.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Kim? — identifikatsiya; rostmi? — autentifikatsiya; nima mumkin? — avtorizatsiya.",
+        "OTP — bir martalik parol.",
+        "Biometriya — barmoq izi, yuz."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Foydalanuvchining to‘g‘riligi tekshirilishi?",
+       "data": {
+        "options": [
+         "autentifikatsiya",
+         "identifikatsiya",
+         "avtorizatsiya",
+         "deshifrlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Authentication.",
+        "Javob: autentifikatsiya."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Foydalanuvchiga berilgan huquqlar majmuasi?",
+       "data": {
+        "options": [
+         "avtorizatsiya",
+         "identifikatsiya",
+         "autentifikatsiya",
+         "arxivlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Authorization.",
+        "Javob: avtorizatsiya."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dinamik parol?",
+       "data": {
+        "options": [
+         "bir marta ishlatiladigan parol",
+         "ko‘p marta ishlatiladigan parol",
+         "sertifikat",
+         "foydalanuvchi ismi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "OTP.",
+        "Javob: bir marta ishlatiladigan parol."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Biometrik autentifikatsiya misoli?",
+       "data": {
+        "options": [
+         "barmoq izi skaneri",
+         "login",
+         "PIN kod",
+         "SMS"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Biometrics.",
+        "Javob: barmoq izi skaneri."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "To‘g‘ri tartib?",
+       "data": {
+        "options": [
+         "identifikatsiya → autentifikatsiya → avtorizatsiya",
+         "avtorizatsiya → identifikatsiya → autentifikatsiya",
+         "autentifikatsiya → avtorizatsiya → identifikatsiya",
+         "tartib yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Order.",
+        "Javob: identifikatsiya → autentifikatsiya → avtorizatsiya."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Mijozning shaxsiy kartasi yoki biometrik belgisi bilan o‘zini tanitishi?",
+       "data": {
+        "options": [
+         "identifikatsiya",
+         "avtorizatsiya",
+         "shifrlash",
+         "deshifrlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Identification.",
+        "Javob: identifikatsiya."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "O‘qituvchi jurnalga baho qo‘ya oladi, o‘quvchi faqat ko‘radi — bu?",
+       "data": {
+        "options": [
+         "avtorizatsiya (huquqlar farqi)",
+         "identifikatsiya",
+         "autentifikatsiya",
+         "fishing"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Roles.",
+        "Javob: avtorizatsiya (huquqlar farqi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Parol + SMS kod qanday autentifikatsiya?",
+       "data": {
+        "options": [
+         "ikki faktorli",
+         "bir faktorli",
+         "biometrik",
+         "anonim"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "2FA.",
+        "Javob: ikki faktorli."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Identifikatsiya, autentifikatsiya va avtorizatsiya nima uchun kerak?",
+       "data": {
+        "options": [
+         "axborot xavfsizligini ta’minlash uchun",
+         "sahifani bezash",
+         "tezlikni oshirish",
+         "fayllarni siqish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Access control.",
+        "Javob: axborot xavfsizligini ta’minlash uchun."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ko‘z qorachig‘i bo‘yicha tanish qaysi guruhga kiradi?",
+       "data": {
+        "options": [
+         "biometrik usul",
+         "parol usuli",
+         "kartali usul",
+         "SMS usuli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Iris.",
+        "Javob: biometrik usul."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Bank ilovasi har to‘lovda yangi 6 xonali kod yuboradi — bu?",
+       "data": {
+        "options": [
+         "bir martalik dinamik parol",
+         "doimiy parol",
+         "login",
+         "sertifikat"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "OTP.",
+        "Javob: bir martalik dinamik parol."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Dinamik parol — bu:",
+    "data": {
+     "options": [
+      "bir marta ishlatiladigan parol",
+      "sertifikat",
+      "foydalanuvchi ismi",
+      "ko‘p marta ishlatiladigan parol"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Dinamik — har kirishda yangi.",
+     "Javob: bir marta ishlatiladigan parol."
+    ]
+   }
+  },
+  {
+   "kod": "11.1.04",
+   "turlar": [
+    {
+     "nom": "Klassik shifrlar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Sezar, Atbash, Vigenere",
+        "body": "Kriptografiya — ma’lumotni yashirish (shifrlash) fani; kriptotahlil — kalitsiz ochish usullari; ikkalasi — kriptologiya. Shifrlash — ochiq matnni kalit yordamida yopiq matnga o‘zgartirish; deshifrlash — teskarisi. Sezar shifri: har harf alifboda k ta suriladi (A–Z da k = 3: A→D, X→A). Atbash: A↔Z, B↔Y (birinchi harf oxirgisiga). Vigenere: kalit so‘z takrorlanadi, har harf kalit harfi raqamiga (A=0 … Z=25) suriladi. O‘rin almashtirish shiflari harflar o‘rnini, almashtirish shiflari harflarning o‘zini o‘zgartiradi."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "Sezar, k = 3",
+        "head": [
+         "Ochiq",
+         "Shifr"
+        ],
+        "rows": [
+         [
+          "A B C",
+          "D E F"
+         ],
+         [
+          "X Y Z",
+          "A B C"
+         ],
+         [
+          "SALOM",
+          "VDORP"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Sezar shifri (k = 1) da «HAL» qanday shifrlanadi?",
+        "options": [
+         "IBM",
+         "GZK",
+         "HAL",
+         "JCN"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: har harf bittaga suriladi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Surish",
+       "qadamlar": [
+        "Harf raqamini toping (A = 0).",
+        "Kalitni qo‘shing (shifrlash) yoki ayiring (ochish), 26 ga bo‘lgan qoldiq.",
+        "Raqamni harfga aylantiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Sezar shifri (lotin alifbosi A–Z, kalit k = 3) bilan «KITOB» so‘zini shifrlang.",
+       "data": {
+        "options": [
+         "NLWRE",
+         "HFQLY",
+         "OMXSF",
+         "MKVQD"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har harf alifboda 3 ta o‘ngga suriladi (Z dan keyin A).",
+        "KITOB → NLWRE."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«RFPYFG» so‘zi Sezar shifri (A–Z, kalit k = 5) bilan shifrlangan. Ochiq matnni toping.",
+       "data": {
+        "options": [
+         "MAKTAB",
+         "WKUDKL",
+         "NBLUBC",
+         "LZJSZA"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har harfni 5 ta chapga suramiz.",
+        "RFPYFG → MAKTAB."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Atbash shifri (A↔Z, B↔Y, …) bilan «BILIM» so‘zini shifrlang.",
+       "data": {
+        "options": [
+         "YRORN",
+         "MILIB",
+         "ZSPSO",
+         "OVYVZ"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har harf alifboning teskari tomonidagi juftiga almashadi.",
+        "BILIM → YRORN."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Vigenere shifri (A–Z, A=0 … Z=25), kalit «KEY», ochiq matn «DARS». Shifrmatnni toping.",
+       "data": {
+        "options": [
+         "NEPC",
+         "BEBQ",
+         "HYBW",
+         "OFQD"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kalit takrorlanadi: KEYK.",
+        "Har harfni kalit harfining raqamiga suramiz.",
+        "Natija: NEPC."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "«ALGORITM» so‘zi Sezar shifri bilan «HSNVYPAT» ko‘rinishiga keltirilgan (A–Z). Kalit k ni toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "A → H: 7 − 0 (mod 26) = 7."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sezar shifri (lotin alifbosi A–Z, kalit k = 2) bilan «ZEBRA» so‘zini shifrlang.",
+       "data": {
+        "options": [
+         "BGDTC",
+         "XCZPY",
+         "CHEUD",
+         "AFCSB"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har harf alifboda 2 ta o‘ngga suriladi (Z dan keyin A).",
+        "ZEBRA → BGDTC."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Atbash shifri (A↔Z, B↔Y, …) bilan «QALAM» so‘zini shifrlang.",
+       "data": {
+        "options": [
+         "JZOZN",
+         "MALAQ",
+         "KAPAO",
+         "DNYNZ"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har harf alifboning teskari tomonidagi juftiga almashadi.",
+        "QALAM → JZOZN."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kalitsiz deshifrlash usullarini o‘rganuvchi soha?",
+       "data": {
+        "options": [
+         "kriptotahlil",
+         "kriptologiya",
+         "kriptografiya",
+         "shifrlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Cryptanalysis.",
+        "Javob: kriptotahlil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Shifrlash nima?",
+       "data": {
+        "options": [
+         "ochiq axborotni kalit yordamida yopiq axborotga o‘zgartirish",
+         "axborotni o‘chirish",
+         "faylni siqish",
+         "ma’lumotni yig‘ish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Encryption.",
+        "Javob: ochiq axborotni kalit yordamida yopiq axborotga o‘zgartirish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Deshifrlash nima?",
+       "data": {
+        "options": [
+         "shifrlangan matnni dastlabki holatiga qaytarish",
+         "matnni shifrlash",
+         "faylni o‘chirish",
+         "parolni almashtirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Decryption.",
+        "Javob: shifrlangan matnni dastlabki holatiga qaytarish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Sezar shifri (lotin alifbosi A–Z, kalit k = 13) bilan «INFORMATIKA» so‘zini shifrlang.",
+       "data": {
+        "options": [
+         "VASBEZNGVXN",
+         "WBTCFAOHWYO",
+         "UZRADYMFUWM",
+         "RMULINZGRPZ"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har harf alifboda 13 ta o‘ngga suriladi (Z dan keyin A).",
+        "INFORMATIKA → VASBEZNGVXN."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2024-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Maxfiy ma’lumotlarni ruxsat etilmagan vaziyatlarda ham ochish, ya’ni deshifrogrammalar olish usullarini o‘rganadigan soha qanday ataladi?",
+    "data": {
+     "options": [
+      "kriptotahlil",
+      "kriptologiya",
+      "kriptografiya",
+      "shifrlash"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Kriptotahlil — kalitsiz ochish.",
+     "Javob: kriptotahlil."
+    ]
+   }
+  },
+  {
+   "kod": "11.1.05",
+   "turlar": [
+    {
+     "nom": "Simmetrik va asimmetrik shifrlash",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Bitta kalit va kalitlar jufti",
+        "body": "Simmetrik shifrlash — shifrlash va ochish uchun bitta maxfiy kalit (DES, 3DES, AES, Sezar); tez, lekin kalitni xavfsiz uzatish muammo. Asimmetrik — ochiq kalit (hamma biladi, shifrlaydi) va yopiq kalit (faqat egasi, ochadi): RSA, El-Gamal, ECC. RSA: p, q tub sonlar; n = p·q; φ(n) = (p−1)(q−1); e — φ(n) bilan o‘zaro tub; d — e·d ≡ 1 (mod φ(n)). Shifrlash: c = m^e mod n; ochish: m = c^d mod n. Ochiq kalit (e, n), yopiq (d, n)."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "RSA: p = 5, q = 11, e = 3",
+        "head": [
+         "Qadam",
+         "Qiymat"
+        ],
+        "rows": [
+         [
+          "n = 5·11",
+          "55"
+         ],
+         [
+          "φ = 4·10",
+          "40"
+         ],
+         [
+          "d: 3·d ≡ 1 (mod 40)",
+          "27"
+         ],
+         [
+          "m = 2: c = 2³ mod 55",
+          "8"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "AES qanday shifrlash?",
+        "options": [
+         "simmetrik",
+         "asimmetrik",
+         "xesh-funksiya",
+         "elektron imzo"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: bitta kalit.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "RSA",
+       "qadamlar": [
+        "n = p·q, φ = (p−1)(q−1).",
+        "d — e·d mod φ = 1 bo‘ladigan son.",
+        "c = m^e mod n."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "RSA: p = 7, q = 13. Modul n ni toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "91"
+       },
+       "qadamlar": [
+        "n = p · q = 7 · 13 = 91."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "RSA: p = 7, q = 13. Eyler funksiyasi φ(n) ni toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "72"
+       },
+       "qadamlar": [
+        "φ(n) = (p − 1)(q − 1) = 6 · 12 = 72."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "RSA: p = 7, q = 13, ochiq daraja e = 5. Yopiq kalit d ni toping (e · d ≡ 1 mod φ(n)).",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "29"
+       },
+       "qadamlar": [
+        "φ(n) = 72.",
+        "5 · 29 = 145 = 2 · 72 + 1.",
+        "d = 29."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "RSA: ochiq kalit (e = 3, n = 33). m = 4 xabarni shifrlang: c = m^e mod n.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "31"
+       },
+       "qadamlar": [
+        "4^3 = 64.",
+        "64 mod 33 = 31."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "RSA: p = 5, q = 17, ochiq daraja e = 3. Yopiq kalit d ni toping (e · d ≡ 1 mod φ(n)).",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "43"
+       },
+       "qadamlar": [
+        "φ(n) = 64.",
+        "3 · 43 = 129 = 2 · 64 + 1.",
+        "d = 43."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "RSA: ochiq kalit (e = 7, n = 143). m = 2 xabarni shifrlang: c = m^e mod n.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "128"
+       },
+       "qadamlar": [
+        "2^7 = 128.",
+        "128 mod 143 = 128."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "RSA qanday shifrlash usuli?",
+       "data": {
+        "options": [
+         "asimmetrik kalitlar asosidagi",
+         "simmetrik",
+         "Sezar turidagi",
+         "xeshlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "RSA.",
+        "Javob: asimmetrik kalitlar asosidagi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Simmetrik shifrlashda nechta kalit?",
+       "data": {
+        "options": [
+         "bitta umumiy maxfiy kalit",
+         "ochiq va yopiq ikki kalit",
+         "kalit yo‘q",
+         "uchta kalit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Symmetric.",
+        "Javob: bitta umumiy maxfiy kalit."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Asimmetrik shifrlashda xabarni kim ochadi?",
+       "data": {
+        "options": [
+         "yopiq kalit egasi",
+         "ochiq kalitni bilgan har kim",
+         "server administratori",
+         "hech kim"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Private key.",
+        "Javob: yopiq kalit egasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Simmetrik algoritm misoli?",
+       "data": {
+        "options": [
+         "AES (DES)",
+         "RSA",
+         "El-Gamal",
+         "ECC"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "AES.",
+        "Javob: AES (DES)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Simmetrik shifrlashning asosiy muammosi?",
+       "data": {
+        "options": [
+         "kalitni xavfsiz yetkazish",
+         "juda sekinligi",
+         "kalit yo‘qligi",
+         "faqat rasm shifrlashi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Key exchange.",
+        "Javob: kalitni xavfsiz yetkazish."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "RSA — bu?",
+    "data": {
+     "options": [
+      "asimmetrik kalitlar asosidagi shifrlash usuli",
+      "simmetrik kalitli shifrlash usuli",
+      "arxivlash dasturi",
+      "antivirus"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "RSA — ochiq va yopiq kalit.",
+     "Javob: asimmetrik kalitlar asosidagi shifrlash usuli."
+    ]
+   }
+  },
+  {
+   "kod": "11.1.06",
+   "turlar": [
+    {
+     "nom": "Elektron raqamli imzo",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Elektron raqamli imzo (ERI) — hujjat muallifini aniqlash va hujjat o‘zgarmaganini tasdiqlash vositasi; yopiq kalit egasini identifikatsiya qiladi. Imzo yopiq kalit bilan qo‘yiladi, ochiq kalit bilan tekshiriladi. Algoritmlar: RSA, El-Gamal, DSA (O‘zbekistonda O‘z DSt 1092). Avval hujjatning xesh qiymati olinadi, so‘ng u imzolanadi. ERI kaliti kalitlar markazida (sertifikat) beriladi; O‘zbekistonda e-imzo.uz, my.gov.uz da ERI bilan kiriladi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "ERI qaysi kalit bilan qo‘yiladi?",
+        "options": [
+         "yopiq kalit",
+         "ochiq kalit",
+         "har qanday parol",
+         "SMS kod"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: yopiq — imzolash, ochiq — tekshirish.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "ERI — muallif va yaxlitlik.",
+        "Imzo — yopiq kalit; tekshirish — ochiq kalit.",
+        "RSA, El-Gamal, DSA."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ERI qaysi algoritmlar asosida?",
+       "data": {
+        "options": [
+         "El-Gamal, RSA",
+         "Kerberos",
+         "DES (Data Encryption Standard)",
+         "AES (Advanced Encryption Standard)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Asymmetric.",
+        "Javob: El-Gamal, RSA."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ERI nimani tasdiqlaydi?",
+       "data": {
+        "options": [
+         "hujjat muallifini va o‘zgartirilmaganini",
+         "hujjat hajmini",
+         "faqat sanani",
+         "printer turini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Authenticity.",
+        "Javob: hujjat muallifini va o‘zgartirilmaganini."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "ERI ni kim tekshira oladi?",
+       "data": {
+        "options": [
+         "ochiq kalitga ega har kim",
+         "faqat imzo egasi",
+         "hech kim",
+         "faqat bank"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Verify.",
+        "Javob: ochiq kalitga ega har kim."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Imzolashdan oldin hujjatdan nima olinadi?",
+       "data": {
+        "options": [
+         "xesh qiymat",
+         "arxiv",
+         "rasm",
+         "shrift"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hash.",
+        "Javob: xesh qiymat."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "O‘zbekistonda ERI kalitlari beriladigan portal?",
+       "data": {
+        "options": [
+         "e-imzo.uz",
+         "youtube.com",
+         "kun.uz",
+         "olx.uz"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "E-imzo.",
+        "Javob: e-imzo.uz."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ERI sertifikatini kim beradi?",
+       "data": {
+        "options": [
+         "kalitlarni ro‘yxatga olish markazi",
+         "har qanday do‘kon",
+         "brauzer",
+         "antivirus"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "CA.",
+        "Javob: kalitlarni ro‘yxatga olish markazi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "ERI qo‘yilgan hujjat o‘zgartirilsa?",
+       "data": {
+        "options": [
+         "tekshiruvda imzo yaroqsiz chiqadi",
+         "imzo o‘zgarmaydi",
+         "hujjat o‘chadi",
+         "kalit yangilanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Integrity.",
+        "Javob: tekshiruvda imzo yaroqsiz chiqadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ERI ning qog‘ozdagi o‘xshashi?",
+       "data": {
+        "options": [
+         "qo‘lda qo‘yilgan imzo va muhr",
+         "konvert",
+         "shtamp narxi",
+         "qog‘oz turi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Analogy.",
+        "Javob: qo‘lda qo‘yilgan imzo va muhr."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Yopiq kalit yo‘qolsa nima qilish kerak?",
+       "data": {
+        "options": [
+         "sertifikatni bekor qilib, yangisini olish",
+         "hech narsa",
+         "ochiq kalitni hammaga yuborish",
+         "kompyuterni formatlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Revoke.",
+        "Javob: sertifikatni bekor qilib, yangisini olish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ERI qaysi shifrlash turiga asoslanadi?",
+       "data": {
+        "options": [
+         "asimmetrik",
+         "simmetrik",
+         "Sezar",
+         "Atbash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "PKI.",
+        "Javob: asimmetrik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ERI — bu?",
+       "data": {
+        "options": [
+         "yopiq kalit egasini identifikatsiya qilish imkonini beruvchi imzo",
+         "skanerlangan imzo rasmi",
+         "parol",
+         "elektron pochta manzili"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Definition.",
+        "Javob: yopiq kalit egasini identifikatsiya qilish imkonini beruvchi imzo."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "ERI qaysi algoritmda yaratilgan?",
+    "data": {
+     "options": [
+      "RSA (Rivest, Shamir, Adleman)",
+      "AES",
+      "ZIP",
+      "Sezar shifri"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "ERI — asimmetrik, RSA.",
+     "Javob: RSA (Rivest, Shamir, Adleman)."
+    ]
+   }
+  },
+  {
+   "kod": "11.1.07",
+   "turlar": [
+    {
+     "nom": "Zaxira nusxa",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Zaxira nusxa (backup) — ma’lumot yo‘qolsa tiklash uchun nusxasi. Turlari: to‘liq (hamma narsa), inkremental (oxirgi har qanday zaxiradan keyingi o‘zgarishlar), differensial (oxirgi to‘liq zaxiradan keyingi o‘zgarishlar). «3-2-1» qoidasi: 3 nusxa, 2 xil tashuvchi, 1 tasi boshqa joyda (bulut). Vositalar: Windows «Arxivlash va tiklash», tiklash nuqtasi, Google Drive, OneDrive, tashqi disk. Zaxirani muntazam tekshirish kerak."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Faqat oxirgi to‘liq zaxiradan keyingi o‘zgarishlarni saqlovchi zaxira?",
+        "options": [
+         "differensial",
+         "inkremental",
+         "to‘liq",
+         "ko‘zgu"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "To‘liq, inkremental, differensial.",
+        "3-2-1 qoidasi.",
+        "Bulut — boshqa joydagi nusxa."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Zaxira nusxa nima uchun kerak?",
+       "data": {
+        "options": [
+         "ma’lumot yo‘qolsa tiklash uchun",
+         "kompyuterni tezlashtirish",
+         "viruslarni yaratish",
+         "internetni ulash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Backup.",
+        "Javob: ma’lumot yo‘qolsa tiklash uchun."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Oxirgi har qanday zaxiradan keyingi o‘zgarishlar?",
+       "data": {
+        "options": [
+         "inkremental zaxira",
+         "differensial zaxira",
+         "to‘liq zaxira",
+         "tiklash nuqtasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Incremental.",
+        "Javob: inkremental zaxira."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«3-2-1» qoidasida «1» nimani bildiradi?",
+       "data": {
+        "options": [
+         "bitta nusxa boshqa joyda saqlanadi",
+         "bitta disk yetarli",
+         "bir kunda bir marta",
+         "bitta parol"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Offsite.",
+        "Javob: bitta nusxa boshqa joyda saqlanadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Bulutli zaxira xizmati?",
+       "data": {
+        "options": [
+         "Google Drive",
+         "Paint",
+         "Calculator",
+         "Notepad"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Cloud.",
+        "Javob: Google Drive."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Windows da tizimni oldingi holatga qaytarish?",
+       "data": {
+        "options": [
+         "tiklash nuqtasi (System Restore)",
+         "defragmentatsiya",
+         "formatlash",
+         "Disk tozalash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Restore point.",
+        "Javob: tiklash nuqtasi (System Restore)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ransomware hujumidan eng yaxshi himoya?",
+       "data": {
+        "options": [
+         "muntazam oflayn zaxira nusxa",
+         "kompyuterni o‘chirmaslik",
+         "ekran yorqinligi",
+         "tez internet"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Backup.",
+        "Javob: muntazam oflayn zaxira nusxa."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Eng ko‘p joy egallaydigan zaxira turi?",
+       "data": {
+        "options": [
+         "to‘liq zaxira",
+         "inkremental",
+         "differensial",
+         "tiklash nuqtasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Full.",
+        "Javob: to‘liq zaxira."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Zaxirani tiklash uchun eng ko‘p fayl kerak bo‘ladigan tur?",
+       "data": {
+        "options": [
+         "inkremental (to‘liq + barcha inkrementlar)",
+         "differensial",
+         "to‘liq",
+         "hammasi teng"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Restore chain.",
+        "Javob: inkremental (to‘liq + barcha inkrementlar)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Zaxira nusxani tekshirib turish nega kerak?",
+       "data": {
+        "options": [
+         "nusxa ishlashiga ishonch hosil qilish uchun",
+         "tezlik uchun",
+         "kerak emas",
+         "faqat chiroyli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Test restore.",
+        "Javob: nusxa ishlashiga ishonch hosil qilish uchun."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Tashqi qattiq diskka zaxira — qaysi tashuvchi turi?",
+       "data": {
+        "options": [
+         "lokal (mahalliy) tashuvchi",
+         "bulut",
+         "server RAM",
+         "DNS"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Local.",
+        "Javob: lokal (mahalliy) tashuvchi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dushanba to‘liq zaxira, keyin har kuni differensial. Payshanba tiklash uchun nechta nusxa kerak?",
+       "data": {
+        "options": [
+         "ikkita: to‘liq va payshanbagi differensial",
+         "to‘rtta",
+         "bitta",
+         "uchta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Differential.",
+        "Javob: ikkita: to‘liq va payshanbagi differensial."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Oxirgi to‘liq zaxiradan keyin o‘zgargan barcha fayllarni saqlaydigan zaxira turi?",
+    "data": {
+     "options": [
+      "differensial zaxira",
+      "inkremental zaxira",
+      "to‘liq zaxira",
+      "ko‘zgu nusxa"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Differensial — oxirgi to‘liqdan beri.",
+     "Javob: differensial zaxira."
+    ]
+   }
+  }
+ ]
+}

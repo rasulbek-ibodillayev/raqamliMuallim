@@ -1,7 +1,7 @@
 """Javob yoziladigan savollar (Tuzatish 02.12): taxmin bilan variant belgilash o'zlashtirish foizini oshirmasin.
 
 O'quv testlarida (attestatsiya testidan tashqari hammasi) bitta javobli savol, to'g'ri javobi qisqa bo'lsa — son yoki
-20 belgigacha 1–2 so'z — variantlarsiz beriladi: o'quvchi javobni o'zi yozadi. Bankdagi savol o'zgarmaydi: urinishga
+3 belgigacha matn (masalan, «CB», «Kb») — variantlarsiz beriladi: o'quvchi javobni o'zi yozadi. Bankdagi savol o'zgarmaydi: urinishga
 (settings_snapshot.typed) bog'liq holda nusxasi ochiq savolga aylantiriladi (attempts._snapshots), shuning uchun
 pleyer, baholash, natija va oflayn paket odatdagi ochiq savol kabi ishlaydi. Oldin boshlangan testlar o'zgarmaydi.
 
@@ -13,7 +13,7 @@ bo'lib qoladi), «barcha javoblar to'g'ri» kabi javoblar, rasmli (option_view) 
 """
 import re
 
-MAX_LEN, MAX_WORDS = 20, 2
+MAX_LEN = 3                 # 06.12: matnli javob 3 belgidan uzun bo'lsa — yopiq test (yozilishi, sinonimlar bahsli)
 _NUMBER = re.compile(r"^\s*[-+]?\d+([.,]\d+)?\s*[₀-₉]*\s*$")
 # Variantlarga ishora: «quyidagilardan qaysi biri…» (javob ochiq bo'lib qoladi). «Quyidagi kod…» — kodga ishora, aylantiriladi
 _REFERS = re.compile(r"quyidagilar|qaysi biri|qaysilari|variant|ro[‘'ʻ`]?yxatdan|javoblardan|keltirilganlar", re.I)
@@ -43,7 +43,7 @@ def applies(snap: dict) -> bool:
         return False
     if _NUMBER.match(right):
         return True
-    return len(right) <= MAX_LEN and len(right.split()) <= MAX_WORDS and not _META.search(right)
+    return len(right) <= MAX_LEN and not _META.search(right)
 
 
 def convert(snap: dict) -> dict:

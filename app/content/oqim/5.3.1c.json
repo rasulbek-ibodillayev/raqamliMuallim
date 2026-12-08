@@ -1,0 +1,1535 @@
+{
+ "mavzu": "5.3.1c",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_5_3_1c.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "5.3.1c.01",
+   "turlar": [
+    {
+     "nom": "Satrlar: indeks, kesma, metodlar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "s[a:b:k]",
+        "body": "Satr indekslari 0 dan; manfiy indeks oxiridan (−1 — oxirgi). Kesma s[a:b] — a dan b − 1 gacha; s[a:] — a dan oxirigacha; s[::k] — k qadam; s[::-1] — teskari. len(s) — uzunlik. Metodlar: upper, lower, capitalize (birinchi harf katta), title (har so‘z), replace(a, b), find(x) (birinchi o‘rni yoki −1), count(x), split() — so‘zlarga, ' '.join(…). Satr o‘zgarmas: metod yangi satr qaytaradi. Testda tez yo‘l: indekslarni harflar ostiga yozib oling."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "'Telegram' indekslari",
+        "head": [
+         "T",
+         "e",
+         "l",
+         "e",
+         "g",
+         "r",
+         "a",
+         "m"
+        ],
+        "rows": [
+         [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+         ],
+         [
+          "−8",
+          "−7",
+          "−6",
+          "−5",
+          "−4",
+          "−3",
+          "−2",
+          "−1"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "a = 'biznes'; a[-4] = ?",
+        "options": [
+         "z",
+         "n",
+         "i",
+         "e"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: oxiridan 4-harf — z.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Indekslar jadvali",
+       "qadamlar": [
+        "Harflar ostiga musbat va manfiy indekslarni yozing.",
+        "Kesma: boshlanish kiradi, oxiri kirmaydi.",
+        "Qadam manfiy bo‘lsa — o‘ngdan chapga."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "nter",
+         "tki",
+         "inter",
+         "kinter"
+        ],
+        "code": "a = 'tkinter'\nprint(a[3:])",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: nter."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = 'binafsha'\nprint(a[2::2])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "nfh"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: nfh."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = 'Telegram'\nprint(a[::-4])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "me"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: me."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = 'biznes'\nprint(a[-4])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "z"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: z."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = ' informatika'\nprint(len(a))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 12."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "valiyev ali",
+         "aliyev vali",
+         "vali ali",
+         "valiyev aliyev"
+        ],
+        "code": "s = 'aliyev'\nb = 'vali'\ns1 = s[3:7]\ns2 = s[0:3]\nb = b + s1\nprint(b + ' ' + s2)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: valiyev ali."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "Hp Acer Lenovo Dell",
+         "HP ACER LENOVO DELL",
+         "hp acer lenovo dell",
+         "Hp acer lenovo dell"
+        ],
+        "code": "logos = ['hp', 'acer', 'lenovo', 'dell']\nfor logo in logos:\n    print(logo.capitalize(), end=' ')",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: Hp Acer Lenovo Dell."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "s = 'attestatsiya'\nprint(s.count('t'))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "s = 'informatika'\nprint(s.find('ma'))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 5."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "Raqamli Muallim",
+         "RAQAMLI MUALLIM",
+         "Raqamli muallim",
+         "raqamli Muallim"
+        ],
+        "code": "s = 'raqamli muallim'\nprint(s.title())",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: Raqamli Muallim."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "s = 'python'\nprint(s[1:5:2] + s[-1])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "yhn"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: yhn."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "options": [
+      "945.0 $",
+      "450.0 $",
+      "405.0 $",
+      "945 $"
+     ],
+     "code": "salary = '1'\nsalary = salary + '0'\noutcomes = salary + str(50)\noutcomes = int(outcomes) - int(outcomes) / 100 * 10\nprint(float(outcomes), '$')",
+     "lang": "python"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Ekranga chiqadi: 945.0 $."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.1c.02",
+   "turlar": [
+    {
+     "nom": "Ro‘yxatlar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ro‘yxat o‘zgaruvchan",
+        "body": "Ro‘yxat [ ] ichida, elementlar har xil turda bo‘lishi mumkin; indeks va kesma satrdagidek. Ro‘yxat o‘zgaruvchan: a[i] = x, a[i:j] = [...] (uzunlik o‘zgarishi mumkin), a[::-2] = [...] (elementlar soni teng bo‘lishi shart). Metodlar: append(x) — oxiriga, insert(i, x), pop(i) — indeks bo‘yicha o‘chiradi va qaytaradi (indekssiz — oxirgisini), remove(x) — qiymat bo‘yicha, del a[i], sort(), reverse(), index(x), count(x). b = a — bitta ro‘yxatga ikki nom; nusxa — a[:] yoki a.copy()."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "a = [1, 2, 3, 4, 5, 6]; a[2:5] = [8, 9, 10]. a = ?",
+        "options": [
+         "[1, 2, 8, 9, 10, 6]",
+         "[1, 2, 8, 9, 10]",
+         "[8, 9, 10, 4, 5, 6]",
+         "[1, 2, 3, 8, 9, 10]"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 2, 3, 4-indekslar almashtirildi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ro‘yxat amallari",
+       "qadamlar": [
+        "Kesmaga qiymat berishda chegaralarni aniq toping.",
+        "Metod ro‘yxatni o‘zgartiradimi yoki yangisini qaytaradimi — farqlang.",
+        "Natijani element-element yozing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[1, 2, 3, 7, 8, 9, 6]",
+         "[1, 2, 3, 7, 8, 9]",
+         "[1, 2, 7, 8, 9, 6]",
+         "[1, 2, 3, 7, 8, 9, 5, 6]"
+        ],
+        "code": "a = [1, 2, 3, 4, 5, 6]\na[3:5] = [7, 8, 9]\nprint(a)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [1, 2, 3, 7, 8, 9, 6]."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "['Hp', 'Acer']",
+         "['Hp', 'Acer', 'Lenovo']",
+         "['Acer', 'Lenovo']",
+         "['Hp']"
+        ],
+        "code": "logo = ['Hp', 'Acer', 'Lenovo', 'Dell', 'Samsung', 'LG']\nprint(logo[0:2])",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: ['Hp', 'Acer']."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[0, 1, 2, 3, 3, 4, 5, 6, 6]",
+         "[0, 1, 2, 3, 3, 4, 5, 6]",
+         "[0, 1, 2, 3]",
+         "[3, 4, 5, 6]"
+        ],
+        "code": "n = [0, 1, 2, 3]\nfor i in n:\n    if i < 4:\n        n.append(i + 3)\nprint(n)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [0, 1, 2, 3, 3, 4, 5, 6, 6]."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "4-3-2-1-",
+         "1-2-3-4-",
+         "4-3-2-1",
+         "4321"
+        ],
+        "code": "for i in [1, 2, 3, 4][::-1]:\n    print(i, end='-')",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 4-3-2-1-."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "for i in [25, 30][::-2]:\n    print(i)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 30."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[9, 5, 3, 8, 1]",
+         "[5, 3, 8, 1, 9]",
+         "[9, 5, 3, 8]",
+         "[1, 9, 5, 3, 8]"
+        ],
+        "code": "a = [5, 3, 8]\na.append(1)\na.insert(0, 9)\nprint(a)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [9, 5, 3, 8, 1]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [10, 20, 30, 40]\nx = a.pop(1)\nprint(x + a[1])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "50"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 50."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[1, 3, 2, 3]",
+         "[1, 2]",
+         "[3, 1, 3, 2]",
+         "[1, 3, 2, 3, 3]"
+        ],
+        "code": "a = [3, 1, 3, 2, 3]\na.remove(3)\nprint(a)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [1, 3, 2, 3]."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[1, 3, 4]",
+         "[4, 1, 3]",
+         "[3, 1, 4]",
+         "None"
+        ],
+        "code": "a = [4, 1, 3]\nb = a\nb.sort()\nprint(a)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [1, 3, 4]."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "pop() ro‘yxatdan elementni qanday o‘chiradi?",
+       "data": {
+        "options": [
+         "indeks bo‘yicha (indekssiz — oxirgisini)",
+         "qiymat bo‘yicha",
+         "faqat birinchisini",
+         "hammasini"
+        ],
+        "code": "a = [10, 20, 30]\na.pop(0)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "remove — qiymat, pop — indeks.",
+        "Javob: indeks bo‘yicha (indekssiz — oxirgisini)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[1, 2, 3, 1, 2, 3]",
+         "[2, 4, 6]",
+         "[1, 2, 3, 2]",
+         "12"
+        ],
+        "code": "a = [1, 2, 3]\nprint(a * 2)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [1, 2, 3, 1, 2, 3]."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "options": [
+      "[40, 2, 30, 4, 20, 6, 10]",
+      "[10, 2, 20, 4, 30, 6, 40]",
+      "[1, 40, 3, 30, 5, 20, 7]",
+      "[10, 20, 30, 40, 5, 6, 7]"
+     ],
+     "code": "a = [1, 2, 3, 4, 5, 6, 7]\na[::-2] = [10, 20, 30, 40]\nprint(a)",
+     "lang": "python"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Ekranga chiqadi: [40, 2, 30, 4, 20, 6, 10]."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.1c.03",
+   "turlar": [
+    {
+     "nom": "Ro‘yxat bilan ishlash: funksiyalar va generatorlar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ichki funksiyalar",
+        "body": "len, sum, min, max, sorted (yangi tartiblangan ro‘yxat), reversed, enumerate (indeks, qiymat), zip. Ro‘yxat generatori: [x * x for x in range(5)], shart bilan: [x for x in a if x % 2 == 0]. map(int, input().split()) — sonlar qatori. math moduli: floor — pastga yaxlitlash (eng yaqin kichik butun), ceil — yuqoriga, sqrt. Testda tez yo‘l: generatorni oddiy for ga aylantirib o‘qing."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "sum([x for x in range(5) if x % 2 == 0]) = ?",
+        "options": [
+         "6",
+         "10",
+         "4",
+         "9"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 0 + 2 + 4.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Generatorni ochish",
+       "qadamlar": [
+        "[ifoda for x in to‘plam if shart] — shartga mos x lar uchun ifoda.",
+        "Natija ro‘yxatini yozing.",
+        "Ustidan funksiyani qo‘llang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "print(sum([x * x for x in range(1, 5)]))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 30."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [7, 2, 9, 4]\nprint(max(a) - min(a))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [3, 8, 1, 6]\nprint(sorted(a)[1])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[0, 3, 6, 9]",
+         "[3, 6, 9]",
+         "[0, 3, 6]",
+         "[1, 4, 7]"
+        ],
+        "code": "print([x for x in range(10) if x % 3 == 0])",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [0, 3, 6, 9]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "import math\nprint(math.floor(-2.5) + math.ceil(2.1))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [1, 2, 3]\nb = [4, 5, 6]\nprint(sum(x * y for x, y in zip(a, b)))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "32"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 32."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "s = 0\nfor i, x in enumerate([5, 6, 7]):\n    s += i * x\nprint(s)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "20"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 20."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = list(map(int, '3 1 4 1 5'.split()))\nprint(sum(a) // len(a))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Eng yaqin kichik butun songacha yaxlitlovchi funksiya qaysi?",
+       "data": {
+        "options": [
+         "math.floor(x)",
+         "math.ceil(x)",
+         "math.degrees(x)",
+         "math.radians(x)"
+        ],
+        "code": "import math",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "floor — «pol», pastga.",
+        "Javob: math.floor(x)."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [5, 2, 8]\nb = sorted(a, reverse=True)\nprint(b[0] * a[0])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "40"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 40."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ro‘yxat qaysi qavs ichida yoziladi (quyidagilardan qaysi biri)?",
+       "data": {
+        "options": [
+         "kvadrat qavs [ ]",
+         "oddiy qavs ( )",
+         "figurali qavs { }",
+         "burchak qavs < >"
+        ],
+        "code": "a = [1, 2, 3]",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "( ) — kortej, { } — to‘plam/lug‘at.",
+        "Javob: kvadrat qavs [ ]."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Ma’lumotlar to‘plami quyidagi qavslardan qaysi biri ichida joylashsa ro‘yxat deyiladi?",
+    "data": {
+     "options": [
+      "kvadrat qavs [ ] ichida",
+      "oddiy qavs ( ) ichida",
+      "figurali qavs { } ichida",
+      "burchak qavs < > ichida"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "list — [ ], tuple — ( ), set/dict — { }.",
+     "Javob: kvadrat qavs [ ] ichida."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.1c.04",
+   "turlar": [
+    {
+     "nom": "Kortej, to‘plam va lug‘at",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "( ), { }, {k: v}",
+        "body": "Kortej (tuple) — ( ) ichida, o‘zgarmas. To‘plam (set) — { } ichida, takrorsiz va tartibsiz: add, update (bir nechta), remove, pop (ixtiyoriy elementni oladi — kichik butun sonlarda odatda eng kichigi), union (|), intersection (&), difference (−), issubset, issuperset (y ning hammasi x da bo‘lsa x.issuperset(y) — True). Lug‘at (dict) — {kalit: qiymat}: d[k], d.get(k, 0), keys, values, items. len — elementlar soni. Testda tez yo‘l: to‘plamda takrorlarni o‘chirib sanang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "len({1, 2, 2, 3, 3, 3}) = ?",
+        "options": [
+         "3",
+         "6",
+         "4",
+         "1"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: takrorlar olib tashlanadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Tur bo‘yicha",
+       "qadamlar": [
+        "Qavs turiga qarab tuzilmani aniqlang.",
+        "To‘plamda takror yo‘q; lug‘atda kalit takrorlansa oxirgisi qoladi.",
+        "Metod natijasini yozing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = {1, 2, 3, 5, 6, 9}\na.update([10, 11, 12])\nprint(len(a))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = {1, 2, 3, 5, 6, 9}\nb = {10, 11, 12, 13, 14}\nc = a.union(b)\nprint(len(c))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 11."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[3, 4]",
+         "[1, 2, 3, 4, 5]",
+         "[1, 2]",
+         "[5]"
+        ],
+        "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(sorted(a & b))",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [3, 4]."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[1, 2]",
+         "[5]",
+         "[3, 4]",
+         "[1, 2, 5]"
+        ],
+        "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(sorted(a - b))",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [1, 2]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "d = {'a': 1, 'b': 2, 'a': 3}\nprint(d['a'] + len(d))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "d = {'olma': 5, 'nok': 3}\nprint(d.get('anor', 0) + d['nok'])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "t = (1, 2, 3)\nprint(t[1] * len(t))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 6."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "True",
+         "False",
+         "{2, 3}",
+         "None"
+        ],
+        "code": "x = {1, 2, 3, 4}\ny = {2, 3}\nprint(x.issuperset(y))",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: True."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur qanday xato beradi?",
+       "data": {
+        "options": [
+         "TypeError (kortej o‘zgarmas)",
+         "NameError",
+         "IndexError",
+         "xato bermaydi"
+        ],
+        "code": "t = (1, 2, 3)\nt[0] = 10",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kortej elementini o‘zgartirib bo‘lmaydi.",
+        "Javob: TypeError (kortej o‘zgarmas)."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "s = 'mississippi'\nprint(len(set(s)))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "d = {}\nfor ch in 'banana':\n    d[ch] = d.get(ch, 0) + 1\nprint(d['a'] * 10 + d['n'])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "32"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 32."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "options": [
+      "{1, 2, 3, 5, 6, 9, 10, 11, 12}",
+      "{1, 2, 3, 5, 6, 9}",
+      "{10, 11, 12}",
+      "{1, 2, 3, 5, 6, 9, [10, 11, 12]}"
+     ],
+     "code": "a = {1, 2, 3, 5, 6, 9}\na.update([10, 11, 12])\nprint(a)",
+     "lang": "python"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Ekranga chiqadi: {1, 2, 3, 5, 6, 9, 10, 11, 12}."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.1c.05",
+   "turlar": [
+    {
+     "nom": "Massivda qidiruv va saralash",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Qidirish va tartiblash",
+        "body": "Chiziqli qidiruv: for i in range(len(a)): if a[i] == x — indeks; topilmasa −1 (yoki a.index(x) — xato beradi). Eng katta/kichik — boshlang‘ich m = a[0], sikl bilan solishtirish. Pufakcha saralash — qo‘shni elementlarni almashtirib, har o‘tishda eng kattasi oxiriga «suzib» chiqadi; tanlash saralashi — eng kichigini topib boshiga qo‘yadi. Python: a.sort() — joyida, sorted(a) — yangi ro‘yxat; key va reverse parametrlari. Testda tez yo‘l: bir o‘tishdan keyingi holatni yozing."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "[5, 1, 4, 2] pufakcha saralashning birinchi o‘tishidan keyin?",
+        "options": [
+         "[1, 4, 2, 5]",
+         "[1, 2, 4, 5]",
+         "[1, 5, 4, 2]",
+         "[5, 4, 2, 1]"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 5 oxiriga suzadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Kuzatish",
+       "qadamlar": [
+        "Sikl ichidagi taqqoslashni har juftlikda bajaring.",
+        "Almashtirishdan keyingi ro‘yxatni yozing.",
+        "Kerakli o‘tishda to‘xtang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[1, 4, 2, 5]",
+         "[1, 2, 4, 5]",
+         "[1, 5, 4, 2]",
+         "[5, 4, 2, 1]"
+        ],
+        "code": "a = [5, 1, 4, 2]\nfor j in range(len(a) - 1):\n    if a[j] > a[j + 1]:\n        a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [1, 4, 2, 5]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [7, 3, 9, 3, 5]\nk = -1\nfor i in range(len(a)):\n    if a[i] == 3:\n        k = i\nprint(k)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [7, 3, 9, 3, 5]\nprint(a.index(3))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [4, 8, 1, 9, 2]\nm = 0\nfor i in range(1, len(a)):\n    if a[i] > a[m]:\n        m = i\nprint(m)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "anor",
+         "olma",
+         "nok",
+         "['anor']"
+        ],
+        "code": "a = ['olma', 'anor', 'nok']\na.sort()\nprint(a[0])",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: anor."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = ['kitob', 'ot', 'daftar']\nprint(sorted(a, key=len)[0])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "ot"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: ot."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [3, 1, 2]\nb = sorted(a)\nprint(a[0] + b[0])",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[1, 4, 9, 7]",
+         "[1, 4, 7, 9]",
+         "[9, 4, 7, 1]",
+         "[4, 9, 7, 1]"
+        ],
+        "code": "a = [9, 4, 1, 7]\nfor i in range(len(a)):\n    m = i\n    for j in range(i + 1, len(a)):\n        if a[j] < a[m]:\n            m = j\n    a[i], a[m] = a[m], a[i]\n    if i == 0:\n        print(a)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [1, 4, 9, 7]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [2, 5, 8, 11, 14, 17]\nlo, hi, k = 0, len(a) - 1, 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    k += 1\n    if a[mid] == 14:\n        break\n    if a[mid] < 14:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(k)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "[9, 5, 2]",
+         "[2, 5, 9]",
+         "[9, 2, 5]",
+         "None"
+        ],
+        "code": "a = [5, 2, 9]\na.sort(reverse=True)\nprint(a)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: [9, 5, 2]."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "a = [3, 6, 2, 8, 6]\nprint(a.count(6) + a.index(8))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 5."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "options": [
+      "[2, 6, 1, 9]",
+      "[1, 2, 6, 9]",
+      "[2, 6, 1, 9, 9]",
+      "[9, 6, 2, 1]"
+     ],
+     "code": "a = [6, 2, 9, 1]\nfor j in range(len(a) - 1):\n    if a[j] > a[j + 1]:\n        a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+     "lang": "python"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+     "Ekranga chiqadi: [2, 6, 1, 9]."
+    ]
+   }
+  }
+ ]
+}

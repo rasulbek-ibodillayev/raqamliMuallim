@@ -1,0 +1,1578 @@
+{
+ "mavzu": "3.1.2",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_3_1_2.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "3.1.2.01",
+   "turlar": [
+    {
+     "nom": "Rostlik jadvalini tuzish",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Qatorlar va ustunlar",
+        "body": "n ta o‘zgaruvchi bo‘lsa jadvalda 2^n qator: ikki o‘zgaruvchi — 4, uchta — 8. Qatorlar ikkilik sanoq tartibida yoziladi: 000, 001, 010 … 111. Murakkab ifoda uchun oraliq ustunlar qo‘shiladi (¬A, A ∧ B …), oxirgisi — natija. Sonli shartda (X > 1) ∧ (X < 3) har shart alohida rost-yolg‘on bo‘ladi, natija — ular ustidagi amal. Testda tez yo‘l: natija 1 bo‘ladigan qatorlarni sanash uchun avval natijani 0 qiladigan sodda holatni toping."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "3 ta o‘zgaruvchili ifoda jadvalida nechta qator?",
+        "options": [
+         "8",
+         "6",
+         "3",
+         "9"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 2³ = 8.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Jadval tuzish",
+       "qadamlar": [
+        "Qatorlar soni — 2^n, tartibi — ikkilikda sanash.",
+        "Oraliq ustunlarni ustuvorlik tartibida to‘ldiring.",
+        "Natija ustunini yozing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "2 ta o‘zgaruvchili mantiqiy ifodaning rostlik jadvalida nechta qator (o‘zgaruvchilar to‘plami) bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Har o‘zgaruvchi 2 qiymat oladi: 2^2.",
+        "Javob: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "4 ta o‘zgaruvchili mantiqiy ifodaning rostlik jadvalida nechta qator (o‘zgaruvchilar to‘plami) bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "16"
+       },
+       "qadamlar": [
+        "Har o‘zgaruvchi 2 qiymat oladi: 2^4.",
+        "Javob: 16."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "5 ta o‘zgaruvchili mantiqiy ifodaning rostlik jadvalida nechta qator (o‘zgaruvchilar to‘plami) bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "32"
+       },
+       "qadamlar": [
+        "Har o‘zgaruvchi 2 qiymat oladi: 2^5.",
+        "Javob: 32."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A ∧ B ∨ C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 01010111.",
+        "Rost qatorlar: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A → B ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "2 o‘zgaruvchi — 4 qator.",
+        "Ustun: 1101.",
+        "Rost qatorlar: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "¬A ∧ (B ∨ C) ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 01110000.",
+        "Rost qatorlar: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "(A ∨ B) ∧ (C ∨ D) ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "4 o‘zgaruvchi — 16 qator.",
+        "Ustun: 0000011101110111.",
+        "Rost qatorlar: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "(A ∨ B) ∧ ¬C ifodasining rostlik jadvali ustunini yozing (ABC = 000, 001, 010, 011, 100, 101, 110, 111 tartibida, 0 va 1 lar ketma-ket).",
+       "data": {
+        "hint": "Masalan, 0110"
+       },
+       "answer": {
+        "value": "00101010"
+       },
+       "qadamlar": [
+        "Har qator uchun hisoblaymiz: 000 → 0; 001 → 0; 010 → 1; 011 → 0; 100 → 1; 101 → 0; 110 → 1; 111 → 0.",
+        "Ustun: 00101010."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "(X > 1) ∧ (X < 5) rost bo‘ladigan nechta butun X bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "X > 1 va X < 5: X = 2, 3, 4.",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "«N juft» ∧ «N 3 ga bo‘linadi» = ROST. 1 dan 30 gacha nechta shunday N bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Ikkala shart: N 6 ga bo‘linadi.",
+        "6, 12, 18, 24, 30 — 5 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "A ⊕ B ⊕ C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 01101001.",
+        "Rost qatorlar: 4."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "(X > 1) ∧ (X < 3) ifodaning qiymati ROST bo‘lishi uchun X o‘rniga qo‘yish mumkin bo‘lgan butun sonni aniqlang.",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "2"
+    },
+    "qadamlar": [
+     "X > 1 va X < 3.",
+     "Yagona butun son — 2."
+    ]
+   }
+  },
+  {
+   "kod": "3.1.2.02",
+   "turlar": [
+    {
+     "nom": "Murakkab ifodani jadval qatorlarida hisoblash",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Qatorma-qator qo‘yib chiqing",
+        "body": "Ko‘p o‘zgaruvchili (A … F) ifodaning qiymatini bir qatorda topish uchun qiymatlarni qo‘yib, qavslardan boshlab hisoblang. Qisqa yo‘llar: ∨ zanjirida bitta rost qavs — natija 1; ∧ zanjirida bitta yolg‘on qavs — natija 0. «Jadvalga mos ifoda» savolida har variantni hamma berilgan qatorlarga qo‘yasiz — birinchi mos kelmagan qatorda variant tashlanadi. Testda tez yo‘l: natijasi boshqalaridan farq qiladigan qatordan boshlang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "A=1, B=1, C=0, D=0, E=0, F=0. (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F) = ?",
+        "options": [
+         "1",
+         "0",
+         "aniqlab bo‘lmaydi",
+         "2"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: A ∧ B = 1 — ∨ zanjiri 1.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Variantni chiqarish",
+       "qadamlar": [
+        "Eng «g‘alati» qatorni tanlang.",
+        "Har variantni shu qatorda hisoblang; mos kelmaganini tashlang.",
+        "Qolganini boshqa qatorlarda tekshiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=1 B=0 C=1 D=0 E=1 F=0 → X=1; A=0 B=1 C=0 D=1 E=1 F=1 → X=1; A=0 B=0 C=1 D=0 E=1 F=1 → X=0; A=1 B=1 C=0 D=0 E=0 F=1 → X=1. Quyidagi ifodalardan qaysi biri X ga mos?",
+       "data": {
+        "options": [
+         "(A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)",
+         "(A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)",
+         "(B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E)",
+         "(B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 1101): (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F): 0111; (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F): 1101; (B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E): 1111; (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F): 0110.",
+        "Javob: (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 C=1 D=0 E=1 F=0 → X=1; A=1 B=0 C=0 D=1 E=0 F=1 → X=0; A=1 B=1 C=0 D=0 E=0 F=1 → X=0; A=0 B=0 C=1 D=1 E=1 F=0 → X=0. Quyidagi ifodalardan qaysi biri X ga mos?",
+       "data": {
+        "options": [
+         "(B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F)",
+         "(A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)",
+         "(A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)",
+         "(B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 1000): (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F): 0011; (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F): 0011; (B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E): 1111; (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F): 1000.",
+        "Javob: (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=0 C=1 D=0 → F=1; A=0 B=0 C=1 D=1 → F=0; A=1 B=0 C=1 D=0 → F=0. Quyidagi ifodalardan qaysi biri F ga mos?",
+       "data": {
+        "options": [
+         "¬A ∧ ¬B ∧ C ∧ ¬D",
+         "A ∧ B ∧ ¬C ∧ ¬D",
+         "A ∨ B ∨ ¬C ∨ ¬D",
+         "¬A ∨ B ∧ ¬C ∧ ¬D"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 100): ¬A ∧ ¬B ∧ C ∧ ¬D: 100; A ∧ B ∧ ¬C ∧ ¬D: 000; A ∨ B ∨ ¬C ∨ ¬D: 101; ¬A ∨ B ∧ ¬C ∧ ¬D: 110.",
+        "Javob: ¬A ∧ ¬B ∧ C ∧ ¬D."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A=1, B=0, C=1, D=0, E=1, F=0. (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "A ∨ D = 1, B ∨ E = 1, C ∨ F = 1.",
+        "1 ∧ 1 ∧ 1 = 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A=0, B=1, C=0, D=0, E=1, F=1. (B ∧ E) → (A ∨ C) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "B ∧ E = 1, A ∨ C = 0.",
+        "1 → 0 = 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A=1, B=1, C=0, D=1. ¬(A ∧ B) ∨ (C ↔ D) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "¬(1 ∧ 1) = 0.",
+        "C ↔ D: 0 ↔ 1 = 0.",
+        "0 ∨ 0 = 0."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=0 C=1 D=0 → F=1; A=0 B=0 C=1 D=1 → F=0; A=1 B=0 C=1 D=0 → F=1; A=1 B=0 C=1 D=1 → F=1. Quyidagi ifodalardan qaysi biri F ga mos?",
+       "data": {
+        "options": [
+         "A ∨ B ∨ ¬C ∨ ¬D",
+         "¬A ∧ ¬B ∧ C ∧ ¬D",
+         "A ∧ B ∧ ¬C ∧ ¬D",
+         "¬A ∨ B ∧ ¬C ∧ ¬D"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 1011): A ∨ B ∨ ¬C ∨ ¬D: 1011; ¬A ∧ ¬B ∧ C ∧ ¬D: 1000; A ∧ B ∧ ¬C ∧ ¬D: 0000; ¬A ∨ B ∧ ¬C ∧ ¬D: 1100.",
+        "Javob: A ∨ B ∨ ¬C ∨ ¬D."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "K=0, L=1, M=1, N=1, O=0, P=0. (K ∧ L) ∨ (M ∧ N) ∨ (O ∧ P) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "M ∧ N = 1.",
+        "∨ zanjirida bitta 1 — natija 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "A=1, B=0, C=1. (A → B) ∨ (B → C) ∧ ¬A qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "A → B = 0; B → C = 1; ¬A = 0; 1 ∧ 0 = 0.",
+        "0 ∨ 0 = 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A=0, B=0, C=1, D=1, E=0, F=1. (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "B ∧ E = 0, ¬(A ∨ D) = 0, C ∧ F = 1.",
+        "Natija 1."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=0 C=1 D=1 E=0 F=1 → X=0; A=1 B=1 C=0 D=0 E=1 F=0 → X=0; A=0 B=1 C=1 D=1 E=0 F=0 → X=1; A=1 B=0 C=0 D=0 E=1 F=1 → X=1. Quyidagi ifodalardan qaysi biri X ga mos?",
+    "data": {
+     "options": [
+      "(A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)",
+      "(A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)",
+      "(B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E)",
+      "(B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F)"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Har variantni jadval qatorlariga qo‘yamiz (kerak: 0011): (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F): 1111; (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F): 0011; (B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E): 1111; (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F): 1100.",
+     "Javob: (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)."
+    ]
+   }
+  },
+  {
+   "kod": "3.1.2.03",
+   "turlar": [
+    {
+     "nom": "Teng kuchli ifodalarni jadval bilan tekshirish",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ustunlar bir xil bo‘lsa — teng kuchli",
+        "body": "Ikki ifoda teng kuchli (≡), agar o‘zgaruvchilarning barcha qiymatlarida natijalari bir xil bo‘lsa. Tekshirish: ikkala ifodaning rostlik jadvalini tuzing va natija ustunlarini solishtiring. Bitta qatorda farq bo‘lsa — teng kuchli emas (shu qator — qarshi misol). Testda tez yo‘l: avval ikki-uch «oson» qatorni (hammasi 0, hammasi 1) tekshiring — farq ko‘pincha shu yerda chiqadi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "A ∧ B va B ∧ A teng kuchlimi?",
+        "options": [
+         "ha",
+         "yo‘q",
+         "faqat A = 1 da",
+         "faqat B = 0 da"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: kon’yunksiya o‘rin almashtirish qonuniga bo‘ysunadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ustun solishtirish",
+       "qadamlar": [
+        "Ikkala ifoda uchun 00, 01, 10, 11 qatorlarini hisoblang.",
+        "Ustunlarni solishtiring.",
+        "Bir xil — teng kuchli; farqli qator — qarshi misol."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Quyidagi ifodalardan qaysi biri A ∨ (B ∧ C) ga teng kuchli?",
+       "data": {
+        "options": [
+         "(A ∨ B) ∧ (A ∨ C)",
+         "(A ∧ B) ∨ C",
+         "A ∧ (B ∨ C)",
+         "A ∨ B ∨ C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: A ∨ (B ∧ C) → 00011111; (A ∨ B) ∧ (A ∨ C) → 00011111, (A ∧ B) ∨ C → 01010111, A ∧ (B ∨ C) → 00000111, A ∨ B ∨ C → 01111111.",
+        "Javob: (A ∨ B) ∧ (A ∨ C)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Quyidagi ifodalardan qaysi biri ¬A ∨ ¬B ga teng kuchli?",
+       "data": {
+        "options": [
+         "¬(A ∧ B)",
+         "¬(A ∨ B)",
+         "A ∧ B",
+         "¬A ∧ ¬B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: ¬A ∨ ¬B → 1110; ¬(A ∧ B) → 1110, ¬(A ∨ B) → 1000, A ∧ B → 0001, ¬A ∧ ¬B → 1000.",
+        "Javob: ¬(A ∧ B)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi ifodalardan qaysi biri A ↔ B ga teng kuchli?",
+       "data": {
+        "options": [
+         "(A ∧ B) ∨ (¬A ∧ ¬B)",
+         "A ⊕ B",
+         "A → B",
+         "A ∧ B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: A ↔ B → 1001; (A ∧ B) ∨ (¬A ∧ ¬B) → 1001, A ⊕ B → 0110, A → B → 1101, A ∧ B → 0001.",
+        "Javob: (A ∧ B) ∨ (¬A ∧ ¬B)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Quyidagi ifodalardan qaysi biri A ⊕ B ga teng kuchli?",
+       "data": {
+        "options": [
+         "(A ∧ ¬B) ∨ (¬A ∧ B)",
+         "A ↔ B",
+         "A ∨ B",
+         "¬A ∨ ¬B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: A ⊕ B → 0110; (A ∧ ¬B) ∨ (¬A ∧ B) → 0110, A ↔ B → 1001, A ∨ B → 0111, ¬A ∨ ¬B → 1110.",
+        "Javob: (A ∧ ¬B) ∨ (¬A ∧ B)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "(A ∨ B) va (A ⊕ B) qaysi qatorda farq qiladi?",
+       "data": {
+        "options": [
+         "A = 1, B = 1",
+         "A = 0, B = 0",
+         "A = 0, B = 1",
+         "A = 1, B = 0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1 ∨ 1 = 1, 1 ⊕ 1 = 0.",
+        "Javob: A = 1, B = 1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "A → B va B → A teng kuchlimi?",
+       "data": {
+        "options": [
+         "yo‘q, A = 1, B = 0 da farq qiladi",
+         "ha, har doim teng",
+         "yo‘q, A = 0, B = 0 da farq qiladi",
+         "ha, faqat A = B da"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1 → 0 = 0, lekin 0 → 1 = 1.",
+        "Javob: yo‘q, A = 1, B = 0 da farq qiladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Quyidagi ifodalardan qaysi biri ¬(A → B) ga teng kuchli?",
+       "data": {
+        "options": [
+         "A ∧ ¬B",
+         "¬A → ¬B",
+         "¬A ∨ B",
+         "A ∨ ¬B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: ¬(A → B) → 0010; A ∧ ¬B → 0010, ¬A → ¬B → 1011, ¬A ∨ B → 1101, A ∨ ¬B → 1011.",
+        "Javob: A ∧ ¬B."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Quyidagi ifodalardan qaysi biri A → (B → C) ga teng kuchli?",
+       "data": {
+        "options": [
+         "(A ∧ B) → C",
+         "(A → B) → C",
+         "A ∧ B ∧ C",
+         "A ∨ B ∨ C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: A → (B → C) → 11111101; (A ∧ B) → C → 11111101, (A → B) → C → 01011101, A ∧ B ∧ C → 00000001, A ∨ B ∨ C → 01111111.",
+        "Javob: (A ∧ B) → C."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A ∧ B va A ∨ B ifodalari 4 qatordan nechtasida bir xil qiymat oladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Ustunlar: A ∧ B → 0001, A ∨ B → 0111.",
+        "Bir xil: 00 va 11 qatorlari — 2 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "¬A ∨ B va A → B ifodalari nechta qatorda farq qiladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "Ikkalasining ustuni — 1101.",
+        "Farq yo‘q: 0."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Quyidagi ifodalardan qaysi biri A ∧ (B ∨ ¬B) ga teng kuchli?",
+       "data": {
+        "options": [
+         "A",
+         "B",
+         "1",
+         "A ∧ B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: A ∧ (B ∨ ¬B) → 0011; A → 0011, B → 0101, 1 → 1111, A ∧ B → 0001.",
+        "Javob: A."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Quyidagi ifodalardan qaysi biri ¬(A ∧ ¬B) ga teng kuchli?",
+    "data": {
+     "options": [
+      "A → B",
+      "B → A",
+      "A ∧ B",
+      "¬A ∧ B"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Rostlik jadvallarini solishtiramiz: ¬(A ∧ ¬B) → 1101; A → B → 1101, B → A → 1011, A ∧ B → 0001, ¬A ∧ B → 0100.",
+     "Javob: A → B."
+    ]
+   }
+  },
+  {
+   "kod": "3.1.2.04",
+   "turlar": [
+    {
+     "nom": "Jadval bo‘lagidan ifodani aniqlash",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Variantlarni qatorlarga qo‘ying",
+        "body": "Bunday savolda jadvalning bir necha qatori beriladi va 4 ta ifodadan mosini tanlash kerak. Har variantni har qatorga qo‘yib hisoblang — natija jadvaldagi X bilan bir xil chiqishi shart. Bir qatorda farq chiqdi — variant tashlanadi. Tez yo‘llar: X = 1 bo‘lgan qatorda ∧-zanjirli variantning hamma qavslari 1 bo‘lishi kerak; X = 0 bo‘lgan qatorda ∨-zanjirli variantning hamma qavslari 0 bo‘lishi kerak. 4 ta variant uchun odatda 2 ta qator yetadi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "X = 0 bo‘lgan qatorda (A ∨ B) ∨ C variantining qavslari qanday bo‘lishi kerak?",
+        "options": [
+         "hammasi 0",
+         "hammasi 1",
+         "kamida bittasi 1",
+         "aniqlab bo‘lmaydi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: diz’yunksiya 0 — barcha qismlari 0.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Chiqarib tashlash",
+       "qadamlar": [
+        "X = 0 qatorda ∨-zanjirli variantni, X = 1 qatorda ∧-zanjirli variantni tekshiring.",
+        "Mos kelmaganini o‘chiring.",
+        "Qolganini qolgan qatorlarda tasdiqlang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 C=1 D=0 E=1 F=0 → X=0; A=0 B=0 C=1 D=1 E=0 F=0 → X=1; A=1 B=1 C=1 D=1 E=1 F=0 → X=1; A=0 B=0 C=0 D=0 E=1 F=1 → X=1. Quyidagi ifodalardan qaysi biri X ga mos?",
+       "data": {
+        "options": [
+         "(A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)",
+         "(A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)",
+         "(B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E)",
+         "(B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 0111): (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F): 0111; (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F): 0010; (B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E): 1111; (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F): 1011.",
+        "Javob: (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 C=1 D=0 E=0 F=1 → X=1; A=1 B=0 C=1 D=0 E=0 F=1 → X=1; A=0 B=1 C=0 D=0 E=0 F=0 → X=0; A=1 B=0 C=1 D=0 E=1 F=0 → X=1. Quyidagi ifodalardan qaysi biri X ga mos?",
+       "data": {
+        "options": [
+         "(B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E)",
+         "(A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)",
+         "(A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)",
+         "(B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 1101): (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F): 0000; (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F): 0001; (B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E): 1101; (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F): 1110.",
+        "Javob: (B ∧ C) ∨ (A ∧ F) ∨ (D ∨ E)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "x mulohaza uchun rostlik jadvali bo‘lagi: A=1 B=0 C=0 → x=0; A=0 B=0 C=0 → x=1; A=1 B=1 C=1 → x=0. Quyidagi ifodalardan qaysi biri x ga mos?",
+       "data": {
+        "options": [
+         "¬A ∧ ¬B ∧ ¬C",
+         "¬A ∨ ¬B ∨ C",
+         "A ∨ B ∧ ¬C",
+         "A ∧ B ∧ C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 010): ¬A ∧ ¬B ∧ ¬C: 010; ¬A ∨ ¬B ∨ C: 111; A ∨ B ∧ ¬C: 101; A ∧ B ∧ C: 001.",
+        "Javob: ¬A ∧ ¬B ∧ ¬C."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 C=1 D=0 E=0 F=1 → X=1; A=1 B=0 C=1 D=0 E=0 F=1 → X=1; A=0 B=0 C=1 D=0 E=1 F=0 → X=1; A=0 B=0 C=0 D=1 E=1 F=0 → X=0. Quyidagi ifodalardan qaysi biri X ga mos?",
+       "data": {
+        "options": [
+         "¬(A ∨ B) ↔ (C ∧ E)",
+         "(B ∨ F) ↔ (A ∨ D)",
+         "(A ∧ C) → ¬(B ∧ F)",
+         "(B ∧ E) → (C ∧ D)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 1110): ¬(A ∨ B) ↔ (C ∧ E): 1110; (B ∨ F) ↔ (A ∨ D): 0110; (A ∧ C) → ¬(B ∧ F): 1111; (B ∧ E) → (C ∧ D): 1111.",
+        "Javob: ¬(A ∨ B) ↔ (C ∧ E)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=1 B=0 C=0 → F=1; A=0 B=0 C=0 → F=0; A=1 B=1 C=1 → F=0; A=0 B=1 C=0 → F=1. Quyidagi ifodalardan qaysi biri F ga mos?",
+       "data": {
+        "options": [
+         "(A ∨ B) ∧ ¬C",
+         "A ∨ B ∨ C",
+         "A ∧ ¬C",
+         "¬C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 1001): (A ∨ B) ∧ ¬C: 1001; A ∨ B ∨ C: 1011; A ∧ ¬C: 1000; ¬C: 1101.",
+        "Javob: (A ∨ B) ∧ ¬C."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=1 B=1 C=0 → F=0; A=1 B=1 C=1 → F=1; A=0 B=0 C=1 → F=1; A=0 B=0 C=0 → F=0. Quyidagi ifodalardan qaysi biri F ga mos?",
+       "data": {
+        "options": [
+         "(A → B) ∧ C",
+         "A → (B ∧ C)",
+         "(A ∧ B) ∨ C",
+         "B ∧ C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 0110): (A → B) ∧ C: 0110; A → (B ∧ C): 0111; (A ∧ B) ∨ C: 1110; B ∧ C: 0100.",
+        "Javob: (A → B) ∧ C."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 → F=1; A=1 B=0 → F=1; A=0 B=0 → F=0; A=1 B=1 → F=0. Quyidagi ifodalardan qaysi biri F ga mos?",
+       "data": {
+        "options": [
+         "A ⊕ B",
+         "A ∨ B",
+         "A → B",
+         "¬A ∧ B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 1100): A ⊕ B: 1100; A ∨ B: 1101; A → B: 1011; ¬A ∧ B: 1000.",
+        "Javob: A ⊕ B."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 C=1 D=0 E=1 F=0 → X=0; A=0 B=0 C=1 D=1 E=0 F=0 → X=0; A=1 B=1 C=1 D=1 E=1 F=0 → X=1; A=0 B=0 C=0 D=0 E=1 F=1 → X=0. Quyidagi ifodalardan qaysi biri X ga mos?",
+       "data": {
+        "options": [
+         "(A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)",
+         "(A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)",
+         "(B ∧ C) ∨ (A ∧ F) ∨ (D ∧ E)",
+         "(A ∨ B) ∧ (C ∨ D) ∧ (E ∨ F)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 0010): (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F): 0010; (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F): 0111; (B ∧ C) ∨ (A ∧ F) ∨ (D ∧ E): 1010; (A ∨ B) ∧ (C ∨ D) ∧ (E ∨ F): 1010.",
+        "Javob: (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "x mulohaza uchun rostlik jadvali bo‘lagi: A=1 B=0 C=1 → x=1; A=1 B=1 C=0 → x=0; A=0 B=0 C=1 → x=1. Quyidagi ifodalardan qaysi biri x ga mos?",
+       "data": {
+        "options": [
+         "¬A ∨ ¬B ∨ C",
+         "¬A ∧ ¬B ∧ ¬C",
+         "A ∧ B ∧ C",
+         "A ∨ B ∧ ¬C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 101): ¬A ∨ ¬B ∨ C: 101; ¬A ∧ ¬B ∧ ¬C: 000; A ∧ B ∧ C: 000; A ∨ B ∧ ¬C: 110.",
+        "Javob: ¬A ∨ ¬B ∨ C."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=1 B=0 C=0 → F=0; A=0 B=0 C=0 → F=1; A=0 B=1 C=1 → F=1; A=1 B=1 C=0 → F=0. Quyidagi ifodalardan qaysi biri F ga mos?",
+       "data": {
+        "options": [
+         "(A ∨ B) → C",
+         "A ∨ (B → C)",
+         "(A ∧ B) → C",
+         "A → (B ∨ C)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har variantni jadval qatorlariga qo‘yamiz (kerak: 0110): (A ∨ B) → C: 0110; A ∨ (B → C): 1111; (A ∧ B) → C: 1110; A → (B ∨ C): 0111.",
+        "Javob: (A ∨ B) → C."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "X mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 C=0 D=1 E=0 F=1 → X=0; A=1 B=0 C=1 D=0 E=1 F=0 → X=0; A=0 B=0 C=0 D=1 E=1 F=1 → X=1; A=1 B=1 C=1 D=0 E=0 F=0 → X=1. Quyidagi ifodalardan qaysi biri X ga mos?",
+    "data": {
+     "options": [
+      "(A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)",
+      "(A ∨ B) ∧ (B ∨ E) ∧ (C ∨ F)",
+      "(B ∧ E) ∨ (A ∧ D) ∨ (C ∧ F)",
+      "(B ∧ C) ∨ (A ∧ F) ∨ (D ∧ F)"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Har variantni jadval qatorlariga qo‘yamiz (kerak: 0011): (A ∨ B) ∧ (B ∨ E) ∧ (C ∨ F): 1101; (B ∧ E) ∨ (A ∧ D) ∨ (C ∧ F): 0000; (B ∧ C) ∨ (A ∧ F) ∨ (D ∧ F): 1011; (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F): 0011.",
+     "Javob: (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F)."
+    ]
+   }
+  },
+  {
+   "kod": "3.1.2.05",
+   "turlar": [
+    {
+     "nom": "Ifoda rost bo‘ladigan to‘plamlar soni",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Yolg‘on holatlarni sanash oson",
+        "body": "«Nechta to‘plamda rost» — jadvalning natija 1 bo‘lgan qatorlari soni. Ko‘pincha teskarisini sanash osonroq: rost = 2^n − yolg‘on. ∨-zanjir faqat hamma qism 0 bo‘lganda yolg‘on (bitta qator ko‘pincha); ∧-zanjir faqat hamma qism 1 bo‘lganda rost; implikatsiya faqat «1 → 0» da yolg‘on. Testda tez yo‘l: «faqat bitta holatda yolg‘on» bo‘lgan ifodalar uchun javob 2^n − 1."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "A ∨ B ∨ C nechta to‘plamda rost?",
+        "options": [
+         "7",
+         "1",
+         "3",
+         "8"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: faqat 000 da yolg‘on: 8 − 1 = 7.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Teskari sanash",
+       "qadamlar": [
+        "Ifoda qachon yolg‘on bo‘lishini toping.",
+        "Yolg‘on qatorlarni sanang.",
+        "2^n dan ayiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A ∨ B ∨ C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 01111111.",
+        "Rost qatorlar: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A ∧ ¬B ∨ ¬C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 10101110.",
+        "Rost qatorlar: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "(A → B) ∧ (B → C) ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 11010001.",
+        "Rost qatorlar: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "¬A ∧ ¬B ∧ C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 01000000.",
+        "Rost qatorlar: 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "(A ∨ B) → C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 11010101.",
+        "Rost qatorlar: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "A ↔ B ↔ C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 01101001.",
+        "Rost qatorlar: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "(A ∧ B) ∨ (C ∧ D) ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "4 o‘zgaruvchi — 16 qator.",
+        "Ustun: 0001000100011111.",
+        "Rost qatorlar: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A → (B ∨ C) ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 11110111.",
+        "Rost qatorlar: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "¬(A ∧ B ∧ C ∧ D) ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "4 o‘zgaruvchi — 16 qator.",
+        "Ustun: 1111111111111110.",
+        "Rost qatorlar: 15."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "(X ≥ 6) ∧ ¬(X > 12) rost bo‘ladigan eng kichik butun X?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "X ≥ 6 va X ≤ 12.",
+        "Eng kichigi — 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "(A ⊕ B) ∧ C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "3 o‘zgaruvchi — 8 qator.",
+        "Ustun: 00010100.",
+        "Rost qatorlar: 2."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "¬A ∨ B ∧ C ifodasining rostlik jadvalida nechta qatorda natija 1 (rost)?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "5"
+    },
+    "qadamlar": [
+     "3 o‘zgaruvchi — 8 qator.",
+     "Ustun: 11110001.",
+     "Rost qatorlar: 5."
+    ]
+   }
+  },
+  {
+   "kod": "3.1.2.06",
+   "turlar": [
+    {
+     "nom": "Jadval bo‘lagi va o‘zgaruvchilarni moslash",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ustunni o‘zgaruvchiga bog‘lang",
+        "body": "Ustunlar nomsiz berilsa, qaysi ustun qaysi o‘zgaruvchi ekanini topish kerak. Ifodaning tuzilishidan foydalaning: masalan, F = (x → y) ∧ z da F = 1 bo‘lsa z = 1 — demak F = 1 qatorlarda doim 1 turgan ustun z. Keyin «1 → 0» bo‘lmasligi kerak: x = 1 bo‘lgan qatorda y ham 1. 3 o‘zgaruvchida 6 ta tartib bor — qolganini sinab ko‘rish mumkin. Testda tez yo‘l: avval ma’nosi aniq o‘zgaruvchini (∧ bilan bog‘langan) toping."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "F = x ∧ y ∧ ¬z, F = 1 bo‘lgan qatorda z qanday?",
+        "options": [
+         "0",
+         "1",
+         "istalgan",
+         "aniqlab bo‘lmaydi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: ¬z = 1 bo‘lishi kerak.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Mantiqiy kalit",
+       "qadamlar": [
+        "F = 1 yoki F = 0 qatorlardan ma’nosi aniq o‘zgaruvchini toping.",
+        "Qolganlarini implikatsiya/kon’yunksiya qoidasi bilan bog‘lang.",
+        "Topilgan tartibni barcha qatorlarda tekshiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = (x → y) ∧ z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 0 0 → F=1; 1 1 1 → F=1; 1 0 1 → F=1; 0 1 1 → F=0. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "zxy"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat zxy tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = (x ∧ ¬y) ∨ z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 0 0 1 → F=1; 1 0 1 → F=0; 0 1 0 → F=1; 1 0 0 → F=0. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "yzx"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat yzx tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "F(x, y, z) = (x → y) ∧ ¬z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 0 0 1 → F=0; 1 0 1 → F=1; 1 0 0 → F=1; 0 1 0 → F=0. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "yzx"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat yzx tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = (x ∨ ¬y) ∧ ¬z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 0 1 → F=0; 0 0 1 → F=1; 0 1 1 → F=1; 0 0 0 → F=1. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "zyx"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat zyx tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = (x → y) ↔ z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 1 0 → F=0; 0 1 0 → F=1; 1 1 1 → F=1; 1 0 1 → F=0. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "xzy"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat xzy tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = x ∧ (¬y ∨ z) ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 1 0 → F=0; 0 1 1 → F=1; 1 1 1 → F=1; 0 0 1 → F=0. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "yxz"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat yxz tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = (x ∨ ¬y) → z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 0 1 1 → F=0; 1 1 1 → F=1; 0 0 1 → F=0; 0 1 0 → F=1. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "zyx"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat zyx tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = ¬x ∧ (y → z) ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 0 1 → F=1; 0 0 1 → F=1; 0 1 1 → F=0; 0 0 0 → F=1. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "yxz"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat yxz tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "F(x, y, z) = x ⊕ (y → z) ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 0 1 → F=1; 1 1 1 → F=0; 0 1 0 → F=0; 0 0 1 → F=0. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "zxy"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat zxy tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "F(x, y, z) = (x ∧ ¬y) ↔ z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 0 1 → F=1; 0 0 1 → F=1; 0 1 1 → F=0; 0 0 0 → F=1. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+       "data": {
+        "hint": "Masalan, xyz"
+       },
+       "answer": {
+        "value": "xzy"
+       },
+       "qadamlar": [
+        "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+        "Barcha qatorlarga faqat xzy tartibi mos keladi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "3 ta o‘zgaruvchi ustunlarini nechta usulda tartiblash mumkin?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "3! = 3 · 2 · 1 = 6."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "F(x, y, z) = (x ∧ ¬y) ∨ ¬z ifodasi uchun jadval bo‘lagi berilgan, ustunlar o‘zgaruvchilarga aralash tartibda mos: 1 0 1 → F=0; 0 0 1 → F=1; 0 1 1 → F=1; 0 0 0 → F=1. 1-, 2-, 3-ustunlar qaysi o‘zgaruvchilarga mos? Harflarni ustunlar tartibida yozing.",
+    "data": {
+     "hint": "Masalan, xyz"
+    },
+    "answer": {
+     "value": "zxy"
+    },
+    "qadamlar": [
+     "Har bir tartibni (6 ta) qatorlarga qo‘yib tekshiramiz.",
+     "Barcha qatorlarga faqat zxy tartibi mos keladi."
+    ]
+   }
+  }
+ ]
+}

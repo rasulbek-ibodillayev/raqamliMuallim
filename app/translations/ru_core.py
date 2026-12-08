@@ -530,7 +530,7 @@ RU.update({
     'Yo‘q, variantli': 'Нет, с вариантами',
     'Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System': 'Другие верные написания через запятую: DNS, Domain Name System',
     'Qo‘shimcha to‘g‘ri yozilishlar': 'Другие верные написания',
-    'Avto: to‘g‘ri javob son yoki 1–2 so‘zli qisqa matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Авто: если верный ответ — число или короткий текст из 1–2 слов, в учебных тестах вопрос даётся без вариантов — ученик вводит ответ. Вопросы вида «какой из следующих» и вопросы с двумя вариантами остаются с вариантами. В аттестационном тесте всегда с вариантами.',
+    'Avto: to‘g‘ri javob son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Авто: если верный ответ — число или текст до 3 символов, в учебных тестах вопрос даётся без вариантов — ученик вводит ответ. Вопросы вида «какой из следующих» и вопросы с двумя вариантами остаются с вариантами. В аттестационном тесте всегда с вариантами.',
 })
 
 # Server ovozi admin yoqqach (2026-12-02)
@@ -759,4 +759,159 @@ RU.update({
     'To‘liq ism sertifikatdagi QR-kod orqali ochilganda ko‘rinadi.': 'Полное имя видно при открытии по QR-коду сертификата.',
     'Xato qilgan mavzularingizni takrorlab, yakuniy diagnostikani qayta topshiring.': 'Повторите темы с ошибками и пройдите итоговую диагностику снова.',
     'sertifikat berilgan kundan boshlab 3 yil amal qiladi (berilgan sana: %(d)s).': 'сертификат действует 3 года с даты выдачи (дата выдачи: %(d)s).',
+})
+
+RU.update({
+    'Savol': 'Вопрос',
+    'Bo‘sh joyni to‘ldiring': 'Заполните пропуски',
+    'Qatorlarni tartiblang': 'Расставьте строки по порядку',
+    'O‘zingizni tekshiring': 'Проверьте себя',
+    'Masala': 'Задача',
+    'Mashq': 'Упражнение',
+    'Mashq turi': 'Тип упражнения',
+    'Variantli savol': 'Вопрос с вариантами',
+    'Bo‘sh joyni to‘ldirish': 'Заполнение пропусков',
+    'Qatorlarni tartiblash': 'Упорядочивание строк',
+    'O‘zini tekshirish (namunaviy javob)': 'Самопроверка (образец ответа)',
+    'Mustaqil masala': 'Самостоятельная задача',
+    'Sarlavha (ixtiyoriy): Tekshiruv savoli, Bashorat…': 'Заголовок (необязательно): Проверочный вопрос, Прогноз…',
+    'Mashq sarlavhasi': 'Заголовок упражнения',
+    'Darsda ko‘rinadi, o‘qituvchi rejimida dars shu joyda javobni kutadi. Javob saqlanmaydi, testlar bankiga kirmaydi.': 'Показывается в уроке; в режиме учителя урок ждёт здесь ответа. Ответ не сохраняется и не попадает в банк тестов.',
+    'Savol yoki masala sharti': 'Вопрос или условие задачи',
+    'Savol matni': 'Текст вопроса',
+    'Izoh: nega to‘g‘ri yoki qaysi xatodan': 'Пояснение: почему верно или из какой ошибки',
+    'Variant izohi': 'Пояснение к варианту',
+    '«Bilmayman» varianti': 'Вариант «Не знаю»',
+    'Bashorat: javob keyin ochiladi': 'Прогноз: ответ откроется позже',
+    'Bo‘sh joyli matn': 'Текст с пропусками',
+    'Bo‘sh joy: [[javob]], bir nechta to‘g‘ri yozuv: [[javob|muqobil]]. Kod bo‘lsa tilini yozing.': 'Пропуск: [[ответ]], несколько верных записей: [[ответ|вариант]]. Для кода укажите язык.',
+    'Variantlardan tanlash (ixtiyoriy): har bo‘sh joyga bir qator, variantlar | bilan': 'Выбор из вариантов (необязательно): по строке на пропуск, варианты через |',
+    'Bo‘sh joy variantlari': 'Варианты для пропусков',
+    'Qatorlar to‘g‘ri tartibda (har biri yangi satrda) — ekranda aralashtiriladi': 'Строки в правильном порядке (каждая с новой строки) — на экране перемешиваются',
+    'Qatorlar': 'Строки',
+    'Kod yoki yechim (ixtiyoriy, masalan xatoli namuna)': 'Код или решение (необязательно, например пример с ошибкой)',
+    'Namunaviy javob': 'Образец ответа',
+    '🟢 Asosiy': '🟢 Базовая',
+    '🟡 O‘rta': '🟡 Средняя',
+    '🔴 Ko‘chirish': '🔴 Перенос',
+    'To‘g‘ri javob (qisqa: son, so‘z, ifoda)': 'Правильный ответ (кратко: число, слово, выражение)',
+    'Boshqa to‘g‘ri yozuvlar (har biri yangi satrda)': 'Другие верные записи (каждая с новой строки)',
+    'Boshqa to‘g‘ri yozuvlar': 'Другие верные записи',
+    'Maslahatlar (3 ta, har biri yangi satrda): yo‘naltirish → aniq ko‘rsatma → deyarli tayyor yechim': 'Подсказки (3, каждая с новой строки): направление → конкретное указание → почти готовое решение',
+    'Maslahatlar': 'Подсказки',
+    'Tipik xato javoblar: javob => sababi (har biri yangi satrda)': 'Типичные неверные ответы: ответ => причина (каждый с новой строки)',
+    'Tipik xato javoblar': 'Типичные неверные ответы',
+    'Yechim': 'Решение',
+    'Kod tili (ixtiyoriy): Python, Pascal…': 'Язык кода (необязательно): Python, Pascal…',
+    'Bo‘sh joyni [[javob]] ko‘rinishida belgilang': 'Отметьте пропуск в виде [[ответ]]',
+    'Bo‘sh joylar %(n)s tadan oshmasin': 'Не более %(n)s пропусков',
+    'Variantlar qatorlari soni bo‘sh joylar soniga teng bo‘lsin (%(n)s ta)': 'Число строк с вариантами должно равняться числу пропусков (%(n)s)',
+    'Har bo‘sh joy variantlarida kamida 2 ta variant va to‘g‘ri javob bo‘lsin': 'Для каждого пропуска нужно не менее 2 вариантов, включая правильный',
+    'Tartiblash uchun %(a)s–%(b)s ta har xil qator yozing': 'Для упорядочивания введите %(a)s–%(b)s разных строк',
+    'Mashq savolini yozing': 'Введите вопрос упражнения',
+    'Namunaviy javobni yozing': 'Введите образец ответа',
+    'Masalaning to‘g‘ri javobini yozing': 'Введите правильный ответ задачи',
+    'Savol matnini yozing': 'Введите текст вопроса',
+    'Savolda %(a)s–%(b)s ta variant bo‘lsin': 'В вопросе должно быть %(a)s–%(b)s вариантов',
+    'Variantlar takrorlanmasin': 'Варианты не должны повторяться',
+    'To‘g‘ri javobni belgilang': 'Отметьте правильный ответ',
+    'To‘g‘ri!': 'Верно!',
+    'Bilmayman': 'Не знаю',
+    'Javobingiz qabul qilindi. To‘g‘ri javobni tushuntirishdan keyin bilib olasiz.': 'Ваш ответ принят. Правильный ответ вы узнаете после объяснения.',
+    'To‘g‘ri javob: %(a)s': 'Правильный ответ: %(a)s',
+    'Tanlang': 'Выберите',
+    '%(n)s-bo‘sh joy': 'Пропуск %(n)s',
+    '%(n)s ta bo‘sh joy noto‘g‘ri. Qayta urinib ko‘ring': 'Неверных пропусков: %(n)s. Попробуйте ещё раз',
+    'Javobni ko‘rsatish': 'Показать ответ',
+    'To‘g‘ri javob ko‘rsatildi. Uni diqqat bilan ko‘rib chiqing.': 'Показан правильный ответ. Внимательно разберите его.',
+    'Yuqoriga': 'Вверх',
+    'Pastga': 'Вниз',
+    'Tartib to‘g‘ri!': 'Порядок верный!',
+    '%(n)s ta qator o‘z joyida emas': 'Строк не на своём месте: %(n)s',
+    'Javobingizni yozing…': 'Напишите свой ответ…',
+    'Namunaviy javobni ko‘rish': 'Посмотреть образец ответа',
+    'Javobingizni namunaviy javob bilan solishtiring.': 'Сравните свой ответ с образцом.',
+    'Javob': 'Ответ',
+    'Maslahat %(n)s': 'Подсказка %(n)s',
+    'Noto‘g‘ri. Qayta urinib ko‘ring yoki maslahatni oching': 'Неверно. Попробуйте ещё раз или откройте подсказку',
+})
+
+# Dars oqimi masala turlari bo'yicha (2026-12-06)
+RU.update({
+    '%(a)s / %(b)s tur': 'Типы: %(a)s / %(b)s',
+    '%(n)s-tur': 'Тип %(n)s',
+    '%(n)s-usul': 'Способ %(n)s',
+    'Avval bilimingizni tekshiramiz. To‘g‘ri ishlasangiz, bu turga to‘xtalmaymiz.': 'Сначала проверим ваши знания. Если решите верно, на этом типе останавливаться не будем.',
+    'Barcha turlar o‘zlashtirildi — dars testini topshiring': 'Все типы освоены — сдайте тест урока',
+    'Bir nechta to‘g‘ri javob bo‘lishi mumkin': 'Может быть несколько верных ответов',
+    'Boshidagi savol:': 'Вопрос в начале:',
+    'Eslatma': 'Памятка',
+    'Testda qanday topiladi': 'Как найти в тесте',
+    'Mashq: %(n)s ta to‘g‘ri javobdan keyin keyingi turga o‘tamiz. To‘g‘ri javoblar: %(k)s / %(n)s.': 'Практика: после %(n)s правильных ответов переходим к следующему типу. Правильных ответов: %(k)s / %(n)s.',
+    'Bu tur o‘zlashtirildi — keyingisiga o‘tamiz.': 'Этот тип освоен — переходим к следующему.',
+    'Bu darsni bilasiz — dars o‘tilgan hisoblanadi.': 'Этот урок вы знаете — он засчитан.',
+    'Keyingi darsga': 'К следующему уроку',
+    'Darslar ro‘yxatiga': 'К списку уроков',
+    'Attestatsiya savoli': 'Вопрос аттестации',
+    'Dars shu savoldan boshlanadi. To‘g‘ri ishlasangiz, keyingi darsga o‘tamiz; bilmasangiz — mavzuni tushuntiramiz.': 'Урок начинается с этого вопроса. Ответите верно — перейдём к следующему уроку; если нет — объясним тему.',
+    'Hozir mavzuni tushuntiramiz — yechimini ham ko‘rasiz.': 'Сейчас объясним тему — увидите и решение.',
+    'Bu dars savoliga to‘g‘ri javob berdingiz (diagnostika yoki dars boshidagi attestatsiya savoli) — dars o‘tilgan. Xohlasangiz testni topshiring': 'Вы верно ответили на вопрос этого урока (диагностика или вопрос аттестации в начале урока) — урок засчитан. При желании сдайте тест',
+    'savolga to‘g‘ri javob — o‘tildi': 'верный ответ — пройдено',
+    'dars boshida': 'в начале урока',
+    'Manba:': 'Источник:',
+    'Dars boshidagi attestatsiya savoliga to‘g‘ri javob berdingiz — dars o‘tilgan. Darsni o‘qish uchun «Takrorlash»ni bosing': 'Вы верно ответили на вопрос аттестации в начале урока — урок засчитан. Чтобы пройти урок, нажмите «Повторить»',
+    'Dars boshidan boshlanadi, oldingi natijalari o‘chadi. Davom etasizmi?': 'Урок начнётся сначала, прежние результаты будут удалены. Продолжить?',
+    'Bu turni bilasiz — keyingisiga o‘tamiz.': 'Этот тип вы знаете — переходим к следующему.',
+    'Darsni boshlash': 'Начать урок',
+    'Davom ettirish': 'Продолжить',
+    'Endi dars testi: har turdan bittadan savol. 70%% va undan yuqori bo‘lsa — keyingi dars, aks holda dars qaytadan o‘tiladi (savollar takrorlanmaydi).': 'Теперь тест урока: по одному вопросу каждого типа. 70%% и выше — следующий урок, иначе урок проходится заново (вопросы не повторяются).',
+    'Endi o‘zingiz to‘liq yeching.': 'Теперь решите полностью сами.',
+    'Har bir masala turi: kirish savoli, nazariya, yechish usuli, mashq': 'Каждый тип задач: входной вопрос, теория, способ решения, практика',
+    'Hechqisi yo‘q — hozir o‘rganamiz.': 'Ничего страшного — сейчас разберём.',
+    'Javob berish': 'Ответить',
+    'Javobingiz:': 'Ваш ответ:',
+    'Kirish savoli': 'Входной вопрос',
+    'Masala turlari bo‘yicha dars': 'Урок по типам задач',
+    'Masala turlari o‘zlashtirildi': 'Типы задач освоены',
+    'Mashq qilish': 'Потренироваться',
+    'Nazariya': 'Теория',
+    'Noto‘g‘ri.': 'Неверно.',
+    'Shu savolning yechimi': 'Решение этого вопроса',
+    'Takrorlash': 'Повторить',
+    'Yarim yechilgan masala': 'Наполовину решённая задача',
+    'Yechim boshlab berilgan — davom ettiring va javobni kiriting.': 'Решение начато — продолжите и введите ответ.',
+    'Yechish usuli': 'Способ решения',
+    'Yechish usuliga o‘tish': 'К способу решения',
+    'bilasiz': 'знаете',
+    'Dars testi masala turlari o‘zlashtirilgach ochiladi': 'Тест урока откроется после освоения типов задач',
+    'Masala turlari': 'Типы задач',
+})
+
+# Dars oqimi masala turlari bo'yicha (2026-12-06)
+RU.update({
+    'Masala turlari bo‘yicha: kirish savoli, nazariya, yechish usuli, mashq; oxirida dars testi.': 'По типам задач: входной вопрос, теория, способ решения, практика; в конце тест урока.',
+})
+
+# Test boshlanishi — to'liq ekran (2026-12-06)
+RU.update({
+    'Test to‘liq ekranda o‘tadi: ekranda faqat savollar qoladi.': 'Тест проходит в полноэкранном режиме: на экране остаются только вопросы.',
+    'Testni boshlash': 'Начать тест',
+    'To‘liq ekransiz davom etish': 'Продолжить без полноэкранного режима',
+})
+
+# Dars oqimi: o'qituvchi rejimi (2026-12-06)
+RU.update({
+    'Savolingiz bo‘lsa, AI tutordan so‘rang. Keyin yechish usuliga o‘tamiz.': 'Если есть вопросы, спросите ИИ-репетитора. Затем перейдём к способу решения.',
+})
+
+# Kunlik test va xatodan darsga (2026-12-06)
+RU.update({
+    'Darsga o‘tish': 'Перейти к уроку',
+    'Kunlik test birinchi dars o‘zlashtirilgach ochiladi: savollar faqat o‘zlashtirilgan darslardan tuziladi': 'Ежедневный тест откроется после освоения первого урока: вопросы берутся только из освоенных уроков',
+})
+
+# Kunlik test va xatodan darsga (2026-12-06)
+RU.update({
+    'O‘zlashtirilgan darslardan, avval xato qilinganlari': 'Из освоенных уроков, сначала с ошибками',
+    'Birinchi dars o‘zlashtirilgach ochiladi': 'Откроется после освоения первого урока',
 })

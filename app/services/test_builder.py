@@ -2,9 +2,9 @@
 
 | Tur        | Savollar                                                                                   |
 |------------|--------------------------------------------------------------------------------------------|
-| lesson     | Bitta kichik mavzudan 3 ta; imkon bo'lsa kamida bittasi ko'p javobli yoki moslashtirish (B1) |
-| topic      | 2 × darslar soni; avval dars testlarida xato qilingan kichik mavzulardan                     |
-| daily      | 5 ta: ko'p xato qilinayotgan kichik mavzulardan, yetmasa o'rganilayotgan mavzulardan         |
+| lesson     | Bitta kichik mavzudan 3 ta (B1); dars oqimida — har masala turidan bittadan, turlar tugagach |
+| topic      | 2 × darslar soni (xato qilinganlardan); dars oqimida — har darsning har turidan bittadan     |
+| daily      | 5 ta, faqat o'zlashtirilgan darslardan: avval xato qilinganlari, keyin o'rganilayotgan mavzu darslari |
 | errors     | tanlangan sonda, faqat xato qilingan (hali tuzatilmagan) kichik mavzulardan                  |
 | interim    | rejadagi navbatdagi 3 mavzu (uchalasi o'zlashtirilgan), har kichik mavzudan har bosqichda 1 ta (bosqichli)        |
 | weekly     | o'zlashtirilgan mavzulardan 20 ta (bosqichli)                                                |
@@ -208,6 +208,21 @@ def _mastered(user_id: int, limit: int | None = None) -> list[int]:
         .order_by(UserTopicProgress.updated_at.desc()).limit(limit)))
 
 
+def mastered_lessons(user_id: int) -> set[int]:
+    """O'zlashtirilgan darslar: o'zlashtirilgan mavzularning hamma darsi, dars testi ≥ 70% topshirilgan yoki diagnostikada
+    o'tilgan darslar; mavzu testidan keyin qayta o'tiladigan («qayta:») darslar kirmaydi (kunlik test, talab 06.12)."""
+    from .progress import redo, skipped
+    out = set(_subtopics_of(_mastered(user_id)))
+    out |= set(db.session.scalars(
+        select(TestAttempt.subtopic_id).where(TestAttempt.user_id == user_id, TestAttempt.kind == "lesson",
+                                              TestAttempt.status == "submitted", TestAttempt.subtopic_id.is_not(None))
+        .group_by(TestAttempt.subtopic_id).having(func.max(TestAttempt.score_pct) >= PASS_MIN)))
+    for row in db.session.scalars(select(UserTopicProgress).where(UserTopicProgress.user_id == user_id)):
+        out |= skipped(row)
+        out -= redo(row)
+    return out
+
+
 def weak_subtopics(user_id: int, topic_id: int | None = None) -> list[int]:
     """Tuzatilmagan xatolari bor kichik mavzular, eng ko'p xatodan boshlab."""
     q = (select(ErrorItem.subtopic_id).where(ErrorItem.user_id == user_id)
@@ -235,10 +250,11 @@ def current_lesson(user_id: int) -> int | None:
     tid = current_topic(user_id)
     if tid is None:
         return None
-    from .progress import skipped
-    scores, done = lesson_scores(user_id, tid), skipped(db.session.get(UserTopicProgress, (user_id, tid)))
+    from .progress import redo, skipped
+    row = db.session.get(UserTopicProgress, (user_id, tid))
+    scores, done, again = lesson_scores(user_id, tid), skipped(row), redo(row)
     subs = [x["id"] for x in lessons_by_topic(tid).get(tid, []) if x["testable"]]
-    return next((s for s in subs if s not in done and scores.get(s, 0) < PASS_MIN), subs[0] if subs else None)
+    return next((s for s in subs if s in again or (s not in done and scores.get(s, 0) < PASS_MIN)), subs[0] if subs else None)
 
 
 def _per_topic(avail: dict[int, int], topics: set[int] | None = None, rng: random.Random | None = None) -> dict[int, int]:
@@ -290,6 +306,51 @@ def _staged(user_id, subtopics: set[int] | None, *, n: int | None) -> tuple[list
     return parts, levels
 
 
+def _by_type(user_id: int, sids: list[int], at_least: int = 0) -> list[at.Picked]:
+    """Dars oqimi (masala turlari) darslari uchun: har turdan bitta yangi savol — bankdan, bo'lmasa turning generatori.
+    at_least (dars testi, 08.12): savollar kamida shuncha — qo'shimchasi avval dars attestatsiya savoli turidan
+    (data.att.tur), keyin qolgan turlardan navbat bilan."""
+    from ..models import ProblemType
+    from . import lesson_flow as lf
+    picked: list[at.Picked] = []
+    types = db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id.in_(sids))
+                               .order_by(ProblemType.subtopic_id, ProblemType.position, ProblemType.id)).all()
+    have: set[int] = set()
+    order = list(types)
+    if at_least and len(sids) == 1:
+        att = lf.attestation(sids[0])
+        tur = ((att.data or {}).get("att") or {}).get("tur") if att is not None else None
+        if isinstance(tur, int) and 0 <= tur < len(types):
+            order = [types[tur]] + [t for t in types if t is not types[tur]]
+    queue = list(types)
+    while len(queue) < len(types) + max(0, at_least - len(types)) and order:
+        queue += order                                # qo'shimcha savollar: attestatsiya turi birinchi
+    queue = queue[:max(len(types), at_least)]
+    for pt in queue:
+        row = db.session.execute(
+            select(Question.id, Question.version, Question.type, Question.time_limit_s)
+            .where(Question.ptype_id == pt.id, Question.status == "approved", seen.is_new(user_id),
+                   Question.id.not_in(have) if have else true())
+            .order_by(func.random()).limit(1)).first()
+        if row is not None:
+            picked.append(at.Picked(row.id, row.version, pt.subtopic_id, row.type, row.time_limit_s or at.DEFAULT_SECONDS))
+            have.add(row.id)
+        elif pt.generator:
+            made = generator.make(pt.subtopic_id, 1, names=[pt.generator], ptype_id=pt.id)
+            picked += [at.Picked(q.id, q.version, q.subtopic_id, q.type, q.time_limit_s or at.DEFAULT_SECONDS) for q in made]
+        else:
+            # Zaxira tugagan (dars bir necha marta qayta o'zlashtirilgan, 08.12): turning ko'rilgan savollaridan — eng uzoq vaqt
+            # oldin ko'rilgani birinchi, shunda ketma-ket testlarda bir xil savollar takrorlanmaydi
+            row = db.session.execute(
+                select(Question.id, Question.version, Question.type, Question.time_limit_s)
+                .where(Question.ptype_id == pt.id, Question.status == "approved", Question.id.not_in(have) if have else true())
+                .order_by(seen.last_seen(user_id).nulls_first(), func.random()).limit(1)).first()
+            if row is not None:
+                picked.append(at.Picked(row.id, row.version, pt.subtopic_id, row.type, row.time_limit_s or at.DEFAULT_SECONDS))
+                have.add(row.id)
+    return picked
+
+
 def _lesson(user_id: int, sid: int) -> list[at.Picked]:
     """3 savol; hammasi bir javobli/ochiq chiqsa, oxirgisi ko'p javobli yoki moslashtirishga almashtiriladi —
     aks holda 70–89% natija chiqishi mumkin emas (B1)."""
@@ -312,8 +373,10 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
     """Testni tuzadi (bazaga yozmaydi). Tuzib bo'lmasa — Unavailable."""
     all_done = _("Barcha mavzular o‘zlashtirilgan — yangi dars yoki mavzu testi yo‘q")
     mastered = None
-    if kind == "daily" and not _mastered(user_id, 1):
-        raise Unavailable(_("Kunlik test birinchi mavzu o‘zlashtirilgach ochiladi: savollar o‘zlashtirilgan mavzulardan tuziladi"))
+    if kind == "daily":                    # faqat o'zlashtirilgan darslardan (talab 06.12)
+        mastered = mastered_lessons(user_id)
+        if not mastered:
+            raise Unavailable(_("Kunlik test birinchi dars o‘zlashtirilgach ochiladi: savollar faqat o‘zlashtirilgan darslardan tuziladi"))
     if kind in OPTIONAL:
         mastered = _subtopics_of(_mastered(user_id))
         if not mastered:
@@ -324,7 +387,15 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
         sub = db.session.get(Subtopic, sid) if sid else None
         if sub is None or not sub.topic.is_published:
             raise Unavailable(_("Dars topilmadi") if subtopic_id else all_done)
-        spec = Spec(kind, [_lesson(user_id, sub.id)], topic_id=sub.topic_id, subtopic_id=sub.id)
+        from . import lesson_flow as lf
+        if lf.with_flow([sub.id]):
+            # Dars oqimi: test turlar o'zlashtirilgach (dars rejasi 06.12), har turdan bittadan savol
+            st = lf.state(user_id, sub.id, create=False)
+            if st is None or not st.done:
+                raise Unavailable(_("Dars testi masala turlari o‘zlashtirilgach ochiladi"))
+            spec = Spec(kind, [_by_type(user_id, [sub.id], at_least=LESSON_N)], topic_id=sub.topic_id, subtopic_id=sub.id)
+        else:
+            spec = Spec(kind, [_lesson(user_id, sub.id)], topic_id=sub.topic_id, subtopic_id=sub.id)
     elif kind == "topic":
         tid = topic_id or current_topic(user_id)
         topic = db.session.get(Topic, tid) if tid else None
@@ -334,10 +405,15 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
         avail = {s: c for s, c in _available(user_id).items() if s in mine}
         from .catalog import lessons_by_topic
         lessons = len(lessons_by_topic(tid).get(tid, []))
+        from . import lesson_flow as lf
+        flow = lf.with_flow(mine)                    # dars oqimi darslari: har turdan bittadan savol (06.12)
+        typed = _by_type(user_id, sorted(flow)) if flow else []
+        avail = {s: c for s, c in avail.items() if s not in flow}
         weak = [s for s in weak_subtopics(user_id, tid) if s in avail]
         order = weak + [s for s in avail if s not in weak]
-        plan = allocate(2 * (lessons or len(avail)), order, avail)
-        spec = Spec(kind, [at.pick_questions(user_id, {s: plan[s] for s in avail if s in plan})], topic_id=tid)
+        plan = allocate(2 * (lessons - len(flow) if lessons else len(avail)), order, avail) if avail else {}
+        rest = at.pick_questions(user_id, {s: plan[s] for s in avail if s in plan}) if plan else []
+        spec = Spec(kind, [typed + rest], topic_id=tid)
     elif kind in ("daily", "errors"):
         avail = _available(user_id)
         if mastered is not None:

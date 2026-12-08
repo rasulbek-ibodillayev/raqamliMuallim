@@ -69,3 +69,18 @@ class MethodStat(Timestamps, db.Model):
     succeeded: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     score_sum: Mapped[float] = mapped_column(Float, default=0, server_default="0")
     is_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+
+
+class LessonState(db.Model):
+    """O'quvchining darsdagi joyi (masala turlari bo'yicha oqim, services/lesson_flow.py): bitta ixcham qator.
+    stage: 0 — kirish savoli, 1 — nazariya, 2 — yechish usuli, 3 — yarim yechilgan masala, 4 — to'liq masala.
+    data: {"entry": savol, "q": joriy savol, "fb": oxirgi javob natijasi {q, ok, v}, "known": [0-bosqichda bilgan turlar]}."""
+    __tablename__ = "lesson_states"
+
+    user_id: Mapped[int] = mapped_column(PK, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    subtopic_id: Mapped[int] = mapped_column(PK, ForeignKey("subtopics.id", ondelete="CASCADE"), primary_key=True)
+    type_pos: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    stage: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    done: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")   # turlar tugadi — dars testi
+    data: Mapped[dict] = mapped_column(JSONB, default=dict, server_default="{}")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

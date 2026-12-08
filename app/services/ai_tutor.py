@@ -54,6 +54,41 @@ def block_for(block_id: int):
     return tuple(row) if row else None
 
 
+class FlowBlock:
+    """Dars oqimi nazariyasidagi blok (problem_types.theory[n]) — ContentBlock o'rnida «Tushunmadim» uchun."""
+
+    def __init__(self, kind: str, data: dict, context: str):
+        self.kind, self.data, self.context = kind, data or {}, context
+
+
+FLOW_REF = re.compile(r"^t(\d{1,9})-(\d{1,3})$")
+
+
+def flow_block_for(ref: str):
+    """«t<tur>-<n>» → (FlowBlock, kichik mavzu, mavzu) — nashr qilingan mavzuning vizual bloki; aks holda None."""
+    from ..models import ProblemType
+    m = FLOW_REF.match(ref or "")
+    if not m:
+        return None
+    row = db.session.execute(
+        select(ProblemType, Subtopic, Topic).join(Subtopic, ProblemType.subtopic_id == Subtopic.id)
+        .join(Topic, Subtopic.topic_id == Topic.id).where(ProblemType.id == int(m[1]), Topic.is_published.is_(True))).first()
+    if row is None:
+        return None
+    pt, sub, topic = row
+    theory, n = pt.theory or [], int(m[2])
+    if n >= len(theory) or theory[n].get("kind") not in VISUAL:
+        return None
+    prev = next((b for b in reversed(theory[:n]) if b.get("kind") in ("text", "callout")), None)
+    context = " ".join(((prev or {}).get("data", {}).get("body") or "").split())[:1200]
+    return FlowBlock(theory[n]["kind"], theory[n].get("data"), context), sub, topic
+
+
+def find_block(ref):
+    """Dars bloki (son) yoki dars oqimi bloki («t<tur>-<n>»)."""
+    return flow_block_for(ref) if isinstance(ref, str) and not ref.isdigit() else block_for(int(ref))
+
+
 def _svg_labels(svg: str) -> str:
     return " · ".join(x.strip() for x in re.findall(r"<text[^>]*>([^<]{1,80})</text>", svg or "") if x.strip())[:800]
 
@@ -85,6 +120,8 @@ def describe(b: ContentBlock) -> str:
 
 def _context(b: ContentBlock) -> str:
     """Blokdan oldingi matn bloki (nima haqida gap ketayotgani) — qisqartirilgan."""
+    if isinstance(b, FlowBlock):
+        return b.context
     prev = db.session.scalar(
         select(ContentBlock).where(ContentBlock.subtopic_id == b.subtopic_id, ContentBlock.is_active.is_(True),
                                    ContentBlock.kind.in_(("text", "callout")), ContentBlock.position <= b.position,
@@ -121,9 +158,9 @@ def explain_params(b: ContentBlock, sub: Subtopic, topic: Topic, n: int) -> dict
             "kontekst": _context(b), "topic_id": topic.id}
 
 
-def explain(block_id: int, n: int, user_id: int) -> str:
+def explain(block_id: int | str, n: int, user_id: int) -> str:
     """n-tushuntirish matni. LookupError — blok yo'q; Unavailable — AI xizmati ishlamayapti."""
-    found = block_for(block_id)
+    found = find_block(block_id)
     if found is None:
         raise LookupError(block_id)
     data = _post("/v1/tushuntirish", explain_params(*found, max(1, min(TRIES, n))) | {"user": _user_hash(user_id)})

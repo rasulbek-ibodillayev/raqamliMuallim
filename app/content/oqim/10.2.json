@@ -1,0 +1,2529 @@
+{
+ "mavzu": "10.2",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_10_2.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "10.2.01",
+   "turlar": [
+    {
+     "nom": "CSS ni ulash",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "CSS — sahifa ko‘rinishi (rang, shrift, joylashuv) tili. Ulash usullari: inline — style atributi (<p style=\"color:red\">), ichki — <head> dagi <style>, tashqi — <link rel=\"stylesheet\" href=\"style.css\"> (bir fayl ko‘p sahifaga). Qoida: selektor { xossa: qiymat; }. Izoh — /* … */. Ustuvorlik (teng selektorda): inline > ichki/tashqi (keyin yozilgani)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Tashqi CSS faylni ulash?",
+        "options": [
+         "<link rel=\"stylesheet\" href=\"style.css\">",
+         "<style src=\"style.css\">",
+         "<css>style.css</css>",
+         "<script href=\"style.css\">"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: link.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Inline — style atributi; ichki — <style>; tashqi — <link>.",
+        "selektor { xossa: qiymat; }",
+        "Inline eng ustuvor."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CSS qoidasining to‘g‘ri yozilishi?",
+       "data": {
+        "options": [
+         "p { color: red; }",
+         "p = color: red",
+         "{p} color(red)",
+         "p: color { red }"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Syntax.",
+        "Javob: p { color: red; }."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Inline uslub qanday yoziladi?",
+       "data": {
+        "options": [
+         "<p style=\"color: blue\">",
+         "<p css=\"color: blue\">",
+         "<p color=\"blue\"> (CSS)",
+         "<style p=\"blue\">"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Inline.",
+        "Javob: <p style=\"color: blue\">."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CSS izohi?",
+       "data": {
+        "options": [
+         "/* izoh */",
+         "<!-- izoh -->",
+         "// izoh",
+         "# izoh"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Comment.",
+        "Javob: /* izoh */."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ichki CSS qayerda yoziladi?",
+       "data": {
+        "options": [
+         "<head> dagi <style> tegida",
+         "<body> oxirida <css>",
+         "<title> ichida",
+         "<meta> ichida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Internal.",
+        "Javob: <head> dagi <style> tegida."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Tashqi CSS ning afzalligi?",
+       "data": {
+        "options": [
+         "bir fayl bir nechta sahifaga qo‘llanadi",
+         "eng ustuvor",
+         "brauzersiz ishlaydi",
+         "faqat bitta sahifaga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Reuse.",
+        "Javob: bir fayl bir nechta sahifaga qo‘llanadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CSS qisqartmasi?",
+       "data": {
+        "options": [
+         "Cascading Style Sheets",
+         "Computer Style System",
+         "Creative Site Styles",
+         "Colored Sheet Script"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "CSS.",
+        "Javob: Cascading Style Sheets."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Inline, ichki va tashqi uslublar bir elementga turli rang bersa qaysi ustun?",
+       "data": {
+        "options": [
+         "inline (style atributi)",
+         "tashqi fayl",
+         "ichki <style>",
+         "birinchi yozilgani"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Inline — eng yuqori.",
+        "Javob: inline (style atributi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CSS fayl kengaytmasi qaysi?",
+       "data": {
+        "options": [
+         "«.css» kengaytmasi",
+         "«.html» kengaytmasi",
+         "«.js» kengaytmasi",
+         "«.csv» kengaytmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "CSS.",
+        "Javob: «.css» kengaytmasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Xossa va qiymat orasiga nima qo‘yiladi?",
+       "data": {
+        "options": [
+         "ikki nuqta (:)",
+         "tenglik (=)",
+         "vergul (,)",
+         "nuqta (.)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Colon.",
+        "Javob: ikki nuqta (:)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Deklaratsiyalar orasiga nima qo‘yiladi?",
+       "data": {
+        "options": [
+         "nuqta-vergul (;)",
+         "vergul (,)",
+         "ikki nuqta (:)",
+         "probel (faqat)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Semicolon.",
+        "Javob: nuqta-vergul (;)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Teng ustuvorlikdagi ikki qoidadan qaysi biri qo‘llanadi?",
+       "data": {
+        "options": [
+         "keyin yozilgani",
+         "oldin yozilgani",
+         "qisqasi",
+         "tasodifiy"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Cascade.",
+        "Javob: keyin yozilgani."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Tashqi CSS faylni HTML ga ulash to‘g‘ri yozuvi?",
+    "data": {
+     "options": [
+      "<link rel=\"stylesheet\" href=\"style.css\">",
+      "<style src=\"style.css\">",
+      "<css href=\"style.css\">",
+      "<script src=\"style.css\">"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "link.",
+     "Javob: <link rel=\"stylesheet\" href=\"style.css\">."
+    ]
+   }
+  },
+  {
+   "kod": "10.2.02",
+   "turlar": [
+    {
+     "nom": "Selektorlar: teg, sinf, id",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Teg selektori: p { } — barcha <p>. Sinf: .nom { } — class=\"nom\" bo‘lgan barcha elementlar (bir element bir necha sinfga ega bo‘lishi mumkin). Id: #nom { } — id=\"nom\" (sahifada yagona). Universal: * { } — hamma. Guruhlash: h1, h2 { }. Ustuvorlik: id (1,0,0) > sinf (0,1,0) > teg (0,0,1)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "class=\"news\" elementlarni tanlovchi selektor?",
+        "options": [
+         ".news",
+         "#news",
+         "news",
+         "*news"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: nuqta — sinf.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        ". — sinf, # — id, teg nomi — teg.",
+        "id yagona, sinf takrorlanadi.",
+        "Ustuvorlik: id > sinf > teg."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "id=\"menu\" elementni tanlash?",
+       "data": {
+        "options": [
+         "#menu",
+         ".menu",
+         "menu",
+         "*menu"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Id.",
+        "Javob: #menu."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Barcha elementlarni tanlovchi selektor qaysi?",
+       "data": {
+        "options": [
+         "universal selektor *",
+         "all selektori",
+         "# selektori",
+         "body selektori (hammasi)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Universal.",
+        "Javob: universal selektor *."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "h1 va h2 ga bir xil uslub berish?",
+       "data": {
+        "options": [
+         "h1, h2 { … }",
+         "h1 h2 { … }",
+         "h1 + h2 { … }",
+         "h1.h2 { … }"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Group.",
+        "Javob: h1, h2 { … }."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi selektor eng ustuvor?",
+       "data": {
+        "options": [
+         "#id (javob)",
+         ".class (javob)",
+         "«teg» tegi",
+         "* (javob)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Specificity.",
+        "Javob: #id (javob)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Bir elementga ikki sinf berish?",
+       "data": {
+        "options": [
+         "class=\"a b\"",
+         "class=\"a\" class=\"b\"",
+         "class=\"a,b\"",
+         "class=\"a+b\""
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Multiple classes.",
+        "Javob: class=\"a b\"."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "p.muhim selektori nimani tanlaydi?",
+       "data": {
+        "options": [
+         "muhim sinfli <p> elementlarni",
+         "muhim id li elementni",
+         "barcha p va muhim larni",
+         "p ichidagi muhim ni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tag + class.",
+        "Javob: muhim sinfli <p> elementlarni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sahifada bir xil id bir necha marta ishlatilishi to‘g‘rimi?",
+       "data": {
+        "options": [
+         "yo‘q, id yagona bo‘lishi kerak",
+         "ha, cheklov yo‘q",
+         "faqat 2 marta",
+         "faqat divlarda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Unique.",
+        "Javob: yo‘q, id yagona bo‘lishi kerak."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Teg selektorining ustuvorligi?",
+       "data": {
+        "options": [
+         "(0,0,1) — eng past",
+         "(1,0,0)",
+         "(0,1,0)",
+         "eng yuqori"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Specificity.",
+        "Javob: (0,0,1) — eng past."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": ".a.b selektori nimani tanlaydi?",
+       "data": {
+        "options": [
+         "ham a, ham b sinfiga ega elementlarni",
+         "a yoki b sinflilarni",
+         "a ichidagi b ni",
+         "hech narsani"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Compound.",
+        "Javob: ham a, ham b sinfiga ega elementlarni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sinf selektorining belgisi?",
+       "data": {
+        "options": [
+         "nuqta (.)",
+         "panjara (#)",
+         "yulduzcha (*)",
+         "ikki nuqta (:)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dot.",
+        "Javob: nuqta (.)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Id selektorining belgisi?",
+       "data": {
+        "options": [
+         "panjara (#)",
+         "nuqta (.)",
+         "yulduzcha (*)",
+         "tilda (~)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hash.",
+        "Javob: panjara (#)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "class=\"title\" bo‘lgan barcha elementlarni tanlovchi CSS selektor?",
+    "data": {
+     "options": [
+      ".title",
+      "#title",
+      "title",
+      "*title"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Nuqta — sinf.",
+     "Javob: .title."
+    ]
+   }
+  },
+  {
+   "kod": "10.2.03",
+   "turlar": [
+    {
+     "nom": "Murakkab selektorlar",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Kombinatorlar: A B — A ichidagi barcha B (avlod); A > B — A ning bevosita farzandi B; A + B — A dan keyin darhol kelgan qo‘shni B; A ~ B — A dan keyingi barcha qo‘shni B. Psevdosinflar: :hover (ustiga kelganda), :first-child, :last-child, :nth-child(2n), :visited. Atribut selektori: a[target=\"_blank\"]. Bir elementga bir nechta qoida mos kelsa — ustuvorligi (id, sinf, teg soni) kattasi; teng bo‘lsa — keyin yozilgani."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": ".box span + h1 nimani tanlaydi?",
+        "options": [
+         ".box ichida span dan darhol keyin kelgan h1",
+         ".box ichidagi barcha h1",
+         "span ichidagi h1",
+         "span va h1 ni"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: + — qo‘shni.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Bo‘shliq — avlod; > — farzand; + — keyingi qo‘shni; ~ — keyingi barcha qo‘shnilar.",
+        "Ustuvorlik: (id, sinf, teg) sonlari.",
+        ":hover — ustiga kelganda."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": ".box {color:green} .box p {color:magenta} .box span {color:blue} .box span+h1+p {color:red} .box span+h1 {color:yellow}. HTML: <div class=\"box\"><span>A</span><h1>B</h1><p>C</p></div>. A, B, C ranglari?",
+       "data": {
+        "options": [
+         "ko‘k, sariq, qizil",
+         "ko‘k, yashil, pushti",
+         "yashil, sariq, pushti",
+         "ko‘k, sariq, pushti"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "A — .box span (ko‘k); B — .box span+h1 (sariq); C — .box span+h1+p (0,1,3) > .box p (0,1,1) → qizil.",
+        "Javob: ko‘k, sariq, qizil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ul > li qaysi li larni tanlaydi?",
+       "data": {
+        "options": [
+         "faqat ul ning bevosita farzandi bo‘lgan li larni",
+         "barcha ichki li larni",
+         "ul dan keyingi li larni",
+         "hech birini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Child.",
+        "Javob: faqat ul ning bevosita farzandi bo‘lgan li larni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Havola ustiga sichqoncha kelganda rang o‘zgarishi?",
+       "data": {
+        "options": [
+         "a:hover { color: red; }",
+         "a:active-mouse { }",
+         "a.hover { }",
+         "a#hover { }"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hover.",
+        "Javob: a:hover { color: red; }."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ro‘yxatning birinchi bandi?",
+       "data": {
+        "options": [
+         "li:first-child",
+         "li:first",
+         "li.first",
+         "li#1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "First child.",
+        "Javob: li:first-child."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Juft qatorlarni tanlash?",
+       "data": {
+        "options": [
+         "tr:nth-child(2n)",
+         "tr:even-row",
+         "tr.2n",
+         "tr + 2n"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "nth-child.",
+        "Javob: tr:nth-child(2n)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "h1 ~ p nimani tanlaydi?",
+       "data": {
+        "options": [
+         "h1 dan keyingi barcha qo‘shni p larni",
+         "faqat darhol keyingi p ni",
+         "h1 ichidagi p larni",
+         "h1 dan oldingi p larni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "General sibling.",
+        "Javob: h1 dan keyingi barcha qo‘shni p larni."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Yangi oynada ochiladigan havolalarni tanlash?",
+       "data": {
+        "options": [
+         "a[target=\"_blank\"]",
+         "a.blank",
+         "a#_blank",
+         "a > blank"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Attribute.",
+        "Javob: a[target=\"_blank\"]."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "div p nimani tanlaydi?",
+       "data": {
+        "options": [
+         "div ichidagi barcha p larni (har qanday chuqurlikda)",
+         "faqat div ning bevosita farzandi p",
+         "div dan keyingi p",
+         "div va p ni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Descendant.",
+        "Javob: div ichidagi barcha p larni (har qanday chuqurlikda)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Qaysi ustuvorlik kattaroq: .box p yoki .box span+h1+p?",
+       "data": {
+        "options": [
+         ".box span+h1+p (0,1,3)",
+         ".box p (0,1,1)",
+         "teng",
+         "aniqlab bo‘lmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Count tags.",
+        "Javob: .box span+h1+p (0,1,3)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Tashrif buyurilgan havola rangi?",
+       "data": {
+        "options": [
+         "a:visited",
+         "a:hover",
+         "a:link-old",
+         "a.visited"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Visited.",
+        "Javob: a:visited."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Oxirgi bandni tanlash?",
+       "data": {
+        "options": [
+         "li:last-child",
+         "li:end",
+         "li.last",
+         "li~last"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Last child.",
+        "Javob: li:last-child."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "CSS: .box {color:green} .box p {color:magenta} .box span {color:blue} .box span+h1+p {color:red} .box p+h1+span {color:orange} .box span+h1 {color:yellow}. HTML: <div class=\"box\"><span>A</span><h1>B</h1><p>C</p></div>. A, B va C qanday rangda ko‘rinadi?",
+    "data": {
+     "options": [
+      "ko‘k, sariq, qizil",
+      "ko‘k, yashil, pushti",
+      "yashil, sariq, qizil",
+      "to‘q sariq, sariq, pushti"
+     ],
+     "code": ".box {color:green}\n.box p {color:magenta}\n.box span {color:blue}\n.box span+h1+p {color:red}\n.box p+h1+span {color:orange}\n.box span+h1 {color:yellow}",
+     "lang": "css"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "A — .box span (ko‘k); B — .box span+h1 (sariq).",
+     "C: .box span+h1+p (0,1,3) > .box p (0,1,1) — qizil."
+    ]
+   }
+  },
+  {
+   "kod": "10.2.04",
+   "turlar": [
+    {
+     "nom": "Kaskad, meros va ustuvorlik",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Meros: rang, shrift kabi xossalar ota elementdan farzandlarga o‘tadi (agar farzandga o‘z qoidasi berilmagan bo‘lsa). Elementga bevosita qo‘llangan qoida (hatto * bo‘lsa ham) merosdan ustun. Ustuvorlik: inline > id > sinf/psevdosinf/atribut > teg > *; teng bo‘lsa keyin yozilgani; !important — hammasidan ustun. Misol: li.p1 {color:black}, li {color:blue}, p {color:green} — <li class=\"p1\" id=\"id2\"><p>…</p></li> ichidagi p yashil (p ga bevosita qoida bor)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Ota div qizil, ichidagi <p> ga qoida yo‘q. p matni rangi?",
+        "options": [
+         "qizil (meros)",
+         "qora",
+         "ko‘k",
+         "aniqlab bo‘lmaydi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: rang meros o‘tadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Bevosita qoida > meros.",
+        "inline > #id > .class > teg > *.",
+        "!important — eng kuchli."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "*{color:green} body{color:red}. <body> ichidagi to‘g‘ridan-to‘g‘ri matn rangi?",
+       "data": {
+        "options": [
+         "qizil",
+         "yashil",
+         "qora",
+         "ko‘k"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "body qoidasi * dan ustuvor.",
+        "Javob: qizil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "li{color:blue} .p1{color:black}. <li class=\"p1\"> matni?",
+       "data": {
+        "options": [
+         "qora",
+         "ko‘k",
+         "yashil",
+         "qizil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Sinf > teg.",
+        "Javob: qora."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": ".p1{color:black} #id2{color:magenta}. <li class=\"p1\" id=\"id2\"> matni?",
+       "data": {
+        "options": [
+         "pushti (magenta)",
+         "qora",
+         "ko‘k",
+         "yashil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Id > sinf.",
+        "Javob: pushti (magenta)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "#id2{color:magenta} p{color:green}. <li id=\"id2\"><p>Matn</p></li> — p matni rangi?",
+       "data": {
+        "options": [
+         "yashil",
+         "pushti",
+         "qora",
+         "ko‘k"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "p ga bevosita qoida bor — merosdan ustun.",
+        "Javob: yashil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "!important nima qiladi?",
+       "data": {
+        "options": [
+         "qoidani boshqa (oddiy) qoidalardan ustun qiladi",
+         "qoidani o‘chiradi",
+         "faqat rangga ta’sir qiladi",
+         "faylni ulaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Important.",
+        "Javob: qoidani boshqa (oddiy) qoidalardan ustun qiladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Qaysi xossa odatda meros o‘tmaydi?",
+       "data": {
+        "options": [
+         "border (chegara)",
+         "color",
+         "font-family",
+         "font-size"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Non-inherited.",
+        "Javob: border (chegara)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kaskad nima?",
+       "data": {
+        "options": [
+         "bir elementga mos bir nechta qoidadan ustuvorlik bo‘yicha birini tanlash",
+         "fayl turi",
+         "rang palitrasi",
+         "animatsiya"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Cascade.",
+        "Javob: bir elementga mos bir nechta qoidadan ustuvorlik bo‘yicha birini tanlash."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "p{color:red} p{color:blue} (ketma-ket). p rangi?",
+       "data": {
+        "options": [
+         "ko‘k",
+         "qizil",
+         "binafsha",
+         "qora"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Keyin yozilgani.",
+        "Javob: ko‘k."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Teg selektoridan qaysi ustuvorroq?",
+       "data": {
+        "options": [
+         "sinf selektori",
+         "universal *",
+         "meros",
+         "hech biri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Class > tag.",
+        "Javob: sinf selektori."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "*{font-weight:bold} li{font-weight:normal}. li matni?",
+       "data": {
+        "options": [
+         "oddiy (normal)",
+         "qalin",
+         "og‘ma",
+         "aniqlab bo‘lmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "li qoidasi aniqroq.",
+        "Javob: oddiy (normal)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "ol{color:red} li{color:blue}. <ol> ichidagi <li> matni?",
+       "data": {
+        "options": [
+         "ko‘k",
+         "qizil",
+         "yashil",
+         "qora"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "li ga bevosita qoida.",
+        "Javob: ko‘k."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-aprel",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "CSS: *{color:green} body{color:red} ol{color:red} li{color:blue} p{color:green} .p1{color:black} #id2{color:magenta}. HTML: <li class=\"p1\" id=\"id2\"><p>Social networks …</p></li>. «Social networks» matni qanday rangda?",
+    "data": {
+     "options": [
+      "yashil",
+      "pushti",
+      "qora",
+      "ko‘k"
+     ],
+     "code": "*{color:green; font-weight:bold;}\nbody{color:red;}\nol{color:red;}\nli{color:blue;}\np{color:green;}\n.p1{color:black;}\n#id2{color:magenta;}",
+     "lang": "css"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Matn <p> ichida; p ga bevosita p{color:green} qo‘llanadi.",
+     "li#id2 (pushti) — faqat meros, bevosita qoida ustun."
+    ]
+   }
+  },
+  {
+   "kod": "10.2.05",
+   "turlar": [
+    {
+     "nom": "Rang, shrift va matn xossalari",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Rang: color (matn), background-color (fon); qiymatlar — nom (red), #ff0000, rgb(255,0,0), rgba(…, shaffoflik). Shrift: font-family, font-size (px, em, rem, %), font-weight (bold, 400/700), font-style (italic). Matn: text-align (left, center, right, justify), text-decoration (underline, line-through, none), text-transform (uppercase), line-height, letter-spacing. Ro‘yxat: list-style-type (disc, square, decimal, lower-alpha)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Matnni markazga tekislash?",
+        "options": [
+         "text-align: center",
+         "align: middle",
+         "font-align: center",
+         "text-center: yes"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "color — matn, background-color — fon.",
+        "font-* — shrift; text-* — matn.",
+        "list-style-type — marker turi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fon rangi xossasi?",
+       "data": {
+        "options": [
+         "background-color",
+         "color",
+         "bg",
+         "fill"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Background.",
+        "Javob: background-color."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qalin shrift?",
+       "data": {
+        "options": [
+         "font-weight: bold",
+         "font-style: bold",
+         "text-weight: bold",
+         "font: heavy"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Weight.",
+        "Javob: font-weight: bold."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Og‘ma shrift?",
+       "data": {
+        "options": [
+         "font-style: italic",
+         "font-weight: italic",
+         "text-style: italic",
+         "font: oblique-line"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Italic.",
+        "Javob: font-style: italic."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Havola tagidagi chiziqni olib tashlash?",
+       "data": {
+        "options": [
+         "text-decoration: none",
+         "underline: off",
+         "text-line: 0",
+         "decoration: hidden"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Decoration.",
+        "Javob: text-decoration: none."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Barcha harflarni katta qilish?",
+       "data": {
+        "options": [
+         "text-transform: uppercase",
+         "font-case: upper",
+         "text-upper: yes",
+         "font-variant: big"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Transform.",
+        "Javob: text-transform: uppercase."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "#ff0000 qaysi rang?",
+       "data": {
+        "options": [
+         "qizil",
+         "yashil",
+         "ko‘k",
+         "oq"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "RGB.",
+        "Javob: qizil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Raqamli ro‘yxatni kichik lotin harflari bilan?",
+       "data": {
+        "options": [
+         "list-style-type: lower-alpha",
+         "list-style: a",
+         "list-type: abc",
+         "ol-style: lower"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "List style.",
+        "Javob: list-style-type: lower-alpha."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qatorlar oralig‘i xossasi?",
+       "data": {
+        "options": [
+         "line-height",
+         "letter-spacing",
+         "word-gap",
+         "row-space"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Line height.",
+        "Javob: line-height."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Yarim shaffof qora fon?",
+       "data": {
+        "options": [
+         "background-color: rgba(0, 0, 0, 0.5)",
+         "background: black 50",
+         "opacity-color: 0.5",
+         "rgb(0,0,0,50%) color"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "RGBA.",
+        "Javob: background-color: rgba(0, 0, 0, 0.5)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Shrift turini belgilash?",
+       "data": {
+        "options": [
+         "font-family: Arial, sans-serif",
+         "font-type: Arial",
+         "family: Arial",
+         "text-font: Arial"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Font family.",
+        "Javob: font-family: Arial, sans-serif."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ustidan chiziq?",
+       "data": {
+        "options": [
+         "text-decoration: line-through",
+         "text-decoration: overline-through",
+         "strike: yes",
+         "font-style: strike"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Strikethrough.",
+        "Javob: text-decoration: line-through."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Matnni kursiv (og‘ma) qiladigan CSS xossasi?",
+    "data": {
+     "options": [
+      "font-style: italic",
+      "font-weight: italic",
+      "text-style: italic",
+      "font: slant"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "font-style.",
+     "Javob: font-style: italic."
+    ]
+   }
+  },
+  {
+   "kod": "10.2.06",
+   "turlar": [
+    {
+     "nom": "Box model: margin, border, padding",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Quti modeli",
+        "body": "Har element — quti: content (mazmun) → padding (ichki chekinish) → border (chegara) → margin (tashqi chekinish). Standart (box-sizing: content-box): to‘liq kenglik = width + 2·padding + 2·border (+ 2·margin — egallaydigan joy). box-sizing: border-box — width ichiga padding va border kiradi. Vertikal marginlar qo‘shni bloklar orasida qo‘shilmaydi, kattasi olinadi (margin collapsing): ikki <p> {margin:15px} orasi — 15px."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "width: 200px; padding: 10px; border: 2px",
+        "head": [
+         "Qism",
+         "px"
+        ],
+        "rows": [
+         [
+          "mazmun",
+          "200"
+         ],
+         [
+          "+ padding (2 × 10)",
+          "20"
+         ],
+         [
+          "+ border (2 × 2)",
+          "4"
+         ],
+         [
+          "= to‘liq kenglik",
+          "224"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "p{margin:15px} — ketma-ket ikki p orasidagi vertikal masofa?",
+        "options": [
+         "15 px",
+         "30 px",
+         "0 px",
+         "10 px"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: vertikal marginlar qo‘shilib ketadi (kattasi).",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Qo‘shish",
+       "qadamlar": [
+        "width + chap/o‘ng padding + chap/o‘ng border.",
+        "border-box bo‘lsa — width o‘zi.",
+        "Vertikal qo‘shni marginlar — kattasi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "width: 300px; padding: 20px; border: 5px (content-box). Elementning to‘liq kengligi (margin siz) necha px?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "350"
+       },
+       "qadamlar": [
+        "300 + 2 · 20 + 2 · 5 = 350."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "width: 300px; padding: 20px; border: 5px; box-sizing: border-box. To‘liq kenglik?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "300"
+       },
+       "qadamlar": [
+        "border-box — width ichida.",
+        "300 px."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "width: 100px; padding: 10px 20px; border: 1px; margin: 5px. Egallagan gorizontal joy (margin bilan)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "152"
+       },
+       "qadamlar": [
+        "100 + 2·20 + 2·1 + 2·5 = 152."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Birinchi blok margin-bottom: 20px, ikkinchisi margin-top: 30px. Ular orasidagi vertikal masofa?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Vertikal marginlar qo‘shilmaydi — kattasi.",
+        "30 px."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Mazmun va chegara orasidagi bo‘shliq?",
+       "data": {
+        "options": [
+         "padding",
+         "margin",
+         "border",
+         "outline"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Padding.",
+        "Javob: padding."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Element tashqarisidagi bo‘shliq?",
+       "data": {
+        "options": [
+         "margin",
+         "padding",
+         "border",
+         "spacing"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Margin.",
+        "Javob: margin."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "width: 50%; ota element kengligi 800px; padding: 0. Element kengligi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "400"
+       },
+       "qadamlar": [
+        "50% · 800 = 400."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "margin: 10px 20px qanday qo‘llanadi?",
+       "data": {
+        "options": [
+         "yuqori-past 10px, chap-o‘ng 20px",
+         "hamma tomondan 10px",
+         "yuqori 10, o‘ng 20, qolganlari 0",
+         "chap-o‘ng 10, yuqori-past 20"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shorthand.",
+        "Javob: yuqori-past 10px, chap-o‘ng 20px."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ikki <p> margin: 15px. Ular orasidagi vertikal masofa (px)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "Vertikal marginlar birlashadi.",
+        "15 px."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "border: 2px solid black nimani bildiradi?",
+       "data": {
+        "options": [
+         "2px qalinlikdagi uzluksiz qora chegara",
+         "2px shaffof chegara",
+         "nuqtali chegara",
+         "2 ta chegara"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Border.",
+        "Javob: 2px qalinlikdagi uzluksiz qora chegara."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "height: 100px; padding: 10px; border: 3px (content-box). To‘liq balandlik?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "126"
+       },
+       "qadamlar": [
+        "100 + 20 + 6 = 126."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2024-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "CSS da p{margin: 15px;} berilgan. Ketma-ket kelgan ikkita <p> orasidagi vertikal masofa qanday?",
+    "data": {
+     "options": [
+      "15 px",
+      "30 px",
+      "0 px",
+      "ma’lumotlar yetarli emas"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Vertikal marginlar birlashadi (collapsing) — kattasi: 15 px.",
+     "Javob: 15 px."
+    ]
+   }
+  },
+  {
+   "kod": "10.2.07",
+   "turlar": [
+    {
+     "nom": "Joylashuv: display, position, float",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "display: block (yangi qatordan, to‘liq kenglik — div, p), inline (qator ichida, width ishlamaydi — span, a), inline-block, none (yashirish), flex, grid. position: static (standart), relative (o‘z joyiga nisbatan siljiydi), absolute (eng yaqin joylashgan ota elementga nisbatan, oqimdan chiqadi), fixed (ekranga nisbatan — aylantirganda qimirlamaydi), sticky. float: left/right — element chetga suriladi, matn uni aylanib oqadi; clear — oqishni to‘xtatish. z-index — ustma-ust tartib."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Elementni butunlay yashirish (joy ham qolmaydi)?",
+        "options": [
+         "display: none",
+         "visibility: hidden",
+         "opacity: 0",
+         "z-index: -1"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: visibility da joy qoladi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "block — yangi qator; inline — qator ichi; none — yashirin.",
+        "fixed — ekranga yopishadi; absolute — otaga nisbatan.",
+        "float — matn aylanib oqadi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sahifa aylantirilganda ham joyida turuvchi menyu?",
+       "data": {
+        "options": [
+         "position: fixed",
+         "position: static",
+         "position: relative",
+         "float: left"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Fixed.",
+        "Javob: position: fixed."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Rasmni chapga surib, matn o‘ngdan oqishi?",
+       "data": {
+        "options": [
+         "float: left",
+         "position: left",
+         "align: left",
+         "display: left"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Float.",
+        "Javob: float: left."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "span qanday element?",
+       "data": {
+        "options": [
+         "qatorli (inline)",
+         "blokli",
+         "yashirin",
+         "jadval"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Inline.",
+        "Javob: qatorli (inline)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "div qanday element?",
+       "data": {
+        "options": [
+         "blokli (block)",
+         "qatorli",
+         "yashirin",
+         "flex (standart)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Block.",
+        "Javob: blokli (block)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "visibility: hidden va display: none farqi?",
+       "data": {
+        "options": [
+         "hidden — joy saqlanadi, none — joy ham yo‘qoladi",
+         "farqi yo‘q",
+         "none — joy saqlanadi",
+         "hidden — element o‘chadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Space.",
+        "Javob: hidden — joy saqlanadi, none — joy ham yo‘qoladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ustma-ust elementlarda qaysi biri ustida turadi?",
+       "data": {
+        "options": [
+         "z-index qiymati kattasi",
+         "z-index kichigi",
+         "birinchi yozilgani",
+         "eng kichik o‘lchamli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Z-index.",
+        "Javob: z-index qiymati kattasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "position: absolute nimaga nisbatan joylashadi?",
+       "data": {
+        "options": [
+         "eng yaqin joylashtirilgan (static bo‘lmagan) ota elementga",
+         "har doim ekranga",
+         "o‘z oldingi joyiga",
+         "body ga hech qachon"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Absolute.",
+        "Javob: eng yaqin joylashtirilgan (static bo‘lmagan) ota elementga."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Float dan keyin keladigan blokni pastga tushirish?",
+       "data": {
+        "options": [
+         "clear: both",
+         "float: none (ota)",
+         "display: block (yetarli)",
+         "position: clear"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Clear.",
+        "Javob: clear: both."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Elementlarni bir qatorga moslashuvchan joylashtirish?",
+       "data": {
+        "options": [
+         "display: flex",
+         "display: inline (faqat)",
+         "position: row",
+         "float: center"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Flexbox.",
+        "Javob: display: flex."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "position: relative; top: 10px nima qiladi?",
+       "data": {
+        "options": [
+         "element o‘z joyidan 10px pastga siljiydi",
+         "10px yuqoriga",
+         "ekranning tepasidan 10px",
+         "o‘zgarmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Relative.",
+        "Javob: element o‘z joyidan 10px pastga siljiydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Inline elementga width berilsa?",
+       "data": {
+        "options": [
+         "ta’sir qilmaydi",
+         "kengligi o‘zgaradi",
+         "element yo‘qoladi",
+         "blokka aylanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Inline.",
+        "Javob: ta’sir qilmaydi."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Sahifa aylantirilganda ham ekranda bir joyda turadigan sarlavha uchun position qiymati?",
+    "data": {
+     "options": [
+      "fixed",
+      "static",
+      "relative",
+      "absolute"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Fixed — ekranga nisbatan.",
+     "Javob: fixed."
+    ]
+   }
+  },
+  {
+   "kod": "10.2.08",
+   "turlar": [
+    {
+     "nom": "Moslashuvchan (adaptiv) dizayn",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Moslashuvchan dizayn — sahifa telefon, planshet va kompyuterda qulay ko‘rinishi. Vositalar: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">; foiz va nisbiy birliklar (%, em, rem, vw, vh); media so‘rovlar: @media (max-width: 600px) { … } — ekran 600px gacha bo‘lsa; flexbox (flex-wrap) va grid; max-width: 100% rasmlar uchun. «Mobile first» — avval telefon uchun yozish."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Ekran kengligi 600px gacha bo‘lgandagi uslublar?",
+        "options": [
+         "@media (max-width: 600px) { … }",
+         "@screen 600 { … }",
+         "@media (min-width: 600px) (kichik ekran)",
+         "@phone { … }"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: max-width — shu qiymatgacha.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "viewport meta — telefon uchun.",
+        "@media (max-width) — kichik ekran; (min-width) — katta.",
+        "Rasmlar: max-width: 100%."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Telefonda sahifa to‘g‘ri masshtablanishi uchun meta teg?",
+       "data": {
+        "options": [
+         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+         "<meta charset=\"mobile\">",
+         "<meta phone=\"yes\">",
+         "<viewport>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Viewport.",
+        "Javob: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Rasm konteynerdan chiqib ketmasligi uchun?",
+       "data": {
+        "options": [
+         "max-width: 100%",
+         "width: 1000px",
+         "float: none",
+         "position: fixed"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Responsive images.",
+        "Javob: max-width: 100%."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "1vw nimaga teng?",
+       "data": {
+        "options": [
+         "ekran kengligining 1%",
+         "1 piksel",
+         "shriftning 1 qismi",
+         "1 sm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Viewport width.",
+        "Javob: ekran kengligining 1%."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "@media (min-width: 1024px) qachon ishlaydi?",
+       "data": {
+        "options": [
+         "ekran kengligi 1024px va undan katta bo‘lganda",
+         "1024px dan kichik bo‘lganda",
+         "doim",
+         "hech qachon"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Min-width.",
+        "Javob: ekran kengligi 1024px va undan katta bo‘lganda."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Flex elementlar sig‘masa keyingi qatorga o‘tishi?",
+       "data": {
+        "options": [
+         "flex-wrap: wrap",
+         "flex: none",
+         "display: block",
+         "wrap: yes"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Wrap.",
+        "Javob: flex-wrap: wrap."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "rem birligi nimaga nisbatan?",
+       "data": {
+        "options": [
+         "ildiz (html) elementi shrift o‘lchamiga",
+         "ota element shriftiga",
+         "ekran kengligiga",
+         "piksel"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Root em.",
+        "Javob: ildiz (html) elementi shrift o‘lchamiga."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Mobile first» yondashuvi?",
+       "data": {
+        "options": [
+         "avval telefon uchun uslub, keyin kattaroq ekranlar",
+         "faqat kompyuter",
+         "telefon uchun alohida sayt",
+         "media so‘rovsiz"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Mobile first.",
+        "Javob: avval telefon uchun uslub, keyin kattaroq ekranlar."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Planshet va kompyuterda 3 ustun, telefonda 1 ustun — qaysi vosita qulay?",
+       "data": {
+        "options": [
+         "CSS grid + media so‘rov",
+         "jadval (table)",
+         "float faqat",
+         "position: absolute"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Grid.",
+        "Javob: CSS grid + media so‘rov."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Adaptiv dizaynning maqsadi?",
+       "data": {
+        "options": [
+         "sahifa har xil ekranlarda qulay ko‘rinishi",
+         "sahifa faqat kompyuterda ishlashi",
+         "rasmlarni o‘chirish",
+         "tezlikni oshirish (faqat)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Goal.",
+        "Javob: sahifa har xil ekranlarda qulay ko‘rinishi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Media so‘rovda ekran yo‘nalishi?",
+       "data": {
+        "options": [
+         "orientation: portrait / landscape",
+         "rotate: 90",
+         "direction: vertical",
+         "screen-turn"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Orientation.",
+        "Javob: orientation: portrait / landscape."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "50vh nimani bildiradi?",
+       "data": {
+        "options": [
+         "ekran balandligining yarmi",
+         "50 piksel",
+         "sahifa kengligining yarmi",
+         "50 qator"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Viewport height.",
+        "Javob: ekran balandligining yarmi."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Ekran kengligi 768px dan kichik bo‘lganda uslub qo‘llash uchun?",
+    "data": {
+     "options": [
+      "@media (max-width: 767px) { … }",
+      "@media (min-width: 768px) { … }",
+      "@screen small { … }",
+      "@media print { … }"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "max-width.",
+     "Javob: @media (max-width: 767px) { … }."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1958 @@
+{
+ "mavzu": "4.2.2",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_4_2_2.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "4.2.2.01",
+   "turlar": [
+    {
+     "nom": "Blok-sxema elementlari",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Blok-sxema bloklari: oval — «Boshlash»/«Tamom»; parallelogramm — kiritish/chiqarish; to‘g‘ri to‘rtburchak — amal (o‘zlashtirish, hisoblash); romb — shart (tarmoqlanish), undan «ha» va «yo‘q» chiqishlari; oltiburchak — parametrli sikl boshi; to‘rtburchak yon chiziqlar bilan — oldindan aniqlangan jarayon (qism dastur). Bloklar strelkalar bilan ulanadi. Tarmoqlanuvchi jarayon — romb."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Tarmoqlanuvchi jarayonni qaysi blok ifodalaydi?",
+        "options": [
+         "romb",
+         "to‘g‘ri to‘rtburchak",
+         "parallelogramm",
+         "oval"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: shart — romb.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Oval — chegara; parallelogramm — kiritish/chiqarish.",
+        "To‘rtburchak — amal; romb — shart; oltiburchak — sikl.",
+        "Shart blokining ikki chiqishi bor."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«S := S + i» amali qaysi blokda yoziladi?",
+       "data": {
+        "options": [
+         "to‘g‘ri to‘rtburchak",
+         "romb",
+         "oval",
+         "parallelogramm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Amal — to‘rtburchak.",
+        "Javob: to‘g‘ri to‘rtburchak."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«a, b ni kiriting» qaysi blokda?",
+       "data": {
+        "options": [
+         "parallelogramm",
+         "romb",
+         "oval",
+         "oltiburchak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kiritish — parallelogramm.",
+        "Javob: parallelogramm."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Tamom» qaysi blokda?",
+       "data": {
+        "options": [
+         "oval",
+         "romb",
+         "parallelogramm",
+         "to‘g‘ri to‘rtburchak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Boshlash/tugash — oval.",
+        "Javob: oval."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«i = 1 dan 10 gacha» sikl boshi qaysi blokda?",
+       "data": {
+        "options": [
+         "oltiburchak",
+         "romb",
+         "oval",
+         "parallelogramm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Parametrli sikl — oltiburchak.",
+        "Javob: oltiburchak."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Romb blokidan nechta chiqish bor?",
+       "data": {
+        "options": [
+         "ikkita (ha / yo‘q)",
+         "bitta",
+         "uchta",
+         "to‘rtta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shart — ikki tarmoq.",
+        "Javob: ikkita (ha / yo‘q)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«x > 0?» savoli qaysi blokda?",
+       "data": {
+        "options": [
+         "romb",
+         "to‘g‘ri to‘rtburchak",
+         "parallelogramm",
+         "oval"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shart — romb.",
+        "Javob: romb."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Natijani chop etish qaysi blokda?",
+       "data": {
+        "options": [
+         "parallelogramm",
+         "romb",
+         "oval",
+         "oltiburchak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Chiqarish — parallelogramm.",
+        "Javob: parallelogramm."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Qism dasturga murojaat qanday blok bilan?",
+       "data": {
+        "options": [
+         "yon chiziqli to‘g‘ri to‘rtburchak",
+         "romb",
+         "oval",
+         "parallelogramm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Oldindan aniqlangan jarayon.",
+        "Javob: yon chiziqli to‘g‘ri to‘rtburchak."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blok-sxemada bajarilish yo‘nalishi nima bilan ko‘rsatiladi?",
+       "data": {
+        "options": [
+         "strelkalar bilan",
+         "ranglar bilan",
+         "raqamlar bilan",
+         "ko‘rsatilmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Strelka — oqim.",
+        "Javob: strelkalar bilan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Har bir blok-sxemada nechta «Boshlash» bloki bo‘ladi?",
+       "data": {
+        "options": [
+         "bitta",
+         "ikkita",
+         "istalgancha",
+         "umuman bo‘lmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bitta kirish nuqtasi.",
+        "Javob: bitta."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Chiziqli algoritm blok-sxemasida qaysi blok bo‘lmaydi?",
+       "data": {
+        "options": [
+         "romb (shart)",
+         "oval",
+         "to‘g‘ri to‘rtburchak",
+         "parallelogramm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Chiziqli — shartsiz.",
+        "Javob: romb (shart)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2024-aprel",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Algoritm blok-sxemasining qaysi bloki tarmoqlanuvchi jarayonni ifodalaydi?",
+    "data": {
+     "options": [
+      "romb",
+      "to‘g‘ri to‘rtburchak",
+      "parallelogramm",
+      "kvadrat"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Shart (tarmoqlanish) — romb; to‘rtburchak — amal.",
+     "Javob: romb."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.2.02",
+   "turlar": [
+    {
+     "nom": "Chiziqli blok-sxemalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Qiymatlar jadvali",
+        "body": "Chiziqli blok-sxemada amallar yuqoridan pastga bir martadan bajariladi. Har o‘zlashtirishdan («:=») keyin o‘zgaruvchining yangi qiymatini jadvalga yozing — eski qiymat o‘chadi. Tuzoq: a := a + b; b := a − b; a := a − b — qiymatlar almashadi. Testda tez yo‘l: oraliq qiymatlarni kichik jadvalda yozing, xayolda saqlamang."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "Misol: a := 5; b := a · 2; a := b − a",
+        "head": [
+         "Qadam",
+         "a",
+         "b"
+        ],
+        "rows": [
+         [
+          "1",
+          "5",
+          "—"
+         ],
+         [
+          "2",
+          "5",
+          "10"
+         ],
+         [
+          "3",
+          "5",
+          "10"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "x := 3; x := x · x; x := x + 1. Natija?",
+        "options": [
+         "10",
+         "7",
+         "9",
+         "16"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 3 → 9 → 10.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Jadval",
+       "qadamlar": [
+        "Har o‘zgaruvchi uchun ustun oching.",
+        "Har qadamda yangi qiymatni yozing.",
+        "Oxirgi qiymatni chiqaring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) a := 7 2) b := a · 3 3) a := b − a 4) a ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "14"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 14."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a := 5, b := 8 2) a := a + b 3) b := a − b 4) a := a − b 5) a ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) x := 12 2) y := x div 5 3) z := x mod 5 4) x := y · 10 + z 5) x ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "22"
+       },
+       "qadamlar": [
+        "div — butun bo‘linma, mod — qoldiq: y = 2, z = 2.",
+        "x = 2 · 10 + 2 = 22."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) n := 345 2) s := n mod 10 + (n div 10) mod 10 + n div 100 3) s ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a := 2 2) a := a · a 3) a := a · a 4) a := a · a 5) a ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "256"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 256."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) x := 10 2) y := x / 4 3) y ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2,5"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 2,5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a := 9, b := 4 2) c := a mod b 3) a := b 4) b := c 5) a + b ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) r := 5 2) S := 3 · r · r 3) S ni chiqar (π ≈ 3). Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "75"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 75."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a, b kiritilsin 2) c := a 3) a := b 4) b := c 5) a, b chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "a va b qiymatlarini almashtiradi",
+         "a ni ikkiga ko‘paytiradi",
+         "a va b yig‘indisini topadi",
+         "hech narsani o‘zgartirmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Uchinchi o‘zgaruvchi orqali almashtirish.",
+        "Javob: a va b qiymatlarini almashtiradi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Blok-sxema qadamlari: 1) t := 3725 2) soat := t div 3600 3) daq := (t mod 3600) div 60 4) daq ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) a, b kiritilsin 2) S := a · b 3) P := 2 · (a + b) 4) S, P chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "to‘g‘ri to‘rtburchak yuzi va perimetrini hisoblaydi",
+         "kvadrat yuzini hisoblaydi",
+         "a va b ni almashtiradi",
+         "a dan b gacha sonlar yig‘indisini topadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "S = ab, P = 2(a + b).",
+        "Javob: to‘g‘ri to‘rtburchak yuzi va perimetrini hisoblaydi."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Blok-sxema qadamlari: 1) P := 1, i := 2 2) i ≤ 10 ekan: P := P · i; i := i + 2 3) P chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+    "data": {
+     "options": [
+      "2 dan 10 gacha juft sonlar ko‘paytmasini chop etadi",
+      "2 dan 10 gacha juft sonlar yig‘indisini chop etadi",
+      "1 dan 9 gacha sonlar ko‘paytmasini chop etadi",
+      "2 dan 10 gacha barcha sonlar ko‘paytmasini chop etadi"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "P — ko‘paytma, i 2 dan 2 qadam bilan 10 gacha.",
+     "Javob: 2 dan 10 gacha juft sonlar ko‘paytmasini chop etadi."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.2.03",
+   "turlar": [
+    {
+     "nom": "Tarmoqlanuvchi blok-sxemalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Shartga qarab yo‘l",
+        "body": "Romb blokida shart tekshiriladi: rost bo‘lsa «ha» tarmog‘i, aks holda «yo‘q» tarmog‘i bajariladi. Vazifani aniqlash uchun har tarmoqni so‘z bilan ayting: «agar x < 0 bo‘lsa 2 qo‘shadi, aks holda 2 ayiradi». Natijani topishda berilgan qiymatni shartga qo‘yib, faqat bitta tarmoqni bajaring. Testda tez yo‘l: shartning chegara qiymatini (x = 0) alohida tekshiring."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "x := 4; agar x > 5 bo‘lsa x := x − 5, aks holda x := x + 5. Natija?",
+        "options": [
+         "9",
+         "−1",
+         "4",
+         "5"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 4 > 5 yolg‘on — yo‘q tarmog‘i: 9.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Tarmoq tanlash",
+       "qadamlar": [
+        "Shartni berilgan qiymat bilan tekshiring.",
+        "Faqat mos tarmoq amallarini bajaring.",
+        "Chiqarilgan qiymatni yozing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) x kiritilsin 2) agar x < 0 bo‘lsa x := x + 2, aks holda x := x − 2 3) x chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "kiritilgan son manfiy bo‘lsa 2 ga oshiradi, aks holda 2 ga kamaytiradi",
+         "son musbat bo‘lsa 2 ga oshiradi, aks holda 2 ga kamaytiradi",
+         "sonni avval 2 ga oshirib, so‘ng 2 ga kamaytiradi",
+         "sonni avval 2 ga kamaytirib, so‘ng 2 ga oshiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "x < 0 — manfiy, «ha» tarmog‘i: +2.",
+        "Javob: kiritilgan son manfiy bo‘lsa 2 ga oshiradi, aks holda 2 ga kamaytiradi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) x := 5 2) agar x mod 2 = 0 bo‘lsa y := x div 2, aks holda y := 3 · x + 1 3) y ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "16"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 16."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) a := 7, b := 12 2) agar a > b bo‘lsa m := a, aks holda m := b 3) m ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 12."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a, b kiritilsin 2) agar a > b bo‘lsa m := a, aks holda m := b 3) m chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "ikki sondan kattasini topadi",
+         "ikki sondan kichigini topadi",
+         "sonlarni almashtiradi",
+         "sonlar yig‘indisini topadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Katta son m ga yoziladi.",
+        "Javob: ikki sondan kattasini topadi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) x := −3 2) agar x < 0 bo‘lsa x := −x 3) x ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "−3 < 0 — rost: x = 3.",
+        "Natija: 3 (modul)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) x kiritilsin 2) agar x < 0 bo‘lsa x := −x 3) x chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "sonning modulini (absolyut qiymatini) topadi",
+         "sonni manfiyga aylantiradi",
+         "sonni kvadratga ko‘taradi",
+         "sonni 2 ga bo‘ladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Manfiy bo‘lsa ishorasi almashadi.",
+        "Javob: sonning modulini (absolyut qiymatini) topadi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Blok-sxema qadamlari: 1) a := 3, b := −11, c := −4 2) D := b · b − 4 · a · c 3) agar D < 0 bo‘lsa «ildiz yo‘q» chiqar, aks holda x1 := (−b + √D) / (2a) ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "D = 121 + 48 = 169, √D = 13.",
+        "x1 = (11 + 13) / 6 = 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Blok-sxema qadamlari: 1) a := 1, b := −2023, c := 2022 2) D := b · b − 4 · a · c 3) x2 := (−b − √D) / (2a) 4) x2 ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "D = 2023² − 4 · 2022 = 2021², √D = 2021.",
+        "x2 = (2023 − 2021) / 2 = 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) n := 47 2) agar n mod 3 = 0 bo‘lsa k := 1, aks holda agar n mod 3 = 1 bo‘lsa k := 2, aks holda k := 3 3) k ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "47 mod 3 = 2.",
+        "Ikkala shart ham yolg‘on — k = 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) x := 5 2) agar x > 3 bo‘lsa x := x + 1 3) agar x > 5 bo‘lsa x := x · 2 4) x ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "5 > 3: x = 6.",
+        "6 > 5: x = 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) ball := 78 2) agar ball ≥ 86 bo‘lsa baho := 5, aks holda agar ball ≥ 71 bo‘lsa baho := 4, aks holda baho := 3 3) baho ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 4."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "Blok-sxema qadamlari: 1) x := −7 2) agar x < 0 bo‘lsa x := x + 2, aks holda x := x − 2 3) x ni chiqar. Natijani toping.",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "-5"
+    },
+    "qadamlar": [
+     "−7 < 0 — «ha» tarmog‘i.",
+     "x = −7 + 2 = −5."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.2.04",
+   "turlar": [
+    {
+     "nom": "Takrorlanuvchi blok-sxemalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Sikl jadvali",
+        "body": "Takrorlanuvchi blok-sxemada romb sharti rost ekan sikl tanasi qayta bajariladi. Kuzatish uchun jadval tuzing: har aylanishda sanagich (i) va yig‘uvchi (S yoki P) qiymatini yozing; shart yolg‘on bo‘lganda chiqing. Yig‘indi S := 0 dan, ko‘paytma P := 1 dan boshlanadi. Aylanishlar soni: i := a; i ≤ b; i := i + k → (b − a) div k + 1. Testda tez yo‘l: sanagich qadamini va oxirgi qiymatini aniqlang — qaysi sonlar qatnashishini darhol ko‘rasiz."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "S := 0; i := 1; i ≤ 4 ekan: S := S + i; i := i + 1",
+        "head": [
+         "Aylanish",
+         "i",
+         "S"
+        ],
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "2",
+          "2",
+          "3"
+         ],
+         [
+          "3",
+          "3",
+          "6"
+         ],
+         [
+          "4",
+          "4",
+          "10"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "S := 0; i := 2 dan 6 gacha, qadam 2: S := S + i. S = ?",
+        "options": [
+         "12",
+         "20",
+         "6",
+         "8"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 2 + 4 + 6 = 12.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Jadval",
+       "qadamlar": [
+        "Boshlang‘ich qiymatlarni yozing.",
+        "Har aylanishda shart, tana, sanagich o‘zgarishini yozing.",
+        "Shart yolg‘on bo‘lganda chiqing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) S := 0, i := 1 2) i ≤ 5 ekan: S := S + i · i; i := i + 1 3) S ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "55"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 55."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) P := 1, i := 2 2) i ≤ 10 ekan: P := P · i; i := i + 2 3) P ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3840"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 3840."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) S := 0, i := 2 2) i ≤ 10 ekan: S := S + i; i := i + 2 3) S chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "2 dan 10 gacha juft sonlar yig‘indisini chop etadi",
+         "2 dan 10 gacha juft sonlar ko‘paytmasini chop etadi",
+         "1 dan 9 gacha sonlar ko‘paytmasini chop etadi",
+         "2 dan 10 gacha barcha sonlar yig‘indisini chop etadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "S yig‘indi, i 2 dan 2 qadam bilan.",
+        "Javob: 2 dan 10 gacha juft sonlar yig‘indisini chop etadi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) k := 0, n := 100 2) n > 1 ekan: n := n div 2; k := k + 1 3) k ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "100 → 50 → 25 → 12 → 6 → 3 → 1.",
+        "6 ta bo‘lish: k = 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) n := 7, f := 1 2) i := 1 dan n gacha: f := f · i 3) f ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5040"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 5040."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) n kiritilsin 2) f := 1, i := 1 3) i ≤ n ekan: f := f · i; i := i + 1 4) f chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "n ning faktorialini hisoblaydi",
+         "1 dan n gacha yig‘indini hisoblaydi",
+         "1 · 2 · … · (n + 1) ni hisoblaydi",
+         "1 · 2 · … · (n − 1) ni hisoblaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "f — ko‘paytma, i 1 dan n gacha.",
+        "Javob: n ning faktorialini hisoblaydi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) s := 0, n := 2026 2) n > 0 ekan: s := s + n mod 10; n := n div 10 3) s ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Blok-sxema qadamlari: 1) a := 1, b := 1 2) i := 1 dan 6 gacha: c := a + b; a := b; b := c 3) b ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "21"
+       },
+       "qadamlar": [
+        "Fibonachchi: 1, 1, 2, 3, 5, 8, 13, 21.",
+        "6 aylanishdan keyin b = 21."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "i := 3 dan 30 gacha, qadam 3 bo‘lgan sikl necha marta bajariladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "(30 − 3) div 3 + 1 = 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) S := 0, i := 10 2) i > 0 ekan: S := S + i; i := i − 3 3) S ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "22"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 22."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) x := 1 2) x < 100 ekan: x := x · 3 3) x ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "243"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 243."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Blok-sxema qadamlari: 1) S := 0, i := 1 2) i ≤ 9 ekan: S := S + i; i := i + 2 3) S ni chiqar. Natijani toping.",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "25"
+    },
+    "qadamlar": [
+     "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+     "Natija: 25."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.2.05",
+   "turlar": [
+    {
+     "nom": "Blok-sxemani kuzatish (ijro etish)",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Qo‘lda ijro",
+        "body": "Murakkab blok-sxemani kuzatishda sikl va shartlar aralash keladi. Usul: o‘zgaruvchilar jadvali + har qadamda qaysi blokda turganingizni belgilang. Ko‘p uchraydiganlar: Yevklid algoritmi (katta sondan kichigini ayirib, tenglashguncha — EKUB), raqamlar yig‘indisi (mod 10, div 10), faktorial, kvadrat tenglama (diskriminant). Testda tez yo‘l: algoritm tanish bo‘lsa (masalan, EKUB), natijani formuladan toping va kuzatish bilan tasdiqlang."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Yevklid algoritmi nimani topadi?",
+        "options": [
+         "ikki sonning eng katta umumiy bo‘luvchisini",
+         "eng kichik umumiy karralini",
+         "kvadrat ildizni",
+         "sonlar yig‘indisini"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: EKUB.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Tanish algoritm",
+       "qadamlar": [
+        "Blok-sxema tanish algoritmmi (EKUB, faktorial, raqamlar yig‘indisi)?",
+        "Natijani formuladan toping.",
+        "1–2 aylanishni kuzatib tasdiqlang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a := 36, b := 84 2) a ≠ b ekan: agar a > b bo‘lsa a := a − b, aks holda b := b − a 3) a ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "Ayirishli Yevklid — EKUB.",
+        "EKUB(36, 84) = 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) a := 36, b := 144 2) a ≠ b ekan: agar a > b bo‘lsa a := a − b, aks holda b := b − a 3) a ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "36"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 36."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a := 48, b := 18 2) b ≠ 0 ekan: r := a mod b; a := b; b := r 3) a ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) n := 6, s := 0 2) i := 1 dan n gacha: agar n mod i = 0 bo‘lsa s := s + i 3) s ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) n := 5913, k := 0 2) n > 0 ekan: k := k + 1; n := n div 10 3) k ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) n := 12345, r := 0 2) n > 0 ekan: r := r · 10 + n mod 10; n := n div 10 3) r ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "54321"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 54321."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) x := 5 2) agar x > 3 bo‘lsa x := x + 1, aks holda x := x + 2 3) x := x · 1 4) x ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) m := 0 2) x ning qiymatlari 3, 9, 2, 7, 5 ketma-ket olinadi: agar x > m bo‘lsa m := x 3) m ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 9."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) k := 0 2) i := 1 dan 20 gacha: agar i mod 3 = 0 yoki i mod 5 = 0 bo‘lsa k := k + 1 3) k ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 9."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) a, b kiritilsin 2) b ≠ 0 ekan: r := a mod b; a := b; b := r 3) a chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "data": {
+        "options": [
+         "ikki sonning EKUB ini topadi",
+         "ikki sonning EKUK ini topadi",
+         "a ni b ga bo‘lgandagi qoldiqni",
+         "a va b yig‘indisini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qoldiqli Yevklid algoritmi.",
+        "Javob: ikki sonning EKUB ini topadi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) n := 10, s := 0 2) n > 0 ekan: s := s + n; n := n − 2 3) s ni chiqar. Natijani toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Qadamlarni ketma-ket bajarib, o‘zgaruvchilar jadvalini yuritamiz.",
+        "Natija: 30."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Blok-sxema qadamlari: 1) A := 36, B := 90 2) A ≠ B ekan: agar A > B bo‘lsa A := A − B, aks holda B := B − A 3) A ni chiqar. Natijani toping.",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "18"
+    },
+    "qadamlar": [
+     "Ayirishli Yevklid — EKUB.",
+     "EKUB(36, 90) = 18."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.2.06",
+   "turlar": [
+    {
+     "nom": "Yetishmayotgan shart yoki amalni topish",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Variantni qo‘yib ijro eting",
+        "body": "«?» o‘rniga qaysi shart yoki amal qo‘yilsa vazifa bajariladi — har variantni o‘rniga qo‘yib, kichik misolda ijro eting. Sikl sharti chegarani belgilaydi: «b ham kiradi» — i ≤ b; «kirmaydi» — i < b. Yig‘indi uchun S := S + …, ko‘paytma uchun P := P · … . Testda tez yo‘l: a = 1, b = 2 kabi juda kichik qiymat bilan tekshiring — noto‘g‘ri variant darhol ko‘rinadi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "i := 1 dan b gacha (b ham kiradi) takrorlash uchun «i ? b» o‘rniga?",
+        "options": [
+         "i ≤ b",
+         "i < b",
+         "i > b",
+         "i = b"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: b kiradi — ≤.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Kichik misol",
+       "qadamlar": [
+        "Kichik qiymatlar tanlang (a = 1, b = 2).",
+        "Har variantni qo‘yib ijro eting.",
+        "Kutilgan natija chiqqan variant — javob."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "S := 0; i := a; [?] ekan: S := S + i · i; i := i + 1. a dan b gacha (b kiradi) kvadratlar yig‘indisi uchun «?» o‘rniga qaysi shart?",
+       "data": {
+        "options": [
+         "i ≤ b",
+         "i < b",
+         "i · i < b",
+         "a > b"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "a = 1, b = 2: i ≤ b da 1 + 4 = 5 ✓; i < b da faqat 1.",
+        "Javob: i ≤ b."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "P := 1; i := 1; i ≤ n ekan: [?]; i := i + 1. n! uchun «?» o‘rniga?",
+       "data": {
+        "options": [
+         "P := P · i",
+         "P := P + i",
+         "P := i",
+         "P := P · n"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Faktorial — ko‘paytma.",
+        "Javob: P := P · i."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "S := 0; n > 0 ekan: S := S + n mod 10; [?]. Raqamlar yig‘indisi uchun «?» o‘rniga?",
+       "data": {
+        "options": [
+         "n := n div 10",
+         "n := n mod 10",
+         "n := n − 1",
+         "n := n · 10"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Oxirgi raqamni tashlash.",
+        "Javob: n := n div 10."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "k := 0; i := 1 dan 100 gacha: agar [?] bo‘lsa k := k + 1. 7 ga karrali sonlar soni uchun?",
+       "data": {
+        "options": [
+         "i mod 7 = 0",
+         "i div 7 = 0",
+         "i mod 7 = 1",
+         "i = 7"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Karrali — qoldiq 0.",
+        "Javob: i mod 7 = 0."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "m := a; agar [?] bo‘lsa m := b. Ikki sondan kattasini topish uchun?",
+       "data": {
+        "options": [
+         "b > m",
+         "b < m",
+         "b = m",
+         "a > b"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "b kattaroq bo‘lsa m ni almashtiramiz.",
+        "Javob: b > m."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "S := 0; i := 2; i ≤ 20 ekan: S := S + i; [?]. Faqat juft sonlar yig‘indisi uchun?",
+       "data": {
+        "options": [
+         "i := i + 2",
+         "i := i + 1",
+         "i := i · 2",
+         "i := i − 2"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Juftdan juftga — 2 qadam.",
+        "Javob: i := i + 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "b ≠ 0 ekan: r := a mod b; a := b; [?]. EKUB uchun?",
+       "data": {
+        "options": [
+         "b := r",
+         "a := r",
+         "r := b",
+         "b := a"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qoldiq keyingi bo‘luvchi.",
+        "Javob: b := r."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "S := 0; i := 3 dan 6 gacha: S := S + i · i. S = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "86"
+       },
+       "qadamlar": [
+        "9 + 16 + 25 + 36 = 86."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "x := 1; [?] ekan: x := x · 2. 1000 dan oshmagan eng katta 2 ning darajasini topish uchun shart?",
+       "data": {
+        "options": [
+         "x · 2 ≤ 1000",
+         "x ≤ 1000",
+         "x < 2",
+         "x · 2 > 1000"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Keyingi qadam chegaradan oshmasa davom.",
+        "Javob: x · 2 ≤ 1000."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Yevklid algoritmi qanday masalani yechadi?",
+       "data": {
+        "options": [
+         "ikki natural sonning eng katta umumiy bo‘luvchisini topish",
+         "eng kichik umumiy karralini topish",
+         "kvadrat tenglama ildizlarini topish",
+         "n ta sondan eng kattasini topish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "EKUB.",
+        "Javob: ikki natural sonning eng katta umumiy bo‘luvchisini topish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "S := 0; i := 1; i ≤ 10 ekan: [?]; i := i + 1. 1 dan 10 gacha sonlar yig‘indisi uchun?",
+       "data": {
+        "options": [
+         "S := S + i",
+         "S := S · i",
+         "S := i",
+         "S := S + 1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Yig‘uvchi.",
+        "Javob: S := S + i."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Blok-sxema: S := 0; i := a; [?] shart rost ekan: S := S + i · i; i := i + 1; S chiqariladi. «?» o‘rniga qanday shart qo‘yilsa, a dan b gacha (b ham kiradi) butun sonlar kvadratlari yig‘indisi hisoblanadi?",
+    "data": {
+     "options": [
+      "i ≤ b",
+      "a > b",
+      "i · i < b",
+      "i · i ≥ b"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Sanagich i b gacha (b ham) yurishi kerak.",
+     "Javob: i ≤ b."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.2.07",
+   "turlar": [
+    {
+     "nom": "Blok-sxema va dastur",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Blok ↔ operator",
+        "body": "Blok-sxema dasturga to‘g‘ridan o‘giriladi: parallelogramm — input()/print(); to‘g‘ri to‘rtburchak — o‘zlashtirish (x = …); romb — if/else yoki while sharti; oltiburchak — for. Romb pastga qaytuvchi strelka bilan — sikl (while), qaytmasa — tarmoqlanish (if). Testda tez yo‘l: qaytuvchi strelka bormi — shunga qarab if va while ni ajrating."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Romb blokidan strelka yuqoriga, oldingi blokka qaytadi. Bu qaysi operator?",
+        "options": [
+         "while",
+         "if",
+         "print",
+         "input"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: qaytish — sikl.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Moslash",
+       "qadamlar": [
+        "Kiritish/chiqarish bloklarini input/print ga moslang.",
+        "Qaytuvchi strelkali romb — while, qaytmaydigan — if.",
+        "Oltiburchak — for."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blok-sxemadagi parallelogramm «x ni kiriting» Python da qanday yoziladi?",
+       "data": {
+        "options": [
+         "x = int(input())",
+         "print(x)",
+         "x = x + 1",
+         "if x:"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kiritish — input.",
+        "Javob: x = int(input())."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Romb «x > 0?», «ha» — print(x), «yo‘q» — print(-x), qaytish yo‘q. Mos Python kodi?",
+       "data": {
+        "options": [
+         "if x > 0: print(x) else: print(-x)",
+         "while x > 0: print(x)",
+         "for x in range(0): print(x)",
+         "print(x > 0)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qaytish yo‘q — if/else.",
+        "Javob: if x > 0: print(x) else: print(-x)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Oltiburchak «i = 1 dan 5 gacha» Python da?",
+       "data": {
+        "options": [
+         "for i in range(1, 6):",
+         "for i in range(1, 5):",
+         "while i < 5:",
+         "if i == 5:"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "range oxiri kirmaydi — 6.",
+        "Javob: for i in range(1, 6):."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "for i in range(2, 11, 2) sikli necha marta bajariladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "2, 4, 6, 8, 10.",
+        "5 marta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "s = 0\nfor i in range(1, 5): s += i\nprint(s) natijasi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "1 + 2 + 3 + 4 = 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "x = 7\nif x % 2 == 0: x //= 2\nelse: x = 3 * x + 1\nprint(x) natijasi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "22"
+       },
+       "qadamlar": [
+        "7 toq — else: 3 · 7 + 1 = 22."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "n = 1\nwhile n < 50: n *= 3\nprint(n) natijasi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "81"
+       },
+       "qadamlar": [
+        "1 → 3 → 9 → 27 → 81.",
+        "81 ≥ 50 — chiqish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«S := 0; i := 1; i ≤ n ekan: S := S + i; i := i + 1» qaysi kodga mos?",
+       "data": {
+        "options": [
+         "s = 0\ni = 1\nwhile i <= n: s += i; i += 1",
+         "s = 0\nif i <= n: s += i",
+         "s = n * i",
+         "for i in range(n): s = i"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qaytuvchi sikl — while.",
+        "Javob: s = 0\ni = 1\nwhile i <= n: s += i; i += 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "p = 1\nfor i in range(1, 6): p *= i\nprint(p) natijasi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "120"
+       },
+       "qadamlar": [
+        "1 · 2 · 3 · 4 · 5 = 120."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "a, b = 15, 6\nwhile b: a, b = b, a % b\nprint(a) natijasi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "EKUB(15, 6) = 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blok-sxemadagi «Tamom» Python dasturida nimaga mos?",
+       "data": {
+        "options": [
+         "dastur oxiri (alohida operator shart emas)",
+         "print()",
+         "input()",
+         "while True:"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Oval — chegaralar.",
+        "Javob: dastur oxiri (alohida operator shart emas)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "easy",
+    "text": "s = 0\nfor i in range(1, 11, 3): s += i\nprint(s) natijasi?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "22"
+    },
+    "qadamlar": [
+     "i: 1, 4, 7, 10.",
+     "s = 22."
+    ]
+   }
+  }
+ ]
+}

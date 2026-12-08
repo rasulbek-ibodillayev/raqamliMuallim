@@ -1,0 +1,1564 @@
+{
+ "mavzu": "9.2.2",
+ "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan boshlanadi; javoblar scripts/oqim_9_2_2.py da hisoblangan.",
+ "darslar": [
+  {
+   "kod": "9.2.2.01",
+   "turlar": [
+    {
+     "nom": "Internetdagi xavflar",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Xavflar: viruslar va zararli dasturlar (malware: troyan, chuvalchang — worm, josus — spyware, to‘lov talab qiluvchi — ransomware, rutkit), fishing (soxta sayt/xat orqali login-parol o‘g‘irlash), farming (pharming — DNS buzilib, foydalanuvchi haqiqiy ko‘rinishdagi soxta saytga yo‘naltiriladi), spam, DDoS hujum (serverni so‘rovlar bilan to‘ldirish). Himoya: antivirus, yangilanishlar, firewall (tarmoqlararo ekran), HTTPS, shubhali havolani ochmaslik, zaxira nusxa."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "DNS buzilib foydalanuvchi soxta saytga yo‘naltirilsa — bu?",
+        "options": [
+         "farming (pharming)",
+         "smishing",
+         "vishing",
+         "spam"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: pharming.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Soxta xat — fishing; soxta DNS — farming; SMS — smishing; qo‘ng‘iroq — vishing.",
+        "Ransomware — fayllarni shifrlab to‘lov so‘raydi.",
+        "Firewall — tarmoq trafigini filtrlaydi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fayllarni shifrlab, ochish uchun to‘lov talab qiluvchi dastur?",
+       "data": {
+        "options": [
+         "ransomware",
+         "spyware",
+         "adware",
+         "firewall"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ransom.",
+        "Javob: ransomware."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Foydali dastur ko‘rinishidagi zararli dastur?",
+       "data": {
+        "options": [
+         "troyan",
+         "antivirus",
+         "chuvalchang (worm) emas",
+         "firewall"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Trojan.",
+        "Javob: troyan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Tarmoq orqali o‘zini o‘zi tarqatuvchi zararli dastur?",
+       "data": {
+        "options": [
+         "chuvalchang (worm)",
+         "troyan",
+         "spyware",
+         "rutkit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Worm.",
+        "Javob: chuvalchang (worm)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Foydalanuvchi ma’lumotlarini yashirincha yig‘uvchi dastur?",
+       "data": {
+        "options": [
+         "spyware (josus dastur)",
+         "ransomware",
+         "adware",
+         "antivirus"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Spyware.",
+        "Javob: spyware (josus dastur)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Serverni ko‘p so‘rovlar bilan ishdan chiqarish hujumi?",
+       "data": {
+        "options": [
+         "DDoS",
+         "fishing",
+         "spam",
+         "farming"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Denial of service.",
+        "Javob: DDoS."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kiruvchi va chiquvchi tarmoq trafigini filtrlovchi himoya vositasi?",
+       "data": {
+        "options": [
+         "firewall (tarmoqlararo ekran)",
+         "arxivator",
+         "brauzer",
+         "drayver"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Firewall.",
+        "Javob: firewall (tarmoqlararo ekran)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Soxta xat orqali parolni o‘g‘irlashga urinish?",
+       "data": {
+        "options": [
+         "fishing (phishing)",
+         "farming",
+         "DDoS",
+         "spam (faqat reklama)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Phishing.",
+        "Javob: fishing (phishing)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Zararli dasturlarga qarshi asosiy vosita?",
+       "data": {
+        "options": [
+         "antivirus",
+         "arxivator",
+         "defragmentator",
+         "brauzer"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Antivirus.",
+        "Javob: antivirus."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Tizimda o‘z izini yashiruvchi zararli dasturlar to‘plami?",
+       "data": {
+        "options": [
+         "rutkit (rootkit)",
+         "troyan",
+         "adware",
+         "firewall"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rootkit.",
+        "Javob: rutkit (rootkit)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Muntazam zaxira nusxa olish nimadan himoya qiladi?",
+       "data": {
+        "options": [
+         "ma’lumot yo‘qolishi (masalan, ransomware) oqibatlaridan",
+         "spamdan",
+         "reklamadan",
+         "sekin Internetdan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Backup.",
+        "Javob: ma’lumot yo‘qolishi (masalan, ransomware) oqibatlaridan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Majburiy reklama ko‘rsatuvchi dastur?",
+       "data": {
+        "options": [
+         "adware",
+         "spyware",
+         "ransomware",
+         "rootkit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Adware.",
+        "Javob: adware."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-aprel",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Xakerlar lokal tarmoq DNS serverini buzib, foydalanuvchini haqiqiy veb-sayt ko‘rinishidagi soxta saytga yo‘naltirdi. Bu firibgarlik usuli qanday nomlanadi?",
+    "data": {
+     "options": [
+      "farming (pharming)",
+      "smishing (SMIShing)",
+      "rutkit (rootkit)",
+      "vishing"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "DNS orqali yo‘naltirish — pharming.",
+     "Javob: farming (pharming)."
+    ]
+   }
+  },
+  {
+   "kod": "9.2.2.02",
+   "turlar": [
+    {
+     "nom": "Ijtimoiy muhandislik",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Ijtimoiy muhandislik — texnik buzish o‘rniga odamni aldash. Turlari: fishing (phishing — soxta elektron xat/sayt), smishing (SMS orqali), vishing (ovozli qo‘ng‘iroq: «bank xodimi», «tasdiqlash kodini ayting»), farming (soxta DNS yo‘naltirish), pretexting (soxta bahona), baiting («qiziq» flesh-disk). Qoidalar: SMS-kod, parol, karta ma’lumotini hech kimga aytmaslik; havolani tekshirish; bank o‘zi kod so‘ramaydi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Qo‘ng‘iroq qilib tasdiqlash kodini so‘rash — qaysi tahdid?",
+        "options": [
+         "vishing",
+         "smishing",
+         "pharming",
+         "virus"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: voice phishing.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "E-mail — fishing; SMS — smishing; qo‘ng‘iroq — vishing.",
+        "Hech kimga SMS-kod aytmang.",
+        "Havola manzilini tekshiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«Siz pul yutdingiz» degan SMS, so‘ng qo‘ng‘iroq qilib kodni so‘rashdi. Qanday tahdid?",
+       "data": {
+        "options": [
+         "vishing",
+         "pharming",
+         "smishing (faqat SMS)",
+         "virus"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kod — qo‘ng‘iroqda so‘ralgan.",
+        "Javob: vishing."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Soxta havolali SMS orqali firibgarlik?",
+       "data": {
+        "options": [
+         "smishing",
+         "vishing",
+         "farming",
+         "DDoS"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "SMS phishing.",
+        "Javob: smishing."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Bankdan» kelgan, parolni kiritishni so‘ragan elektron xat?",
+       "data": {
+        "options": [
+         "fishing (phishing)",
+         "malware",
+         "spam (reklama)",
+         "pharming"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Phishing.",
+        "Javob: fishing (phishing)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Bank xodimi qo‘ng‘iroq qilib karta SMS-kodini so‘rasa nima qilish kerak?",
+       "data": {
+        "options": [
+         "kodni aytmaslik va bankka o‘zi qo‘ng‘iroq qilish",
+         "kodni aytish",
+         "kartani berish",
+         "parolni SMS qilish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bank kod so‘ramaydi.",
+        "Javob: kodni aytmaslik va bankka o‘zi qo‘ng‘iroq qilish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ko‘chada topilgan «qiziq» flesh-diskni kompyuterga ulash xavfi qaysi usulga tegishli?",
+       "data": {
+        "options": [
+         "baiting (qarmoq)",
+         "vishing",
+         "pharming",
+         "DDoS"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Baiting.",
+        "Javob: baiting (qarmoq)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Soxta bahona bilan ma’lumot olish?",
+       "data": {
+        "options": [
+         "pretexting",
+         "firewall",
+         "backup",
+         "spam"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Pretexting.",
+        "Javob: pretexting."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Fishing saytni qanday aniqlash mumkin?",
+       "data": {
+        "options": [
+         "manzildagi imlo xatolari va shubhali domen orqali",
+         "rangi orqali",
+         "shrift orqali",
+         "aniqlab bo‘lmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "URL check.",
+        "Javob: manzildagi imlo xatolari va shubhali domen orqali."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ijtimoiy muhandislik nimaga asoslanadi?",
+       "data": {
+        "options": [
+         "insonni aldash va ishonchidan foydalanishga",
+         "dastur xatolariga",
+         "kuchli kompyuterga",
+         "antivirusga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Human factor.",
+        "Javob: insonni aldash va ishonchidan foydalanishga."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Do‘stingiz nomidan «pul yuborib tur» degan xabar kelsa?",
+       "data": {
+        "options": [
+         "boshqa yo‘l bilan (qo‘ng‘iroq) tekshirish",
+         "darhol pul yuborish",
+         "parolni yuborish",
+         "javob bermasdan pul jo‘natish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Verify.",
+        "Javob: boshqa yo‘l bilan (qo‘ng‘iroq) tekshirish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Elektron pochtaga «rasm» ilovali shubhali xat keldi. Bu qaysi tahdid turi?",
+       "data": {
+        "options": [
+         "fishing (phishing)",
+         "malware (faqat)",
+         "spam (reklama)",
+         "pharming"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Phishing.",
+        "Javob: fishing (phishing)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Vishing so‘zining ma’nosi?",
+       "data": {
+        "options": [
+         "ovozli (telefon) fishing",
+         "video fishing",
+         "virus",
+         "veb-sayt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Voice.",
+        "Javob: ovozli (telefon) fishing."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Telefonga «siz pul yutib oldingiz» degan SMS keldi. So‘ngra qo‘ng‘iroq qilib, pulni olish uchun tasdiqlash kodini so‘rashdi. Bu qanday tahdid?",
+    "data": {
+     "options": [
+      "vishing",
+      "pharming",
+      "smishing",
+      "virus"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Kod ovozli qo‘ng‘iroqda so‘ralgan — vishing.",
+     "Javob: vishing."
+    ]
+   }
+  },
+  {
+   "kod": "9.2.2.03",
+   "turlar": [
+    {
+     "nom": "Xavfsiz parol va ikki bosqichli autentifikatsiya",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Kuchli parol: kamida 12 belgi; katta va kichik harflar, raqamlar, maxsus belgilar; lug‘atdagi so‘z, ism, tug‘ilgan sana emas; har sayt uchun boshqa parol; parol menejeri. Ikki bosqichli autentifikatsiya (2FA): parol + ikkinchi omil (SMS-kod, ilova kodi, kalit). Parol variantlari soni: N^L (N — belgilar soni, L — uzunlik) — uzunlik oshsa keskin ortadi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Qaysi parol eng kuchli?",
+        "options": [
+         "T7#mq!2Lr9@w",
+         "123456",
+         "qwerty",
+         "ali2005"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: uzun va turli belgili.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Uzunlik ≥ 12, turli belgilar.",
+        "Ism, sana, lug‘at so‘zi — kuchsiz.",
+        "2FA — parol + ikkinchi omil."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Parol 4 ta raqamdan (0–9). Nechta turli parol bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10000"
+       },
+       "qadamlar": [
+        "10⁴ = 10 000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Parol 3 ta kichik lotin harfidan (26 ta). Nechta variant?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17576"
+       },
+       "qadamlar": [
+        "26³ = 17 576."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ikki bosqichli autentifikatsiya nima?",
+       "data": {
+        "options": [
+         "parol va qo‘shimcha tasdiq (SMS yoki ilova kodi)",
+         "ikki marta parol kiritish",
+         "ikki xil brauzer",
+         "ikki antivirus"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "2FA.",
+        "Javob: parol va qo‘shimcha tasdiq (SMS yoki ilova kodi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi parol kuchsiz?",
+       "data": {
+        "options": [
+         "Toshkent2008",
+         "v#9Lq!2pT7&z",
+         "Kz8$wq1!Pm4r",
+         "9!aRt#2mQx7L"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "So‘z + yil — taxmin qilinadi.",
+        "Javob: Toshkent2008."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Har sayt uchun bir xil parol ishlatish xavfi?",
+       "data": {
+        "options": [
+         "bitta sayt buzilsa, hamma akkauntlar xavf ostida qoladi",
+         "xavf yo‘q",
+         "kompyuter sekinlashadi",
+         "parol eskiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Reuse.",
+        "Javob: bitta sayt buzilsa, hamma akkauntlar xavf ostida qoladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Parollarni xavfsiz saqlash vositasi?",
+       "data": {
+        "options": [
+         "parol menejeri",
+         "qog‘ozga yozib monitorga yopishtirish",
+         "SMS da saqlash",
+         "do‘stga aytish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Password manager.",
+        "Javob: parol menejeri."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Parol uzunligi 8 dan 10 ga oshirildi, belgilar 10 xil. Variantlar necha marta ko‘paydi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100"
+       },
+       "qadamlar": [
+        "10¹⁰ / 10⁸ = 100."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kuchli parolning tavsiya etilgan eng kam uzunligi?",
+       "data": {
+        "options": [
+         "12 belgi",
+         "4 belgi",
+         "6 belgi",
+         "1 belgi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Length.",
+        "Javob: 12 belgi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "2FA da ikkinchi omil sifatida nima ishlatiladi?",
+       "data": {
+        "options": [
+         "telefonga kelgan kod yoki autentifikator ilovasi",
+         "ikkinchi parol yozuvi",
+         "foydalanuvchi ismi",
+         "e-mail manzili"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Second factor.",
+        "Javob: telefonga kelgan kod yoki autentifikator ilovasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Parolni qachon almashtirish kerak?",
+       "data": {
+        "options": [
+         "buzilganlik shubhasi bo‘lganda va muntazam",
+         "hech qachon",
+         "faqat yangi kompyuter olganda",
+         "har kuni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rotation.",
+        "Javob: buzilganlik shubhasi bo‘lganda va muntazam."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Parol 2 ta harf (26 ta) va 2 ta raqamdan iborat (harflar oldin). Nechta variant?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "67600"
+       },
+       "qadamlar": [
+        "26² · 10² = 67 600."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Qaysi parol eng xavfsiz?",
+    "data": {
+     "options": [
+      "R7#kq!2Lm9@x",
+      "12345678",
+      "ali2008",
+      "parol123"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Uzun, turli belgili.",
+     "Javob: R7#kq!2Lm9@x."
+    ]
+   }
+  },
+  {
+   "kod": "9.2.2.04",
+   "turlar": [
+    {
+     "nom": "Mualliflik huquqi",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Mualliflik huquqi — asar (matn, musiqa, rasm, dastur, video) muallifining huquqi; asar yaratilgan paytdan himoyalanadi (©). Qonuniy foydalanish: muallif ruxsati yoki litsenziya bilan, iqtibos — manba ko‘rsatilib, ta’lim maqsadida cheklangan hajmda. Creative Commons (CC) — muallif erkin foydalanish shartlarini belgilaydi (BY — muallifni ko‘rsatish, NC — notijorat). Plagiat — boshqaning asarini o‘ziniki deb ko‘rsatish. Qaroqchilik — litsenziyasiz nusxa."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Raqamli materialdan qonuniy foydalanish holati?",
+        "options": [
+         "manbani ko‘rsatib, iqtibos sifatida ishlatish",
+         "muallif ruxsatisiz tarqatish",
+         "pullik kursni bepul joylash",
+         "logotipni o‘zgartirib o‘ziniki qilish"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: iqtibos + manba.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Ruxsat/litsenziya yoki manbali iqtibos — qonuniy.",
+        "Plagiat — o‘ziniki deb ko‘rsatish.",
+        "CC — erkin foydalanish shartlari."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Plagiat nima?",
+       "data": {
+        "options": [
+         "boshqaning asarini o‘ziniki deb ko‘rsatish",
+         "manbani ko‘rsatish",
+         "litsenziya sotib olish",
+         "asar yaratish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Plagiarism.",
+        "Javob: boshqaning asarini o‘ziniki deb ko‘rsatish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "© belgisi nimani bildiradi?",
+       "data": {
+        "options": [
+         "mualliflik huquqi himoyalanganini",
+         "bepul foydalanishni",
+         "tovar belgisini",
+         "ochiq kodni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Copyright.",
+        "Javob: mualliflik huquqi himoyalanganini."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Creative Commons «BY» sharti?",
+       "data": {
+        "options": [
+         "muallifni ko‘rsatish shart",
+         "faqat notijorat",
+         "o‘zgartirish taqiqlangan",
+         "pul to‘lash shart"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Attribution.",
+        "Javob: muallifni ko‘rsatish shart."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«NC» sharti nimani bildiradi?",
+       "data": {
+        "options": [
+         "faqat notijorat maqsadda foydalanish",
+         "istalgan maqsadda",
+         "muallifsiz",
+         "o‘zgartirish shart"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "NonCommercial.",
+        "Javob: faqat notijorat maqsadda foydalanish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Litsenziyasiz dastur nusxasini tarqatish?",
+       "data": {
+        "options": [
+         "qaroqchilik (qonunbuzarlik)",
+         "qonuniy",
+         "ochiq kod",
+         "iqtibos"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Piracy.",
+        "Javob: qaroqchilik (qonunbuzarlik)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Mualliflik huquqi qachondan himoyalanadi?",
+       "data": {
+        "options": [
+         "asar yaratilgan paytdan",
+         "ro‘yxatdan o‘tgandan 10 yil keyin",
+         "muallif vafotidan keyin",
+         "faqat sotilgandan keyin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Automatic.",
+        "Javob: asar yaratilgan paytdan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Taqdimotga Internetdan rasm qo‘yishda to‘g‘ri yo‘l?",
+       "data": {
+        "options": [
+         "litsenziyasini tekshirib, manbani ko‘rsatish",
+         "istalganini manbasiz",
+         "logotipini o‘chirib",
+         "o‘ziniki deb yozish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Attribution.",
+        "Javob: litsenziyasini tekshirib, manbani ko‘rsatish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ochiq litsenziyali rasmlar qayerdan olinadi?",
+       "data": {
+        "options": [
+         "CC litsenziyali banklardan (Wikimedia Commons, Unsplash)",
+         "istalgan saytdan",
+         "pullik kurslardan nusxalab",
+         "televizordan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Free images.",
+        "Javob: CC litsenziyali banklardan (Wikimedia Commons, Unsplash)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Pullik onlayn kursni bepul tarqatish?",
+       "data": {
+        "options": [
+         "mualliflik huquqi buzilishi",
+         "qonuniy",
+         "iqtibos",
+         "ochiq litsenziya"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Violation.",
+        "Javob: mualliflik huquqi buzilishi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Iqtibos keltirishda nima shart?",
+       "data": {
+        "options": [
+         "manba va muallifni ko‘rsatish",
+         "matnni to‘liq ko‘chirish",
+         "muallif nomini olib tashlash",
+         "hech narsa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Citation.",
+        "Javob: manba va muallifni ko‘rsatish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kompyuter dasturi mualliflik huquqi bilan himoyalanadimi?",
+       "data": {
+        "options": [
+         "ha, himoyalanadi",
+         "yo‘q, himoyalanmaydi",
+         "faqat o‘yinlar himoyalanadi",
+         "faqat Windows himoyalanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Software.",
+        "Javob: ha, himoyalanadi."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-aprel",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Qaysi holatda raqamli materialdan qonuniy foydalanilgan hisoblanadi?",
+    "data": {
+     "options": [
+      "manbani ko‘rsatib, iqtibos sifatida ishlatish",
+      "muallif ruxsatisiz yuklab olish",
+      "pullik kursni bepul tarqatish",
+      "logotipni o‘zgartirib joylash"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Iqtibos — manba bilan.",
+     "Javob: manbani ko‘rsatib, iqtibos sifatida ishlatish."
+    ]
+   }
+  },
+  {
+   "kod": "9.2.2.05",
+   "turlar": [
+    {
+     "nom": "Raqamli etika va bolalar xavfsizligi",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Raqamli etika (netiket): hurmatli muloqot, KATTA HARFLAR bilan yozmaslik (qichqiriq), boshqalarning shaxsiy ma’lumotini tarqatmaslik, kiberbullingga qarshi turish (haqoratni saqlab, kattalarga xabar berish, bloklash). Bolalar xavfsizligi: ota-ona nazorati (parental control), yosh chegarasi, begonalarga shaxsiy ma’lumot (manzil, maktab, rasm) bermaslik, ekran vaqti. Raqamli iz — Internetdagi har harakat saqlanib qoladi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Kiberbulling nima?",
+        "options": [
+         "Internetda haqorat va ta’qib",
+         "kompyuter virusi",
+         "tez Internet",
+         "parol turi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: onlayn ta’qib.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Hurmat, shaxsiy ma’lumotni himoya qilish.",
+        "Kiberbulling — saqlash, bloklash, xabar berish.",
+        "Raqamli iz o‘chmaydi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Chatda hammasini KATTA HARFLAR bilan yozish nimani anglatadi?",
+       "data": {
+        "options": [
+         "baqirish (odobsizlik)",
+         "hurmat",
+         "rasmiylik",
+         "tezlik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Netiquette.",
+        "Javob: baqirish (odobsizlik)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kiberbullingga duch kelinganda to‘g‘ri harakat?",
+       "data": {
+        "options": [
+         "dalilni saqlab, bloklash va kattalarga xabar berish",
+         "javob qaytarib haqorat qilish",
+         "e’tibor bermay davom etish",
+         "parolni berish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Response.",
+        "Javob: dalilni saqlab, bloklash va kattalarga xabar berish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Raqamli iz nima?",
+       "data": {
+        "options": [
+         "Internetdagi harakatlarimizdan qolgan ma’lumotlar",
+         "barmoq izi",
+         "virus",
+         "fayl kengaytmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Digital footprint.",
+        "Javob: Internetdagi harakatlarimizdan qolgan ma’lumotlar."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ota-ona nazorati (parental control) nima uchun?",
+       "data": {
+        "options": [
+         "bolalar uchun zararli kontentni cheklash",
+         "Internetni tezlashtirish",
+         "virus yaratish",
+         "parol o‘g‘irlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Parental.",
+        "Javob: bolalar uchun zararli kontentni cheklash."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Notanish odam onlayn uy manzilingizni so‘rasa?",
+       "data": {
+        "options": [
+         "bermaslik va kattalarga aytish",
+         "darhol berish",
+         "rasm yuborish",
+         "maktab nomini aytish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Safety.",
+        "Javob: bermaslik va kattalarga aytish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Boshqa odamning rasmini ruxsatsiz joylash?",
+       "data": {
+        "options": [
+         "noto‘g‘ri — shaxsiy hayotga tajovuz",
+         "to‘g‘ri",
+         "farqi yo‘q",
+         "majburiy"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Privacy.",
+        "Javob: noto‘g‘ri — shaxsiy hayotga tajovuz."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Netiket nima?",
+       "data": {
+        "options": [
+         "Internetdagi odob-axloq qoidalari",
+         "tarmoq kabeli",
+         "brauzer",
+         "virus turi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Netiquette.",
+        "Javob: Internetdagi odob-axloq qoidalari."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ekran vaqtini cheklash nima uchun foydali?",
+       "data": {
+        "options": [
+         "sog‘liq (ko‘z, uyqu) va o‘qish uchun",
+         "Internetni tezlashtirish uchun",
+         "virusdan himoya uchun",
+         "foydasi yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Screen time.",
+        "Javob: sog‘liq (ko‘z, uyqu) va o‘qish uchun."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ijtimoiy tarmoqda profilni yopiq qilish nima beradi?",
+       "data": {
+        "options": [
+         "ma’lumotlaringizni faqat do‘stlar ko‘radi",
+         "hamma ko‘radi",
+         "profil o‘chadi",
+         "virus tozalanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Privacy settings.",
+        "Javob: ma’lumotlaringizni faqat do‘stlar ko‘radi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Soxta yangilikni tarqatishdan oldin nima qilish kerak?",
+       "data": {
+        "options": [
+         "manbani tekshirish",
+         "darhol ulashish",
+         "sharhlarga ishonish",
+         "rasmiga qarab ishonish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Fact check.",
+        "Javob: manbani tekshirish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ijtimoiy tarmoqlarning ko‘pchiligida ro‘yxatdan o‘tish uchun eng kichik yosh?",
+       "data": {
+        "options": [
+         "13 yosh",
+         "5 yosh",
+         "8 yosh",
+         "21 yosh"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Age limit.",
+        "Javob: 13 yosh."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Onlayn o‘yinda notanish odam maktabingiz va uy manzilingizni so‘radi. To‘g‘ri harakat?",
+    "data": {
+     "options": [
+      "ma’lumot bermaslik va kattalarga aytish",
+      "manzilni aytish",
+      "rasm yuborish",
+      "telefon raqamini berish"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Shaxsiy ma’lumot — maxfiy.",
+     "Javob: ma’lumot bermaslik va kattalarga aytish."
+    ]
+   }
+  }
+ ]
+}

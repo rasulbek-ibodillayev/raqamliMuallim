@@ -297,7 +297,7 @@ def test_sample_flag_never_hides_choice(newbie):
 
 def test_daily_locked_until_a_topic_is_mastered(app, client):
     html = client.get("/app/testlar").text
-    assert "Birinchi mavzu o‘zlashtirilgach ochiladi" in html and 'href="/test/savol?turi=kunlik"' not in html
+    assert "Birinchi dars o‘zlashtirilgach ochiladi" in html and 'href="/test/savol?turi=kunlik"' not in html
     assert "zlashtirilgach ochiladi" in client.get("/test/savol?turi=kunlik", follow_redirects=True).text
     with app.app_context():
         assert db.session.scalar(select(func.count()).select_from(TestAttempt)) == 0

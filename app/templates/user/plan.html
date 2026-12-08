@@ -45,7 +45,7 @@
     {{ icon("lock" if st == "locked" else "note", "ico-sm") }}<span class="grow">{{ l.name }}</span>
     {% if l.pct is not none %}<span class="lesson-bar">{{ progress(l.pct, "green" if l.pct >= 90 else ("yellow" if l.pct >= 70 else "red"), "thin") }}</span>
     <span class="num small {{ pct_cls(l.pct) }}">{{ l.pct }}%</span>
-    {% elif l.diag %}<span class="xs t-green">{{ _("diagnostikada o‘tildi") }}</span>
+    {% elif l.diag %}<span class="xs t-green">{{ _("savolga to‘g‘ri javob — o‘tildi") }}</span>
     {% elif st == "current" %}<span class="xs t-blue">{{ _("hozir") }}</span>{% endif %}
     {{ icon("chevron-down", "ico-sm faint chev-rot") }}
   </summary>
@@ -60,7 +60,7 @@
     {% if dec == "relearn" %}<p class="xs t-red">{{ _("70%% dan past: darsni qayta o‘zlashtiring, keyingi dars shundan keyin ochiladi.") }}</p>
     {% elif dec == "recommend" %}<p class="xs t-yellow">{{ _("Qayta o‘zlashtirish tavsiya etiladi. 90%% olsangiz, foiz yangilanadi.") }}</p>{% endif %}
     {% elif st == "current" %}
-    <p class="xs muted">{{ _("Dars oxirida 3 savollik dars testi.") }}{% if l.min %} ≈ {{ l.min }} {{ _("daq") }}{% endif %}</p>
+    <p class="xs muted">{% if l.flow %}{{ _("Masala turlari bo‘yicha: kirish savoli, nazariya, yechish usuli, mashq; oxirida dars testi.") }}{% else %}{{ _("Dars oxirida 3 savollik dars testi.") }}{% endif %}{% if l.min %} ≈ {{ l.min }} {{ _("daq") }}{% endif %}</p>
     {% else %}
     <p class="xs muted">{{ _("Oldingi dars testidan keyin ochiladi.") }}</p>
     {% endif %}

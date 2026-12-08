@@ -6,8 +6,11 @@
 - O'chirish: savoli bor kichik mavzu, dars va mavzu o'chmaydi (savollar va natijalar unga bog'langan) — dars nashrdan
   olinadi. Yangi dars nashr qilinmagan holda yaratiladi.
 - Muharrir bilmaydigan turdagi bloklar (example) o'zgarmay qoladi.
-- Nazorat savoli (quiz): «O'qituvchi rejimi»da dars davomida beriladi — savol, 2–4 variant, to'g'ri javob raqami. Testlar
-  bankiga kirmaydi, javobi saqlanmaydi; o'quvchi rejimida ko'rinmaydi.
+- Interaktiv mashq (quiz, «dars reja.docx» 2026-12-05): darsning o'zida, ikkala rejimda. Turlari (data.type):
+  choice — variantli (izohlar, «Bilmayman», javobi keyin ochiladigan bashorat), fill — bo'sh joy [[javob|muqobil]]
+  (variantlardan tanlash yoki yozish), order — qatorlarni tartiblash (Parsons), self — o'z javobini namunaviy bilan
+  solishtirish, task — mustaqil masala (daraja, maslahatlar, tipik xato sabablari, yechim). Javob qurilmada tekshiriladi,
+  saqlanmaydi, testlar bankiga kirmaydi.
 - «O'qituvchi rejimi» ssenariysi (data.say): blok bo'laklariga (gap, kod qatori, jadval qatori, chizma bosqichi) ekspert
   yozgan izohlar ro'yxati; bo'laklash qoidasi static/js/tm-script.js da. Bo'sh qator — avtomatik matn.
 """
@@ -28,7 +31,10 @@ NAME_MAX, TEXT_MAX, CODE_MAX, BLOCKS_MAX, SUBS_MAX = 120, 20_000, 10_000, 60, 40
 SAY_MAX, SAY_ITEMS = 600, 200                       # ssenariy: bitta izoh uzunligi va bo'laklar soni
 EDITABLE = ("text", "code", "image", "table", "mermaid", "formula", "video", "callout", "links", "quiz")
 TM_KINDS = ("text", "callout", "code", "table", "mermaid", "image", "formula")      # ssenariy yoziladigan bloklar
-QUIZ_Q, QUIZ_OPT, QUIZ_MIN, QUIZ_MAX = 300, 200, 2, 4    # nazorat savoli: savol va variant uzunligi, variantlar soni
+QUIZ_Q, QUIZ_OPT, QUIZ_MIN, QUIZ_MAX = 1000, 300, 2, 6    # mashq: savol va variant uzunligi, variantlar soni
+QUIZ_TYPES = ("choice", "fill", "order", "self", "task")
+QUIZ_TEXT, QUIZ_BLANKS, QUIZ_LINES = 3000, 12, 12
+_BLANK = re.compile(r"\[\[([^\[\]\n]{1,200})\]\]")
 _IMG = re.compile(r"(uploads|img)/[\w./-]+\.(png|jpg|jpeg|webp|svg)")
 
 
@@ -210,9 +216,7 @@ def _to_form(kind: str, d: dict) -> dict:
     if kind == "links":
         return {"links": [{"title": x.get("title", ""), "url": x.get("url", "")} for x in d.get("links", [])]}
     if kind == "quiz":
-        opts = [x if isinstance(x, str) else "" for x in d.get("options") or []]
-        return {"question": d.get("question") or "", "options": opts or ["", "", ""],
-                "answer": d.get("answer") if isinstance(d.get("answer"), int) else 0}
+        return _quiz_form(d)
     if kind in EDITABLE:
         keys = {"text": ("title", "body"), "code": ("title", "code", "lang"), "image": ("src", "alt", "caption"),
                 "mermaid": ("title", "code", "alt"), "formula": ("title", "tex"), "video": ("title", "url"),
@@ -299,28 +303,121 @@ def _clean_fields(kind: str, d: dict, old: dict) -> dict:
     return {**keep, **out}
 
 
+def _quiz_form(d: dict) -> dict:
+    """Mashq (quiz) → muharrir maydonlari. Hamma turdagi maydonlar bor (tur almashsa kiritilgani yo'qolmaydi);
+    ro'yxatlar matn ko'rinishida: har qator — bitta element."""
+    def strs(v):
+        return [x if isinstance(x, str) else "" for x in (v if isinstance(v, list) else [])]
+    t = d.get("type") if d.get("type") in QUIZ_TYPES else "choice"
+    opts = strs(d.get("options")) if t == "choice" else []
+    why = strs(d.get("why"))
+    reply = d.get("answer") if isinstance(d.get("answer"), str) else ""
+    return {"type": t, "title": d.get("title") or "", "question": d.get("question") or "",
+            "options": opts or ["", "", ""], "answer": d.get("answer") if isinstance(d.get("answer"), int) else 0,
+            "why": (why + [""] * len(opts or ["", "", ""]))[:len(opts or ["", "", ""])],
+            "idk": bool(d.get("idk")), "later": bool(d.get("later")),
+            "text": d.get("text") or "", "lang": d.get("lang") or "", "code": d.get("code") or "",
+            "choices_t": "\n".join(" | ".join(strs(c)) for c in d.get("choices") or [] if isinstance(c, list)),
+            "lines_t": "\n".join(strs(d.get("lines"))), "reply": reply,
+            "level": d.get("level") if d.get("level") in (1, 2, 3) else 1,
+            "accept_t": "\n".join(strs(d.get("accept"))), "hints_t": "\n".join(strs(d.get("hints"))),
+            "errors_t": "\n".join(f"{e.get('answer', '')} => {e.get('why', '')}" for e in d.get("errors") or []
+                                  if isinstance(e, dict)),
+            "solution": d.get("solution") or ""}
+
+
+def _one(v, limit: int) -> str:
+    return " ".join(v.split())[:limit] if isinstance(v, str) else ""
+
+
+def _block_text(v, limit: int = QUIZ_TEXT) -> str:
+    """Qatorlari saqlanadigan matn (kod, yechim): oxiridagi bo'shliqlar olinadi."""
+    return "\n".join(x.rstrip() for x in v.strip("\n").split("\n"))[:limit] if isinstance(v, str) else ""
+
+
+def _rows(v, limit: int = 300) -> list[str]:
+    return [x for x in (_one(r, limit) for r in (v if isinstance(v, str) else "").split("\n")) if x]
+
+
 def _quiz(d: dict) -> dict:
-    """Nazorat savoli: bo'sh variantlar tashlanadi, to'g'ri javob raqami qolganlar ichida qayta hisoblanadi."""
-    question = " ".join(_s(d, "question").split())[:QUIZ_Q]
+    """Mashq: turi bo'yicha tekshiriladi. Oddiy variantli savol avvalgi ko'rinishda saqlanadi (type yozilmaydi)."""
+    t = d.get("type") if d.get("type") in QUIZ_TYPES else "choice"
+    title = _one(d.get("title"), 120)
+    question = "\n".join(" ".join(x.split()) for x in _s(d, "question").split("\n")).strip()[:QUIZ_Q]
+    head = {"type": t, **({"title": title} if title else {})}
+    lang = _one(d.get("lang"), 30)
+    if t == "choice":
+        return _quiz_choice(d, question, title)
+    if t == "fill":
+        text = _block_text(d.get("text"))
+        blanks = _BLANK.findall(text)
+        if not blanks:
+            raise EditError(_("Bo‘sh joyni [[javob]] ko‘rinishida belgilang"))
+        if len(blanks) > QUIZ_BLANKS:
+            raise EditError(_("Bo‘sh joylar %(n)s tadan oshmasin", n=QUIZ_BLANKS))
+        out = head | {"question": question, "text": text, **({"lang": lang} if lang else {})}
+        rows = [[_one(x, QUIZ_OPT) for x in r.split("|") if _one(x, QUIZ_OPT)] for r in _s(d, "choices_t").split("\n") if r.strip()]
+        if rows:
+            if len(rows) != len(blanks):
+                raise EditError(_("Variantlar qatorlari soni bo‘sh joylar soniga teng bo‘lsin (%(n)s ta)", n=len(blanks)))
+            for r, b in zip(rows, blanks):
+                if len(r) < 2 or b.split("|")[0].strip() not in r:
+                    raise EditError(_("Har bo‘sh joy variantlarida kamida 2 ta variant va to‘g‘ri javob bo‘lsin"))
+            out["choices"] = rows
+        return out
+    if t == "order":
+        lines = [x.rstrip()[:QUIZ_OPT] for x in _s(d, "lines_t").split("\n") if x.strip()]
+        if not 3 <= len(lines) <= QUIZ_LINES or len(set(lines)) != len(lines):
+            raise EditError(_("Tartiblash uchun %(a)s–%(b)s ta har xil qator yozing", a=3, b=QUIZ_LINES))
+        return head | {"question": question, "lines": lines, **({"lang": lang} if lang else {})}
     if not question:
-        raise EditError(_("Nazorat savoli matnini yozing"))
+        raise EditError(_("Mashq savolini yozing"))
+    reply = _block_text(d.get("reply")).strip()
+    if t == "self":
+        if not reply:
+            raise EditError(_("Namunaviy javobni yozing"))
+        code = _block_text(d.get("code"))
+        return head | {"question": question, **({"code": code, "lang": lang} if code.strip() else {}), "answer": reply}
+    answer = _one(d.get("reply"), 200)                      # task: qisqa aniq javob
+    if not answer:
+        raise EditError(_("Masalaning to‘g‘ri javobini yozing"))
+    errors = []
+    for r in _s(d, "errors_t").split("\n"):
+        a, _sep, why = r.partition("=>")
+        if _one(a, 200) and _one(why, 400):
+            errors.append({"answer": _one(a, 200), "why": _one(why, 400)})
+    out = head | {"level": d.get("level") if d.get("level") in (1, 2, 3) else 1, "question": question, "answer": answer,
+                  "accept": _rows(d.get("accept_t"), 200)[:6], "hints": _rows(d.get("hints_t"), 600)[:3],
+                  "errors": errors[:4], "solution": _block_text(d.get("solution")).strip()}
+    return {k: v for k, v in out.items() if v or k in ("level", "type")}
+
+
+def _quiz_choice(d: dict, question: str, title: str) -> dict:
+    """Variantli savol: bo'sh variantlar tashlanadi, to'g'ri javob raqami va izohlar qolganlar ichida qayta hisoblanadi."""
+    if not question:
+        raise EditError(_("Savol matnini yozing"))
     raw = d.get("options") if isinstance(d.get("options"), list) else []
+    why_raw = d.get("why") if isinstance(d.get("why"), list) else []
     answer = d.get("answer") if isinstance(d.get("answer"), int) and not isinstance(d.get("answer"), bool) else -1
-    options, right = [], -1
+    options, why, right = [], [], -1
     for i, x in enumerate(raw[:QUIZ_MAX + 4]):
-        text = " ".join(x.split())[:QUIZ_OPT] if isinstance(x, str) else ""
+        text = _one(x, QUIZ_OPT)
         if not text:
             continue
         if i == answer:
             right = len(options)
         options.append(text)
+        why.append(_one(why_raw[i] if i < len(why_raw) else "", 400))
     if not QUIZ_MIN <= len(options) <= QUIZ_MAX:
-        raise EditError(_("Nazorat savolida %(a)s–%(b)s ta variant bo‘lsin", a=QUIZ_MIN, b=QUIZ_MAX))
+        raise EditError(_("Savolda %(a)s–%(b)s ta variant bo‘lsin", a=QUIZ_MIN, b=QUIZ_MAX))
     if len(set(o.casefold() for o in options)) != len(options):
-        raise EditError(_("Nazorat savoli variantlari takrorlanmasin"))
+        raise EditError(_("Variantlar takrorlanmasin"))
     if right < 0:
-        raise EditError(_("Nazorat savolining to‘g‘ri javobini belgilang"))
-    return {"question": question, "options": options, "answer": right}
+        raise EditError(_("To‘g‘ri javobni belgilang"))
+    out = {"question": question, "options": options, "answer": right}
+    extra = {**({"title": title} if title else {}), **({"why": why} if any(why) else {}),
+             **({"idk": True} if d.get("idk") else {}), **({"later": True} if d.get("later") else {})}
+    return ({"type": "choice"} | out | extra) if extra else out
 
 
 def save_lesson(topic_id: int, payload: dict, actor_id: int) -> dict:

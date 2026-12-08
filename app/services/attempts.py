@@ -500,9 +500,9 @@ def review(a: TestAttempt) -> list[dict]:
     for item in rows_of(a):
         if item.position in skipped or item.position not in snaps:
             continue
-        snap = snaps[item.position][0]
+        snap, sid, tid = snaps[item.position]
         data, ans, v = snap.get("data") or {}, snap["answer"], (item.answer or {}).get("v")
-        r = {"n": len(out) + 1, "pos": item.position, "kind": TYPE_TO_KIND[snap["type"]], "topic": titles[item.position],
+        r = {"n": len(out) + 1, "pos": item.position, "sid": sid, "tid": tid, "kind": TYPE_TO_KIND[snap["type"]], "topic": titles[item.position],
              "level": LEVELS.get(snap["difficulty"]), "q": snap["text"], "media": media.render(data), "view": data.get("option_view"),
              "table": data.get("table"), "image": data.get("image"), "score": item.score or 0,
              "dropped": item.position in gone, "answered": v not in (None, "", []), "why": snap.get("explanation"), "notes": ans.get("notes"),

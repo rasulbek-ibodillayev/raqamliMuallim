@@ -159,7 +159,7 @@
                   <div class="row">
                     <span class="list-ico u-w-32 u-h-32"><svg class="ico ico-sm" aria-hidden="true"><use :href="'#i-' + icon(b.kind)"/></svg></span>
                     <div class="grow"><div class="xs muted" x-text="label(b.kind) + ' {{ _('bloki') }}'"></div>
-                      <input class="input u-minh-36 strong" x-show="'title' in b.data && known(b.kind)" x-model="b.data.title" maxlength="200" placeholder="{{ _('Sarlavha') }}" aria-label="{{ _('Blok sarlavhasi') }}"></div>
+                      <input class="input u-minh-36 strong" x-show="'title' in b.data && known(b.kind) && b.kind !== 'quiz'" x-model="b.data.title" maxlength="200" placeholder="{{ _('Sarlavha') }}" aria-label="{{ _('Blok sarlavhasi') }}"></div>
                     <button class="icon-btn" type="button" @click="swap(s.blocks, i, -1)" :disabled="i === 0" aria-label="{{ _('Yuqoriga') }}">{{ icon("arrow-up", "ico-sm") }}</button>
                     <button class="icon-btn" type="button" @click="s.blocks.splice(i, 1)" aria-label="{{ _('Blokni o‘chirish') }}">{{ icon("trash", "ico-sm") }}</button>
                   </div>
@@ -194,19 +194,54 @@
                       </div>
                     </template>
                     <button class="self-start btn btn-ghost btn-sm" type="button" @click="b.data.links.push({ title: '', url: '' })">{{ icon("plus", "ico-sm") }}{{ _("Havola biriktirish") }}</button></div></template>
-                  {# Nazorat savoli: o'qituvchi rejimida shu joyda dars to'xtab, o'quvchidan so'raladi (javobi saqlanmaydi) #}
+                  {# Mashq (quiz): darsning o'zida, ikkala rejimda; javob qurilmada tekshiriladi va saqlanmaydi (practice.js) #}
                   <template x-if="b.kind === 'quiz'"><div class="stack stack-sm">
-                    <p class="xs muted">{{ _("O‘qituvchi rejimida dars shu joyda to‘xtaydi va o‘quvchidan so‘raladi: diqqat bilan tinglayotganini tekshirish uchun. Javob saqlanmaydi, testlar bankiga kirmaydi, o‘quvchi rejimida ko‘rinmaydi.") }}</p>
-                    <input class="input strong" x-model="b.data.question" maxlength="300" placeholder="{{ _('Savol: masalan, funksiya qaysi so‘z bilan e’lon qilinadi?') }}" aria-label="{{ _('Savol matni') }}">
-                    <template x-for="(o, oi) in b.data.options" :key="oi">
-                      <div class="row row-sm">
-                        <label class="check" :title="T.quizRight"><input type="radio" :name="'quiz-' + b.key" :value="oi" :checked="b.data.answer === oi" @change="b.data.answer = oi" :aria-label="T.quizRight + ' ' + (oi + 1)"></label>
-                        <input class="input grow" x-model="b.data.options[oi]" maxlength="200" :placeholder="T.quizOption + ' ' + (oi + 1)" :aria-label="T.quizOption + ' ' + (oi + 1)">
-                        <button class="icon-btn" type="button" @click="quizDrop(b, oi)" :disabled="b.data.options.length <= 2" aria-label="{{ _('Variantni o‘chirish') }}">{{ icon("x", "ico-sm") }}</button>
-                      </div>
-                    </template>
-                    <div class="row wrap row-sm"><span class="xs muted grow">{{ _("Doiracha — to‘g‘ri javob. Ekranda variantlar aralashtirib ko‘rsatiladi.") }}</span>
-                      <button class="btn btn-ghost btn-sm" type="button" x-show="b.data.options.length < 4" @click="b.data.options.push('')">{{ icon("plus", "ico-sm") }}{{ _("Variant qo‘shish") }}</button></div>
+                    <div class="row wrap row-sm">
+                      <select class="select" x-model="b.data.type" aria-label="{{ _('Mashq turi') }}">
+                        <option value="choice">{{ _("Variantli savol") }}</option><option value="fill">{{ _("Bo‘sh joyni to‘ldirish") }}</option>
+                        <option value="order">{{ _("Qatorlarni tartiblash") }}</option><option value="self">{{ _("O‘zini tekshirish (namunaviy javob)") }}</option>
+                        <option value="task">{{ _("Mustaqil masala") }}</option></select>
+                      <input class="input grow minw-220" x-model="b.data.title" maxlength="120" placeholder="{{ _('Sarlavha (ixtiyoriy): Tekshiruv savoli, Bashorat…') }}" aria-label="{{ _('Mashq sarlavhasi') }}">
+                    </div>
+                    <p class="xs muted">{{ _("Darsda ko‘rinadi, o‘qituvchi rejimida dars shu joyda javobni kutadi. Javob saqlanmaydi, testlar bankiga kirmaydi.") }}</p>
+                    <textarea class="textarea" rows="2" x-model="b.data.question" maxlength="1000" placeholder="{{ _('Savol yoki masala sharti') }}" aria-label="{{ _('Savol matni') }}"></textarea>
+                    <template x-if="b.data.type === 'choice'"><div class="stack stack-sm">
+                      <template x-for="(o, oi) in b.data.options" :key="oi">
+                        <div class="row wrap row-sm">
+                          <label class="check" :title="T.quizRight"><input type="radio" :name="'quiz-' + b.key" :value="oi" :checked="b.data.answer === oi" @change="b.data.answer = oi" :aria-label="T.quizRight + ' ' + (oi + 1)"></label>
+                          <input class="input grow minw-220" x-model="b.data.options[oi]" maxlength="300" :placeholder="T.quizOption + ' ' + (oi + 1)" :aria-label="T.quizOption + ' ' + (oi + 1)">
+                          <input class="input grow minw-220" x-model="b.data.why[oi]" maxlength="400" placeholder="{{ _('Izoh: nega to‘g‘ri yoki qaysi xatodan') }}" aria-label="{{ _('Variant izohi') }}">
+                          <button class="icon-btn" type="button" @click="quizDrop(b, oi)" :disabled="b.data.options.length <= 2" aria-label="{{ _('Variantni o‘chirish') }}">{{ icon("x", "ico-sm") }}</button>
+                        </div>
+                      </template>
+                      <div class="row wrap row-sm">
+                        <label class="check small"><input type="checkbox" x-model="b.data.idk"><span>{{ _("«Bilmayman» varianti") }}</span></label>
+                        <label class="check small"><input type="checkbox" x-model="b.data.later"><span>{{ _("Bashorat: javob keyin ochiladi") }}</span></label>
+                        <span class="grow"></span>
+                        <button class="btn btn-ghost btn-sm" type="button" x-show="b.data.options.length < 6" @click="b.data.options.push(''); b.data.why.push('')">{{ icon("plus", "ico-sm") }}{{ _("Variant qo‘shish") }}</button></div>
+                      <p class="xs muted">{{ _("Doiracha — to‘g‘ri javob. Ekranda variantlar aralashtirib ko‘rsatiladi.") }}</p>
+                    </div></template>
+                    <template x-if="b.data.type === 'fill'"><div class="stack stack-sm">
+                      <textarea class="textarea textarea-code" x-model="b.data.text" spellcheck="false" placeholder="s = [[0]]&#10;for i in range(1, [[n + 1|n+1]]):" aria-label="{{ _('Bo‘sh joyli matn') }}"></textarea>
+                      <p class="xs muted">{{ _("Bo‘sh joy: [[javob]], bir nechta to‘g‘ri yozuv: [[javob|muqobil]]. Kod bo‘lsa tilini yozing.") }}</p>
+                      <textarea class="textarea" rows="2" x-model="b.data.choices_t" placeholder="{{ _('Variantlardan tanlash (ixtiyoriy): har bo‘sh joyga bir qator, variantlar | bilan') }}" aria-label="{{ _('Bo‘sh joy variantlari') }}"></textarea>
+                    </div></template>
+                    <template x-if="b.data.type === 'order'">
+                      <textarea class="textarea textarea-code" x-model="b.data.lines_t" spellcheck="false" placeholder="{{ _('Qatorlar to‘g‘ri tartibda (har biri yangi satrda) — ekranda aralashtiriladi') }}" aria-label="{{ _('Qatorlar') }}"></textarea></template>
+                    <template x-if="b.data.type === 'self'"><div class="stack stack-sm">
+                      <textarea class="textarea textarea-code" x-model="b.data.code" spellcheck="false" placeholder="{{ _('Kod yoki yechim (ixtiyoriy, masalan xatoli namuna)') }}" aria-label="{{ _('Kod') }}"></textarea>
+                      <textarea class="textarea" x-model="b.data.reply" placeholder="{{ _('Namunaviy javob') }}" aria-label="{{ _('Namunaviy javob') }}"></textarea>
+                    </div></template>
+                    <template x-if="b.data.type === 'task'"><div class="stack stack-sm">
+                      <div class="row wrap row-sm">
+                        <select class="select" x-model.number="b.data.level" aria-label="{{ _('Daraja') }}"><option :value="1">{{ _("🟢 Asosiy") }}</option><option :value="2">{{ _("🟡 O‘rta") }}</option><option :value="3">{{ _("🔴 Ko‘chirish") }}</option></select>
+                        <input class="input grow minw-220" x-model="b.data.reply" maxlength="200" placeholder="{{ _('To‘g‘ri javob (qisqa: son, so‘z, ifoda)') }}" aria-label="{{ _('To‘g‘ri javob') }}"></div>
+                      <textarea class="textarea" rows="2" x-model="b.data.accept_t" placeholder="{{ _('Boshqa to‘g‘ri yozuvlar (har biri yangi satrda)') }}" aria-label="{{ _('Boshqa to‘g‘ri yozuvlar') }}"></textarea>
+                      <textarea class="textarea" rows="3" x-model="b.data.hints_t" placeholder="{{ _('Maslahatlar (3 ta, har biri yangi satrda): yo‘naltirish → aniq ko‘rsatma → deyarli tayyor yechim') }}" aria-label="{{ _('Maslahatlar') }}"></textarea>
+                      <textarea class="textarea" rows="2" x-model="b.data.errors_t" placeholder="{{ _('Tipik xato javoblar: javob => sababi (har biri yangi satrda)') }}" aria-label="{{ _('Tipik xato javoblar') }}"></textarea>
+                      <textarea class="textarea" rows="3" x-model="b.data.solution" placeholder="{{ _('Yechim') }}" aria-label="{{ _('Yechim') }}"></textarea>
+                    </div></template>
+                    <input class="input" x-show="['fill', 'order', 'self'].indexOf(b.data.type) !== -1" x-model="b.data.lang" maxlength="30" placeholder="{{ _('Kod tili (ixtiyoriy): Python, Pascal…') }}" aria-label="{{ _('Dasturlash tili') }}">
                   </div></template>
                   <p class="xs muted" x-show="!known(b.kind)">{{ _("Bu blok muharrirda tahrirlanmaydi, o‘zgarmay saqlanadi.") }}</p>
                   {# O'qituvchi rejimi ssenariysi (data.say): har bo'lak uchun o'qituvchi aytadigan matn — static/js/tm-script.js #}

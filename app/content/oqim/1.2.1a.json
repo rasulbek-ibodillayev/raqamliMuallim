@@ -1,0 +1,2938 @@
+{
+ "mavzu": "1.2.1a",
+ "_izoh": "Dars oqimi kontenti (06.12 qoidalari): turlar attestatsiya savollaridan, hajm dolzarblikka mos; javoblar scripts/oqim_1_2_1a.py da hisoblangan. Son yoki ≤ 3 belgili javob — ochiq. Claude yozgan, foydalanuvchi tasdiqlaydi.",
+ "darslar": [
+  {
+   "kod": "1.2.1a.01",
+   "turlar": [
+    {
+     "nom": "Asos va raqamlar: son qaysi sistemada yozilishi mumkin",
+     "tur": "bilim",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eslab qolish kerak bo‘lganlar",
+        "body": "Sanoq sistemasining asosi q — unda ishlatiladigan raqamlar soni: 0 dan q − 1 gacha. Ikkilikda 0, 1; sakkizlikda 0–7; o‘n oltilikda 0–9 va A=10, B=11, C=12, D=13, E=14, F=15. Sonni yozish mumkin bo‘lgan eng kichik asos = sondagi eng katta raqam + 1. Pozitsion sistemada raqamning qiymati turgan o‘rniga bog‘liq (o‘nlik), rim raqamlari — pozitsion emas."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "14362 sonini yozish mumkin bo‘lgan eng kichik asos qaysi?",
+        "options": [
+         "7",
+         "6",
+         "5",
+         "10"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: eng katta raqam 6, demak asos kamida 6 + 1 = 7.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Eng katta raqam + 1",
+       "qadamlar": [
+        "Sondagi eng katta raqamni toping (harf bo‘lsa — uning qiymatini: A=10 … F=15).",
+        "Asos undan katta bo‘lishi shart: eng kichik asos = eng katta raqam + 1.",
+        "«Bunday yozuv bo‘lishi mumkinmi?» — raqamlardan biri asosga teng yoki katta bo‘lsa, yo‘q."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "14362 sonini yozish mumkin bo‘lgan eng kichik sanoq sistemasi asosini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Eng katta raqam — 6.",
+        "Eng kichik asos: 6 + 1 = 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "2A7 sonini yozish mumkin bo‘lgan eng kichik asosni toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "Eng katta raqam — A, ya’ni 10.",
+        "Eng kichik asos: 10 + 1 = 11."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Sakkizlik sanoq sistemasidagi eng katta raqamni yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Asos 8 — raqamlar 0 dan 7 gacha.",
+        "Javob: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "O‘n oltilik sanoq sistemasidagi F raqami o‘nlikda nechaga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "A=10, B=11, C=12, D=13, E=14, F=15.",
+        "Javob: 15."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Quyidagi yozuvlardan qaysi biri sakkizlik sanoq sistemasida bo‘lishi mumkin emas?",
+       "data": {
+        "options": [
+         "1782",
+         "1777",
+         "7000",
+         "1234"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Sakkizlikda faqat 0–7 raqamlari bor.",
+        "1782 da 8 raqami bor — bo‘lishi mumkin emas."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Quyidagilardan qaysi biri pozitsion bo‘lmagan sanoq sistemasi?",
+       "data": {
+        "options": [
+         "rim sanoq sistemasi",
+         "o‘nlik sanoq sistemasi",
+         "ikkilik sanoq sistemasi",
+         "o‘n oltilik sanoq sistemasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rim raqamlarida belgining qiymati o‘rniga bog‘liq emas (X har joyda 10).",
+        "Javob: rim sanoq sistemasi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "5 lik sanoq sistemasida nechta raqam ishlatiladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Asos — raqamlar soni: 0, 1, 2, 3, 4.",
+        "Javob: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "2531 sonini yozish uchun kerak bo‘ladigan eng kichik asosli sanoq sistemasidagi eng katta 3 xonali son x bo‘lsin. x sonining 2 lik sanoq sistemasidagi ko‘rinishi necha xonali?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Eng katta raqam 5 — eng kichik asos 6.",
+        "6 likdagi eng katta 3 xonali son: 555₆ = 215.",
+        "215 = 11010111₂ — 8 xonali."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "3012 sonini yozish uchun kerak bo‘ladigan eng kichik asosli sanoq sistemasidagi eng katta 3 xonali son x bo‘lsin. x sonining 2 lik sanoq sistemasidagi ko‘rinishi necha xonali?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Eng katta raqam 3 — eng kichik asos 4.",
+        "4 likdagi eng katta 3 xonali son: 333₄ = 63.",
+        "63 = 111111₂ — 6 xonali."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "7046 sonini yozish uchun kerak bo‘ladigan eng kichik asosli sanoq sistemasidagi eng katta 2 xonali son x bo‘lsin. x sonining 2 lik sanoq sistemasidagi ko‘rinishi necha xonali?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Eng katta raqam 7 — eng kichik asos 8.",
+        "8 likdagi eng katta 2 xonali son: 77₈ = 63.",
+        "63 = 111111₂ — 6 xonali."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "4213 sonini yozish uchun kerak bo‘ladigan eng kichik asosli sanoq sistemasidagi eng katta 3 xonali son x bo‘lsin. x sonining 2 lik sanoq sistemasidagi ko‘rinishi necha xonali?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Eng katta raqam 4 — eng kichik asos 5.",
+        "5 likdagi eng katta 3 xonali son: 444₅ = 124.",
+        "124 = 1111100₂ — 7 xonali."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2024-oktabr",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "Ushbu 14362 sonini yozish uchun kerak bo‘ladigan eng kichik asosli sanoq sistemada berilgan eng katta uch xonali son x bo‘lsin. x sonining 2 lik sanoq sistemasidagi ko‘rinishi necha xonali son bo‘ladi?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "9"
+    },
+    "qadamlar": [
+     "Eng katta raqam 6 — eng kichik asos 7.",
+     "7 likdagi eng katta uch xonali son: 666₇ = 6·49 + 6·7 + 6 = 342.",
+     "342 = 101010110₂ — 9 xonali (2⁸ = 256 ≤ 342 < 512 = 2⁹)."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.02",
+   "turlar": [
+    {
+     "nom": "Istalgan asosdan o‘nlikka: yoyilgan shakl",
+     "tur": "hisob",
+     "generator": "bin_dec_open",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Yoyilgan shakl",
+        "body": "Xonalarni o‘ngdan chapga 0, 1, 2, … deb raqamlang. Har raqamni asosning shu xona darajasiga ko‘paytirib qo‘shing: 1011₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 2 + 1 = 11. Bu usul har qanday asosda ishlaydi va boshqa hamma masalalarning birinchi qadami."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "Darajalar",
+        "head": [
+         "Daraja",
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        "rows": [
+         [
+          "2 ning",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+         ],
+         [
+          "8 ning",
+          "1",
+          "8",
+          "64",
+          "512",
+          "4096"
+         ],
+         [
+          "16 ning",
+          "1",
+          "16",
+          "256",
+          "4096",
+          "65536"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "213₈ da 2 raqami qaysi darajaga ko‘paytiriladi?",
+        "options": [
+         "8²",
+         "8¹",
+         "8³",
+         "8⁰"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: o‘ngdan 0, 1, 2 — chapdagi 2 raqami 2-xonada, ya’ni 8².",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Yoyilgan shakl",
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan boshlab raqamlang.",
+        "Har raqamni asos darajasiga ko‘paytiring (nol raqamlarni tashlab keting).",
+        "Hammasini qo‘shing."
+       ]
+      },
+      {
+       "nom": "Testda tez yo‘l (ikkilik)",
+       "qadamlar": [
+        "1 turgan xonalar ostiga 2 ning darajalarini yozing: …, 16, 8, 4, 2, 1.",
+        "Faqat 1 lar ostidagilarni qo‘shing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "1011₂ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 1011₂ = 1·2³ + 1·2¹ + 1·2⁰.",
+        "= 8 + 2 + 1 = 11.",
+        "Javob: 11."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "213₈ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "139"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 213₈ = 2·8² + 1·8¹ + 3·8⁰.",
+        "= 128 + 8 + 3 = 139.",
+        "Javob: 139."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "2A₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "42"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 2A₁₆ = 2·16¹ + 10·16⁰.",
+        "= 32 + 10 = 42.",
+        "Javob: 42."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "1201₃ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "46"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 1201₃ = 1·3³ + 2·3² + 1·3⁰.",
+        "= 27 + 18 + 1 = 46.",
+        "Javob: 46."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "110101₂ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "53"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 110101₂ = 1·2⁵ + 1·2⁴ + 1·2² + 1·2⁰.",
+        "= 32 + 16 + 4 + 1 = 53.",
+        "Javob: 53."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "312₄ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "54"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 312₄ = 3·4² + 1·4¹ + 2·4⁰.",
+        "= 48 + 4 + 2 = 54.",
+        "Javob: 54."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "3F2₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1010"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 3F2₁₆ = 3·16² + 15·16¹ + 2·16⁰.",
+        "= 768 + 240 + 2 = 1010.",
+        "Javob: 1010."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "10110₂ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "22"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 10110₂ = 1·2⁴ + 1·2² + 1·2¹.",
+        "= 16 + 4 + 2 = 22.",
+        "Javob: 22."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "123₄ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "27"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 123₄ = 1·4² + 2·4¹ + 3·4⁰.",
+        "= 16 + 8 + 3 = 27.",
+        "Javob: 27."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "405₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "149"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 405₆ = 4·6² + 5·6⁰.",
+        "= 144 + 5 = 149.",
+        "Javob: 149."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "B7₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "183"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: B7₁₆ = 11·16¹ + 7·16⁰.",
+        "= 176 + 7 = 183.",
+        "Javob: 183."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya savollari",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "easy",
+    "text": "Har qanday asosli sanoq sistemasidagi sonlarni asos darajalari bo‘yicha «yoyish» natijasida qaysi asosli sanoq sistemasidagi son hosil bo‘ladi?",
+    "data": {
+     "options": [
+      "Qaysi asosli sanoq sistemasidagi son berilgan bo‘lsa, shu asosli sanoq sistemasidagi son hosil bo‘ladi",
+      "O‘n asosli sanoq sistemasidagi son hosil bo‘ladi",
+      "Ikki asosli sanoq sistemasidagi son hosil bo‘ladi",
+      "To‘g‘ri javob ko‘rsatilmagan"
+     ]
+    },
+    "answer": {
+     "keys": [
+      1
+     ]
+    },
+    "qadamlar": [
+     "Yoyilgan shaklda har raqam asos darajasiga ko‘paytirilib, o‘nlikda qo‘shiladi.",
+     "Natija — o‘nlik son.",
+     "Javob: o‘n asosli sanoq sistemasidagi son."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.03",
+   "turlar": [
+    {
+     "nom": "O‘nlikdan ikkilikka va ikkilikdan o‘nlikka",
+     "tur": "hisob",
+     "generator": "dec_bin",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ikki usul",
+        "body": "O‘nlikdan ikkilikka: 1) ketma-ket 2 ga bo‘lib, qoldiqlarni pastdan yuqoriga o‘qish; 2) tezroq — sonni 2 ning darajalari yig‘indisiga ajratish: 45 = 32 + 8 + 4 + 1, demak 101101₂. Ikkilikdan o‘nlikka — 1 lar ostidagi darajalarni qo‘shish. Testda: juft son ikkilikda 0 bilan, toq son 1 bilan tugaydi — variantlarning yarmi darhol tushadi."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "2 ning darajalari",
+        "head": [
+         "2⁰",
+         "2¹",
+         "2²",
+         "2³",
+         "2⁴",
+         "2⁵",
+         "2⁶",
+         "2⁷",
+         "2⁸",
+         "2⁹",
+         "2¹⁰"
+        ],
+        "rows": [
+         [
+          "1",
+          "2",
+          "4",
+          "8",
+          "16",
+          "32",
+          "64",
+          "128",
+          "256",
+          "512",
+          "1024"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Toq son ikkilikda qaysi raqam bilan tugaydi?",
+        "options": [
+         "1",
+         "0",
+         "istalgan",
+         "10"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: toq sonda 2⁰ = 1 albatta bor, shuning uchun oxirgi raqam 1.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "2 ning darajalari",
+       "qadamlar": [
+        "Sondan katta bo‘lmagan eng katta 2 darajasini ayiring.",
+        "Qoldiq bilan takrorlang, 0 qolguncha.",
+        "Ayirilgan darajalar xonasiga 1, qolganlariga 0 yozing."
+       ]
+      },
+      {
+       "nom": "Ketma-ket bo‘lish",
+       "qadamlar": [
+        "Sonni 2 ga bo‘lib, qoldiqni yozing.",
+        "Bo‘linmani yana 2 ga bo‘ling, 0 qolguncha.",
+        "Qoldiqlarni pastdan yuqoriga o‘qing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "45 sonini 2 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "101101"
+       },
+       "qadamlar": [
+        "45 ni 2 ning darajalariga ajratamiz: 45 = 32 + 8 + 4 + 1.",
+        "Bu darajalar: 2⁵, 2³, 2², 2⁰ — shu xonalarga 1, qolganiga 0.",
+        "Javob: 101101₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "100 sonini 2 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1100100"
+       },
+       "qadamlar": [
+        "100 ni 2 ning darajalariga ajratamiz: 100 = 64 + 32 + 4.",
+        "Bu darajalar: 2⁶, 2⁵, 2² — shu xonalarga 1, qolganiga 0.",
+        "Javob: 1100100₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "151 sonini 2 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10010111"
+       },
+       "qadamlar": [
+        "151 : 2 = 75, qoldiq 1.",
+        "75 : 2 = 37, qoldiq 1.",
+        "37 : 2 = 18, qoldiq 1.",
+        "18 : 2 = 9, qoldiq 0.",
+        "9 : 2 = 4, qoldiq 1.",
+        "4 : 2 = 2, qoldiq 0.",
+        "2 : 2 = 1, qoldiq 0.",
+        "1 : 2 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 10010111₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "77 sonini 2 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1001101"
+       },
+       "qadamlar": [
+        "77 ni 2 ning darajalariga ajratamiz: 77 = 64 + 8 + 4 + 1.",
+        "Bu darajalar: 2⁶, 2³, 2², 2⁰ — shu xonalarga 1, qolganiga 0.",
+        "Javob: 1001101₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "200 sonini 2 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11001000"
+       },
+       "qadamlar": [
+        "200 : 2 = 100, qoldiq 0.",
+        "100 : 2 = 50, qoldiq 0.",
+        "50 : 2 = 25, qoldiq 0.",
+        "25 : 2 = 12, qoldiq 1.",
+        "12 : 2 = 6, qoldiq 0.",
+        "6 : 2 = 3, qoldiq 0.",
+        "3 : 2 = 1, qoldiq 1.",
+        "1 : 2 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 11001000₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "1010000₂ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "80"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 1010000₂ = 1·2⁶ + 1·2⁴.",
+        "= 64 + 16 = 80.",
+        "Javob: 80."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "11111111₂ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "255"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 11111111₂ = 1·2⁷ + 1·2⁶ + 1·2⁵ + 1·2⁴ + 1·2³ + 1·2² + 1·2¹ + 1·2⁰.",
+        "= 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+        "Javob: 255."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "1000 sonini 2 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1111101000"
+       },
+       "qadamlar": [
+        "1000 ni 2 ning darajalariga ajratamiz: 1000 = 512 + 256 + 128 + 64 + 32 + 8.",
+        "Bu darajalar: 2⁹, 2⁸, 2⁷, 2⁶, 2⁵, 2³ — shu xonalarga 1, qolganiga 0.",
+        "Javob: 1111101000₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Bog‘ yo‘lagi 12 × 40 m. Bitta qop shag‘al 110010₂ m² ga yetadi. Yo‘lakka kamida necha qop shag‘al kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "110010₂ = 32 + 16 + 2 = 50 m².",
+        "Yo‘lak yuzasi: 12 · 40 = 480 m².",
+        "480 : 50 = 9,6 — butun qop kerak: 10."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "1010101₂ va 85₁₀ — bir xil sonmi? Bir xil bo‘lsa 1, aks holda 0 yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "1010101₂ ni yoyamiz: 64 + 16 + 4 + 1 = 85.",
+        "Teng — javob 1.",
+        "Tez tekshiruv: 85 toq, ikkilik yozuv ham 1 bilan tugaydi."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Xona poli 12 × 40 metr. 3 ta idishda bo‘yoq bor, har bir idish 110010₂ kvadrat metrga yetadi. Polni to‘liq bo‘yash uchun yana nechta idish bo‘yoq kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "110010₂ = 50 m² — bitta idish.",
+        "Pol: 12 · 40 = 480 m²; bor bo‘yoq: 3 · 50 = 150 m².",
+        "Qolgani: 330 m²; 330 : 50 = 6,6 — butun idish: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Xona poli 20 × 25 metr. 2 ta idishda bo‘yoq bor, har bir idish 1000000₂ kvadrat metrga yetadi. Polni to‘liq bo‘yash uchun yana nechta idish bo‘yoq kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "1000000₂ = 64 m² — bitta idish.",
+        "Pol: 20 · 25 = 500 m²; bor bo‘yoq: 2 · 64 = 128 m².",
+        "Qolgani: 372 m²; 372 : 64 = 5,8125 — butun idish: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Xona poli 15 × 30 metr. 4 ta idishda bo‘yoq bor, har bir idish 101101₂ kvadrat metrga yetadi. Polni to‘liq bo‘yash uchun yana nechta idish bo‘yoq kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "101101₂ = 45 m² — bitta idish.",
+        "Pol: 15 · 30 = 450 m²; bor bo‘yoq: 4 · 45 = 180 m².",
+        "Qolgani: 270 m²; 270 : 45 = 6 — butun idish: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Xona poli 16 × 50 metr. 5 ta idishda bo‘yoq bor, har bir idish 1010000₂ kvadrat metrga yetadi. Polni to‘liq bo‘yash uchun yana nechta idish bo‘yoq kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "1010000₂ = 80 m² — bitta idish.",
+        "Pol: 16 · 50 = 800 m²; bor bo‘yoq: 5 · 80 = 400 m².",
+        "Qolgani: 400 m²; 400 : 80 = 5 — butun idish: 5."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-aprel",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "Abbos sport zalining 18 × 50 metr o‘lchamdagi polini bo‘yashga qaror qildi. Abbosda 6 ta idishda bo‘yoq bor va har bir idishdagi bo‘yoq 1010000₂ kvadrat metr joyni bo‘yash uchun yetadi. Polni to‘liq bo‘yash uchun Abbosga yana nechta idishda bo‘yoq kelishi kerak?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "6"
+    },
+    "qadamlar": [
+     "1010000₂ = 64 + 16 = 80 m² — bitta idish.",
+     "Pol: 18 · 50 = 900 m²; 6 idish: 6 · 80 = 480 m².",
+     "Qolgani: 900 − 480 = 420 m²; 420 : 80 = 5,25 — butun idish: 6."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.04",
+   "turlar": [
+    {
+     "nom": "Ikkilikda qo‘shish, ayirish va ko‘paytirish",
+     "tur": "hisob",
+     "generator": "bin_add",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ikki yo‘l",
+        "body": "Ustunda: 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 10 (0 yoziladi, 1 keyingi xonaga), 1 + 1 + 1 = 11. Ayirishda 0 − 1 bo‘lsa, chapdagi xonadan 1 olinadi va u 2 ga teng. Testda tez yo‘l: sonlarni o‘nlikka o‘tkazing, hisoblang, natijani ikkilikka qaytaring — xato qilish ehtimoli kamroq."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Ikkilikda 1 + 1 nechaga teng?",
+        "options": [
+         "10",
+         "2",
+         "11",
+         "0"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: ikkilikda 2 raqami yo‘q, 1 + 1 = 10₂.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "O‘nlik orqali",
+       "qadamlar": [
+        "Ikkala sonni o‘nlikka o‘tkazing.",
+        "Amalni o‘nlikda bajaring.",
+        "Natijani ikkilikka qaytaring."
+       ]
+      },
+      {
+       "nom": "Ustunda",
+       "qadamlar": [
+        "Sonlarni o‘ng chetidan tekislab yozing.",
+        "1 + 1 = 10: 0 yozib, 1 ni keyingi xonaga o‘tkazing.",
+        "Ayirishda 0 − 1 bo‘lsa — chapdan 1 oling (u 2 ga teng)."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Ikkilik sanoq sistemasida hisoblang: 1011₂ + 110₂ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10001"
+       },
+       "qadamlar": [
+        "Testda tez yo‘l — o‘nlik orqali: 1011₂ = 11, 110₂ = 6.",
+        "11 + 6 = 17.",
+        "17 ni ikkilikka qaytaramiz: 10001₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ikkilik sanoq sistemasida hisoblang: 101011₂ − 10101₂ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10110"
+       },
+       "qadamlar": [
+        "Testda tez yo‘l — o‘nlik orqali: 101011₂ = 43, 10101₂ = 21.",
+        "43 − 21 = 22.",
+        "22 ni ikkilikka qaytaramiz: 10110₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ikkilik sanoq sistemasida hisoblang: 101011₂ · 10₂ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1010110"
+       },
+       "qadamlar": [
+        "Testda tez yo‘l — o‘nlik orqali: 101011₂ = 43, 10₂ = 2.",
+        "43 · 2 = 86.",
+        "86 ni ikkilikka qaytaramiz: 1010110₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Ikkilik sanoq sistemasida hisoblang: 1111₂ + 1₂ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10000"
+       },
+       "qadamlar": [
+        "Testda tez yo‘l — o‘nlik orqali: 1111₂ = 15, 1₂ = 1.",
+        "15 + 1 = 16.",
+        "16 ni ikkilikka qaytaramiz: 10000₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ikkilik sanoq sistemasida hisoblang: 11001₂ − 111₂ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10010"
+       },
+       "qadamlar": [
+        "Testda tez yo‘l — o‘nlik orqali: 11001₂ = 25, 111₂ = 7.",
+        "25 − 7 = 18.",
+        "18 ni ikkilikka qaytaramiz: 10010₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ikkilik sanoq sistemasida hisoblang: 1001₂ · 101₂ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "101101"
+       },
+       "qadamlar": [
+        "Testda tez yo‘l — o‘nlik orqali: 1001₂ = 9, 101₂ = 5.",
+        "9 · 5 = 45.",
+        "45 ni ikkilikka qaytaramiz: 101101₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Xona poli 1001₂ × 101₂ o‘lchamda. Tomoni 11₂ bo‘lgan kvadrat qismiga bo‘yoq yetmadi. Bo‘yalgan yuzani ikkilikda toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100100"
+       },
+       "qadamlar": [
+        "O‘nlikka: 1001₂ = 9, 101₂ = 5, 11₂ = 3.",
+        "Bo‘yalgan yuza: 9 · 5 − 3 · 3 = 45 − 9 = 36.",
+        "36 = 32 + 4 → 100100₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ikkilik sanoq sistemasida hisoblang: 110110₂ + 1011₂ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000001"
+       },
+       "qadamlar": [
+        "Testda tez yo‘l — o‘nlik orqali: 110110₂ = 54, 1011₂ = 11.",
+        "54 + 11 = 65.",
+        "65 ni ikkilikka qaytaramiz: 1000001₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Sinfdagi qizlar soni ikkilikda 1010 ta. Barcha o‘quvchilar soniga o‘qituvchini ham qo‘shsak, ikkilikda faqat 1 raqamlaridan iborat eng kichik son hosil bo‘ladi. Sinfda nechta o‘g‘il bola bor? Javobni ikkilikda yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100"
+       },
+       "qadamlar": [
+        "Qizlar: 1010₂ = 10. O‘quvchilar + 1 — faqat birlardan iborat va 10 + 1 dan katta: eng kichigi 1111₂ = 15.",
+        "O‘quvchilar: 15 − 1 = 14.",
+        "O‘g‘il bolalar: 14 − 10 = 4 = 100₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Sinfdagi qizlar soni ikkilikda 10110 ta. Barcha o‘quvchilar soniga o‘qituvchini ham qo‘shsak, ikkilikda faqat 1 raqamlaridan iborat eng kichik son hosil bo‘ladi. Sinfda nechta o‘g‘il bola bor? Javobni ikkilikda yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000"
+       },
+       "qadamlar": [
+        "Qizlar: 10110₂ = 22. O‘quvchilar + 1 — faqat birlardan iborat va 22 + 1 dan katta: eng kichigi 11111₂ = 31.",
+        "O‘quvchilar: 31 − 1 = 30.",
+        "O‘g‘il bolalar: 30 − 22 = 8 = 1000₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Sinfdagi qizlar soni ikkilikda 1100 ta. Barcha o‘quvchilar soniga o‘qituvchini ham qo‘shsak, ikkilikda faqat 1 raqamlaridan iborat eng kichik son hosil bo‘ladi. Sinfda nechta o‘g‘il bola bor? Javobni ikkilikda yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "Qizlar: 1100₂ = 12. O‘quvchilar + 1 — faqat birlardan iborat va 12 + 1 dan katta: eng kichigi 1111₂ = 15.",
+        "O‘quvchilar: 15 − 1 = 14.",
+        "O‘g‘il bolalar: 14 − 12 = 2 = 10₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Sinfdagi qizlar soni ikkilikda 10001 ta. Barcha o‘quvchilar soniga o‘qituvchini ham qo‘shsak, ikkilikda faqat 1 raqamlaridan iborat eng kichik son hosil bo‘ladi. Sinfda nechta o‘g‘il bola bor? Javobni ikkilikda yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1101"
+       },
+       "qadamlar": [
+        "Qizlar: 10001₂ = 17. O‘quvchilar + 1 — faqat birlardan iborat va 17 + 1 dan katta: eng kichigi 11111₂ = 31.",
+        "O‘quvchilar: 31 − 1 = 30.",
+        "O‘g‘il bolalar: 30 − 17 = 13 = 1101₂."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "O‘ktam sinfdagi o‘quvchilar sonini 2 lik sanoq sistemasida hisoblamoqchi bo‘ldi. U qiz bolalar soni 10011 ta ekanligini aniqladi. Agar sinfdagi barcha o‘quvchilar soniga ustozi Mansurni ham qo‘shsa, faqat 1 raqamlaridan iborat son hosil bo‘ladi. Sinfda nechta o‘g‘il bola ta’lim oladi? Javobni ikkilik sanoq sistemasida yozing.",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "1011"
+    },
+    "qadamlar": [
+     "Qizlar: 10011₂ = 19. O‘quvchilar + 1 faqat birlardan iborat va 19 + 1 dan katta: eng yaqini 11111₂ = 31.",
+     "O‘quvchilar: 31 − 1 = 30.",
+     "O‘g‘il bolalar: 30 − 19 = 11 = 1011₂."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.05",
+   "turlar": [
+    {
+     "nom": "Sakkizlik va ikkilik: triadalar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Uchtadan guruh",
+        "body": "8 = 2³, shuning uchun sakkizlikning har bir raqami aynan 3 ta ikkilik raqamga (triadaga) to‘g‘ri keladi. 8 → 2: har raqamni 3 xonali guruhga yozing (5 → 101, 0 → 000). 2 → 8: o‘ngdan 3 tadan guruhlang, chap guruhga nollar qo‘shing, har guruhni raqamga almashtiring. O‘nlik orqali o‘tish shart emas."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "Triadalar",
+        "head": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7"
+        ],
+        "rows": [
+         [
+          "000",
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Sakkizlikdagi 6 raqami qaysi triadaga almashadi?",
+        "options": [
+         "110",
+         "101",
+         "011",
+         "111"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 6 = 4 + 2 → 110.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Triadalar",
+       "qadamlar": [
+        "8 → 2: har raqam o‘rniga 3 xonali guruh.",
+        "2 → 8: o‘ngdan 3 tadan guruhlab, har guruhni raqamga.",
+        "Boshidagi ortiqcha nollarni tashlang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "6042₈ sonini ikkilik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "110000100010"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 6 → 110.",
+        "0 → 000.",
+        "4 → 100.",
+        "2 → 010.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 110000100010₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "17₈ sonini ikkilik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1111"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 1 → 001.",
+        "7 → 111.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 1111₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "725₈ sonini ikkilik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "111010101"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 7 → 111.",
+        "2 → 010.",
+        "5 → 101.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 111010101₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "101110₂ sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "56"
+       },
+       "qadamlar": [
+        "O‘ngdan 3 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 101 110.",
+        "Har guruhni raqamga almashtiramiz: 101→5, 110→6.",
+        "Javob: 56₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "1101011₂ sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "153"
+       },
+       "qadamlar": [
+        "O‘ngdan 3 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 001 101 011.",
+        "Har guruhni raqamga almashtiramiz: 001→1, 101→5, 011→3.",
+        "Javob: 153₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "10000001₂ sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "201"
+       },
+       "qadamlar": [
+        "O‘ngdan 3 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 010 000 001.",
+        "Har guruhni raqamga almashtiramiz: 010→2, 000→0, 001→1.",
+        "Javob: 201₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "1234₈ sonini ikkilik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1010011100"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 1 → 001.",
+        "2 → 010.",
+        "3 → 011.",
+        "4 → 100.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 1010011100₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "111000111₂ sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "707"
+       },
+       "qadamlar": [
+        "O‘ngdan 3 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 111 000 111.",
+        "Har guruhni raqamga almashtiramiz: 111→7, 000→0, 111→7.",
+        "Javob: 707₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: 3741₈ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11111100001"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 3 → 011.",
+        "7 → 111.",
+        "4 → 100.",
+        "1 → 001.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 11111100001₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: 6206₈ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "110010000110"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 6 → 110.",
+        "2 → 010.",
+        "0 → 000.",
+        "6 → 110.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 110010000110₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: 1077₈ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000111111"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 1 → 001.",
+        "0 → 000.",
+        "7 → 111.",
+        "7 → 111.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 1000111111₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: 5432₈ = ?₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "101100011010"
+       },
+       "qadamlar": [
+        "Har raqamni 3 xonali ikkilik guruhga almashtiramiz: 5 → 101.",
+        "4 → 100.",
+        "3 → 011.",
+        "2 → 010.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 101100011010₂."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022-oktabr",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Hisoblang: 5050₈ = ?₂",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "101000101000"
+    },
+    "qadamlar": [
+     "Har raqam — triada: 5 → 101, 0 → 000, 5 → 101, 0 → 000.",
+     "Yonma-yon: 101000101000₂."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.06",
+   "turlar": [
+    {
+     "nom": "Sakkizlikda amallar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "O‘nlik orqali",
+        "body": "Sakkizlikda 7 + 1 = 10₈. Ustunda qo‘shganda yig‘indi 8 yoki undan katta bo‘lsa, 8 ni ayirib, keyingi xonaga 1 o‘tkaziladi. Testda tezroq: sonlarni o‘nlikka o‘tkazing, hisoblang, natijani ketma-ket 8 ga bo‘lib qaytaring."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Sakkizlikda 7 + 1 nechaga teng?",
+        "options": [
+         "10",
+         "8",
+         "11",
+         "0"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 8 raqami yo‘q, 7 + 1 = 10₈.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "O‘nlik orqali",
+       "qadamlar": [
+        "Ikkala sonni o‘nlikka o‘tkazing.",
+        "Amalni bajaring.",
+        "Natijani 8 ga ketma-ket bo‘lib qaytaring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "8 lik sanoq sistemasida hisoblang: 17₈ + 5₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 17₈ = 15, 5₈ = 5.",
+        "15 + 5 = 20.",
+        "20 ni 8 likka qaytaramiz: 24₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 256₈ + 37₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "315"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 256₈ = 174, 37₈ = 31.",
+        "174 + 31 = 205.",
+        "205 ni 8 likka qaytaramiz: 315₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "8 lik sanoq sistemasida hisoblang: 100₈ − 1₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "77"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 100₈ = 64, 1₈ = 1.",
+        "64 − 1 = 63.",
+        "63 ni 8 likka qaytaramiz: 77₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 63₈ − 25₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "36"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 63₈ = 51, 25₈ = 21.",
+        "51 − 21 = 30.",
+        "30 ni 8 likka qaytaramiz: 36₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 12₈ · 7₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "106"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 12₈ = 10, 7₈ = 7.",
+        "10 · 7 = 70.",
+        "70 ni 8 likka qaytaramiz: 106₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 777₈ + 1₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 777₈ = 511, 1₈ = 1.",
+        "511 + 1 = 512.",
+        "512 ni 8 likka qaytaramiz: 1000₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 456₈ + 321₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "777"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 456₈ = 302, 321₈ = 209.",
+        "302 + 209 = 511.",
+        "511 ni 8 likka qaytaramiz: 777₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 700₈ − 15₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "663"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 700₈ = 448, 15₈ = 13.",
+        "448 − 13 = 435.",
+        "435 ni 8 likka qaytaramiz: 663₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 47₈ · 6₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "352"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 47₈ = 39, 6₈ = 6.",
+        "39 · 6 = 234.",
+        "234 ni 8 likka qaytaramiz: 352₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "8 lik sanoq sistemasida hisoblang: 1234₈ + 567₈ = ?₈",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2023"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 1234₈ = 668, 567₈ = 375.",
+        "668 + 375 = 1043.",
+        "1043 ni 8 likka qaytaramiz: 2023₈."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "8 lik sanoq sistemasida hisoblang: 345₈ + 27₈ = ?₈",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "374"
+    },
+    "qadamlar": [
+     "O‘nlikka o‘tkazamiz: 345₈ = 229, 27₈ = 23.",
+     "229 + 23 = 252.",
+     "252 ni 8 likka qaytaramiz: 374₈."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.07",
+   "turlar": [
+    {
+     "nom": "O‘n oltilik va ikkilik: tetradalar (16 → 8 ham)",
+     "tur": "hisob",
+     "generator": "hex_bin",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "To‘rttadan guruh",
+        "body": "16 = 2⁴, shuning uchun o‘n oltilikning har raqami 4 ta ikkilik raqamga (tetradaga) mos: A → 1010, F → 1111. 2 → 16: o‘ngdan 4 tadan guruhlang. 16 → 8 to‘g‘ridan-to‘g‘ri bo‘lmaydi: avval tetradalar bilan ikkilikka, keyin o‘ngdan 3 tadan guruhlab sakkizlikka."
+       }
+      },
+      {
+       "kind": "table",
+       "data": {
+        "title": "Tetradalar (harflar)",
+        "head": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ],
+        "rows": [
+         [
+          "1010",
+          "1011",
+          "1100",
+          "1101",
+          "1110",
+          "1111"
+         ]
+        ]
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "16 likdan 8 likka qanday o‘tiladi?",
+        "options": [
+         "ikkilik orqali: tetradalar, keyin triadalar",
+         "har raqamni 2 ga bo‘lib",
+         "o‘nlikni chetlab bo‘lmaydi",
+         "raqamlar o‘zgarmaydi"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 16 = 2⁴, 8 = 2³ — ikkalasi ham ikkilik bilan guruhlanadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Tetradalar",
+       "qadamlar": [
+        "16 → 2: har raqam o‘rniga 4 xonali guruh.",
+        "2 → 16: o‘ngdan 4 tadan guruhlang, guruhni raqamga.",
+        "16 → 8: 16 → 2, keyin o‘ngdan 3 tadan guruhlab 2 → 8."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "FA4₁₆ sonini ikkilik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "111110100100"
+       },
+       "qadamlar": [
+        "Har raqamni 4 xonali ikkilik guruhga almashtiramiz: F → 1111.",
+        "A → 1010.",
+        "4 → 0100.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 111110100100₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "2B₁₆ sonini ikkilik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "101011"
+       },
+       "qadamlar": [
+        "Har raqamni 4 xonali ikkilik guruhga almashtiramiz: 2 → 0010.",
+        "B → 1011.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 101011₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "11010110₂ sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "D6"
+       },
+       "qadamlar": [
+        "O‘ngdan 4 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 1101 0110.",
+        "Har guruhni raqamga almashtiramiz: 1101→D, 0110→6.",
+        "Javob: D6₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "101111₂ sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "2F"
+       },
+       "qadamlar": [
+        "O‘ngdan 4 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 0010 1111.",
+        "Har guruhni raqamga almashtiramiz: 0010→2, 1111→F.",
+        "Javob: 2F₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "FA4₁₆ sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7644"
+       },
+       "qadamlar": [
+        "Avval ikkilikka (tetradalar): F → 1111, A → 1010, 4 → 0100.",
+        "Ikkilikda: 111110100100₂.",
+        "O‘ngdan 3 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 111 110 100 100.",
+        "Har guruhni raqamga almashtiramiz: 111→7, 110→6, 100→4, 100→4.",
+        "Javob: 7644₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "1C₁₆ sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "34"
+       },
+       "qadamlar": [
+        "Avval ikkilikka (tetradalar): 1 → 0001, C → 1100.",
+        "Ikkilikda: 11100₂.",
+        "O‘ngdan 3 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 011 100.",
+        "Har guruhni raqamga almashtiramiz: 011→3, 100→4.",
+        "Javob: 34₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "D03₁₆ sonini ikkilik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "110100000011"
+       },
+       "qadamlar": [
+        "Har raqamni 4 xonali ikkilik guruhga almashtiramiz: D → 1101.",
+        "0 → 0000.",
+        "3 → 0011.",
+        "Guruhlarni yonma-yon yozamiz, boshidagi nollarni tashlaymiz: 110100000011₂."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "1111101₂ sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "7D"
+       },
+       "qadamlar": [
+        "O‘ngdan 4 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 0111 1101.",
+        "Har guruhni raqamga almashtiramiz: 0111→7, 1101→D.",
+        "Javob: 7D₁₆."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "1000000111111111₂ sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "qadamlar": [
+        "O‘ngdan 4 tadan guruhlaymiz (chapga kerakli nollar qo‘shiladi): 1000 0001 1111 1111.",
+        "Har guruhni raqamga almashtiramiz: 1000→8, 0001→1, 1111→F, 1111→F.",
+        "Javob: 81FF₁₆."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "81FF",
+         "820F",
+         "81FE",
+         "FF18"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "O‘n oltilik va o‘nlik",
+     "tur": "hisob",
+     "generator": "hex_dec_open",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Harflarni songa aylantiring",
+        "body": "16 → 10: yoyilgan shakl, harflar o‘rniga qiymati: 7E6₁₆ = 7·256 + 14·16 + 6 = 2022. 10 → 16: ketma-ket 16 ga bo‘lib, qoldiqlarni pastdan yuqoriga o‘qing; 10–15 qoldiq harf bilan yoziladi. Testda tez yo‘l: katta son bo‘lsa avval ikkilikka (2 ning darajalari), keyin tetradalar."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "16 ga bo‘lganda qoldiq 12 chiqdi. U qanday yoziladi?",
+        "options": [
+         "C",
+         "12",
+         "B",
+         "D"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: A=10, B=11, C=12.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Yoyilgan shakl va bo‘lish",
+       "qadamlar": [
+        "16 → 10: raqamlarni 1, 16, 256, 4096 ga ko‘paytirib qo‘shing.",
+        "10 → 16: 16 ga ketma-ket bo‘ling, qoldiqlarni pastdan o‘qing (10–15 → A–F)."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "5D4₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1492"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 5D4₁₆ = 5·16² + 13·16¹ + 4·16⁰.",
+        "= 1280 + 208 + 4 = 1492.",
+        "Javob: 1492."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "FF₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "255"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: FF₁₆ = 15·16¹ + 15·16⁰.",
+        "= 240 + 15 = 255.",
+        "Javob: 255."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "1A3₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "419"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 1A3₁₆ = 1·16² + 10·16¹ + 3·16⁰.",
+        "= 256 + 160 + 3 = 419.",
+        "Javob: 419."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "255 sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "FF"
+       },
+       "qadamlar": [
+        "255 : 16 = 15, qoldiq F.",
+        "15 : 16 = 0, qoldiq F.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: FF₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "2022 sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "7E6"
+       },
+       "qadamlar": [
+        "2022 : 16 = 126, qoldiq 6.",
+        "126 : 16 = 7, qoldiq E.",
+        "7 : 16 = 0, qoldiq 7.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 7E6₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "500 sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "1F4"
+       },
+       "qadamlar": [
+        "500 : 16 = 31, qoldiq 4.",
+        "31 : 16 = 1, qoldiq F.",
+        "1 : 16 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 1F4₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "ABC₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2748"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: ABC₁₆ = 10·16² + 11·16¹ + 12·16⁰.",
+        "= 2560 + 176 + 12 = 2748.",
+        "Javob: 2748."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "4095 sonini 16 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "FFF"
+       },
+       "qadamlar": [
+        "4095 : 16 = 255, qoldiq F.",
+        "255 : 16 = 15, qoldiq F.",
+        "15 : 16 = 0, qoldiq F.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: FFF₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: 3E8₁₆ = ?₁₀",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 3E8₁₆ = 3·16² + 14·16¹ + 8·16⁰.",
+        "= 768 + 224 + 8 = 1000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: A0B₁₆ = ?₁₀",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2571"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: A0B₁₆ = 10·16² + 11·16⁰.",
+        "= 2560 + 11 = 2571."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: FACE₁₆ = ?₁₀",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "64206"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: FACE₁₆ = 15·16³ + 10·16² + 12·16¹ + 14·16⁰.",
+        "= 61440 + 2560 + 192 + 14 = 64206."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang: 1C9₁₆ = ?₁₀",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "457"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 1C9₁₆ = 1·16² + 12·16¹ + 9·16⁰.",
+        "= 256 + 192 + 9 = 457."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022-oktabr",
+    "tur": 1,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Hisoblang: 7E6₁₆ = ?₁₀",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "2022"
+    },
+    "qadamlar": [
+     "7E6₁₆ = 7·16² + 14·16 + 6 (E = 14).",
+     "= 1792 + 224 + 6 = 2022."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.08",
+   "turlar": [
+    {
+     "nom": "O‘n oltilikda amallar",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "O‘nlik orqali",
+        "body": "O‘n oltilikda F + 1 = 10₁₆, 9 + 1 = A. Ustunda yig‘indi 16 yoki undan katta bo‘lsa, 16 ni ayirib, 1 ni keyingi xonaga o‘tkazing. Testda tezroq: sonlarni o‘nlikka o‘tkazing, hisoblang va 16 ga ketma-ket bo‘lib qaytaring."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "O‘n oltilikda 9 + 1 nechaga teng?",
+        "options": [
+         "A",
+         "10",
+         "9",
+         "F"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 10 qiymati o‘n oltilikda A raqami.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "O‘nlik orqali",
+       "qadamlar": [
+        "Ikkala sonni o‘nlikka o‘tkazing.",
+        "Amalni bajaring.",
+        "Natijani 16 ga ketma-ket bo‘lib qaytaring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "16 lik sanoq sistemasida hisoblang: 1F₁₆ + 1₁₆ = ?₁₆",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "20"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 1F₁₆ = 31, 1₁₆ = 1.",
+        "31 + 1 = 32.",
+        "32 ni 16 likka qaytaramiz: 20₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: A5₁₆ + 1B₁₆ = ?₁₆",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "C0"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: A5₁₆ = 165, 1B₁₆ = 27.",
+        "165 + 27 = 192.",
+        "192 ni 16 likka qaytaramiz: C0₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "16 lik sanoq sistemasida hisoblang: 100₁₆ − 1₁₆ = ?₁₆",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "FF"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 100₁₆ = 256, 1₁₆ = 1.",
+        "256 − 1 = 255.",
+        "255 ni 16 likka qaytaramiz: FF₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: FF₁₆ − F₁₆ = ?₁₆",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "F0"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: FF₁₆ = 255, F₁₆ = 15.",
+        "255 − 15 = 240.",
+        "240 ni 16 likka qaytaramiz: F0₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: 12₁₆ · A₁₆ = ?₁₆",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "B4"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 12₁₆ = 18, A₁₆ = 10.",
+        "18 · 10 = 180.",
+        "180 ni 16 likka qaytaramiz: B4₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: 3C₁₆ + 2E₁₆ = ?₁₆",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "6A"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 3C₁₆ = 60, 2E₁₆ = 46.",
+        "60 + 46 = 106.",
+        "106 ni 16 likka qaytaramiz: 6A₁₆."
+       ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: E2A1₁₆ − 9F₁₆ = ?₁₆",
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: E2A1₁₆ = 58017, 9F₁₆ = 159.",
+        "58017 − 159 = 57858.",
+        "57858 ni 16 likka qaytaramiz: E202₁₆."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "E202",
+         "E212",
+         "E201",
+         "202E"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: B00₁₆ − 1F₁₆ = ?₁₆",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "AE1"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: B00₁₆ = 2816, 1F₁₆ = 31.",
+        "2816 − 31 = 2785.",
+        "2785 ni 16 likka qaytaramiz: AE1₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: 4C7₁₆ + B9₁₆ = ?₁₆",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "580"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: 4C7₁₆ = 1223, B9₁₆ = 185.",
+        "1223 + 185 = 1408.",
+        "1408 ni 16 likka qaytaramiz: 580₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "16 lik sanoq sistemasida hisoblang: FF0₁₆ + 123₁₆ = ?₁₆",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1113"
+       },
+       "qadamlar": [
+        "O‘nlikka o‘tkazamiz: FF0₁₆ = 4080, 123₁₆ = 291.",
+        "4080 + 291 = 4371.",
+        "4371 ni 16 likka qaytaramiz: 1113₁₆."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2022",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Amalni bajaring: D035₁₆ − BCD₁₆ = ?₁₆",
+    "data": {
+     "options": [
+      "C468",
+      "C568",
+      "B468",
+      "C46A"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "O‘nlikka: D035₁₆ = 53301, BCD₁₆ = 3021.",
+     "53301 − 3021 = 50280.",
+     "50280 = C468₁₆."
+    ]
+   }
+  },
+  {
+   "kod": "1.2.1a.09",
+   "turlar": [
+    {
+     "nom": "Har xil asosli sonlar bilan ifodani hisoblash",
+     "tur": "hisob",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Hammasini o‘nlikka",
+        "body": "Attestatsiyada eng ko‘p keladigan masala: 11₁₆ − 111₈ + 1110111₂ = ?₁₀. Yo‘l bitta: har bir sonni alohida o‘nlikka o‘tkazing, amallarni odatdagi tartibda bajaring (avval ko‘paytirish), javob boshqa asosda so‘ralsa — natijani o‘sha asosga o‘tkazing. «Tenglik to‘g‘rimi?» savoli ham shunday tekshiriladi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "2A₁₆ + 10₂ ni hisoblashning birinchi qadami nima?",
+        "options": [
+         "har bir sonni o‘nlikka o‘tkazish",
+         "raqamlarni ustunda qo‘shish",
+         "2A ni ikkilikka yozish",
+         "javobni 16 likka o‘tkazish"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: asoslar har xil — avval hammasini bitta (o‘nlik) sistemaga keltiramiz.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "O‘nlikka keltirish",
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazing (yoyilgan shakl).",
+        "Ifodani hisoblang: avval ko‘paytirish, keyin qo‘shish va ayirish.",
+        "Javob boshqa asosda so‘ralsa — natijani ketma-ket bo‘lish bilan o‘tkazing."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Hisoblang va javobni o‘nlik sanoq sistemasida yozing: 11₁₆ − 111₈ + 1110111₂ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "63"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 11₁₆ = 17, 111₈ = 73, 1110111₂ = 119.",
+        "Hisoblaymiz: 17 − 73 + 119 = 63.",
+        "Javob: 63."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Hisoblang va javobni o‘nlik sanoq sistemasida yozing: 213₈ + 1001111₂ · 9₁₆ − 21C₁₆ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "310"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 213₈ = 139, 1001111₂ = 79, 9₁₆ = 9, 21C₁₆ = 540.",
+        "Hisoblaymiz: 139 + 79 · 9 − 540 = 310.",
+        "Javob: 310."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang va javobni o‘nlik sanoq sistemasida yozing: 8B₁₆ + 25₈ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "160"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 8B₁₆ = 139, 25₈ = 21.",
+        "Hisoblaymiz: 139 + 21 = 160.",
+        "Javob: 160."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Hisoblang va javobni 16 lik sanoq sistemasida yozing: 1001111₂ · 100₂ + 200₈ = ?",
+       "data": {
+        "hint": "Raqam va harflarni kiriting (masalan, 2F)"
+       },
+       "answer": {
+        "value": "1BC"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 1001111₂ = 79, 100₂ = 4, 200₈ = 128.",
+        "Hisoblaymiz: 79 · 4 + 128 = 444.",
+        "444 : 16 = 27, qoldiq C.",
+        "27 : 16 = 1, qoldiq B.",
+        "1 : 16 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 1BC₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Hisoblang va javobni o‘nlik sanoq sistemasida yozing: FBB₁₆ + 457₈ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4330"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: FBB₁₆ = 4027, 457₈ = 303.",
+        "Hisoblaymiz: 4027 + 303 = 4330.",
+        "Javob: 4330."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang va javobni o‘nlik sanoq sistemasida yozing: 256₈ + 11101001₂ + B3₁₆ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "586"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 256₈ = 174, 11101001₂ = 233, B3₁₆ = 179.",
+        "Hisoblaymiz: 174 + 233 + 179 = 586.",
+        "Javob: 586."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Tenglik to‘g‘rimi? 1110110₂ + 221₈ − B5₁₆ = 82₁₀",
+       "data": {
+        "options": [
+         "Ha",
+         "Yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "O‘nlikka: 1110110₂ = 118, 221₈ = 145, B5₁₆ = 181.",
+        "118 + 145 − 181 = 82.",
+        "Javob: Ha."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Hisoblang va javobni 16 lik sanoq sistemasida yozing: 101011₂ · 10₂ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "56"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 101011₂ = 43, 10₂ = 2.",
+        "Hisoblaymiz: 43 · 2 = 86.",
+        "86 : 16 = 5, qoldiq 6.",
+        "5 : 16 = 0, qoldiq 5.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 56₁₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Hisoblang va javobni o‘nlik sanoq sistemasida yozing: 777₈ − FF₁₆ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "256"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 777₈ = 511, FF₁₆ = 255.",
+        "Hisoblaymiz: 511 − 255 = 256.",
+        "Javob: 256."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Hisoblang va javobni o‘nlik sanoq sistemasida yozing: 1A₁₆ · 12₈ − 101₂ = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "255"
+       },
+       "qadamlar": [
+        "Har bir sonni o‘nlikka o‘tkazamiz: 1A₁₆ = 26, 12₈ = 10, 101₂ = 5.",
+        "Hisoblaymiz: 26 · 10 − 5 = 255.",
+        "Javob: 255."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Berilgan sonlardan nechtasi 6A₁₆ + 17₈ sonidan kichik? 1) 1111111₂  2) 1110010₂  3) 1101000₂  4) 10000001₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "6A₁₆ + 17₈ = 106 + 15 = 121.",
+        "Sonlar: 1111111₂ = 127, 1110010₂ = 114, 1101000₂ = 104, 10000001₂ = 129.",
+        "121 dan kichigi — 2 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Berilgan sonlardan nechtasi 3F₁₆ + 100₈ sonidan kichik? 1) 1111110₂  2) 1111101₂  3) 1110111₂  4) 10000011₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "3F₁₆ + 100₈ = 63 + 64 = 127.",
+        "Sonlar: 1111110₂ = 126, 1111101₂ = 125, 1110111₂ = 119, 10000011₂ = 131.",
+        "127 dan kichigi — 3 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Berilgan sonlardan nechtasi A0₁₆ + 12₈ sonidan kichik? 1) 10101010₂  2) 10011111₂  3) 10101011₂  4) 10110000₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "A0₁₆ + 12₈ = 160 + 10 = 170.",
+        "Sonlar: 10101010₂ = 170, 10011111₂ = 159, 10101011₂ = 171, 10110000₂ = 176.",
+        "170 dan kichigi — 1 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Berilgan sonlardan nechtasi 2D₁₆ + 55₈ sonidan kichik? 1) 1011100₂  2) 1001000₂  3) 1010001₂  4) 1101001₂",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "2D₁₆ + 55₈ = 45 + 45 = 90.",
+        "Sonlar: 1011100₂ = 92, 1001000₂ = 72, 1010001₂ = 81, 1101001₂ = 105.",
+        "90 dan kichigi — 2 ta."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "O‘nlikdan istalgan asosga (3, 4, 5 …)",
+     "tur": "hisob",
+     "generator": "dec_hex",
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ketma-ket bo‘lish",
+        "body": "Har qanday asosga o‘tish bir xil: sonni asosga ketma-ket bo‘lasiz, qoldiqlarni pastdan yuqoriga o‘qiysiz. 11₃ ga o‘tkazish: 4 : 3 = 1, qoldiq 1; 1 : 3 = 0, qoldiq 1 → 11₃. Bir asosdan boshqasiga (masalan, 5 → 3) — o‘nlik orqali. Tekshirish: javobni yoyilgan shakl bilan qaytaring."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Sonni 3 likka o‘tkazishda qoldiq qanday bo‘lishi mumkin?",
+        "options": [
+         "0, 1 yoki 2",
+         "0 yoki 1",
+         "0 dan 3 gacha",
+         "istalgan raqam"
+        ],
+        "answer": 0,
+        "why": [
+         "To‘g‘ri: 3 ga bo‘lganda qoldiq 3 dan kichik.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Ketma-ket bo‘lish",
+       "qadamlar": [
+        "Sonni asosga bo‘lib, qoldiqni yozing.",
+        "Bo‘linmani yana bo‘ling, 0 qolguncha.",
+        "Qoldiqlarni pastdan yuqoriga o‘qing.",
+        "Ikki o‘nlik bo‘lmagan asos orasida — avval o‘nlikka."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "4 sonini 3 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "4 : 3 = 1, qoldiq 1.",
+        "1 : 3 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 11₃."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "25 sonini 3 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "221"
+       },
+       "qadamlar": [
+        "25 : 3 = 8, qoldiq 1.",
+        "8 : 3 = 2, qoldiq 2.",
+        "2 : 3 = 0, qoldiq 2.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 221₃."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "100 sonini 4 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1210"
+       },
+       "qadamlar": [
+        "100 : 4 = 25, qoldiq 0.",
+        "25 : 4 = 6, qoldiq 1.",
+        "6 : 4 = 1, qoldiq 2.",
+        "1 : 4 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 1210₄."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "77 sonini 5 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "302"
+       },
+       "qadamlar": [
+        "77 : 5 = 15, qoldiq 2.",
+        "15 : 5 = 3, qoldiq 0.",
+        "3 : 5 = 0, qoldiq 3.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 302₅."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "50 sonini 6 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "122"
+       },
+       "qadamlar": [
+        "50 : 6 = 8, qoldiq 2.",
+        "8 : 6 = 1, qoldiq 2.",
+        "1 : 6 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 122₆."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "2012₃ sonini 5 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "214"
+       },
+       "qadamlar": [
+        "Xonalarni o‘ngdan 0 dan raqamlaymiz va yoyamiz: 2012₃ = 2·3³ + 1·3¹ + 2·3⁰.",
+        "= 54 + 3 + 2 = 59.",
+        "59 : 5 = 11, qoldiq 4.",
+        "11 : 5 = 2, qoldiq 1.",
+        "2 : 5 = 0, qoldiq 2.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 214₅."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "1000 sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1750"
+       },
+       "qadamlar": [
+        "1000 : 8 = 125, qoldiq 0.",
+        "125 : 8 = 15, qoldiq 5.",
+        "15 : 8 = 1, qoldiq 7.",
+        "1 : 8 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 1750₈."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "64 sonini 4 lik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000"
+       },
+       "qadamlar": [
+        "64 : 4 = 16, qoldiq 0.",
+        "16 : 4 = 4, qoldiq 0.",
+        "4 : 4 = 1, qoldiq 0.",
+        "1 : 4 = 0, qoldiq 1.",
+        "Qoldiqlarni pastdan yuqoriga o‘qiymiz: 1000₄."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya, 2026-oktabr",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "Berilgan sonlardan nechtasi 8B₁₆ + 25₈ sonidan kichik? 1) 10110110₂  2) 10011100₂  3) 10101010₂  4) 10011010₂",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "2"
+    },
+    "qadamlar": [
+     "8B₁₆ + 25₈ = 139 + 21 = 160.",
+     "Sonlar: 10110110₂ = 182, 10011100₂ = 156, 10101010₂ = 170, 10011010₂ = 154.",
+     "160 dan kichigi: 156 va 154 — 2 ta."
+    ]
+   }
+  }
+ ]
+}
