@@ -36,6 +36,7 @@ NAV = {
     "user_groups": [
         (_l("O‘qish"), [
             ("user.tutor", _l("AI tutor"), "sparkle"),
+            ("user.sandbox", _l("Kod muhiti"), "code"),
             ("user.notes", _l("Eslatmalar"), "note"),
             ("user.offline", _l("Oflayn darslar"), "download"),
             ("user.discussions", _l("Muhokamalar"), "message"),

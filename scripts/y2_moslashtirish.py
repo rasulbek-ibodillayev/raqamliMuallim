@@ -1,0 +1,291 @@
+"""Attestatsiya testining Y2 (moslashtirish) topshiriqlari: app/content/y2.json (09.12).
+
+Spetsifikatsiya VI jadvali: II, VI, IX, XI, XII bo'limlarda bittadan Y2 — 35 topshiriqdan 5 tasi. Avval moslashtirish savoli
+faqat 9.1.1 da (bitta) va 1-bo'lim generatorlarida bor edi: attestatsiya testida 5 o'rniga 2 ta Y2 chiqardi. Har bo'limga 12 ta
+(takroriy sinov testlarida ham yangisi tushadi). Juftlar to'g'ri tartibda yoziladi: o'ng ustun skriptda aralashtiriladi
+(urug' — savol kaliti, qayta ishga tushirilganda tartib o'zgarmaydi), kalit (pairs) shundan hisoblanadi.
+Ishga tushirish: .venv/Scripts/python scripts/y2_moslashtirish.py → flask y2-yuklash
+"""
+import json
+import random
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TEXT = "Moslashtiring."
+
+
+def Y(dars, mavzu, juftlar, izoh, d="medium", text=None):
+    """mavzu — savol sarlavhasi; juftlar — [(chap, o'ng), ...] to'g'ri moslik bilan."""
+    return {"dars": dars, "text": text or f"{mavzu}: {TEXT}", "juftlar": juftlar, "izoh": izoh, "difficulty": d}
+
+
+II = [
+    Y("2.1.06", "Qurilma va uning vazifasi", [("Klaviatura", "kiritish qurilmasi"), ("Monitor", "chiqarish qurilmasi"),
+                                             ("Flesh-disk", "tashqi xotira"), ("Protsessor", "ma’lumotni qayta ishlaydi")],
+      "Axborot kompyuterga kirsa — kiritish, chiqsa — chiqarish; saqlasa — xotira; hisoblasa — protsessor."),
+    Y("2.1.04", "Xotira turi va xususiyati", [("Operativ xotira (RAM)", "tok o‘chsa ma’lumot yo‘qoladi"),
+                                             ("Doimiy xotira (ROM)", "BIOS saqlanadi, faqat o‘qiladi"),
+                                             ("Kesh-xotira", "protsessor yonidagi tez bufer"),
+                                             ("Qattiq disk (HDD)", "magnit disklarda uzoq saqlaydi")],
+      "RAM — vaqtinchalik, ROM — o‘zgarmas, kesh — eng tez bufer, HDD — uzoq muddatli."),
+    Y("2.1.03", "Ko‘rsatkich va o‘lchov birligi", [("Protsessor takt chastotasi", "GHz"), ("Xotira hajmi", "Gbayt"),
+                                                  ("Printer chop etish sifati", "dpi"), ("Ma’lumot uzatish tezligi", "bit/s")],
+      "Chastota — gers, hajm — bayt, nuqtalar zichligi — dpi, tezlik — bit/s."),
+    Y("2.1.07", "Port va unga ulanadigan qurilma", [("USB", "flesh-disk, sichqoncha"), ("HDMI", "monitor yoki televizor"),
+                                                   ("RJ-45 (Ethernet)", "simli tarmoq kabeli"), ("3,5 mm audio", "quloqchin yoki kolonka")],
+      "HDMI — tasvir va tovush, RJ-45 — tarmoq, USB — universal ulanish."),
+    Y("2.1.10", "Kompyuter avlodi va element bazasi", [("I avlod", "elektron lampalar"), ("II avlod", "tranzistorlar"),
+                                                     ("III avlod", "integral sxemalar"), ("IV avlod", "katta integral sxemalar (mikroprotsessor)")],
+      "Lampa → tranzistor → integral sxema → katta integral sxema."),
+    Y("2.2.1.01", "Dastur va dasturiy ta’minot sinfi", [("Windows", "operatsion tizim"), ("Antivirus", "xizmatchi dastur (utilita)"),
+                                                       ("Microsoft Word", "amaliy dastur"), ("Python interpretatori", "dasturlash vositasi")],
+      "Tizimni boshqaradi — OT; kompyuterga xizmat qiladi — utilita; foydalanuvchi vazifasi — amaliy; dastur yozish — dasturlash vositasi."),
+    Y("2.2.1.07", "Tezkor tugma va amal", [("Ctrl+C", "nusxa olish"), ("Ctrl+V", "qo‘yish"), ("Ctrl+X", "kesib olish"),
+                                          ("Ctrl+Z", "oxirgi amalni bekor qilish")],
+      "C — copy, V — qo‘yish, X — qaychi (kesish), Z — orqaga.", "easy"),
+    Y("2.2.1.07", "Windows tezkor tugmalari", [("Win+E", "Provodnikni ochish"), ("Win+D", "ish stolini ko‘rsatish"),
+                                              ("Alt+F4", "faol oynani yopish"), ("Alt+Tab", "oynalar orasida almashish")],
+      "E — Explorer, D — Desktop, F4 — yopish, Tab — almashish."),
+    Y("2.2.2.02", "Fayl kengaytmasi va turi", [(".docx", "Word hujjati"), (".xlsx", "Excel jadvali"), (".mp3", "audio fayl"),
+                                              (".exe", "bajariluvchi dastur")],
+      "docx — Word, xlsx — Excel, mp3 — tovush, exe — dastur.", "easy"),
+    Y("2.2.2.02", "Fayl kengaytmasi va mazmuni", [(".jpg", "rasm"), (".mp4", "video"), (".zip", "arxiv"), (".txt", "oddiy matn")],
+      "jpg — rasm, mp4 — video, zip — siqilgan arxiv, txt — formatlanmagan matn.", "easy"),
+    Y("2.2.1.04", "Tushuncha va ta’rifi", [("NTFS", "4 Gbaytdan katta faylni saqlay oladigan fayl tizimi"),
+                                         ("FAT32", "bitta fayl 4 Gbaytdan oshmaydigan fayl tizimi"),
+                                         ("Formatlash", "diskni fayl tizimiga tayyorlash, ma’lumot o‘chadi"),
+                                         ("Defragmentatsiya", "fayl bo‘laklarini diskda bir joyga yig‘ish")],
+      "FAT32 da fayl hajmi 4 Gbayt bilan cheklangan, NTFS da yo‘q."),
+    Y("2.2.1.06", "Litsenziya turi va shartlari", [("Freeware", "bepul, cheklovsiz foydalaniladi"),
+                                                  ("Shareware", "sinov muddatidan keyin pullik"),
+                                                  ("Tijoriy (proprietar)", "sotib olinadi, kodi yopiq"),
+                                                  ("Ochiq kodli (open source)", "kodi ochiq, o‘zgartirish mumkin")],
+      "Free — bepul, share — sinab ko‘rish, tijoriy — pullik, open source — kod ochiq."),
+]
+
+VI = [
+    Y("6.1.09", "Word tezkor tugmasi va amal", [("Ctrl+B", "qalin yozuv"), ("Ctrl+I", "kursiv"), ("Ctrl+U", "tagiga chizish"),
+                                               ("Ctrl+E", "markazga tekislash")],
+      "B — bold, I — italic, U — underline, E — center.", "easy"),
+    Y("6.1.04", "Abzatsni tekislash tugmasi", [("Ctrl+L", "chap chet bo‘yicha"), ("Ctrl+R", "o‘ng chet bo‘yicha"),
+                                              ("Ctrl+E", "markaz bo‘yicha"), ("Ctrl+J", "kenglik bo‘yicha")],
+      "L — left, R — right, E — center, J — justify."),
+    Y("6.1.09", "Tezkor tugma va amal", [("Ctrl+F", "qidirish"), ("Ctrl+H", "almashtirish"), ("Ctrl+P", "chop etish"),
+                                        ("Ctrl+S", "saqlash")],
+      "F — find, H — replace oynasi, P — print, S — save.", "easy"),
+    Y("6.1.01", "Word lentasi bo‘limi va undagi buyruq", [("«Вставка»", "jadval, rasm qo‘yish"),
+                                                         ("«Макет» («Разметка страницы»)", "sahifa hoshiyalari va yo‘nalishi"),
+                                                         ("«Рецензирование»", "imloni tekshirish"), ("«Главная»", "shrift va abzats")],
+      "Qo‘yish — Вставка, sahifa — Макет, tekshirish — Рецензирование, formatlash — Главная."),
+    Y("6.2.1.06", "Excel funksiyasi va vazifasi", [("СУММ", "yig‘indi"), ("СРЗНАЧ", "o‘rta arifmetik"), ("МАКС", "eng katta qiymat"),
+                                                  ("СЧЁТ", "son yozilgan kataklar soni")],
+      "СУММ — sum, СРЗНАЧ — average, МАКС — max, СЧЁТ — count.", "easy"),
+    Y("6.2.1.08", "Shartli funksiya va natijasi", [("ЕСЛИ", "shartga qarab ikki qiymatdan birini beradi"),
+                                                  ("СЧЁТЕСЛИ", "shartni qanoatlantiruvchi kataklar soni"),
+                                                  ("СУММЕСЛИ", "shartni qanoatlantiruvchi qiymatlar yig‘indisi"),
+                                                  ("И", "hamma shart rost bo‘lsa — ИСТИНА")],
+      "…ЕСЛИ qo‘shimchasi — «shart bo‘yicha»; И — mantiqiy «va»."),
+    Y("6.2.1.04", "Havola va uning turi", [("A1", "nisbiy havola"), ("$A$1", "mutlaq havola"), ("$A1", "aralash: ustun qotirilgan"),
+                                          ("A$1", "aralash: satr qotirilgan")],
+      "$ belgisi qaysi qism oldida bo‘lsa, o‘sha qism ko‘chirganda o‘zgarmaydi."),
+    Y("6.2.1.09", "Matematik funksiya va vazifasi", [("КОРЕНЬ", "kvadrat ildiz"), ("ABS", "sonning moduli"), ("ОКРУГЛ", "yaxlitlash"),
+                                                    ("СТЕПЕНЬ", "darajaga ko‘tarish")],
+      "Корень — ildiz, ABS — absolute (modul), Округл — yaxlitlash, Степень — daraja."),
+    Y("6.2.1.10", "Katakdagi xato va sababi", [("#ДЕЛ/0!", "nolga bo‘lish"), ("#ИМЯ?", "funksiya nomi xato yozilgan"),
+                                              ("####", "son ustunga sig‘madi"), ("#ЗНАЧ!", "matn bilan arifmetik amal")],
+      "ДЕЛ — bo‘lish, ИМЯ — nom, #### — kenglik, ЗНАЧ — qiymat turi.", "hard"),
+    Y("6.2.2.01", "Diagramma turi va qo‘llanishi", [("Doiraviy", "butunning qismlari ulushi"), ("Grafik (chiziqli)", "vaqt bo‘yicha o‘zgarish"),
+                                                   ("Gistogramma (ustunli)", "toifalarni solishtirish"),
+                                                   ("Nuqtali", "ikki son kattalik bog‘liqligi")],
+      "Ulush — doira, vaqt — chiziq, solishtirish — ustun, bog‘liqlik — nuqtalar."),
+    Y("6.3.08", "PowerPoint tezkor tugmasi", [("F5", "namoyishni boshidan boshlash"), ("Shift+F5", "joriy slayddan namoyish"),
+                                             ("Esc", "namoyishni to‘xtatish"), ("Ctrl+M", "yangi slayd qo‘shish")],
+      "F5 — boshidan, Shift+F5 — shu slayddan, Esc — chiqish, M — yangi slayd."),
+    Y("6.3.08", "Fayl formati va xususiyati", [(".pptx", "oddiy taqdimot (tahrirlanadi)"), (".ppsx", "darhol namoyish rejimida ochiladi"),
+                                              (".potx", "taqdimot shabloni"), (".pdf", "o‘zgarmas hujjat ko‘rinishi")],
+      "pps — show (namoyish), pot — template (shablon)."),
+]
+
+IX = [
+    Y("9.1.1.02", "Tarmoq turi va qamrovi", [("LAN", "bitta bino yoki tashkilot"), ("MAN", "shahar"), ("WAN", "mamlakatlar va qit’alar"),
+                                            ("PAN", "bir kishi atrofidagi qurilmalar")],
+      "Local — mahalliy, Metropolitan — shahar, Wide — keng, Personal — shaxsiy.", "easy"),
+    Y("9.1.1.03", "Topologiya va tavsifi", [("Shina", "hamma kompyuter bitta umumiy kabelga ulangan"),
+                                           ("Yulduz", "hammasi markaziy qurilmaga ulangan"),
+                                           ("Halqa", "har kompyuter ikki qo‘shnisiga, yopiq zanjir"),
+                                           ("To‘liq bog‘langan", "har kompyuter qolgan hammasiga ulangan")],
+      "Shakli nomidan: shina — bitta chiziq, yulduz — markaz, halqa — doira."),
+    Y("9.1.1.04", "Tarmoq qurilmasi va vazifasi", [("Modem", "raqamli signalni analogga va aksincha o‘giradi"),
+                                                  ("Marshrutizator", "tarmoqlar orasida paket yo‘lini tanlaydi"),
+                                                  ("Kommutator", "paketni faqat kerakli portga yuboradi"),
+                                                  ("Konsentrator (hub)", "signalni hamma portlarga tarqatadi")],
+      "Modulyatsiya — modem, marshrut — router, switch — kerakli portga, hub — hammaga."),
+    Y("9.1.1.06", "Protokol va vazifasi", [("HTTP", "veb-sahifalarni uzatish"), ("FTP", "fayllarni uzatish"),
+                                          ("SMTP", "elektron xat yuborish"), ("POP3", "xatlarni serverdan yuklab olish")],
+      "Hypertext — veb, File — fayl, Simple Mail Transfer — yuborish, Post Office — qabul qilish."),
+    Y("9.1.1.06", "OSI modeli sathi va vazifasi", [("Fizik", "bitlarni muhit orqali uzatish"),
+                                                  ("Tarmoq", "IP-manzil va marshrutni aniqlash"),
+                                                  ("Transport", "TCP/UDP orqali yetkazishni nazorat qilish"),
+                                                  ("Amaliy", "HTTP, FTP kabi foydalanuvchi xizmatlari")],
+      "Pastdan yuqoriga: fizik → … → tarmoq → transport → … → amaliy.", "hard"),
+    Y("9.1.1.05", "Aloqa texnologiyasi va xususiyati", [("Wi-Fi", "simsiz lokal tarmoq"), ("Bluetooth", "yaqin masofadagi qurilmalar aloqasi"),
+                                                       ("Optik tola", "yorug‘lik signali, eng yuqori tezlik"),
+                                                       ("O‘ralgan juftlik", "mis simli kabel, RJ-45 ulagich")],
+      "Optik — yorug‘lik, o‘ralgan juftlik — mis sim, Bluetooth — qisqa masofa."),
+    Y("9.1.2.07", "Tushuncha va ta’rifi", [("DNS", "domen nomini IP-manzilga aylantiradi"), ("IPv4", "32 bitli manzil"),
+                                          ("IPv6", "128 bitli manzil"), ("192.168.1.10", "xususiy (lokal) manzil")],
+      "IPv4 — 4 bayt (32 bit), IPv6 — 128 bit; 192.168.x.x — lokal tarmoq manzillari."),
+    Y("9.2.1.02", "URL qismi va nomi", [("https", "protokol"), ("www.edu.uz", "server (domen) nomi"), ("/kurslar/", "papka yo‘li"),
+                                       ("index.html", "fayl nomi")],
+      "Protokol :// server / yo‘l / fayl.", "easy",
+      text="https://www.edu.uz/kurslar/index.html manzilining qismlarini moslashtiring."),
+    Y("9.2.1.07", "Domen zonasi va ma’nosi", [(".uz", "O‘zbekiston"), (".ru", "Rossiya"), (".edu", "ta’lim muassasalari"),
+                                             (".com", "tijorat tashkilotlari")],
+      "Ikki harfli zona — davlat, edu — education, com — commercial.", "easy"),
+    Y("9.2.1.04", "Qidiruv so‘rovi va natijasi", [("\"axborot xavfsizligi\"", "aynan shu ibora bor sahifalar"),
+                                                 ("informatika -dastur", "«dastur» so‘zi bo‘lmagan sahifalar"),
+                                                 ("site:edu.uz test", "faqat edu.uz saytidan"),
+                                                 ("filetype:pdf darslik", "faqat PDF fayllar")],
+      "Qo‘shtirnoq — aniq ibora, minus — chiqarib tashlash, site: — sayt, filetype: — fayl turi."),
+    Y("9.2.1.03", "Xizmat va uning turi", [("Gmail", "elektron pochta"), ("Google Chrome", "brauzer"), ("Yandex qidiruv", "qidiruv tizimi"),
+                                          ("Google Docs", "hujjat ustida onlayn hamkorlik")],
+      "Brauzer — sahifani ochuvchi dastur, qidiruv tizimi — sahifalarni topuvchi xizmat."),
+    Y("9.2.2.02", "Tahdid va tavsifi", [("Fishing", "soxta sayt yoki xat bilan login-parolni o‘g‘irlash"),
+                                       ("Spam", "ommaviy keraksiz xatlar"),
+                                       ("DDoS", "serverni juda ko‘p so‘rov bilan ishdan chiqarish"),
+                                       ("Troyan", "foydali dastur qiyofasidagi zararli dastur")],
+      "Fishing — «baliq tutish» (aldab ma’lumot olish), DDoS — so‘rovlar bo‘roni."),
+]
+
+XI = [
+    Y("11.1.02", "Zararli dastur va xususiyati", [("Virus", "boshqa fayllarga yozilib ko‘payadi"),
+                                                 ("Chuvalchang (worm)", "tarmoq orqali o‘zi tarqaladi"),
+                                                 ("Troyan", "foydali dastur bo‘lib ko‘rinadi"),
+                                                 ("Shifrlovchi (ransomware)", "fayllarni shifrlab, to‘lov talab qiladi")],
+      "Virus faylga yopishadi, chuvalchang o‘zi tarqaladi, troyan niqoblanadi, shifrlovchi pul so‘raydi."),
+    Y("11.1.02", "Himoya usuli va vazifasi", [("Signatura tahlili", "ma’lum viruslar bazasi bilan solishtirish"),
+                                             ("Evristik tahlil", "shubhali xatti-harakatni aniqlash"),
+                                             ("Karantin", "shubhali faylni ajratib qo‘yish"),
+                                             ("Brandmauer (firewall)", "tarmoq trafigini filtrlash")],
+      "Signatura — ma’lum «iz», evristika — xulq, karantin — ajratish, firewall — tarmoq devori."),
+    Y("11.1.03", "Tushuncha va ma’nosi", [("Identifikatsiya", "foydalanuvchi o‘zini tanishtiradi (login)"),
+                                         ("Autentifikatsiya", "haqiqiyligi tekshiriladi (parol, barmoq izi)"),
+                                         ("Avtorizatsiya", "nimaga ruxsat borligi aniqlanadi"),
+                                         ("Ikki bosqichli autentifikatsiya", "parol va SMS-kod birga")],
+      "Kimsan? → isbotla → nimaga ruxsat?"),
+    Y("11.1.04", "Klassik shifr va usuli", [("Sezar", "har harf alifboda bir xil songa suriladi"),
+                                           ("Atbash", "alifbo teskari o‘giriladi (A↔Z)"),
+                                           ("Vijener", "kalit so‘z harflariga qarab har xil siljish"),
+                                           ("O‘rin almashtirish", "harflar o‘zgarmaydi, tartibi o‘zgaradi")],
+      "Sezar — bitta siljish, Vijener — kalit so‘z, Atbash — oyna."),
+    Y("11.1.04", "Harf va shifrlangan ko‘rinishi", [("A", "D"), ("X", "A"), ("K", "N"), ("O", "R")],
+      "Har harf 3 ta oldinga: A→D, K→N, O→R; X→Y→Z→A (alifbo oxiridan boshiga qaytiladi).", "hard",
+      text="Sezar shifri (ingliz alifbosi, 26 harf, siljish 3): harfni shifrlangan ko‘rinishi bilan moslashtiring."),
+    Y("11.1.05", "Tushuncha va ta’rifi", [("Simmetrik shifrlash", "shifrlash va ochish uchun bitta kalit"),
+                                         ("Asimmetrik shifrlash", "ochiq va yopiq kalitlar juftligi"),
+                                         ("Xesh-funksiya", "qaytarib bo‘lmaydigan qisqa «barmoq izi»"),
+                                         ("Ochiq kalit", "hammaga beriladi, shifrlash uchun")],
+      "Simmetrik — bitta kalit, asimmetrik — ikki kalit, xesh — orqaga qaytmaydi."),
+    Y("11.1.06", "ERI tushunchasi va vazifasi", [("Yopiq kalit", "imzo qo‘yish uchun, faqat egasida"),
+                                                ("Ochiq kalit", "imzoni tekshirish uchun"),
+                                                ("Kalit sertifikati", "kalit egasini tasdiqlaydi"),
+                                                ("E-IMZO", "O‘zbekistondagi ERI dasturi")],
+      "Imzolash — yopiq kalit, tekshirish — ochiq kalit."),
+    Y("11.1.07", "Zaxira nusxa turi va ma’nosi", [("To‘liq", "barcha ma’lumot nusxalanadi"),
+                                                 ("Inkremental", "oxirgi har qanday zaxiradan beri o‘zgarganlar"),
+                                                 ("Differensial", "oxirgi to‘liq zaxiradan beri o‘zgarganlar"),
+                                                 ("Tiklash", "zaxiradan ma’lumotni qaytarish")],
+      "Inkremental — oxirgi zaxiradan, differensial — oxirgi to‘liq zaxiradan.", "hard"),
+    Y("11.2.02", "Portal va vazifasi", [("my.gov.uz", "yagona interaktiv davlat xizmatlari portali"),
+                                       ("lex.uz", "qonunchilik ma’lumotlari milliy bazasi"),
+                                       ("soliq.uz", "soliq xizmatlari"), ("data.gov.uz", "ochiq ma’lumotlar portali")],
+      "my.gov — xizmatlar, lex — qonunlar, soliq — soliq, data — ochiq ma’lumotlar."),
+    Y("11.2.03", "To‘lov vositasi va tavsifi", [("UzCard", "milliy plastik karta tizimi"), ("Payme", "mobil to‘lov xizmati"),
+                                               ("QR-kod orqali to‘lov", "kamera bilan kodni skanerlab to‘lash"),
+                                               ("Internet-banking", "bank hisobini onlayn boshqarish")],
+      "Karta tizimi, mobil ilova, QR, onlayn bank."),
+    Y("11.2.04", "Elektron hujjat aylanishi tushunchasi", [("Elektron hujjat", "ERI bilan tasdiqlangan elektron shakldagi hujjat"),
+                                                          ("Rekvizit", "hujjatning majburiy qismi (sana, raqam, imzo)"),
+                                                          ("Ro‘yxatga olish", "hujjatga raqam va sana berish"),
+                                                          ("Arxivlash", "hujjatni belgilangan muddat saqlash")],
+      "Rekvizit — majburiy maydonlar; ro‘yxatga olish — raqam berish."),
+    Y("11.2.05", "Shaxsga doir ma’lumotlar tushunchasi", [("Ma’lumot subyekti", "ma’lumot tegishli bo‘lgan shaxs"),
+                                                         ("Operator", "ma’lumotlarga ishlov beruvchi tashkilot"),
+                                                         ("Rozilik", "subyektning ishlov berishga ruxsati"),
+                                                         ("Anonimlashtirish", "shaxsni aniqlab bo‘lmaydigan holga keltirish")],
+      "Subyekt — egasi, operator — ishlovchi, rozilik — ruxsat."),
+]
+
+XII = [
+    Y("12.0.09", "Platforma va uning turi", [("WordPress", "CMS"), ("Moodle", "LMS"), ("Coursera", "MOOC"), ("Upwork", "frilans birjasi")],
+      "Sayt — CMS, ta’lim jarayoni — LMS, ommaviy ochiq kurs — MOOC, buyurtma — frilans.", "easy"),
+    Y("12.0.01", "Ijtimoiy tarmoq va asosiy mazmuni", [("Instagram", "rasm va qisqa videolar"), ("Telegram", "messenjer va kanallar"),
+                                                      ("LinkedIn", "kasbiy aloqalar va ish"), ("YouTube", "video xosting")],
+      "LinkedIn — rezyume va ish, YouTube — video, Telegram — kanallar."),
+    Y("12.0.02", "SMM ko‘rsatkichi va ma’nosi", [("Qamrov (reach)", "postni ko‘rgan noyob foydalanuvchilar soni"),
+                                                ("ER (jalb etilganlik)", "layk, izoh va ulashishlarning obunachilarga nisbati"),
+                                                ("Kontent-reja", "postlarni chiqarish jadvali"),
+                                                ("Target reklama", "tanlangan auditoriyaga ko‘rsatiladigan reklama")],
+      "Reach — qamrov, engagement — jalb etilganlik."),
+    Y("12.0.04", "CMS tushunchasi va ma’nosi", [("Shablon (mavzu)", "saytning tashqi ko‘rinishi"), ("Plagin", "qo‘shimcha funksiya"),
+                                               ("Admin panel", "saytni boshqarish oynasi"),
+                                               ("Post", "sanasi bilan chiqadigan blog yozuvi")],
+      "Ko‘rinish — shablon, imkoniyat — plagin, boshqaruv — admin panel."),
+    Y("12.0.06", "LMS elementi va vazifasi", [("Kurs", "darslar va topshiriqlar to‘plami"),
+                                             ("Topshiriq", "o‘quvchi fayl yuklaydi, o‘qituvchi baholaydi"),
+                                             ("Test", "avtomatik baholanadigan savollar"), ("Forum", "mavzu bo‘yicha muhokama")],
+      "Topshiriqni o‘qituvchi, testni tizim baholaydi."),
+    Y("12.0.07", "MOOC platformasi va xususiyati", [("Coursera", "Stenford professorlari asos solgan"), ("edX", "MIT va Garvard asos solgan"),
+                                                   ("Khan Academy", "maktab fanlari bo‘yicha bepul darslar"),
+                                                   ("Stepik", "rus tilidagi onlayn kurslar")],
+      "edX — MIT va Harvard, Coursera — Stanford.", "hard"),
+    Y("12.0.08", "Frilans tushunchasi va ma’nosi", [("Upwork", "xalqaro frilans birjasi"),
+                                                   ("Portfolio", "bajarilgan ishlar namunalari"),
+                                                   ("Xavfsiz bitim", "pul ish topshirilguncha platformada turadi"),
+                                                   ("Reyting va sharhlar", "ijrochining obro‘si")],
+      "Portfolio — namunalar, xavfsiz bitim — kafolat."),
+    Y("12.0.09", "Qisqartma va to‘liq nomi", [("SMM", "Social Media Marketing"), ("CMS", "Content Management System"),
+                                             ("LMS", "Learning Management System"), ("MOOC", "Massive Open Online Course")],
+      "Content — kontent, Learning — ta’lim, Massive Open — ommaviy ochiq.", "easy"),
+    Y("12.0.09", "Vaziyat va mos tizim", [("Maktab kursi, topshiriq va baholash bilan", "LMS"),
+                                         ("Kompaniya saytida yangiliklar chiqarish", "CMS"),
+                                         ("Minglab odamlar uchun ochiq onlayn kurs", "MOOC"),
+                                         ("Mahsulotni ijtimoiy tarmoqda targ‘ib qilish", "SMM")],
+      "Baholash — LMS, sayt — CMS, ommaviy kurs — MOOC, ijtimoiy tarmoq — SMM."),
+    Y("12.0.02", "Xizmat va vazifasi", [("Google Classroom", "sinf yaratib topshiriq berish"), ("Canva", "post va banner dizayni"),
+                                       ("Google Analytics", "sayt tashriflari statistikasi"), ("Hootsuite", "postlarni oldindan rejalashtirish")],
+      "Classroom — sinf, Canva — dizayn, Analytics — statistika, Hootsuite — rejalashtirish."),
+    Y("12.0.01", "Kontent shakli va tavsifi", [("Reels / Shorts", "qisqa vertikal video"), ("Stories", "24 soatdan keyin yo‘qoladigan post"),
+                                              ("Xeshteg (#)", "mavzu bo‘yicha qidirish belgisi"),
+                                              ("Giveaway", "sovg‘a o‘yini orqali obunachi jalb qilish")],
+      "Stories — 24 soat, Reels — qisqa video, # — mavzu belgisi."),
+    Y("12.0.08", "Frilans ishtirokchisi va roli", [("Buyurtmachi", "ishni beradi va to‘laydi"), ("Frilanser", "mustaqil ijrochi"),
+                                                  ("Platforma", "ikkalasini bog‘laydi, komissiya oladi"),
+                                                  ("Texnik topshiriq", "ishga qo‘yiladigan talablar")],
+      "Buyurtmachi — talab va pul, frilanser — ijro, platforma — vositachi.", "easy"),
+]
+
+
+def build():
+    out = []
+    for sec, items in (("2", II), ("6", VI), ("9", IX), ("11", XI), ("12", XII)):
+        assert len(items) == 12, sec
+        for n, it in enumerate(items, 1):
+            left = [a for a, _b in it["juftlar"]]
+            right = [b for _a, b in it["juftlar"]]
+            assert len(set(left)) == len(left) and len(set(right)) == len(right), it["text"]
+            order = list(range(len(right)))
+            random.Random(f"y2:{sec}:{n}").shuffle(order)          # o'ng ustun aralash, qayta ishga tushirganda bir xil
+            shown = [right[i] for i in order]
+            pairs = [shown.index(right[k]) for k in range(len(left))]
+            out.append({"sig": f"y2:{sec}:{n:02d}", "dars": it["dars"], "type": "matching", "difficulty": it["difficulty"],
+                        "text": it["text"], "data": {"left": left, "right": shown}, "answer": {"pairs": pairs},
+                        "explanation": it["izoh"]})
+    path = ROOT / "app" / "content" / "y2.json"
+    path.write_text(json.dumps({"_izoh": __doc__.strip().splitlines()[0], "savollar": out}, ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")
+    print(path.name, "savollar:", len(out))
+
+
+if __name__ == "__main__":
+    build()

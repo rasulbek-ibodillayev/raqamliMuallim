@@ -34,7 +34,9 @@ from . import typed_answer
 from .content_import import check_question
 
 DIR = Path(__file__).resolve().parent.parent / "content" / "oqim"
-THEORY_KINDS = ("text", "callout", "table", "quiz")          # quiz — «Aqliy hujum»: o'tilgan qismdan savol (practice.js)
+THEORY_KINDS = ("text", "callout", "table", "quiz", "mermaid", "sandbox")   # quiz — «Aqliy hujum» (practice.js); mermaid — oldindan
+# chizilgan SVG bilan sxema (09.12, server ishda chizmaydi); sandbox — kod muhiti (JS, HTML, Python, SQL; static/js/sandbox.js)
+SANDBOX_LANGS = ("js", "html", "python", "sql")
 MIN_QUESTIONS = 4                       # kirish + yarim + to'liq + dars testi (takrorlanmasin)
 KINDS = ("hisob", "bilim")
 THEORY_CHARS = 900                      # turning nazariya matni (text, callout) — ortiqcha ma'lumot chalg'itmasin
@@ -84,6 +86,10 @@ def validate(doc: dict) -> list[str]:
                                                     and isinstance(d.get("options"), list) and len(d["options"]) >= 2
                                                     and isinstance(d.get("answer"), int) and 0 <= d["answer"] < len(d["options"])):
                     errs.append(f"{where}: nazariya {k + 1}-blok — aqliy hujum: type=choice, question, options (≥ 2), answer (indeks)")
+                if b.get("kind") == "mermaid" and not (str(d.get("svg") or "").lstrip().startswith("<svg") and d.get("title")):
+                    errs.append(f"{where}: nazariya {k + 1}-blok — sxema: title va oldindan chizilgan svg")
+                if b.get("kind") == "sandbox" and (d.get("lang") not in SANDBOX_LANGS or not str(d.get("code") or "").strip()):
+                    errs.append(f"{where}: nazariya {k + 1}-blok — kod muhiti: lang ({', '.join(SANDBOX_LANGS)}) va code")
             if not t.get("usullar") or any(not m.get("nom") or not m.get("qadamlar") for m in t["usullar"]):
                 errs.append(f"{where}: usullar — nom va qadamlar")
             qs = t.get("savollar") or []

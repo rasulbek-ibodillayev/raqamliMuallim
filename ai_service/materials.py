@@ -197,6 +197,57 @@ def write_questions(conn, cfg: Config, lesson: dict, state: dict, sleep=time.sle
     return report
 
 
+TYPE_MAX = 6          # bitta so'rovda bitta tur uchun savollar
+
+
+def _fits_type(q: dict) -> bool:
+    """Dars oqimi qoidasi (06.12): son yoki ≤ 3 belgili javob — ochiq, qolgani — bitta javobli, 4 variant."""
+    if q["type"] == "open":
+        v = q["answer"]["value"]
+        return bool(re.fullmatch(r"[-+]?\d+([.,]\d+)?", v)) or len(v) <= 3
+    return q["type"] == "single" and len(q["data"].get("options") or []) == 4
+
+
+def write_type_questions(conn, cfg: Config, body: dict, state: dict | None = None, sleep=time.sleep,
+                         clock=time.monotonic) -> list[dict]:
+    """Dars oqimidagi bitta masala turi uchun yangi savollar (09.12): sayt shu turda o'quvchiga yangi savol qolmaganda
+    so'raydi. Ikkinchi oila modeli kalitsiz yechib tekshiradi; natija — questions_after qatorlari shaklida."""
+    code, topic = str(body.get("lesson_code") or "")[:20], str(body.get("topic_code") or "")[:16]
+    n = max(1, min(TYPE_MAX, int(body.get("soni") or 3)))
+    system, pv = prompt("tur_savol")
+    parts = [f"Dars: {code} {_txt(body.get('dars'), 200)}", f"Masala turi: {_txt(body.get('tur'), 200)}",
+             f"Turi: {'hisoblash masalasi' if body.get('kind') == 'hisob' else 'bilim (eslab qolish)'}",
+             f"Savollar soni: {n}"]
+    if body.get("nazariya"):
+        parts.append("Shu tur nazariyasi:\n" + _txt(body["nazariya"], 2500))
+    samples = [_txt(x, 900) for x in (body.get("namunalar") or [])[:6] if _txt(x, 900)]
+    if samples:
+        parts.append("Shu turdagi savollar (uslub namunasi):\n" + "\n---\n".join(samples))
+    have = [_txt(x, 200) for x in (body.get("bor") or [])[:60] if _txt(x, 200)]
+    if have:
+        parts.append("Allaqachon bor — takrorlama:\n" + "\n".join(f"- {x}" for x in have))
+    req = router.Request(profile="quality", kind="tur_savol", json_mode=True, cache=False, prompt_version=pv,
+                         required_keys=("savollar",), max_tokens=5000, temperature=0.7,
+                         messages=[{"role": "system", "content": system}, {"role": "user", "content": "\n\n".join(parts)}])
+    st = state if state is not None else {"last": 0.0, "interval": 0.0}
+    out = _call(conn, cfg, req, st, sleep, clock)
+    raw = json.loads(out["text"]).get("savollar") or []
+    fresh = []
+    for q in (check_question(x) for x in raw[:TYPE_MAX]):
+        if not q or not _fits_type(q):
+            continue
+        row = conn.execute("INSERT INTO ai_savollar (lesson_code, topic_code, sig, question, target, prompt_version) "
+                           "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (sig) DO NOTHING RETURNING id",
+                           (code, topic, signature(q), json.dumps(q, ensure_ascii=False), out["target"], pv)).fetchone()
+        if row:
+            fresh.append((row["id"], q))
+    if fresh:
+        verify(conn, cfg, fresh, cfg.targets[out["target"]].family, st, sleep, clock)
+    ids = [i for i, _q in fresh]
+    return conn.execute("SELECT id, lesson_code, topic_code, sig, question, verdict, check_answer, target, check_target "
+                        "FROM ai_savollar WHERE id = ANY(%s) ORDER BY id", (ids,)).fetchall() if ids else []
+
+
 def verify(conn, cfg: Config, items: list[tuple[int, dict]], family: str, state: dict, sleep=time.sleep,
            clock=time.monotonic) -> dict:
     profile = solver.chain_without(cfg, "tekshiruv", {family})

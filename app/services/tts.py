@@ -26,7 +26,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
 from ..extensions import db
-from ..models import AudioAsset, ContentBlock, Section, Subtopic, Topic
+from ..models import AudioAsset, ContentBlock, ProblemType, Question, Section, Subtopic, Topic
 from . import settings
 
 FORMATS = {"webm": ("webm-16khz-16bit-mono-opus", "audio/webm"), "mp3": ("audio-16khz-32kbitrate-mono-mp3", "audio/mpeg")}
@@ -38,7 +38,9 @@ MB = 1024 * 1024
 # Pleyer o'zi aytadigan iboralar (core.js: tmCheck, tmCode, tmLook, tmRight, tmWrong, tmAskGapSay …)
 UI_PHRASES = ("Kod namunasi. Shu qism tugadi. Tushunarli bo‘ldimi? Endi tushunarli bo‘ldimi? Bu jadval rasm chizma formula kod "
               "tushunarli bo‘ldimi? To‘g‘ri! Davom etamiz. To‘g‘ri javob: Qaysi so‘z tushib qoldi? Diqqat: darsda aytilgan "
-              "gapni to‘ldiring. Savol")
+              "gapni to‘ldiring. Savol "
+              # Dars oqimi eslatmasidagi sarlavhalar va variant harflari (lesson_flow.html: methods_and_entry)
+              "Boshidagi savol: Testda qanday topiladi Yechish usuli usul Shu savolning yechimi Javob: A B C D E F")
 _WORD = re.compile(r"[^\W_]+(?:['’‘ʻʼ`-][^\W_]+)*")
 
 
@@ -110,6 +112,16 @@ def corpus(topic_id: int) -> set[str] | None:
             select(ContentBlock.data, ContentBlock.audio_text).join(Subtopic, ContentBlock.subtopic_id == Subtopic.id)
             .where(Subtopic.topic_id == topic_id, ContentBlock.is_active.is_(True))):
         words |= _words(" ".join(_strings(data or {}))) | _words(audio or "")
+    # Dars oqimi (13h): o'qituvchi rejimi tur nazariyasi, yechish usullari va savol/yechim matnini o'qiydi — ular
+    # content_blocks da emas, problem_types va oqim savollarida (sig «oqim:…»)
+    for title, theory, methods in db.session.execute(
+            select(ProblemType.title, ProblemType.theory, ProblemType.methods).join(Subtopic, ProblemType.subtopic_id == Subtopic.id)
+            .where(Subtopic.topic_id == topic_id)):
+        words |= _words(" ".join([title, *_strings(theory or []), *_strings(methods or [])]))
+    for text, data, expl in db.session.execute(
+            select(Question.text, Question.data, Question.explanation).join(Subtopic, Question.subtopic_id == Subtopic.id)
+            .where(Subtopic.topic_id == topic_id, Question.status == "approved", Question.sig.like("oqim:%"))):
+        words |= _words(" ".join([text or "", expl or "", *_strings(data or {})]))
     return words
 
 
@@ -231,3 +243,43 @@ def stats() -> tuple[int, int]:
     n, size = db.session.execute(select(func.count(), func.coalesce(func.sum(AudioAsset.size_bytes), 0))).one()
     return n, size
 
+
+
+# --- Oldindan tayyorlash (09.12): admin «Dars ovozlari» sahifasi pleyer bo'laklagan matnlarni yuboradi, fon vazifasi ---
+# «tts_pre» ularni mavzu bo'yicha bir marta yaratadi. Yaratilgani o'tkaziladi (qayta ishga tushirish xavfsiz); Azure band
+# yoki oylik limit tugagan bo'lsa — vazifa keyinroq davom etadi. Ikkala format: webm (Chrome, Edge, Android) va mp3 (Safari).
+
+PRE_FORMATS = ("webm", "mp3")
+PRE_MAX_TEXTS = 3000
+
+
+def queue_topic(topic_id: int, texts: list[str]) -> int:
+    """Mavzu matnlarini navbatga qo'yadi (har format — alohida vazifa). → navbatdagi yangi matnlar soni. Commit qilmaydi."""
+    from . import jobs
+    texts = list(dict.fromkeys(norm(t) for t in texts if isinstance(t, str) and norm(t) and len(norm(t)) <= MAX_TEXT))[:PRE_MAX_TEXTS]
+    for i, fmt in enumerate(PRE_FORMATS):
+        jobs.add("tts_pre", {"topic": topic_id, "fmt": fmt, "texts": texts}, key=f"tts_pre:{topic_id}:{fmt}", delay=i * 5)
+    return len(texts)
+
+
+def pregenerate(topic_id: int, fmt: str, texts: list[str]) -> dict:
+    """Vazifa: matnlar ovozini yaratadi. → {"yangi", "bor", "rad"}. Azure band — jobs.Retry (yaratilganlari qoladi)."""
+    from .jobs import Retry
+    rep = {"yangi": 0, "bor": 0, "rad": 0, "xato": 0}
+    if not enabled():
+        return {**rep, "holat": "server ovozi o‘chiq"}
+    for text in texts:
+        try:
+            _asset, new = get(topic_id, text, fmt)
+        except Rejected:
+            rep["rad"] += 1
+            continue
+        except Unavailable as e:
+            if e.reason == "error":          # shu matnning o'zi (masalan, faqat «₁₀.» yoki ruscha menyu nomi) — o'tkaziladi,
+                rep["xato"] += 1             # pleyer uni ovozsiz ko'rsatadi; aks holda vazifa abadiy qayta urinardi (09.12)
+                continue
+            if e.reason in ("busy", "off"):
+                raise Retry(3600 if e.reason == "busy" else 900, f"Azure: {e.reason}") from None
+            return {**rep, "kalit": "Azure kaliti xato"}
+        rep["yangi" if new else "bor"] += 1
+    return rep

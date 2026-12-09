@@ -1,0 +1,25 @@
+{% extends "layouts/panel.html" %}
+{% block title %}{{ _("Dars ovozlari") }}{% endblock %}
+{% block heading %}{{ _("Dars ovozlari") }}{% endblock %}
+{% block page_js %}<script defer src="{{ url_for('static', filename='js/tm-script.js') }}"></script><script defer src="{{ url_for('static', filename='js/teacher.js') }}"></script><script defer src="{{ url_for('static', filename='js/admin-voices.js') }}"></script>{% endblock %}
+{% block content %}
+{# Pleyer bo'laklashi teacher.js da (data-tm-collect): matnlar aynan pleyer aytadigandek olinadi, ovozlar fon vazifasida yaratiladi #}
+{% call page_head(_("Dars ovozlari"), _("O‘qituvchi rejimidagi barcha dars matnlari Azure ovozida bir marta yaratiladi va serverda saqlanadi: o‘quvchi tinglaganda kutmaydi")) %}{% endcall %}
+<section class="card card-pad stack" id="voices" data-topics="{{ topics|tojson|forceescape }}" data-url="{{ url_for('admin.voices_topic', tid=0) }}">
+  <div class="row wrap between">
+    <div class="stack stack-sm">
+      <div class="strong">{{ _("Holat") }}</div>
+      <div class="small muted">
+        {{ _("Server ovozi:") }} {{ _("yoqilgan") if voice.on else (_("o‘chiq — Sozlamalarda «Darsda server ovozi»ni 1 qiling") if voice.key else _("ulanmagan (AZURE_SPEECH_KEY)")) }}
+        · {{ _("%(n)s ta ovoz, %(mb)s MB (ombor %(lim)s MB)", n=voice.n, mb=voice.mb, lim=voice.limit) }}
+        · {{ _("navbatda %(n)s ta mavzu vazifasi", n=voice.pending) }}
+      </div>
+    </div>
+    <button class="btn btn-primary" type="button" data-voices-start {{ 'disabled' if not voice.on }}>{{ icon("volume", "ico-sm") }}{{ _("Barcha ovozlarni yaratish") }}</button>
+  </div>
+  <p class="small muted">{{ _("Har mavzu ikki formatda (webm — Chrome, Edge, Android; mp3 — Safari). Yaratilgani qayta yaratilmaydi; Azure band yoki oylik limit tugasa, fon vazifasi keyinroq davom etadi. Jarayonni «Fon vazifalari»da kuzating.") }}</p>
+  <div class="small" data-voices-log aria-live="polite"></div>
+</section>
+{# Bo'laklash uchun vaqtincha joy (ko'rinmaydi) #}
+<div data-teacher data-tm-collect class="sr-only" aria-hidden="true" data-voices-box></div>
+{% endblock %}

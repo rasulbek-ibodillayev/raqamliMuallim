@@ -386,6 +386,15 @@
         "Har bo‘lakni og‘irliklar bilan o‘nlikka.",
         "Nuqta bilan yozing."
        ]
+      },
+      {
+       "nom": "Darajalarni ayirish",
+       "qadamlar": [
+        "128, 64, 32, 16, 8, 4, 2, 1 ni yozing.",
+        "Oktetdan eng katta darajani ayirib, o‘rniga 1 yozing.",
+        "Qolgan xonalar — 0."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -665,6 +674,15 @@
         "To‘liq bloklar — 255, qoldiq k bir — jadvaldan.",
         "Qolgan oktetlar — 0."
        ]
+      },
+      {
+       "nom": "Ikkilikda yozish",
+       "qadamlar": [
+        "Maskani 32 ta bit qilib yozing: n ta 1, qolgani 0.",
+        "8 tadan bo‘ling.",
+        "Har oktetni o‘nlikka o‘tkazing."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -952,6 +970,15 @@
         "Boshqa oktetda: IP & maska ikkilikda.",
         "Tugun raqami — IP − tarmoq manzili."
        ]
+      },
+      {
+       "nom": "Blok o‘lchami",
+       "qadamlar": [
+        "Maska okteti 255 dan farqli bo‘lsa: blok = 256 − oktet.",
+        "IP oktetidan oshmaydigan, blokka karrali eng katta son — tarmoq okteti.",
+        "Tugun raqami — farq."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1212,6 +1239,15 @@
         "Jami 2^k; kompyuterlarga 2^k − 2.",
         "Bitta tarmoqmi — tarmoq manzillarini solishtiring."
        ]
+      },
+      {
+       "nom": "Blok o‘lchami",
+       "qadamlar": [
+        "Maskaning birinchi to‘liq bo‘lmagan oktetidan blok = 256 − oktet.",
+        "Keyingi nol oktetlar uchun 256 ga ko‘paytiring.",
+        "Kompyuterlar uchun 2 ni ayiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1458,6 +1494,15 @@
         "Oktetlar 0–255 ekanini tekshiring.",
         "Yagona to‘g‘ri tartibni tanlang."
        ]
+      },
+      {
+       "nom": "Variantlarni yig‘ish",
+       "qadamlar": [
+        "Har variant tartibida bo‘laklarni ulang.",
+        "Hosil bo‘lgan manzilda 4 ta oktet va har biri 0–255 ekanini tekshiring.",
+        "Faqat bittasi to‘g‘ri bo‘ladi."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [

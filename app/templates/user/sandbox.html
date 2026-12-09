@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}
+{% from "partials/blocks.html" import render_block with context %}
+{% block page_js %}<script defer src="{{ url_for('static', filename='js/sandbox.js') }}"></script>{% endblock %}
+{% block title %}{{ _("Kod muhiti") }}{% endblock %}
+{% block heading %}{{ _("Kod muhiti") }}{% endblock %}
+{% block content %}
+{# Darsdan tashqari mashq: JavaScript, Python, HTML/CSS, SQL. Kod sandbox iframe'da bajariladi (static/js/sandbox.js) #}
+{% call page_head(_("Kod muhiti"), _("Kod yozing va natijasini darhol ko‘ring. Kod faqat sizning brauzeringizda, xavfsiz muhitda bajariladi")) %}{% endcall %}
+<div class="stack stack-lg">
+  {% for b in blocks %}{{ render_block(b, _("Kod muhiti")) }}{% endfor %}
+</div>
+{% endblock %}

@@ -17,6 +17,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<!DOCTYPE html>\n<html>\n<head><title>Mening sahifam</title></head>\n<body>\n  <h1>Salom!</h1>\n  <p>Bu mening birinchi veb-sahifam.</p>\n</body>\n</html>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -330,6 +340,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<p><b>qalin</b>, <i>kursiv</i>, <u>tagi chizilgan</u>, <s>o‘chirilgan</s></p>\n<p>H<sub>2</sub>O va x<sup>2</sup></p>\n<p><font color=\"red\" size=\"5\">katta qizil</font> matn</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "table",
        "data": {
         "title": "Teglar",
@@ -396,6 +416,15 @@
         "Ularni og‘ma/qalin/tagchiziq guruhlariga ajrating.",
         "Shartga mos matnlarni tanlang."
        ]
+      },
+      {
+       "nom": "Teglar daraxti",
+       "qadamlar": [
+        "Kodni ichma-ich bloklarga ajrating.",
+        "Har matn qaysi teglar ichida ekanini daraxtdan o‘qing.",
+        "Formatni yig‘ing: tashqi teglar ichkilariga ham ta’sir qiladi."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -649,6 +678,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<h1>1-darajali sarlavha</h1>\n<h3>3-darajali sarlavha</h3>\n<p>Abzats matni.<br>Yangi qator.</p>\n<ol type=\"A\" start=\"3\"><li>birinchi</li><li>ikkinchi</li></ol>\n<ul><li>belgili ro‘yxat</li></ul>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -679,6 +718,15 @@
         "start — tartib raqami.",
         "Keyingi bandlar ketma-ket."
        ]
+      },
+      {
+       "nom": "Ro‘yxatni yozib chiqish",
+       "qadamlar": [
+        "start dan boshlab bandlarni ketma-ket raqamlang.",
+        "Raqamni type bo‘yicha belgiga aylantiring (3 → c, C, iii, III).",
+        "So‘ralgan bandni o‘qing."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -911,6 +959,16 @@
        "data": {
         "title": "Eslab qolish kerak bo‘lganlar",
         "body": "Giperhavola: <a href=\"manzil\">matn</a>. Tashqi sahifa — to‘liq URL (https://…), shu saytdagi sahifa — nisbiy yo‘l (about.html), sahifa ichidagi joy — #id (<a href=\"#bob2\"> va <h2 id=\"bob2\">), pochta — mailto:ali@mail.uz, telefon — tel:+998…. target=\"_blank\" — yangi oynada ochish; title — maslahat matni. Rasm ham havola bo‘lishi mumkin: <a href=\"…\"><img …></a>."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<a href=\"https://uz.wikipedia.org\" target=\"_blank\">Vikipediya (yangi oynada)</a><br>\n<a href=\"#oxiri\">Sahifa oxiriga</a>\n<p style=\"margin-top:400px\" id=\"oxiri\">Sahifa oxiri</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
        }
       },
       {
@@ -1232,6 +1290,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%2368a'/%3E%3C/svg%3E\"\n     alt=\"rasm\" width=\"120\" height=\"80\" title=\"Sichqonchani olib keling\">\n<p>alt — rasm ochilmasa chiqadigan matn, width/height — o‘lcham.</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1550,6 +1618,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<table border=\"1\" cellpadding=\"6\">\n  <tr><th colspan=\"2\">Birlashgan sarlavha</th></tr>\n  <tr><td rowspan=\"2\">ikki qator</td><td>A</td></tr>\n  <tr><td>B</td></tr>\n</table>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "table",
        "data": {
         "title": "Misol: <td>42</td><td>21</td><td>-42</td><td rowspan=2>42</td> / <td colspan=2>21</td><td>26</td>",
@@ -1604,6 +1682,15 @@
         "rowspan/colspan li — birlashtirilgan.",
         "Kenglik: px — o‘zi, % — jadvaldan, bo‘sh — qolgan joy."
        ]
+      },
+      {
+       "nom": "Panjara chizish",
+       "qadamlar": [
+        "Jadvalni qog‘ozda katakchalarga chizing.",
+        "colspan — o‘ngga, rowspan — pastga kataklarni birlashtiring.",
+        "Natijani sanang yoki kenglikni hisoblang."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1852,6 +1939,16 @@
        "data": {
         "title": "Eslab qolish kerak bo‘lganlar",
         "body": "Forma: <form action=\"…\" method=\"get|post\">. Elementlar: <input type=\"text\"> (matn), \"password\" (yashirin), \"email\", \"number\", \"date\", \"radio\" (bittasini tanlash — bir xil name), \"checkbox\" (bir nechtasini), \"file\", \"submit\" (yuborish), \"reset\"; <textarea> — ko‘p qatorli matn; <select> <option> — ochiluvchi ro‘yxat (multiple — bir nechtasini tanlash, size — ko‘rinadigan qatorlar); <label for=\"id\">; required — majburiy, placeholder — namuna matn."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<form>\n  <label>Ism: <input type=\"text\" placeholder=\"Ismingiz\"></label><br>\n  <label><input type=\"radio\" name=\"s\"> 9-sinf</label>\n  <label><input type=\"radio\" name=\"s\"> 10-sinf</label><br>\n  <label><input type=\"checkbox\"> Roziman</label><br>\n  <select><option>Toshkent</option><option>Samarqand</option></select>\n  <button type=\"button\">Yuborish</button>\n</form>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
        }
       },
       {
@@ -2173,6 +2270,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<header><h2>Sayt nomi</h2></header>\n<nav><a href=\"#\">Bosh sahifa</a> | <a href=\"#\">Bog‘lanish</a></nav>\n<main><article><h3>Maqola</h3><p>Asosiy mazmun.</p></article></main>\n<footer><small>© 2026</small></footer>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -2491,6 +2598,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<table border=\"1\" width=\"300\">\n  <tr><td width=\"100\">100</td><td>qolgan kenglik</td></tr>\n</table>\n<p><b><i>ichma-ich</i> teglar</b> va <mark>ajratilgan</mark> matn</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -2521,6 +2638,15 @@
         "Ro‘yxat bandlari — alohida qatorlar.",
         "Formatni teglar stekidan aniqlang."
        ]
+      },
+      {
+       "nom": "Brauzer kabi chizish",
+       "qadamlar": [
+        "Kodni yuqoridan pastga o‘qib, ekranda ko‘rinishini chizing.",
+        "Blokli teglar yangi qatordan, satr ichidagilar shu qatorda.",
+        "So‘ralganini chizmadan sanang."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [

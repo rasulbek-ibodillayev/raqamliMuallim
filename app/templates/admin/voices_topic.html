@@ -1,0 +1,8 @@
+{% from "partials/blocks.html" import render_block with context %}
+{# Dars oqimi nazariyasi (lesson_flow.html 1-bosqich bilan bir xil belgilash): admin «Dars ovozlari» bo'laklashi uchun #}
+{% for t in types %}
+<section class="stack stack-lg" data-toc-section data-voices-sec>
+  <div class="prose"><h2>{{ t.title }}</h2></div>
+  {% for b in t.theory or [] %}<div data-tm-block="{{ b.kind }}" data-tm-id="t{{ t.id }}-{{ loop.index0 }}">{{ render_block(b, t.title) }}</div>{% endfor %}
+</section>
+{% endfor %}

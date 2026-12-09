@@ -168,9 +168,65 @@ def _exam(user_id: int, mastered: set[int]) -> list[at.Picked]:
     for sec, k in slots.items():
         match_plan.update(by_relevance(k, {s: match[s] for s, x in secs.items() if x == sec}))
     single_plan = by_relevance(n - sum(match_plan.values()), single, less=slots)
-    picked = at.pick_questions(user_id, single_plan, types=("single",)) + at.pick_questions(user_id, match_plan, types=("matching",))
+    picked = _by_difficulty(user_id, single_plan) + at.pick_questions(user_id, match_plan, types=("matching",))
     order = {sid: i for i, sid in enumerate(_content_order({p.subtopic_id for p in picked}))}
     return sorted(picked, key=lambda p: order[p.subtopic_id])       # bo'limlar tartibida, Y2 o'z bo'limi ichida
+
+
+LEVELS = ("easy", "medium", "hard")
+APPLY = "Qo'llash"            # spetsifikatsiyada bo'lim darajasi: «Bilish» yoki «Qo'llash»
+
+
+def exam_mix(n: int) -> dict[str, int]:
+    """Attestatsiya testi Y1 qismining qiyinlik taqsimoti — haqiqiy attestatsiya savollari (darslar boshidagi, sig
+    «oqim:…:att») qiyinligi nisbatida (09.12: avval bankdagi nisbat chiqib, test asosan oson savollardan iborat edi)."""
+    rows = dict(db.session.execute(select(Question.difficulty, func.count()).where(
+        Question.sig.like("oqim:%:att"), Question.status == "approved").group_by(Question.difficulty)).all())
+    shares = {d: rows[d] for d in LEVELS if rows.get(d)}
+    return _largest_remainder(n, shares, {d: n for d in shares}) if shares else {}
+
+
+def _by_difficulty(user_id: int, plan: dict[int, int]) -> list[at.Picked]:
+    """Y1 savollari reja bo'yicha, qiyinligi exam_mix nisbatida: o'rta va qiyin o'rinlar avval spetsifikatsiyada
+    «Qo'llash» darajali bo'limlarga. Biror qiyinlikda savol yetmasa — o'sha darsdan boshqa qiyinlikdagisi."""
+    from .spec_catalog import load_catalog
+    slots = [sid for sid, k in plan.items() for _ in range(k)]
+    mix = exam_mix(len(slots))
+    if not mix:
+        return at.pick_questions(user_id, plan, types=("single",))
+    level = {str(b["kod"]): b.get("daraja") for b in load_catalog()["bolimlar"]}
+    sec = dict(db.session.execute(select(Subtopic.id, Section.code).join(Topic, Topic.id == Subtopic.topic_id)
+                                  .join(Section, Section.id == Topic.section_id).where(Subtopic.id.in_(list(plan)))).all())
+    random.shuffle(slots)
+    slots.sort(key=lambda sid: level.get(str(sec.get(sid))) != APPLY)          # «Qo'llash» o'rinlari oldinda
+    want: dict[str, dict[int, int]] = {d: {} for d in LEVELS}
+    i = 0
+    for d in ("hard", "medium", "easy"):
+        for sid in slots[i:i + mix.get(d, 0)]:
+            want[d][sid] = want[d].get(sid, 0) + 1
+        i += mix.get(d, 0)
+    picked: list[at.Picked] = []
+    for d in LEVELS:
+        picked += at.pick_questions(user_id, want[d], d, types=("single",))
+    have = {p.question_id for p in picked}
+    short = {sid: k - sum(1 for p in picked if p.subtopic_id == sid) for sid, k in plan.items()}
+    for d in ("medium", "easy", "hard"):                                       # yetmagan o'rinlar
+        need = {sid: k for sid, k in short.items() if k > 0}
+        if not need:
+            break
+        for p in at.pick_from_bank(user_id, {sid: k + len(have) for sid, k in need.items()}, d, ("single",)):
+            if p.question_id not in have and short[p.subtopic_id] > 0:
+                picked.append(p)
+                have.add(p.question_id)
+                short[p.subtopic_id] -= 1
+    need = {sid: k for sid, k in short.items() if k > 0}
+    if need:              # bankda yo'q — istalgan qiyinlikda generator yoki AI zahirasidan (test 35 tadan kam bo'lmasin)
+        for p in at.pick_questions(user_id, need, types=("single",)):
+            if p.question_id not in have and short[p.subtopic_id] > 0:
+                picked.append(p)
+                have.add(p.question_id)
+                short[p.subtopic_id] -= 1
+    return picked
 
 
 def _content_order(sids: set[int]) -> list[int]:
@@ -335,9 +391,16 @@ def _by_type(user_id: int, sids: list[int], at_least: int = 0) -> list[at.Picked
         if row is not None:
             picked.append(at.Picked(row.id, row.version, pt.subtopic_id, row.type, row.time_limit_s or at.DEFAULT_SECONDS))
             have.add(row.id)
+        elif not pt.generator and (row := _type_reserve(user_id, pt.id, have)) is not None:
+            # Turda yangi savol qolmadi: AI shu tur uchun tuzgan, ekspertizadagi savol (talab 2026-11-24) — shu o'quvchiga
+            picked.append(at.Picked(row.id, row.version, pt.subtopic_id, row.type, row.time_limit_s or at.DEFAULT_SECONDS))
+            have.add(row.id)
         elif pt.generator:
             made = generator.make(pt.subtopic_id, 1, names=[pt.generator], ptype_id=pt.id)
             picked += [at.Picked(q.id, q.version, q.subtopic_id, q.type, q.time_limit_s or at.DEFAULT_SECONDS) for q in made]
+            # Yangi savol bankka tushdi va o'quvchi uni hali ko'rmagan: keyingi o'rinda bankdan yana o'zi tanlanib, bitta testda
+            # ikki marta chiqardi (natijada error_items upsert'i CardinalityViolation bilan yiqilardi)
+            have.update(q.id for q in made)
         else:
             # Zaxira tugagan (dars bir necha marta qayta o'zlashtirilgan, 08.12): turning ko'rilgan savollaridan — eng uzoq vaqt
             # oldin ko'rilgani birinchi, shunda ketma-ket testlarda bir xil savollar takrorlanmaydi
@@ -348,7 +411,27 @@ def _by_type(user_id: int, sids: list[int], at_least: int = 0) -> list[at.Picked
             if row is not None:
                 picked.append(at.Picked(row.id, row.version, pt.subtopic_id, row.type, row.time_limit_s or at.DEFAULT_SECONDS))
                 have.add(row.id)
+    _ask_ai(user_id, [t for t in types if not t.generator], have)
     return picked
+
+
+def _type_reserve(user_id: int, pt_id: int, have: set[int]):
+    """Turdagi AI zahirasidan bitta savol (seen.ai_reserve: «tayyor», ekspertizada, hech kimga berilmagan); qator
+    qulflanadi — bir vaqtda ikki o'quvchiga tushmaydi."""
+    return db.session.execute(
+        select(Question.id, Question.version, Question.type, Question.time_limit_s)
+        .where(Question.ptype_id == pt_id, seen.ai_reserve(), seen.is_new(user_id), Question.id.not_in(have) if have else true())
+        .order_by(Question.id).limit(1).with_for_update(skip_locked=True, of=Question)).first()
+
+
+def _ask_ai(user_id: int, types, have: set[int]) -> None:
+    """Turda o'quvchiga yangi savol oz qolgan bo'lsa — AI yangilarini tuzadi (fon vazifasi, ai_drafts.want_type_questions)."""
+    from . import ai_drafts
+    for pt in types:
+        left = db.session.scalar(select(func.count()).select_from(Question).where(
+            Question.ptype_id == pt.id, Question.status == "approved", seen.is_new(user_id),
+            Question.id.not_in(have) if have else true()))
+        ai_drafts.want_type_questions(pt.id, left)
 
 
 def _lesson(user_id: int, sid: int) -> list[at.Picked]:

@@ -109,6 +109,11 @@ def _pick(user_id: int, pt: ProblemType, purpose: str, avoid: set[int]) -> Quest
         q = made[0] if made else None
     if q is None:                                   # hammasi ko'rilgan — oqim to'xtamasin
         q = db.session.scalar(base.order_by(*order, func.random()).limit(1))
+    if not pt.generator:                            # yangi savol oz qoldi — AI shu tur uchun yangilarini tuzadi (09.12)
+        from . import ai_drafts
+        left = db.session.scalar(select(func.count()).select_from(Question).where(
+            Question.ptype_id == pt.id, Question.status == "approved", seen.is_new(user_id)))
+        ai_drafts.want_type_questions(pt.id, left - (1 if q is not None else 0))
     if q is not None:
         seen.mark(user_id, [q.id])
     return q

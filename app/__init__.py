@@ -183,6 +183,15 @@ def create_app(config: dict | None = None) -> Flask:
         """Oldindan tayyorlangan SVG sxemani <img src="data:..."> uchun (partials/blocks.html)."""
         return base64.b64encode((value or "").encode()).decode()
 
+    @app.template_filter("svg_width")
+    def svg_width(value: str) -> int:
+        """Mermaid SVG ning tabiiy kengligi (style="max-width: Npx" yoki viewBox): sxema undan kattalashtirilmaydi —
+        tor (vertikal) sxema butun kenglikka cho'zilib, yozuvlari ulkan bo'lib ketmasin. Topilmasa — 0."""
+        import re
+        head = (value or "")[:1000]
+        m = re.search(r"max-width:\s*([\d.]+)px", head) or re.search(r'viewBox="[-\d.]+\s+[-\d.]+\s+([\d.]+)', head)
+        return int(float(m.group(1))) if m else 0
+
     @app.template_filter("md_inline")
     def md_inline(value):
         """AI matnidagi **qalin** va `kod` (partials/ai_blocks.html): avval ekranlanadi, keyin faqat shu ikki belgi."""

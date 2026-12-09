@@ -563,6 +563,38 @@ def tutor_stream(token):
     return Response(lines, mimetype="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
+# Kod muhiti (09.12): JavaScript, HTML/CSS, Python, SQL — darsdan tashqari mashq qilish uchun (partials/blocks.html «sandbox»)
+SANDBOX_SAMPLES = (
+    ("js", "JavaScript", """let sonlar = [3, 7, 2, 9];
+let yig = 0;
+for (let x of sonlar) {
+    yig += x;
+}
+console.log("Yig‘indi:", yig);
+console.log("Eng kattasi:", Math.max(...sonlar));"""),
+    ("python", "Python", """sonlar = [3, 7, 2, 9]
+print("Yig‘indi:", sum(sonlar))
+for i, x in enumerate(sonlar, 1):
+    print(i, x * x)"""),
+    ("html", "HTML / CSS", """<h2 style="color: #2563eb">Salom, dunyo!</h2>
+<p>Bu <b>HTML</b> sahifa.</p>
+<ol>
+  <li>Birinchi</li>
+  <li>Ikkinchi</li>
+</ol>"""),
+    ("sql", "SQL", """CREATE TABLE oquvchi (id INTEGER PRIMARY KEY, ism TEXT, sinf INTEGER, ball INTEGER);
+INSERT INTO oquvchi (ism, sinf, ball) VALUES
+  ('Ali', 9, 85), ('Vali', 10, 92), ('Gulnora', 9, 78), ('Sardor', 11, 95);
+SELECT ism, ball FROM oquvchi WHERE sinf >= 10 ORDER BY ball DESC;"""),
+)
+
+
+@bp.get("/muhit")
+def sandbox():
+    blocks = [{"kind": "sandbox", "data": {"lang": k, "title": t, "code": c}} for k, t, c in SANDBOX_SAMPLES]
+    return render_template("user/sandbox.html", blocks=blocks)
+
+
 @bp.get("/tutor")
 def tutor():
     from .test import is_dev

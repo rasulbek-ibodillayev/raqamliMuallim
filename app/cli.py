@@ -90,6 +90,103 @@ def init_app(app):
                 raise click.ClickException(f"{code}: {len(e.errors)} ta xato, bazaga yozilmadi")
             click.echo(f"{code}: {r['turlar']} tur, yangi savol {r['savollar']}, yangilangan {r['yangilandi']}, arxivlangan {r['arxivlandi']}")
 
+    @app.cli.command("y2-yuklash")
+    def load_y2():
+        """Attestatsiya testining Y2 (moslashtirish) savollari: app/content/y2.json (scripts/y2_moslashtirish.py, 09.12).
+        Avval hammasi tekshiriladi; qayta yuklash xavfsiz (o'zgargan savol — yangi versiya, fayldan chiqqani arxivlanadi)."""
+        import json
+        from pathlib import Path
+
+        from sqlalchemy import select
+
+        from .extensions import db
+        from .models import Question, Subtopic
+        from .services import question_bank as qb
+        from .services.content_import import check_question
+        items = json.loads((Path(app.root_path) / "content" / "y2.json").read_text(encoding="utf-8"))["savollar"]
+        subs = dict(db.session.execute(select(Subtopic.code, Subtopic.id)).all())
+        errs = [f"{q['sig']}: {e}" for q in items for e in check_question(q)] +                [f"{q['sig']}: katalogda yo'q dars {q['dars']}" for q in items if q["dars"] not in subs]
+        if errs:
+            for e in errs[:30]:
+                click.echo(f"  - {e}", err=True)
+            raise click.ClickException(f"{len(errs)} ta xato, bazaga yozilmadi")
+        new = changed = 0
+        for q in items:
+            have = db.session.scalar(select(Question).where(Question.sig == q["sig"]))
+            before = have.version if have is not None else None
+            payload = {"subtopic_id": subs[q["dars"]], "type": "matching", "difficulty": q["difficulty"], "text": q["text"],
+                       "data": q["data"], "answer": q["answer"], "explanation": q["explanation"], "time_limit_s": None}
+            row = qb.save(payload, None, have.id if have is not None else None, status="approved", commit=False)
+            if have is None:
+                row.source, row.sig = "ai", q["sig"]
+                new += 1
+            elif row.version != before:
+                changed += 1
+        sigs = {q["sig"] for q in items}
+        gone = [q for q in db.session.scalars(select(Question).where(Question.sig.like("y2:%"), Question.status != "archived"))
+                if q.sig not in sigs]
+        for q in gone:
+            q.status = "archived"
+        db.session.commit()
+        click.echo(f"Y2: {len(items)} savol — yangi {new}, yangilangan {changed}, arxivlangan {len(gone)}")
+
+    @app.cli.command("qoshimcha-yuklash")
+    def load_extra():
+        """Qo'shimcha savollar: app/content/qoshimcha.json (scripts/ys — kurs uy vazifalari, 09.12) → dars turiga, tasdiqlangan.
+        Darsda deyarli bir xil savol bo'lsa (trigram ≥ 0,9) o'tkaziladi; qayta yuklash xavfsiz, fayldan chiqqani arxivlanadi."""
+        import json
+        from pathlib import Path
+
+        from sqlalchemy import select
+
+        from .extensions import db
+        from .models import ProblemType, Question, Subtopic
+        from .services import ai_drafts
+        from .services import question_bank as qb
+        from .services.content_import import check_question
+        items = json.loads((Path(app.root_path) / "content" / "qoshimcha.json").read_text(encoding="utf-8"))["savollar"]
+        subs = dict(db.session.execute(select(Subtopic.code, Subtopic.id)).all())
+        errs = [f"{q['sig']}: {e}" for q in items for e in check_question(q)] +                [f"{q['sig']}: katalogda yo'q dars {q['dars']}" for q in items if q["dars"] not in subs]
+        if errs:
+            for e in errs[:30]:
+                click.echo(f"  - {e}", err=True)
+            raise click.ClickException(f"{len(errs)} ta xato, bazaga yozilmadi")
+        types: dict[int, list[int]] = {}
+        for pid, sid in db.session.execute(select(ProblemType.id, ProblemType.subtopic_id)
+                                           .order_by(ProblemType.subtopic_id, ProblemType.position, ProblemType.id)):
+            types.setdefault(sid, []).append(pid)
+        grams: dict[int, list] = {}
+        rep = {"yangi": 0, "yangilangan": 0, "oxshash": 0}
+        for q in items:
+            sid = subs[q["dars"]]
+            have = db.session.scalar(select(Question).where(Question.sig == q["sig"]))
+            if have is None:
+                g = ai_drafts._grams(q["text"], q.get("data"))
+                if any(ai_drafts.similar(g, k) >= ai_drafts.SIMILAR for k in ai_drafts._known(sid, grams)):
+                    rep["oxshash"] += 1
+                    continue
+                ai_drafts._known(sid, grams).append(g)
+            before = have.version if have is not None else None
+            payload = {"subtopic_id": sid, "type": q["type"], "difficulty": q["difficulty"], "text": q["text"],
+                       "data": {**q["data"], "manba": q.get("manba")}, "answer": q["answer"], "explanation": q.get("explanation"),
+                       "time_limit_s": None}
+            row = qb.save(payload, None, have.id if have is not None else None, status="approved", commit=False)
+            pts = types.get(sid) or []
+            row.ptype_id = pts[min(q.get("tur") or 0, len(pts) - 1)] if pts else None
+            if have is None:
+                row.source, row.sig = "import", q["sig"]
+                rep["yangi"] += 1
+            elif row.version != before:
+                rep["yangilangan"] += 1
+        sigs = {q["sig"] for q in items}
+        gone = [q for q in db.session.scalars(select(Question).where(Question.sig.like("ys:%"), Question.status != "archived"))
+                if q.sig not in sigs]
+        for q in gone:
+            q.status = "archived"
+        db.session.commit()
+        click.echo(f"Qo'shimcha: {len(items)} savol — yangi {rep['yangi']}, yangilangan {rep['yangilangan']}, "
+                   f"o'xshashi bor (o'tkazildi) {rep['oxshash']}, arxivlangan {len(gone)}")
+
     @app.cli.command("katalog-yuklash")
     @click.option("--versiya", default="2025", help="ai_service/spetsifikatsiya/<versiya>.json va darslar-<versiya>.json")
     @click.option("--eskilarini-almashtirish", "replace", is_flag=True,

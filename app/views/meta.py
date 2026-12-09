@@ -1,5 +1,5 @@
 """Barcha ekranlar ro'yxati (ishlab chiqish va dizaynni ko'rib chiqish uchun)."""
-from flask import Blueprint, render_template
+from flask import Blueprint, current_app, render_template
 
 bp = Blueprint("meta", __name__)
 
@@ -160,6 +160,21 @@ def favicon():
     return send_from_directory(current_app.static_folder, "icons/favicon-32.png", mimetype="image/png", max_age=86400)
 
 
+# Kod muhiti ishlovchisi (09.12): darsdagi «Kod muhiti» bloki (static/js/sandbox.js) uni sandbox iframe'da
+# (allow-scripts, opaque origin — sayt cookie va DOM'iga yo'l yo'q) ochadi. Kod Web Worker'da bajariladi, vaqt tugasa to'xtatiladi.
+# Python (Pyodide) va SQL (sql.js) — WebAssembly, CDN dan faqat birinchi ishga tushirishda yuklanadi (server ishlamaydi).
+SANDBOX_CDN = "https://cdn.jsdelivr.net"
+
+
+@bp.get("/muhit/ishga")
+def sandbox_runner():
+    from flask import g
+    g.csp_extra = SANDBOX_CDN
+    resp = current_app.make_response(render_template("meta/sandbox_runner.html", cdn=SANDBOX_CDN))
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    return resp
+
+
 @bp.get("/xato/<int:code>")
 def error_preview(code):
     """Xato sahifalarini /ekranlar ro'yxatidan ko'rish uchun."""
@@ -197,12 +212,17 @@ def sample_topic(kind):
     from sqlalchemy import select
 
     from ..extensions import db
-    from ..models import ContentBlock, Subtopic, Topic
+    from sqlalchemy import or_
+
+    from ..models import ContentBlock, ProblemType, Subtopic, Topic
     _dev_tools_only()
     if kind not in ("mavzu", "dars"):
         abort(404)
-    tid = db.session.scalar(select(Topic.id).join(Subtopic).join(ContentBlock)
-                            .where(Topic.is_published.is_(True)).order_by(Topic.id).limit(1))
+    # Dars — bloklari (eski dars) yoki masala turlari (dars oqimi, 13h) bor kichik mavzu
+    has_lesson = or_(select(ContentBlock.id).where(ContentBlock.subtopic_id == Subtopic.id).exists(),
+                     select(ProblemType.id).where(ProblemType.subtopic_id == Subtopic.id).exists())
+    tid = db.session.scalar(select(Topic.id).join(Subtopic).where(Topic.is_published.is_(True), has_lesson)
+                            .order_by(Topic.id).limit(1))
     if tid is None:
         abort(404)
     return redirect(url_for("user.topic" if kind == "mavzu" else "user.lesson_topic", topic_id=tid))

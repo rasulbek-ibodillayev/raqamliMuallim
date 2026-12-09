@@ -27,9 +27,25 @@
 {% elif b.kind == "mermaid" %}
 <figure class="card card-pad stack m-0">
   <figcaption class="eyebrow">{{ d.title or _("Sxema") }}</figcaption>
-  {% if d.svg %}<img class="lesson-diagram" src="data:image/svg+xml;base64,{{ d.svg|b64 }}" alt="{{ d.alt or d.title or _('Sxema') }}">
+  {% if d.svg %}{% set sw = d.svg|svg_width %}<img class="lesson-diagram" src="data:image/svg+xml;base64,{{ d.svg|b64 }}" alt="{{ d.alt or d.title or _('Sxema') }}"{% if sw %} style="max-width: min(100%, {{ [sw, 560]|min }}px)"{% endif %}>
   {% else %}{{ code(d.code or "", "Mermaid") }}{% endif %}
 </figure>
+{% elif b.kind == "sandbox" and d.lang in ("js", "html", "python", "sql") %}
+{# Kod muhiti (09.12): static/js/sandbox.js, ishlovchi — meta.sandbox_runner (sandbox iframe) #}
+{% set langs = {"js": "JavaScript", "html": "HTML / CSS", "python": "Python", "sql": "SQL"} %}
+<section class="card card-pad stack stack-sm sandbox" data-sandbox data-lang="{{ d.lang }}" data-title="{{ d.title or _('Kod muhiti') }}"
+         data-runner="{{ url_for('meta.sandbox_runner') }}">
+  <div class="row between wrap row-sm"><h3 class="m-0 row row-sm">{{ icon("code", "ico-sm") }}<span>{{ d.title or _("Kod muhiti") }}</span></h3><span class="badge">{{ langs[d.lang] }}</span></div>
+  {% if d.izoh %}<p class="small muted m-0">{{ d.izoh }}</p>{% endif %}
+  <textarea class="input sandbox-code" rows="{{ [[(d.code or '').count('\n') + 2, 4]|max, 16]|min }}" spellcheck="false" autocapitalize="off"
+            autocomplete="off" aria-label="{{ _('Kod') }}" data-sandbox-code>{{ d.code }}</textarea>
+  <div class="row row-sm wrap">
+    <button class="btn btn-primary btn-sm" type="button" data-sandbox-run>{{ icon("play", "ico-sm") }}{{ _("Ishga tushirish") }}</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-sandbox-reset>{{ icon("refresh", "ico-sm") }}{{ _("Asl kod") }}</button>
+    <span class="xs muted">{{ _("Ctrl+Enter — ishga tushirish") }}{% if d.lang in ("python", "sql") %} · {{ _("birinchi marta muhit yuklanadi (internet kerak)") }}{% endif %}</span>
+  </div>
+  <pre class="sandbox-out" data-sandbox-out hidden></pre>
+</section>
 {% elif b.kind == "formula" %}
 <div class="stack stack-sm">{% if d.title %}<h3>{{ d.title }}</h3>{% endif %}{{ code(d.tex or "", "TeX") }}</div>
 {% elif b.kind == "video" and d.url and d.url.startswith("https://") %}

@@ -142,3 +142,13 @@ def test_konspekt_limit_tugasa_toxtaydi(conn, cfg, monkeypatch):
     monkeypatch.setattr(tutor, "konspekt", busy)
     rep = tutor.konspekt_all(conn, cfg, ["1.2.1", "1.2.2"], sleep=lambda s: None)
     assert rep["yozildi"] == 0 and rep["qoldi"] == ["1.2.1", "1.2.2"]
+
+
+def test_latex_oddiy_matnga():
+    """09.12: model ba'zan formulani LaTeX da yozadi ($1 \cdot 2^4$) — sayt formulani chizmaydi, oddiy belgilarga aylanadi;
+    kod bloki ichidagi $ belgisi o'zgarmaydi."""
+    from ai_service.tutor import blocks, delatex
+    assert delatex(r"$1 \cdot 2^4 + 0 \cdot 2^{3} = 22_{10}$") == "1 · 2⁴ + 0 · 2³ = 22₁₀"
+    assert delatex(r"$\frac{a}{b} \le 5$ va $A \land \neg B$") == "(a)/(b) ≤ 5 va A ∧ ¬B"
+    assert blocks("```\nx = $a$\n```")[0]["code"] == "x = $a$"
+    assert blocks(r"Javob: $22_{10}$")[0]["text"] == "Javob: 22₁₀"

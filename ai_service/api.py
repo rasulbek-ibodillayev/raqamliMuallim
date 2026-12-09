@@ -4,7 +4,7 @@ import logging
 
 from flask import Flask, Response, g, jsonify, request
 
-from . import db, router, search, tutor
+from . import db, router, search, solver, tutor
 from .config import EMBED_MODEL, Config
 
 ROLES = {"system", "user", "assistant"}
@@ -215,6 +215,23 @@ def create_app(cfg: Config) -> Flask:
         after = request.args.get("dan", 0, type=int) or 0
         limit = request.args.get("soni", materials.QUESTIONS_PAGE, type=int) or materials.QUESTIONS_PAGE
         return jsonify({"savollar": materials.questions_after(conn(), max(0, after), limit)})
+
+    @app.post("/v1/tur-savollari")
+    def tur_savollari():
+        """Dars oqimi turi uchun yangi savollar (09.12, sayt fon vazifasi): {lesson_code, topic_code, dars, tur, kind,
+        nazariya, namunalar, bor, soni} → {"savollar": [questions_after qatori]}. Bir necha o'n soniya davom etadi."""
+        from . import materials
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict) or not body.get("lesson_code") or not body.get("tur"):
+            return _error(400, "bad_request")
+        try:
+            return jsonify({"savollar": materials.write_type_questions(conn(), cfg, body)})
+        except router.UserLimit:
+            return _error(429, "user_limit", limit=cfg.user_daily_limit)
+        except (router.Busy, solver.Stop):
+            return _error(503, "busy")
+        except router.Unavailable:
+            return _error(502, "unavailable")
 
     @app.post("/v1/chizma")
     def chizma():

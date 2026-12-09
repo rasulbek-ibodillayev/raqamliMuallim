@@ -17,6 +17,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "s = \"informatika\"\nprint(s[0], s[-1], s[2:5], s[::-1])\nprint(s.upper(), s.count(\"a\"), s.find(\"m\"), len(s))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "table",
        "data": {
         "title": "'Telegram' indekslari",
@@ -85,6 +95,15 @@
         "Kesma: boshlanish kiradi, oxiri kirmaydi.",
         "Qadam manfiy bo‘lsa — o‘ngdan chapga."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Satrni «Kod muhiti»da yozing.",
+        "Kesma va metodlarni print bilan chiqaring.",
+        "Indekslar jadvali bilan solishtiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -348,6 +367,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "a = [10, 20, 30]\na.append(40)\na.insert(1, 15)\na.remove(30)\nprint(a, len(a), a[-2])\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -378,6 +407,15 @@
         "Metod ro‘yxatni o‘zgartiradimi yoki yangisini qaytaradimi — farqlang.",
         "Natijani element-element yozing."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Ro‘yxat va amallarni «Kod muhiti»ga yozing.",
+        "Har amaldan keyin print(a) qo‘shing.",
+        "O‘zgarishlarni qadam-baqadam kuzating."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -676,6 +714,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "a = [3, 8, 1, 6]\nprint(max(a), min(a), sum(a), sorted(a))\njuftlar = [x for x in range(1, 11) if x % 2 == 0]\nprint(juftlar)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -706,6 +754,15 @@
         "Natija ro‘yxatini yozing.",
         "Ustidan funksiyani qo‘llang."
        ]
+      },
+      {
+       "nom": "Oddiy siklga aylantirish",
+       "qadamlar": [
+        "Generatorni for sikl + if + append ko‘rinishida yozing.",
+        "Siklni qo‘lda bajaring.",
+        "Natija ro‘yxatiga funksiyani qo‘llang."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -960,6 +1017,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "t = (1, 2, 3)\ns = {3, 1, 3, 2, 1}          # takrorlar olib tashlanadi\nd = {\"olma\": 5, \"nok\": 2}\nd[\"uzum\"] = 7\nprint(t[1], s, len(s))\nprint(d, d.get(\"nok\"), list(d.keys()))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -990,6 +1057,15 @@
         "To‘plamda takror yo‘q; lug‘atda kalit takrorlansa oxirgisi qoladi.",
         "Metod natijasini yozing."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Tuzilmani «Kod muhiti»ga yozing.",
+        "type() va len() bilan tekshiring.",
+        "Metoddan keyin print bilan natijani ko‘ring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1253,6 +1329,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "a = [7, 3, 9, 1]\nfor i in range(len(a)):\n    for j in range(len(a) - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n    print(i + 1, \"-o‘tish:\", a)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Pufakchali saralash: har o‘tishdan keyin ro‘yxat holatini kuzating."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1283,6 +1369,15 @@
         "Almashtirishdan keyingi ro‘yxatni yozing.",
         "Kerakli o‘tishda to‘xtang."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing.",
+        "Har o‘tishdan keyin print(a) qo‘shing.",
+        "So‘ralgan o‘tishdagi holatni o‘qing."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [

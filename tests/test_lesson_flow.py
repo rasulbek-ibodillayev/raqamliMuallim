@@ -376,3 +376,79 @@ def test_1_1_kontenti_tekshiriladi(app):
         assert d["attestatsiya"]["manba"]                                 # 08.12: har dars attestatsiya savolidan
         for t in d["turlar"]:
             assert len(t["savollar"]) >= 6 and t["tur"] in fc.KINDS
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_dars_testida_generator_savoli_ikki_marta_chiqmaydi(app, as_role):
+    """09.12 (to'liq tekshiruv): bankdagi savol tugab, generator yangi savol tuzsa — u bankka tushadi va o'quvchi uni hali
+    ko'rmagan; keyingi o'rinda bankdan yana o'zi tanlanib, bitta testda ikki marta chiqardi (testni yakunlash
+    error_items upsert'ida CardinalityViolation bilan yiqilardi)."""
+    as_role("user")
+    with app.app_context():
+        uid = demo_user("user").id
+        tid, (sid,), _doc = _setup(codes=("T.01",))
+        doc = {"darslar": [{"kod": "T.01", "turlar": [{**_type("T.01g", n=1), "generator": "hex_dec_open"}]}]}
+        fc.load(doc)
+        for _ in range(3):
+            st = lf.state(uid, sid)
+            st.done = True                                                 # dars o'qildi (yiqilgan test uni boshiga qaytaradi)
+            db.session.commit()
+            spec = tb.build(uid, "lesson", subtopic_id=sid)
+            ids = [p.question_id for p in spec.parts[0]]
+            assert len(ids) == 3 and len(set(ids)) == 3
+            a = at.create(uid, spec)
+            at.finish(a)                                                   # javobsiz — hammasi xato, yiqilmaydi
+            db.session.commit()
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_server_ovozi_dars_oqimi_matnini_taniydi(app):
+    """09.12: dars oqimida kontent content_blocks da emas — server ovozi (tts.corpus) tur nazariyasi, usullar va oqim
+    savollari matnini ham tanishi kerak, aks holda o'qituvchi rejimida Azure ovozi hech qachon yaratilmasdi."""
+    from app.services import tts
+    with app.app_context():
+        tid, _sids, _doc = _setup()
+        words = tts.corpus(tid)
+        assert {"nazariyasi", "birinchi", "ikkinchi", "usul"} <= words                  # tur nazariyasi va usullar nomi
+        assert tts._words("T.01a nazariyasi. Shu savolning yechimi. Javob: B") <= words  # eslatma sarlavhalari va harflar
+        assert not tts._words("Bugun ob-havo juda yaxshi") <= words
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_tur_savoli_tugasa_ai_zahirasi_va_yangi_savol_sorovi(app, as_role, monkeypatch):
+    """09.12 (talab 2026-11-24): oqim darsi turida yangi savol tugasa — testga shu turning AI zahirasidagi savoli
+    (ekspertizada, «tayyor») tushadi va AI dan yangi savollar so'raladi (fon vazifasi ai_tur_savol). Javob ekspert
+    navbatiga shu tur bilan yoziladi; tasdiqlansa bankka, rad etilsa o'quvchi natijasidan chiqariladi."""
+    from app.models import Job
+    from app.services import ai_drafts, jobs, seen
+    as_role("user")
+    with app.app_context():
+        uid = demo_user("user").id
+        tid, (sid,), _doc = _setup(codes=("T.01",))
+        pt_a, pt_b = db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == sid).order_by(ProblemType.position)).all()
+        seen.mark(uid, list(db.session.scalars(select(Question.id).where(Question.ptype_id == pt_a.id))))   # A turi tugagan
+        ai = Question(subtopic_id=sid, ptype_id=pt_a.id, type="single", difficulty="easy", text="AI savoli?",
+                      data={"options": ["a", "b", "c", "d"], "ai_check": {"id": 1, "verdict": "tayyor"}}, answer={"keys": [0]},
+                      source="ai", status="review", sig="ai:1")
+        db.session.add(ai)
+        st = lf.state(uid, sid)
+        st.done = True
+        db.session.commit()
+        spec = tb.build(uid, "lesson", subtopic_id=sid)
+        ids = [p.question_id for p in spec.parts[0]]
+        assert ai.id in ids and len(set(ids)) == len(ids) == 3
+        assert db.session.scalar(select(Job).where(Job.key == f"ai_tur:{pt_a.id}")) is not None        # yangisi so'raldi
+        assert db.session.scalar(select(Job).where(Job.key == f"ai_tur:{pt_b.id}")) is None            # B da savol yetarli
+        db.session.rollback()
+
+        # Fon vazifasi: AI xizmati javobi shu turga, ekspert navbatiga yoziladi
+        def post(path, body, timeout):
+            assert path == "/v1/tur-savollari" and body["tur"] == pt_a.title and body["namunalar"]
+            q = {"type": "open", "difficulty": "medium", "text": "Yangi tur savoli: 2 + 3 = ?", "data": {}, "answer": {"value": "5"}}
+            return {"savollar": [{"id": 77, "question": q, "verdict": "tayyor", "check_answer": "5", "check_target": "m"},
+                                 {"id": 78, "question": dict(q), "verdict": "tayyor"}]}          # takror — olinmaydi
+        monkeypatch.setattr(ai_drafts, "_post", post)
+        assert ai_drafts.request_type_questions(pt_a.id) == {"added": 1, "similar": 1, "bad": 0}
+        row = db.session.scalar(select(Question).where(Question.sig == "ai:77"))
+        assert (row.ptype_id, row.status, row.source, row.data["ai_check"]["verdict"]) == (pt_a.id, "review", "ai", "tayyor")
+        assert "ai_tur_savol" in jobs.load_tasks()

@@ -17,6 +17,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "for i in range(2, 12, 4):\n    print(i, end=\" \")\nprint()\nprint(list(range(5)), list(range(10, 0, -3)))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "table",
        "data": {
         "title": "range misollari",
@@ -71,6 +81,15 @@
         "Har aylanishda o‘zgaruvchilarni yangilang.",
         "print joyiga qarang (sikl ichida/tashqarisida)."
        ]
+      },
+      {
+       "nom": "Formula bilan",
+       "qadamlar": [
+        "range(a, b, k) qiymatlar soni: ⌈(b − a) / k⌉.",
+        "Arifmetik progressiya yig‘indisi: (birinchi + oxirgi) · soni / 2.",
+        "Kichik misolda kuzatib tekshiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -339,6 +358,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "n = 1\nqadam = 0\nwhile n < 100:\n    n = n * 3\n    qadam += 1\nprint(\"n =\", n, \"| qadamlar:\", qadam)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -369,6 +398,15 @@
         "Rost — tanani bajaring, qiymatlarni yangilang.",
         "Yolg‘on — sikldan keyingi qatorga o‘ting."
        ]
+      },
+      {
+       "nom": "Aylanishlar sonini hisoblash",
+       "qadamlar": [
+        "Har aylanishda o‘zgarishni toping (+k yoki ·k).",
+        "Shart yolg‘on bo‘ladigan birinchi qiymatni hisoblang.",
+        "Natijani 1–2 aylanishni kuzatib tekshiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -618,6 +656,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "for i in range(1, 10):\n    if i % 4 == 0:\n        continue      # 4 va 8 tashlab ketiladi\n    if i == 7:\n        break         # 7 da sikl to‘xtaydi\n    print(i, end=\" \")\nelse:\n    print(\"break bo‘lmadi\")\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -648,6 +696,15 @@
         "break — sikl tugaydi (else ham bajarilmaydi).",
         "continue — keyingi aylanishga."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing.",
+        "Har aylanish boshida print(i) qo‘shing.",
+        "Qaysi aylanishda break ishlaganini ko‘ring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -895,6 +952,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "for i in range(1, 4):\n    qator = \"\"\n    for j in range(1, 4):\n        qator += str(i * j) + \" \"\n    print(qator)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Ichki sikl tashqi siklning har qadamida to‘liq aylanadi. Kodni o‘zgartirib ko‘ring."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -925,6 +992,15 @@
         "Har biri uchun ichki aylanishlarni yozing.",
         "Yig‘indi — tana bajarilishlari."
        ]
+      },
+      {
+       "nom": "Ko‘paytirish",
+       "qadamlar": [
+        "Ichki sikl tashqi qiymatga bog‘liq bo‘lmasa: jami = tashqi · ichki.",
+        "Bog‘liq bo‘lsa — 1 + 2 + … ko‘rinishida yig‘indi.",
+        "Kichik n da kuzatib tekshiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1174,6 +1250,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "s, k = 0, 0\nfor i in range(3, 15, 3):\n    s += i\n    k += 1\n    print(\"i =\", i, \"s =\", s, \"k =\", k)   # kuzatish jadvali\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Har qadamda o‘zgaruvchilar qiymati chiqariladi — qo‘lda tuzgan jadvalingiz bilan solishtiring."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1204,6 +1290,15 @@
         "Ro‘yxat amallarini aniq bajaring.",
         "Variantlarni boshidan solishtiring."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing.",
+        "Sikl ichiga print qo‘yib, har aylanishni ko‘ring.",
+        "O‘z jadvalingiz bilan solishtiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1474,6 +1569,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "n = 2024\nyig = 0\nwhile n > 0:\n    yig += n % 10     # oxirgi raqam\n    n //= 10          # oxirgi raqamni olib tashlash\nprint(\"Raqamlar yig‘indisi:\", yig)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1504,6 +1609,15 @@
         "n % 10 va n // 10 — raqamlar bilan ishlash.",
         "a, b = b, a % b — EKUB."
        ]
+      },
+      {
+       "nom": "Kichik son bilan sinash",
+       "qadamlar": [
+        "Algoritmga kichik son qo‘ying (masalan, 12).",
+        "Natijani qo‘lda hisoblang.",
+        "Algoritm nima hisoblashini aniqlab, berilgan songa qo‘llang."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [

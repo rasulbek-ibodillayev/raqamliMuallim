@@ -58,6 +58,8 @@ def yoz(mavzu, darslar, att, izoh=""):
            "_izoh": "Dars oqimi kontenti (06.12–08.12 qoidalari): turlar attestatsiya savollaridan, har dars attestatsiya savoli bilan "
                     f"boshlanadi; javoblar scripts/oqim_{mavzu.replace('.', '_')}.py da hisoblangan. {izoh}".strip(),
            "darslar": [{"kod": k, "turlar": t, "attestatsiya": att[k]} for k, t in darslar]}
+    import oqim_vizual                    # ko'rgazmali bloklar (kod muhiti, sxema, jadval) — 09.12
+    oqim_vizual.apply(doc)
     out = ROOT / "app" / "content" / "oqim" / f"{mavzu}.json"
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(out.name, "darslar:", len(darslar), "turlar:", sum(len(t) for _, t in darslar),

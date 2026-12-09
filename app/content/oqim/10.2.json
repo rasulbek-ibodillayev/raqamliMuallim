@@ -17,6 +17,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  p { color: navy; }           /* ichki (style tegi) */\n</style>\n<p>Ichki uslub</p>\n<p style=\"color: crimson\">Satr ichidagi uslub (ustun turadi)</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -335,6 +345,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  p { color: gray; }\n  .muhim { color: green; font-weight: bold; }\n  #yagona { color: red; }\n</style>\n<p>teg selektori</p>\n<p class=\"muhim\">sinf selektori (.muhim)</p>\n<p id=\"yagona\" class=\"muhim\">id selektori (#yagona)</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -650,6 +670,16 @@
        "data": {
         "title": "Eslab qolish kerak bo‘lganlar",
         "body": "Kombinatorlar: A B — A ichidagi barcha B (avlod); A > B — A ning bevosita farzandi B; A + B — A dan keyin darhol kelgan qo‘shni B; A ~ B — A dan keyingi barcha qo‘shni B. Psevdosinflar: :hover (ustiga kelganda), :first-child, :last-child, :nth-child(2n), :visited. Atribut selektori: a[target=\"_blank\"]. Bir elementga bir nechta qoida mos kelsa — ustuvorligi (id, sinf, teg soni) kattasi; teng bo‘lsa — keyin yozilgani."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  div p { color: blue; }        /* div ichidagi barcha p */\n  div > span { color: red; }    /* faqat bevosita farzand */\n  h3 + p { font-style: italic; }/* h3 dan keyingi qo‘shni p */\n  a:hover { color: orange; }\n</style>\n<div><p>div ichidagi p</p><span>farzand span</span></div>\n<h3>Sarlavha</h3><p>qo‘shni p</p>\n<a href=\"#\">ustiga olib keling</a>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
        }
       },
       {
@@ -973,6 +1003,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  p { color: gray; }\n  .qizil { color: red; }\n  #yashil { color: green; }\n  p.qizil { color: purple; }   /* teg + sinf: .qizil dan kuchliroq */\n</style>\n<p class=\"qizil\">sinfli abzats</p>\n<p id=\"yashil\" class=\"qizil\">id ustun turadi</p>\n<div style=\"color: teal\"><p>p uchun qoida bor — meros olinmaydi</p><span>span meros oladi</span></div>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1290,6 +1330,16 @@
        "data": {
         "title": "Eslab qolish kerak bo‘lganlar",
         "body": "Rang: color (matn), background-color (fon); qiymatlar — nom (red), #ff0000, rgb(255,0,0), rgba(…, shaffoflik). Shrift: font-family, font-size (px, em, rem, %), font-weight (bold, 400/700), font-style (italic). Matn: text-align (left, center, right, justify), text-decoration (underline, line-through, none), text-transform (uppercase), line-height, letter-spacing. Ro‘yxat: list-style-type (disc, square, decimal, lower-alpha)."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  h2 { color: #2a6; font-family: Georgia, serif; text-align: center; }\n  p { font-size: 18px; line-height: 1.6; text-decoration: underline; text-transform: uppercase; }\n</style>\n<h2>Sarlavha</h2>\n<p>matn xossalari</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
        }
       },
       {
@@ -1611,6 +1661,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  .quti { width: 120px; padding: 10px; border: 5px solid #36c; margin: 20px; background: #def; }\n  .quti2 { box-sizing: border-box; }\n</style>\n<div class=\"quti\">content-box: 120 + 2·10 + 2·5 = 150px</div>\n<div class=\"quti quti2\">border-box: jami 120px</div>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kenglik qanday hisoblanishini solishtiring: padding va border qo‘shiladimi?"
+       }
+      },
+      {
        "kind": "table",
        "data": {
         "title": "width: 200px; padding: 10px; border: 2px",
@@ -1669,6 +1729,15 @@
         "border-box bo‘lsa — width o‘zi.",
         "Vertikal qo‘shni marginlar — kattasi."
        ]
+      },
+      {
+       "nom": "Qatlamlab chizish",
+       "qadamlar": [
+        "Content qutisini chizing va o‘lchamini yozing.",
+        "Uning atrofiga padding, border, margin qatlamlarini qo‘shing.",
+        "So‘ralgan chegaragacha bo‘lgan kengliklarni qo‘shing."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1901,6 +1970,16 @@
        "data": {
         "title": "Eslab qolish kerak bo‘lganlar",
         "body": "display: block (yangi qatordan, to‘liq kenglik — div, p), inline (qator ichida, width ishlamaydi — span, a), inline-block, none (yashirish), flex, grid. position: static (standart), relative (o‘z joyiga nisbatan siljiydi), absolute (eng yaqin joylashgan ota elementga nisbatan, oqimdan chiqadi), fixed (ekranga nisbatan — aylantirganda qimirlamaydi), sticky. float: left/right — element chetga suriladi, matn uni aylanib oqadi; clear — oqishni to‘xtatish. z-index — ustma-ust tartib."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  .ota { position: relative; height: 90px; background: #eee; }\n  .bola { position: absolute; right: 10px; bottom: 10px; background: #fc6; padding: 4px; }\n  span.blok { display: block; background: #cfc; }\n  .yon { float: left; width: 60px; background: #ccf; margin-right: 8px; }\n</style>\n<div class=\"ota\">relative ota<div class=\"bola\">absolute bola</div></div>\n<span class=\"blok\">display: block bo‘lgan span</span>\n<p><span class=\"yon\">float</span>Matn float qilingan element atrofidan oqib o‘tadi.</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
        }
       },
       {
@@ -2219,6 +2298,16 @@
        "data": {
         "title": "Eslab qolish kerak bo‘lganlar",
         "body": "Moslashuvchan dizayn — sahifa telefon, planshet va kompyuterda qulay ko‘rinishi. Vositalar: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">; foiz va nisbiy birliklar (%, em, rem, vw, vh); media so‘rovlar: @media (max-width: 600px) { … } — ekran 600px gacha bo‘lsa; flexbox (flex-wrap) va grid; max-width: 100% rasmlar uchun. «Mobile first» — avval telefon uchun yozish."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "html",
+        "code": "<style>\n  .panjara { display: flex; flex-wrap: wrap; gap: 8px; }\n  .panjara div { flex: 1 1 140px; background: #def; padding: 10px; }\n  @media (max-width: 400px) { .panjara div { background: #fdc; } }\n</style>\n<div class=\"panjara\"><div>1</div><div>2</div><div>3</div></div>\n<p>Oyna torayganda bloklar yangi qatorga o‘tadi; 400px dan torda rang o‘zgaradi.</p>\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, «Ishga tushirish» tugmasini bosing — sahifa pastda ko‘rinadi (xavfsizlik uchun bu yerda skriptlar ishlamaydi)."
        }
       },
       {

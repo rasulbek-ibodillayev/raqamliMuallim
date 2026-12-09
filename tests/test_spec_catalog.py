@@ -83,9 +83,9 @@ def test_yuklash_va_eskilarini_almashtirish(app):
             assert db.session.scalar(select(func.sum(Section.quota))) == 35
             rel = dict(db.session.execute(select(Subtopic.code, Subtopic.relevance)).all())
             assert max(rel.values()) == 100 and all(0 <= v <= 100 for v in rel.values())
-            # Bo'limlar o'qish bosqichi tartibida: mantiq (3) dasturlashdan (5) oldin, texnik ta'minot (2) keyin
+            # Bo'limlar spetsifikatsiya tartibida (09.12): I, II, …, XII
             order = list(db.session.scalars(select(Section.code).order_by(Section.position)))
-            assert order.index("3") < order.index("5") < order.index("2")
+            assert order == sorted(order, key=int) and order[:3] == ["1", "2", "3"]
             t = {x.code: x.id for x in db.session.scalars(select(Topic))}
             assert db.session.get(TopicPrerequisite, (t["1.2.1b"], t["1.2.1a"])) is not None
             # Har savol o'z bargining darsida (masalan Python savollari 5.3.1x darslarida)

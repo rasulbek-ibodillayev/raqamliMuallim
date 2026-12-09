@@ -270,6 +270,8 @@ svg.faint, .ico.faint, .faint > .ico { color: var(--faint); }
   position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border);
 }
 .focus-bar-inner { max-width: var(--page-w); margin: 0 auto; height: 60px; padding: 0 16px; display: flex; align-items: center; gap: 12px; }
+/* 320 px telefon: dars sarlavhasida 4 tugma sig'ishi uchun (aks holda «Aa» 3 px chiqib, gorizontal surish paydo bo'lardi) */
+@media (max-width: 359px) { .focus-bar-inner { padding: 0 10px; gap: 8px; } }
 .focus-body { flex: 1; width: 100%; max-width: var(--page-w); margin: 0 auto; padding: 24px 16px 120px; }
 .focus-foot {
   position: sticky; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--border);
@@ -737,8 +739,9 @@ a.list-item:hover, button.list-item:hover { background: var(--surface-2); }
   conic-gradient(from 90deg at 2px 2px, transparent 90deg, var(--text) 0) 0 0 / 11px 11px; opacity: .85; }
 
 /* Admin muharrir paneli */
-.split { display: grid; gap: 16px; }
-@media (min-width: 1024px) { .split { grid-template-columns: 300px 1fr; align-items: start; } }
+/* minmax(0, …): ustun ichidagi uzun qatorlar (dars nomi, tugmalar) telefonda ustunni ekrandan kengaytirmasin */
+.split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { .split { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } }
 .tree-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: 14px; color: var(--text-2); }
 .tree-item:hover { background: var(--surface-2); }
 .tree-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 500; }
@@ -910,7 +913,15 @@ a.notif:hover { background: var(--surface-2); }
 .summary-plain::-webkit-details-marker { display: none; }
 .fs-btn { font-weight: 600; font-size: 15px; }
 .lesson-h1 { font-size: 28px; margin-top: 6px; }
-.lesson-diagram { width: 100%; max-width: 420px; margin: 0 auto; color: var(--text); }
+.lesson-diagram { width: 100%; max-width: 560px; margin: 0 auto; color: var(--text); }
+/* Kod muhiti (09.12, static/js/sandbox.js) */
+.sandbox-code { font-family: var(--mono); font-size: 14px; line-height: 1.5; min-height: 96px; resize: vertical; tab-size: 4;
+  background: var(--code-bg); color: #e2e8f0; border-color: transparent; white-space: pre; overflow-x: auto; }
+.sandbox-out { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 13px; white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; }
+.sandbox-out.is-error { border-color: var(--red, #dc2626); color: var(--red, #dc2626); }
+.sandbox-frame { width: 100%; height: 280px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+[data-sandbox-run].is-busy { opacity: .7; cursor: progress; }
 .lesson-layout { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
 .lesson-toc { min-width: 0; }
 .lesson-body { min-width: 0; }

@@ -85,11 +85,13 @@ def init_app(app: Flask) -> None:
     def headers(resp):
         if resp.mimetype == "text/html":
             if g.get("csp_nonce"):
+                # csp_extra — faqat kod muhiti ishlovchisi (meta.sandbox_runner): Pyodide va sql.js CDN dan, Web Worker blob'dan
+                extra = f" {g.csp_extra}" if g.get("csp_extra") else ""
                 resp.headers["Content-Security-Policy"] = (
                     "default-src 'self'; "
-                    f"script-src 'self' 'nonce-{g.csp_nonce}' 'unsafe-eval'; "
+                    f"script-src 'self' 'nonce-{g.csp_nonce}' 'unsafe-eval'{extra}; "
                     "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
-                    "connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; "
+                    f"connect-src 'self'{extra}; media-src 'self' blob:; worker-src 'self'{' blob:' if extra else ''}; manifest-src 'self'; "
                     "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
             resp.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)")
             resp.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")

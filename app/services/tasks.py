@@ -87,3 +87,25 @@ def ai_questions(_data: dict) -> dict:
         return ai_drafts.import_questions()
     except Unavailable:
         return {"xato": "AI xizmati ishlamayapti"}
+
+
+@task("ai_tur_savol", _l("Savoli tugayotgan turga AI savollari"), lane=SLOW, lease=900)
+def ai_type_questions(data: dict) -> dict:
+    """O'quvchida dars oqimi turining yangi savoli tugayapti (ai_drafts.want_type_questions): AI shu tur uslubida yangi
+    savollar tuzadi → ekspert navbati va AI zahirasi. AI xizmati band — 10 daqiqadan keyin, ishlamasa — o'tkaziladi."""
+    from . import ai_drafts
+    from .ai_tutor import Unavailable
+    from .jobs import Retry
+    try:
+        return ai_drafts.request_type_questions(int(data["pt"]))
+    except Unavailable as e:
+        if e.reason == "busy":
+            raise Retry(600, "AI xizmati band") from None
+        return {"xato": "AI xizmati ishlamayapti"}
+
+
+@task("tts_pre", _l("Dars ovozlarini oldindan yaratish"), lane=SLOW, lease=3600)
+def tts_pregenerate(data: dict) -> dict:
+    """Admin «Dars ovozlari»: mavzu matnlari ovozi Azure'da bir marta yaratiladi (services/tts.py, pregenerate)."""
+    from . import tts
+    return tts.pregenerate(int(data["topic"]), data["fmt"], data.get("texts") or [])

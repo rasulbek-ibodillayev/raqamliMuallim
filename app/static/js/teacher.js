@@ -306,6 +306,17 @@
     return steps;
   }
 
+  // Ovozlarni oldindan tayyorlash (admin «Dars ovozlari», 09.12): pleyer aytadigan matnlar aynan shu bo'laklash bilan
+  // olinadi — server ovoz faylini matn xeshi bo'yicha topadi, bo'laklash bir xil bo'lmasa fayl ishlatilmay qolardi.
+  // Avtomatik diqqat savoli (ask) tasodifiy — u tinglash paytida yaratiladi.
+  if (root.hasAttribute("data-tm-collect")) {
+    window.rmTmCollect = function (sec) {
+      return sectionSteps(sec).filter(function (x) { return x.kind !== "ask"; })
+        .map(function (x) { return (x.say || "").replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    };
+    return;
+  }
+
   // ---------------- Ovoz manbalari ----------------
 
   var pickVoice = window.rmTm.voice;               // tm-script.js

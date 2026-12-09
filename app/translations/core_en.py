@@ -696,3 +696,25 @@ EN.update({
     'O‘zlashtirilgan darslardan, avval xato qilinganlari': 'From mastered lessons, mistakes first',
     'Birinchi dars o‘zlashtirilgach ochiladi': 'Opens once the first lesson is mastered',
 })
+# Dars ovozlari va AI tur savollari (2026-12-09)
+EN.update({
+    'Dars ovozlari': 'Lesson voices',
+    'O‘qituvchi rejimidagi barcha dars matnlari Azure ovozida bir marta yaratiladi va serverda saqlanadi: o‘quvchi tinglaganda kutmaydi':
+        'All teacher-mode lesson texts are voiced once with Azure and stored on the server, so learners never wait',
+    'Holat': 'Status',
+    'o‘chiq — Sozlamalarda «Darsda server ovozi»ni 1 qiling': 'off — set “Server voice in lessons” to 1 in Settings',
+    '%(n)s ta ovoz, %(mb)s MB (ombor %(lim)s MB)': '%(n)s voices, %(mb)s MB (storage %(lim)s MB)',
+    'navbatda %(n)s ta mavzu vazifasi': '%(n)s topic jobs queued',
+    'Barcha ovozlarni yaratish': 'Generate all voices',
+    'Har mavzu ikki formatda (webm — Chrome, Edge, Android; mp3 — Safari). Yaratilgani qayta yaratilmaydi; Azure band yoki oylik limit tugasa, fon vazifasi keyinroq davom etadi. Jarayonni «Fon vazifalari»da kuzating.':
+        'Each topic in two formats (webm — Chrome, Edge, Android; mp3 — Safari). Existing voices are not regenerated; if Azure is busy or the monthly limit is reached, the background job resumes later. Track it under “Background jobs”.',
+    'Dars ovozlarini oldindan yaratish': 'Pre-generate lesson voices',
+    'Savoli tugayotgan turga AI savollari': 'AI questions for a type running out of questions',
+    'Kod muhiti': 'Code playground',
+    'Kod': 'Code',
+    'Ishga tushirish': 'Run',
+    'Asl kod': 'Original code',
+    'Ctrl+Enter — ishga tushirish': 'Ctrl+Enter — run',
+    'birinchi marta muhit yuklanadi (internet kerak)': 'the environment loads on first run (internet required)',
+    'Kod yozing va natijasini darhol ko‘ring. Kod faqat sizning brauzeringizda, xavfsiz muhitda bajariladi': 'Write code and see the result instantly. Code runs only in your browser, in a safe sandbox',
+})

@@ -646,6 +646,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "narx = 1200\nsoni = 3\njami = narx * soni\nprint(\"Jami:\", jami)\nsoni = soni + 2          # qiymat qayta beriladi\nprint(\"Yangi soni:\", soni, \"| jami o‘zgarmadi:\", jami)\nprint(type(narx), type(2.5), type(\"matn\"))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -676,6 +686,15 @@
         "Turini aniqlang (int, float, str, bool).",
         "Oxirgi print ni bajaring."
        ]
+      },
+      {
+       "nom": "Dasturni ishga tushirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing.",
+        "Har qiymat berishdan keyin print qo‘shing.",
+        "Chiqqan natijani o‘z jadvalingiz bilan solishtiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -927,6 +946,16 @@
        "data": {
         "title": "Amallar va ustuvorlik",
         "body": "Arifmetik amallar: + − * / (haqiqiy bo‘lish), // (butun bo‘linma), % (qoldiq), ** (daraja). Ustuvorlik: ** → * / // % → + −; teng ustuvorlik — chapdan o‘ngga (** — o‘ngdan). Raqamlarni ajratish: n % 10 — oxirgi raqam, n // 10 % 10 — o‘nliklar, n // 100 % 10 — yuzliklar. Taqqoslash (==, !=, <, >=) va mantiqiy amallar (and, or, not) natijasi — True/False. Testda tez yo‘l: avval darajani, keyin ko‘paytirish-bo‘lishni hisoblang."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "print(7 + 2 * 3)      # avval ko‘paytirish\nprint((7 + 2) * 3)    # qavs birinchi\nprint(2 ** 3 ** 2)    # daraja o‘ngdan chapga\nprint(17 // 5, 17 % 5, 17 / 5)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
        }
       },
       {
@@ -1562,6 +1591,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "# Xatoni toping va tuzating: dastur 1 dan 5 gacha sonlar yig‘indisini chiqarishi kerak\ns = 0\nfor i in range(1, 5):\n    s = s + i\nprint(s)   # kutilgan natija: 15\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Mantiqiy xato: dastur ishlaydi, lekin natija noto‘g‘ri. Tuzatib, qayta ishga tushiring."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1592,6 +1631,15 @@
         "Ishlash paytida to‘xtadimi — bajarilish xatosi (nomiga qarang).",
         "Ishladi, natija xato — mantiqiy."
        ]
+      },
+      {
+       "nom": "Xabar bo‘yicha",
+       "qadamlar": [
+        "Xato xabarining oxirgi qatorini o‘qing (SyntaxError, NameError …).",
+        "Ko‘rsatilgan qator raqamiga qarang.",
+        "Xato nomidan turini aniqlang."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [

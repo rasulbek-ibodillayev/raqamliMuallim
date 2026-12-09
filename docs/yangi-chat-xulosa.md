@@ -1,4 +1,4 @@
-# raqamliMuallim — yangi chat uchun xulosa (2026-12-06)
+# raqamliMuallim — yangi chat uchun xulosa (2026-12-08)
 
 PWA: informatika o'qituvchilarini attestatsiyaga tayyorlaydi (faqat informatika; pedagogika va metodika yo'q).
 Stek: Flask 3, Jinja2, Alpine.js, PostgreSQL 16 + pgvector (Docker: `raqamlimuallim-db-1`), SQLAlchemy 2, Alembic.
@@ -20,18 +20,27 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Token tejash: fayllarni skriptlar o'qiydi, Claude faqat qisqa hisobot va 3–5 namunani ko'radi.
 - Kompyuter qayta yoqilsa — avval Docker Desktop (baza konteynerda).
 
-## Holat (2026-12-06)
-- 1–12, 10b, 10c, 13a–13g, yangi diagnostika, attestatsiyada Y2 va 15 (sertifikat): commit va push qilingan
-  (`backend`, c4ec415, 2026-12-05). dars_v2 va 13h (dars oqimi, 1.1 kontenti, 06.12 tuzatishlari, 1.1 qayta qurilishi) — **commit
-  qilinmagan**, ishchi papkada; faqat foydalanuvchi aytganda commit (o'zbekcha xabar).
-  Commitga kirmaydi: `.claude/launch.json` (vaqtincha `raqamliMuallim-sinov` va `ai-xizmat` — commitdan oldin
-  `git checkout`, keyin qaytariladi), `zaxira/`, `scripts/sinov_malumot.py`, `ai_service/manbalar/`.
-- Testlar: sayt 1407 ta (06.12 kech hammasi o'tdi) (`.venv/Scripts/python -m pytest tests -q`, ~9 daqiqa — fonda), AI xizmati 192 ta
+## Holat (2026-12-08)
+- 1–12, 10b, 10c, 13a–13h, diagnostika, attestatsiyada Y2, 15 (sertifikat) — hammasi commit va push qilingan
+  (`backend`, **77ad7d6**, 2026-12-08: dars oqimi, 40 mavzu / 294 dars). Ishchi papkada faqat `.claude/launch.json`
+  o'zgargan (vaqtincha `raqamliMuallim-sinov` va `ai-xizmat`) — u commit qilinmaydi.
+  Commitga kirmaydi: `.claude/launch.json`, `zaxira/`, `scripts/sinov_malumot.py`, `ai_service/manbalar/`.
+- **Hozirgi bosqich:** foydalanuvchi o'zi ro'yxatdan o'tib saytni to'liq tekshiradi; topgan kamchiliklarini
+  (ehtimol «tuzatish N.docx») tuzatish. Ishchi bazada sinov ma'lumotlari yo'q (08.12 o'chirildi, zaxira
+  `zaxira/raqamli-sinov-malumot-ochirishdan-oldin-2026-12-08.dump`); namunaviy hisoblar (o'qituvchi Dilnoza — yangi
+  foydalanuvchi holatida, ekspert, admin; parol `app/cli.py` DEMO_PASSWORD) saqlangan.
+- Saytni ishga tushirish (foydalanuvchi o'zi): Docker Desktop → `docker compose up -d db` →
+  `.venv\Scripts\python.exe run.py` → http://localhost:5000; AI xizmati ixtiyoriy: `.venv\Scripts\python.exe -m ai_service ishga`
+  (5100). Claude'da: `preview_start raqamliMuallim`.
+- Testlar: sayt 1412 ta (09.12 hammasi o‘tdi, ~9 daqiqa — fonda) (`.venv/Scripts/python -m pytest tests -q`), AI xizmati 192 ta
   (`.venv/Scripts/python -m pytest ai_service/tests -q`, ~75 s). Bir vaqtda faqat bitta pytest (fondagi to'liq
   jarayon ketayotganda kichik testni ham ishga tushirma, kodni ham tahrirlama — soxta xatolar chiqadi).
+- Dars kontenti: `scripts/oqim_<kod>.py` (umumiy yordamchilar `scripts/oqim_yordam.py`) → `app/content/oqim/<kod>.json` →
+  `.venv/Scripts/python scripts/oqim_tekshir.py <kod...>` (nusxa bazada butun oqimni o'ynaydi; 5000-port server to'xtatilgan
+  bo'lsin) → `FLASK_RUN_FROM_CLI=true .venv/Scripts/flask oqim-yuklash <kod...>` (ishchi baza).
 - Migratsiyalar: ishchi bazada `c3f7a2d9e815` (masala turi xili: hisob/bilim); `raqamli_ai` da `006`–`012`.
-  Nusxa baza 06.12 kech o'chirilgan — kerak bo'lsa `CREATE DATABASE raqamli_sinov_tekshiruv TEMPLATE raqamli`.
-  Zaxiralar `zaxira/` da (oxirgisi `raqamli-bilim-turidan-oldin-2026-12-06.dump`; eski 1.1 kontenti
+  Nusxa baza 08.12 o'chirilgan — kerak bo'lsa `CREATE DATABASE raqamli_sinov_tekshiruv TEMPLATE raqamli`.
+  Zaxiralar `zaxira/` da (oxirgisi `raqamli-sinov-malumot-ochirishdan-oldin-2026-12-08.dump`; eski 1.1 kontenti
   `zaxira/oqim-1.1-eski-2026-12-06.json`).
 - Sayt mavzulari = darslar katalogi: 12 bo'lim → 40 mavzu → 294 dars. Nusxa baza `raqamli_sinov_tekshiruv`
   (brauzer, 5001-port, `preview_start raqamliMuallim-sinov`); AI xizmati 5100-port (`preview_start ai-xizmat`).
@@ -477,6 +486,101 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
   test urinishlari va javoblari, dars holatlari, progress, xatolar, ko'rilganlar, kunlik va savol statistikasi, cheklovlar;
   namunaviy o'qituvchi hisobining `start_mode` i tozalandi. Namunaviy hisoblar (o'qituvchi, ekspert, admin), kontent va
   audit jurnali saqlandi.
+
+## 2026-12-09: «Tekshiruv.docx» bo'yicha to'liq tekshiruv (nusxa baza, skriptlar scratchpad'da)
+- Bog'lanish: 4 rol bilan havolalar bo'ylab aylanish + 40 mavzu, 294 dars oqimi, 40 mavzu testi, ekspert muharriri —
+  494 sahifa, 5xx yo'q, har biri < 1 s. 404/410 faqat /ekranlar dagi ataylab namunalar.
+- Moslashuvchanlik (320/375/768/1280, o'qituvchi/ekspert/admin sahifalari): tuzatildi — dars sarlavhasi 320 px da 3 px
+  chiqardi (`.focus-bar-inner` kichik ekranda), ekspert «Mavzular va darslar» telefonda 382 px (`.split` →
+  `minmax(0, 1fr)`, mavzu tugmalari `wrap`). `sw.js` `rm-v37`.
+- Ro'yxatdan o'tish (haqiqiy rejim, kanallar «ulangan»): telefon+Telegram kodi, email kodi, Google (soxta javob) — uchalasi
+  /app/ ga; xato kod, zaif parol, band raqam rad etiladi; kirish +998…, «90 …», email bilan.
+- **Bug tuzatildi:** dars testida generator yangi savol tuzgach, keyingi o'ringa bankdan yana o'sha savol tushardi (bitta
+  testda ikki marta) → testni yakunlash `error_items` upsert'ida CardinalityViolation (500). `test_builder._by_type`:
+  `have.update(made)`. Test `test_dars_testida_generator_savoli_ikki_marta_chiqmaydi`.
+- **Bug tuzatildi (Azure):** `tts.corpus` faqat `content_blocks` ni o'qirdi, darslar esa oqimda (`problem_types`) — o'qituvchi
+  rejimida server ovozi hech qachon yaratilmasdi (403 «text»). Endi tur nazariyasi, usullar, oqim savollari va eslatma
+  sarlavhalari ham. 294 dars skript bilan: aytiladigan har so'z corpus'da. Jonli Azure (nusxa baza): 1 ibora, mp3 14 KB,
+  keshdan qayta beriladi, begona matn rad. Ishchi bazada `tts_on` hali 0 — admin yoqadi. Azure F0: 0,5 mln belgi/oy,
+  nazariya+usullar ≈ 300 ming belgi (JSON bilan) — bir marta yaratiladi. Test `test_server_ovozi_dars_oqimi_matnini_taniydi`.
+- AI tutor (jonli): hamma zanjir bepul (`allow_paid: false`), qidiruv darslik bo'laklarini beradi, 3 savolga to'g'ri javob
+  manbalar bilan, 5–11 s.
+- Spetsifikatsiya: 42 barg qamralgan (12.1–12.5 → 12.0); kvotalar jami 35; P va E ataylab chiqarilgan. Saytda bo'lim
+  tartibi spetsifikatsiyadan farq qiladi (II bo'lim 5-o'rinda — 03.12 «o'qish bosqichi tartibi» qarori).
+- Xotira: baza 16 MB (savollar 2,7 MB); ovoz — fayl, bir marta, LRU chegarasi bilan.
+- Kontent: 304 tur, nazariya median 591 belgi (≤ 900), har turda usul, har savolda yechim qadamlari.
+- **Qolgan kamchiliklar (kontent):** (1) 248 darsda generator yo'q, ~12 savol — «Takrorlash» 2 marta takrorsiz, 3-siklda
+  savol takrorlanadi; (2) attestatsiya testida Y2 (moslashtirish) 5 o'rniga 2 ta — moslashtirish savoli faqat 9.1.1 va
+  1-bo'lim generatorlarida, II, VI, XI, XII da yo'q; (3) attestatsiya testi asosan oson savollar (17–23 / 35).
+  → hammasi shu kuni tuzatildi (keyingi bo'lim).
+
+## 2026-12-09: kamchiliklar tuzatildi
+- **Bo'limlar spetsifikatsiya tartibida** (I → XII): `spec_catalog.sync` (avval o'qish bosqichi tartibida, II bo'lim 5-o'rinda).
+  «Oldin» mavzulari hech qachon keyingi bo'limda emas — ziddiyat yo'q. Ishchi bazaga `flask katalog-yuklash` bilan.
+- **Attestatsiya testi qiyinligi**: `test_builder.exam_mix` — Y1 qiyinligi dars boshidagi 294 haqiqiy attestatsiya savoli
+  nisbatida (≈ 43/44/13%, 33 dan 14/15/4); o'rta va qiyin o'rinlar avval spetsifikatsiyada «Qo'llash» bo'limlariga
+  (`_by_difficulty`), yetmasa — o'sha darsdan boshqa qiyinlikdagisi.
+- **Y2 (moslashtirish)**: `scripts/y2_moslashtirish.py` → `app/content/y2.json` (II, VI, IX, XI, XII — 12 tadan, 60 ta; o'ng
+  ustun urug' bilan aralashtiriladi) → `flask y2-yuklash` (sig «y2:<bo'lim>:<n>», qayta yuklash xavfsiz). Attestatsiya testi
+  endi 30 Y1 + 5 Y2 (har Y2 bo'limidan bittadan).
+- **Savol tugasa AI yangisini tuzadi (talab 2026-11-24, endi dars oqimi turlariga ulandi):** o'quvchida turda yangi savol
+  ≤ 3 qolsa (`ai_drafts.want_type_questions`; zahira < 3 va ekspertni kutayotgan < 12 bo'lsa) fon vazifasi `ai_tur_savol`
+  → AI xizmati `POST /v1/tur-savollari` (`materials.write_type_questions`, prompt `tur_savol_v1`: tur nomi, nazariyasi,
+  5 namuna, mavjud savollar ro'yxati; faqat single 4 variant yoki ochiq ≤ 3 belgi; boshqa oila modeli kalitsiz tekshiradi)
+  → saytda source=ai, status=review, ptype_id. Dars testida (`_by_type`) tartib: bank → generator → turning AI zahirasi
+  («tayyor», hech kimga berilmagan, SKIP LOCKED) → eng uzoq ko'rilgani. Ekspert tasdiqlasa — bankka, rad etsa — natija qayta
+  hisoblanadi va o'quvchiga xabar (mavjud `question_bank.reject`). Oqimda zahira ishlatilmaydi (berilgan savol faqat test
+  urinishida qayd etiladi) — oqim tasdiqlangan bankdan. Jonli sinov: 2 tur, 4–10 s, tekshiruvchi bitta haqiqiy kalit
+  xatosini ushladi.
+- **Dars ovozlari oldindan (Azure):** admin «Sozlamalar → AI va ovoz → Dars ovozlarini oldindan yaratish» (`/admin/ovozlar`):
+  sahifa har mavzu turlari nazariyasini oqim belgilashi bilan chizadi, `teacher.js` (`data-tm-collect`, `rmTmCollect`)
+  pleyerdagidek bo'laklaydi — xesh mos bo'lishi uchun; matnlar `tts.queue_topic` → fon vazifasi `tts_pre` (mavzu × format:
+  webm, mp3; yaratilgani o'tkaziladi, Azure band — 1 soatdan keyin davom). 40 mavzu, 2613 bo'lak, 158 777 belgi/format
+  (ikkalasi ≈ 318 ming — Azure F0 oylik 500 ming ichida). 09.12 da ishchi bazada `tts_on = 1` (admin nomidan, jurnalda) va
+  80 vazifa navbatga qo'yildi (5000-port worker'i yaratmoqda). Belgisiz bo'laklar («?», «==, <») — ovozsiz qoladi.
+
+## 2026-12-09: «yangi_savollar» — kurs uy vazifalari bankka (716 savol)
+- Manba: `ai_service/manbalar/yangi_savollar/` (25 dars taqdimoti + ~105 uy vazifasi PDF, matn qatlami bor; commit qilinmaydi).
+  Uy vazifalaridan 1545 savol deterministik ajratildi (`scripts/ys/ys_yordam.manba`: qator boshidagi raqam — savol, «a) …» —
+  variant). Bepul modellar 09.12 da limitda edi (qwen 5 tadan 2 tasida xato) — savollarni Claude bog‘ladi va yechdi.
+- `scripts/ys/kNN.py` (kurs darsi bo‘yicha): K(i, dars, javob, …) — manba indeksi, katalog darsi, javob (variant raqami yoki ochiq
+  qiymat). Hisoblanadigan hamma savol (hajm/tezlik, kombinatorika, Fano, Xemming, Vijener/Sezar, parollar, IP — `ipaddress`, maska
+  prefikslari, ЕГЭ 15/19 — brute force, «mashina») kodda yechiladi va manba variantlari bilan solishtiriladi (mos kelmasa — olinmaydi).
+  PDF da darajalar/indekslar yo‘qolgan (2¹⁸, 1101₂) — matnlar qayta yozildi. Rasmga tayanadigan, kesilgan, ikki ustunli aralash,
+  noaniq va manbada xato (javobi variantlarda yo‘q) savollar olinmadi.
+- `scripts/ys/yoz.py` → `app/content/qoshimcha.json` (716) → `flask qoshimcha-yuklash` (status approved, source import, dars
+  turiga; darsda trigram ≥ 0,9 o‘xshashi bo‘lsa o‘tkaziladi; sig «ys:<fayl>:<n>»). Nusxa bazada: 673 savol 30 mavzuga (43 tasi
+  o‘xshash). Yangi mavzu kerak bo‘lmadi (Movavi/Pencil2D/Audacity — 8.1.05/8.1.06). Test `test_qoshimcha_savollar_fayli_toza`.
+- Ovoz: 5000-port sayt to‘xtagani uchun fon vazifalari bajarilmay qolgan edi (322 ovozda to‘xtagan) — `python worker.py --dev`
+  alohida ishga tushirildi.
+
+## 2026-12-09: yakuniy tekshiruv va tozalash
+- To'liq tekshiruv (nusxa baza): 4 rol bo'yicha havolalar, 494 sahifa (40 mavzu, 294 dars, mavzu testlari, ekspert muharriri) —
+  5xx yo'q; ro'yxatdan o'tish (telefon, email, Google) va kirish; o'quvchi yo'li (diagnostika 3 × 40, dars oqimi → dars testi
+  100%); 320/375 px da 56 sahifa — gorizontal surish yo'q.
+- Tuzatildi: attestatsiya testi ba'zan 34 savol (kerakli qiyinlik bankda yo'q, dars savoli faqat generator/zahiradan) —
+  `_by_difficulty` oxirida istalgan qiyinlikda `pick_questions`; 12 ta sinov — hammasi 35 noyob. `/_namuna/*` (dev) oqim darslarini
+  topadi. AI tutor: model LaTeX yozsa ($1 \cdot 2^4$) — `tutor.delatex` oddiy belgilarga (·, ⁴, ₁₀, ≤, ∧).
+- AI tutor jonli (sayt yo'li `/app/tutor/savol` → oqim): 3 savolga to'g'ri javob, darslik va spetsifikatsiya manbalari, 4–6 s.
+- Tozalash (foydalanuvchi so'rovi): `zaxira/` dagi barcha zaxiralar, `scripts/sinov_malumot.py`, nusxa baza o'chirildi; ishchi
+  bazada faqat admin (id 3) va bitta ekspert (id 2) akkaunti qoldi (namunaviy o'qituvchi barcha ma'lumotlari bilan o'chirildi).
+  Endi yuqoridagi zaxira fayl nomlari tarixiy — fayllar yo'q.
+
+## 2026-12-09: kod muhiti, sxemalar, jadvallar va ikkinchi yechish usuli
+- **Kod muhiti** (`sandbox` bloki): JavaScript, Python (Pyodide), SQL (sql.js), HTML/CSS. Kod sayt sahifasida emas —
+  `iframe sandbox="allow-scripts"` (opaque origin) ichidagi ishlovchi sahifada (`/muhit/ishga`, `meta/sandbox_runner.html`,
+  `static/js/sandbox-runner.js`) Web Worker'da bajariladi; 5 s dan oshsa Worker to'xtatiladi. Pyodide/sql.js
+  cdn.jsdelivr.net dan faqat birinchi ishga tushirishda yuklanadi (CSP qo'shimchasi faqat shu sahifada: `g.csp_extra`).
+  HTML natijasi `sandbox=""` iframe'da — skriptlar ishlamaydi (DOM darsida JS taqlid). Alohida sahifa: `/app/muhit`
+  (menyu «Kod muhiti»). Ichki brauzer paneli sandbox iframe'ni bloklaydi (ERR_BLOCKED_BY_CLIENT) — oddiy brauzerda ishlaydi.
+- `scripts/oqim_vizual.py` (takror ishga tushirish xavfsiz, `oqim_yordam.yoz` ham chaqiradi): 56 dars — kod muhiti
+  (5.1, 5.3.1a–d, 5.3.2, 7.1 SQL, 10.1–10.2 HTML/CSS; namunalar savol kodini takrorlamaydi), 15 sxema (mmdc → SVG,
+  `data.viz`), 10 jadval (rostlik jadvali, LOGO burchaklari, OSI, URL, rang modellari, Word/PowerPoint/Photoshop/Paint.NET
+  tugmalari, SMM ko'rsatkichlari) — avval ko'rgazmasiz 17 mavzuning hammasi qamraldi. 161 «hisob» turining 136 tasiga
+  ikkinchi yechish usuli (`q2`) — endi hammasida 2 usul; «bilim» turlarida «Testda qanday topiladi».
+- Sxema `<img>` tabiiy kengligidan kattalashtirilmaydi (`svg_width` filtri) — tor vertikal sxema ulkan bo'lmaydi.
+- Ovoz: «Dars ovozlari» qayta navbatga qo'yildi (2713 matn, jadval qatorlari va sxema izohlari bilan).
+- Xotira: `raqamli_ai` VACUUM FULL — 164 → 112 MB; ishchi baza 19 MB; ovozlar ~105 MB (ombor chegarasi 200 MB, LRU).
 
 ## Keyingi qadamlar
 0. **Hozirgi ish:** 40 mavzu (294 dars) dars oqimi tayyor va ishchi bazada. Foydalanuvchi o'zi ro'yxatdan o'tib

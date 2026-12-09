@@ -17,6 +17,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "ism = \"Dilnoza\"\nyosh = 16\nprint(\"Salom,\", ism)\nprint(ism, \"ning yoshi\", yosh, sep=\" | \")\nprint(\"A\", \"B\", end=\"!\")\nprint(\" keyingi qator\")\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -47,6 +57,15 @@
         "Vergul — probel (sep o‘zgartirilmasa).",
         "print(...) qiymati — None."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing va ishga tushiring.",
+        "sep va end qiymatlarini o‘zgartirib, farqni ko‘ring.",
+        "Natijani o‘z javobingiz bilan solishtiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -338,6 +357,16 @@
        "data": {
         "title": "Tur va amal natijasi",
         "body": "Sonli turlar: int, float, complex (complex(7, 14) → (7+14j)). Satr — str, mantiqiy — bool (True/False), ketma-ketliklar — list, tuple, range; lug‘at — dict ({1: 1.1}); to‘plam — set; binar — bytes, bytearray. type(x) — tur. Amallar: ** (daraja, o‘ngdan) > * / // % > + −. // va % manfiy sonlarda: −7 // 2 = −4, −7 % 2 = 1 (qoldiq bo‘luvchi ishorasida). round(4.5) = 4 (juftga yaxlitlash). bool(0), bool(''), bool([]) — False, qolgani True. «a or b» — birinchi rost qiymat, «a and b» — birinchi yolg‘on yoki oxirgisi. is — bir xil obyekt."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "a, b = 23, 5\nprint(a / b, a // b, a % b)\nprint(int(\"12\") + 3, str(12) + \"3\")\nprint(round(3.756, 1), abs(-8), 2 ** 10)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
        }
       },
       {
@@ -728,6 +757,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "ball = 74\nif ball >= 60:\n    print(\"O‘tdi\")\nprint(\"Tekshiruv tugadi\")   # bu qator har doim bajariladi\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -758,6 +797,15 @@
         "Rost — if tanasi, yolg‘on — else tanasi.",
         "Chekinishga qarab qaysi qator kimga tegishli ekanini aniqlang."
        ]
+      },
+      {
+       "nom": "Qiymatlarni qo‘yish",
+       "qadamlar": [
+        "Shartga berilgan qiymatlarni qo‘ying.",
+        "Natija True yoki False ekanini yozing.",
+        "Faqat mos tarmoqning print larini chiqaring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1026,6 +1074,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "x = 7\nif x % 2 == 0 and x > 0:\n    print(\"musbat juft\")\nelse:\n    print(\"juft musbat emas\")\nprint(3 or 0, 0 or \"bo‘sh\", not 0, 2 and 9)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1056,6 +1114,15 @@
         "«va» — and, «yoki» — or, «emas» — not.",
         "Chegaraviy holatlarda tekshiring."
        ]
+      },
+      {
+       "nom": "Chegaraviy qiymatlar",
+       "qadamlar": [
+        "Shart chegarasidagi qiymatlarni oling (masalan, 9, 10, 11).",
+        "Har biri uchun shartni hisoblang.",
+        "and — ikkalasi ham, or — kamida bittasi rost."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1347,6 +1414,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "ball = 83\nif ball >= 86:\n    baho = 5\nelif ball >= 71:\n    baho = 4\nelif ball >= 55:\n    baho = 3\nelse:\n    baho = 2\nprint(\"Baho:\", baho)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1377,6 +1454,15 @@
         "Birinchi rostning tanasini bajaring — qolganlari o‘tkaziladi.",
         "Alohida if — har biri alohida."
        ]
+      },
+      {
+       "nom": "Oraliqlar o‘qi",
+       "qadamlar": [
+        "Shartlarni son o‘qida oraliqlarga ajrating.",
+        "Berilgan qiymat qaysi oraliqqa tushishini toping.",
+        "Shu oraliq tanasi — natija."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1633,6 +1719,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "a, b = 3, -2\nif a > 0:\n    if b > 0:\n        print(\"ikkalasi musbat\")\n    else:\n        print(\"faqat a musbat\")\nelse:\n    print(\"a musbat emas\")\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1663,6 +1759,15 @@
         "Rost bo‘lsa — ichki zanjir; yolg‘on — tashqi else.",
         "Chekinish bo‘yicha qaysi else qaysi if ga tegishli ekanini aniqlang."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing.",
+        "Shartlar oldiga print qo‘yib, qaysi tarmoq ishlaganini ko‘ring.",
+        "Chekinishni o‘zgartirib, natija qanday o‘zgarishini kuzating."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [

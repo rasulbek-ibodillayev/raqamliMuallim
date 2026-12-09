@@ -915,3 +915,25 @@ RU.update({
     'O‘zlashtirilgan darslardan, avval xato qilinganlari': 'Из освоенных уроков, сначала с ошибками',
     'Birinchi dars o‘zlashtirilgach ochiladi': 'Откроется после освоения первого урока',
 })
+# Dars ovozlari va AI tur savollari (2026-12-09)
+RU.update({
+    'Dars ovozlari': 'Голос уроков',
+    'O‘qituvchi rejimidagi barcha dars matnlari Azure ovozida bir marta yaratiladi va serverda saqlanadi: o‘quvchi tinglaganda kutmaydi':
+        'Все тексты уроков режима учителя один раз озвучиваются в Azure и хранятся на сервере: ученику не нужно ждать',
+    'Holat': 'Состояние',
+    'o‘chiq — Sozlamalarda «Darsda server ovozi»ni 1 qiling': 'выключен — в Настройках установите «Серверный голос в уроке» = 1',
+    '%(n)s ta ovoz, %(mb)s MB (ombor %(lim)s MB)': '%(n)s аудио, %(mb)s МБ (хранилище %(lim)s МБ)',
+    'navbatda %(n)s ta mavzu vazifasi': 'в очереди задач по темам: %(n)s',
+    'Barcha ovozlarni yaratish': 'Озвучить всё',
+    'Har mavzu ikki formatda (webm — Chrome, Edge, Android; mp3 — Safari). Yaratilgani qayta yaratilmaydi; Azure band yoki oylik limit tugasa, fon vazifasi keyinroq davom etadi. Jarayonni «Fon vazifalari»da kuzating.':
+        'Каждая тема в двух форматах (webm — Chrome, Edge, Android; mp3 — Safari). Готовое не создаётся повторно; если Azure занят или месячный лимит исчерпан, фоновая задача продолжит позже. Следите в разделе «Фоновые задачи».',
+    'Dars ovozlarini oldindan yaratish': 'Заранее озвучить уроки',
+    'Savoli tugayotgan turga AI savollari': 'AI-вопросы для типа, где заканчиваются вопросы',
+    'Kod muhiti': 'Среда кода',
+    'Kod': 'Код',
+    'Ishga tushirish': 'Запустить',
+    'Asl kod': 'Исходный код',
+    'Ctrl+Enter — ishga tushirish': 'Ctrl+Enter — запустить',
+    'birinchi marta muhit yuklanadi (internet kerak)': 'при первом запуске загружается среда (нужен интернет)',
+    'Kod yozing va natijasini darhol ko‘ring. Kod faqat sizning brauzeringizda, xavfsiz muhitda bajariladi': 'Пишите код и сразу смотрите результат. Код выполняется только в вашем браузере, в безопасной среде',
+})

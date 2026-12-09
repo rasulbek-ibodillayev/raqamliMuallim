@@ -265,6 +265,52 @@ def _settings_ctx(**extra):
             "panel": "admin", "voice": {"key": tts.configured(), "on": tts.enabled(), "n": n, "mb": round(size / tts.MB, 1)}, **extra}
 
 
+# ---------------- Dars ovozlari (09.12) ----------------
+# Sahifa har mavzuning tur nazariyalarini pleyer belgilashi bilan chizadi; teacher.js (data-tm-collect) ularni pleyer kabi
+# bo'laklaydi, matnlar serverga yuboriladi va fon vazifasi «tts_pre» Azure'da bir marta yaratadi (services/tts.py).
+
+@bp.get("/ovozlar")
+def voices():
+    from sqlalchemy import func, select
+
+    from ..models import ProblemType, Section, Subtopic, Topic
+    from ..services import tts
+    topics = db.session.execute(
+        select(Topic.id, Topic.code, Topic.title).join(Section, Section.id == Topic.section_id)
+        .where(Topic.is_published.is_(True), select(ProblemType.id).join(Subtopic).where(Subtopic.topic_id == Topic.id).exists())
+        .order_by(Section.position, Topic.position)).all()
+    n, size = tts.stats()
+    pending = db.session.scalar(select(func.count()).select_from(Job).where(Job.kind == "tts_pre", Job.done_at.is_(None))) or 0
+    return render_template("admin/voices.html", panel="admin", topics=[{"id": t.id, "code": t.code, "title": t.title} for t in topics],
+                           voice={"key": tts.configured(), "on": tts.enabled(), "n": n, "mb": round(size / tts.MB, 1),
+                                  "limit": conf.get("tts_storage_mb"), "pending": pending})
+
+
+@bp.get("/ovozlar/mavzu/<int:tid>")
+def voices_topic(tid):
+    """Mavzu turlari nazariyasi — dars oqimidagi belgilash bilan (lesson_flow.html, 1-bosqich)."""
+    from sqlalchemy import select
+
+    from ..models import ProblemType, Subtopic
+    types = db.session.scalars(select(ProblemType).join(Subtopic).where(Subtopic.topic_id == tid)
+                               .order_by(Subtopic.position, ProblemType.position, ProblemType.id)).all()
+    return render_template("admin/voices_topic.html", types=types)
+
+
+@bp.post("/ovozlar/mavzu/<int:tid>")
+def voices_queue(tid):
+    from flask import jsonify
+
+    from ..services import tts
+    body = request.get_json(silent=True) or {}
+    texts = body.get("texts")
+    if not isinstance(texts, list):
+        return jsonify(ok=False), 400
+    n = tts.queue_topic(tid, texts)
+    db.session.commit()
+    return jsonify(ok=True, n=n, chars=sum(len(tts.norm(t)) for t in texts if isinstance(t, str)))
+
+
 @bp.route("/sozlamalar", methods=["GET", "POST"])
 def settings():
     if request.method == "GET":

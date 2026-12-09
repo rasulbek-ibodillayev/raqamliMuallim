@@ -43,7 +43,7 @@
       <div class="card card-pad stack stack-sm" x-show="!lesson">
         <div class="row between wrap" x-show="mode !== 'topic-edit'">
           <h2 x-text="topic() && topic().name"></h2>
-          <div class="row row-sm">
+          <div class="row row-sm wrap">
             <button class="icon-btn" type="button" @click="move('section', sel, -1)" aria-label="{{ _('Yuqoriga') }}">{{ icon("arrow-up", "ico-sm") }}</button>
             <button class="btn btn-ghost btn-sm" type="button" @click="open('topic-edit', topic().name)">{{ icon("edit", "ico-sm") }}{{ _("Tahrirlash") }}</button>
             <button class="btn btn-ghost btn-sm t-red" type="button" @click="open('topic-delete')">{{ icon("trash", "ico-sm") }}{{ _("O‘chirish") }}</button>

@@ -5,7 +5,7 @@
    Nazariya bosqichi — oldingi dars kabi: «O'qituvchi rejimi» / «O'quvchi rejimi» (teacher.js), jadvaldan keyin
    «Tushunarli, davom et» / «Tushunmadim», oraliqda «Aqliy hujum» savoli (quiz bloki, practice.js) #}
 {% set theory = v.stage == 1 and not v.fb and not v.done %}
-{% block page_js %}<script defer src="{{ url_for('static', filename='js/calc.js') }}"></script>{% if theory %}<script defer src="{{ url_for('static', filename='js/tm-script.js') }}"></script><script defer src="{{ url_for('static', filename='js/practice.js') }}"></script><script defer src="{{ url_for('static', filename='js/teacher.js') }}"></script>{% endif %}{% endblock %}
+{% block page_js %}<script defer src="{{ url_for('static', filename='js/calc.js') }}"></script>{% if theory %}<script defer src="{{ url_for('static', filename='js/tm-script.js') }}"></script><script defer src="{{ url_for('static', filename='js/practice.js') }}"></script><script defer src="{{ url_for('static', filename='js/teacher.js') }}"></script><script defer src="{{ url_for('static', filename='js/sandbox.js') }}"></script>{% endif %}{% endblock %}
 {% block title %}{{ sub.title }}{% endblock %}
 {% block bar %}
 <a class="btn btn-outline btn-sm" href="{{ url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ sub.id) }}">{{ icon("arrow-left", "ico-sm") }}<span class="hide-sm">{{ _("Darslar") }}</span></a>

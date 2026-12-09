@@ -55,10 +55,42 @@ def _cells(line: str) -> list[str]:
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+_SUP = str.maketrans("0123456789+-n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ")
+_SUBS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+_TEX = {r"\cdot": "·", r"\times": "×", r"\div": ":", r"\leq": "≤", r"\le": "≤", r"\geq": "≥", r"\ge": "≥", r"\neq": "≠",
+        r"\ne": "≠", r"\rightarrow": "→", r"\to": "→", r"\Rightarrow": "⇒", r"\leftrightarrow": "↔", r"\land": "∧", r"\wedge": "∧",
+        r"\lor": "∨", r"\vee": "∨", r"\neg": "¬", r"\lnot": "¬", r"\oplus": "⊕", r"\equiv": "≡", r"\approx": "≈", r"\infty": "∞",
+        r"\pm": "±", r"\%": "%", r"\,": " ", r"\;": " ", r"\quad": " ", r"\ ": " "}
+_MATH = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$", re.S)
+
+
+def _tex(m: str) -> str:
+    """Bitta formula (LaTeX) → oddiy matn: sayt formulalarni chizmaydi, «$1 \\cdot 2^4$» ko'rinib qolmasin."""
+    m = re.sub(r"\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}", r"\1", m)
+    m = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", m)
+    m = re.sub(r"\\sqrt\{([^{}]*)\}", r"√(\1)", m)
+    for k in sorted(_TEX, key=len, reverse=True):
+        m = m.replace(k, _TEX[k])
+    m = re.sub(r"\^\{([0-9+\-n]+)\}|\^([0-9n])", lambda g: (g.group(1) or g.group(2)).translate(_SUP), m)
+    m = re.sub(r"_\{(\d+)\}|_(\d)", lambda g: (g.group(1) or g.group(2)).translate(_SUBS), m)
+    m = m.replace("{", "").replace("}", "").replace("\\", "")
+    m = re.sub(r"¬\s+", "¬", m)
+    return re.sub(r"[ \t]{2,}", " ", m).strip()
+
+
+def delatex(text: str) -> str:
+    """Kod bloklaridan tashqaridagi $…$ formulalar oddiy matnga."""
+    parts = text.split("```")
+    for k in range(0, len(parts), 2):
+        parts[k] = _MATH.sub(lambda g: _tex(g.group(1) or g.group(2)), parts[k])
+    return "```".join(parts)
+
+
 def blocks(text: str) -> list[dict]:
-    """Cheklangan Markdown → [{t: p|h|list|code|table, ...}]. Ichki **qalin** va `kod` matnda qoladi (sayt chizadi)."""
+    """Cheklangan Markdown → [{t: p|h|list|code|table, ...}]. Ichki **qalin** va `kod` matnda qoladi (sayt chizadi).
+    LaTeX formulalar ($…$) oddiy matnga aylantiriladi — sayt ularni chizmaydi."""
     out: list[dict] = []
-    lines = text.replace("\r\n", "\n").split("\n")
+    lines = delatex(text).replace("\r\n", "\n").split("\n")
     para: list[str] = []
 
     def flush():

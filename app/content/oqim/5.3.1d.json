@@ -17,6 +17,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "def kvadrat(x):\n    return x * x\n\nkub = lambda x: x ** 3\nprint(kvadrat(4), kub(2), kvadrat(kub(2)))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -47,6 +57,15 @@
         "Chaqiruvlarni ichkaridan tashqariga (yoki ketma-ket) hisoblang.",
         "return siz funksiya — None."
        ]
+      },
+      {
+       "nom": "Funksiyani formulaga almashtirish",
+       "qadamlar": [
+        "Har funksiyani matematik formula sifatida yozing (r(q) = 2q).",
+        "Ketma-ket chaqiruvni formulalar kompozitsiyasi qiling.",
+        "Qiymatni bir yo‘la hisoblang."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -297,6 +316,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "k = 1\ndef oshir():\n    global k\n    k = k + 10\n    m = 5          # lokal: funksiyadan tashqarida ko‘rinmaydi\n    return m\noshir()\nprint(k)\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -327,6 +356,15 @@
         "global bilan — tashqi o‘zgaradi.",
         "Ro‘yxat ichidan o‘zgartirilsa — tashqarida ham o‘zgaradi."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing.",
+        "Funksiya ichida va tashqarisida print(x) qo‘shing.",
+        "Qaysi x o‘zgarganini ko‘ring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -574,6 +612,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "def fakt(n):\n    if n <= 1:          # to‘xtash sharti\n        return 1\n    return n * fakt(n - 1)\nprint(fakt(5))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "table",
        "data": {
         "title": "f(n) = 3·f(n−1) − f(n−2), f(n ≤ 2) = 1",
@@ -630,6 +678,15 @@
         "Formulani n = baza + 1, … bo‘yicha ketma-ket qo‘llang.",
         "Kerakli n gacha to‘ldiring."
        ]
+      },
+      {
+       "nom": "Chaqiruvlar daraxti",
+       "qadamlar": [
+        "f(n) ni chaqiradigan f larni daraxt qilib yozing.",
+        "Barglardan (bazaviy holat) yuqoriga qiymat qaytaring.",
+        "Takrorlanadigan chaqiruvlarni bir marta hisoblang."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -863,6 +920,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "def f(n):\n    if n <= 1:\n        return 1\n    return f(n - 1) + 2 * f(n - 2)\nfor n in range(0, 7):\n    print(\"f(\", n, \") =\", f(n))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Jadval usuli: kichik n dan boshlab qiymatlarni ketma-ket hisoblang va natija bilan solishtiring."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -893,6 +960,15 @@
         "Har n uchun formulani qo‘llang (kerakli oldingi qiymatlar jadvalda).",
         "So‘ralgan n gacha."
        ]
+      },
+      {
+       "nom": "Chaqiruvlar daraxti",
+       "qadamlar": [
+        "f(n) dan boshlab chaqiruvlar daraxtini chizing.",
+        "Bazaviy qiymatlardan yuqoriga hisoblang.",
+        "Natijani jadval usuli bilan tekshiring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1121,6 +1197,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "import math, random\nprint(math.sqrt(49), math.pi, math.factorial(5))\nprint(math.ceil(2.1), math.floor(2.9), math.gcd(12, 18))\nprint(random.randint(1, 6))   # har safar boshqacha\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Kodni o‘zgartirib, natija qanday o‘zgarishini kuzating. print() bilan natija chiqariladi."
+       }
+      },
+      {
        "kind": "table",
        "data": {
         "title": "math funksiyalari",
@@ -1179,6 +1265,15 @@
         "Modul — soha: math, random, os, sys.",
         "Natijani hisoblang."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "import qilib, funksiyani «Kod muhiti»da chaqiring.",
+        "Bir nechta qiymatda natijani ko‘ring (manfiy son ham).",
+        "Qoidani shu natijalardan chiqaring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [
@@ -1444,6 +1539,16 @@
        }
       },
       {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "with open(\"ballar.txt\", \"w\") as f:\n    f.write(\"85\\n72\\n90\\n\")\nwith open(\"ballar.txt\") as f:\n    ballar = [int(q) for q in f]\nprint(ballar, \"o‘rtacha:\", sum(ballar) / len(ballar))\n",
+        "title": "Sinab ko‘ring",
+        "viz": 1,
+        "izoh": "Fayl muhitning vaqtinchalik xotirasida yaratiladi va sahifa yopilganda o‘chadi."
+       }
+      },
+      {
        "kind": "quiz",
        "data": {
         "type": "choice",
@@ -1474,6 +1579,15 @@
         "Metod nima qaytarishini biling: read — satr, readlines — ro‘yxat.",
         "write dan keyin fayl mazmunini yozib boring."
        ]
+      },
+      {
+       "nom": "Muhitda tekshirish",
+       "qadamlar": [
+        "Kodni «Kod muhiti»ga yozing (fayl vaqtinchalik yaratiladi).",
+        "Har yozishdan keyin faylni o‘qib, print qiling.",
+        "Rejim (w — ustidan, a — oxiriga) farqini ko‘ring."
+       ],
+       "q2": 1
       }
      ],
      "savollar": [

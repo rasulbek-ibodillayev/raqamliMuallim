@@ -6,7 +6,7 @@ Har yozuvda `code` — AI xizmati bilan umumiy kalit: bo'lim «1», bosh mavzu �
 Tashqi bo'limlar (pedagogika, eskirgan tillar) saytga kirmaydi.
 
 `sync` — qayta ishga tushirish xavfsiz: kod bo'yicha yangilaydi, yangisini qo'shadi, hech narsani o'chirmaydi.
-Bo'limlar o'qish bosqichi tartibida (reja shu tartibda tuziladi), ④ darajali (chuqurlashtirish) darslar mavzu testiga
+Bo'limlar spetsifikatsiya tartibida (reja shu tartibda tuziladi), ④ darajali (chuqurlashtirish) darslar mavzu testiga
 kirmaydi (`weight = 0`). Shablon generatorlari `GENERATOR_LESSON` bo'yicha darsga bog'lanadi.
 
 `replace_old` — katalogda yo'q kichik mavzu, mavzu va bo'limlarni o'chiradi. Ulardagi savollar o'z bargi ichida
@@ -148,10 +148,9 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
     topics = lessons["mavzular"]
     names = {s["kod"]: s["nom"] for s in sections(catalog)}
     quota = {s["kod"]: s["savollar"] for s in sections(catalog)}
-    order = []                                     # bo'limlar birinchi bosh mavzusining o'qish bosqichi tartibida
-    for t in sorted(topics, key=lambda t: t["bosqich"]):
-        if t["bolim"] not in order:
-            order.append(t["bolim"])
+    # Bo'limlar spetsifikatsiya tartibida (I → XII; foydalanuvchi talabi 09.12 — avval o'qish bosqichi tartibida edi).
+    # Mavzu oldinidan keladigan mavzu («oldin») hech qachon keyingi bo'limda emas, shuning uchun tartib ziddiyatsiz.
+    order = sorted({t["bolim"] for t in topics}, key=lambda c: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", str(c)) if x])
     sec = {code: upsert(Section, code, course_id=course.id, title=names[code], position=i,
                          quota=quota[code]) for i, code in enumerate(order)}
 

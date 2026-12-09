@@ -199,3 +199,89 @@ def check_info(q: Question) -> dict | None:
     """Navbat kartasi uchun: ikkinchi model hukmi va uning javobi."""
     c = (q.data or {}).get(CHECK_KEY)
     return c if isinstance(c, dict) else None
+
+
+# --- Dars oqimi turlari: savol yetishmasa AI yangisini tuzadi (talab 2026-11-24, 09.12 da oqim darslariga ulandi) ----------
+# O'quvchida shu turda yangi savol LOW tadan kam qolsa, fon vazifasi «ai_tur_savol» AI xizmatidan shu tur uslubida
+# yangi savollar so'raydi (ikkinchi model kalitsiz tekshiradi). Ular ekspert navbatiga tushadi (source=ai, status=review,
+# ptype_id — shu tur). «tayyor» hukmlisi AI zahirasi: savol tugagan testda shu o'quvchiga beriladi (test_builder._by_type);
+# ekspert tasdiqlasa — bankka (hammaga), rad etsa — natija qayta hisoblanadi va o'quvchiga bildirishnoma (question_bank.reject).
+
+LOW = 3               # o'quvchida turda shuncha yangi savol qolganda yangisi so'raladi
+RESERVE_MIN = 3       # turda hech kimga berilmagan «tayyor» AI savollari shundan kam bo'lsa
+PENDING_MAX = 12      # turda ekspertni kutayotgan AI savollari shundan ko'p bo'lsa, yangisi so'ralmaydi (navbat to'lmasin)
+TYPE_BATCH = 4
+TYPE_TIMEOUT = 600
+
+
+def want_type_questions(pt_id: int, new_left: int) -> bool:
+    """Kerak bo'lsa «ai_tur_savol» vazifasini qo'yadi (kalit bitta — takror vazifa yo'q). Commit qilmaydi."""
+    from sqlalchemy import func
+
+    from . import jobs, seen
+    if new_left > LOW:
+        return False
+    pending, reserve = db.session.execute(
+        select(func.count(), func.count().filter(seen.ai_reserve()))
+        .where(Question.ptype_id == pt_id, Question.source == "ai", Question.status == "review")).one()
+    if reserve >= RESERVE_MIN or pending >= PENDING_MAX:
+        return False
+    jobs.add("ai_tur_savol", {"pt": pt_id}, key=f"ai_tur:{pt_id}")
+    return True
+
+
+def _sample(q: Question) -> str:
+    parts = [q.text]
+    if (q.data or {}).get("code"):
+        parts.append("Kod:\n" + q.data["code"])
+    opts = (q.data or {}).get("options") or []
+    if opts:
+        parts.append("Variantlar: " + " | ".join(map(str, opts)))
+    keys = (q.answer or {}).get("keys")
+    right = opts[keys[0]] if opts and keys else (q.answer or {}).get("value")
+    steps = (q.data or {}).get("steps") or []
+    parts.append(f"Javob: {right}" + (". Yechim: " + " ".join(map(str, steps)) if steps else ""))
+    return "\n".join(parts)
+
+
+def request_type_questions(pt_id: int) -> dict:
+    """AI xizmatidan bitta tur uchun yangi savollar → ekspert navbati va AI zahirasi. → {"added", "similar", "bad"}.
+    Unavailable — AI xizmati ishlamayapti yoki band (vazifa keyinroq qayta urinadi)."""
+    from sqlalchemy import func
+
+    from ..models import ProblemType
+    from .tts import _strings
+    pt = db.session.get(ProblemType, pt_id)
+    if pt is None:
+        return {"added": 0, "similar": 0, "bad": 0}
+    sub = db.session.get(Subtopic, pt.subtopic_id)
+    topic = db.session.get(Topic, sub.topic_id)
+    rows = db.session.scalars(select(Question).where(Question.ptype_id == pt.id, Question.status != "archived")).all()
+    approved = [q for q in rows if q.status == "approved"]
+    samples = [_sample(q) for q in db.session.scalars(
+        select(Question).where(Question.ptype_id == pt.id, Question.status == "approved").order_by(func.random()).limit(5))]
+    body = {"lesson_code": sub.code, "topic_code": topic.code, "dars": sub.title, "tur": pt.title, "kind": pt.kind,
+            "nazariya": " ".join(_strings(pt.theory or [])), "namunalar": samples,
+            "bor": [q.text for q in rows][:60], "soni": TYPE_BATCH}
+    got = _post("/v1/tur-savollari", body, TYPE_TIMEOUT).get("savollar") or []
+    rep = {"added": 0, "similar": 0, "bad": 0}
+    known = [_grams(q.text, q.data) for q in rows]
+    for r in got:
+        q, sig = r.get("question") or {}, f"ai:{r['id']}"
+        if check_question(q) or db.session.scalar(select(Question.id).where(Question.sig == sig)):
+            rep["bad"] += 1
+            continue
+        grams = _grams(q["text"], q.get("data"))
+        if any(similar(grams, k) >= SIMILAR for k in known):
+            rep["similar"] += 1
+            continue
+        known.append(grams)
+        row = Question(subtopic_id=sub.id, ptype_id=pt.id, type=q["type"], difficulty=q["difficulty"], text=q["text"].strip(),
+                       data={**(q.get("data") or {}), CHECK_KEY: _check(r)}, answer=q["answer"],
+                       explanation=q.get("explanation"), source="ai", status="review", sig=sig,
+                       time_limit_s=approved[0].time_limit_s if approved else None)
+        db.session.add(row)
+        db.session.flush()
+        db.session.add(QuestionVersion(question_id=row.id, version=1, change_note="ai"))
+        rep["added"] += 1
+    return rep
