@@ -89,6 +89,13 @@ def ai_questions(_data: dict) -> dict:
         return {"xato": "AI xizmati ishlamayapti"}
 
 
+@task("att_ishlash", _l("Yangi attestatsiya savollarini ishlash"), lane=SLOW, lease=3600)
+def att_process(data: dict) -> dict:
+    """Admin yuklagan fayl: AI xizmati ajratadi, darsga bog'laydi, yechadi → ekspert navbati, dolzarblik (att_intake)."""
+    from . import att_intake
+    return att_intake.process(int(data["id"]))
+
+
 @task("ai_tur_savol", _l("Savoli tugayotgan turga AI savollari"), lane=SLOW, lease=900)
 def ai_type_questions(data: dict) -> dict:
     """O'quvchida dars oqimi turining yangi savoli tugayapti (ai_drafts.want_type_questions): AI shu tur uslubida yangi

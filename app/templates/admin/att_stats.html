@@ -1,0 +1,55 @@
+{% extends "layouts/panel.html" %}
+{% block title %}{{ _("Attestatsiya tahlili") }}{% endblock %}
+{% block heading %}{{ _("Attestatsiya tahlili") }}{% endblock %}
+{% block content %}
+{# services/att_intake.stats: bank (yil, bo'lim), qamrov bo'shliqlari, dolzarb darslar, o'qituvchilar haqiqiy natijasi #}
+{% call page_head(_("Attestatsiya tahlili"), _("Yangi attestatsiya savollari qaysi mavzulardan tushmoqda, qaysi savollar hali darsda yo‘q va sayt natijasi haqiqiy attestatsiya bilan qanchalik mos.")) %}
+  <a class="btn btn-outline" href="{{ url_for('admin.att') }}">{{ icon("upload", "ico-sm") }}{{ _("Fayl yuklash") }}</a>
+{% endcall %}
+<div class="grid-2">
+  <section class="card card-pad stack stack-sm"><h2 class="m-0">{{ _("Holat") }}</h2>
+    <ul class="list-reset stack stack-sm small">
+      <li>{{ _("Bankdagi yangi attestatsiya savollari") }}: <b>{{ s.approved }}</b></li>
+      <li>{{ _("Ekspert tekshiruvini kutmoqda") }}: <b>{{ s.review }}</b></li>
+      <li>{{ _("Ekspert qo‘shgan darslar") }}: <b>{{ s.expert_lessons }}</b></li>
+      <li>{{ _("Fayllar") }}: {% for k, v in s.uploads.items() %}{{ k }} — <b>{{ v }}</b>{{ ", " if not loop.last }}{% else %}—{% endfor %}</li>
+    </ul>
+    {% if s.by_year %}<h3 class="m-0">{{ _("Yillar bo‘yicha") }}</h3>
+    <ul class="list-reset row row-sm wrap small">{% for y, n in s.by_year %}<li class="badge">{{ y or "—" }}: {{ n }}</li>{% endfor %}</ul>{% endif %}
+  </section>
+  <section class="card card-pad stack stack-sm"><h2 class="m-0">{{ _("O‘qituvchilar natijasi") }}</h2>
+    {% set m = s.summary %}
+    {% if m.n %}
+    <ul class="list-reset stack stack-sm small">
+      <li>{{ _("Yozilgan natijalar") }}: <b>{{ m.n }}</b> · {{ _("o‘tganlar") }}: <b>{{ m.passed }}%</b></li>
+      <li>{{ _("O‘rtacha attestatsiya bali") }}: <b>{{ m.avg }}%</b>{% if m.site is not none %} · {{ _("saytdagi yakuniy natija") }}: <b>{{ m.site }}%</b>{% endif %}</li>
+      {% if m.diff is not none %}<li>{{ _("O‘rtacha farq (attestatsiya − sayt)") }}: <b>{{ "%+d"|format(m.diff) }}</b> {{ _("foiz punkti") }}</li>{% endif %}
+      {% if m.r is not none %}<li>{{ _("Bog‘liqlik (Pearson r)") }}: <b>{{ m.r }}</b> <span class="xs muted">{{ _("1 ga yaqin — sayt natijasi attestatsiyani yaxshi bashorat qiladi") }}</span></li>{% endif %}
+    </ul>
+    {% else %}<p class="small muted">{{ _("Hali natija yozilmagan. O‘qituvchilar «Attestatsiya natijam» sahifasida yozadi.") }}</p>{% endif %}
+  </section>
+</div>
+<section class="card"><div class="card-head"><h2 class="m-0">{{ _("Bo‘limlar bo‘yicha") }}</h2></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>{{ _("Bo‘lim") }}</th><th>{{ _("Bankda") }}</th><th>{{ _("Tekshiruvda") }}</th><th>{{ _("Turisiz") }}</th></tr></thead>
+    <tbody>{% for t, a, r, g in s.sections %}<tr><td>{{ t }}</td><td>{{ a }}</td><td>{{ r }}</td><td>{% if g %}<span class="badge badge-red">{{ g }}</span>{% else %}0{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<div class="grid-2">
+  <section class="card"><div class="card-head"><h2 class="m-0">{{ _("Qamrov bo‘shliqlari") }}</h2></div>
+    <div class="card-pad stack stack-sm small">
+      <p class="xs muted">{{ _("Tasdiqlangan, lekin darsdagi hech bir masala turiga to‘g‘ri kelmagan savollar — ekspert «Masala turlari»da yangi tur yaratadi.") }}</p>
+      <ul class="list-reset stack stack-sm">{% for _id, code, title, n in s.gaps %}<li>{{ code }} {{ title }} — <b>{{ n }}</b></li>{% else %}<li class="muted">{{ _("Bo‘shliq yo‘q") }}</li>{% endfor %}</ul></div>
+  </section>
+  <section class="card"><div class="card-head"><h2 class="m-0">{{ _("Eng dolzarb darslar") }}</h2></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>{{ _("Dars") }}</th><th>{{ _("Dolzarblik") }}</th><th>{{ _("Savollar") }}</th></tr></thead>
+      <tbody>{% for code, title, rel, n in s.top %}<tr><td>{{ code }} {{ title }}</td><td>{{ rel }}%</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+</div>
+{% if s.results %}
+<section class="card"><div class="card-head"><h2 class="m-0">{{ _("Oxirgi natijalar") }}</h2></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>{{ _("Sana") }}</th><th>{{ _("Ball") }}</th><th>{{ _("Sayt") }}</th><th>{{ _("Esida qolgan savollar") }}</th><th></th></tr></thead>
+    <tbody>{% for r in s.results %}<tr><td>{{ r.exam_date.strftime("%d.%m.%Y") }}</td><td>{{ r.score }}%{% if r.passed %} ✓{% elif r.passed == false %} ✗{% endif %}</td>
+      <td>{{ r.site_pct ~ "%" if r.site_pct is not none else "—" }}</td><td class="small">{{ (r.questions or "—")|truncate(300) }}</td>
+      <td>{% if r.status == "yangi" %}<form method="post" action="{{ url_for('admin.att_result_seen', rid=r.id) }}">{{ csrf() }}<button class="btn btn-ghost btn-sm">{{ _("Ko‘rildi") }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endif %}
+{% endblock %}

@@ -10,7 +10,7 @@ from ._base import JSONB, PK, QID, Timestamps, created_at, one_of, pk, qid_pk
 Q_TYPES = ("single", "multiple", "open", "matching")
 Q_DIFFICULTY = ("easy", "medium", "hard")           # 1, 2, 3-bosqich (chegaralar 90/80/70 — settings'da)
 Q_STATUS = ("draft", "review", "approved", "paused", "archived")
-Q_SOURCE = ("expert", "ai", "import", "template")   # template — shablon generator (services/generator.py)
+Q_SOURCE = ("expert", "ai", "import", "template", "att")   # template — shablon generator; att — yuklangan attestatsiya savoli (09.12)
 
 
 class Question(Timestamps, db.Model):

@@ -1,6 +1,6 @@
 """Kontent ierarxiyasi: kurs → bo'lim → mavzu → kichik mavzu → dars bloklari."""
 from sqlalchemy import (BigInteger, Boolean, CheckConstraint, ForeignKey, Identity, Index, Integer, SmallInteger,
-                        String, Text, true)
+                        String, Text, false, true)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..extensions import db
@@ -121,3 +121,8 @@ class ProblemType(db.Model):
     generator: Mapped[str | None] = mapped_column(String(40))        # savollar tugasa — shablon (question_templates)
     # hisob — to'liq oqim (usul, yarim yechilgan, to'liq masala); bilim — qisqa: kirish → eslatma → 2 ta to'g'ri javob (06.12)
     kind: Mapped[str] = mapped_column(String(8), default="hisob", server_default="hisob")
+    # 09.12: origin — fayl (app/content/oqim, flask oqim-yuklash) yoki baza (ekspert/AI yaratgan, faylga bog'liq emas);
+    # locked — ekspert tahrirlagan fayl turi: qayta yuklash matnini bosib ketmaydi; is_draft — o'quvchiga hali ko'rinmaydi
+    origin: Mapped[str] = mapped_column(String(6), default="fayl", server_default="fayl")
+    locked: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    is_draft: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())

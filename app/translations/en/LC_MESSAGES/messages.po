@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 07:19+0500\n"
+"POT-Creation-Date: 2026-12-18 21:29+0500\n"
 "PO-Revision-Date: 2026-11-22 09:09+0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -140,7 +140,8 @@ msgstr "Learning"
 msgid "AI tutor"
 msgstr "AI tutor"
 
-#: app/mock.py:39 app/templates/partials/blocks.html:36
+#: app/mock.py:39 app/templates/expert/type_edit.html:24
+#: app/templates/expert/type_edit.html:55 app/templates/partials/blocks.html:36
 #: app/templates/partials/blocks.html:38 app/templates/user/sandbox.html:4
 #: app/templates/user/sandbox.html:5 app/templates/user/sandbox.html:8
 #: app/templates/user/sandbox.html:10
@@ -191,299 +192,323 @@ msgstr "My appeals"
 msgid "Sertifikatlarim"
 msgstr "My certificates"
 
-#: app/mock.py:53 app/templates/expert/editor.html:3
+#: app/mock.py:49 app/templates/user/att_result.html:2
+#: app/templates/user/att_result.html:3 app/templates/user/att_result.html:6
+msgid "Attestatsiya natijam"
+msgstr "My attestation result"
+
+#: app/mock.py:54 app/templates/expert/editor.html:3
 #: app/templates/expert/questions.html:2 app/templates/expert/questions.html:3
 #: app/templates/expert/questions.html:6 app/templates/expert/queue.html:3
 msgid "Savollar banki"
 msgstr "Question bank"
 
-#: app/mock.py:54 app/templates/expert/topics.html:2
+#: app/mock.py:55 app/templates/expert/topics.html:2
 #: app/templates/expert/topics.html:3 app/templates/expert/topics.html:12
 msgid "Mavzular va darslar"
 msgstr "Topics and lessons"
 
-#: app/mock.py:55 app/templates/expert/objections.html:2
+#: app/mock.py:56 app/templates/expert/objections.html:2
 #: app/templates/expert/objections.html:3
 #: app/templates/expert/objections.html:7
 msgid "E’tirozlar"
 msgstr "Appeals"
 
-#: app/mock.py:56 app/templates/expert/solutions.html:3
+#: app/mock.py:57 app/templates/expert/solutions.html:3
 #: app/templates/expert/solutions.html:4
 msgid "Yechimlar"
 msgstr "Solutions"
 
-#: app/mock.py:60 app/templates/admin/settings.html:53
+#: app/mock.py:58 app/mock.py:69 app/templates/admin/att.html:2
+#: app/templates/admin/att.html:3 app/templates/admin/att.html:9
+#: app/templates/expert/att_queue.html:2 app/templates/expert/att_queue.html:3
+#: app/templates/expert/att_queue.html:10
+msgid "Attestatsiya savollari"
+msgstr "Attestation questions"
+
+#: app/mock.py:59 app/templates/expert/att_queue.html:11
+#: app/templates/expert/types.html:2 app/templates/expert/types.html:3
+#: app/templates/expert/types.html:10 app/templates/user/lesson_flow.html:83
+msgid "Masala turlari"
+msgstr "Problem types"
+
+#: app/mock.py:63 app/templates/admin/settings.html:53
 #: app/templates/admin/stats.html:2 app/templates/admin/stats.html:3
 #: app/templates/admin/stats.html:5
 msgid "Statistika"
 msgstr "Statistics"
 
-#: app/mock.py:61 app/templates/admin/users.html:2
+#: app/mock.py:64 app/templates/admin/users.html:2
 #: app/templates/admin/users.html:3 app/templates/admin/users.html:7
 msgid "Foydalanuvchilar"
 msgstr "Users"
 
-#: app/mock.py:62 app/templates/admin/experts.html:2
+#: app/mock.py:65 app/templates/admin/experts.html:2
 #: app/templates/admin/experts.html:3 app/templates/admin/experts.html:7
 msgid "Ekspertlar"
 msgstr "Experts"
 
-#: app/mock.py:63 app/templates/admin/settings.html:2
+#: app/mock.py:66 app/templates/admin/settings.html:2
 #: app/templates/admin/settings.html:3 app/templates/admin/settings.html:9
 msgid "Sozlamalar"
 msgstr "Settings"
 
-#: app/mock.py:64 app/templates/admin/journal.html:2
+#: app/mock.py:67 app/templates/admin/journal.html:2
 #: app/templates/admin/journal.html:3
 msgid "Jurnal"
 msgstr ""
 
-#: app/mock.py:65 app/templates/admin/jobs.html:2
+#: app/mock.py:68 app/templates/admin/jobs.html:2
 #: app/templates/admin/jobs.html:3 app/templates/admin/jobs.html:5
 msgid "Fon vazifalari"
 msgstr ""
 
-#: app/mock.py:71
+#: app/mock.py:70 app/templates/admin/att_stats.html:2
+#: app/templates/admin/att_stats.html:3 app/templates/admin/att_stats.html:6
+msgid "Attestatsiya tahlili"
+msgstr "Attestation analytics"
+
+#: app/mock.py:76
 msgid "O‘zlashtirilmagan"
 msgstr "Not mastered"
 
-#: app/mock.py:72 app/mock.py:359
+#: app/mock.py:77 app/mock.py:364
 msgid "O‘rganilmoqda"
 msgstr "In progress"
 
-#: app/mock.py:73
+#: app/mock.py:78
 msgid "Qayta o‘zlashtirish kerak"
 msgstr "Needs relearning"
 
-#: app/mock.py:74
+#: app/mock.py:79
 msgid "O‘zlashtirilgan"
 msgstr "Mastered"
 
-#: app/mock.py:75
+#: app/mock.py:80
 msgid "Mustahkam"
 msgstr "Solid"
 
-#: app/mock.py:282
+#: app/mock.py:287
 msgid "O‘tdi"
 msgstr "Delivered"
 
-#: app/mock.py:282
+#: app/mock.py:287
 msgid "Tavsiya bilan"
 msgstr "With a recommendation"
 
-#: app/mock.py:282
+#: app/mock.py:287
 msgid "Qaytarildi"
 msgstr "Not delivered"
 
-#: app/mock.py:285
+#: app/mock.py:290
 msgid "Tizimga birinchi kirganda taklif qilinadi: topshirsangiz, reja natijadan tuziladi; rad etsangiz — umumiy reja."
 msgstr ""
 
-#: app/mock.py:286
+#: app/mock.py:291
 #, python-format
 msgid "Har dars so‘ngida 3 ta savol (majburiy). 70% dan past — dars qayta o‘zlashtiriladi, 70–89% — tavsiya bilan keyingi darsga o‘tasiz."
 msgstr ""
 
-#: app/mock.py:287
+#: app/mock.py:292
 msgid "Mavzu darslari tugagach (majburiy). Savollar soni darslar sonidan 2 barobar, dars testlaridagi xatolaringiz turidan."
 msgstr ""
 
-#: app/mock.py:288
+#: app/mock.py:293
 msgid "Har kuni (majburiy): ko‘p xato qilayotgan mavzulardan."
 msgstr ""
 
-#: app/mock.py:289
+#: app/mock.py:294
 msgid "Har 3 ta o‘zlashtirilgan mavzudan keyin (majburiy)."
 msgstr ""
 
-#: app/mock.py:290
+#: app/mock.py:295
 msgid "Har yakshanba (ixtiyoriy): shu paytgacha o‘zlashtirilgan mavzulardan."
 msgstr ""
 
-#: app/mock.py:291
+#: app/mock.py:296
 msgid "Muntazam oraliqda (majburiy). Topshirilmaguncha keyingi mavzular ochilmaydi."
 msgstr ""
 
-#: app/mock.py:292
+#: app/mock.py:297
 msgid "O‘zlashtirgan mavzularingizdan, savollar sonini o‘zingiz tanlaysiz. O‘zlashtirish foiziga ta’sir qilmaydi."
 msgstr ""
 
-#: app/mock.py:293
+#: app/mock.py:298
 msgid "Real attestatsiya interfeysida, vaqt bilan (ixtiyoriy): o‘zlashtirilgan mavzulardan."
 msgstr ""
 
-#: app/mock.py:294
+#: app/mock.py:299
 msgid "Barcha mavzular o‘zlashtirilgach. Natijasi bo‘yicha sertifikat beriladi."
 msgstr ""
 
-#: app/mock.py:336
+#: app/mock.py:341
 msgid "Ko‘rib chiqilmoqda"
 msgstr "Under consideration"
 
-#: app/mock.py:336
+#: app/mock.py:341
 msgid "Qabul qilindi"
 msgstr "Copy that"
 
-#: app/mock.py:336 app/views/expert.py:634
+#: app/mock.py:341 app/views/expert.py:662
 msgid "Rad etildi"
 msgstr "Overruled"
 
-#: app/mock.py:356
+#: app/mock.py:361
 msgid "Reja bo‘yicha"
 msgstr "As planned"
 
-#: app/mock.py:356
+#: app/mock.py:361
 #, python-brace-format
 msgid "Hozirgi sur’atda attestatsiyadan {m} kun oldin tayyor bo‘lasiz."
 msgstr ""
 
-#: app/mock.py:357
+#: app/mock.py:362
 msgid "Biroz ortda"
 msgstr "A little behind"
 
-#: app/mock.py:357
+#: app/mock.py:362
 msgid "Sur’at sekinlashdi: attestatsiyaga zo‘rg‘a ulgurasiz. Kuniga 15 daqiqa qo‘shing."
 msgstr "The pace has decreased: you have time to attest closely. Add 15 minutes a day."
 
-#: app/mock.py:358
+#: app/mock.py:363
 msgid "Ortda qolmoqda"
 msgstr "Lagging behind"
 
-#: app/mock.py:358
+#: app/mock.py:363
 msgid "Hozirgi sur’atda attestatsiyaga ulgurmaysiz. Rejani tezlashtiring."
 msgstr "At the current pace, you won’t be able to complete the test. Speed up the plan."
 
-#: app/mock.py:359
+#: app/mock.py:364
 msgid "Attestatsiya sanasi belgilangach, ulgurish prognozi chiqadi."
 msgstr ""
 
-#: app/mock.py:360
+#: app/mock.py:365
 msgid "Ma’lumot yig‘ilmoqda"
 msgstr ""
 
-#: app/mock.py:360
+#: app/mock.py:365
 msgid "Prognoz uchun so‘nggi 14 kunda kamida bitta mavzu testidan o‘ting."
 msgstr ""
 
-#: app/mock.py:365
+#: app/mock.py:370
 msgid "Bugun kichik qadam — ertaga katta natija."
 msgstr "A small step today — a big result tomorrow."
 
-#: app/mock.py:366
+#: app/mock.py:371
 msgid "Har bir to‘g‘ri javob sizni maqsadga yaqinlashtiradi."
 msgstr "Every correct answer brings you closer to your goal."
 
-#: app/mock.py:367
+#: app/mock.py:372
 msgid "Bilim — eng ishonchli sarmoya."
 msgstr "Knowledge is the most reliable investment."
 
-#: app/mock.py:368
+#: app/mock.py:373
 msgid "Xato qilish — o‘rganishning bir qismi."
 msgstr "Making mistakes is part of learning."
 
-#: app/mock.py:369
+#: app/mock.py:374
 msgid "Izchillik iqtidordan kuchliroq."
 msgstr "Consistency beats talent."
 
-#: app/mock.py:370
+#: app/mock.py:375
 msgid "Bugun o‘rgangan narsangiz ertangi darsingizni boyitadi."
 msgstr "What you learn today enriches tomorrow’s lesson."
 
-#: app/mock.py:371
+#: app/mock.py:376
 msgid "Oz-ozdan, lekin har kuni."
 msgstr "Little by little, but every day."
 
-#: app/mock.py:372
+#: app/mock.py:377
 msgid "Siz uddalaysiz — attestatsiya yaqin!"
 msgstr "You can do it — attestation is near!"
 
-#: app/mock.py:430
+#: app/mock.py:435
 msgid "Yopiq (bitta javob)"
 msgstr ""
 
-#: app/mock.py:430
+#: app/mock.py:435
 msgid "Ko‘p javobli"
 msgstr ""
 
-#: app/mock.py:430 app/templates/test/question.html:57
+#: app/mock.py:435 app/templates/test/question.html:57
 msgid "Moslashtirish"
 msgstr ""
 
-#: app/mock.py:430 app/templates/test/question.html:57
+#: app/mock.py:435 app/templates/test/question.html:57
 msgid "Ochiq javob"
 msgstr ""
 
-#: app/mock.py:431
+#: app/mock.py:436
 msgid "Matnli"
 msgstr ""
 
-#: app/mock.py:431
+#: app/mock.py:436
 msgid "Kodli"
 msgstr ""
 
-#: app/mock.py:431
+#: app/mock.py:436
 msgid "Excel oynasi"
 msgstr ""
 
-#: app/mock.py:431
+#: app/mock.py:436
 msgid "Scratch"
 msgstr ""
 
-#: app/mock.py:431
+#: app/mock.py:436
 msgid "LOGO"
 msgstr ""
 
-#: app/mock.py:432
+#: app/mock.py:437
 msgid "Dastur tugmalari"
 msgstr ""
 
-#: app/mock.py:432
+#: app/mock.py:437
 msgid "Jadvalli"
 msgstr ""
 
-#: app/mock.py:432
+#: app/mock.py:437
 msgid "Chizmali"
 msgstr ""
 
-#: app/mock.py:432
+#: app/mock.py:437
 msgid "Rasmli"
 msgstr ""
 
-#: app/mock.py:436 app/templates/expert/solutions.html:24
+#: app/mock.py:441 app/templates/expert/solutions.html:24
 msgid "Tasdiqlangan"
 msgstr "Approved"
 
-#: app/mock.py:436 app/services/admin_stats.py:124
+#: app/mock.py:441 app/services/admin_stats.py:124
+#: app/templates/admin/att_stats.html:33
 msgid "Tekshiruvda"
 msgstr "Checked out"
 
-#: app/mock.py:437
+#: app/mock.py:442
 msgid "Qoralama"
 msgstr "Draft"
 
-#: app/mock.py:437
+#: app/mock.py:442
 msgid "Arxivlangan"
 msgstr "In the archives"
 
-#: app/mock.py:437 app/services/admin_stats.py:124
+#: app/mock.py:442 app/services/admin_stats.py:124
 #: app/templates/admin/experts.html:54
 msgid "To‘xtatilgan"
 msgstr "Suspended"
 
-#: app/mock.py:438
+#: app/mock.py:443
 msgid "Savol yaratish va tahrirlash"
 msgstr "Creation and editing of issues"
 
-#: app/mock.py:438
+#: app/mock.py:443
 msgid "Savollarni tekshirish va tasdiqlash"
 msgstr "Verification and approval of issues"
 
-#: app/mock.py:439
+#: app/mock.py:444
 msgid "Mavzular va darslarni tahrirlash"
 msgstr "Editing themes and lessons"
 
-#: app/mock.py:439
+#: app/mock.py:444
 msgid "E’tirozlarni ko‘rib chiqish"
 msgstr "Consideration of appeals"
 
@@ -662,8 +687,8 @@ msgid "Qiymat"
 msgstr ""
 
 #: app/services/admin_stats.py:157 app/templates/expert/solutions.html:95
-#: app/templates/test/exam.html:129 app/templates/user/objections.html:50
-#: app/views/expert.py:468
+#: app/templates/expert/type_edit.html:39 app/templates/test/exam.html:129
+#: app/templates/user/objections.html:50 app/views/expert.py:496
 msgid "Izoh"
 msgstr "Comment"
 
@@ -707,7 +732,7 @@ msgid "%(n)s soniya"
 msgstr ""
 
 #: app/services/admin_stats.py:225 app/templates/expert/questions.html:57
-#: app/templates/partials/blocks.html:60
+#: app/templates/expert/type_edit.html:45 app/templates/partials/blocks.html:60
 #: app/templates/partials/teacher_ui.html:15
 #: app/templates/test/question.html:11
 msgid "Savol"
@@ -742,7 +767,8 @@ msgstr ""
 msgid "Mavzu"
 msgstr "Topic"
 
-#: app/services/admin_stats.py:226 app/templates/expert/editor.html:77
+#: app/services/admin_stats.py:226 app/templates/admin/att_stats.html:43
+#: app/templates/expert/att_queue.html:50 app/templates/expert/editor.html:77
 #: app/templates/expert/queue.html:41 app/templates/expert/solutions.html:41
 msgid "Dars"
 msgstr "Lesson"
@@ -896,7 +922,8 @@ msgstr ""
 
 #: app/services/admin_users.py:205 app/templates/admin/_exam_date_sheet.html:9
 #: app/templates/admin/user_detail.html:66 app/templates/admin/users.html:34
-#: app/templates/admin/users.html:40 app/templates/user/profile.html:47
+#: app/templates/admin/users.html:40 app/templates/user/att_result.html:10
+#: app/templates/user/profile.html:47
 msgid "Attestatsiya sanasi"
 msgstr ""
 
@@ -904,7 +931,8 @@ msgstr ""
 msgid "Oxirgi kirish"
 msgstr ""
 
-#: app/services/admin_users.py:205 app/templates/admin/experts.html:45
+#: app/services/admin_users.py:205 app/templates/admin/att.html:34
+#: app/templates/admin/att_stats.html:10 app/templates/admin/experts.html:45
 #: app/templates/admin/users.html:35 app/templates/admin/users.html:40
 #: app/templates/admin/voices.html:11 app/templates/expert/questions.html:52
 #: app/templates/expert/questions.html:57
@@ -1013,7 +1041,7 @@ msgid "Bu bo‘limning savollari bor, o‘chirib bo‘lmaydi. Mavzularini nashrd
 msgstr "This section has questions and cannot be deleted. You can unpublish its topics"
 
 #: app/services/content_editor.py:149 app/services/content_editor.py:427
-#: app/services/test_builder.py:486 app/views/expert.py:534
+#: app/services/test_builder.py:486 app/views/expert.py:562
 msgid "Mavzu topilmadi"
 msgstr "Topic not found"
 
@@ -1042,7 +1070,7 @@ msgstr ""
 msgid "Havola kiriting yoki blokni o‘chiring"
 msgstr ""
 
-#: app/services/content_editor.py:285 app/views/expert.py:352
+#: app/services/content_editor.py:285 app/views/expert.py:356
 msgid "Rasmni yuklang"
 msgstr ""
 
@@ -1115,7 +1143,7 @@ msgid "Variantlar takrorlanmasin"
 msgstr "Options must not repeat"
 
 #: app/services/content_editor.py:416 app/services/objection_review.py:123
-#: app/views/expert.py:159 app/views/expert.py:336
+#: app/views/expert.py:163 app/views/expert.py:340
 msgid "To‘g‘ri javobni belgilang"
 msgstr "Mark the correct answer"
 
@@ -1293,7 +1321,7 @@ msgstr ""
 "Link to set your password (valid for 72 hours):\n"
 "%(l)s"
 
-#: app/services/media.py:121
+#: app/services/media.py:121 app/templates/expert/type_edit.html:55
 msgid "Sxema (Mermaid)"
 msgstr ""
 
@@ -1372,7 +1400,7 @@ msgstr ""
 msgid "To‘g‘ri javob o‘zgarmadi. Boshqa variantni belgilang yoki boshqa qarorni tanlang"
 msgstr ""
 
-#: app/services/objection_review.py:127 app/views/expert.py:338
+#: app/services/objection_review.py:127 app/views/expert.py:342
 msgid "Ko‘p javobli savolda kamida 2 ta to‘g‘ri javob bo‘lsin"
 msgstr ""
 
@@ -1388,7 +1416,7 @@ msgstr ""
 msgid "E’tiroz topilmadi yoki allaqachon ko‘rib chiqilgan"
 msgstr ""
 
-#: app/services/objection_review.py:148 app/views/expert.py:627
+#: app/services/objection_review.py:148 app/views/expert.py:655
 msgid "Qarorni tanlang"
 msgstr "Choose a decision"
 
@@ -1397,7 +1425,7 @@ msgid "Xulosani yozing: u e’tiroz bildirganlarga yuboriladi"
 msgstr ""
 
 #: app/services/objections.py:41 app/templates/base.html:45
-#: app/views/expert.py:445 app/views/user.py:523
+#: app/views/expert.py:473 app/views/user.py:523
 msgid "Savol topilmadi"
 msgstr ""
 
@@ -1629,8 +1657,9 @@ msgstr ""
 #: app/services/settings.py:29 app/services/settings.py:30
 #: app/services/settings.py:31 app/services/settings.py:32
 #: app/templates/admin/experts.html:16 app/templates/expert/topics.html:74
-#: app/templates/expert/topics.html:140 app/templates/user/lesson.html:19
-#: app/templates/user/lesson.html:166 app/templates/user/lesson_topic.html:89
+#: app/templates/expert/topics.html:140 app/templates/expert/types.html:35
+#: app/templates/user/lesson.html:19 app/templates/user/lesson.html:166
+#: app/templates/user/lesson_topic.html:89
 #: app/templates/user/lesson_topic.html:131 app/templates/user/plan.html:56
 #: app/templates/user/plan.html:164 app/templates/user/plan.html:169
 #: app/templates/user/result_detail.html:12 app/templates/user/results.html:36
@@ -1757,10 +1786,14 @@ msgid "AI savollarini navbatga yuklash"
 msgstr ""
 
 #: app/services/tasks.py:92
+msgid "Yangi attestatsiya savollarini ishlash"
+msgstr ""
+
+#: app/services/tasks.py:99
 msgid "Savoli tugayotgan turga AI savollari"
 msgstr "AI questions for a type running out of questions"
 
-#: app/services/tasks.py:107 app/templates/admin/settings.html:24
+#: app/services/tasks.py:114 app/templates/admin/settings.html:24
 msgid "Dars ovozlarini oldindan yaratish"
 msgstr "Pre-generate lesson voices"
 
@@ -1966,7 +1999,7 @@ msgid "Yashirish"
 msgstr "Hide"
 
 #: app/templates/_ui.html:104 app/templates/expert/editor.html:110
-#: app/templates/expert/editor.html:127
+#: app/templates/expert/editor.html:127 app/templates/expert/types.html:13
 msgid "Ko‘rsatish"
 msgstr "Show"
 
@@ -2078,7 +2111,7 @@ msgstr "Save to notes"
 msgid "AI’dan so‘rash"
 msgstr "Ask AI"
 
-#: app/templates/base.html:57 app/views/user.py:611
+#: app/templates/base.html:57 app/views/user.py:643
 msgid "Umumiy"
 msgstr "General"
 
@@ -2304,6 +2337,7 @@ msgid "Yopish"
 msgstr "Close"
 
 #: app/templates/admin/_exam_date_sheet.html:12
+#: app/templates/admin/att_stats.html:49
 #: app/templates/admin/user_detail.html:82
 msgid "Sana"
 msgstr ""
@@ -2318,7 +2352,7 @@ msgstr ""
 
 #: app/templates/admin/_exam_date_sheet.html:18
 #: app/templates/admin/experts.html:34 app/templates/admin/experts.html:104
-#: app/templates/expert/editor.html:226 app/templates/expert/topics.html:22
+#: app/templates/expert/editor.html:231 app/templates/expert/topics.html:22
 #: app/templates/expert/topics.html:56 app/templates/expert/topics.html:61
 #: app/templates/expert/topics.html:82 app/templates/expert/topics.html:95
 #: app/templates/partials/account.html:19
@@ -2332,15 +2366,257 @@ msgid "Bekor qilish"
 msgstr "Cancel"
 
 #: app/templates/admin/_exam_date_sheet.html:18
-#: app/templates/admin/settings.html:10 app/templates/expert/editor.html:225
+#: app/templates/admin/settings.html:10 app/templates/expert/editor.html:230
 #: app/templates/expert/topics.html:23 app/templates/expert/topics.html:57
 #: app/templates/expert/topics.html:96 app/templates/expert/topics.html:293
+#: app/templates/expert/type_edit.html:74
 #: app/templates/partials/account.html:19
 #: app/templates/partials/contact_change.html:89
-#: app/templates/partials/lang_switch.html:8 app/templates/user/notes.html:78
+#: app/templates/partials/lang_switch.html:8
+#: app/templates/user/att_result.html:19 app/templates/user/notes.html:78
 #: app/templates/user/objections.html:54 app/templates/user/profile.html:40
 msgid "Saqlash"
 msgstr "Save"
+
+#: app/templates/admin/att.html:9
+msgid "Yangi attestatsiya, repetitsiya yoki demo test faylini yuklang. Tizim savollarni ajratadi, mos darsga bog‘laydi va yechadi; ekspert tasdiqlagach ular bankka qo‘shiladi."
+msgstr ""
+
+#: app/templates/admin/att.html:10
+msgid "Tahlil"
+msgstr ""
+
+#: app/templates/admin/att.html:13 app/templates/admin/att_stats.html:7
+msgid "Fayl yuklash"
+msgstr "Upload a file"
+
+#: app/templates/admin/att.html:16
+msgid "Fayl (PDF, DOCX, JPG, PNG — 30 MB gacha)"
+msgstr ""
+
+#: app/templates/admin/att.html:18
+msgid "Sessiya (oy)"
+msgstr ""
+
+#: app/templates/admin/att.html:19
+msgid "Manba turi"
+msgstr ""
+
+#: app/templates/admin/att.html:20
+msgid "Haqiqiy attestatsiya"
+msgstr ""
+
+#: app/templates/admin/att.html:21
+msgid "Repetitsiya (vazni yarim)"
+msgstr ""
+
+#: app/templates/admin/att.html:21
+msgid "Demo (vazni yarim)"
+msgstr ""
+
+#: app/templates/admin/att.html:23
+msgid "To‘g‘ri javoblar faylda belgilangan bo‘lsa (qalin, rangli, «Javob: B» yoki kalitlar jadvali) — ular olinadi; bo‘lmasa AI yechimi ekspertga taklif qilinadi."
+msgstr ""
+
+#: app/templates/admin/att.html:24 app/templates/admin/users.html:25
+#: app/templates/expert/editor.html:27
+msgid "Yuklash"
+msgstr "Upload"
+
+#: app/templates/admin/att.html:28
+msgid "Yuklangan fayllar"
+msgstr ""
+
+#: app/templates/admin/att.html:30
+msgid "Savollarni qayta olish"
+msgstr ""
+
+#: app/templates/admin/att.html:31
+msgid "Dolzarblikni yangilash"
+msgstr ""
+
+#: app/templates/admin/att.html:34
+msgid "Fayl"
+msgstr ""
+
+#: app/templates/admin/att.html:34
+msgid "Sessiya"
+msgstr ""
+
+#: app/templates/admin/att.html:34 app/templates/admin/user_detail.html:82
+#: app/templates/test/result.html:2 app/templates/user/errors.html:51
+#: app/templates/user/lesson.html:91 app/templates/user/lesson_topic.html:93
+msgid "Natija"
+msgstr "The result"
+
+#: app/templates/admin/att.html:37
+msgid "navbatda"
+msgstr ""
+
+#: app/templates/admin/att.html:37
+msgid "ishlanmoqda"
+msgstr ""
+
+#: app/templates/admin/att.html:37 app/templates/expert/topics.html:125
+msgid "tayyor"
+msgstr "ready"
+
+#: app/templates/admin/att.html:37
+msgid "xato"
+msgstr ""
+
+#: app/templates/admin/att.html:39
+msgid "ajratildi"
+msgstr ""
+
+#: app/templates/admin/att.html:39
+msgid "navbatga"
+msgstr ""
+
+#: app/templates/admin/att.html:39
+msgid "takror"
+msgstr ""
+
+#: app/templates/admin/att.html:39
+msgid "yangi tur nomzodi"
+msgstr ""
+
+#: app/templates/admin/att.html:41
+msgid "Qayta ishlash"
+msgstr ""
+
+#: app/templates/admin/att.html:42
+msgid "Hali fayl yuklanmagan"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:6
+msgid "Yangi attestatsiya savollari qaysi mavzulardan tushmoqda, qaysi savollar hali darsda yo‘q va sayt natijasi haqiqiy attestatsiya bilan qanchalik mos."
+msgstr ""
+
+#: app/templates/admin/att_stats.html:12
+msgid "Bankdagi yangi attestatsiya savollari"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:13
+msgid "Ekspert tekshiruvini kutmoqda"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:14
+msgid "Ekspert qo‘shgan darslar"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:15
+msgid "Fayllar"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:17
+msgid "Yillar bo‘yicha"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:20
+msgid "O‘qituvchilar natijasi"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:24
+msgid "Yozilgan natijalar"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:24
+msgid "o‘tganlar"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:25
+msgid "O‘rtacha attestatsiya bali"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:25
+msgid "saytdagi yakuniy natija"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:26
+msgid "O‘rtacha farq (attestatsiya − sayt)"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:26
+msgid "foiz punkti"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:27
+msgid "Bog‘liqlik (Pearson r)"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:27
+msgid "1 ga yaqin — sayt natijasi attestatsiyani yaxshi bashorat qiladi"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:29
+msgid "Hali natija yozilmagan. O‘qituvchilar «Attestatsiya natijam» sahifasida yozadi."
+msgstr ""
+
+#: app/templates/admin/att_stats.html:32
+#: app/templates/user/diagnostic_result.html:16
+msgid "Bo‘limlar bo‘yicha"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:33 app/templates/admin/settings.html:49
+#: app/templates/expert/editor.html:68 app/templates/expert/questions.html:48
+#: app/templates/expert/queue.html:19 app/templates/expert/queue.html:40
+#: app/templates/expert/topics.html:90 app/templates/expert/types.html:12
+msgid "Bo‘lim"
+msgstr "Section"
+
+#: app/templates/admin/att_stats.html:33
+msgid "Bankda"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:33
+msgid "Turisiz"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:37
+msgid "Qamrov bo‘shliqlari"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:39
+msgid "Tasdiqlangan, lekin darsdagi hech bir masala turiga to‘g‘ri kelmagan savollar — ekspert «Masala turlari»da yangi tur yaratadi."
+msgstr ""
+
+#: app/templates/admin/att_stats.html:40
+msgid "Bo‘shliq yo‘q"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:42
+msgid "Eng dolzarb darslar"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:43
+msgid "Dolzarblik"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:43 app/templates/test/question.html:121
+#: app/templates/test/question.html:122
+msgid "Savollar"
+msgstr "Questions"
+
+#: app/templates/admin/att_stats.html:48
+msgid "Oxirgi natijalar"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:49
+msgid "Ball"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:49
+msgid "Sayt"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:49
+msgid "Esida qolgan savollar"
+msgstr ""
+
+#: app/templates/admin/att_stats.html:52
+msgid "Ko‘rildi"
+msgstr ""
 
 #: app/templates/admin/experts.html:7
 msgid "Kontent tuzuvchi va tekshiruvchi metodistlar · "
@@ -2531,6 +2807,7 @@ msgstr ""
 #: app/templates/admin/jobs.html:22 app/templates/expert/questions.html:74
 #: app/templates/expert/topics.html:49 app/templates/expert/topics.html:62
 #: app/templates/expert/topics.html:78 app/templates/expert/topics.html:83
+#: app/templates/expert/type_edit.html:29
 #: app/templates/partials/offline_list.html:9
 #: app/templates/partials/offline_pack.html:16
 #: app/templates/user/lesson_topic.html:63 app/templates/user/notes.html:39
@@ -2539,7 +2816,10 @@ msgid "O‘chirish"
 msgstr "Delete"
 
 #: app/templates/admin/jobs.html:30 app/templates/expert/editor.html:144
-#: app/templates/expert/topics.html:177 app/views/expert.py:452
+#: app/templates/expert/topics.html:177 app/templates/expert/type_edit.html:24
+#: app/templates/expert/type_edit.html:34
+#: app/templates/expert/type_edit.html:55
+#: app/templates/expert/type_edit.html:58 app/views/expert.py:480
 msgid "Jadval"
 msgstr ""
 
@@ -2615,8 +2895,8 @@ msgstr ""
 msgid "Hali yozuv yo‘q."
 msgstr ""
 
-#: app/templates/admin/journal.html:23 app/templates/expert/questions.html:86
-#: app/templates/expert/queue.html:94
+#: app/templates/admin/journal.html:23 app/templates/expert/att_queue.html:76
+#: app/templates/expert/questions.html:86 app/templates/expert/queue.html:94
 msgid "Sahifalar"
 msgstr ""
 
@@ -2748,12 +3028,6 @@ msgstr ""
 #: app/templates/admin/settings.html:46
 msgid "Har bir rol faqat o‘z paneliga kiradi"
 msgstr ""
-
-#: app/templates/admin/settings.html:49 app/templates/expert/editor.html:68
-#: app/templates/expert/questions.html:48 app/templates/expert/queue.html:19
-#: app/templates/expert/queue.html:40 app/templates/expert/topics.html:90
-msgid "Bo‘lim"
-msgstr "Section"
 
 #: app/templates/admin/settings.html:49
 msgid "O‘qituvchi"
@@ -2991,12 +3265,6 @@ msgstr ""
 msgid "Test"
 msgstr ""
 
-#: app/templates/admin/user_detail.html:82 app/templates/test/result.html:2
-#: app/templates/user/errors.html:51 app/templates/user/lesson.html:91
-#: app/templates/user/lesson_topic.html:93
-msgid "Natija"
-msgstr "The result"
-
 #: app/templates/admin/user_detail.html:82
 #: app/templates/expert/objections.html:73
 msgid "Qaror"
@@ -3063,10 +3331,6 @@ msgstr ""
 
 #: app/templates/admin/users.html:24
 msgid "Bildirishnoma yuborish"
-msgstr ""
-
-#: app/templates/admin/users.html:25 app/templates/expert/editor.html:27
-msgid "Yuklash"
 msgstr ""
 
 #: app/templates/admin/users.html:32
@@ -3429,8 +3693,8 @@ msgstr "Privacy policy"
 #: app/templates/auth/reset.html:3 app/templates/auth/verify_email.html:3
 #: app/templates/auth/verify_telegram.html:3 app/templates/errors/error.html:23
 #: app/templates/expert/editor.html:3 app/templates/expert/queue.html:3
-#: app/templates/user/discussion.html:3 app/templates/user/result_detail.html:3
-#: app/templates/user/topic.html:4
+#: app/templates/expert/type_edit.html:3 app/templates/user/discussion.html:3
+#: app/templates/user/result_detail.html:3 app/templates/user/topic.html:4
 msgid "Orqaga"
 msgstr "Back"
 
@@ -3619,7 +3883,7 @@ msgstr ""
 msgid "Maxfiy so‘z orqali tiklash"
 msgstr "Recovery by Secret Word"
 
-#: app/templates/auth/recover.html:10
+#: app/templates/auth/recover.html:10 app/templates/expert/type_edit.html:83
 msgid "qadam"
 msgstr "step"
 
@@ -4014,6 +4278,113 @@ msgstr "Wrong"
 msgid "Qayta urinish"
 msgstr "Repeat"
 
+#: app/templates/expert/att_queue.html:10
+msgid "ta yangi attestatsiya savoli tekshiruvni kutmoqda. Tasdiqlangani bankka qo‘shiladi va darsdagi masala turiga biriktiriladi."
+msgstr ""
+
+#: app/templates/expert/att_queue.html:18 app/templates/expert/queue.html:33
+msgid "Savol rad etilib, o‘chirilsinmi?"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:24
+msgid "Kalit va AI javobi farqli"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:25
+msgid "Kalit yo‘q — AI javobi"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:26
+msgid "Kalit va AI javobi mos"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:27
+msgid "Mos dars topilmadi"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:28
+msgid "Yangi tur nomzodi"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:34 app/templates/expert/editor.html:102
+#: app/templates/expert/queue.html:49 app/templates/expert/topics.html:207
+msgid "Savol matni"
+msgstr "Question text"
+
+#: app/templates/expert/att_queue.html:38
+msgid "Variantlar (to‘g‘ri javobni belgilang)"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:41 app/views/expert.py:499
+msgid "Variant"
+msgstr "Option"
+
+#: app/templates/expert/att_queue.html:45 app/templates/expert/editor.html:200
+#: app/templates/expert/queue.html:67 app/templates/expert/solutions.html:78
+#: app/templates/expert/solutions.html:84 app/templates/expert/topics.html:238
+#: app/templates/partials/answer_review.html:50
+#: app/templates/partials/answer_review.html:67
+#: app/templates/user/discussion.html:12 app/views/expert.py:499
+msgid "To‘g‘ri javob"
+msgstr "Correct answer"
+
+#: app/templates/expert/att_queue.html:48
+msgid "AI yechuvchi javobi:"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:48
+msgid "hukm"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:52 app/templates/expert/type_edit.html:3
+msgid "Masala turi"
+msgstr "Problem type"
+
+#: app/templates/expert/att_queue.html:54
+msgid "Avtomatik — eng o‘xshash tur"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:55 app/templates/expert/types.html:36
+msgid "qoralama"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:56
+msgid "Turi yo‘q — yangi tur kerak"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:58
+msgid "Darsni o‘zgartirsangiz, «Avtomatik» shu darsning turlaridan tanlaydi."
+msgstr ""
+
+#: app/templates/expert/att_queue.html:58
+msgid "o‘xshashlik"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:60 app/templates/expert/editor.html:209
+msgid "Yechim qadamlari (har qatorda bittadan)"
+msgstr "Solution steps (one per line)"
+
+#: app/templates/expert/att_queue.html:62 app/templates/expert/editor.html:207
+msgid "Izoh (xato qilganda ko‘rsatiladi)"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:66 app/templates/expert/queue.html:84
+#: app/templates/user/plan.html:122
+msgid "Rad etish"
+msgstr "Reject"
+
+#: app/templates/expert/att_queue.html:67
+msgid "Bankka qo‘shish"
+msgstr "Add to bank"
+
+#: app/templates/expert/att_queue.html:72 app/templates/expert/queue.html:90
+msgid "Navbat bo‘sh"
+msgstr ""
+
+#: app/templates/expert/att_queue.html:73
+msgid "Yangi attestatsiya savollarini admin «Attestatsiya savollari» sahifasida yuklaydi."
+msgstr ""
+
 #: app/templates/expert/editor.html:2 app/templates/expert/editor.html:11
 #: app/templates/expert/objections.html:50
 msgid "Savolni tahrirlash"
@@ -4056,16 +4427,12 @@ msgstr "Question type"
 msgid "Savol formati"
 msgstr "Question format"
 
-#: app/templates/expert/editor.html:102 app/templates/expert/queue.html:49
-#: app/templates/expert/topics.html:207
-msgid "Savol matni"
-msgstr "Question text"
-
 #: app/templates/expert/editor.html:103
 msgid "Masalan: 101101₂ sonini o‘nlik sanoq sistemasiga o‘tkazing."
 msgstr ""
 
-#: app/templates/expert/editor.html:109
+#: app/templates/expert/editor.html:109 app/templates/expert/type_edit.html:38
+#: app/templates/expert/type_edit.html:60
 msgid "Til"
 msgstr ""
 
@@ -4083,8 +4450,9 @@ msgstr ""
 
 #: app/templates/expert/editor.html:112 app/templates/expert/editor.html:172
 #: app/templates/expert/topics.html:168 app/templates/expert/topics.html:232
-#: app/templates/partials/blocks.html:41 app/templates/user/notes.html:74
-#: app/views/expert.py:452
+#: app/templates/expert/type_edit.html:40
+#: app/templates/expert/type_edit.html:61 app/templates/partials/blocks.html:41
+#: app/templates/user/notes.html:74 app/views/expert.py:480
 msgid "Kod"
 msgstr "Code"
 
@@ -4136,7 +4504,8 @@ msgstr ""
 msgid "Savolda ko‘rsatiladigan tugma(lar). Nomi ko‘rsatilmaydi."
 msgstr ""
 
-#: app/templates/expert/editor.html:134 app/views/expert.py:452
+#: app/templates/expert/editor.html:134 app/templates/expert/type_edit.html:24
+#: app/views/expert.py:480
 msgid "Rasm"
 msgstr ""
 
@@ -4169,6 +4538,7 @@ msgid "Ustun"
 msgstr ""
 
 #: app/templates/expert/editor.html:148 app/templates/expert/topics.html:178
+#: app/templates/expert/type_edit.html:36
 msgid "Birinchi qator — sarlavha"
 msgstr ""
 
@@ -4264,15 +4634,6 @@ msgstr ""
 msgid "Testda ta’riflar aralashtirib beriladi."
 msgstr ""
 
-#: app/templates/expert/editor.html:200 app/templates/expert/queue.html:67
-#: app/templates/expert/solutions.html:78
-#: app/templates/expert/solutions.html:84 app/templates/expert/topics.html:238
-#: app/templates/partials/answer_review.html:50
-#: app/templates/partials/answer_review.html:67
-#: app/templates/user/discussion.html:12 app/views/expert.py:471
-msgid "To‘g‘ri javob"
-msgstr "Correct answer"
-
 #: app/templates/expert/editor.html:202
 msgid "Qabul qilinadigan boshqa yozilishlar (vergul bilan)"
 msgstr ""
@@ -4281,15 +4642,22 @@ msgstr ""
 msgid "Masalan: 45, qirq besh"
 msgstr ""
 
-#: app/templates/expert/editor.html:207
-msgid "Izoh (xato qilganda ko‘rsatiladi)"
+#: app/templates/expert/editor.html:209
+msgid ""
+"1-qadam\n"
+"2-qadam\n"
+"Javob"
 msgstr ""
 
-#: app/templates/expert/editor.html:213
+#: app/templates/expert/editor.html:212
+msgid "Darsda yarim yechilgan masala va yechim shu qadamlar bilan ko‘rsatiladi. Kamida 2 ta qadam tavsiya etiladi."
+msgstr ""
+
+#: app/templates/expert/editor.html:218
 msgid "Oldindan ko‘rish"
 msgstr ""
 
-#: app/templates/expert/editor.html:215
+#: app/templates/expert/editor.html:220
 msgid "Savol matni shu yerda ko‘rinadi"
 msgstr ""
 
@@ -4552,7 +4920,7 @@ msgstr ""
 msgid "Tahrirlash"
 msgstr "Edit"
 
-#: app/templates/expert/questions.html:72 app/views/expert.py:447
+#: app/templates/expert/questions.html:72 app/views/expert.py:475
 msgid "Savol o‘chirildi"
 msgstr ""
 
@@ -4580,10 +4948,6 @@ msgstr ""
 msgid "Topildi:"
 msgstr ""
 
-#: app/templates/expert/queue.html:33
-msgid "Savol rad etilib, o‘chirilsinmi?"
-msgstr ""
-
 #: app/templates/expert/queue.html:43
 msgid "AI yaratgan"
 msgstr ""
@@ -4606,14 +4970,6 @@ msgstr "Its answer:"
 
 #: app/templates/expert/queue.html:81
 msgid "Harf ustiga bosib to‘g‘ri javobni belgilang."
-msgstr ""
-
-#: app/templates/expert/queue.html:84 app/templates/user/plan.html:122
-msgid "Rad etish"
-msgstr "Reject"
-
-#: app/templates/expert/queue.html:90
-msgid "Navbat bo‘sh"
 msgstr ""
 
 #: app/templates/expert/queue.html:90
@@ -4742,6 +5098,7 @@ msgid "Oddiy matn: «- » ro‘yxat, «1. » raqamli ro‘yxat, «### » sarlavh
 msgstr "Plain text: «- » list, «1. » numbered list, «### » heading, ``` code."
 
 #: app/templates/expert/solutions.html:95
+#: app/templates/expert/type_edit.html:39
 #: app/templates/partials/objection_sheet.html:28
 #: app/templates/test/exam.html:129
 msgid "Izoh (ixtiyoriy)"
@@ -4831,7 +5188,7 @@ msgstr "E.g. Python: loops"
 msgid "Mavzular ro‘yxati"
 msgstr "Topic list"
 
-#: app/templates/expert/topics.html:105
+#: app/templates/expert/topics.html:105 app/templates/expert/types.html:20
 msgid "Mavzu nomi"
 msgstr "Topic name"
 
@@ -4873,10 +5230,6 @@ msgstr "disputed"
 msgid "tekshirilmagan"
 msgstr "unchecked"
 
-#: app/templates/expert/topics.html:125
-msgid "tayyor"
-msgstr "ready"
-
 #: app/templates/expert/topics.html:128
 msgid "Mavzu konspekti:"
 msgstr "Topic summary:"
@@ -4897,7 +5250,7 @@ msgstr "After placing a draft in a lesson, review and edit it. It is written to 
 msgid "Ochish yoki yopish"
 msgstr ""
 
-#: app/templates/expert/topics.html:141
+#: app/templates/expert/topics.html:141 app/templates/expert/types.html:29
 msgid "Dars nomi"
 msgstr "Lesson name"
 
@@ -4925,7 +5278,8 @@ msgstr "Topic summary: shown after the lessons, not included in tests."
 msgid "bloki"
 msgstr ""
 
-#: app/templates/expert/topics.html:162
+#: app/templates/expert/topics.html:162 app/templates/expert/type_edit.html:30
+#: app/templates/expert/type_edit.html:56
 msgid "Sarlavha"
 msgstr ""
 
@@ -4941,7 +5295,10 @@ msgstr ""
 msgid "Dars matni…"
 msgstr ""
 
-#: app/templates/expert/topics.html:166 app/views/expert.py:452
+#: app/templates/expert/topics.html:166 app/templates/expert/type_edit.html:24
+#: app/templates/expert/type_edit.html:32
+#: app/templates/expert/type_edit.html:54
+#: app/templates/expert/type_edit.html:57 app/views/expert.py:480
 msgid "Matn"
 msgstr ""
 
@@ -4953,8 +5310,8 @@ msgstr ""
 msgid "Dasturlash tili"
 msgstr ""
 
-#: app/templates/expert/topics.html:171 app/views/expert.py:357
-#: app/views/expert.py:361 app/views/expert.py:453
+#: app/templates/expert/topics.html:171 app/views/expert.py:361
+#: app/views/expert.py:365 app/views/expert.py:481
 msgid "Chizma"
 msgstr ""
 
@@ -4970,7 +5327,7 @@ msgstr ""
 msgid "Saqlanganda chizma qayta chiziladi (AI xizmati ishlamasa — saytda sxema matni ko‘rinadi)."
 msgstr "The diagram is redrawn on save (if the AI service is down, the site shows the diagram source)."
 
-#: app/templates/expert/topics.html:175 app/views/expert.py:453
+#: app/templates/expert/topics.html:175 app/views/expert.py:481
 msgid "Formula"
 msgstr ""
 
@@ -5194,7 +5551,7 @@ msgstr ""
 msgid "Shablonlar foydalanuvchiga yangi savol qolmaganda ishlaydi: sonlar har safar yangi, javobni dastur hisoblaydi."
 msgstr ""
 
-#: app/templates/expert/topics.html:290
+#: app/templates/expert/topics.html:290 app/templates/expert/types.html:56
 msgid "Dars qo‘shish"
 msgstr "Add lesson"
 
@@ -5205,6 +5562,203 @@ msgstr ""
 #: app/templates/expert/topics.html:299
 msgid "Bo‘lim tanlang yoki yarating"
 msgstr "Select or create a section"
+
+#: app/templates/expert/type_edit.html:8
+msgid "Qoralama — o‘quvchilarga ko‘rinmaydi"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:14
+msgid "Tur nomi"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:15 app/templates/expert/types.html:48
+msgid "Xili"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:16
+msgid "hisob — to‘liq oqim (usul, yarim yechilgan, masala)"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:17
+msgid "bilim — qisqa oqim (eslatma, mashq)"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:19
+msgid "Bu tur fayldan yuklangan. Saqlasangiz, keyingi qayta yuklash sizning matningizni o‘zgartirmaydi."
+msgstr ""
+
+#: app/templates/expert/type_edit.html:22
+msgid "Nazariya va ko‘rgazmalar"
+msgstr "Theory and visuals"
+
+#: app/templates/expert/type_edit.html:23
+msgid "Har blokni tahrirlang. «Tartib» raqami bloklar ketma-ketligini belgilaydi."
+msgstr ""
+
+#: app/templates/expert/type_edit.html:24
+#: app/templates/expert/type_edit.html:54
+#: app/templates/user/lesson_flow.html:21 app/views/expert.py:482
+msgid "Eslatma"
+msgstr "Reminder"
+
+#: app/templates/expert/type_edit.html:24 app/templates/partials/blocks.html:29
+#: app/templates/partials/blocks.html:30
+msgid "Sxema"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:24
+msgid "Aqliy hujum"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:28
+msgid "Tartib"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:35
+msgid "Har qator — jadval qatori, ustunlar «|» bilan ajratiladi."
+msgstr ""
+
+#: app/templates/expert/type_edit.html:42
+msgid "Mermaid matni"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:43
+msgid "Mermaid matni o‘zgarsa, saqlashda sxema qayta chiziladi (AI xizmati ishlashi kerak)."
+msgstr ""
+
+#: app/templates/expert/type_edit.html:43
+msgid "Sxema hali chizilmagan"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:46
+msgid "Variantlar"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:47
+msgid "To‘g‘ri variant"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:48
+msgid "Har qatorda bitta variant."
+msgstr ""
+
+#: app/templates/expert/type_edit.html:52
+msgid "Yangi blok qo‘shish"
+msgstr "Add a block"
+
+#: app/templates/expert/type_edit.html:54
+msgid "Blok turi"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:57
+msgid "Matn (matn yoki eslatma uchun)"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:58
+msgid "Jadval: a | b | c (har qator yangi qatordan)"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:59
+msgid "Jadvalning birinchi qatori — sarlavha"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:61
+msgid "Kod yoki Mermaid matni"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:66
+#: app/templates/expert/type_edit.html:68
+#: app/templates/user/lesson_topic.html:58
+msgid "Yechish usullari"
+msgstr "Solving methods"
+
+#: app/templates/expert/type_edit.html:67
+msgid "Har usul — alohida bo‘lak (bo‘sh qator bilan ajrating): birinchi qator — usul nomi, keyingi qatorlar — qadamlar."
+msgstr ""
+
+#: app/templates/expert/type_edit.html:72
+msgid "Qoralama (o‘quvchilarga hali ko‘rinmasin)"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:78
+msgid "Shu turdagi savollar"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:80
+msgid "tekshiruvda"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:81
+msgid "attestatsiya"
+msgstr ""
+
+#: app/templates/expert/type_edit.html:84
+msgid "Hali savol yo‘q. AI qoralamasidan keyin yangi mashq savollari tekshiruv navbatiga tushadi."
+msgstr ""
+
+#: app/templates/expert/types.html:10
+msgid "Darslardagi masala turlari: nazariya, yechish usullari va savollar. Turi yo‘q attestatsiya savollari uchun yangi tur yarating."
+msgstr ""
+
+#: app/templates/expert/types.html:21
+msgid "Nomni saqlash"
+msgstr "Save name"
+
+#: app/templates/expert/types.html:25
+msgid "tur"
+msgstr ""
+
+#: app/templates/expert/types.html:26
+msgid "ta savol turisiz"
+msgstr ""
+
+#: app/templates/expert/types.html:30
+msgid "Dars nomini saqlash"
+msgstr "Save lesson name"
+
+#: app/templates/expert/types.html:34
+msgid "savollar"
+msgstr ""
+
+#: app/templates/expert/types.html:37
+msgid "panelda yaratilgan"
+msgstr ""
+
+#: app/templates/expert/types.html:37
+msgid "tahrirlangan"
+msgstr ""
+
+#: app/templates/expert/types.html:43
+msgid "AI bilan yangi tur qoralamasi"
+msgstr "New type draft with AI"
+
+#: app/templates/expert/types.html:47
+msgid "Yangi tur nomi"
+msgstr ""
+
+#: app/templates/expert/types.html:48
+msgid "hisob"
+msgstr ""
+
+#: app/templates/expert/types.html:48
+msgid "bilim"
+msgstr ""
+
+#: app/templates/expert/types.html:49
+msgid "Tur qo‘shish"
+msgstr "Add type"
+
+#: app/templates/expert/types.html:55
+msgid "Yangi dars nomi (katalogda mos dars bo‘lmasa)"
+msgstr ""
+
+#: app/templates/expert/types.html:55
+msgid "Yangi dars nomi"
+msgstr ""
+
+#: app/templates/expert/types.html:60
+msgid "Bo‘lim yo‘q"
+msgstr ""
 
 #: app/templates/layouts/app.html:13
 msgid "Diagnostikani yakunlang yoki rad eting"
@@ -5447,10 +6001,6 @@ msgstr ""
 #: app/templates/partials/answer_review.html:73
 msgid "Darsga o‘tish"
 msgstr "Go to the lesson"
-
-#: app/templates/partials/blocks.html:29 app/templates/partials/blocks.html:30
-msgid "Sxema"
-msgstr ""
 
 #: app/templates/partials/blocks.html:43
 msgid "Ishga tushirish"
@@ -6190,10 +6740,6 @@ msgstr ""
 msgid "Raqamli klaviatura"
 msgstr "Digital keyboard"
 
-#: app/templates/test/question.html:121 app/templates/test/question.html:122
-msgid "Savollar"
-msgstr "Questions"
-
 #: app/templates/test/question.html:128 app/templates/user/profile.html:48
 msgid "Belgilanmagan"
 msgstr ""
@@ -6385,6 +6931,66 @@ msgstr ""
 #: app/templates/test/stage.html:35
 #, python-format
 msgid "%(n)s-bosqichni boshlash"
+msgstr ""
+
+#: app/templates/user/att_result.html:6
+msgid "Attestatsiyadan o‘tgan bo‘lsangiz, natijangizni yozing. Bu sayt bashoratini tekshirish va yangi savollarni qo‘shish uchun kerak."
+msgstr ""
+
+#: app/templates/user/att_result.html:11
+msgid "Natija (foizda)"
+msgstr ""
+
+#: app/templates/user/att_result.html:12
+msgid "Attestatsiyadan o‘tdingizmi?"
+msgstr ""
+
+#: app/templates/user/att_result.html:13
+msgid "Ha"
+msgstr ""
+
+#: app/templates/user/att_result.html:14 app/templates/user/tutor.html:26
+msgid "Yo‘q"
+msgstr ""
+
+#: app/templates/user/att_result.html:15
+msgid "Hali bilmayman"
+msgstr ""
+
+#: app/templates/user/att_result.html:16
+msgid "Esingizda qolgan savollar (ixtiyoriy)"
+msgstr ""
+
+#: app/templates/user/att_result.html:17
+msgid "Har savolni yangi qatordan yozing; javob variantlari esingizda bo‘lsa, ularni ham"
+msgstr ""
+
+#: app/templates/user/att_result.html:18
+msgid "Ekspertlar ko‘rib chiqib, savollar bankiga qo‘shadi. Shaxsiy ma’lumot yozmang."
+msgstr ""
+
+#: app/templates/user/att_result.html:22
+msgid "Saytdagi natijangiz"
+msgstr ""
+
+#: app/templates/user/att_result.html:23
+msgid "Attestatsiya testi yoki yakuniy diagnostikadagi eng yaxshi natijangiz:"
+msgstr ""
+
+#: app/templates/user/att_result.html:23
+msgid "Hali attestatsiya testi yoki yakuniy diagnostika topshirmagansiz."
+msgstr ""
+
+#: app/templates/user/att_result.html:24
+msgid "Yozgan natijalaringiz"
+msgstr ""
+
+#: app/templates/user/att_result.html:25
+msgid "o‘tdi"
+msgstr ""
+
+#: app/templates/user/att_result.html:25
+msgid "o‘tmadi"
 msgstr ""
 
 #: app/templates/user/certificate_print.html:2
@@ -6696,10 +7302,6 @@ msgstr ""
 #: app/templates/user/diagnostic_result.html:11
 msgid "To‘g‘ri javob bergan darslaringiz ham rejadan chiqarildi, lekin testlarda ulardan savollar beriladi."
 msgstr "Lessons you answered correctly were removed from the plan too, but tests will still include them."
-
-#: app/templates/user/diagnostic_result.html:16
-msgid "Bo‘limlar bo‘yicha"
-msgstr ""
 
 #: app/templates/user/diagnostic_result.html:30
 msgid "Mavzular bo‘yicha xulosa"
@@ -7168,10 +7770,6 @@ msgstr "Mute"
 msgid "Kirish savoli"
 msgstr "Opening question"
 
-#: app/templates/user/lesson_flow.html:21 app/views/expert.py:454
-msgid "Eslatma"
-msgstr "Reminder"
-
 #: app/templates/user/lesson_flow.html:21
 msgid "Nazariya"
 msgstr "Theory"
@@ -7185,7 +7783,7 @@ msgstr "Solving method"
 msgid "Yarim yechilgan masala"
 msgstr "Half-solved problem"
 
-#: app/templates/user/lesson_flow.html:21 app/views/expert.py:454
+#: app/templates/user/lesson_flow.html:21 app/views/expert.py:482
 msgid "Mashq"
 msgstr "Exercise"
 
@@ -7213,10 +7811,6 @@ msgstr "How to spot it in a test"
 #: app/templates/user/lesson_flow.html:73
 msgid "Shu savolning yechimi"
 msgstr "Solution of this question"
-
-#: app/templates/user/lesson_flow.html:83
-msgid "Masala turlari"
-msgstr "Problem types"
 
 #: app/templates/user/lesson_flow.html:87
 msgid "bilasiz"
@@ -7329,10 +7923,6 @@ msgstr "%(n)s lessons"
 #: app/templates/user/tutor.html:10 app/templates/user/tutor.html:11
 msgid "Konspekt"
 msgstr ""
-
-#: app/templates/user/lesson_topic.html:58
-msgid "Yechish usullari"
-msgstr "Solving methods"
 
 #: app/templates/user/lesson_topic.html:75
 msgid "Masala turlari bo‘yicha dars"
@@ -7488,7 +8078,7 @@ msgstr ""
 msgid "E’tirozni tahrirlash"
 msgstr ""
 
-#: app/templates/user/objections.html:27 app/views/user.py:861
+#: app/templates/user/objections.html:27 app/views/user.py:893
 msgid "E’tiroz o‘chirildi"
 msgstr "Appeal deleted"
 
@@ -7989,10 +8579,6 @@ msgstr ""
 msgid "Ha, yangi shart"
 msgstr ""
 
-#: app/templates/user/tutor.html:26
-msgid "Yo‘q"
-msgstr ""
-
 #: app/templates/user/tutor.html:27
 msgid "Nechta bo‘ladi"
 msgstr ""
@@ -8175,11 +8761,11 @@ msgstr ""
 msgid "%(name)s uchun attestatsiya sanasi saqlandi"
 msgstr ""
 
-#: app/views/admin.py:152 app/views/expert.py:430
+#: app/views/admin.py:152 app/views/expert.py:458
 msgid "Excel faylni tanlang"
 msgstr ""
 
-#: app/views/admin.py:154 app/views/expert.py:432
+#: app/views/admin.py:154 app/views/expert.py:460
 msgid "Fayl .xlsx formatida bo‘lsin"
 msgstr ""
 
@@ -8241,6 +8827,37 @@ msgstr ""
 #: app/views/admin.py:357
 msgid "Vazifa o‘chirildi"
 msgstr ""
+
+#: app/views/admin.py:388
+msgid "AI xizmati ishlamayapti — fayl qabul qilinmadi. AI xizmatini ishga tushirib, qayta yuklang."
+msgstr ""
+
+#: app/views/admin.py:391
+msgid "Fayl qabul qilindi va navbatga qo‘yildi: savollar ajratiladi, darsga bog‘lanadi va yechiladi."
+msgstr ""
+
+#: app/views/admin.py:406
+msgid "Qayta navbatga qo‘yildi"
+msgstr ""
+
+#: app/views/admin.py:406
+msgid "Hozir ishlanmoqda — kuting"
+msgstr ""
+
+#: app/views/admin.py:409
+#, python-format
+msgid "Navbatga qo‘shildi: %(n)s ta, takror: %(t)s ta, kalitsiz: %(k)s ta"
+msgstr ""
+
+#: app/views/admin.py:411
+#, python-format
+msgid "Dolzarblik yangilandi: %(n)s ta dars"
+msgstr ""
+
+#: app/views/admin.py:415 app/views/expert.py:135 app/views/expert.py:659
+#: app/views/expert.py:679
+msgid "AI xizmati ishlamayapti — keyinroq urinib ko‘ring"
+msgstr "The AI service is down — try again later"
 
 #: app/views/api.py:70
 msgid "Urinish topilmadi"
@@ -8325,11 +8942,11 @@ msgstr ""
 msgid "Kod boshqa emailga yuborilgan. Shu email uchun kodni qayta so‘rang"
 msgstr ""
 
-#: app/views/auth.py:203 app/views/user.py:956
+#: app/views/auth.py:203 app/views/user.py:988
 msgid "Viloyatni ro‘yxatdan tanlang"
 msgstr "Select an area from the list"
 
-#: app/views/auth.py:204 app/views/user.py:957
+#: app/views/auth.py:204 app/views/user.py:989
 msgid "Tumanni ro‘yxatdan tanlang"
 msgstr ""
 
@@ -8433,238 +9050,313 @@ msgstr ""
 msgid "Raqam formati: 3 harf, yil va 6 raqam. Masalan: INF-2026-000123"
 msgstr "Format: 3 letters, year and 6 digits. Example: INF-2026-000123"
 
-#: app/views/expert.py:131 app/views/expert.py:631 app/views/expert.py:651
-msgid "AI xizmati ishlamayapti — keyinroq urinib ko‘ring"
-msgstr "The AI service is down — try again later"
-
-#: app/views/expert.py:133
+#: app/views/expert.py:137
 #, python-format
 msgid "Yangi AI savollari: %(n)s ta, hukmi yangilangani: %(u)s ta, darsda o‘xshashi borligi uchun olinmagani: %(s)s ta"
 msgstr "New AI questions: %(n)s, verdict updated: %(u)s, skipped as similar to a lesson question: %(s)s"
 
-#: app/views/expert.py:142
+#: app/views/expert.py:146 app/views/expert.py:738
 msgid "Savol topilmadi yoki allaqachon ko‘rib chiqilgan"
 msgstr ""
 
-#: app/views/expert.py:146
+#: app/views/expert.py:150 app/views/expert.py:741
 msgid "Savol rad etildi"
 msgstr ""
 
-#: app/views/expert.py:156 app/views/expert.py:334
+#: app/views/expert.py:160 app/views/expert.py:338
 msgid "Kamida 2 ta javob varianti bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:172
+#: app/views/expert.py:176
 msgid "Savol tasdiqlandi va savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:239
+#: app/views/expert.py:243
 msgid "Kodni kiriting"
 msgstr ""
 
-#: app/views/expert.py:248
+#: app/views/expert.py:252
 msgid "Excel kataklarini kiriting"
 msgstr ""
 
-#: app/views/expert.py:264
+#: app/views/expert.py:268
 #, python-format
 msgid "Format xatosi: %(e)s"
 msgstr ""
 
-#: app/views/expert.py:292
+#: app/views/expert.py:296
 msgid "Bo‘limni tanlang"
 msgstr "Select a section"
 
-#: app/views/expert.py:293
+#: app/views/expert.py:297
 msgid "Mavzuni tanlang"
 msgstr "Select a topic"
 
-#: app/views/expert.py:294
+#: app/views/expert.py:298
 msgid "Darsni tanlang"
 msgstr "Select a lesson"
 
-#: app/views/expert.py:295
+#: app/views/expert.py:299
 msgid "Qiyinlik darajasini tanlang"
 msgstr ""
 
-#: app/views/expert.py:296
+#: app/views/expert.py:300
 msgid "Savol turini tanlang"
 msgstr ""
 
-#: app/views/expert.py:297
+#: app/views/expert.py:301
 msgid "Savol formatini tanlang"
 msgstr ""
 
-#: app/views/expert.py:298
+#: app/views/expert.py:302
 msgid "Vaqt 10–1800 soniya oralig‘ida bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:299
+#: app/views/expert.py:303
 msgid "Savol matnini kiriting"
 msgstr ""
 
-#: app/views/expert.py:318
+#: app/views/expert.py:322
 msgid "To‘g‘ri javobni kiriting"
 msgstr ""
 
-#: app/views/expert.py:326
+#: app/views/expert.py:330
 msgid "Kamida 2 ta to‘liq juftlik kiriting"
 msgstr ""
 
-#: app/views/expert.py:340
+#: app/views/expert.py:344
 msgid "Bitta to‘g‘ri javobni belgilang"
 msgstr ""
 
-#: app/views/expert.py:363
+#: app/views/expert.py:367
 msgid "Chizma matnini kiriting yoki rasmini yuklang"
 msgstr ""
 
-#: app/views/expert.py:367
+#: app/views/expert.py:371
 msgid "Jadvalni to‘ldiring"
 msgstr ""
 
-#: app/views/expert.py:404
+#: app/views/expert.py:432
 msgid "Savol yangilandi"
 msgstr ""
 
-#: app/views/expert.py:404
+#: app/views/expert.py:432
 msgid "Savol saqlandi va savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:438
+#: app/views/expert.py:466
 #, python-format
 msgid "%(n)s ta savol savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:453
+#: app/views/expert.py:481
 msgid "Video"
 msgstr ""
 
-#: app/views/expert.py:454
+#: app/views/expert.py:482
 msgid "Havolalar"
 msgstr ""
 
-#: app/views/expert.py:464
+#: app/views/expert.py:492
 msgid "Bo‘lim saqlandi"
 msgstr "Section saved"
 
-#: app/views/expert.py:464
+#: app/views/expert.py:492
 msgid "Mavzu qo‘shildi"
 msgstr "Topic added"
 
-#: app/views/expert.py:464
+#: app/views/expert.py:492
 msgid "O‘chirildi"
 msgstr ""
 
-#: app/views/expert.py:465
+#: app/views/expert.py:493
 msgid "Mavzu saqlandi"
 msgstr "Topic saved"
 
-#: app/views/expert.py:465
+#: app/views/expert.py:493
 msgid "Saqlanmagan o‘zgarishlar yo‘qoladi. Davom etasizmi?"
 msgstr ""
 
-#: app/views/expert.py:466
+#: app/views/expert.py:494
 msgid "Bu darsning savollari bor, o‘chirib bo‘lmaydi"
 msgstr "This lesson has questions and cannot be deleted"
 
-#: app/views/expert.py:467
+#: app/views/expert.py:495
 msgid "Dars bloklari bilan o‘chirilsinmi?"
 msgstr "Delete the lesson with its blocks?"
 
-#: app/views/expert.py:468
+#: app/views/expert.py:496
 msgid "ovozsiz"
 msgstr "silent"
 
-#: app/views/expert.py:468
+#: app/views/expert.py:496
 msgid "Chizma bosqichi"
 msgstr "Diagram stage"
 
-#: app/views/expert.py:469
+#: app/views/expert.py:497
 #, python-brace-format
 msgid "{n} ta izoh hech qaysi bo‘lakka to‘g‘ri kelmaydi (matn qisqargan) — tekshirib, o‘chiring"
 msgstr "{n} notes match no part (the text got shorter) — check and remove them"
 
-#: app/views/expert.py:470
+#: app/views/expert.py:498
 msgid "Bu brauzerda o‘zbekcha ovoz yo‘q. Microsoft Edge’da tinglab ko‘ring"
 msgstr "This browser has no Uzbek voice. Listen in Microsoft Edge"
 
-#: app/views/expert.py:471
-msgid "Variant"
-msgstr "Option"
-
-#: app/views/expert.py:472
+#: app/views/expert.py:500
 msgid "Darsdagi bloklar AI qoralamasi bilan almashtirilsinmi? Saqlamaguningizcha hech narsa yozilmaydi"
 msgstr "Replace the lesson blocks with the AI draft? Nothing is written until you save"
 
-#: app/views/expert.py:473
+#: app/views/expert.py:501
 msgid "Qoralama qo‘yildi: tekshirib, tahrirlang va saqlang"
 msgstr "Draft placed: review, edit and save"
 
-#: app/views/expert.py:473
+#: app/views/expert.py:501
 msgid "Mavzu konspekti"
 msgstr "Topic summary"
 
-#: app/views/expert.py:526
+#: app/views/expert.py:554
 msgid "Amal noto‘g‘ri"
 msgstr ""
 
-#: app/views/expert.py:544
+#: app/views/expert.py:572
 msgid "Bu mavzu katalogdan emas: AI qoralamasi yo‘q"
 msgstr "This topic is not from the catalogue: no AI drafts"
 
-#: app/views/expert.py:546
+#: app/views/expert.py:574
 msgid "AI xizmati ishlamayapti — qoralamalarni keyinroq ko‘ring"
 msgstr "The AI service is down — check the drafts later"
 
-#: app/views/expert.py:563
+#: app/views/expert.py:591
 msgid "Rasmni tanlang"
 msgstr ""
 
-#: app/views/expert.py:593
+#: app/views/expert.py:621
 #, python-format
 msgid "Xulosa yuborildi, %(n)s ta natija qayta hisoblandi"
 msgstr ""
 
-#: app/views/expert.py:593
+#: app/views/expert.py:621
 msgid "Xulosa yuborildi"
 msgstr ""
 
-#: app/views/expert.py:602
+#: app/views/expert.py:630
 msgid "Savol testlardan vaqtincha to‘xtatildi"
 msgstr ""
 
-#: app/views/expert.py:602
+#: app/views/expert.py:630
 msgid "Savol testlarga qaytarildi"
 msgstr ""
 
-#: app/views/expert.py:602
+#: app/views/expert.py:630
 msgid "Savol holati o‘zgarmadi"
 msgstr ""
 
-#: app/views/expert.py:626
+#: app/views/expert.py:654
 msgid "Usul nomi va matnini yozing"
 msgstr "Enter the method name and text"
 
-#: app/views/expert.py:626
+#: app/views/expert.py:654
 msgid "Kalit noto‘g‘ri yoki savol darsga bog‘lanmagan"
 msgstr "The key is invalid or the question is not linked to a lesson"
 
-#: app/views/expert.py:633
+#: app/views/expert.py:661
 msgid "Tasdiqlandi, usul darsga qo‘shildi"
 msgstr "Confirmed, method added to the lesson"
 
-#: app/views/expert.py:634
+#: app/views/expert.py:662
 msgid "Tasdiqlandi"
 msgstr "Confirmed"
 
-#: app/views/expert.py:654
+#: app/views/expert.py:682
 msgid "Usul o‘chirildi"
 msgstr "Method deleted"
 
-#: app/views/expert.py:654
+#: app/views/expert.py:682
 msgid "Usul topilmadi"
 msgstr "Method not found"
+
+#: app/views/expert.py:752
+msgid "Savol bankka qo‘shildi"
+msgstr "Question added to the bank"
+
+#: app/views/expert.py:847
+msgid "Kod muhiti: tilni tanlang va kod yozing"
+msgstr ""
+
+#: app/views/expert.py:853
+msgid "Sxema chizilmadi: Mermaid matnini tekshiring yoki AI xizmati ishlayotganini tekshiring"
+msgstr ""
+
+#: app/views/expert.py:859
+msgid "Sxemaga sarlavha yozing"
+msgstr ""
+
+#: app/views/expert.py:869
+msgid "Aqliy hujum: savol, kamida 2 variant va to‘g‘ri javob kerak"
+msgstr ""
+
+#: app/views/expert.py:899
+msgid "Tur nomini kiriting"
+msgstr ""
+
+#: app/views/expert.py:921
+msgid "Kamida bitta nazariya matni bo‘lsin"
+msgstr ""
+
+#: app/views/expert.py:923
+#, python-format
+msgid "Nazariya matni juda uzun (%(n)s belgi) — qisqartiring"
+msgstr ""
+
+#: app/views/expert.py:930
+msgid "Kamida bitta usul: birinchi qator — nomi, keyingilari — qadamlar"
+msgstr ""
+
+#: app/views/expert.py:938
+#, python-format
+msgid "O‘quvchilarga ochish uchun turda kamida %(n)s ta tasdiqlangan savol bo‘lsin (hozir %(k)s)"
+msgstr ""
+
+#: app/views/expert.py:941
+msgid "«Hisob» turida kamida bitta savolda 2 va undan ko‘p yechim qadami bo‘lsin (savol muharririda)"
+msgstr ""
+
+#: app/views/expert.py:951
+msgid "Masala turi saqlandi"
+msgstr "Problem type saved"
+
+#: app/views/expert.py:966
+msgid "Yangi masala turi"
+msgstr ""
+
+#: app/views/expert.py:989
+msgid "Bu darsda turi yo‘q attestatsiya savoli yo‘q"
+msgstr ""
+
+#: app/views/expert.py:998
+msgid "AI xizmati hozir javob bermadi — keyinroq urinib ko‘ring yoki turni qo‘lda yarating"
+msgstr ""
+
+#: app/views/expert.py:1010
+msgid "AI qoralamasi tayyor. Tekshiring; yangi mashq savollari tekshiruv navbatiga tushadi."
+msgstr ""
+
+#: app/views/expert.py:1025
+msgid "Dars nomini kiriting"
+msgstr ""
+
+#: app/views/expert.py:1032
+#, python-format
+msgid "Yangi dars qo‘shildi: %(c)s"
+msgstr ""
+
+#: app/views/expert.py:1046
+msgid "Nomni kiriting"
+msgstr ""
+
+#: app/views/expert.py:1052
+msgid "Nom saqlandi"
+msgstr "Name saved"
 
 #: app/views/test.py:68
 msgid "Attestatsiya testi vaqti tugadi. Javob berilgan savollar baholandi, natija «Natijalarim»da"
@@ -8759,100 +9451,112 @@ msgstr ""
 msgid "AI tutor hozir band, birozdan keyin urinib ko‘ring"
 msgstr ""
 
-#: app/views/user.py:630
+#: app/views/user.py:612
+msgid "Attestatsiya sanasini kiriting"
+msgstr ""
+
+#: app/views/user.py:615
+msgid "Ballni foizda kiriting (0–100)"
+msgstr ""
+
+#: app/views/user.py:621
+msgid "Rahmat! Natijangiz saqlandi — sayt shu asosida yaxshilanadi."
+msgstr ""
+
+#: app/views/user.py:662
 #, python-format
 msgid "%(d)s / %(t)s savol · javoblar saqlangan"
 msgstr ""
 
-#: app/views/user.py:667
+#: app/views/user.py:699
 msgid "Bugungi kunlik test rad etildi. Ertaga yangisi chiqadi"
 msgstr "Today's daily test was skipped. A new one appears tomorrow"
 
-#: app/views/user.py:680
+#: app/views/user.py:712
 msgid "Test topilmadi"
 msgstr ""
 
-#: app/views/user.py:682
+#: app/views/user.py:714
 msgid "Majburiy testni bekor qilib bo‘lmaydi — uni yakunlang"
 msgstr ""
 
-#: app/views/user.py:686
+#: app/views/user.py:718
 msgid "Test bekor qilindi"
 msgstr ""
 
-#: app/views/user.py:704
+#: app/views/user.py:736
 msgid "Oraliq sinov navbati hali kelmagan"
 msgstr ""
 
-#: app/views/user.py:810
+#: app/views/user.py:842
 msgid "Sababni tanlang"
 msgstr "Choose the reason"
 
-#: app/views/user.py:811
+#: app/views/user.py:843
 msgid "Izoh 1000 belgidan oshmasin"
 msgstr "Comment - no more than 1000 characters"
 
-#: app/views/user.py:814
+#: app/views/user.py:846
 msgid "«Boshqa» sababini izohda yozing"
 msgstr "Describe the “other” reason in the comment"
 
-#: app/views/user.py:832 app/views/user.py:854
+#: app/views/user.py:864 app/views/user.py:886
 msgid "E’tiroz topilmadi"
 msgstr ""
 
-#: app/views/user.py:834
+#: app/views/user.py:866
 msgid "Ko‘rib chiqilgan e’tirozni o‘zgartirib bo‘lmaydi"
 msgstr ""
 
-#: app/views/user.py:841
+#: app/views/user.py:873
 msgid "E’tiroz yangilandi"
 msgstr ""
 
-#: app/views/user.py:856
+#: app/views/user.py:888
 msgid "Ko‘rib chiqilgan e’tirozni o‘chirib bo‘lmaydi"
 msgstr ""
 
-#: app/views/user.py:965
+#: app/views/user.py:997
 msgid "Hudud saqlandi"
 msgstr "Region preserved"
 
-#: app/views/user.py:977
+#: app/views/user.py:1009
 msgid "Tasdiqlang: barcha ma’lumotlar o‘chiriladi"
 msgstr ""
 
-#: app/views/user.py:985
+#: app/views/user.py:1017
 msgid "Akkauntingiz va ma’lumotlaringiz o‘chirildi"
 msgstr ""
 
-#: app/views/user.py:1006
+#: app/views/user.py:1038
 msgid "E’tirozingiz qabul qilindi. Ekspert xulosasi «E’tirozlarim» bo‘limida ko‘rinadi"
 msgstr "Appeal accepted. The decision of the expert will appear in the section \"My appeals\""
 
-#: app/views/user.py:1012
+#: app/views/user.py:1044
 msgid "Xabarni yozing"
 msgstr "Write a message"
 
-#: app/views/user.py:1013
+#: app/views/user.py:1045
 msgid "Xabar 2000 belgidan oshmasin"
 msgstr "Message - no more than 2000 characters"
 
-#: app/views/user.py:1015
+#: app/views/user.py:1047
 msgid "Fikringiz qo‘shildi"
 msgstr "Comment added"
 
-#: app/views/user.py:1024
+#: app/views/user.py:1056
 msgid "Qaydni yozing"
 msgstr "Write a note"
 
-#: app/views/user.py:1024
+#: app/views/user.py:1056
 msgid "Qayd 5000 belgidan oshmasin"
 msgstr "Note - no more than 5000 characters"
 
-#: app/views/user.py:1025
+#: app/views/user.py:1057
 msgid "Kod 5000 belgidan oshmasin"
 msgstr "Code - no more than 5000 characters"
 
-#: app/views/user.py:1028
+#: app/views/user.py:1060
 msgid "Eslatma saqlandi"
 msgstr "Note retained"
 

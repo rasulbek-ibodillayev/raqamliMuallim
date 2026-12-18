@@ -36,7 +36,7 @@ BILIM_OK = 2                       # bilim turida mashq: shuncha to'g'ri javob
 
 
 def types_of(subtopic_id: int) -> list[ProblemType]:
-    return list(db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == subtopic_id)
+    return list(db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == subtopic_id, ProblemType.is_draft.is_(False))
                                    .order_by(ProblemType.position, ProblemType.id)))
 
 
@@ -45,7 +45,7 @@ def with_flow(subtopic_ids) -> set[int]:
     ids = list(subtopic_ids)
     if not ids:
         return set()
-    return set(db.session.scalars(select(ProblemType.subtopic_id).where(ProblemType.subtopic_id.in_(ids)).distinct()))
+    return set(db.session.scalars(select(ProblemType.subtopic_id).where(ProblemType.subtopic_id.in_(ids), ProblemType.is_draft.is_(False)).distinct()))
 
 
 def state(user_id: int, subtopic_id: int, create: bool = True) -> LessonState | None:
@@ -399,7 +399,7 @@ def progress(user_id: int, subtopic_ids) -> dict[int, dict]:
     ids = list(subtopic_ids)
     if not ids:
         return {}
-    n = dict(db.session.execute(select(ProblemType.subtopic_id, func.count()).where(ProblemType.subtopic_id.in_(ids))
+    n = dict(db.session.execute(select(ProblemType.subtopic_id, func.count()).where(ProblemType.subtopic_id.in_(ids), ProblemType.is_draft.is_(False))
                                 .group_by(ProblemType.subtopic_id)).all())
     rows = db.session.scalars(select(LessonState).where(LessonState.user_id == user_id, LessonState.subtopic_id.in_(ids)))
     return {r.subtopic_id: {"done": r.done, "pos": r.type_pos, "n": n.get(r.subtopic_id, 0), "skipped": (r.data or {}).get("att") == "ok"}

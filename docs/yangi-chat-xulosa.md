@@ -582,6 +582,30 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Ovoz: «Dars ovozlari» qayta navbatga qo'yildi (2713 matn, jadval qatorlari va sxema izohlari bilan).
 - Xotira: `raqamli_ai` VACUUM FULL — 164 → 112 MB; ishchi baza 19 MB; ovozlar ~105 MB (ombor chegarasi 200 MB, LRU).
 
+## 2026-12-18: yangi attestatsiya savollari va ekspertda to'liq tahrir (takomillashtirish 1–4)
+- Migratsiya `d2f8a4c61b97` (ishchi bazaga qo'llandi; zaxira `zaxira/raqamli-attestatsiya-yangilashdan-oldin-2026-12-18.dump`):
+  `att_uploads`, `att_results`, savol manbai `att`, `problem_types.origin/locked/is_draft`.
+- **Admin «Attestatsiya savollari»** (`/admin/attestatsiya`): fayl (PDF, DOCX, rasm), sessiya oyi va turi → AI xizmati
+  (`POST /v1/manbalar`, `manbalar/attestatsiya_savollari/` + `sessiyalar.json`) → fon vazifasi `att_ishlash`:
+  `POST /v1/manbalar/ishlash` (ajratish, darsga bog'lash, yechish — `ai_service/intake.py`) → `att_intake.import_new`
+  (takror trigram ≥ 0.9 olinmaydi, kalit yo'q bo'lsa AI javobi, rasm saytga ko'chiriladi, masala turi o'xshashlik bilan
+  taklif qilinadi; < 0.3 — «yangi tur nomzodi») → `refresh_relevance` (`GET /v1/dolzarblik` → `subtopics.relevance`).
+- **Ekspert «Attestatsiya savollari»** (`/ekspert/attestatsiya`): javob, dars, tur, yechim qadamlari; navbatda avval kalit
+  va AI farqli → kalitsiz → dars topilmagan → yangi tur nomzodi.
+- **Ekspert «Masala turlari»** (`/ekspert/turlar`, `/ekspert/tur/<id>`): mavzu va dars nomlari (katalog qayta yuklansa ham
+  qoladi — `title_edit` jurnali), turning barcha bloklari (matn, eslatma, jadval, kod muhiti, sxema — Mermaid saqlashda
+  `/v1/chizma` bilan qayta chiziladi, aqliy hujum), tartibi, usullar, qoralama/ochiq. Fayl turi tahrirlansa `locked` —
+  `flask oqim-yuklash` bosib ketmaydi; panelda yaratilgan tur (`origin=baza`) fayldan mustaqil. Turi yo'q attestatsiya
+  savollaridan «AI bilan yangi tur qoralamasi» (`POST /v1/tur-qoralama`, so'ng `ai_tur_savol`), yangi dars `<mavzu>.E<n>`.
+  Qoralama tur o'quvchiga ko'rinmaydi; ochish uchun ≥ 4 tasdiqlangan savol, «hisob»da ≥ 2 qadamli savol.
+- Savol muharririda «Yechim qadamlari»; oqim savoli tahrirlansa `data.tahrir` — qayta yuklash bosib ketmaydi
+  (`steps`, `att` ma'lumotlari tahrirda saqlanadi).
+- **O'qituvchi «Attestatsiya natijam»** (`/app/attestatsiya-natija`) → admin «Attestatsiya tahlili»: yillar va bo'limlar,
+  qamrov bo'shliqlari, dolzarb darslar, sayt natijasi bilan farq va Pearson r.
+- Testlar: `tests/test_att_intake.py` (9), `ai_service/tests/test_intake.py` (4).
+- Muhit: bu kompyuterda `localhost` avval IPv6 bilan 2 daqiqa kutadi — testlarda `TEST_DATABASE_URL` va
+  `AI_TEST_DATABASE_URL` ni `127.0.0.1` bilan bering.
+
 ## Keyingi qadamlar
 0. **Hozirgi ish:** 40 mavzu (294 dars) dars oqimi tayyor va ishchi bazada. Foydalanuvchi o'zi ro'yxatdan o'tib
    tizimni to'liq tekshiradi (diagnostika → reja yoki umumiy reja); topgan kamchiliklarini tuzatish. Mavzu kontentini

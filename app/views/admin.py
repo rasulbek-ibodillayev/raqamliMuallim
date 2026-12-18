@@ -360,3 +360,74 @@ def jobs():
 @bp.get("/jurnal/")
 def journal_slash():
     return redirect(url_for("admin.journal"), 301)
+
+
+# ---------------- Yangi attestatsiya savollari (09.12, services/att_intake.py) ----------------
+
+@bp.get("/attestatsiya")
+def att():
+    from sqlalchemy import select
+
+    from ..models import AttUpload
+    rows = db.session.scalars(select(AttUpload).order_by(AttUpload.id.desc()).limit(50)).all()
+    return render_template("admin/att.html", rows=rows, panel="admin", when=when)
+
+
+@bp.post("/attestatsiya")
+def att_upload():
+    from flask import flash
+
+    from ..services import att_intake as ai
+    from ..services.ai_tutor import Unavailable
+    try:
+        row = ai.upload(request.files.get("fayl"), field("sessiya"), field("tur"), current_user.id)
+    except ai.UploadError as e:
+        flash(_(str(e)))
+        return redirect(url_for("admin.att"))
+    except Unavailable:
+        flash(_("AI xizmati ishlamayapti — fayl qabul qilinmadi. AI xizmatini ishga tushirib, qayta yuklang."))
+        return redirect(url_for("admin.att"))
+    au.log(current_user.id, "upload", "att", row.file_name)
+    flash(_("Fayl qabul qilindi va navbatga qo‘yildi: savollar ajratiladi, darsga bog‘lanadi va yechiladi."))
+    return redirect(url_for("admin.att"))
+
+
+@bp.post("/attestatsiya/amal")
+def att_action():
+    """Qayta ishlash (xato bo'lgan fayl), AI xizmatidan savollarni qayta olish, dolzarblikni yangilash."""
+    from flask import flash
+
+    from ..services import att_intake as ai
+    from ..services.ai_tutor import Unavailable
+    action = field("action")
+    try:
+        if action == "restart" and field("id").isdigit():
+            ok = ai.restart(int(field("id")))
+            flash(_("Qayta navbatga qo‘yildi") if ok else _("Hozir ishlanmoqda — kuting"))
+        elif action == "import":
+            r = ai.import_new(current_user.id)
+            flash(_("Navbatga qo‘shildi: %(n)s ta, takror: %(t)s ta, kalitsiz: %(k)s ta", n=r["qoshildi"], t=r["takror"], k=r["kalitsiz"]))
+        elif action == "relevance":
+            flash(_("Dolzarblik yangilandi: %(n)s ta dars", n=ai.refresh_relevance()))
+        else:
+            abort(400)
+    except Unavailable:
+        flash(_("AI xizmati ishlamayapti — keyinroq urinib ko‘ring"))
+    return redirect(url_for("admin.att"))
+
+
+@bp.get("/attestatsiya/tahlil")
+def att_stats():
+    from ..services import att_intake as ai
+    return render_template("admin/att_stats.html", s=ai.stats(), panel="admin", when=when)
+
+
+@bp.post("/attestatsiya/natija/<int:rid>")
+def att_result_seen(rid):
+    from ..models import AttResult
+    r = db.session.get(AttResult, rid)
+    if r is None:
+        abort(404)
+    r.status = "korildi"
+    db.session.commit()
+    return redirect(url_for("admin.att_stats"))

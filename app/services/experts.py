@@ -33,6 +33,10 @@ def section_of_question(question_id: int) -> int | None:
                              .join(Question, Question.subtopic_id == Subtopic.id).where(Question.id == question_id))
 
 
+def section_of_subtopic(subtopic_id: int) -> int | None:
+    return db.session.scalar(select(Topic.section_id).join(Subtopic, Subtopic.topic_id == Topic.id).where(Subtopic.id == subtopic_id))
+
+
 def require_section(section_id: int | None) -> None:
     """Boshqa mavzu — 403."""
     allowed = my_areas()

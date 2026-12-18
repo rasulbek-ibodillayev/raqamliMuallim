@@ -49,7 +49,7 @@ def _messages(raw, profile: str) -> list[dict] | None:
 
 def create_app(cfg: Config) -> Flask:
     app = Flask(__name__)
-    app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024        # vision: rasm base64 ko'rinishida
+    app.config["MAX_CONTENT_LENGTH"] = 44 * 1024 * 1024       # vision rasm va attestatsiya fayli (≤ 30 MB) base64 da
     app.json.ensure_ascii = False
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -300,5 +300,69 @@ def create_app(cfg: Config) -> Flask:
             return _error(404, "not_found")
         return Response(path.read_bytes(), mimetype="image/png" if path.suffix == ".png" else "image/jpeg",
                         headers={"Cache-Control": "private, max-age=86400"})
+
+    # --- yangi attestatsiya savollari (09.12, intake.py) ---
+
+    @app.post("/v1/manbalar")
+    def manba_yuklash():
+        """{nom, sessiya: YYYY-MM, tur, base64} → {fayl}. Fayl manbalar/attestatsiya_savollari/ ga yoziladi."""
+        import base64
+        import binascii
+
+        from . import intake
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return _error(400, "bad_request")
+        try:
+            data = base64.b64decode(str(body.get("base64") or ""), validate=True)
+            return jsonify({"fayl": intake.save_upload(body.get("nom"), data, body.get("sessiya"), body.get("tur"))})
+        except (binascii.Error, ValueError) as e:
+            return _error(400, "bad_request", maydon=str(e))
+
+    @app.post("/v1/manbalar/ishlash")
+    def manba_ishlash():
+        """{fayl} → ajratish, darsga bog'lash, yechish hisoboti. Uzoq (daqiqalar): sayt fon vazifasidan chaqiradi."""
+        from . import intake
+        body = request.get_json(silent=True)
+        fname = body.get("fayl") if isinstance(body, dict) else None
+        if not isinstance(fname, str) or not fname:
+            return _error(400, "bad_request")
+        try:
+            return jsonify(intake.process(conn(), cfg, fname, solve=bool(body.get("yechish", True))))
+        except LookupError:
+            return _error(404, "not_found")
+        except router.UserLimit:
+            return _error(429, "user_limit", limit=cfg.user_daily_limit)
+        except router.Busy:
+            return _error(503, "busy")
+
+    @app.get("/v1/attestatsiya")
+    def attestatsiya():
+        """?dan=<id> — yuklangan attestatsiya savollari (sahifa 200)."""
+        from . import intake
+        return jsonify({"savollar": intake.att_questions(conn(), max(0, request.args.get("dan", 0, type=int) or 0))})
+
+    @app.get("/v1/dolzarblik")
+    def dolzarblik():
+        from . import intake
+        return jsonify({"darslar": intake.relevance(conn())})
+
+    @app.post("/v1/tur-qoralama")
+    def tur_qoralama():
+        """{dars, dars_nomi, mavjud_turlar, savollar} → {nom, tur, nazariya, usullar}."""
+        from . import intake
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return _error(400, "bad_request")
+        try:
+            return jsonify(intake.type_draft(conn(), cfg, body))
+        except ValueError as e:
+            return _error(422, "bad_model_output", maydon=str(e))
+        except router.UserLimit:
+            return _error(429, "user_limit", limit=cfg.user_daily_limit)
+        except router.Busy:
+            return _error(503, "busy")
+        except router.Unavailable:
+            return _error(502, "unavailable")
 
     return app

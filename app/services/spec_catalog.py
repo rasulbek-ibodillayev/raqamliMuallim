@@ -132,8 +132,14 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
     darslarga, mavzu bog'liqliklarini `topic_prerequisites`ga yozadi. Commit qilmaydi."""
     made = {"sections": 0, "topics": 0, "subtopics": 0}
 
+    # Ekspert o'zgartirgan mavzu va dars nomlari (09.12, expert.rename) — katalogdan bosib ketilmaydi
+    from ..models import AuditLog
+    renamed = set(db.session.execute(select(AuditLog.entity, AuditLog.entity_id).where(AuditLog.action == "title_edit")).all())
+
     def upsert(model, code, **fields):
         obj = db.session.scalar(select(model).where(model.code == code))
+        if obj is not None and (model.__tablename__, code) in renamed:
+            fields.pop("title", None)
         if obj is None:
             obj = model(code=code, **fields)
             db.session.add(obj)
@@ -197,8 +203,10 @@ def replace_old(lessons: dict) -> dict:
     subs = {s.code: s for s in db.session.scalars(select(Subtopic).where(Subtopic.code.in_(lesson_codes)))}
 
     # Mavzu konspekti («<mavzu>.K», ekspert AI qoralamasidan qo'shgan) — mavzusi katalogda bo'lsa qoladi
+    # Ekspert qo'shgan dars («<mavzu>.E<n>», 09.12, attestatsiyadagi yangi savollar uchun) — mavzusi bo'lsa qoladi
     old = [s for s in db.session.scalars(select(Subtopic)) if s.code not in lesson_codes
-           and not (s.code and s.code.endswith(".K") and s.code[:-2] in topic_codes)]
+           and not (s.code and s.code.endswith(".K") and s.code[:-2] in topic_codes)
+           and not (s.code and re.search(r"\.E\d+$", s.code) and s.code.rsplit(".", 1)[0] in topic_codes)]
     leaf_of = {s.id: (s.code if s.code in by_leaf else MANUAL_TO_LEAF.get(s.title)) for s in old}
     konspekt = {s.id for s in old if s.code and s.code.endswith(".K")}     # savolsiz: mavzusi bilan o'chadi
     old = [s for s in old if s.id not in konspekt or leaf_of[s.id] in by_leaf]

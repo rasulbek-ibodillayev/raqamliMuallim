@@ -369,7 +369,7 @@ def _by_type(user_id: int, sids: list[int], at_least: int = 0) -> list[at.Picked
     from ..models import ProblemType
     from . import lesson_flow as lf
     picked: list[at.Picked] = []
-    types = db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id.in_(sids))
+    types = db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id.in_(sids), ProblemType.is_draft.is_(False))
                                .order_by(ProblemType.subtopic_id, ProblemType.position, ProblemType.id)).all()
     have: set[int] = set()
     order = list(types)

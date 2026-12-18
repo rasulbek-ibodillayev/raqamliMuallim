@@ -39,7 +39,8 @@ THEORY_KINDS = ("text", "callout", "table", "quiz", "mermaid", "sandbox")   # qu
 SANDBOX_LANGS = ("js", "html", "python", "sql")
 MIN_QUESTIONS = 4                       # kirish + yarim + to'liq + dars testi (takrorlanmasin)
 KINDS = ("hisob", "bilim")
-THEORY_CHARS = 900                      # turning nazariya matni (text, callout) — ortiqcha ma'lumot chalg'itmasin
+THEORY_CHARS = 900
+EDITED = "tahrir"                       # data kaliti: ekspert panelda tahrirlangan oqim savoli (09.12)                      # turning nazariya matni (text, callout) — ortiqcha ma'lumot chalg'itmasin
 
 
 class FlowError(ValueError):
@@ -124,15 +125,18 @@ def load(doc: dict, actor_id: int | None = None) -> dict:
     for lesson in doc["darslar"]:
         code = lesson["kod"]
         sub = db.session.scalar(select(Subtopic).where(Subtopic.code == code))
-        old = {t.position: t for t in db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == sub.id))}
+        # Faqat fayl turlari: ekspert/AI bazada yaratgani (origin=baza) fayldan mustaqil, qayta yuklash unga tegmaydi (09.12)
+        old = {t.position: t for t in db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == sub.id,
+                                                                                    ProblemType.origin == "fayl"))}
         turlar = lesson.get("turlar") or []
-        was = [old[p].title for p in sorted(old)]
+        was = [None if old[p].locked else old[p].title for p in sorted(old)]   # qulflangan nomi ekspertniki — solishtirilmaydi
         sigs = set()
         for i, t in enumerate(turlar):
             pt = old.get(i) or ProblemType(subtopic_id=sub.id, position=i)
-            pt.title, pt.theory, pt.generator = t["nom"].strip(), t["nazariya"], t.get("generator")
-            pt.kind = t.get("tur", "hisob")
-            pt.methods = [{"title": m["nom"], "steps": m["qadamlar"]} for m in t["usullar"]]
+            if not pt.locked:                 # ekspert tahrirlagan tur matni fayldan bosib ketilmaydi (09.12)
+                pt.title, pt.theory, pt.generator = t["nom"].strip(), t["nazariya"], t.get("generator")
+                pt.kind = t.get("tur", "hisob")
+                pt.methods = [{"title": m["nom"], "steps": m["qadamlar"]} for m in t["usullar"]]
             db.session.add(pt)
             db.session.flush()
             rep["turlar"] += 1
@@ -155,7 +159,7 @@ def load(doc: dict, actor_id: int | None = None) -> dict:
                 q.status, q.ptype_id = "archived", None
                 rep["arxivlandi"] += 1
         # Turlar tarkibi o'zgarsa (nomlar yoki soni) — eski oqim holati yangi turlarga mos emas: dars boshidan
-        if was and was != [t["nom"].strip() for t in turlar]:
+        if was and was != [None if (i in old and old[i].locked) else t["nom"].strip() for i, t in enumerate(turlar)]:
             db.session.execute(update(LessonState).where(LessonState.subtopic_id == sub.id)
                                .values(type_pos=0, stage=0, done=False, data={}))
     db.session.commit()
@@ -164,6 +168,11 @@ def load(doc: dict, actor_id: int | None = None) -> dict:
 
 def _save(sub_id: int, q: dict, sig: str, ptype_id: int | None, extra: dict, actor_id: int | None, rep: dict) -> None:
     have = db.session.scalar(select(Question).where(Question.sig == sig))
+    if have is not None and (have.data or {}).get(EDITED):   # ekspert tahrirlagan — fayl matni bosib ketmaydi (09.12)
+        if have.status == "archived":
+            have.status = "approved"
+        have.ptype_id = ptype_id
+        return
     payload = {"subtopic_id": sub_id, "type": q["type"], "difficulty": q["difficulty"], "text": q["text"],
                "data": {**(q.get("data") or {}), "steps": q["qadamlar"], **extra}, "answer": q["answer"],
                "explanation": q.get("explanation") or q["qadamlar"][-1], "time_limit_s": q.get("time_limit_s")}

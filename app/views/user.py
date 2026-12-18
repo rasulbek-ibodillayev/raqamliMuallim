@@ -589,6 +589,38 @@ SELECT ism, ball FROM oquvchi WHERE sinf >= 10 ORDER BY ball DESC;"""),
 )
 
 
+@bp.route("/attestatsiya-natija", methods=["GET", "POST"])
+def att_result():
+    """Haqiqiy attestatsiya natijasi (09.12): sayt bashoratini tekshirish va esida qolgan savollar (admin tahlili)."""
+    from datetime import date
+
+    from flask_login import current_user
+    from sqlalchemy import select
+
+    from ..extensions import db
+    from ..models import AttResult
+    from ..services import att_intake as ai
+    mine = db.session.scalars(select(AttResult).where(AttResult.user_id == current_user.id).order_by(AttResult.created_at.desc())).all()
+    if request.method == "GET":
+        return render_template("user/att_result.html", mine=mine, site=ai.site_pct(current_user.id), today=date.today().isoformat())
+    errors = {}
+    try:
+        exam_date = date.fromisoformat(field("sana"))
+        if exam_date > date.today() or exam_date.year < 2018:
+            raise ValueError
+    except ValueError:
+        errors["sana"] = _("Attestatsiya sanasini kiriting")
+    score = field("ball")
+    if not (score.isdigit() and 0 <= int(score) <= 100):
+        errors["ball"] = _("Ballni foizda kiriting (0–100)")
+    if errors:
+        return respond(errors=errors, template="user/att_result.html", mine=mine, site=ai.site_pct(current_user.id),
+                       today=date.today().isoformat())
+    passed = {"ha": True, "yoq": False}.get(field("otdi"))
+    ai.save_result(current_user.id, exam_date, int(score), passed, request.form.get("savollar", ""))
+    return respond(redirect_to=url_for("user.att_result"), message=_("Rahmat! Natijangiz saqlandi — sayt shu asosida yaxshilanadi."))
+
+
 @bp.get("/muhit")
 def sandbox():
     blocks = [{"kind": "sandbox", "data": {"lang": k, "title": t, "code": c}} for k, t, c in SANDBOX_SAMPLES]

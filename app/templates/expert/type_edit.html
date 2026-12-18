@@ -1,0 +1,86 @@
+{% extends "layouts/panel.html" %}
+{% block title %}{{ pt.title }}{% endblock %}
+{% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('expert.types', bolim=topic.section_id) }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("Masala turi") }}</span>{% endblock %}
+{% block content %}
+{# Masala turi muharriri (09.12): nazariya matnlari, usullar, ko'rinish. Sxema, jadval, kod muhiti va mashq bloklari shu yerda o'chiriladi;
+   ularni o'zgartirish — dasturchi (scripts/oqim_vizual.py). Fayl turi saqlansa «qulflanadi». #}
+{% call page_head(pt.title, sub.code ~ " " ~ sub.title) %}
+  {% if pt.is_draft %}<span class="badge">{{ _("Qoralama — o‘quvchilarga ko‘rinmaydi") }}</span>{% endif %}
+{% endcall %}
+<form class="stack" method="post" action="{{ url_for('expert.type_save', tid=pt.id) }}" novalidate x-data="rmForm({})" x-init="initForm()" @submit.prevent="submit($event)">
+  {{ csrf() }}
+  <section class="card card-pad stack stack-sm">
+    <div class="grid-2">
+      <div class="field"><label class="label" for="ty-title">{{ _("Tur nomi") }}</label><input class="input" id="ty-title" name="title" value="{{ pt.title }}">{{ field_error("title") }}</div>
+      <div class="field"><label class="label" for="ty-kind">{{ _("Xili") }}</label>
+        <select class="select" id="ty-kind" name="kind"><option value="hisob" {{ 'selected' if pt.kind == 'hisob' }}>{{ _("hisob — to‘liq oqim (usul, yarim yechilgan, masala)") }}</option>
+          <option value="bilim" {{ 'selected' if pt.kind == 'bilim' }}>{{ _("bilim — qisqa oqim (eslatma, mashq)") }}</option></select></div>
+    </div>
+    {% if pt.origin == "fayl" and not pt.locked %}<p class="xs muted">{{ _("Bu tur fayldan yuklangan. Saqlasangiz, keyingi qayta yuklash sizning matningizni o‘zgartirmaydi.") }}</p>{% endif %}
+  </section>
+  <section class="card card-pad stack stack-sm">
+    <h2 class="m-0">{{ _("Nazariya va ko‘rgazmalar") }}</h2>
+    <p class="xs muted">{{ _("Har blokni tahrirlang. «Tartib» raqami bloklar ketma-ketligini belgilaydi.") }}</p>
+    {% set kind_names = {"text": _("Matn"), "callout": _("Eslatma"), "table": _("Jadval"), "sandbox": _("Kod muhiti"), "mermaid": _("Sxema"), "quiz": _("Aqliy hujum"), "image": _("Rasm")} %}
+    {% for b in form.blocks %}{% set p = "t" ~ b.i ~ "_" %}
+    <fieldset class="card card-pad stack stack-sm">
+      <legend class="row row-sm wrap"><span class="badge">{{ kind_names.get(b.kind, b.kind) }}</span>
+        <label class="row row-sm xs">{{ _("Tartib") }} <input class="input w-auto" type="number" name="{{ p }}pos" value="{{ b.i + 1 }}" min="0" step="1" style="max-width:5rem"></label>
+        <label class="row row-sm xs"><input type="checkbox" name="drop" value="{{ b.i }}">{{ _("O‘chirish") }}</label></legend>
+      {% if b.kind != "quiz" %}<input class="input" name="{{ p }}title" value="{{ b.title }}" placeholder="{{ _('Sarlavha') }}" aria-label="{{ _('Sarlavha') }}">{% endif %}
+      {% if b.kind in ("text", "callout") %}
+      <textarea class="textarea" name="{{ p }}body" rows="6" aria-label="{{ _('Matn') }}">{{ b.body }}</textarea>
+      {% elif b.kind == "table" %}
+      <textarea class="textarea sandbox-code" name="{{ p }}rows" rows="{{ [b.rows.count('\n') + 2, 4]|max }}" aria-label="{{ _('Jadval') }}">{{ b.rows }}</textarea>
+      <p class="xs muted">{{ _("Har qator — jadval qatori, ustunlar «|» bilan ajratiladi.") }}</p>
+      <label class="row row-sm xs"><input type="checkbox" name="{{ p }}head" value="1" {{ 'checked' if b.head }}>{{ _("Birinchi qator — sarlavha") }}</label>
+      {% elif b.kind == "sandbox" %}
+      <div class="row row-sm wrap"><select class="select w-auto" name="{{ p }}lang" aria-label="{{ _('Til') }}">{% for l in form.langs %}<option value="{{ l }}" {{ 'selected' if l == b.lang }}>{{ {"js": "JavaScript", "python": "Python", "sql": "SQL", "html": "HTML / CSS"}[l] }}</option>{% endfor %}</select>
+        <input class="input grow" name="{{ p }}izoh" value="{{ b.izoh }}" placeholder="{{ _('Izoh (ixtiyoriy)') }}" aria-label="{{ _('Izoh') }}"></div>
+      <textarea class="textarea sandbox-code" name="{{ p }}code" rows="{{ [b.code.count('\n') + 2, 4]|max }}" spellcheck="false" aria-label="{{ _('Kod') }}">{{ b.code }}</textarea>
+      {% elif b.kind == "mermaid" %}
+      <textarea class="textarea sandbox-code" name="{{ p }}code" rows="{{ [b.code.count('\n') + 2, 4]|max }}" spellcheck="false" aria-label="{{ _('Mermaid matni') }}">{{ b.code }}</textarea>
+      <p class="xs muted">{{ _("Mermaid matni o‘zgarsa, saqlashda sxema qayta chiziladi (AI xizmati ishlashi kerak).") }}{% if not b.has_svg %} <b class="t-red">{{ _("Sxema hali chizilmagan") }}</b>{% endif %}</p>
+      {% elif b.kind == "quiz" %}
+      <textarea class="textarea" name="{{ p }}question" rows="2" aria-label="{{ _('Savol') }}">{{ b.question }}</textarea>
+      <textarea class="textarea" name="{{ p }}options" rows="4" aria-label="{{ _('Variantlar') }}">{{ b.options }}</textarea>
+      <label class="row row-sm xs">{{ _("To‘g‘ri variant") }} <select class="select w-auto" name="{{ p }}answer">{% for _x in range(6) %}<option value="{{ loop.index0 }}" {{ 'selected' if loop.index0 == b.answer }}>{{ "ABCDEF"[loop.index0] }}</option>{% endfor %}</select></label>
+      <p class="xs muted">{{ _("Har qatorda bitta variant.") }}</p>
+      {% endif %}
+    </fieldset>
+    {% endfor %}
+    <details class="card card-pad"><summary class="small">{{ _("Yangi blok qo‘shish") }}</summary>
+      <div class="stack stack-sm">
+        <select class="select w-auto" name="new_kind" aria-label="{{ _('Blok turi') }}"><option value="text">{{ _("Matn") }}</option><option value="callout">{{ _("Eslatma") }}</option>
+          <option value="table">{{ _("Jadval") }}</option><option value="sandbox">{{ _("Kod muhiti") }}</option><option value="mermaid">{{ _("Sxema (Mermaid)") }}</option></select>
+        <input class="input" name="new_title" placeholder="{{ _('Sarlavha') }}" aria-label="{{ _('Sarlavha') }}">
+        <textarea class="textarea" name="new_body" rows="3" placeholder="{{ _('Matn (matn yoki eslatma uchun)') }}" aria-label="{{ _('Matn') }}"></textarea>
+        <textarea class="textarea sandbox-code" name="new_rows" rows="3" placeholder="{{ _('Jadval: a | b | c (har qator yangi qatordan)') }}" aria-label="{{ _('Jadval') }}"></textarea>
+        <label class="row row-sm xs"><input type="checkbox" name="new_head" value="1" checked>{{ _("Jadvalning birinchi qatori — sarlavha") }}</label>
+        <div class="row row-sm wrap"><select class="select w-auto" name="new_lang" aria-label="{{ _('Til') }}"><option value="js">JavaScript</option><option value="python">Python</option><option value="sql">SQL</option><option value="html">HTML / CSS</option></select></div>
+        <textarea class="textarea sandbox-code" name="new_code" rows="4" spellcheck="false" placeholder="{{ _('Kod yoki Mermaid matni') }}" aria-label="{{ _('Kod') }}"></textarea>
+      </div></details>
+    {{ field_error("theory") }}
+  </section>
+  <section class="card card-pad stack stack-sm">
+    <h2 class="m-0">{{ _("Yechish usullari") }}</h2>
+    <p class="xs muted">{{ _("Har usul — alohida bo‘lak (bo‘sh qator bilan ajrating): birinchi qator — usul nomi, keyingi qatorlar — qadamlar.") }}</p>
+    <textarea class="textarea" name="methods" rows="10" aria-label="{{ _('Yechish usullari') }}">{{ form.methods }}</textarea>
+    {{ field_error("methods") }}
+  </section>
+  <section class="card card-pad stack stack-sm">
+    <label class="row row-sm"><input type="checkbox" name="draft" value="1" {{ 'checked' if pt.is_draft }}>{{ _("Qoralama (o‘quvchilarga hali ko‘rinmasin)") }}</label>
+    {{ field_error("draft") }}
+    <div class="row justify-end"><button class="btn btn-primary" type="submit" :disabled="busy">{{ icon("check", "ico-sm") }}{{ _("Saqlash") }}</button></div>
+  </section>
+</form>
+<section class="card card-pad stack stack-sm">
+  <h2 class="m-0">{{ _("Shu turdagi savollar") }} <span class="muted small">({{ qs|length }})</span></h2>
+  <ul class="list-reset stack stack-sm small">{% for q in qs %}
+    <li class="row row-sm wrap">{% if q.status == "review" %}<span class="badge">{{ _("tekshiruvda") }}</span>{% endif %}
+      {% if q.source == "att" %}<span class="badge badge-gray">{{ _("attestatsiya") }}</span>{% endif %}
+      <a class="link grow" href="{{ url_for('expert.editor', id=q.id) }}">{{ q.text|truncate(140) }}</a>
+      <span class="xs muted">{{ (q.data or {}).get("steps", [])|length }} {{ _("qadam") }}</span></li>
+  {% else %}<li class="muted">{{ _("Hali savol yo‘q. AI qoralamasidan keyin yangi mashq savollari tekshiruv navbatiga tushadi.") }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

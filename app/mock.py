@@ -46,6 +46,7 @@ NAV = {
             ("user.errors", _l("Xatolar analitikasi"), "target"),
             ("user.objections", _l("E’tirozlarim"), "flag"),
             ("user.certificates", _l("Sertifikatlarim"), "award"),
+            ("user.att_result", _l("Attestatsiya natijam"), "check-circle"),
         ]),
     ],
     # Ekspert: kontent (mavzular, darslar, savollar) va sifat nazorati
@@ -54,6 +55,8 @@ NAV = {
         ("expert.topics", _l("Mavzular va darslar"), "book", None),
         ("expert.objections", _l("E’tirozlar"), "flag", None),
         ("expert.solutions", _l("Yechimlar"), "check-circle", None),
+        ("expert.att_queue", _l("Attestatsiya savollari"), "inbox", None),
+        ("expert.types", _l("Masala turlari"), "layers", None),
     ],
     # Admin: foydalanuvchilar, ekspertlar, statistika va tizim sozlamalari (kontent bilan ishlamaydi)
     "admin": [
@@ -63,6 +66,8 @@ NAV = {
         ("admin.settings", _l("Sozlamalar"), "settings", None),
         ("admin.journal", _l("Jurnal"), "list", None),
         ("admin.jobs", _l("Fon vazifalari"), "refresh", None),
+        ("admin.att", _l("Attestatsiya savollari"), "upload", None),
+        ("admin.att_stats", _l("Attestatsiya tahlili"), "graph", None),
     ],
 }
 

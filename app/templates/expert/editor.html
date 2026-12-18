@@ -205,6 +205,11 @@
         {{ field_error("opt", errors) }}{{ field_error("pairs", errors) }}{{ field_error("answer", errors) }}
 
         <div class="field"><label class="label" for="e-why">{{ _("Izoh (xato qilganda ko‘rsatiladi)") }}</label><textarea class="textarea u-minh-80" id="e-why" name="why">{{ i.why or '' }}</textarea></div>
+        {# 09.12: dars oqimidagi «yarim yechilgan masala» shu qadamlardan; har qator — bitta qadam #}
+        <div class="field"><label class="label" for="e-steps">{{ _("Yechim qadamlari (har qatorda bittadan)") }}</label><textarea class="textarea u-minh-80" id="e-steps" name="steps" placeholder="{{ _('1-qadam
+2-qadam
+Javob') }}">{{ i.steps or '' }}</textarea>
+          <p class="xs muted">{{ _("Darsda yarim yechilgan masala va yechim shu qadamlar bilan ko‘rsatiladi. Kamida 2 ta qadam tavsiya etiladi.") }}</p></div>
       </div>
     </div>
 

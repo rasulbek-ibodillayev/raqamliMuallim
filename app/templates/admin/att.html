@@ -1,0 +1,45 @@
+{% extends "layouts/panel.html" %}
+{% block title %}{{ _("Attestatsiya savollari") }}{% endblock %}
+{% block heading %}{{ _("Attestatsiya savollari") }}{% endblock %}
+{% block content %}
+{#
+  Yangi attestatsiya savollarini kiritish (09.12): fayl → AI xizmati ajratadi, spetsifikatsiya va darsga bog'laydi,
+  mustaqil yechadi → ekspert «Attestatsiya savollari» navbati → bank. Darslar dolzarbligi (testdagi ulushi) avtomatik yangilanadi.
+#}
+{% call page_head(_("Attestatsiya savollari"), _("Yangi attestatsiya, repetitsiya yoki demo test faylini yuklang. Tizim savollarni ajratadi, mos darsga bog‘laydi va yechadi; ekspert tasdiqlagach ular bankka qo‘shiladi.")) %}
+  <a class="btn btn-outline" href="{{ url_for('admin.att_stats') }}">{{ icon("graph", "ico-sm") }}{{ _("Tahlil") }}</a>
+{% endcall %}
+<section class="card card-pad stack stack-sm">
+  <h2 class="m-0">{{ _("Fayl yuklash") }}</h2>
+  <form class="stack stack-sm" method="post" action="{{ url_for('admin.att_upload') }}" enctype="multipart/form-data">{{ csrf() }}
+    <div class="grid-2">
+      <div class="field"><label class="label" for="a-file">{{ _("Fayl (PDF, DOCX, JPG, PNG — 30 MB gacha)") }}</label>
+        <input class="input" id="a-file" type="file" name="fayl" accept=".pdf,.docx,.jpg,.jpeg,.png" required></div>
+      <div class="field"><label class="label" for="a-ses">{{ _("Sessiya (oy)") }}</label><input class="input" id="a-ses" type="month" name="sessiya" required></div>
+      <div class="field"><label class="label" for="a-kind">{{ _("Manba turi") }}</label>
+        <select class="select" id="a-kind" name="tur"><option value="attestatsiya">{{ _("Haqiqiy attestatsiya") }}</option>
+          <option value="repetitsiya">{{ _("Repetitsiya (vazni yarim)") }}</option><option value="demo">{{ _("Demo (vazni yarim)") }}</option></select></div>
+    </div>
+    <p class="xs muted">{{ _("To‘g‘ri javoblar faylda belgilangan bo‘lsa (qalin, rangli, «Javob: B» yoki kalitlar jadvali) — ular olinadi; bo‘lmasa AI yechimi ekspertga taklif qilinadi.") }}</p>
+    <div class="row justify-end"><button class="btn btn-primary" type="submit">{{ icon("upload", "ico-sm") }}{{ _("Yuklash") }}</button></div>
+  </form>
+</section>
+<section class="card">
+  <div class="card-head row between wrap"><h2 class="m-0">{{ _("Yuklangan fayllar") }}</h2>
+    <div class="row row-sm wrap">
+      <form method="post" action="{{ url_for('admin.att_action') }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" name="action" value="import">{{ icon("refresh", "ico-sm") }}{{ _("Savollarni qayta olish") }}</button></form>
+      <form method="post" action="{{ url_for('admin.att_action') }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" name="action" value="relevance">{{ icon("chart", "ico-sm") }}{{ _("Dolzarblikni yangilash") }}</button></form>
+    </div></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{{ _("Fayl") }}</th><th>{{ _("Sessiya") }}</th><th>{{ _("Holat") }}</th><th>{{ _("Natija") }}</th><th></th></tr></thead>
+    <tbody>{% for r in rows %}{% set imp = (r.report or {}).get("import") or {} %}
+      <tr><td>{{ r.file_name }}<div class="xs muted">{{ when(r.created_at) }}</div></td><td>{{ r.session }} · {{ r.kind }}</td>
+        <td><span class="badge {{ {'tayyor': 'badge-green', 'xato': 'badge-red'}.get(r.status, '') }}">{{ {"navbat": _("navbatda"), "ishlanmoqda": _("ishlanmoqda"), "tayyor": _("tayyor"), "xato": _("xato")}[r.status] }}</span>
+          {% if r.error %}<div class="xs t-red">{{ r.error }}</div>{% endif %}</td>
+        <td class="small">{% if r.status == "tayyor" %}{{ _("ajratildi") }}: {{ ((r.report or {}).get("ai") or {}).get("savollar", 0) }} · {{ _("navbatga") }}: {{ imp.get("qoshildi", 0) }} · {{ _("takror") }}: {{ imp.get("takror", 0) }} · {{ _("yangi tur nomzodi") }}: {{ imp.get("yangi_tur", 0) }}{% else %}—{% endif %}</td>
+        <td>{% if r.status in ("xato", "tayyor") %}<form method="post" action="{{ url_for('admin.att_action') }}">{{ csrf() }}<input type="hidden" name="id" value="{{ r.id }}">
+          <button class="btn btn-ghost btn-sm" name="action" value="restart">{{ _("Qayta ishlash") }}</button></form>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">{{ _("Hali fayl yuklanmagan") }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

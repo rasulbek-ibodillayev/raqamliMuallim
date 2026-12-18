@@ -1,0 +1,63 @@
+{% extends "layouts/panel.html" %}
+{% block title %}{{ _("Masala turlari") }}{% endblock %}
+{% block heading %}{{ _("Masala turlari") }}{% endblock %}
+{% block content %}
+{#
+  Dars oqimi masala turlari (09.12): ekspert nazariya, usullar va ko'rinishini tahrirlaydi, yangi tur yoki dars qo'shadi.
+  «Fayl» turlari app/content/oqim dan; ekspert tahrirlagani «qulflangan» — qayta yuklash bosib ketmaydi.
+  Turi yo'q tasdiqlangan attestatsiya savollari — yangi tur nomzodi (AI qoralama tuzib beradi).
+#}
+{% call page_head(_("Masala turlari"), _("Darslardagi masala turlari: nazariya, yechish usullari va savollar. Turi yo‘q attestatsiya savollari uchun yangi tur yarating.")) %}{% endcall %}
+<form class="row row-sm wrap" method="get" action="{{ url_for('expert.types') }}" @change="$el.requestSubmit()">
+  <select class="select w-auto" name="bolim" aria-label="{{ _('Bo‘lim') }}">{% for s in secs %}<option value="{{ s.id }}" {{ 'selected' if sec and s.id == sec.id }}>{{ s.title }}</option>{% endfor %}</select>
+  <noscript><button class="btn btn-outline" type="submit">{{ _("Ko‘rsatish") }}</button></noscript>
+</form>
+<div class="stack">
+  {% for t in topics %}
+  <section class="card">
+    <div class="card-head"><form class="row row-sm wrap grow" method="post" action="{{ url_for('expert.rename') }}">{{ csrf() }}
+      <input type="hidden" name="kind" value="topic"><input type="hidden" name="id" value="{{ t.t.id }}">
+      <b>{{ t.t.code }}</b><input class="input grow" name="title" value="{{ t.t.title }}" aria-label="{{ _('Mavzu nomi') }}">
+      <button class="btn btn-ghost btn-sm" type="submit">{{ icon("check", "ico-sm") }}{{ _("Nomni saqlash") }}</button></form></div>
+    <div class="card-pad stack stack-sm">
+      {% for l in t.lessons %}
+      <details class="stack stack-sm" {{ 'open' if l.orphans }}>
+        <summary class="row row-sm wrap"><b>{{ l.s.code }}</b> {{ l.s.title }} <span class="xs muted">· {{ l.types|length }} {{ _("tur") }}</span>
+          {% if l.orphans %}<span class="badge badge-red">{{ l.orphans }} {{ _("ta savol turisiz") }}</span>{% endif %}</summary>
+        <form class="row row-sm wrap" method="post" action="{{ url_for('expert.rename') }}">{{ csrf() }}
+          <input type="hidden" name="kind" value="lesson"><input type="hidden" name="id" value="{{ l.s.id }}">
+          <input class="input grow" name="title" value="{{ l.s.title }}" aria-label="{{ _('Dars nomi') }}">
+          <button class="btn btn-ghost btn-sm" type="submit">{{ _("Dars nomini saqlash") }}</button></form>
+        <ul class="list-reset stack stack-sm">
+          {% for pt, n in l.types %}
+          <li class="row row-sm wrap"><a class="link" href="{{ url_for('expert.type_edit', tid=pt.id) }}">{{ icon("edit", "ico-sm") }}{{ pt.title }}</a>
+            <a class="xs link" href="{{ url_for('expert.questions', dars=t.t.id, mavzu=sec.id) }}">{{ _("savollar") }}</a>
+            <span class="xs muted">{{ pt.kind }} · {{ n }} {{ _("savol") }}</span>
+            {% if pt.is_draft %}<span class="badge">{{ _("qoralama") }}</span>{% endif %}
+            {% if pt.origin == "baza" %}<span class="badge badge-gray">{{ _("panelda yaratilgan") }}</span>{% elif pt.locked %}<span class="badge badge-gray">{{ _("tahrirlangan") }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <div class="row row-sm wrap">
+          {% if l.orphans %}
+          <form method="post" action="{{ url_for('expert.type_ai', sid=l.s.id) }}">{{ csrf() }}
+            <button class="btn btn-primary btn-sm" type="submit">{{ icon("sparkle", "ico-sm") }}{{ _("AI bilan yangi tur qoralamasi") }}</button></form>
+          {% endif %}
+          <form class="row row-sm wrap" method="post" action="{{ url_for('expert.type_new') }}">{{ csrf() }}
+            <input type="hidden" name="subtopic" value="{{ l.s.id }}">
+            <input class="input w-auto" name="title" placeholder="{{ _('Yangi tur nomi') }}" aria-label="{{ _('Yangi tur nomi') }}">
+            <select class="select w-auto" name="kind" aria-label="{{ _('Xili') }}"><option value="hisob">{{ _("hisob") }}</option><option value="bilim">{{ _("bilim") }}</option></select>
+            <button class="btn btn-outline btn-sm" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Tur qo‘shish") }}</button></form>
+        </div>
+      </details>
+      {% endfor %}
+      <form class="row row-sm wrap" method="post" action="{{ url_for('expert.lesson_new') }}">{{ csrf() }}
+        <input type="hidden" name="topic" value="{{ t.t.id }}">
+        <input class="input grow" name="title" placeholder="{{ _('Yangi dars nomi (katalogda mos dars bo‘lmasa)') }}" aria-label="{{ _('Yangi dars nomi') }}">
+        <button class="btn btn-ghost btn-sm" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Dars qo‘shish") }}</button></form>
+    </div>
+  </section>
+  {% else %}
+  <div class="card empty"><h2>{{ _("Bo‘lim yo‘q") }}</h2></div>
+  {% endfor %}
+</div>
+{% endblock %}
