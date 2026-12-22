@@ -114,7 +114,7 @@ def attempt(attempt_uuid):
     if exam_clock.overdue(a):
         close_overdue()
         db.session.refresh(a)
-    if a.status not in ("in_progress", "offline"):
+    if a.status != "in_progress":
         return redirect(attempt_url(a))
     qs = at.play_view(a)
     cfg = {"uuid": str(a.client_uuid), "kind": a.kind, "stage": a.stage, "answers": at.saved_answers(a),
@@ -127,7 +127,7 @@ def attempt(attempt_uuid):
                                  "resultUrl": url_for("test.attempt_result", attempt_uuid=a.client_uuid)})
     stages = at.stages(a)
     label = f"{_('%(n)s-bosqich', n=a.stage)} · {at.LEVELS[stages[a.stage - 1]['level']]}" if stages else ""
-    # Dars testi: internetsiz yakunlanganda darsga qaytish (oflayn paketda dars sahifasi ham bor)
+    # Dars testi: internetsiz yakunlanganda darsga qaytish
     cfg["lessonUrl"] = url_for("user.lesson_topic", topic_id=a.topic_id, _anchor=f"k{a.subtopic_id}") if a.kind == "lesson" and a.topic_id else None
     # «Testdan chiqish»: dars va mavzu testidan — o'sha darsga, boshqalaridan — «Testlar»ga (javoblar saqlanadi)
     back = exit_url(a) if a.kind in ("lesson", "topic") else None
@@ -367,7 +367,7 @@ def result():
     if not is_dev():
         return _to_tests()
     failed = request.args.get("holat") == "qaytarildi"
-    r = {"pct": 62 if failed else 78, "decision": "fail" if failed else "warn", "kind": "topic", "topic_id": None,
+    r = {"pct": 62 if failed else 94, "decision": "fail" if failed else "pass", "kind": "topic", "topic_id": None,
          "name": "Mavzu testi: Shart operatorlari", "total": 6, "retry": url_for("test.question", turi="mavzu"), "lesson_url": url_for("user.lesson", holat="qayta")}
     return render_template("test/result.html", r=r, questions=sample_review(),
                            by_sub=[("Kompyuter qurilmalari", 65, 1.3, 2), ("Shart operatorlari", 78, 1.6, 2),

@@ -14,6 +14,7 @@
   {% if review %}<a class="badge" href="{{ url_for('expert.lesson_questions', sid=sub.id) }}">{{ review }} {{ _("ta savol tasdiqlanmagan") }}</a>{% endif %}
 {% endcall %}
 
+<div class="stack stack-lg">
 <details class="card card-pad">
   <summary class="small summary-plain"><span class="row row-sm">{{ icon("edit", "ico-sm") }}{{ _("Darsni tahrirlash") }}</span></summary>
   <form class="row row-sm wrap mt-8" method="post" action="{{ url_for('expert.rename') }}">{{ csrf() }}
@@ -47,9 +48,18 @@
 {% from "partials/blocks.html" import render_block with context %}
 {% set kind_names = {"text": _("Matn"), "image": _("Rasm"), "mermaid": _("Chizma (sxema)"), "table": _("Jadval"), "formula": _("Formula"), "code": _("Dastur kodi"), "sandbox": _("Kod muhiti"), "callout": _("Eslatma")} %}
 {% set empty_form = {"title": "", "body": "", "code": "", "lang": "python", "src": "", "alt": "", "caption": "", "tex": "", "izoh": ""} %}
-{% macro block_fields(kind, f) %}
-  {% if kind in ("text", "callout") %}
+{# Chizma matni namunalari: services/media.drawing_data #}
+{% set fig_help = {
+  "flow": (_("Har qatorda bitta blok, «agar» va «sikl» ichidagilar — 2 ta bo‘sh joy bilan. Namuna:"), "boshlash\nkiritish: n\nagar: n > 0\n  ha:\n    chiqarish: musbat\n  yo‘q:\n    chiqarish: musbat emas\ntugash"),
+  "graph": (_("Har qatorda bitta qirra: «A - B 5» (5 — vazni, yozmasa ham bo‘ladi); yo‘nalishli graf — «A -> B». Namuna:"), "A - B 5\nB - C 3\nA - C 9"),
+  "chart": (_("Har qatorda bitta ulush: «Nom: qiymat» (6 tagacha). Namuna:"), "Word: 40\nExcel: 35\nPaint: 25"),
+  "scratch": (_("Har qatorda bitta blok: «toifa: matn», ichkarisi — 2 ta bo‘sh joy bilan. Namuna:"), "voqea: bayroq bosilganda\nharakat: [40] qadam yur\nharakat: o‘ngga [90] gradus buril"),
+  "": (_("Mermaid tilida yoziladi. Namuna:"), "flowchart TD\n  A[Boshlash] --> B[Kiritish]")} %}
+{% macro block_fields(kind, f, with_title=true) %}
+  {% if with_title %}
   <input class="input" name="title" value="{{ f.title }}" placeholder="{{ _('Sarlavha (ixtiyoriy)') }}" aria-label="{{ _('Sarlavha') }}">
+  {% endif %}
+  {% if kind in ("text", "callout") %}
   <textarea class="textarea" name="body" rows="6" placeholder="{{ _('Matn. Xatboshilar orasida bo‘sh qator') }}" aria-label="{{ _('Matn') }}">{{ f.body }}</textarea>
   {% elif kind == "image" %}
   {% if f.src %}<img class="q-image" src="{{ url_for('static', filename=f.src) }}" alt="{{ f.alt }}"><input type="hidden" name="src" value="{{ f.src }}">{% endif %}
@@ -57,22 +67,25 @@
   <input class="input" name="alt" value="{{ f.alt }}" placeholder="{{ _('Rasm tavsifi (ko‘zi ojizlar uchun, shart)') }}" aria-label="{{ _('Rasm tavsifi') }}">
   <input class="input" name="caption" value="{{ f.caption }}" placeholder="{{ _('Izoh (ixtiyoriy)') }}" aria-label="{{ _('Izoh') }}">
   {% elif kind == "mermaid" %}
-  <input class="input" name="title" value="{{ f.title }}" placeholder="{{ _('Sarlavha (ixtiyoriy)') }}" aria-label="{{ _('Sarlavha') }}">
-  <textarea class="textarea mono" name="code" rows="6" placeholder="flowchart TD&#10;  A[Boshlash] --> B[Kiritish]" aria-label="{{ _('Sxema (Mermaid)') }}">{{ f.code }}</textarea>
-  <input class="input" name="alt" value="{{ f.alt }}" placeholder="{{ _('Sxema tavsifi') }}" aria-label="{{ _('Sxema tavsifi') }}">
+  <div class="stack stack-sm" x-data="{ fig: '{{ f.fig if f.fig in fig_help else ('' if f.code else 'flow') }}' }">
+    <select class="select w-auto" name="fig" x-model="fig" aria-label="{{ _('Chizma turi') }}">
+      <option value="flow">{{ _("Blok-sxema") }}</option><option value="graph">{{ _("Graf") }}</option><option value="chart">{{ _("Doiraviy diagramma") }}</option>
+      <option value="scratch">{{ _("Scratch skripti") }}</option><option value="">{{ _("Boshqa sxema (Mermaid)") }}</option></select>
+    <textarea class="textarea mono" name="code" rows="7" aria-label="{{ _('Chizma matni') }}">{{ f.code }}</textarea>
+    {% for k, (hint, sample) in fig_help.items() %}
+    <div class="xs muted" x-show="fig === '{{ k }}'"{% if k != (f.fig or ('' if f.code else 'flow')) %} x-cloak{% endif %}>{{ hint }}<pre class="mono m-0 fig-sample">{{ sample }}</pre></div>
+    {% endfor %}
+  </div>
+  <input class="input" name="alt" value="{{ f.alt }}" placeholder="{{ _('Chizma tavsifi (ko‘zi ojizlar uchun)') }}" aria-label="{{ _('Chizma tavsifi') }}">
   {% elif kind == "table" %}
-  <input class="input" name="title" value="{{ f.title }}" placeholder="{{ _('Sarlavha (ixtiyoriy)') }}" aria-label="{{ _('Sarlavha') }}">
   <textarea class="textarea" name="body" rows="5" placeholder="{{ _('Har qator — yangi satr, ustunlar | bilan') }}" aria-label="{{ _('Jadval') }}">{{ f.body }}</textarea>
   <label class="check small"><input type="checkbox" name="head" value="1" {{ 'checked' if f.head or f.head is not defined }}><span>{{ _("Birinchi qator — sarlavha") }}</span></label>
   {% elif kind == "formula" %}
-  <input class="input" name="title" value="{{ f.title }}" placeholder="{{ _('Sarlavha (ixtiyoriy)') }}" aria-label="{{ _('Sarlavha') }}">
   <input class="input mono" name="tex" value="{{ f.tex }}" placeholder="x = \frac{a+b}{2}" aria-label="{{ _('Formula (TeX)') }}">
   {% elif kind == "code" %}
-  <input class="input" name="title" value="{{ f.title }}" placeholder="{{ _('Sarlavha (ixtiyoriy)') }}" aria-label="{{ _('Sarlavha') }}">
   <select class="select w-auto" name="lang" aria-label="{{ _('Dasturlash tili') }}">{% for l in ("python", "javascript", "html", "css", "sql", "pascal", "cpp", "java", "text") %}<option value="{{ l }}" {{ 'selected' if f.lang == l }}>{{ l }}</option>{% endfor %}</select>
   <textarea class="textarea mono" name="code" rows="8" aria-label="{{ _('Kod') }}">{{ f.code }}</textarea>
   {% elif kind == "sandbox" %}
-  <input class="input" name="title" value="{{ f.title }}" placeholder="{{ _('Sarlavha (ixtiyoriy)') }}" aria-label="{{ _('Sarlavha') }}">
   <select class="select w-auto" name="lang" aria-label="{{ _('Dasturlash tili') }}">{% for l, n in [("python", "Python"), ("js", "JavaScript"), ("sql", "SQL"), ("html", "HTML / CSS")] %}<option value="{{ l }}" {{ 'selected' if f.lang == l }}>{{ n }}</option>{% endfor %}</select>
   <textarea class="textarea mono" name="code" rows="8" aria-label="{{ _('Kod') }}">{{ f.code }}</textarea>
   <input class="input" name="izoh" value="{{ f.izoh }}" placeholder="{{ _('Izoh (ixtiyoriy): nima qilib ko‘rish kerak') }}" aria-label="{{ _('Izoh') }}">
@@ -84,8 +97,8 @@
   <div class="row between wrap"><h2 class="m-0">{{ _("Dars turi") }}</h2>
     <span class="badge {{ 'badge-blue' if test.kind == 'video' else '' }}">{{ _("video va matnli dars") if test.kind == "video" else _("matnli dars") }}</span></div>
   <p class="small muted">{{ _("Dars testi: attestatsiya savoli va har tipdan (A, B, C …) Oson, O‘rta va Qiyin darajadagi bittadan savol.") }}
-    {% if test.kind == "video" %}{{ _("O‘quvchi videoni ko‘rib, pastdagi materiallarni o‘qib bo‘lgach test ochiladi. Hammasi to‘g‘ri — keyingi dars; aks holda videoni qayta ko‘radi va yangi test oladi (savollar takrorlanmaydi).") }}
-    {% else %}{{ _("O‘quvchi har materialni o‘qib «O‘qib chiqdim»ni bosadi, hammasi o‘qilgach test ochiladi. %(p)s%% va undan yuqori — keyingi dars; aks holda darsni qayta o‘qiydi. Savollar takrorlanishi mumkin, variantlar joyi aralashtiriladi.", p=test.text_pass) }}
+    {% if test.kind == "video" %}{{ _("O‘quvchi videoni ko‘rib, pastdagi materiallarni o‘qib bo‘lgach test ochiladi. Hammasi to‘g‘ri — keyingi dars; aks holda videoni va xato qilgan tiplari materialini qayta ko‘radi, keyin yangi test oladi (savollar takrorlanmaydi).") }}
+    {% else %}{{ _("O‘quvchi har materialni o‘qib «O‘qib chiqdim»ni bosadi, hammasi o‘qilgach test ochiladi. %(p)s%% va undan yuqori — keyingi dars; aks holda faqat xato qilgan tiplari materialini qayta o‘qiydi. Savollar takrorlanishi mumkin, variantlar joyi aralashtiriladi.", p=test.text_pass) }}
     {{ _("YouTube havolasi bog‘lansa, dars video darsga aylanadi.") }}{% endif %}</p>
 </section>
 
@@ -112,12 +125,13 @@
     <button class="icon-btn" type="submit" aria-label="{{ del }}" title="{{ del }}">{{ icon("trash", "ico-sm") }}</button></form>
 </div>
 {% endmacro %}
-{% set first_no = 2 if test.kind == "video" else 1 %}
+{% set first_no = 2 %}
 <section class="stack" id="matn">
   <div>
     <h2>{{ _("Dars materiallari") }} <span class="small muted">({{ materials|length }})</span></h2>
     <p class="small muted">{{ _("O‘quvchi darsni shu kartalar ko‘rinishida va shu tartibda o‘qiydi, har birida «O‘qib chiqdim»ni bosadi.") }}
-      {% if test.kind == "video" %}{{ _("1-material — yuqoridagi video.") }}{% endif %}</p>
+      {{ _("1-material — yuqoridagi video.") }}
+      {{ _("Har materialda u qaysi tipga (A, B, C …) tegishli ekani ko‘rsatilgan: shu tipdan yiqilgan o‘quvchiga keyingi safar faqat video va shu material chiqadi. Bankdagi savollarga javoblar material oxiriga avtomatik qo‘shiladi.") }}</p>
   </div>
   {% for p in materials %}
   <article class="card card-pad stack mat-edit" id="m{{ p.id }}">
@@ -127,6 +141,17 @@
       {{ order_buttons(url_for('expert.lesson_material_edit', bid=p.id), None if loop.first else _("Materialni yuqoriga"), None if loop.last else _("Materialni pastga"),
                        _("Materialni o‘chirish"), _("Material ichidagi hamma narsa bilan o‘chirilsinmi?")) }}
     </div>
+    <form class="row row-sm wrap mat-tips" method="post" action="{{ url_for('expert.lesson_material_edit', bid=p.id) }}">{{ csrf() }}<input type="hidden" name="action" value="tips">
+      <span class="small muted">{{ _("Tiplar") }}{% if not p.tips_set %} ({{ _("avtomatik") }}){% endif %}:</span>
+      {% for t in types %}<label class="check small" title="{{ t.title }}"><input type="checkbox" name="tip" value="{{ t.id }}"{% if t.id in p.tips %} checked{% endif %}><span>{{ tip_letter(loop.index0) }}. {{ t.title }}</span></label>{% endfor %}
+      <button class="btn btn-ghost btn-sm" type="submit">{{ _("Saqlash") }}</button></form>
+    {% if p.qa %}
+    <details><summary class="xs summary-plain"><span class="row row-sm">{{ icon("eye", "ico-sm") }}{{ _("Savol va javoblar (bankdan, o‘quvchi shu yerda ko‘radi)") }}</span></summary>
+      <div class="stack stack-sm mt-8">{% for a in p.qa %}
+        <b class="small">{{ a.letter }}. {{ a.title }}</b>
+        <ul class="small m-0">{% for f in a.facts %}<li>{{ f.q }} — <b>{{ f.a }}</b></li>{% endfor %}{% for e in a.examples %}<li>{{ _("Yechilgan misol") }}: {{ e.q }} — <b>{{ e.a }}</b></li>{% endfor %}</ul>
+      {% endfor %}</div></details>
+    {% endif %}
     {% set only = p.blocks|length == 1 %}
     {% set last_part = loop.last %}{% set first_part = loop.first %}
     {% for b in p.blocks %}
@@ -166,15 +191,26 @@
   {% else %}
   <p class="muted small">{{ _("Darsda hali material yo‘q. Pastdan birinchisini qo‘shing.") }}</p>
   {% endfor %}
-  <form class="card card-pad stack stack-sm" id="yangi-material" method="post" action="{{ url_for('expert.lesson_block_new', sid=sub.id) }}">{{ csrf() }}
-    <input type="hidden" name="material" value="new"><input type="hidden" name="kind" value="text">
+  {# Yangi material (22.12): usul tanlanadi — matn, rasm, chizma, jadval, formula, kod, kod muhiti yoki eslatma #}
+  <form class="card card-pad stack stack-sm" id="yangi-material" method="post" action="{{ url_for('expert.lesson_block_new', sid=sub.id) }}" enctype="multipart/form-data"
+        x-data="{ k: 'text' }">{{ csrf() }}
+    <input type="hidden" name="material" value="new">
     <div><span class="eyebrow mat-eyebrow">{{ _("%(n)s-material", n=materials|length + first_no) }}</span>
       <h3 class="mat-title">{{ _("Yangi material qo‘shish") }}</h3></div>
+    <fieldset class="fieldset-reset"><legend class="label">{{ _("Material turi") }}</legend>
+      <div class="row row-sm wrap">{% for k in block_kinds %}<label class="check chip-check"><input type="radio" name="kind" value="{{ k }}" x-model="k"{% if loop.first %} checked{% endif %}><span>{{ kind_names[k] }}</span></label>{% endfor %}</div>
+    </fieldset>
     <label class="label" for="nm-title">{{ _("Material sarlavhasi") }}</label>
     <input class="input" id="nm-title" name="title" maxlength="200" required>
-    <label class="label" for="nm-body">{{ _("Matn") }}</label>
-    <textarea class="textarea" id="nm-body" name="body" rows="7" required aria-describedby="nm-hint"></textarea>
-    <p class="xs muted m-0" id="nm-hint">{{ _("Xatboshilar orasida bo‘sh qator qoldiring. «- » bilan boshlangan qatorlar ro‘yxat bo‘ladi, **qalin** — qalin yozuv. Jadval, rasm, sxema yoki kodni material qo‘shilgach uning ichida qo‘shasiz.") }}</p>
+    <fieldset class="fieldset-reset stack stack-sm" x-show="k !== 'text'" :disabled="k === 'text'" disabled x-cloak>
+      <label class="label" for="nm-intro">{{ _("Tushuntirish matni (ixtiyoriy)") }}</label>
+      <textarea class="textarea" id="nm-intro" name="intro" rows="3"></textarea></fieldset>
+    {% for k in block_kinds %}
+    <fieldset class="fieldset-reset stack stack-sm" x-show="k === '{{ k }}'" :disabled="k !== '{{ k }}'"{% if not loop.first %} disabled x-cloak{% endif %}>
+      <legend class="label">{{ kind_names[k] }}</legend>
+      {{ block_fields(k, empty_form, with_title=false) }}</fieldset>
+    {% endfor %}
+    <p class="xs muted m-0" id="nm-hint">{{ _("Matnda xatboshilar orasida bo‘sh qator qoldiring. «- » bilan boshlangan qatorlar ro‘yxat bo‘ladi, **qalin** — qalin yozuv. Bitta materialda bir necha usul kerak bo‘lsa, qolganini material qo‘shilgach «Shu materialga qo‘shish» orqali qo‘shasiz.") }}</p>
     <button class="btn btn-primary self-start" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Material qo‘shish") }}</button></form>
 </section>
 
@@ -205,7 +241,7 @@
   {% endfor %}
   <form class="card card-pad stack stack-sm" method="post" action="{{ url_for('expert.resource_new', sid=sub.id) }}">{{ csrf() }}
     <b class="small">{{ _("Manba qo‘shish") }}</b>
-    <input class="input" name="title" placeholder="{{ _('Nomi, masalan: «Mantiqiy amallar» maqolasi') }}" aria-label="{{ _('Manba nomi') }}">
+    <input class="input" name="title" placeholder="{{ _('Nomi, masalan: «Mantiqiy amallar»') }}" aria-label="{{ _('Manba nomi') }}">
     <input class="input" name="url" placeholder="https://…" inputmode="url" aria-label="{{ _('Havola') }}">
     <input class="input" name="note" placeholder="{{ _('Izoh (ixtiyoriy): PDF, video, sayt…') }}" aria-label="{{ _('Izoh') }}">
     <button class="btn btn-outline btn-sm self-start" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Qo‘shish") }}</button></form>
@@ -238,6 +274,7 @@
     </div>
     {{ icon("chevron-right", "ico-sm chev") }}
   </a>
+</div>
 </div>
 
 {% endblock %}

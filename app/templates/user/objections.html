@@ -4,7 +4,7 @@
 {# Hali ko'rib chiqilmagan e'tirozni foydalanuvchi tahrirlashi (sabab va izoh) yoki o'chirishi mumkin.
    Ko'rib chiqilgani (qabul/rad) o'zgartirilmaydi — server ham tekshiradi. #}
 {% set reasons = [("wrong_key", _("To‘g‘ri javob noto‘g‘ri ko‘rsatilgan")), ("also_correct", _("Mening javobim ham to‘g‘ri")), ("unclear", _("Savol tushunarsiz")), ("media", _("Rasm yoki jadvalda xato")), ("other", _("Boshqa"))] %}
-{% call page_head(_("E’tirozlarim"), _("Ekspert har bir e’tirozni 3 ish kuni ichida ko‘rib chiqadi. Ko‘rib chiqilmaguncha uni tahrirlash yoki o‘chirish mumkin.")) %}{% endcall %}
+{{ ai_head(_("E’tirozlarim"), _("Ekspert har bir e’tirozni 3 ish kuni ichida ko‘rib chiqadi. Ko‘rib chiqilmaguncha uni tahrirlash yoki o‘chirish mumkin."), "flag") }}
 {# JS'siz yuborilgan forma xatolari #}
 {% for e in errors.values() %}<p class="field-error" role="alert">{{ e }}</p>{% endfor %}
 <div class="stack" x-data="{ gone: [] }">

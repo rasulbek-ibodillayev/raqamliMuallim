@@ -7,7 +7,7 @@
 #}
 <script nonce="{{ csp_nonce }}">window.RM_NOTES = {{ notes|tojson }}; window.RM_TOPICS = {{ topics|tojson }}; window.RM_CUR_TOPIC = {{ current_topic|tojson }};</script>
 <div x-data="notesApp(window.RM_NOTES, window.RM_TOPICS, window.RM_CUR_TOPIC)" x-init="init()" @rm-note-ok="save()">
-  {% call page_head(_("Eslatmalar"), _("Darslardagi muhim qaydlaringiz. Oflayn ham ochiladi.")) %}
+  {% call ai_head(_("Eslatmalar"), _("Darslardagi muhim qaydlaringiz shu yerda saqlanadi."), "note") %}
   <button class="btn btn-outline btn-sm no-print" type="button" data-print title="{{ _('Brauzerning «PDF sifatida saqlash» oynasi ochiladi') }}">{{ icon("download", "ico-sm") }}{{ _("PDF") }}</button>
   <button class="btn btn-primary btn-sm" type="button" @click="openNew()">{{ icon("plus", "ico-sm") }}{{ _("Eslatma yaratish") }}</button>
   {% endcall %}

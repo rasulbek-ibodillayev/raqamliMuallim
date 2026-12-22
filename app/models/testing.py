@@ -12,7 +12,7 @@ from ._base import JSONB, PK, QID, created_at, one_of, pk
 # Nomlari mock.TEST_TYPES kalitlari bilan bir xil. control (eski nom) = interim
 ATTEMPT_KINDS = ("diagnostic", "lesson", "topic", "daily", "interim", "weekly", "monthly", "optional", "final", "errors",
                  "exam", "oqim")      # oqim — dars oqimi testi (20.12): «Natijalarim» va «Xatolar analitikasi» uchun
-ATTEMPT_STATUS = ("in_progress", "submitted", "expired", "abandoned", "offline")      # offline — tayyor test (services/offline.py)
+ATTEMPT_STATUS = ("in_progress", "submitted", "expired", "abandoned", "offline")      # offline — ishlatilmaydi (oflayn paket 22.12 da olib tashlangan; bazadagi CHECK uchun qoldi)
 DECISIONS = ("pass", "warn", "fail")
 
 

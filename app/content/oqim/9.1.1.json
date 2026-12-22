@@ -191,6 +191,28 @@
          3
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "WWW (Butunjahon o‘rgimchak to‘ri) va Internet haqida qaysi hukm to‘g‘ri?",
+       "qadamlar": [
+        "ARPANET 1969-yilda, WWW esa 1989–1991-yillarda (Tim Berners-Li) paydo bo‘lgan.",
+        "Pochta, FTP — Internetning boshqa xizmatlari."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "WWW oldin paydo bo‘lgan, Internet uning qismi",
+         "ikkalasi bitta narsaning ikki nomi",
+         "ikkalasini ham Bill Geyts yaratgan",
+         "Internet oldin paydo bo‘lgan, WWW uning xizmatlaridan biri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     },
@@ -421,6 +443,49 @@
        "answer": {
         "keys": [
          2
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Tarmoqda resurslar va xizmatlarni boshqa kompyuterlarga taqdim etuvchi kompyuter qanday ataladi?",
+       "qadamlar": [
+        "Server xizmat ko‘rsatadi, mijoz so‘rov yuboradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "server",
+         "mijoz (klient)",
+         "terminal",
+         "modem"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Har kompyuter ham fayl beradigan, ham oladigan torrent tarmog‘i qaysi arxitekturaga misol?",
+       "qadamlar": [
+        "Bir rangli tarmoqda hamma teng: har biri ham mijoz, ham server.",
+        "Yulduz — topologiya, arxitektura emas."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "klient-server",
+         "bir rangli (peer-to-peer)",
+         "terminal-asosiy kompyuter",
+         "yulduz topologiyasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
         ]
        }
       }
@@ -663,6 +728,27 @@
          2
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Aqlli soat bilan telefon, uydagi 3 ta kompyuter va shahar bo‘ylab kameralar tarmog‘i mos ravishda qaysi turlarga kiradi?",
+       "qadamlar": [
+        "PAN — shaxsiy, bir necha metr; LAN — bino ichi; MAN — shahar miqyosi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "LAN, PAN, WAN",
+         "PAN, LAN, MAN",
+         "PAN, MAN, LAN",
+         "LAN, MAN, WAN"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -829,6 +915,28 @@
         "LAN — kichik hudud.",
         "Qit’alarni bog‘lash — WAN."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Uydagi routerning WAN va LAN portlari nimasi bilan farq qiladi?",
+       "qadamlar": [
+        "WAN — global tarmoqqa chiqish.",
+        "LAN — ichki (lokal) tarmoq."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "WAN — uy qurilmalariga, LAN — provayderga ulanadi",
+         "WAN — provayderga, LAN — uy qurilmalariga ulanadi",
+         "WAN — faqat Wi-Fi uchun, LAN — faqat elektr uchun",
+         "farqi yo‘q, istalganiga ulash mumkin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -998,6 +1106,21 @@
        },
        "answer": {
         "value": "20"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "To‘liq bog‘langan topologiyada 15 ta kabel ishlatilgan. Nechta kompyuter ulangan?",
+       "qadamlar": [
+        "n(n − 1) / 2 = 15 → n(n − 1) = 30.",
+        "6 · 5 = 30."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
        }
       }
      ]
@@ -1215,6 +1338,28 @@
         "Topologiya — ulanish sxemasi.",
         "Yulduz — markaz, shina — bitta kabel, halqa — doira."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Yulduz topologiyasida bitta kompyuterning kabeli uzildi, umumiy shina topologiyasida esa asosiy kabel o‘rtasidan uzildi. Oqibati qanday?",
+       "qadamlar": [
+        "Yulduzda har kompyuterning o‘z kabeli bor.",
+        "Shinada hammasi bitta kabelga bog‘liq, uzilsa signal buziladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "yulduzda faqat shu kompyuter uziladi, shinada butun tarmoq ishlamay qoladi",
+         "ikkalasida butun tarmoq to‘xtaydi",
+         "yulduzda butun tarmoq to‘xtaydi, shinada hech narsa o‘zgarmaydi",
+         "ikkalasida faqat bitta kompyuter uziladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1571,6 +1716,28 @@
         "Tarmoq qurilmalari ma’lumot uzatish bilan shug‘ullanadi.",
         "Skaner va videokarta — kiritish/chiqarish qurilmalari."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "24 portli kommutator va 24 portli konsentrator (hub) kadrni qanday uzatadi?",
+       "qadamlar": [
+        "Kommutator MAC-manzillar jadvalidan foydalanadi.",
+        "Hub signalni shunchaki hamma portga takrorlaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "kommutator — kerakli portga, hub — barcha portlarga",
+         "hub — kerakli portga, kommutator — barcha portlarga",
+         "ikkalasi ham doim barcha portlarga",
+         "ikkalasi ham faqat 1-portga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1944,6 +2111,27 @@
        "answer": {
         "keys": [
          1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Wi-Fi ning 2,4 GHz va 5 GHz diapazonlari farqi haqida qaysi hukm to‘g‘ri?",
+       "qadamlar": [
+        "Chastota oshsa tezlik oshadi, to‘siqdan o‘tish qobiliyati kamayadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "2,4 GHz tezroq va masofasi qisqa",
+         "5 GHz uzoqroqqa yetadi, lekin sekin",
+         "ikkalasi tezlik va masofada bir xil",
+         "5 GHz tezroq, lekin devordan yomonroq o‘tadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -2426,6 +2614,27 @@
          2
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "HTTP, TCP va IP protokollari TCP/IP modelining mos ravishda qaysi sathlariga tegishli?",
+       "qadamlar": [
+        "HTTP — amaliy, TCP — transport, IP — tarmoqlararo (internet) sath."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "transport, amaliy, kanal",
+         "amaliy, tarmoqlararo, transport",
+         "amaliy, transport, tarmoqlararo",
+         "kanal, transport, amaliy"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -2741,6 +2950,21 @@
         "5 s da 16 · 5 = 80 Mbit = 10 MB uzatiladi.",
         "10 MB dan kichik fayllar ulguradi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "4 Mbayt fayl 2²¹ bit/s tezlikda yuborildi. Yarmi uzatilgach tezlik 2 marta kamaydi. Butun fayl necha sekundda uzatildi (1 Mbayt = 2²³ bit)?",
+       "qadamlar": [
+        "Fayl: 4 · 2²³ = 2²⁵ bit, yarmi 2²⁴.",
+        "1-yarmi: 2²⁴ / 2²¹ = 8 s. 2-yarmi: 2²⁴ / 2²⁰ = 16 s. Jami 24 s."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       }
       }
      ]
     }

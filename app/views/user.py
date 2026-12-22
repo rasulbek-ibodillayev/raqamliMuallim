@@ -11,7 +11,7 @@ bp = Blueprint("user", __name__, url_prefix="/app")
 @bp.app_template_global()
 def lesson_links(rows) -> dict:
     """{kichik mavzu: dars havolasi} — xato javob berilgan savoldan o'z darsiga o'tish (talab 06.12). Dars oqimi bo'lsa —
-    oqim sahifasi, bloklari bo'lsa — dars sahifasidagi o'sha dars, aks holda mavzu sahifasi; nashr qilinmagan mavzu — yo'q."""
+    darsning materiali (22.12: testi emas, lesson_material), bloklari bo'lsa — dars sahifasidagi o'sha dars, aks holda mavzu sahifasi; nashr qilinmagan mavzu — yo'q."""
     from sqlalchemy import select
 
     from ..extensions import db
@@ -25,7 +25,7 @@ def lesson_links(rows) -> dict:
     flow = lf.with_flow(list(tids))
     blocks = set(db.session.scalars(select(ContentBlock.subtopic_id).where(ContentBlock.subtopic_id.in_(list(tids)),
                                                                           ContentBlock.is_active.is_(True)).distinct()))
-    return {sid: url_for("user.lesson_flow", sid=sid) if sid in flow
+    return {sid: url_for("user.lesson_material", sid=sid) if sid in flow
             else url_for("user.lesson_topic", topic_id=tid, _anchor=f"k{sid}") if sid in blocks
             else url_for("user.lesson_topic", topic_id=tid) for sid, tid in tids.items()}
 
@@ -307,7 +307,7 @@ def _lesson_states(user_id: int, topic_id: int):
 @bp.route("/oqim/<int:sid>", methods=["GET", "POST"])
 def lesson_flow(sid):
     """Dars oqimi (services/lesson_flow.py, 20.12): test → xato bo'lsa dars videosi → yangi test, to'g'ri javobgacha.
-    POST — javob, «Video darsni ko'rish», «Yangi test» yoki «Takrorlash», keyin shu sahifaga qaytadi."""
+    POST — javob, «Video darsni ko'rish» yoki «Yangi test», keyin shu sahifaga qaytadi."""
     from flask import abort, jsonify, redirect
     from flask_login import current_user
 
@@ -329,10 +329,7 @@ def lesson_flow(sid):
             if request.accept_mimetypes.best == "application/json":
                 return jsonify(ok=True, **res)
             return redirect(url_for("user.lesson_flow", sid=sid, _anchor="test" if res["next"] is None else f"p{res['next']}"))
-        if request.form.get("action") == "qayta":          # «Takrorlash»: dars boshidan, oldingi natijalarsiz
-            lf.restart(current_user.id, sid)
-        else:
-            lf.act(current_user.id, sid, request.form)
+        lf.act(current_user.id, sid, request.form)
         if request.form.get("action") == "chiqish":        # «Testdan chiqish»: vaqt to'xtadi, test «Testlar»da kutadi
             from flask import flash
             flash(_("Test to‘xtatildi. Uni «Testlar» bo‘limidan yoki dars sahifasidan davom ettirishingiz mumkin"))
@@ -340,6 +337,65 @@ def lesson_flow(sid):
         return redirect(url_for("user.lesson_flow", sid=sid))
     return render_template("user/lesson_flow.html", v=lf.screen(current_user.id, sid, request.host_url), sub=sub, topic=topic,
                            back=_lesson_back(topic.id, sid), resources=lf.resources(sid))
+
+
+@bp.get("/oqim/<int:sid>/material")
+def lesson_material(sid):
+    """«Darsga o'tish» (22.12): xato savoldan darsning o'ziga — materialiga, testi yoki test natijasiga emas. O'tilgan dars —
+    «Qayta o'qish»; testi boshlangan yoki yiqilgan dars — hamma material faqat ko'rish uchun (test holati va o'qish belgilari
+    o'zgarmaydi); hali o'qilayotgan yoki yopiq dars — dars oqimi sahifasining o'zi."""
+    from flask import abort, redirect
+    from flask_login import current_user
+
+    from ..extensions import db
+    from ..models import LessonState, Subtopic, Topic
+    from ..services import lesson_flow as lf
+    from ..services import lesson_review as lr
+    sub = db.session.get(Subtopic, sid)
+    topic = db.session.get(Topic, sub.topic_id) if sub else None
+    if sub is None or not topic.is_published:
+        abort(404)
+    if _lesson_states(current_user.id, topic.id)[1].get(sid) == "done":
+        return redirect(url_for("user.lesson_review", sid=sid))
+    st = db.session.get(LessonState, (current_user.id, sid))
+    if st is None or (st.stage == lf.MATERIAL and not st.done):
+        return redirect(url_for("user.lesson_flow", sid=sid))
+    v = {**lr.material(current_user.id, sub, request.host_url), "peek": True}
+    return render_template("user/lesson_flow.html", v=v, sub=sub, topic=topic, back=_lesson_back(topic.id, sid),
+                           resources=lf.resources(sid))
+
+
+@bp.route("/oqim/<int:sid>/qayta", methods=["GET", "POST"])
+def lesson_review(sid):
+    """«Qayta o'qish» (22.12): o'zlashtirilgan darsning materiallari va testi — hech narsa saqlanmaydi (services/lesson_review.py).
+    POST: action = test (yangi test) yoki javob; test holati sahifadagi imzolangan tokenda, shuning uchun javobdan keyin yo'naltirilmaydi."""
+    from flask import abort, flash, redirect
+    from flask_login import current_user
+
+    from ..extensions import db
+    from ..models import Subtopic, Topic
+    from ..services import lesson_flow as lf
+    from ..services import lesson_review as lr
+    sub = db.session.get(Subtopic, sid)
+    topic = db.session.get(Topic, sub.topic_id) if sub else None
+    if sub is None or not topic.is_published:
+        abort(404)
+    if _lesson_states(current_user.id, topic.id)[1].get(sid) != "done":
+        flash(_("«Qayta o‘qish» dars o‘zlashtirilgach ochiladi"))
+        return redirect(url_for("user.lesson_topic", topic_id=topic.id, _anchor=f"k{sid}"))
+    if request.method == "POST":
+        if request.form.get("action") == "javob":
+            st = lr.load(request.form.get("token"), current_user.id, sid)
+            if st is None:
+                flash(_("Test eskirgan — qaytadan boshlang"))
+                return redirect(url_for("user.lesson_review", sid=sid))
+            v = lr.screen(lr.answer(st, request.form))
+        else:
+            v = lr.screen(lr.start(current_user.id, sid))
+    else:
+        v = lr.material(current_user.id, sub, request.host_url)
+    return render_template("user/lesson_flow.html", v=v, sub=sub, topic=topic, back=_lesson_back(topic.id, sid),
+                           resources=lf.resources(sid) if v["stage"] == "material" else [])
 
 
 @bp.get("/dars/<int:topic_id>")
@@ -451,7 +507,8 @@ def notifications_seen():
 
 @bp.get("/tutor/yechim/<ref>")
 def tutor_solution(ref):
-    """«Yechimini ko'rish»: savol va yechimi AI tutor suhbatiga (JSON). ref — "<urinish uuid>:<tartib>"."""
+    """«Yechimini ko'rish»: savol va yechimi AI tutor suhbatiga (JSON). ref — "<urinish uuid>:<tartib>"
+    yoki dars testi natijasidan "dars.<imzo>"."""
     import uuid as uuidlib
 
     from flask import abort, jsonify
@@ -464,6 +521,8 @@ def tutor_solution(ref):
     if vt.is_dev() and head in ("natija", "sinov"):                  # /ekranlar namunalari
         r = vt.sample_solution(head, int(pos) if pos.isdigit() else -1)
         found = (r, None) if r else None
+    elif ref.startswith(solutions.LESSON):
+        found = solutions.for_lesson(current_user.id, ref)
     else:
         try:
             found = solutions.for_attempt(current_user.id, uuidlib.UUID(head), int(pos))
@@ -474,7 +533,9 @@ def tutor_solution(ref):
     r, lesson = found
     url = url_for("user.lesson_topic", topic_id=lesson[0], _anchor=f"k{lesson[1]}") if lesson else None
     return jsonify(ok=True, ask=render_template("partials/solution_ask.html", r=r),
-                   html=render_template("partials/solution.html", r=r, lesson_url=url))
+                   html=render_template("partials/solution.html", r=r, lesson_url=url),
+                   deep=solutions.prompt(r), short=r["q"].strip()[:90], auto=not r.get("steps"),
+                   key=r.get("key") or ref)
 
 
 @bp.post("/tutor/savol")
@@ -680,10 +741,11 @@ def results():
     for a in rows:                                           # 22.12: jadval ko'rinishi — tur alohida belgida, nomda takrorlanmaydi
         r = _result_row(a, names)
         ball = round(a.correct or 0, 1)
-        r.update(title=r["name"].split(": ", 1)[-1], group="lesson" if a.kind == "oqim" else a.kind, right=full.get(a.id, 0),
+        r.update(title=r["name"].split(": ", 1)[-1], group=at.group_of(a.kind), right=full.get(a.id, 0),
                  ball=int(ball) if ball == int(ball) else ball, date=a.finished_at.astimezone(TASHKENT).strftime("%d.%m.%Y %H:%M"))
         out.append(r)
-    return render_template("user/results.html", results=out, totals=at.totals(current_user.id), decision=m.DECISION, test_types=m.TEST_TYPES)
+    return render_template("user/results.html", results=out, stats={"": at.totals(current_user.id), **at.totals_by(current_user.id)},
+                           decision=m.DECISION, test_types=m.TEST_TYPES)
 
 
 @bp.get("/natijalar/<int:rid>")
@@ -860,11 +922,6 @@ def help():
     return render_template("user/help.html")
 
 
-@bp.get("/oflayn")
-def offline():
-    return render_template("user/offline.html")
-
-
 # ---------- Formalar (POST). Tekshiruv: app/forms.py ----------
 
 
@@ -935,7 +992,7 @@ def account_delete():
     session.clear()
     logout_user()
     resp = make_response(respond(redirect_to=url_for("auth.guest"), message=_("Akkauntingiz va ma’lumotlaringiz o‘chirildi")))
-    resp.headers["Clear-Site-Data"] = '"cache", "storage"'        # qurilmadagi eslatmalar, oflayn paketlar, tutor suhbati
+    resp.headers["Clear-Site-Data"] = '"cache", "storage"'        # qurilmadagi eslatmalar, tutor suhbati
     return resp
 
 

@@ -37,7 +37,6 @@ NAV = {
         (_l("O‘qish"), [
             ("user.tutor", _l("AI tutor"), "sparkle"),
             ("user.notes", _l("Eslatmalar"), "note"),
-            ("user.offline", _l("Oflayn darslar"), "download"),
             ("user.discussions", _l("Muhokamalar"), "message"),
         ]),
         (_l("Test va natijalar"), [

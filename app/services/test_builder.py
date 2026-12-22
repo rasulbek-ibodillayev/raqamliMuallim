@@ -3,7 +3,7 @@
 | Tur        | Savollar                                                                                   |
 |------------|--------------------------------------------------------------------------------------------|
 | lesson     | Bitta kichik mavzudan 3 ta (B1); dars oqimida — har masala turidan bittadan, turlar tugagach |
-| topic      | 2 × darslar soni (xato qilinganlardan); dars oqimida — har darsning har turidan bittadan     |
+| topic      | 2 × darslar soni (xato qilinganlardan); dars oqimida — har darsning har tipidan Oson, O'rta, Qiyin (22.12); < 90% — keyingisi faqat xato darslardan |
 | daily      | 5 ta, faqat o'zlashtirilgan darslardan: avval xato qilinganlari, keyin o'rganilayotgan mavzu darslari |
 | errors     | tanlangan sonda, faqat xato qilingan (hali tuzatilmagan) kichik mavzulardan                  |
 | interim    | rejadagi navbatdagi 3 mavzu (uchalasi o'zlashtirilgan), har kichik mavzudan har bosqichda 1 ta (bosqichli)        |
@@ -363,20 +363,61 @@ def _staged(user_id, subtopics: set[int] | None, *, n: int | None) -> tuple[list
     return parts, levels
 
 
-def one_per_lesson(user_id: int, sids: list[int]) -> list[at.Picked]:
-    """Mavzu testi (18.12): har darsdan bitta savol — darsning tasodifiy turidan (yangi savol bo'lmasa boshqa turidan)."""
+def by_level(user_id: int, sids: list[int]) -> list[at.Picked]:
+    """Mavzu testi (22.12): har darsning har tipidan Oson, O'rta va Qiyin — bittadan. Katakda (tip × daraja) navbat: ko'rilmagan
+    savol → AI zahirasi yoki generator → qo'shni darajadagi ko'rilmagani → eng oldin ko'rilgani. Materialda yechib
+    ko'rsatilgan namuna — boshqasi bo'lmasa. Darslar, tiplar va darajalar tartibida."""
+    from ..models import ProblemType
+    from . import lesson_flow as lf
+    from . import lesson_tips
+    types = db.session.scalars(select(ProblemType).join(Subtopic, Subtopic.id == ProblemType.subtopic_id)
+                               .where(ProblemType.subtopic_id.in_(sids), ProblemType.is_draft.is_(False))
+                               .order_by(Subtopic.position, Subtopic.id, ProblemType.position, ProblemType.id)).all()
+    rows: dict[int, list] = {}
+    for r in db.session.execute(
+            select(Question, seen.is_new(user_id).label("new"), seen.last_seen(user_id).label("last"))
+            .where(Question.ptype_id.in_([t.id for t in types]), Question.status == "approved",
+                   Question.type.in_(lf.FLOW_TYPES)).order_by(Question.id)):
+        rows.setdefault(r.Question.ptype_id, []).append(r)
     out: list[at.Picked] = []
+    have: set[int] = set()
+
+    def add(q) -> None:
+        have.add(q.id)
+        out.append(at.Picked(q.id, q.version, q.subtopic_id, q.type, q.time_limit_s or at.DEFAULT_SECONDS))
+    for pt in types:
+        mine = rows.get(pt.id, [])
+        shown = {q.id for q in lesson_tips.samples(pt, [r.Question for r in mine])}
+
+        def fresh(levels, sample=False):
+            for lv in levels:
+                got = [r.Question for r in mine if r.new and r.Question.difficulty == lv and r.Question.id not in have
+                       and (r.Question.id in shown) == sample]
+                if got:
+                    return random.choice(got)
+            return None
+        for lv in lf.LEVELS:
+            q = fresh([lv]) or fresh([lv], sample=True)
+            if q is None and pt.generator:
+                made = generator.make(pt.subtopic_id, 1, lv, names=[pt.generator], ptype_id=pt.id)
+                q = made[0] if made else None
+            if q is None and (row := _type_reserve(user_id, pt.id, have, lv)) is not None:
+                q = db.session.get(Question, row.id)
+            q = q or fresh(lf.NEAR[lv])
+            if q is None:
+                old = [r for r in mine if r.Question.id not in have]
+                old.sort(key=lambda r: (r.Question.difficulty != lv, r.last is not None, r.last.timestamp() if r.last else 0, random.random()))
+                q = old[0].Question if old else None
+            if q is not None:
+                add(q)
+    _ask_ai(user_id, [t for t in types if not t.generator], have)
+    covered = {p.subtopic_id for p in out}
     for sid in sids:
-        got = _by_type(user_id, [sid])
-        if got:
-            out.append(random.choice(got))
+        if sid in covered:
             continue
-        # 20.12: masala turi yo'q dars — darsning o'z tasdiqlangan savolidan (yangisi, bo'lmasa eng eskisi)
-        from . import lesson_flow as lf
-        have = {p.question_id for p in out}
-        q = lf._pick_own(user_id, sid, have)
+        q = lf._pick_own(user_id, sid, have)              # 20.12: tipida savol yo'q dars — o'z tasdiqlangan savolidan
         if q is not None:
-            out.append(at.Picked(q.id, q.version, q.subtopic_id, q.type, q.time_limit_s or at.DEFAULT_SECONDS))
+            add(q)
     return out
 
 
@@ -433,12 +474,13 @@ def _by_type(user_id: int, sids: list[int], at_least: int = 0) -> list[at.Picked
     return picked
 
 
-def _type_reserve(user_id: int, pt_id: int, have: set[int]):
+def _type_reserve(user_id: int, pt_id: int, have: set[int], level: str | None = None):
     """Turdagi AI zahirasidan bitta savol (seen.ai_reserve: «tayyor», ekspertizada, hech kimga berilmagan); qator
     qulflanadi — bir vaqtda ikki o'quvchiga tushmaydi."""
     return db.session.execute(
         select(Question.id, Question.version, Question.type, Question.time_limit_s)
-        .where(Question.ptype_id == pt_id, seen.ai_reserve(), seen.is_new(user_id), Question.id.not_in(have) if have else true())
+        .where(Question.ptype_id == pt_id, seen.ai_reserve(), seen.is_new(user_id), Question.id.not_in(have) if have else true(),
+               Question.difficulty == level if level else true())
         .order_by(Question.id).limit(1).with_for_update(skip_locked=True, of=Question)).first()
 
 
@@ -507,18 +549,18 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
         from .catalog import lessons_by_topic
         lessons = len(lessons_by_topic(tid).get(tid, []))
         from . import lesson_flow as lf
-        flow = lf.typed(mine)                    # dars oqimi darslari: har darsdan bittadan savol (18.12)
+        flow = lf.typed(mine)                    # dars oqimi darslari: har tip × daraja (22.12)
         from . import progress as pr
         again = pr.retest(db.session.get(UserTopicProgress, (user_id, tid)))
-        retesting = bool(again & flow)
+        all_flow = flow
+        avail = {s: c for s, c in avail.items() if s not in all_flow}
+        retesting = bool(again & (flow | avail.keys()))
         if retesting:                                # oldingi mavzu testida xato qilingan darslar — faqat ular
-            flow = again & flow
-        typed = one_per_lesson(user_id, sorted(flow)) if flow else []
-        avail = {} if retesting else {s: c for s, c in avail.items() if s not in flow}
-        all_flow = lf.typed(mine)
+            flow, avail = again & flow, {s: c for s, c in avail.items() if s in again}
+        typed = by_level(user_id, sorted(flow)) if flow else []
         weak = [s for s in weak_subtopics(user_id, tid) if s in avail]
         order = weak + [s for s in avail if s not in weak]
-        plan = allocate(2 * (lessons - len(all_flow) if lessons else len(avail)), order, avail) if avail else {}
+        plan = allocate(2 * (lessons - len(all_flow) if lessons and not retesting else len(avail)), order, avail) if avail else {}
         rest = at.pick_questions(user_id, {s: plan[s] for s in avail if s in plan}) if plan else []
         spec = Spec(kind, [typed + rest], topic_id=tid)
     elif kind in ("daily", "errors"):
@@ -592,13 +634,6 @@ def get_or_start(user_id: int, kind: str, **params) -> tuple[TestAttempt, bool]:
             return a, False
         if kind in MANDATORY and a.kind in MANDATORY:
             raise Unavailable(_("Avval boshlangan majburiy testni yakunlang"))
-    if kind == "lesson" and params.get("subtopic_id"):
-        from . import offline
-        ready = offline.reserved(user_id, params["subtopic_id"])       # oflayn paketdagi tayyor test
-        if ready is not None:
-            offline.activate(ready)
-            db.session.commit()
-            return ready, True
     spec = build(user_id, kind, **params)
     return at.create(user_id, spec), True
 

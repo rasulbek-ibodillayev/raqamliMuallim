@@ -362,6 +362,46 @@
        "answer": {
         "value": "3"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Python funksiyasida return nima qiladi?",
+       "qadamlar": [
+        "return dan keyingi qatorlar bajarilmaydi.",
+        "Ekranga chiqarish — print."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "funksiyani e’lon qiladi",
+         "qiymatni qaytaradi va funksiyani tugatadi",
+         "qiymatni ekranga chiqaradi",
+         "funksiyani boshidan boshlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "f(4) = 4 · 2 + 1 = 9; b berilmasa 2.",
+        "g(9) = 81; f(1, 5) = 6.",
+        "81 − 6 = 75."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "def f(a, b=2):\n    return a * b + 1\ng = lambda x: x ** 2\nprint(g(f(4)) - f(1, 5))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "75"
+       }
       }
      ]
     }
@@ -727,6 +767,67 @@
         "Ko‘rinish sohasi (scope) — o‘zgaruvchi qayerda mavjud.",
         "Funksiyada qiymat berilgan nom lokal hisoblanadi."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Funksiya ichida yaratilgan va faqat o‘sha yerda ko‘rinadigan o‘zgaruvchi qanday ataladi?",
+       "qadamlar": [
+        "Lokal o‘zgaruvchi funksiya tugagach yo‘qoladi.",
+        "Global esa butun modulda ko‘rinadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "global",
+         "o‘zgarmas",
+         "parametrsiz",
+         "lokal"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Global o‘zgaruvchi haqida qaysi hukm to‘g‘ri?",
+       "qadamlar": [
+        "O‘qish uchun global shart emas.",
+        "Qiymatini o‘zgartirish uchun esa kerak."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "funksiya ichida uni global so‘zisiz ham o‘qish mumkin",
+         "funksiya ichida u umuman ko‘rinmaydi",
+         "u funksiya tugagach o‘chadi",
+         "uni faqat funksiya ichida yaratish mumkin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "f ichidagi x — lokal, tashqi x o‘zgarmaydi.",
+        "f() = 10, tashqi x = 3: 10 + 3 = 13."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "x = 3\ndef f():\n    x = 10\n    return x\nprint(f() + x)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "13"
+       }
       }
      ]
     }
@@ -1711,6 +1812,23 @@
        "answer": {
         "value": "12"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "ceil(7.2) = 8, floor(-2.5) = -3, sqrt(49) = 7.",
+        "8 − 3 + 7 = 12; 12 + gcd(12, 18) = 12 + 6 = 18."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "import math\nprint(math.ceil(7.2) + math.floor(-2.5) + int(math.sqrt(49)) + math.gcd(12, 18))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "18"
+       }
       }
      ]
     },
@@ -1869,6 +1987,21 @@
        },
        "answer": {
         "value": "10"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "random.randint(5, 15) nechta turli qiymat qaytarishi mumkin?",
+       "qadamlar": [
+        "randint da ikkala chegara ham kiradi.",
+        "15 − 5 + 1 = 11."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11"
        }
       }
      ]
@@ -2078,6 +2211,35 @@
         "'w' — yangidan yozadi, 'a' — oxiriga qo‘shadi.",
         "Faylda «salom» va «dunyo» qatorlari."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "son.txt faylida «10 20 30» yozilgan. print(len(open('son.txt').read().split())) nima chiqaradi?",
+       "qadamlar": [
+        "read() — butun matn, split() — 3 ta bo‘lak."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "a.txt faylida 4 qator bor: 5, 8, 2, 7 (har qatorda bitta son). with open('a.txt') as f: next(f); print(sum(int(q) for q in f)) nima chiqaradi?",
+       "qadamlar": [
+        "next(f) birinchi qatorni (5) o‘qib o‘tkazib yuboradi.",
+        "8 + 2 + 7 = 17."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17"
+       }
       }
      ]
     },
@@ -2265,6 +2427,28 @@
          "ikkiuch",
          "uch",
          "biruch"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "a.txt da «salom» yozilgan. Fayl 'r+' rejimida ochilib, birinchi amal sifatida write('XX') bajarildi va yopildi. Faylda nima qoladi?",
+       "qadamlar": [
+        "'r+' faylni tozalamaydi, kursor boshida turadi.",
+        "Birinchi 2 belgi ustiga yoziladi: XXlom."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "XX",
+         "XXlom",
+         "salomXX",
+         "XXsalom"
         ]
        },
        "answer": {

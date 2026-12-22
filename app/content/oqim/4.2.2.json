@@ -238,6 +238,28 @@
          3
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blok-sxemada «n sonini klaviaturadan olish» va «n := n + 1» qaysi shakllarda yoziladi?",
+       "qadamlar": [
+        "Kiritish-chiqarish — parallelogramm.",
+        "Qiymat berish (amal) — to‘g‘ri to‘rtburchak."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "parallelogramm va to‘g‘ri to‘rtburchak",
+         "romb va parallelogramm",
+         "oval va romb",
+         "to‘g‘ri to‘rtburchak va parallelogramm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -382,6 +404,28 @@
         "Shart rost yoki yolg‘on bo‘ladi.",
         "Shuning uchun romb ikki yo‘nalishga ajraladi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Rombdan chiqadigan ikkita chiziq «ha» va «yo‘q» bilan belgilanmagan bo‘lsa, blok-sxemada qaysi xossa buziladi?",
+       "qadamlar": [
+        "Har qadam bir ma’noli bo‘lishi kerak.",
+        "Belgisiz tarmoqda ijrochi yo‘lni tanlay olmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ommaviylik — faqat bitta songa yaraydi",
+         "aniqlik — qaysi yo‘l tanlanishi noma’lum",
+         "cheklilik — sikl tugamaydi",
+         "hech qaysi, belgi qo‘yish shart emas"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -669,6 +713,21 @@
         "Qadamlarni ketma-ket bajaring.",
         "c = a + b; yangi a = c − a = b; yangi b = c − yangi a = a — qiymatlar almashadi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blok-sxema qadamlari: 1) n := 583 2) a := n div 100 3) b := (n div 10) mod 10 4) c := n mod 10 5) c · 10 + a − b ni chiqar. Natijani toping.",
+       "qadamlar": [
+        "a = 5, b = 8, c = 3.",
+        "3 · 10 + 5 − 8 = 27."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "27"
+       }
       }
      ]
     },
@@ -764,6 +823,49 @@
          "birinchi ikki raqami yig‘indisini",
          "100 ga bo‘lgandagi qoldiqni",
          "yuzlar va birlar xonasi raqamlari yig‘indisini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) a kiritilsin 2) V := a · a · a 3) V chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "qadamlar": [
+        "Qirrasi a bo‘lgan kub hajmi — a³."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "kub hajmini topadi",
+         "kvadrat yuzini topadi",
+         "kub sirti yuzini topadi",
+         "kvadrat perimetrini topadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blok-sxema: 1) ikki xonali n kiritilsin 2) a := n div 10 3) b := n mod 10 4) c := b · 10 + a 5) c chiqarilsin. U nimani topadi?",
+       "qadamlar": [
+        "a — o‘nlar, b — birlar raqami.",
+        "b · 10 + a — teskari yozilgan son, masalan 47 → 74."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "raqamlari yig‘indisini",
+         "raqamlari ko‘paytmasini",
+         "sonning 10 ga bo‘linmasini",
+         "raqamlari o‘rni almashgan sonni"
         ]
        },
        "answer": {
@@ -1132,6 +1234,49 @@
          1
         ]
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) x kiritilsin 2) agar x < 0 bo‘lsa y := −x, aks holda y := x 3) y chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "qadamlar": [
+        "Manfiy sonning ishorasi almashadi, musbat son o‘zgarmaydi — bu |x|."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "sonning modulini topadi",
+         "sonning kvadratini topadi",
+         "songa teskari sonni topadi",
+         "sonning juftligini tekshiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blok-sxema: 1) a, b, c kiritilsin 2) k := 0 3) agar a = b bo‘lsa, k := k + 1 4) agar b = c bo‘lsa, k := k + 1 5) agar a = c bo‘lsa, k := k + 1 6) k chiqarilsin. a = b = c bo‘lsa, k nechaga teng va u nimani sanaydi?",
+       "qadamlar": [
+        "Uchala shart ham rost: k = 3.",
+        "k — teng juftliklar soni (0, 1 yoki 3)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "2 — takrorlangan sonlar sonini",
+         "3 — o‘zaro teng juftliklar sonini",
+         "3 — har xil sonlar sonini",
+         "1 — teng sonlar bor-yo‘qligini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -1409,6 +1554,21 @@
         "i = 1, 3, 5, … (toq sonlar) n dan oshmaguncha kvadratlari qo‘shiladi.",
         "n = 5: 1 + 9 + 25 = 35."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blok-sxema qadamlari: 1) n := 100, k := 0 2) n > 1 ekan: agar n juft bo‘lsa n := n div 2, aks holda n := n − 1; k := k + 1 3) k ni chiqar. Natijani toping.",
+       "qadamlar": [
+        "100 → 50 → 25 → 24 → 12 → 6 → 3 → 2 → 1.",
+        "8 ta qadam."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       }
       }
      ]
     },
@@ -1487,6 +1647,71 @@
         "i 1 dan boshlab 2 ga oshadi.",
         "n = 4: 1 + 9 = 10; n = 2: faqat 1."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Blok-sxema qadamlari: 1) n kiritilsin 2) S := 0, i := 1 3) i ≤ n ekan: S := S + i; i := i + 1 4) S chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "qadamlar": [
+        "S ga 1, 2, …, n ketma-ket qo‘shiladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "n ning faktorialini hisoblaydi",
+         "1 dan n gacha sonlar yig‘indisini hisoblaydi",
+         "n ning bo‘luvchilarini sanaydi",
+         "1 dan n gacha toq sonlar yig‘indisini hisoblaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Blok-sxema qadamlari: 1) P := 1, i := 1 2) i ≤ 9 ekan: P := P · i; i := i + 2 3) P chiqarilsin. Blok-sxema qanday vazifani bajaradi?",
+       "qadamlar": [
+        "i: 1, 3, 5, 7, 9.",
+        "P ularning ko‘paytmasi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "9 ning faktorialini topadi",
+         "1 dan 9 gacha toq sonlar ko‘paytmasini topadi",
+         "1 dan 9 gacha toq sonlar yig‘indisini topadi",
+         "1 dan 9 gacha juft sonlar ko‘paytmasini topadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blok-sxema: 1) n kiritilsin 2) k := 0 3) n > 0 ekan: agar n mod 10 = 0 bo‘lsa k := k + 1; n := n div 10 4) k chiqarilsin. n = 100500 uchun natija va blok-sxema vazifasi qaysi?",
+       "qadamlar": [
+        "Har qadamda oxirgi raqam tekshiriladi va olib tashlanadi.",
+        "100500 da nollar 4 ta."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "4 — son yozuvidagi nollar soni",
+         "2 — son oxiridagi nollar soni",
+         "6 — sonning raqamlari soni",
+         "2 — noldan farqli raqamlar soni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1986,6 +2211,28 @@
         "i qiymatlari: 2, 4, 6, 8, 10, 12.",
         "10 kirishi, 12 kirmasligi kerak."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "n := 0; s := 0; [?] ekan: n := n + 1; s := s + n. Sikl tugagach s birinchi marta 50 dan oshgan yig‘indi bo‘lishi uchun shart qanday yoziladi?",
+       "qadamlar": [
+        "«Ekan» sikli shart rost paytida ishlaydi.",
+        "s ≤ 50 bo‘lsa qo‘shish davom etadi, 55 da to‘xtaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "s > 50",
+         "n ≤ 50",
+         "s ≤ 50",
+         "s < n"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     },
@@ -2172,6 +2419,28 @@
         "Har algoritmning maqsadini aniqlang.",
         "Sikl to‘xtashi uchun shart yoki o‘zgaruvchini kamaytirish kerak."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sonning raqamlarini teskari yozish: t := 0; n > 0 ekan: r := n mod 10; [?]; n := n div 10. Bo‘sh joyga nima yoziladi?",
+       "qadamlar": [
+        "Oldingi raqamlar chapga suriladi (· 10), yangi raqam oxiriga qo‘shiladi.",
+        "123: 3 → 32 → 321."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "t := t + r · 10",
+         "t := r · 10 + t",
+         "t := t + r",
+         "t := t · 10 + r"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -2449,6 +2718,28 @@
          2
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blok-sxema: k := 0, n := 40; romb «n > 0 ?»; «ha» — k := k + 1, n := n − 7, rombga qaytish; «yo‘q» — k chiqariladi. Qaysi Python kodi shu natijani beradi?",
+       "qadamlar": [
+        "n: 40, 33, 26, 19, 12, 5 — 6 marta, keyin −2.",
+        "range(40, 0, -7) da ham 6 ta son; 40 // 7 = 5."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "print(40 // 7)",
+         "print(len(range(0, 40, 8)))",
+         "print(40 % 7)",
+         "print(len(range(40, 0, -7)))"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     },
@@ -2560,6 +2851,23 @@
        },
        "answer": {
         "value": "7"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "Har qadamda a, b = b, a % b: (84, 36) → (36, 12) → (12, 0).",
+        "Qadamlar soni 2, a = 12: 12 + 2 = 14."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "a, b, k = 84, 36, 0\nwhile b:\n    a, b = b, a % b\n    k += 1\nprint(a + k)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "14"
        }
       }
      ]

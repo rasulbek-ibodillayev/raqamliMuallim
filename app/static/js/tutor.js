@@ -79,12 +79,12 @@ window.rmTutor = function () {
       this.$nextTick(function () { self.scroll(); });
     },
     /* llm — «AI bilan batafsil»: bazadan qidirilmaydi, savol oldingi suhbatsiz to'g'ridan-to'g'ri modelga */
-    ask: function (text, llm) {
+    ask: function (text, llm, short) {
       var self = this;
       text = (text || "").trim();
       if (!text || this.busy) return;
       var past = llm ? [] : pastMsgs(this.msgs);
-      var shown = llm ? rmT("tutorDeep", { q: text }) : text;
+      var shown = llm ? rmT("tutorDeep", { q: short || text }) : text;
       this.msgs.push({ role: "user", html: esc(shown), text: shown });
       this.persist(); this.typing = true; this.busy = true; this.scroll();
       fetch("/app/tutor/savol", {
@@ -110,7 +110,7 @@ window.rmTutor = function () {
     deeper: function (m) {
       var q = m.deep;
       m.deep = null;                       // tugma bir marta
-      this.ask(q, true);
+      this.ask(q, true, m.short);
     },
     /* Oqim: javob kelishi bilan yoziladi, oxirida bloklar bilan almashtiriladi */
     listen: function (url, q) {
@@ -167,10 +167,13 @@ window.rmTutor = function () {
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) {
           self.typing = false;
+          ref = d.key || ref;
           // Shu savol yechimi suhbatda bo'lsa, takrorlanmaydi (oxiriga ko'chadi)
           self.msgs = self.msgs.filter(function (m) { return m.ref !== ref; });
-          self.msgs.push({ role: "user", html: d.ask, ref: ref }, { role: "ai", html: d.html, ref: ref });
+          self.msgs.push({ role: "user", html: d.ask, ref: ref }, { role: "ai", html: d.html, ref: ref, deep: d.deep, short: d.short });
           self.persist(); self.scroll();
+          // Bazada yechish qadamlari yo'q — AI darhol tushuntiradi (tugma qoladi: xizmat band bo'lsa qayta so'rash uchun)
+          if (d.auto && d.deep) self.ask(d.deep, true, d.short);
         })
         .catch(function (e) {
           self.typing = false;

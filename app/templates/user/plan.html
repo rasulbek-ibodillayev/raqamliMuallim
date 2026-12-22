@@ -2,14 +2,14 @@
 {% block title %}{{ _("O‘quv reja") }}{% endblock %}
 {#
   Shaxsiy o'quv reja (diagnostika asosida; ≥ 90% o'zlashtirilgan mavzular chiqariladi).
-  Mavzu → darslar. Har dars so'ngida 3 savollik dars testi: < 70% — dars qayta o'zlashtiriladi (keyingi dars yopiq);
-  70–89% — tavsiya bilan keyingi darsga o'tiladi; ≥ 90% — tavsiyasiz. Darslar tugagach — mavzu testi
-  (savollar soni = 2 × darslar soni), chegaralar xuddi shunday. Rejada kunlik, haftalik, oraliq va oylik testlar ham bor.
+  Mavzu → darslar, dars so'ngida dars testi. Darslar tugagach — mavzu testi (har dars tipidan 3 daraja, soni — test_n),
+  o'tish 90%: past bo'lsa faqat xato qilingan darslar qayta. Keng ekranda umumiy holat o'ngdagi ustunda turadi. Rejada kunlik, haftalik, oraliq va oylik testlar ham bor.
   Topshirilgan test bosilsa — «Natijalarim»dagi shu test natijasi ochiladi.
 #}
 {% macro pct_cls(p) -%}{{ 'muted' if p is none else ('t-green' if p >= 90 else ('t-yellow' if p >= 70 else 't-red')) }}{%- endmacro %}
 {% block content %}
-{% call page_head(_("O‘quv reja"), _("Bilim darajangizga qarab tuzilgan va natijalaringiz bilan yangilanadi.")) %}{% endcall %}
+{% set cur = plan|selectattr("kind", "equalto", "topic")|selectattr("state", "equalto", "current")|map(attribute="name")|first %}
+{{ ai_head(_("O‘quv reja"), _("Bilim darajangizga qarab tuzilgan va natijalaringiz bilan yangilanadi."), "route", [_("«%(t)s» mavzusini qisqacha tushuntir", t=cur)] if cur else []) }}
 
 {% if diag %}
 <section class="card card-pad stack items-start" aria-labelledby="dg-title">
@@ -22,8 +22,9 @@
   </form>
 </section>
 {% else %}
+<div class="plan-grid">
 {# ---------- Umumiy holat ---------- #}
-<section class="card card-pad stack mb-24 plan-summary" aria-labelledby="ps-title">
+<section class="card card-pad stack plan-summary" aria-labelledby="ps-title">
   <div class="row between wrap items-start">
     <div><h2 id="ps-title" class="text-h3">{{ _("O‘zlashtirish holati") }}</h2>
       <p class="xs muted">{{ s.done }} / {{ s.total }} {{ _("mavzu o‘zlashtirildi · o‘rtacha") }} {{ s.avg }}%</p>
@@ -62,17 +63,20 @@
     {% elif dec == "recommend" %}<p class="xs t-yellow">{{ _("Qayta o‘zlashtirish tavsiya etiladi. 90%% olsangiz, foiz yangilanadi.") }}</p>{% endif %}
     {% elif st == "current" %}
     <p class="xs muted">{% if l.flow %}{{ _("Avval dars matni yoki videosi, so‘ng dars testi: har tipdan oson, o‘rta va qiyin savol.") }}{% else %}{{ _("Dars oxirida 3 savollik dars testi.") }}{% endif %}{% if l.min %} ≈ {{ l.min }} {{ _("daq") }}{% endif %}</p>
-    {% else %}
+    {% elif l.ok and l.flow %}
+    <p class="xs muted">{{ _("Dars o‘zlashtirilgan. Qayta o‘qish natijangizga ta’sir qilmaydi va saqlanmaydi.") }}</p>
+    {% elif not l.ok %}
     <p class="xs muted">{{ _("Oldingi dars testidan keyin ochiladi.") }}</p>
     {% endif %}
-    {% if dec in ["relearn", "recommend"] %}
-    <a class="btn {{ 'btn-primary' if dec == 'relearn' else 'btn-outline' }} btn-sm u-as-flex-start" href="{{ l.relearn_url or l.url }}">{{ icon("refresh", "ico-sm") }}{{ _("Darsni qayta o‘zlashtirish") }}</a>
+    {% if l.ok and l.flow %}
+    <a class="btn btn-outline btn-xs" href="{{ url_for('user.lesson_review', sid=l.id) }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta o‘qish") }}</a>
+    {% endif %}
+    {% if dec in ["relearn", "recommend"] and not (l.ok and l.flow) %}
+    <a class="btn {{ 'btn-primary' if dec == 'relearn' else 'btn-outline' }} btn-xs" href="{{ l.relearn_url or l.url }}">{{ icon("refresh", "ico-sm") }}{{ _("Darsni qayta o‘zlashtirish") }}</a>
     {% elif st == "current" %}
-    <div class="row wrap row-sm">
-      {# Dars testi dars oxiridan boshlanadi; darsi (bloklari) yo'q bo'lsa testga boshqa yo'l yo'q — faqat shunda tugma chiqadi #}
-      {% if l.has_blocks %}<a class="btn btn-primary btn-sm" href="{{ l.url }}">{{ icon("book", "ico-sm") }}{{ _("Darsni ochish") }}</a>
-      {% elif l.test_url %}<a class="btn btn-primary btn-sm" href="{{ l.test_url }}">{{ icon("clipboard", "ico-sm") }}{{ _("Dars testini boshlash") }}</a>{% endif %}
-    </div>
+    {# Dars testi dars oxiridan boshlanadi; darsi (bloklari) yo'q bo'lsa testga boshqa yo'l yo'q — faqat shunda tugma chiqadi #}
+      {% if l.has_blocks %}<a class="btn btn-primary btn-xs" href="{{ l.url }}">{{ icon("book", "ico-sm") }}{{ _("Darsni ochish") }}</a>
+      {% elif l.test_url %}<a class="btn btn-primary btn-xs" href="{{ l.test_url }}">{{ icon("clipboard", "ico-sm") }}{{ _("Dars testini boshlash") }}</a>{% endif %}
     {% endif %}
   </div>
 </details>
@@ -135,8 +139,8 @@
             <div class="row row-sm wrap"><span class="pk pk-topic">{{ icon("book", "ico-sm") }}{{ _("Hozirgi mavzu") if state == "current" else _("Mavzu") }}</span><span class="{{ 'strong' if state == 'current' }}">{{ p.name }}</span></div>
             <div class="small muted">
               {% if state == "locked" %}{{ _("O‘zlashtirish kuni:") }} <b class="c-text2">{{ p.date }}</b> · {{ p.lessons|length }} {{ _("ta dars") }}{% if p.note %} · <span class="t-red">{{ p.note }}</span>{% endif %}
-              {% elif state == "current" %}{% if p.relearn %}<span class="t-red">{{ _("Mavzuni qayta o‘zlashtiring: kamida 70%% kerak") }}</span> · {% endif %}{{ p.passed }} / {{ p.lessons|length }} {{ _("dars testi topshirildi") }} · ≈ {{ p.min }} {{ _("daqiqa qoldi") }}
-              {% elif p.pct < pass_min %}<span class="t-red">{{ _("Mavzuni qayta o‘zlashtiring: kamida 70%% kerak") }}</span>
+              {% elif state == "current" %}{% if p.relearn %}<span class="t-red">{{ _("Xato qilgan darslaringizni qayta o‘zlashtiring: mavzu testida kamida 90%% kerak") }}</span> · {% endif %}{{ p.passed }} / {{ p.lessons|length }} {{ _("dars testi topshirildi") }} · ≈ {{ p.min }} {{ _("daqiqa qoldi") }}
+              {% elif p.pct < pass_min %}<span class="t-red">{{ _("Xato qilgan darslaringizni qayta o‘zlashtiring: mavzu testida kamida 90%% kerak") }}</span>
               {% elif p.pct < solid_min %}<span class="t-yellow">{{ _("Qayta o‘zlashtirish tavsiya etiladi") }}</span>
               {% else %}{{ p.lessons|length }} {{ _("ta dars · o‘zlashtirilgan") }}{% endif %}
             </div>
@@ -167,9 +171,9 @@
         </a>
         {% endif %}
         {% if state == "current" and p.passed == p.lessons|length %}
-        <a class="btn btn-primary btn-sm u-as-flex-start" href="{{ p.test_url }}">{{ icon("clipboard", "ico-sm") }}{{ _("Mavzu testini boshlash") }} · {{ 2 * p.lessons|length }} {{ _("savol") }}</a>
+        <a class="btn btn-primary btn-sm u-as-flex-start" href="{{ p.test_url }}">{{ icon("clipboard", "ico-sm") }}{{ _("Mavzu testini boshlash") }} · {{ p.test_n }} {{ _("savol") }}</a>
         {% elif state == "current" %}
-        <div class="plan-test-row is-pending">{{ icon("clipboard", "ico-sm") }}<span class="grow small">{{ _("Mavzu testi") }} · {{ 2 * p.lessons|length }} {{ _("savol — barcha darslar tugagach ochiladi") }}</span></div>
+        <div class="plan-test-row is-pending">{{ icon("clipboard", "ico-sm") }}<span class="grow small">{{ _("Mavzu testi") }} · {{ p.test_n }} {{ _("savol — barcha darslar tugagach ochiladi") }}</span></div>
         {% endif %}
         {% if state != "current" %}
         <div class="row wrap row-sm">
@@ -187,5 +191,6 @@
   </li>
   {% endfor %}
 </ol>
+{% if not diag %}</div>{% endif %}
 
 {% endblock %}

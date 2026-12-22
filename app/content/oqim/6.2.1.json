@@ -176,6 +176,21 @@
        "answer": {
         "value": "6"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A2:D6 va C5:G8 diapazonlarining umumiy kataklari nechta?",
+       "qadamlar": [
+        "Umumiy ustunlar: C, D — 2 ta.",
+        "Umumiy qatorlar: 5, 6 — 2 ta. 2 · 2 = 4."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       }
       }
      ]
     },
@@ -351,6 +366,50 @@
         "Kitob → varaq → katak.",
         "Manzil — ustun harfi + qator raqami."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Excel da Ctrl+PgDn tugmalari nima qiladi?",
+       "qadamlar": [
+        "Ctrl+PgDn — keyingi, Ctrl+PgUp — oldingi varaq.",
+        "Yangi varaq — Shift+F11."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "bir ekran pastga tushiradi",
+         "keyingi varaqqa o‘tkazadi",
+         "oxirgi qatorga o‘tkazadi",
+         "yangi varaq qo‘shadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bitta kitobning «Yil» varag‘idan «Yanvar» varag‘idagi B5 katakka havola qanday yoziladi?",
+       "qadamlar": [
+        "Varaq nomi, undov belgisi, katak manzili.",
+        "Kvadrat qavs boshqa kitob nomi uchun ishlatiladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "=Yanvar:B5",
+         "=B5!Yanvar",
+         "=Yanvar!B5",
+         "=[Yanvar]B5"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -577,6 +636,21 @@
         "Format qiymatni o‘zgartirmaydi, faqat ko‘rinishini.",
         "Foiz formatida 0,25 → 25%."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "0,075 soni 0 ta kasr xonali «Процентный» formatda necha foiz bo‘lib ko‘rinadi? Faqat sonni yozing.",
+       "qadamlar": [
+        "0,075 = 7,5%.",
+        "Kasr xonasi yo‘q — yaxlitlanib 8% ko‘rinadi, qiymatning o‘zi o‘zgarmaydi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       }
       }
      ]
     },
@@ -735,6 +809,28 @@
        },
        "answer": {
         "value": "29"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A1 katakka 1,5 (son), A2 katakka '1,5 (oldida apostrof bilan) kiritildi. Kataklar standart holatda qanday tekislanadi?",
+       "qadamlar": [
+        "Son o‘ngga, matn chapga tekislanadi.",
+        "Apostrof qiymatni matnga aylantiradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "A1 — chapga, A2 — o‘ngga",
+         "A1 — o‘ngga, A2 — chapga",
+         "ikkalasi o‘ngga",
+         "ikkalasi markazga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
        }
       }
      ]
@@ -999,6 +1095,29 @@
        "answer": {
         "value": "16"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 5, B1 = 2. =(A1+B1)^2/7-A1*B1% formulasi natijasini aniqlang.",
+       "qadamlar": [
+        "(5 + 2)² / 7 = 49 / 7 = 7.",
+        "5 · 2% = 0,1.",
+        "7 − 0,1 = 6,9."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "7",
+         "6,9",
+         "6",
+         "−3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -1114,6 +1233,28 @@
          "#ИМЯ? xatosi chiqadi",
          "siklik havola haqida ogohlantirish chiqadi",
          "#ДЕЛ/0! xatosi chiqadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "=СУМ(A1:A5) formulasi yozildi (funksiya nomi xato). Katakda nima chiqadi?",
+       "qadamlar": [
+        "Excel bunday nomli funksiyani tanimaydi — #ИМЯ?.",
+        "To‘g‘risi: СУММ."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "#ЗНАЧ!",
+         "#ДЕЛ/0!",
+         "#ИМЯ?",
+         "#ССЫЛКА!"
         ]
        },
        "answer": {
@@ -1542,6 +1683,49 @@
          3
         ]
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "$C$7 havolasi nusxalanganda qanday o‘zgaradi?",
+       "qadamlar": [
+        "Ustun oldida ham, qator oldida ham $ bor — mutlaq (absolyut) havola."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "faqat ustuni o‘zgaradi",
+         "faqat qatori o‘zgaradi",
+         "ustuni ham, qatori ham o‘zgaradi",
+         "umuman o‘zgarmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "C2 katakdagi =A$1+$B2 formulasi E6 katakka nusxalandi. Hosil bo‘lgan formula qaysi?",
+       "qadamlar": [
+        "2 ustun o‘ngga, 4 qator pastga.",
+        "A$1 → C$1 (qator qotgan), $B2 → $B6 (ustun qotgan)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "=C$5+$B6",
+         "=A$1+$D6",
+         "=C$1+$D2",
+         "=C$1+$B6"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1876,6 +2060,43 @@
        "answer": {
         "value": "8"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Songa matn qo‘shilgan formulada (masalan, =5+\"salom\") katakda nima chiqadi?",
+       "qadamlar": [
+        "Matnni songa aylantirib bo‘lmaydi — #ЗНАЧ!.",
+        "#ДЕЛ/0! nolga bo‘lganda chiqadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "#ДЕЛ/0!",
+         "#ИМЯ?",
+         "5",
+         "#ЗНАЧ!"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A1 bo‘sh, A2 = 0, A3 = 6. =СЧИТАТЬПУСТОТЫ(A1:A3)+СЧЁТ(A1:A3)*10 natijasi?",
+       "qadamlar": [
+        "Bo‘sh kataklar: 1 ta (0 yozilgan katak bo‘sh emas).",
+        "Sonlar: 0 va 6 — 2 ta. 1 + 20 = 21."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "21"
+       }
       }
      ]
     }
@@ -2116,6 +2337,20 @@
         "Excel ro‘yxat va progressiyalarni taniydi.",
         "Tasodifiy so‘zlar shunchaki nusxalanadi."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "A1 = 5, A2 = 9 birga belgilanib, to‘ldirish markeri bilan A4 gacha tortildi. A4 = ?",
+       "qadamlar": [
+        "Qadam 4: 5, 9, 13, 17."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17"
+       }
       }
      ]
     },
@@ -2198,6 +2433,35 @@
        },
        "answer": {
         "value": "610"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "AA ustuni nechanchi ustun?",
+       "qadamlar": [
+        "Z — 26-ustun, undan keyingisi AA — 27."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "27"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A1 = 50, B1 = 47 birga belgilanib, o‘ngga J1 gacha tortildi. A1:J1 sonlari yig‘indisi nechaga teng?",
+       "qadamlar": [
+        "A…J — 10 ta katak, qadam −3: oxirgisi 50 − 27 = 23.",
+        "(50 + 23) · 10 / 2 = 365."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "365"
        }
       }
      ]
@@ -2510,6 +2774,21 @@
        "answer": {
         "value": "12"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 3, A2 = 9, A3 = 5, A4 = 9, A5 = 1. =НАИБОЛЬШИЙ(A1:A5;3)*10+СЧЁТ(A1:A5)-МИН(A1:A5) natijasi?",
+       "qadamlar": [
+        "Kamayish tartibida: 9, 9, 5 — uchinchisi 5.",
+        "5 · 10 + 5 − 1 = 54."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "54"
+       }
       }
      ]
     }
@@ -2729,6 +3008,21 @@
         "Kataklar qiymatlarini formulaga qo‘yib, ichki funksiyalardan boshlab hisoblaymiz.",
         "Natija: manfiy."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 15, B1 = 6. =ЕСЛИ(ОСТАТ(A1;B1)>2;ЕСЛИ(A1/B1>3;\"A\";\"B\");\"C\") formulasi natijasini aniqlang.",
+       "qadamlar": [
+        "15 ni 6 ga bo‘lgandagi qoldiq 3 > 2 — rost.",
+        "15 / 6 = 2,5 > 3 — yolg‘on: B."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "B"
+       }
       }
      ]
     },
@@ -2874,6 +3168,21 @@
        },
        "answer": {
         "value": "1"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A1 = 4, B1 = 9. =ЕСЛИ(ИЛИ(НЕ(A1<B1);И(A1>3;B1<10));A1+B1;A1*B1) natijasi?",
+       "qadamlar": [
+        "НЕ(4 < 9) — yolg‘on; И(4 > 3; 9 < 10) — rost.",
+        "ИЛИ — rost: 4 + 9 = 13."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "13"
        }
       }
      ]
@@ -3188,6 +3497,21 @@
         "Har shartga mos sonlarni sanang.",
         "5 — ikki marta; > 7 — 8 va 12."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. A1:A5 — olma, nok, olma, uzum, olma; B1:B5 — 4, 7, 6, 2, 5. =СУММЕСЛИ(A1:A5;\"olma\";B1:B5)-СЧЁТЕСЛИ(B1:B5;\"<5\") natijasi?",
+       "qadamlar": [
+        "olma: 4 + 6 + 5 = 15.",
+        "5 dan kichiklar: 4 va 2 — 2 ta. 15 − 2 = 13."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "13"
+       }
       }
      ]
     }
@@ -3501,6 +3825,21 @@
         "Argumentlar qavs ichida, «;» bilan ajratiladi.",
         "Qavssiz yoki ajratuvchisiz yozuv — xato."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. =ОКРУГЛ(-2,5;0)+ЦЕЛОЕ(-2,5) natijasi?",
+       "qadamlar": [
+        "ОКРУГЛ(-2,5;0) = −3 (noldan uzoqlashadi).",
+        "ЦЕЛОЕ(-2,5) = −3 (pastga). −3 + (−3) = −6."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "-6"
+       }
       }
      ]
     }
@@ -3762,6 +4101,21 @@
         "ПСТР(matn; boshlanish; soni), ЛЕВСИМВ — chapdan, ПРАВСИМВ — o‘ngdan.",
         "ДЛСТР — belgilar soni (11)."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = kompyuter. =ЛЕВСИМВ(A1;2)&ПРАВСИМВ(A1;1) formulasi natijasini aniqlang.",
+       "qadamlar": [
+        "ЛЕВСИМВ — birinchi 2 belgi: ko.",
+        "ПРАВСИМВ — oxirgi 1 belgi: r. & ularni ulaydi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "kor"
+       }
       }
      ]
     },
@@ -3860,6 +4214,49 @@
        "answer": {
         "keys": [
          3
+        ]
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "СЦЕПИТЬ funksiyasining vazifasi?",
+       "qadamlar": [
+        "СЦЕПИТЬ(\"a\";\"b\") = \"ab\" — & amali bilan bir xil."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "matndagi belgilarni sanaydi",
+         "ortiqcha bo‘sh joylarni o‘chiradi",
+         "matnni bosh harflarga aylantiradi",
+         "matnlarni bitta satrga ulaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A1 = «Aliyev Vali». Ismning birinchi harfini (V) ajratadigan formula qaysi?",
+       "qadamlar": [
+        "НАЙТИ bo‘sh joy o‘rnini beradi, undan keyingi belgi — ismning birinchi harfi.",
+        "+1 siz bo‘sh joyning o‘zi olinadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "=ПСТР(A1;НАЙТИ(\" \";A1)+1;1)",
+         "=ПСТР(A1;НАЙТИ(\" \";A1);1)",
+         "=ЛЕВСИМВ(A1;1)",
+         "=ПРАВСИМВ(A1;1)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
         ]
        }
       }
@@ -4183,6 +4580,22 @@
         "Har formulani hisoblang.",
         "B1 − A2 = 8 − (−1) = 9; B1 + A2 = 7."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. A1 = 4, B1 = =A1^2, C1 = =B1/2+A1, D1 = =МАКС(A1:C1)-МИН(A1:C1). =D1*2-C1 formulasi natijasini aniqlang.",
+       "qadamlar": [
+        "B1 = 16, C1 = 8 + 4 = 12.",
+        "D1 = 16 − 4 = 12.",
+        "12 · 2 − 12 = 12."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       }
       }
      ]
     }
@@ -4492,6 +4905,28 @@
         "Filtr — ko‘rsatishni cheklaydi, ma’lumotni o‘chirmaydi.",
         "Matnli ustunlarga ham filtr qo‘yiladi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Jadvalda «Narx» ustunidagi 100 000 dan katta kataklar avtomatik qizil bo‘lishi, qiymat o‘zgarsa rang ham o‘zgarishi kerak. Nima ishlatiladi?",
+       "qadamlar": [
+        "Shartli formatlash qiymatga qarab bezaydi va o‘zi yangilanadi.",
+        "Qo‘lda bo‘yalgan rang o‘zgarmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Фильтр",
+         "Условное форматирование",
+         "Проверка данных",
+         "Заливка (qo‘lda bo‘yash)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -4587,6 +5022,50 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Bir necha kategoriya qiymatlarini o‘zaro taqqoslash uchun odatda qaysi diagramma tanlanadi?",
+       "qadamlar": [
+        "Ustunlar balandligi qiymatlarni ko‘z bilan solishtirishga qulay.",
+        "Doiraviy — butundagi ulush uchun."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ustunli (гистограмма)",
+         "doiraviy",
+         "nuqtali",
+         "yuzali"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "12 oydagi 5 ta filialning umumiy savdosi va har filialning shu yig‘indiga qo‘shgan hissasi bitta diagrammada ko‘rinishi kerak. Qaysi biri mos?",
+       "qadamlar": [
+        "Ustunning umumiy balandligi — jami savdo, bo‘laklari — filiallar hissasi.",
+        "Doiraviy faqat bitta oyni ko‘rsatadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "bitta doiraviy",
+         "nuqtali",
+         "oddiy grafik (chiziqli)",
+         "to‘plangan ustunli (с накоплением)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -4903,6 +5382,21 @@
         "Nisbiy havola nusxalanganda qator raqami o‘zgaradi.",
         "Mutlaq havola bilan hamma qatorda bir xil natija chiqadi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MS Excel. B2 = 8 (soat), C2 = 45000 (soatbay haq). =ЕСЛИ(B2>6;6*C2+(B2-6)*C2*2;B2*C2)/1000 formulasi natijasini aniqlang.",
+       "qadamlar": [
+        "6 soat: 270 000. Ortiqcha 2 soat ikki baravar: 180 000.",
+        "450 000 / 1000 = 450."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "450"
+       }
       }
      ]
     }

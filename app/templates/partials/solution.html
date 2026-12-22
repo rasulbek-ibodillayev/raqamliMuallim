@@ -10,7 +10,11 @@
   <p><b>{{ _("To‘g‘ri juftliklar:") }}</b></p>
   {% endif %}
 
-  {% if r.why %}<p><b>{{ _("Yechilishi:") if r.computed else _("Nega shunday:") }}</b> {{ r.why }}</p>{% endif %}
+  {% if r.steps %}
+  <p><b>{{ _("Yechish usuli:") }}</b></p>
+  <ol class="solution-steps">{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  {% endif %}
+  {% if r.why and r.why not in (r.steps or []) %}<p><b>{{ _("Yechilishi:") if r.computed else _("Nega shunday:") }}</b> {{ r.why }}</p>{% endif %}
 
   {% if r.kind in ("yopiq", "kop") %}
   <p class="strong">{{ _("Javoblar tahlili") }}</p>
@@ -30,6 +34,6 @@
   <p class="small">{{ _("Sizning javobingiz:") }} {{ r.mine_text or _("javobsiz") }}</p>
   {% endif %}
 
-  {% if not r.why and not has_notes %}<p class="small muted">{{ _("Bu savolning batafsil izohi hali yozilmagan.") }}</p>{% endif %}
+  {% if not r.why and not has_notes and not r.steps %}<p class="small muted">{{ _("Bu savolning batafsil izohi hali yozilmagan.") }}</p>{% endif %}
   <span class="source">{{ icon("book", "ico-sm") }}{{ _("Manba: savollar banki") }}{% if lesson_url %} · <a class="link" href="{{ lesson_url }}">{{ _("Darsni ochish") }}</a>{% endif %}</span>
 </div>

@@ -20,9 +20,8 @@
         {% else %}{{ _("Natija 70–89%% oralig‘ida, shuning uchun darsni keyinroq takrorlashni tavsiya qilamiz.") }}{% endif %}</p>
       {% elif r.kind == "topic" %}
       <h1>{{ _("Bu mavzuni yana bir bor o‘rganamiz") if failed else _("Keyingi mavzuga o‘tishingiz mumkin") }}</h1>
-      <p class="lead">{% if failed %}{{ _("Keyingi mavzuga o‘tish uchun kamida 70%% kerak edi. Xato qilgan qismlaringizdan boshlaymiz.") }}
-        {% elif solid %}{{ _("Ajoyib natija: mavzu mustahkam o‘zlashtirildi.") }}
-        {% else %}{{ _("Natija 70–89%% oralig‘ida, shuning uchun mavzuni keyinroq takrorlashni tavsiya qilamiz.") }}{% endif %}</p>
+      <p class="lead">{% if failed %}{{ _("Keyingi mavzuga o‘tish uchun kamida 90%% kerak edi. Faqat xato qilgan darslaringizni qayta o‘zlashtirasiz, keyingi mavzu testi ham faqat shu darslardan bo‘ladi.") }}
+        {% else %}{{ _("Ajoyib natija: mavzu mustahkam o‘zlashtirildi.") }}{% endif %}</p>
       {% else %}
       <h1>{{ _("Test yakunlandi") }}</h1>
       <p class="lead">{% if failed %}{{ _("Natija 70%% dan past. Quyidagi xatolarni ko‘rib chiqing.") }}
@@ -67,9 +66,8 @@
       <span class="xs muted row row-sm"><span class="dot dot-red"></span>{{ _("xato javobingiz") }} <span class="dot dot-green"></span>{{ _("to‘g‘ri javob") }}</span></div>
     {% if r.total > questions|length %}<p class="xs muted">{{ _("Keyingi bosqichga o‘tmagan mavzularning %(n)s ta savoli berilmadi va 0 ball hisoblandi.", n=r.total - questions|length) }}</p>{% endif %}
     {% include "partials/answer_review.html" %}
-    {% if r.retry or r.pct < 100 %}<div class="row wrap row-sm">
-      {% if r.pct < 100 %}<a class="btn btn-ai btn-sm" href="{{ url_for('user.tutor', q='Xatolarimni tushuntir') }}">{{ icon("sparkle", "ico-sm") }}{{ _("Xatolarimni tushuntir") }}</a>{% endif %}
-      {% if r.retry %}<a class="btn btn-ghost btn-sm" href="{{ r.retry }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta topshirish") }}</a>{% endif %}
+    {% if r.retry %}<div class="row wrap row-sm">
+      <a class="btn btn-ghost btn-sm" href="{{ r.retry }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta topshirish") }}</a>
     </div>{% endif %}
   </section>
 </div>

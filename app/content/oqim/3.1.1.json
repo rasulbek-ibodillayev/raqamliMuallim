@@ -249,6 +249,21 @@
        "answer": {
         "value": "5"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Olim va Karim musobaqada 1- va 2-o‘rinni olishdi. «Olim 1-o‘rinni olgan» mulohazasi yolg‘on. Karim nechanchi o‘rinni olgan?",
+       "qadamlar": [
+        "Mulohaza yolg‘on, demak Olim 2-o‘rinda.",
+        "Qolgan 1-o‘rin Karimniki."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       }
       }
      ]
     },
@@ -366,6 +381,21 @@
         "Mulohaza, lekin noto‘g‘ri — yolg‘on.",
         "Javob: yolg‘on."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Nodirning bahosi (2, 3, 4 yoki 5) haqida: Ali: «3 dan yuqori oldi»; Vali: «5 oldi»; Soli: «2 olmadi». Mulohazalardan faqat bittasi rost. Nodir necha baho olgan?",
+       "qadamlar": [
+        "5 bo‘lsa uchalasi rost, 4 bo‘lsa Ali va Soli rost, 2 bo‘lsa hech biri rost emas.",
+        "3 bo‘lsa faqat Soli rost — javob 3."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
       }
      ]
     }
@@ -721,6 +751,21 @@
        "answer": {
         "value": "2"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A = 0, B = 1, C = 1, D = 0. Ifodalardan nechtasi rost? 1) (A ∨ B) ∧ ¬D 2) ¬B ∨ (A ∧ C) 3) ¬(C ∧ D) ∧ B 4) (A ∨ D) ∧ C",
+       "qadamlar": [
+        "1) 1 ∧ 1 = 1; 2) 0 ∨ 0 = 0; 3) 1 ∧ 1 = 1; 4) 0 ∧ 1 = 0.",
+        "Rostlari 2 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     },
@@ -816,6 +861,49 @@
        "answer": {
         "keys": [
          2
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Python da and, or va not xizmatchi so‘zlari mos ravishda qaysi mantiqiy amallarni bildiradi?",
+       "qadamlar": [
+        "and — VA (kon’yunksiya), or — YOKI (diz’yunksiya), not — EMAS (inversiya)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "diz’yunksiya, kon’yunksiya, inversiya",
+         "inversiya, kon’yunksiya, implikatsiya",
+         "kon’yunksiya, implikatsiya, ekvivalensiya",
+         "kon’yunksiya, diz’yunksiya, inversiya"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "«Mantiqiy ko‘paytirish», «mantiqiy qo‘shish» va «inkor» amallarining belgilari qaysi qatorda shu tartibda yozilgan?",
+       "qadamlar": [
+        "Mantiqiy ko‘paytirish — kon’yunksiya ∧, qo‘shish — diz’yunksiya ∨.",
+        "Inkor — ¬."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "∧, ∨, ¬",
+         "∨, ∧, ¬",
+         "¬, ∧, ∨",
+         "∧, ¬, ∨"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
         ]
        }
       }
@@ -1155,6 +1243,36 @@
        "answer": {
         "value": "1"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "A = 0, B = 0 bo‘lsa, A ↔ B ifodaning qiymatini yozing (0 yoki 1).",
+       "qadamlar": [
+        "Ekvivalensiya qiymatlar bir xil bo‘lganda rost: 0 ↔ 0 = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A = 1, B = 1, C = 0 bo‘lsa, ((A ⊕ B) → C) ↔ (B → C) ifodaning qiymatini yozing (0 yoki 1).",
+       "qadamlar": [
+        "A ⊕ B = 0, 0 → 0 = 1.",
+        "B → C = 1 → 0 = 0.",
+        "1 ↔ 0 = 0."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0"
+       }
       }
      ]
     },
@@ -1253,6 +1371,43 @@
        },
        "answer": {
         "value": "A"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "A ↔ B ga teng kuchli ifoda qaysi?",
+       "qadamlar": [
+        "Ekvivalensiya — ikki tomonlama implikatsiya.",
+        "Ikkala implikatsiya ham rost bo‘lishi kerak."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "(A → B) ∨ (B → A)",
+         "A ∧ B",
+         "(A → B) ∧ (B → A)",
+         "¬A ∨ B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "(A ↔ B) ⊕ (A ⊕ B) ifodasining qiymati har qanday A, B da nechaga teng?",
+       "qadamlar": [
+        "A ⊕ B — A ↔ B ning inkori.",
+        "X ⊕ ¬X doim 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
        }
       }
      ]
@@ -1466,6 +1621,28 @@
         "a ∧ b = 1 dan a = 1, b = 1; ¬a ∨ c = 0 dan c = 0.",
         "Topilgan qiymatlarni har ifodaga qo‘yib hisoblang."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "a ∨ b = 0 ekani ma’lum. 1) ¬a = 1; 2) a → b = 0. Ifodalarning to‘g‘ri yoki noto‘g‘riligini aniqlang.",
+       "qadamlar": [
+        "a ∨ b = 0 bo‘lsa, a = 0 va b = 0.",
+        "¬a = 1 — to‘g‘ri; 0 → 0 = 1, ya’ni 2-yozuv noto‘g‘ri."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "1 – noto‘g‘ri; 2 – to‘g‘ri",
+         "ikkalasi to‘g‘ri",
+         "1 – to‘g‘ri; 2 – noto‘g‘ri",
+         "ikkalasi noto‘g‘ri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     },
@@ -1606,6 +1783,22 @@
         "Qavs bo‘lmasa, amallar ustuvorlik bo‘yicha bajariladi.",
         "¬, ∧, ∨, →, ↔ — shu tartibda."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "A = 1, B = 0, C = 1. ¬A ∨ B → C ∧ B qiymatini yozing (0 yoki 1).",
+       "qadamlar": [
+        "Avval inkor, ∧, ∨, oxirida →.",
+        "¬A ∨ B = 0; C ∧ B = 0.",
+        "0 → 0 = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       }
       }
      ]
     }
@@ -1961,6 +2154,21 @@
        },
        "answer": {
         "value": "4"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "(X ≥ 2) ∧ (X ≤ 9) mulohaza X ning nechta butun qiymatida rost?",
+       "qadamlar": [
+        "X = 2, 3, …, 9.",
+        "9 − 2 + 1 = 8."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
        }
       }
      ]
@@ -2329,6 +2537,50 @@
         "Rostlik jadvalining 4 ta qatorida ikki tomonni solishtiring.",
         "¬(A ∧ B) = ¬A ∨ ¬B bo‘ladi, ¬A ∧ ¬B emas; → amali o‘rin almashtirmaydi."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "A ∨ (A ∧ B) = A tengligi qaysi mantiq qonuni?",
+       "qadamlar": [
+        "A ∧ B rost bo‘lsa, A ham rost, shuning uchun A uni «yutadi».",
+        "Ikkinchi ko‘rinishi: A ∧ (A ∨ B) = A."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "de Morgan qonuni",
+         "taqsimot qonuni",
+         "ikkilangan inkor qonuni",
+         "yutilish qonuni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qaysi tenglik har qanday A va B da to‘g‘ri EMAS?",
+       "qadamlar": [
+        "¬(A → B) = ¬(¬A ∨ B) = A ∧ ¬B, demak ¬A ∧ B noto‘g‘ri.",
+        "Qolganlari — de Morgan, yutilish va kontrapozitsiya."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "¬(A ∧ B) = ¬A ∨ ¬B",
+         "¬(A → B) = ¬A ∧ B",
+         "A ∧ (A ∨ B) = A",
+         "A → B = ¬B → ¬A"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -2712,6 +2964,21 @@
         "Har ifodani A = 0 va A = 1 holatlarda, B ning ikki qiymatida tekshiring.",
         "A ∨ B va A ∧ ¬B — A ga teng emas."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "A ∧ (A ∨ B) ifodasi soddalashtirilsa qaysi o‘zgaruvchi qoladi? Bitta harf yozing.",
+       "qadamlar": [
+        "Yutilish qonuni: A ∧ (A ∨ B) = A.",
+        "A = 0 da 0, A = 1 da 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "A"
+       }
       }
      ]
     }
@@ -3313,6 +3580,28 @@
         "¬(P → Q) = P ∧ ¬Q: X 6 ga karrali, lekin 4 ga karrali emas.",
         "6, 18, 30 mos; 12 va 24 — 4 ga ham karrali; 9 — 6 ga karrali emas."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "«X 4 ga karrali va 20 dan katta» mulohazasi qaysi X da rost?",
+       "qadamlar": [
+        "24 = 4 · 6 va 24 > 20.",
+        "20 soni 20 dan katta emas, 22 esa 4 ga bo‘linmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "X = 16",
+         "X = 24",
+         "X = 22",
+         "X = 20"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -3433,6 +3722,21 @@
        },
        "answer": {
         "value": "10"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "(X ≤ A) ∨ (X > 7) ifoda istalgan natural X uchun rost bo‘ladigan A ning eng kichik natural qiymatini toping.",
+       "qadamlar": [
+        "X = 1, …, 7 da ikkinchi qism yolg‘on, demak X ≤ A bo‘lishi shart.",
+        "A kamida 7."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
        }
       }
      ]

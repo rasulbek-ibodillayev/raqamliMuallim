@@ -248,6 +248,28 @@
          0
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Tashqi faylda p { color: red }, <style> ichida (faylni ulashdan keyin) p { color: blue } yozilgan. <p style=\"color: green\"> matni qaysi rangda bo‘ladi?",
+       "qadamlar": [
+        "style atributi (inline) tashqi va ichki uslubdan ustun.",
+        "Shuning uchun green — yashil."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "yashil",
+         "qizil",
+         "ko‘k",
+         "qora"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -431,6 +453,50 @@
        "answer": {
         "keys": [
          1
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "CSS da izoh qanday yoziladi?",
+       "qadamlar": [
+        "CSS da faqat /* ... */ ishlatiladi.",
+        "<!-- --> — HTML izohi, # — Python izohi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "// izoh",
+         "<!-- izoh -->",
+         "/* izoh */",
+         "# izoh"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "h1 { color: red font-size: 30px; } qoidasida red dan keyin nuqtali vergul yo‘q. Natija qanday?",
+       "qadamlar": [
+        "Brauzer «red font-size: 30px» ni color ning bitta qiymati deb o‘qiydi.",
+        "Bunday qiymat noto‘g‘ri, qoida butunlay tashlanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "faqat rang qo‘llanadi",
+         "faqat shrift o‘lchami qo‘llanadi",
+         "ikkala xossa ham qo‘llanmaydi",
+         "ikkalasi ham qo‘llanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
         ]
        }
       }
@@ -713,6 +779,28 @@
         "Element bir nechta sinfga ega bo‘lishi mumkin.",
         "#note — id emas, sinf nomi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "ul > li selektori nimani tanlaydi?",
+       "qadamlar": [
+        "> belgisi — bevosita farzand (bitta ichki daraja).",
+        "Bo‘sh joy bo‘lsa (ul li), har qanday chuqurlikdagi li tanlanardi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "sahifadagi hamma li larni",
+         "ul dan keyin turgan birinchi li ni",
+         "ichida ul bo‘lgan li larni",
+         "faqat ul ning bevosita ichidagi li larni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     },
@@ -852,6 +940,50 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": ".xabar va p selektorlari bitta <p class=\"xabar\"> ga turli rang beradi. Qaysi biri ustun?",
+       "qadamlar": [
+        "Ustuvorlik: id > sinf > teg.",
+        "Sinf (0,1,0), teg (0,0,1)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "p, chunki teg sinfdan ustun",
+         "doim keyin yozilgani",
+         "ikkalasining rangi aralashadi",
+         ".xabar, chunki sinf tegdan ustun"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "«#bosh .menu a» selektorining ustuvorligi (id, sinf, teg) qanday?",
+       "qadamlar": [
+        "#bosh — 1 ta id.",
+        ".menu — 1 ta sinf, a — 1 ta teg."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "(1, 0, 2)",
+         "(0, 2, 1)",
+         "(3, 0, 0)",
+         "(1, 1, 1)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -1264,6 +1396,21 @@
        "answer": {
         "value": "4"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "10 ta bandli ro‘yxatda li:nth-child(3n) selektori nechta bandni tanlaydi?",
+       "qadamlar": [
+        "3n: 3-, 6-, 9-bandlar.",
+        "Jami 3 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
       }
      ]
     }
@@ -1532,6 +1679,50 @@
         "Ustuvorlik: inline > id > sinf > teg.",
         "!important bo‘lmasa, inline uslub yutadi."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "p{color:green} p{color:red} (ketma-ket yozilgan). p matni rangi qanday?",
+       "qadamlar": [
+        "Ustuvorligi teng qoidalardan keyin yozilgani ishlaydi.",
+        "Keyingisi — red, qizil."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "qizil",
+         "yashil",
+         "qora",
+         "jigarrang"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": ".a{color:red} div{color:blue}. <div class=\"a\"><span>Matn</span></div> — span matni rangi qanday?",
+       "qadamlar": [
+        "div rangi: sinf tegdan ustun — red.",
+        "span ga qoida yo‘q, rangni ota elementdan meros oladi: qizil."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ko‘k",
+         "qora",
+         "qizil",
+         "binafsha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     },
@@ -1666,6 +1857,50 @@
         "Har # — id, har . — sinf, har teg nomi — teg.",
         "Ustuvorlik avval id, keyin sinf, keyin teg bo‘yicha taqqoslanadi."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "color xossasi p ga berilmagan, lekin body ga berilgan. p matni rangi qanday bo‘ladi?",
+       "qadamlar": [
+        "color — meros o‘tadigan xossa.",
+        "Shuning uchun p rangni body dan oladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "doim qora bo‘ladi",
+         "matn ko‘rinmaydi",
+         "brauzer tasodifiy rang tanlaydi",
+         "body dagi rang meros bo‘lib o‘tadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "p { color: red !important } va <p style=\"color: blue\"> bir vaqtda berildi. Matn rangi qanday?",
+       "qadamlar": [
+        "!important oddiy inline uslubdan ham ustun.",
+        "Demak rang — red, qizil."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "qizil",
+         "ko‘k",
+         "qora",
+         "binafsha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -2071,6 +2306,21 @@
        "answer": {
         "value": "48"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "html shrifti 10px. .karta { font-size: 2rem } ichidagi p { font-size: 1.5em }. p shrifti necha piksel?",
+       "qadamlar": [
+        ".karta: 2 · 10 = 20px.",
+        "p: 1,5 · 20 = 30px."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "30"
+       }
       }
      ]
     }
@@ -2464,6 +2714,37 @@
        "answer": {
         "value": "30"
        }
+      },
+      {
+       "difficulty": "medium",
+       "text": "padding: 5px 10px 15px 20px yozuvida chap tomondagi ichki masofa necha piksel?",
+       "qadamlar": [
+        "Tartib: yuqori, o‘ng, past, chap (soat mili bo‘yicha).",
+        "To‘rtinchi qiymat — chap: 20px."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "20"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "box-sizing: content-box. width: 200px, padding: 10px, border: 5px. Element ekranda jami necha piksel enni egallaydi (margin yo‘q)?",
+       "qadamlar": [
+        "Chap va o‘ng padding: 10 + 10 = 20.",
+        "Chap va o‘ng chegara: 5 + 5 = 10.",
+        "200 + 20 + 10 = 230."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "230"
+       }
       }
      ]
     }
@@ -2761,6 +3042,28 @@
         "fixed — oynaga, absolute — ota-elementga, relative — o‘ziga nisbatan.",
         "display: none — joy ham egallamaydi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sahifa aylantirilsa ham menyu ekran tepasida qimirlamay turishi kerak. Qaysi qiymat mos?",
+       "qadamlar": [
+        "fixed elementni brauzer oynasiga nisbatan joylashtiradi.",
+        "Aylantirishda joyi o‘zgarmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "position: relative",
+         "position: fixed",
+         "position: static",
+         "position: absolute"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -2861,6 +3164,50 @@
         "Blok elementlar butun kenglikni egallaydi.",
         "span va a — qatoriy (inline)."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "display: none berilgan element sahifada qanday bo‘ladi?",
+       "qadamlar": [
+        "none — element umuman joylashtirilmaydi.",
+        "Joyi saqlanib yashirinishi — visibility: hidden."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ko‘rinmaydi, lekin joyi bo‘sh turadi",
+         "yarim shaffof ko‘rinadi",
+         "ko‘rinmaydi va joy egallamaydi",
+         "faqat matni yashirinadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "<span> ga width: 100px ta’sir qilishi, lekin u matn qatorida qolishi uchun display qiymati qanday bo‘lsin?",
+       "qadamlar": [
+        "inline-block qatorda turadi va o‘lcham qabul qiladi.",
+        "block yangi qatorga tushib ketadi, inline da width ishlamaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "inline-block",
+         "inline",
+         "block",
+         "none"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -3246,6 +3593,28 @@
         "Nisbiy birliklar ekran yoki shriftga moslashadi.",
         "px va pt — mutlaq birliklar."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "@media (max-width: 600px) { .menu { display: none } } qoidasi qachon ishlaydi?",
+       "qadamlar": [
+        "max-width: 600px — ko‘pi bilan 600 piksel.",
+        "Telefon ekranida menyu yashirinadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "oyna eni 600px dan katta bo‘lganda",
+         "oyna eni 600px va undan kichik bo‘lganda",
+         "faqat chop etishda",
+         "oyna balandligi 600px bo‘lganda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }

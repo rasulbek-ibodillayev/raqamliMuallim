@@ -60,48 +60,52 @@
     </div>
   </section>
 
-  {# ---------- Keyingi qadam (services/plan.next_step) ---------- #}
-  <section class="card" aria-labelledby="next-title">
-    <div class="card-pad stack">
+  {# ---------- Bugungi yo'l (22.12): chapda navbatdagi qadam (services/plan.next_step) va mavzu darslari, o'ngda bugungi ishlar —
+     bekatlar ko'rinishida (today_items), bajarilganlari boshida ---------- #}
+  {% set steps = nx.topic.lessons if nx.topic else [] %}
+  <section class="card route {{ 'is-alert' if nx.alert }} {{ 'is-single' if not today }}" aria-labelledby="next-title">
+    <div class="route-next">
       <div class="row between wrap">
-        <span class="eyebrow {{ 't-red' if nx.alert }}">{{ nx.label }}</span>
-        <span class="small muted row row-sm">{{ icon("clock", "ico-sm") }}≈ {{ nx.min }} {{ _("daqiqa") }}</span>
+        <span class="route-eyebrow">{% if nx.lesson %}{{ _("Navbatdagi dars") }}{% elif nx.alert %}{{ _("Muhim qadam") }}{% else %}{{ _("Keyingi qadam") }}{% endif %}</span>
+        <span class="route-time num">{{ icon("clock", "ico-sm") }}≈ {{ (nx.lesson.min if nx.lesson and nx.lesson.min else nx.min) }} {{ _("daqiqa") }}</span>
       </div>
-      <div class="stack stack-sm">
-        <h2 id="next-title" class="text-h2l">{{ nx.title }}</h2>
-        {% if nx.sub %}<p class="muted small">{{ nx.sub }}</p>{% endif %}
+      <div>
+        <h2 id="next-title" class="route-title">{{ nx.lesson.name if nx.lesson else nx.title }}</h2>
+        {% if nx.lesson or nx.sub %}<p class="route-sub">{{ nx.title if nx.lesson else nx.sub }}</p>{% endif %}
       </div>
-      {% if nx.pct %}{{ progress(nx.pct) }}{% endif %}
-      <div class="next-ai row items-start">
-        <span class="ai-mark">{{ icon("sparkle") }}</span>
-        <p class="small grow">{{ nx.text }}</p>
+      {% if steps %}
+      <div class="route-steps" role="img" aria-label="{{ _('Mavzu darslari') }}: {{ nx.topic.passed }} / {{ steps|length }}">
+        {% for x in steps %}<span class="{{ 'is-done' if x.ok else ('is-now' if nx.lesson and x.id == nx.lesson.id) }}" title="{{ x.name }}">{% if x.ok %}{{ icon("check", "ico-sm") }}{% else %}{{ loop.index }}{% endif %}</span>{% endfor %}
+        <span class="is-flag {{ 'is-now' if not nx.lesson }}" title="{{ _('Mavzu testi') }}">{{ icon("flag", "ico-sm") }}</span>
       </div>
-      <a class="btn btn-primary btn-lg btn-block" href="{{ nx.url }}">{{ nx.label }}{{ icon("arrow-right") }}</a>
+      {% elif nx.pct %}<div class="route-bar"><span style="--v: {{ nx.pct }}%"></span></div>{% endif %}
+      <p class="route-text">{{ nx.text }}</p>
+      <a class="btn route-go" href="{{ nx.url }}">{{ nx.label }}{{ icon("arrow-right") }}</a>
     </div>
-  </section>
 
-  {# ---------- Bugungi reja ---------- #}
-  {% if today %}
-  {% set total = today | sum(attribute="min") %}
-  {% set done_min = today | selectattr("done") | sum(attribute="min") %}
-  <section class="card" aria-labelledby="today-title">
-    <div class="card-head">
-      <div><h2 id="today-title" class="text-h3">{{ _("Bugun ·") }} {{ total }} {{ _("daqiqa") }}</h2>{% if today_sub %}<div class="xs muted">{{ _("«%(t)s» mavzusi bo‘yicha reja", t=today_sub) }}</div>{% endif %}</div>
-      <span class="small muted num nowrap">{{ done_min }} / {{ total }} {{ _("daq") }}</span>
+    {% if today %}
+    {% set total = today | sum(attribute="min") %}
+    {% set done_min = today | selectattr("done") | sum(attribute="min") %}
+    {% set left = today | rejectattr("done") | list %}
+    <div class="route-day" aria-labelledby="today-title">
+      <div class="row between">
+        <div><h2 id="today-title" class="text-h3">{{ _("Bugun ·") }} {{ total }} {{ _("daqiqa") }}</h2>{% if today_sub %}<div class="xs muted">{{ _("«%(t)s» mavzusi bo‘yicha reja", t=today_sub) }}</div>{% endif %}</div>
+        <span class="route-ring num" style="--v: {{ (done_min / total * 100)|round if total else 0 }}%" title="{{ done_min }} / {{ total }} {{ _('daq') }}"><b>{{ (done_min / total * 100)|round|int if total else 0 }}%</b></span>
+      </div>
+      <ol class="list-reset route-stops">
+        {% for t in today|sort(attribute="done", reverse=true) %}
+        <li class="{{ 'is-done' if t.done else ('is-now' if t is sameas left[0]) }}">
+          <a href="{{ t.url }}">
+            <span class="route-dot">{{ icon("check" if t.done else t.icon, "ico-sm") }}</span>
+            <span class="grow"><span class="route-name">{{ t.title }}</span><span class="d-block xs muted">{{ t.sub }}</span></span>
+            <span class="route-min num">{{ t.min }} <small>{{ _("daq") }}</small></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
     </div>
-    <div class="today-progress">{{ progress((done_min / total * 100)|round, "green", "thin") }}</div>
-    <div class="list">
-      {% for t in today %}
-      <a class="list-item today-item {{ 'is-done' if t.done }}" href="{{ t.url }}">
-        <span class="list-ico">{% if t.done %}{{ icon("check", "ico-sm") }}{% else %}{{ icon(t.icon, "ico-sm") }}{% endif %}</span>
-        <div class="grow"><div class="today-title">{{ t.title }}</div><div class="sub">{{ t.sub }}</div></div>
-        <span class="time-chip num">{{ t.min }} {{ _("daq") }}</span>
-      </a>
-      {% endfor %}
-    </div>
+    {% endif %}
   </section>
-
-  {% endif %}
 
   {# ---------- Qayta o'zlashtirish tavsiya etilgan darslar (dars testi yoki bosqichli testda 70–89%): «Xatolar analitikasi» bilan bir xil ro'yxat ---------- #}
   {% if recommended %}

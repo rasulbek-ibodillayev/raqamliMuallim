@@ -1,7 +1,7 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Xatolar analitikasi") }}{% endblock %}
 {% block content %}
-{% call page_head(_("Xatolar analitikasi")) %}{% endcall %}
+{{ ai_head(_("Xatolar analitikasi"), _("Qaysi mavzularda ko‘p adashayotganingiz va ularni qanday tuzatish."), "target", [_("Xatolarimni tushuntir")]) }}
 <div class="stack stack-xl">
   {# «Testga o'tish» — avval nechta savol ishlashni so'raydi. Natija «Natijalarim»ga qo'shiladi va shu sahifadagi
      xatolik foizlariga ta'sir qiladi #}

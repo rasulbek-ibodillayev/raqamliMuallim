@@ -375,6 +375,35 @@
        "answer": {
         "value": "0001"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "A ∨ B ifodasining rostlik jadvali ustunini yozing (AB = 00, 01, 10, 11 tartibida, 0 va 1 lar ketma-ket).",
+       "qadamlar": [
+        "Diz’yunksiya faqat A = 0, B = 0 da 0."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0111"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "(A ∧ B) ∨ ¬C ifodasining rostlik jadvali ustunini yozing (ABC = 000, 001, 010, 011, 100, 101, 110, 111 tartibida, 0 va 1 lar ketma-ket).",
+       "qadamlar": [
+        "¬C ustuni: 10101010.",
+        "A ∧ B faqat 110 va 111 da 1, demak oxirgi o‘rin ham 1 bo‘ladi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10101011"
+       }
       }
      ]
     }
@@ -545,6 +574,22 @@
         "B ∧ E = 0, ¬(A ∨ D) = 0, C ∧ F = 1.",
         "Natija 1."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "A=0, B=1, C=1. (A ∨ B) ∧ ¬C ∨ (C → A) qiymatini yozing (0 yoki 1).",
+       "qadamlar": [
+        "(0 ∨ 1) ∧ 0 = 0.",
+        "C → A = 1 → 0 = 0.",
+        "0 ∨ 0 = 0."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0"
+       }
       }
      ]
     },
@@ -713,6 +758,28 @@
          "A ∧ B",
          "A → B",
          "A ⊕ B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "X uchun jadval bo‘lagi: A=0 B=0 → X=0; A=0 B=1 → X=1; A=1 B=1 → X=1. Qaysi ifoda mos?",
+       "qadamlar": [
+        "1-qatorda 0, qolganlarida 1 — diz’yunksiya.",
+        "A ⊕ B 1, 1 da 0, ¬A ∧ B ham 0 bo‘lardi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "A ∧ B",
+         "A ∨ B",
+         "A ⊕ B",
+         "¬A ∧ B"
         ]
        },
        "answer": {
@@ -1114,6 +1181,36 @@
        "answer": {
         "value": "2"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "A ∧ B va A ∨ B ifodalari rostlik jadvalining nechta qatorida farq qiladi?",
+       "qadamlar": [
+        "01 va 10 qatorlarda A ∧ B = 0, A ∨ B = 1.",
+        "00 va 11 da qiymatlar teng."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A ∧ (B ∨ C) va (A ∧ B) ∨ C ifodalari rostlik jadvalining nechta qatorida farq qiladi?",
+       "qadamlar": [
+        "Farq faqat A = 0, C = 1 da: birinchisi 0, ikkinchisi 1.",
+        "B istalgan — 2 ta qator."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     }
@@ -1476,6 +1573,27 @@
         "Har ifodani ikkala qatorda hisoblang.",
         "Ikkala qatorda ham X bilan mos kelishi kerak."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "F uchun rostlik jadvali bo‘lagi: A=0 B=0 → F=1; A=0 B=1 → F=1; A=1 B=0 → F=0; A=1 B=1 → F=1. Qaysi ifoda mos?",
+       "qadamlar": [
+        "Faqat A = 1, B = 0 da 0 bo‘ladi — bu implikatsiya A → B."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "A ∧ B",
+         "A → B",
+         "A ⊕ B",
+         "B → A"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -2095,6 +2213,21 @@
         "Ifoda x ⊕ y ga teng: x va y har xil bo‘lganda rost.",
         "x = 0, y = 1 va x = 1, y = 0."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "2 ta o‘zgaruvchi (x va y) ustunlarini jadvalning ikkita ustuniga nechta usulda moslash mumkin?",
+       "qadamlar": [
+        "Birinchi ustun x yoki y bo‘lishi mumkin, ikkinchisi — qolgani.",
+        "2! = 2."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     }

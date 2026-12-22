@@ -76,5 +76,12 @@ def percent(scores: list[int]) -> int:
     return _half_up(sum(scores) / len(scores)) if scores else 0
 
 
-def decision(pct: int) -> str:
+def pass_min(kind: str | None = None) -> int:
+    """O'tish chegarasi, %: mavzu testida 90 (22.12), boshqalarida 70."""
+    return SOLID_MIN if kind == "topic" else PASS_MIN
+
+
+def decision(pct: int, kind: str | None = None) -> str:
+    if kind == "topic":
+        return "pass" if pct >= SOLID_MIN else "fail"
     return "fail" if pct < PASS_MIN else ("warn" if pct < SOLID_MIN else "pass")

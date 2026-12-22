@@ -2,9 +2,10 @@
 {% block title %}{{ _("Yordam") }}{% endblock %}
 {# 21.12: ichki sahifa — yuqori panelda orqaga qaytish #}
 {% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('user.profile') }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("Profil") }}</span>{% endblock %}
+{% block page_class %}page-read{% endblock %}
 {% block content %}
 <div class="pt-16 stack stack-xl">
-  {{ page_head(_("Yordam"), _("Ko‘p beriladigan savollar va qo‘llab-quvvatlash xizmati")) }}
+  {{ ai_head(_("Yordam"), _("Ko‘p beriladigan savollar va qo‘llab-quvvatlash xizmati"), "info") }}
 
   <section class="stack stack-sm" aria-labelledby="faq-t">
     <h2 class="eyebrow" id="faq-t">{{ _("Ko‘p beriladigan savollar") }}</h2>

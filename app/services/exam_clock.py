@@ -127,7 +127,7 @@ def add_late(a: TestAttempt, answers: list[dict]) -> None:
     scores = [i.score or 0 for i in a.items if i.position not in gone]
     a.score_pct = max(a.score_pct or 0, float(scoring.percent(scores)))
     a.correct = max(a.correct or 0, sum(scores) / 100)
-    a.decision = scoring.decision(int(a.score_pct))
+    a.decision = scoring.decision(int(a.score_pct), a.kind)
     db.session.commit()
 
 

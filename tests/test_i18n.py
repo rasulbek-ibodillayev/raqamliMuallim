@@ -44,4 +44,4 @@ def test_form_errors_translated(client):
 def test_percent_signs_render(client):
     # Jinja newstyle gettext: "%%" → "%" bo'lishi kerak
     html = client.get("/test/natija?holat=qaytarildi").get_data(as_text=True)
-    assert "70%" in html and "70%%" not in html
+    assert "90%" in html and "90%%" not in html   # mavzu testi: o'tish 90% (22.12)

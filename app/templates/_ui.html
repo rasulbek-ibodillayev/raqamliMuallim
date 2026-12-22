@@ -64,6 +64,20 @@
 </div>
 {%- endmacro %}
 
+{# O'qituvchi bo'limlari sarlavhasi (22.12): AI muhiti — bo'lim belgisi aylanuvchi AI halqasida, fonda nuqtalar to'ri.
+   asks — AI tutorga tayyor savollar (bosilsa tutor ochilib, javob boshlanadi); flat — panelsiz ixcham ko'rinish #}
+{% macro ai_head(title, lead=None, ico="sparkle", asks=[], flat=False) -%}
+<header class="ai-head {{ 'is-flat' if flat }}">
+  {% if not flat %}<svg class="ai-net no-print" viewBox="0 0 320 140" aria-hidden="true"><path d="M20 96 78 40 140 82 196 26 252 74 304 34M78 40 196 26M140 82 252 74 220 124 140 82M20 96 140 82"/>
+    {% for x, y, r in [(20, 96, 3), (78, 40, 4), (140, 82, 5), (196, 26, 3.5), (252, 74, 5), (304, 34, 3), (220, 124, 3)] %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}"/>{% endfor %}</svg>{% endif %}
+  <span class="ai-orb" aria-hidden="true">{{ icon(ico) }}</span>
+  <div class="ai-head-text"><h1>{{ title }}</h1>{% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+    {% if asks %}<div class="ai-asks no-print">{% for q in asks %}<a href="{{ url_for('user.tutor', q=q) }}">{{ icon("sparkle", "ico-sm") }}<span>{{ q }}</span></a>{% endfor %}</div>{% endif %}
+  </div>
+  {% if caller %}<div class="row wrap ai-head-act">{{ caller() }}</div>{% endif %}
+</header>
+{%- endmacro %}
+
 {% macro back(href, label="Orqaga") -%}
 <a class="icon-btn" href="{{ href }}" aria-label="{{ label }}">{{ icon("arrow-left") }}</a>
 {%- endmacro %}

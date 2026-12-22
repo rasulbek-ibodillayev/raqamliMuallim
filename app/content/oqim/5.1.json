@@ -238,6 +238,27 @@
          3
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Moslang: 1) N. Virt 2) B. Straustrup 3) J. Gosling; a) C++ b) Java c) Pascal.",
+       "qadamlar": [
+        "Pascal — Niklaus Virt, C++ — Byorn Straustrup, Java — Jeyms Gosling."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "1-a, 2-c, 3-b",
+         "1-b, 2-a, 3-c",
+         "1-c, 2-a, 3-b",
+         "1-c, 2-b, 3-a"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     },
@@ -402,6 +423,28 @@
        "answer": {
         "keys": [
          1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bitta dastur o‘zgartirilmasdan ham Windows, ham Linux kompyuterida interpretator yordamida ishladi. Bu qaysi darajadagi til va nega?",
+       "qadamlar": [
+        "Yuqori darajali til kodi protsessorga bog‘liq emas, uni tarjimon moslashtiradi.",
+        "Mashina kodi va assembler aniq protsessorga bog‘liq."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "past darajali — registrlar bilan ishlaydi",
+         "mashina kodi — 0 va 1 lardan iborat",
+         "assembler — har protsessorda bir xil",
+         "yuqori darajali — protsessor buyruqlariga bog‘liq emas"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -697,6 +740,28 @@
         "Interpretator kodni o‘qish bilan birga bajaradi.",
         ".exe yaratish — kompilyatorning ishi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Kompilyatsiya qilingan dastur manba kodisiz boshqa kompyuterga ko‘chirildi (operatsion tizimi bir xil). Nima bo‘ladi?",
+       "qadamlar": [
+        "Kompilyator kodni bir marta mashina kodiga o‘giradi.",
+        "Keyin na manba kodi, na kompilyator kerak bo‘ladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ishlamaydi — kompilyator har safar kerak",
+         "ishlamaydi — manba kodi bo‘lishi shart",
+         "ishlaydi — tayyor bajariluvchi fayl kompilyatorsiz ham ishga tushadi",
+         "faqat birinchi qatori ishlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     },
@@ -798,6 +863,50 @@
        "answer": {
         "keys": [
          2
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Dastur matnini oldindan to‘liq mashina kodiga o‘girib, bajariluvchi fayl yaratadigan translyator qaysi?",
+       "qadamlar": [
+        "Kompilyator butun dasturni bir yo‘la tarjima qiladi.",
+        "Interpretator esa bajarish paytida ketma-ket o‘giradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "interpretator",
+         "kompilyator",
+         "otladchik (debugger)",
+         "matn muharriri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Python avval dasturni bayt-kodga o‘giradi, keyin uni virtual mashina bajaradi. .pyc fayllarda nima saqlanadi?",
+       "qadamlar": [
+        ".pyc — kompilyatsiya qilingan bayt-kod, u keyingi ishga tushirishni tezlashtiradi.",
+        "U protsessor uchun emas, virtual mashina uchun."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "protsessorning mashina kodi",
+         "dasturning manba matni",
+         "dastur natijalari",
+         "bayt-kod"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -1056,6 +1165,24 @@
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: 6."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "a, b = b, a + b — o‘ng tomon eski qiymatlar bilan hisoblanadi.",
+        "(3, 5) → (5, 8) → (8, 13).",
+        "13 − 8 = 5."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "a, b = 3, 5\na, b = b, a + b\na, b = b, a + b\nprint(b - a)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "5"
+       }
       }
      ]
     },
@@ -1186,6 +1313,50 @@
          "float (haqiqiy son)",
          "int (butun son)",
          "str (satr)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Python da qaysi nom o‘zgaruvchi nomi bo‘la oladi?",
+       "qadamlar": [
+        "Nom harf yoki _ bilan boshlanadi, ichida raqam bo‘lishi mumkin.",
+        "Raqamdan boshlanmaydi, «-» ishlatilmaydi, class — xizmatchi so‘z."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "2baho",
+         "_baho2",
+         "baho-2",
+         "class"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "print(type(10 / 5)) qaysi turni chiqaradi?",
+       "qadamlar": [
+        "/ amali doim haqiqiy son beradi: 10 / 5 = 2.0.",
+        "Butun natija uchun // kerak."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "float (haqiqiy)",
+         "int (butun)",
+         "str (satr)",
+         "bool (mantiqiy)"
         ]
        },
        "answer": {
@@ -1610,6 +1781,50 @@
         "Avval taqqoslashlar, keyin not, and, or.",
         "5 > 3 and 2 > 4 → False; 5 > 3 or 2 > 4 → True; not 5 > 3 → False; 5 > 3 and not 2 > 4 → True; 3 == 3.0 → True; 'a' < 'b' < 'c' → True."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "print(not (4 > 2) or 7 % 2 == 1) natijasi?",
+       "qadamlar": [
+        "4 > 2 — True, not True = False.",
+        "7 % 2 == 1 — True. False or True = True."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "True",
+         "False",
+         "1",
+         "xato chiqadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qaysi kod False chiqaradi?",
+       "qadamlar": [
+        "3 < 5 < 4 — bu (3 < 5) and (5 < 4), ya’ni False.",
+        "Qolganlari True."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "print(1 < 3 <= 3)",
+         "print(3 < 5 < 4)",
+         "print(not 0)",
+         "print('a' < 'b')"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -1913,6 +2128,28 @@
          3
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "O‘qituvchi o‘quvchilarga hech narsa o‘rnatmasdan, brauzerda Python kodi va izohli matnni bitta hujjatda bermoqchi. Qaysi muhit mos?",
+       "qadamlar": [
+        "Colab — brauzerda ishlaydigan, kod va matn kataklari bor daftar.",
+        "Qolganlari kompyuterga o‘rnatiladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "PyCharm",
+         "Google Colab",
+         "IDLE",
+         "Notepad++"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -2026,6 +2263,46 @@
        },
        "answer": {
         "value": "10"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Otladchikda «Step Over» (qadamlab o‘tish) buyrug‘i nima qiladi?",
+       "qadamlar": [
+        "Step Over funksiya ichiga kirmasdan bitta qatorni bajaradi.",
+        "Funksiya ichiga kirish — Step Into."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "dasturni boshidan ishga tushiradi",
+         "barcha to‘xtash nuqtalarini o‘chiradi",
+         "joriy qatorni bajarib, keyingi qatorda to‘xtaydi",
+         "xatoni avtomatik tuzatadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "To‘xtash nuqtasi 4-qatorga qo‘yilgan. Dastur u yerda ikkinchi marta to‘xtaganda s nechaga teng?",
+       "qadamlar": [
+        "4-qator hali bajarilmagan.",
+        "i = 1 da s = 0 (1-to‘xtash), keyin s = 1.",
+        "i = 2 da 2-to‘xtash: s = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "s = 0\nfor i in range(1, 4):\n    pass\n    s += i\nprint(s)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "1"
        }
       }
      ]
@@ -2324,6 +2601,28 @@
         "Sintaktik xato — kod yozilish qoidasining buzilishi (ishga tushmasdan aniqlanadi).",
         "1 / 0 va noma’lum y — bajarilish paytidagi xatolar."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qaysi kod bajarish paytidagi (runtime) xatoni beradi?",
+       "qadamlar": [
+        "Yozilishi to‘g‘ri, lekin bajarilganda nolga bo‘linadi — ZeroDivisionError.",
+        "Qolganlari sintaktik xato: qavs, = o‘rniga ==, ikki nuqta."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "print('salom'",
+         "if x = 5: print(x)",
+         "for i in range(3) print(i)",
+         "print(10 / (5 - 5))"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     },
@@ -2441,6 +2740,23 @@
        },
        "answer": {
         "value": "3"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur 1 dan 5 gacha sonlar yig‘indisini (15) topishi kerak edi, lekin mantiqiy xato bor. U nima chiqaradi?",
+       "qadamlar": [
+        "range(1, 5) — 1, 2, 3, 4; 5 kirmaydi.",
+        "Yig‘indi 10. To‘g‘risi: range(1, 6)."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "10"
        }
       }
      ]

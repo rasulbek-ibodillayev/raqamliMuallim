@@ -219,8 +219,8 @@ def _to_form(kind: str, d: dict) -> dict:
     if kind == "quiz":
         return _quiz_form(d)
     if kind in EDITABLE:
-        keys = {"text": ("title", "body"), "code": ("title", "code", "lang"), "image": ("src", "alt", "caption"),
-                "mermaid": ("title", "code", "alt"), "formula": ("title", "tex"), "video": ("title", "url"),
+        keys = {"text": ("title", "body"), "code": ("title", "code", "lang"), "image": ("title", "src", "alt", "caption"),
+                "mermaid": ("title", "code", "alt", "fig"), "formula": ("title", "tex"), "video": ("title", "url"),
                 "callout": ("title", "body"), "sandbox": ("title", "lang", "code", "izoh")}[kind]
         out = {k: d.get(k) or "" for k in keys}
         if kind == "callout" and not out["body"]:
@@ -296,7 +296,14 @@ def _clean_fields(kind: str, d: dict, old: dict) -> dict:
             raise EditError(_("Rasm tavsifini yozing (ko‘zi ojizlar uchun)"))
     out = {k: v for k, v in out.items() if v}
     keep = {k: v for k, v in old.items() if k not in _to_form(kind, {}) and k not in ("text", "say")}
-    if kind == "mermaid" and old.get("code") != out.get("code"):
+    if kind == "mermaid" and out.get("fig"):             # sodda matnli chizma (media.DRAWINGS) — server o'zi chizadi
+        from . import media
+        try:
+            media.drawing_data(out["fig"], out["code"])
+        except ValueError as e:
+            raise EditError(_("Chizma: %(e)s", e=str(e))) from None
+        keep.pop("svg", None)
+    elif kind == "mermaid" and (old.get("code") != out.get("code") or old.get("fig")):
         keep.pop("svg", None)                           # eski chizma yangi sxemaga mos emas
         # Saytda sxema faqat tayyor SVG bilan chizma bo'ladi: AI qoralamasidagi SVG (matni o'sha bo'lsa) yoki qayta chizish
         from . import ai_drafts
@@ -548,7 +555,7 @@ def save_block(subtopic_id: int, kind: str, fields: dict, actor_id: int, block_i
         raise EditError(_("Blok turi noto‘g‘ri"))
     old = (b.data or {}) if b is not None else {}
     data = _clean_fields(kind, fields, old)
-    data.update({k: old[k] for k in ("tur", "manba", "part") if k in old})   # kelib chiqish belgilari (types_to_blocks, lesson_text)
+    data.update({k: old[k] for k in ("tur", "manba", "part", "tips") if k in old})   # kelib chiqish belgilari (types_to_blocks, lesson_text)
     if b is not None and old.get("say"):                     # eski ssenariy (o'qituvchi rejimi) endi kerak emas
         data.pop("say", None)
     if b is None:
@@ -577,6 +584,15 @@ def materials(subtopic_id: int) -> list[dict]:
     return parts_of(lesson_blocks(subtopic_id), with_hidden=True)
 
 
+def materials_view(subtopic_id: int, types: list) -> list[dict]:
+    """materials + har materialning tiplari ("tips", "tips_set" — ekspert belgilagan) va bankdan tuzilgan javoblari ("qa")."""
+    from . import lesson_tips
+    parts = lesson_tips.attach(materials(subtopic_id), types)
+    for p in parts:
+        p["tips_set"] = any((b["data"].get("tips") or []) for b in p["blocks"])
+    return parts
+
+
 def _groups(subtopic_id: int) -> list[list[ContentBlock]]:
     return [[db.session.get(ContentBlock, x["id"]) for x in p["blocks"]] for p in materials(subtopic_id)]
 
@@ -603,14 +619,20 @@ def _group_of(groups: list[list[ContentBlock]], block_id: int) -> int | None:
     return next((i for i, g in enumerate(groups) if any(b.id == block_id for b in g)), None)
 
 
-def add_material(subtopic_id: int, fields: dict, actor_id: int) -> ContentBlock:
-    """Yangi material (oxiriga): sarlavha va matn shart; jadval, rasm, kod keyin shu materialga qo'shiladi."""
-    if not _s(fields, "title", 200):
+def add_material(subtopic_id: int, fields: dict, actor_id: int, kind: str = "text") -> ContentBlock:
+    """Yangi material (oxiriga): sarlavha va tanlangan usul — matn, rasm, chizma, jadval, formula, kod, kod muhiti yoki eslatma.
+    Matndan boshqasida tushuntirish (fields.intro) ixtiyoriy — berilsa, avval shu matn turadi. Birinchi blokni qaytaradi."""
+    title = _s(fields, "title", 200)
+    if not title:
         raise EditError(_("Material sarlavhasini kiriting"))
     groups = _groups(subtopic_id)
-    b = save_block(subtopic_id, "text", fields, actor_id)
-    _store(subtopic_id, groups + [[b]])
-    return b
+    new = []
+    if kind != "text" and _s(fields, "intro"):
+        new.append(save_block(subtopic_id, "text", {"title": title, "body": fields["intro"]}, actor_id))
+        fields = {**fields, "title": ""}
+    new.append(save_block(subtopic_id, kind, fields, actor_id))
+    _store(subtopic_id, groups + [new])
+    return new[0]
 
 
 def add_to_material(subtopic_id: int, material_id: int, kind: str, fields: dict, actor_id: int) -> ContentBlock:
@@ -633,6 +655,28 @@ def move_material(block_id: int, step: int) -> None:
     if j is not None and 0 <= j < len(groups):
         groups[i], groups[j] = groups[j], groups[i]
         _store(b.subtopic_id, groups)
+
+
+def set_tips(block_id: int, tip_ids: list[int], actor_id: int) -> None:
+    """Material qaysi tiplarga tegishli (22.12): dars testida shu tipdan yiqilgan o'quvchiga shu material ko'rsatiladi.
+    Bo'sh ro'yxat — avtomatik aniqlanadi (lesson_tips.link)."""
+    from ..models import ProblemType
+    b = db.session.get(ContentBlock, block_id)
+    groups = _groups(b.subtopic_id) if b is not None else []
+    i = _group_of(groups, block_id)
+    if i is None:
+        return
+    own = set(db.session.scalars(select(ProblemType.id).where(ProblemType.subtopic_id == b.subtopic_id)))
+    tips = sorted(set(tip_ids) & own)
+    _store(b.subtopic_id, groups)                         # chegaralar aniq bo'lsin — belgi boshqa materialga o'tib ketmasin
+    head = next((x for x in groups[i] if (x.data or {}).get("part")), groups[i][0])
+    for x in groups[i]:
+        data = {k: v for k, v in (x.data or {}).items() if k != "tips"}
+        if x is head and tips:
+            data["tips"] = tips
+        if data != x.data:
+            x.data = data
+    _audit(actor_id, "tips", "content_blocks", head.id, {"tips": tips})
 
 
 def delete_material(block_id: int, actor_id: int) -> None:

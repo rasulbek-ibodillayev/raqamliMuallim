@@ -20,7 +20,7 @@ ROLES = ("user", "expert", "admin")
 REQUIRED = {"user": "user", "test": "user", "api": "user", "expert": "expert", "admin": "admin"}
 HOME = {"user": "user.home", "expert": "expert.questions", "admin": "admin.stats"}
 # Diagnostika yakunlanmaguncha ochiq: bosh sahifa (taklif), profil (chiqish, akkauntni o'chirish), diagnostika testi
-START_OPEN = {"user.home", "user.diagnostic", "user.diagnostic_result", "user.start", "user.offline", "user.profile",
+START_OPEN = {"user.home", "user.diagnostic", "user.diagnostic_result", "user.start", "user.profile",
               "user.notifications_seen", "test.attempt", "test.attempt_stage", "test.attempt_result",
               "api.save_answers", "api.finish", "api.token"}
 

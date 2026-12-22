@@ -46,7 +46,7 @@ SCREENS = [
         ("user.home", "Bosh sahifa — ilovani o‘rnatish (iPhone)", {"pwa": "ios"}),
         ("user.diagnostic", "Diagnostika taklifi", {}),
         ("user.diagnostic_result", "Diagnostika natijasi", {}),
-        ("user.offline", "Oflayn holat", {}),
+        ("meta.offline", "Internet yo‘q sahifasi", {}),
     ]),
     ("O‘quv reja", [
         ("user.plan", "O‘quv reja (bazadan)", {}),
@@ -146,8 +146,7 @@ def service_worker():
 
 @bp.get("/oflayn")
 def offline():
-    """Internet yo'q paytda Service Worker ko'rsatadigan sahifa. Ommaviy va shaxsiy ma'lumotsiz: kirmasdan ham keshlanadi,
-    yuklab olingan darslar ro'yxatini brauzer o'zi chizadi (static/js/offline.js)."""
+    """Internet yo'q paytda Service Worker ko'rsatadigan sahifa. Ommaviy va shaxsiy ma'lumotsiz: kirmasdan ham keshlanadi."""
     return render_template("meta/offline.html")
 
 

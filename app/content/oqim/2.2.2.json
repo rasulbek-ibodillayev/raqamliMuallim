@@ -229,6 +229,21 @@
         "Windows fayl nomida \\ / : * ? \" < > | belgilari ishlatilmaydi.",
         "«?» va «:» bor nomlar — noto‘g‘ri."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "dars:1.txt, dars 1.txt, dars?.doc va dars_1.v2.docx nomlaridan nechtasi Windows da mumkin?",
+       "qadamlar": [
+        "«:» va «?» taqiqlangan belgilar.",
+        "Bo‘sh joy, pastki chiziq va bir necha nuqta mumkin: 2 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     },
@@ -370,6 +385,28 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "«hisobot.2026.xlsx» faylining kengaytmasi qaysi va nima uchun?",
+       "qadamlar": [
+        "Nomda bir necha nuqta bo‘lishi mumkin.",
+        "Kengaytma — oxirgi nuqtadan keyingi qism."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         ".2026, chunki u birinchi nuqtadan keyin turadi",
+         ".2026.xlsx, chunki nuqta ikkita",
+         ".xlsx, chunki kengaytma oxirgi nuqtadan keyin turadi",
+         "kengaytmasi yo‘q, chunki nom xato"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
         ]
        }
       }
@@ -584,6 +621,28 @@
         "Video kengaytmalarini eslang.",
         ".wav — audio, .gif — rasm (animatsiya)."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qaysi qatordagi kengaytmalarning hammasi arxiv fayllariga tegishli?",
+       "qadamlar": [
+        ".zip, .rar, .7z — arxivlar.",
+        ".exe — dastur, .txt — matn, .bmp — rasm."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         ".zip, .exe, .rar",
+         ".zip, .rar, .7z",
+         ".rar, .txt, .7z",
+         ".iso, .bmp, .zip"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -801,6 +860,28 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "setup.exe, notiq.mp3, jadval.xlsx, rasm.png. Fayllarni «dastur, tovush, elektron jadval, rasm» tartibida moslang.",
+       "qadamlar": [
+        ".exe — dastur, .mp3 — tovush.",
+        ".xlsx — Excel jadvali, .png — rasm."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "jadval.xlsx, notiq.mp3, setup.exe, rasm.png",
+         "setup.exe, notiq.mp3, jadval.xlsx, rasm.png",
+         "setup.exe, rasm.png, jadval.xlsx, notiq.mp3",
+         "rasm.png, notiq.mp3, jadval.xlsx, setup.exe"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
         ]
        }
       }
@@ -1218,6 +1299,37 @@
        "answer": {
         "value": "39"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Faylning to‘liq nomi D:\\Kurs\\2026\\Bahor\\test.docx. Fayl diskning bosh katalogidan necha papka ichkarida turibdi?",
+       "qadamlar": [
+        "Papkalar: Kurs, 2026, Bahor.",
+        "3 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Diskning ildizida 2 ta papka, har birida 4 tadan papka, ularning har birida 5 tadan fayl bor. Papkalar va fayllar jami nechta?",
+       "qadamlar": [
+        "Papkalar: 2 + 2 · 4 = 10.",
+        "Fayllar: 8 · 5 = 40.",
+        "Jami 50."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "50"
+       }
       }
      ]
     }
@@ -1611,6 +1723,28 @@
         "Ko‘chirishda faqat fayl turgan joy o‘zgaradi, nomi saqlanadi.",
         "Papka nomi o‘zgarsa — yo‘lning shu qismi o‘zgaradi; papka ko‘chsa — u ichidagi fayl ham birga ko‘chadi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "D:\\Ish\\reja.docx fayli D:\\Arxiv papkasiga ko‘chirildi (kesib qo‘yildi) va «reja_eski.docx» deb nomlandi. Uning yangi to‘liq nomi qaysi?",
+       "qadamlar": [
+        "Papka o‘zgardi: D:\\Arxiv.",
+        "Nomi ham o‘zgardi: reja_eski.docx."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "D:\\Ish\\reja_eski.docx",
+         "D:\\Arxiv\\Ish\\reja_eski.docx",
+         "D:\\Arxiv\\reja.docx",
+         "D:\\Arxiv\\reja_eski.docx"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -2011,6 +2145,49 @@
         "Mos keladiganlar: aab.c, bar.zip.",
         "Javob: 2."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Papkada fayllar: rasm.png, rasm.jpg, matn.png, logo.bmp, x.png. Ulardan nechtasi *.png maskasiga mos keladi? (* — istalgan sondagi belgi)",
+       "qadamlar": [
+        "rasm.png, matn.png va x.png — 3 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Papkada fayllar: a1.txt, b12.txt, c1.doc, d2.txt, ab.txt. Ulardan nechtasi ?1*.* maskasiga mos keladi? (* — istalgan sondagi, ? — bitta belgi)",
+       "qadamlar": [
+        "Ikkinchi belgi 1 bo‘lishi kerak: a1.txt, b12.txt, c1.doc."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Papkada fayllar: tarix.doc, tartib.docx, start.txt, atar.do, star.doc. Ulardan nechtasi *tar*.do? maskasiga mos keladi? (* — istalgan sondagi, ? — aynan bitta belgi)",
+       "qadamlar": [
+        "Kengaytma «do» va yana bitta belgi: tarix.doc, star.doc.",
+        ".docx da ortiqcha belgi, .do da belgi yetmaydi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     }
@@ -2238,6 +2415,50 @@
          1
         ]
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Papkada dars1.doc, dars2.doc, test1.doc fayllari bor. Faqat «dars» bilan boshlanadiganlarini tanlaydigan maska qaysi?",
+       "qadamlar": [
+        "dars dan keyin istalgan belgi — dars*.doc.",
+        "*.doc test1.doc ni ham tanlaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "*1.doc",
+         "????1.doc",
+         "*.doc",
+         "dars*.doc"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Papkada a1.txt, a2.txt, a10.txt, b1.txt fayllari bor. Faqat a1.txt va a2.txt ni tanlaydigan maska qaysi?",
+       "qadamlar": [
+        "? — aynan bitta belgi, shuning uchun a10.txt tushib qoladi.",
+        "a*.txt uni ham tanlagan bo‘lardi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "a?.txt",
+         "a*.txt",
+         "?1.txt",
+         "*.txt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -2429,6 +2650,20 @@
         "Maskani belgima-belgi solishtiring: ? — aynan bitta belgi, * — istalgan qism (bo‘sh ham).",
         "Mos keladiganlar: a1.py, a10.py, ab.py."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "«???.*» maskasi nomi necha belgidan iborat fayllarni tanlaydi (? — aynan bitta belgi)?",
+       "qadamlar": [
+        "Uchta ? — nomda aynan 3 ta belgi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
       }
      ]
     }
@@ -2682,6 +2917,27 @@
          3
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Windows qidiruvida nomida «hisobot» bor, lekin «eski» so‘zi yo‘q fayllarni topadigan yozuv qaysi?",
+       "qadamlar": [
+        "NOT — keyingi so‘z qatnashganlarini chiqarib tashlaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "hisobot OR eski",
+         "hisobot AND eski",
+         "\"hisobot eski\"",
+         "hisobot NOT eski"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     },
@@ -2835,6 +3091,42 @@
         "Maskani belgima-belgi solishtiring: ? — aynan bitta belgi, * — istalgan qism (bo‘sh ham).",
         "Mos keladiganlar: hisobot2025.docx, 2025_reja.xlsx, foto_2025_yoz.jpg."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Windows qidiruvida 2026 bilan boshlanib, istalgan kengaytmali fayllarni topadigan so‘rov qaysi?",
+       "qadamlar": [
+        "Boshida 2026, keyin istalgan belgilar — 2026*.*."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "*2026.*",
+         "*.2026",
+         "?2026.*",
+         "2026*.*"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "test1.doc, mytest.docx, test.txt va atest2.do fayllaridan nechtasi *test*.doc* maskasiga mos keladi? (* — istalgan sondagi, bo‘sh ham)",
+       "qadamlar": [
+        "Kengaytma doc bilan boshlanishi kerak: test1.doc, mytest.docx.",
+        ".txt va .do mos emas."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     }

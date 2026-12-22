@@ -2,14 +2,12 @@
    Strategiya: avval tarmoq, bo'lmasa kesh — yangilangan fayllar darhol ko'rinadi, internet yo'q bo'lsa keshdan.
 
    Nima keshlanadi:
-   - PACK: foydalanuvchi yuklab olgan oflayn paketlar (static/js/offline.js yozadi). Versiya almashsa ham o'chmaydi;
-     internet yo'q paytda avval shu yerdan olinadi (darsning to'liq, oflayn ko'rinishi);
    - STATIC: /static/ fayllari (CSS, JS, shrift, ikonkalar) — soni cheklangan, shuning uchun limitsiz;
    - PAGES: faqat o'qituvchi sahifalari (/app/, /test/) — oflayn ochish uchun. Eng ko'pi PAGE_LIMIT ta,
      eskisi o'chiriladi. Ekspert/admin panellari, kirish sahifalari va /api/ javoblari keshlanmaydi
      (shaxsiy yoki tez o'zgaradigan ma'lumot). Chiqishda (/chiqish) server Clear-Site-Data bilan hammasini tozalaydi. */
-var VERSION = "rm-v63";
-var STATIC = VERSION + "-static", PAGES = VERSION + "-pages", PACK = "rm-pack", PAGE_LIMIT = 50;
+var VERSION = "rm-v66";
+var STATIC = VERSION + "-static", PAGES = VERSION + "-pages", PAGE_LIMIT = 50;
 var CORE = [
   "/static/css/app.css",
   "/static/css/utilities.css",
@@ -20,7 +18,6 @@ var CORE = [
   "/static/js/practice.js",
   "/static/js/test.js",
   "/static/js/calc.js",
-  "/static/js/offline.js",
   "/static/js/particles.js",
   "/static/vendor/alpine-3.14.1.min.js",
   "/static/css/fonts-ui.css",
@@ -45,7 +42,7 @@ self.addEventListener("install", function (e) {
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== STATIC && k !== PAGES && k !== PACK; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== STATIC && k !== PAGES; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -85,9 +82,7 @@ self.addEventListener("fetch", function (e) {
       return res;
     }).catch(function () {
       var nav = req.mode === "navigate";
-      return (nav ? caches.open(PACK).then(function (c) { return c.match(url.pathname); }) : Promise.resolve()).then(function (hit) {
-        return hit || caches.match(req);
-      }).then(function (hit) {
+      return caches.match(req).then(function (hit) {
         // PWA bosh ekrandan «/app/?manba=pwa» bilan ochiladi
         return hit || (nav && url.pathname === "/app/" ? caches.match(req, { ignoreSearch: true }) : undefined);
       }).then(function (hit) {

@@ -92,7 +92,7 @@ def test_vaqt_tugasa_javobsizlar_xato_va_natija(app, as_role):
         _answer(uid, sid)
         _past(st)
         html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
-        assert "Test vaqti tugadi" in html and "Vaqt tugadi" in html and "Darsni qayta o‘qish" in html
+        assert "Test vaqti tugadi" in html and "Vaqt tugadi" in html and "Xato qilgan qismlarni qayta o‘rganish" in html
         v = lf.screen(uid, sid)
         assert v["stage"] == "result" and v["timeout"] and not v["passed"] and v["pct"] == 33   # 21.12: 2 tip × 3 daraja = 6
         assert [r["vaqt"] for r in v["results"]] == [False, False] + [True] * 4
@@ -103,7 +103,7 @@ def test_vaqt_tugasa_javobsizlar_xato_va_natija(app, as_role):
         lf.act(uid, sid, MultiDict({"action": "material"}))
         assert len(db.session.get(LessonState, (uid, sid)).data["wrong"]) == 4
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
-    assert "Darsni qayta o‘qing" in html                                   # material, keyin faqat xato savollar
+    assert "Oldingi testda xato qilgan qismlaringiz" in html                                   # material, keyin faqat xato savollar
 
 
 @pytest.mark.usefixtures("fresh_content")

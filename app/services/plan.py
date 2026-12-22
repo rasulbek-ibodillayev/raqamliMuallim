@@ -29,8 +29,8 @@ from ..models import AttemptItem, Question, Section, Subtopic, TestAttempt, Topi
 from . import catalog
 from . import settings as conf
 from . import test_builder as tb
-from .progress import redo, skipped
-from .scoring import PASS_MIN
+from .progress import redo, skipped, retest
+from .scoring import PASS_MIN, pass_min
 from .timefmt import TASHKENT, day_month, when
 from .timefmt import now as tk_now
 
@@ -116,8 +116,10 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
     started = {r.topic_id for r in rows if r.kind in ("lesson", "topic", "oqim") and r.topic_id}
     progress = {p.topic_id: p for p in db.session.scalars(select(UserTopicProgress).where(UserTopicProgress.user_id == user.id))}
 
-    from .lesson_flow import passed_pcts
+    from .lesson_flow import passed_pcts, type_counts
     flow = passed_pcts(user.id)                     # dars oqimida o'tilgan darslar foizi
+
+    tips = type_counts()
 
     # dars oqimidagi test (kind = oqim) yoki o'tilgan dars ham natija: bosh sahifada «Birinchi darsni o'qing» qayta chiqmasin (20.12)
     p = Plan(has_results=bool(by_kind["lesson"] or by_kind["topic"] or by_kind["oqim"] or flow))
@@ -127,7 +129,7 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
         if mastered and "diagnostic" in (pr.flags or []):
             p.excluded.append({"id": t["id"], "name": t["name"], "pct": int(pr.best_pct or 0)})
             continue
-        p.topics.append(_topic(t, pr, mastered, by_lesson, by_topic, flow))
+        p.topics.append(_topic(t, pr, mastered, by_lesson, by_topic, flow, tips))
 
     remaining = [t for t in p.topics if t["state"] != "done"]
     step = pace(user, len(remaining), today)
@@ -257,7 +259,7 @@ def _interim_attempts(groups: list[list[dict]], rows) -> dict[int, object]:
     return taken
 
 
-def _topic(t, pr, mastered, by_lesson, by_topic, flow=None) -> dict:
+def _topic(t, pr, mastered, by_lesson, by_topic, flow=None, tips=None) -> dict:
     est = t["est"] or LESSON_MIN * len(t["lessons"])
     each = max(2, round(est / len(t["lessons"])))
     lessons = []
@@ -275,10 +277,13 @@ def _topic(t, pr, mastered, by_lesson, by_topic, flow=None) -> dict:
                                                         or (r["pct"] is not None and r["pct"] >= PASS_MIN))})
     ok = sum(1 for x in lessons if x["ok"])
     left = len(lessons) - ok
+    # Mavzu testi hajmi: har tipdan 3 daraja (tipsiz darsdan 2 savol); qayta topshirishda — faqat xato qilingan darslar (22.12)
+    sids = {x["id"] for x in lessons}
+    test_n = sum(3 * (tips or {}).get(sid, 0) or 2 for sid in (retest(pr) & sids or sids))
     return {"kind": "topic", "id": t["id"], "name": t["name"], "section": t["section"], "lessons": lessons,
             "state": "done" if mastered else "locked", "relearn": pr is not None and pr.status == "relearn",
             "pct": int(pr.best_pct) if pr and pr.best_pct is not None else (0 if mastered else None),
-            "passed": ok, "read": round(100 * ok / len(lessons)), "min": each * left + 2 * len(lessons) if left else 2 * len(lessons),
+            "passed": ok, "read": round(100 * ok / len(lessons)), "test_n": test_n, "min": each * left + test_n,
             "total_min": est, "test": _result(by_topic.get(t["id"])), "has_lesson": any(x["has_blocks"] for x in lessons)}
 
 
@@ -343,7 +348,7 @@ def readiness(user: User, p: Plan) -> dict:
     passed = db.session.scalar(
         select(func.count(func.distinct(TestAttempt.topic_id)))
         .where(TestAttempt.user_id == user.id, TestAttempt.kind == "topic", TestAttempt.status == "submitted",
-               TestAttempt.score_pct >= PASS_MIN, TestAttempt.finished_at >= tk_now() - timedelta(days=FORECAST_DAYS)))
+               TestAttempt.score_pct >= pass_min("topic"), TestAttempt.finished_at >= tk_now() - timedelta(days=FORECAST_DAYS)))
     exam, days_left = exam_day(today), p.summary["days_left"]
     ready = today + timedelta(days=math.ceil(left / (passed / FORECAST_DAYS))) if left and passed else (today if not left else None)
     margin = (exam - ready).days if exam and ready else None
@@ -380,7 +385,7 @@ def next_step(p: Plan) -> dict:
     lesson = next((x for x in t["lessons"] if not x["ok"]), None)
     if lesson is None:
         return {"kind": "topic_test", "label": _("Mavzu testini boshlash"), "title": t["name"], "sub": sub, "pct": 100, "alert": False,
-                "min": 2 * len(t["lessons"]), "topic": t, "text": _("Barcha darslar o‘tildi. Mavzuni yakunlash uchun mavzu testini topshiring.")}
+                "min": t["test_n"], "topic": t, "text": _("Barcha darslar o‘tildi. Mavzuni yakunlash uchun mavzu testini topshiring.")}
     tried = lesson["pct"] is not None
     if t["passed"] or tried or t["relearn"]:
         text = (_("«%(n)s» dars testida natija %(p)s%%. Darsni takrorlab, testni qayta topshiring.", n=lesson["name"], p=lesson["pct"])
@@ -404,8 +409,8 @@ def today_items(p: Plan) -> list[dict]:
             out.append({"title": x["name"], "sub": f"{t['name']} · {_('%(n)s-dars', n=i)}", "min": x["min"], "done": False,
                         "icon": "book", "topic": t, "lesson": x})
         if len(left) <= 4:
-            out.append({"title": _("Mavzu testi"), "sub": _("Majburiy · %(n)s savol", n=2 * len(t["lessons"])),
-                        "min": 2 * len(t["lessons"]), "done": False, "icon": "clipboard", "topic_test": t})
+            out.append({"title": _("Mavzu testi"), "sub": _("Majburiy · %(n)s savol", n=t["test_n"]),
+                        "min": t["test_n"], "done": False, "icon": "clipboard", "topic_test": t})
     if p.daily and p.topics and p.daily["state"] not in ("locked", "skipped"):
         out.append({"title": p.daily["name"], "sub": _("Majburiy · ko‘p xato qilayotgan mavzulardan"), "min": p.daily["min"],
                     "done": p.daily["state"] == "done", "icon": "zap", "test": "daily", "rid": p.daily.get("rid")})

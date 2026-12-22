@@ -4,16 +4,18 @@
 {# Dars oqimi (20.12, services/lesson_flow.py). Matnli dars: materiallar → har birida «O'qib chiqdim» → test (≥ 90%) → keyingi dars yoki
    qayta o'qish. Video dars: video (va matn) → test (hammasi to'g'ri) → keyingi dars yoki videoni qayta ko'rish, yangi test.
    v — lesson_flow.screen: stage = material | test | result | empty | done #}
-{% block page_js %}<script defer src="{{ url_for('static', filename='js/calc.js') }}"></script>{% if v.stage == "test" and v.left is not none %}<script defer src="{{ url_for('static', filename='js/lesson-timer.js') }}"></script>{% endif %}{% if v.stage == "material" %}<script defer src="{{ url_for('static', filename='js/sandbox.js') }}"></script><script defer src="{{ url_for('static', filename='js/lesson-read.js') }}"></script>{% if v.video %}<script defer src="{{ url_for('static', filename='js/lesson-video.js') }}"></script>{% endif %}{% endif %}{% endblock %}
+{% block page_js %}<script defer src="{{ url_for('static', filename='js/calc.js') }}"></script>{% if v.stage == "test" and v.left is not none %}<script defer src="{{ url_for('static', filename='js/lesson-timer.js') }}"></script>{% endif %}{% if v.stage == "material" %}<script defer src="{{ url_for('static', filename='js/sandbox.js') }}"></script>{% if not v.review %}<script defer src="{{ url_for('static', filename='js/lesson-read.js') }}"></script>{% endif %}{% if v.video and not v.review %}<script defer src="{{ url_for('static', filename='js/lesson-video.js') }}"></script>{% endif %}{% endif %}{% endblock %}
 {% block title %}{{ sub.title }}{% endblock %}
 {% block bar %}
 <a class="btn btn-outline btn-sm" href="{{ back[0] }}" aria-label="{{ back[1] }}">{{ icon("arrow-left", "ico-sm") }}<span class="hide-sm">{{ back[1] }}</span></a>
 <div class="grow u-minw-0"><div class="strong truncate">{{ sub.title }}</div><div class="xs muted truncate">{{ topic.title }}</div></div>
 {% endblock %}
 
+{# v.review — «Qayta o'qish» (services/lesson_review.py): shu ekranlar, lekin hech narsa saqlanmaydi #}
+{% set here = url_for('user.lesson_review' if v.review else 'user.lesson_flow', sid=sub.id) %}
 {% macro answer_form(q) %}
-<form class="stack stack-sm" method="post" action="{{ url_for('user.lesson_flow', sid=sub.id) }}">
-  {{ csrf() }}<input type="hidden" name="action" value="javob"><input type="hidden" name="q" value="{{ q.id }}">
+<form class="stack stack-sm" method="post" action="{{ here }}">
+  {{ csrf() }}{% if v.review %}<input type="hidden" name="token" value="{{ v.token }}">{% endif %}<input type="hidden" name="action" value="javob"><input type="hidden" name="q" value="{{ q.id }}">
   {% if q.type == "single" %}
   <fieldset class="fieldset-reset stack stack-sm"><legend class="sr-only">{{ _("Javobni tanlang") }}</legend>
     {% for o in q.options %}<label class="check fl-opt"><input type="radio" name="v" value="{{ o.k }}" required><span><b>{{ "ABCDEFGH"[loop.index0] }})</b> {{ o.html }}</span></label>{% endfor %}
@@ -47,7 +49,7 @@
   <div class="row row-sm wrap">
     <button class="btn btn-primary" type="submit">{{ _("Javob berish") }}</button>
     <button class="btn btn-ghost" type="submit" name="dk" value="1" formnovalidate>{{ icon("help", "ico-sm") }}{{ _("Bilmayman") }}</button>
-    {{ objection_btn(v.ref, q.text, "ml-auto", v.objected) }}
+    {% if not v.review %}{{ objection_btn(v.ref, q.text, "ml-auto", v.objected) }}{% endif %}
   </div>
 </form>
 {% endmacro %}
@@ -58,14 +60,35 @@
 {% if q.image %}<img class="q-image" src="{{ url_for('static', filename=q.image.src) }}" alt="{{ q.image.alt or '' }}">{% endif %}
 {% endmacro %}
 
+{# Tip javoblari (22.12, services/lesson_tips.py): bankdagi savollarga javoblar shu tip materialining oxirida #}
+{% macro tip_answers(a) %}
+<section class="stack mat-qa" aria-label="{{ a.title }}">
+  <h3 class="mat-qa-h">{{ a.title }}: {{ _("savollar va javoblar") }}</h3>
+  {% if a.facts %}
+  <dl class="mat-facts">
+    {% for f in a.facts %}<div><dt>{{ f.q }}</dt><dd><b>{{ f.a }}</b>{% if f.why %}<span class="muted small">{{ f.why }}</span>{% endif %}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  {% for e in a.examples %}
+  <div class="stack stack-sm mat-example">
+    <p class="m-0"><b>{{ _("Yechilgan misol") }}.</b> {{ e.q }}</p>
+    {% if e.media %}<div class="stack">{{ e.media }}</div>{% endif %}
+    {% if e.image %}<img class="q-image" src="{{ url_for('static', filename=e.image.src) }}" alt="{{ e.image.alt or '' }}">{% endif %}
+    {% if e.steps %}<ol class="mat-steps">{% for s in e.steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
+    <p class="m-0">{{ _("Javob") }}: <b>{{ e.a }}</b></p>
+  </div>
+  {% endfor %}
+</section>
+{% endmacro %}
+
 {% macro post_button(action, text, cls="btn-primary", ico="arrow-right", attrs="") %}
-<form method="post" action="{{ url_for('user.lesson_flow', sid=sub.id) }}">{{ csrf() }}<input type="hidden" name="action" value="{{ action }}">
+<form method="post" action="{{ here }}">{{ csrf() }}<input type="hidden" name="action" value="{{ action }}">
   <button class="btn {{ cls }}" type="submit" {{ attrs }}>{{ text }}{{ icon(ico, "ico-sm") }}</button></form>
 {% endmacro %}
 
 {% macro next_link() %}
-{% if v.next %}<a class="btn btn-primary btn-lg" href="{{ url_for('user.lesson_flow', sid=v.next) if v.next_flow else url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ v.next) }}">{{ _("Keyingi darsga") }}{{ icon("arrow-right", "ico-sm") }}</a>
-{% else %}<a class="btn btn-primary btn-lg" href="{{ url_for('user.lesson_topic', topic_id=topic.id) }}">{{ _("Mavzu testiga") }}{{ icon("arrow-right", "ico-sm") }}</a>{% endif %}
+{% if v.next %}<a class="btn btn-primary btn-sm" href="{{ url_for('user.lesson_flow', sid=v.next) if v.next_flow else url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ v.next) }}">{{ _("Keyingi darsga") }}{{ icon("arrow-right", "ico-sm") }}</a>
+{% else %}<a class="btn btn-primary btn-sm" href="{{ url_for('user.lesson_topic', topic_id=topic.id) }}">{{ _("Mavzu testiga") }}{{ icon("arrow-right", "ico-sm") }}</a>{% endif %}
 {% endmacro %}
 
 {% block content %}
@@ -92,6 +115,7 @@
     </div>
     <progress class="fl-progress" max="{{ v.n }}" value="{{ v.i }}" aria-label="{{ _('Test jarayoni') }}"></progress>
     {% if v.i == 0 and v.retry %}<p class="small muted">{{ _("Faqat oldingi urinishda xato javob berilgan savollar (yoki shu turdagi boshqalari).") }}</p>
+    {% elif v.review and v.i == 0 %}<p class="small muted">{{ _("Mashq testi: natija saqlanmaydi va umumiy natijalaringizga ta’sir qilmaydi.") }}</p>
     {% elif v.i == 0 %}<p class="small muted">{% if v.test_kind == "matn" %}{{ _("%(n)s%% va undan yuqori natija bilan keyingi darsga o‘tasiz, aks holda darsni qayta o‘qiysiz.", n=90) }}{% else %}{{ _("Hamma savolga to‘g‘ri javob bersangiz, keyingi darsga o‘tasiz. Xato bo‘lsa — videoni qayta ko‘rasiz va yangi test beriladi.") }}{% endif %}</p>{% endif %}
     {{ question_body(q) }}
     {{ answer_form(q) }}
@@ -112,25 +136,29 @@
     <p class="lead">{{ _("%(a)s / %(b)s savolga javob berilgan", a=v.i, b=v.n) }}{% if v.left is not none %} · {{ _("qolgan vaqt %(m)s", m=(v.left // 60)|string ~ ":" ~ "%02d"|format(v.left % 60)) }}{% endif %}</p>
     <p class="small muted">{{ _("Vaqt to‘xtab turibdi. Davom ettirganingizda qolgan joyidan boshlanadi.") }}</p>
     <div class="row row-sm wrap justify-center">
-      {{ post_button("davom", _("Davom ettirish"), "btn-primary btn-lg", "play") }}
-      <a class="btn btn-ghost btn-lg" href="{{ url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ sub.id) }}">{{ _("Darslarga qaytish") }}</a>
+      {{ post_button("davom", _("Davom ettirish"), "btn-primary btn-sm", "play") }}
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('user.lesson_topic', topic_id=topic.id, _anchor='k' ~ sub.id) }}">{{ _("Darslarga qaytish") }}</a>
     </div>
   </section>
 
   {% elif v.stage == "result" %}
-  <section class="card card-pad stack stack-sm" role="status">
+  <section class="card card-pad stack" role="status">
     {% set right = v.results|selectattr("ok")|list|length %}
     {% if v.timeout %}<div class="alert alert-yellow">{{ icon("clock") }}<span>{{ _("Test vaqti tugadi — javob berilmagan savollar xato hisoblandi.") }}</span></div>{% endif %}
-    {% if v.passed %}
+    {% if v.review %}
+    <div class="alert {{ 'alert-green' if right == v.results|length else 'alert-yellow' }}">{{ icon("info") }}<span><b>{{ _("%(a)s / %(b)s to‘g‘ri (%(p)s%%).", a=right, b=v.results|length, p=v.pct) }}</b>
+      {{ _("Bu mashq natijasi: sahifadan chiqsangiz, saqlanmaydi va umumiy natijalaringizga ta’sir qilmaydi.") }}</span></div>
+    {% elif v.passed %}
     <div class="alert alert-green">{{ icon("check-circle") }}<span><b>{{ _("Barakalla!") }}</b> {{ _("%(a)s / %(b)s to‘g‘ri (%(p)s%%) — dars o‘tildi.", a=right, b=v.results|length, p=v.pct) }}</span></div>
     {% else %}
     <div class="alert alert-red">{{ icon("x-circle") }}<span><b>{{ _("%(a)s / %(b)s to‘g‘ri (%(p)s%%).", a=right, b=v.results|length, p=v.pct) }}</b>
-      {% if v.test_kind == "matn" %}{{ _("O‘tish uchun kamida %(n)s%% kerak. Darsni qayta o‘qing — keyin yana test beriladi.", n=90) }}{% else %}{{ _("Videoni qayta ko‘ring — keyin yangi test beriladi.") }}{% endif %}</span></div>
+      {% if v.test_kind == "matn" %}{{ _("O‘tish uchun kamida %(n)s%% kerak.", n=90) }} {% endif %}{{ _("Endi faqat video va xato qilgan qismlaringiz materiali ko‘rsatiladi, keyin yangi test beriladi.") }}</span></div>
     {% endif %}
     <div class="row row-sm wrap">
-      {% if v.passed %}{{ next_link() }}
-      {% elif v.test_kind == "matn" %}{{ post_button("material", _("Darsni qayta o‘qish"), "btn-primary btn-lg", "book") }}
-      {% else %}{{ post_button("material", _("Videoni qayta ko‘rish"), "btn-primary btn-lg", "play") }}{% endif %}
+      {% if v.review %}{{ post_button("test", _("Yana test ishlash"), "btn-primary btn-sm", "refresh") }}
+      <a class="btn btn-ghost btn-sm" href="{{ here }}">{{ icon("book", "ico-sm") }}{{ _("Materiallarga qaytish") }}</a>
+      {% elif v.passed %}{{ next_link() }}
+      {% else %}{{ post_button("material", _("Xato qilgan qismlarni qayta o‘rganish"), "btn-primary btn-sm", "book") }}{% endif %}
     </div>
   </section>
   {# Natija tahlili (20.12): 1) xato javoblar, 2) to‘g‘ri javoblar, 3) umumiy. Barcha variantlar ko‘rinadi:
@@ -172,7 +200,14 @@
         </ul>
         {% endif %}
         {# 21.12: xato javobda (yoki yuborilgan bo'lsa) — e'tiroz; oyna partials/objection_sheet.html (overlay) #}
-        {% if not r.ok or r.objected %}{{ objection_btn(r.ref, r.question.text, "self-start", r.objected) }}{% endif %}
+        {% set can_object = not v.review and (not r.ok or r.objected) %}
+        {% if r.solve or can_object %}
+        <div class="row wrap row-sm">
+          {# 22.12: yechish usulini AI tutor ko'rsatadi (services/solutions.py) #}
+          {% if r.solve %}<a class="btn btn-ai btn-sm" href="{{ url_for('user.tutor', savol=r.solve) }}">{{ icon("sparkle", "ico-sm") }}{{ _("Yechimini ko‘rish") }}</a>{% endif %}
+          {% if can_object %}{{ objection_btn(r.ref, r.question.text, "self-start", r.objected) }}{% endif %}
+        </div>
+        {% endif %}
       </li>
       {% endfor %}
     </ol>
@@ -191,23 +226,28 @@
       </div>
       <div class="row row-sm wrap">
         {% if v.diag %}{{ badge({"low": _("Past daraja"), "mid": _("O‘rta daraja"), "high": _("Yuqori daraja")}[v.diag.level], {"low": "red", "mid": "yellow", "high": "green"}[v.diag.level]) }}{% endif %}
-        {{ badge(_("Qayta o‘qish") if v.round else _("Joriy dars"), "yellow" if v.round else "blue") }}
+        {{ badge(_("Qayta o‘qish") if v.round or v.review else _("Joriy dars"), "yellow" if v.round or v.review else "blue") }}
       </div>
     </div>
   </header>
-  {% if v.round %}<div class="alert alert-yellow" role="status">{{ icon("info") }}<span>{% if v.video %}{{ _("Videoni qayta ko‘ring — keyin yangi test beriladi.") }}{% else %}{{ _("Darsni qayta o‘qing — keyin yana test beriladi.") }}{% endif %}</span></div>{% endif %}
+  {% if v.peek %}<div class="alert" role="status">{{ icon("info") }}<span>{{ _("Darsning hamma materiali ko‘rsatilmoqda. Dars testingiz holati o‘zgarmaydi.") }}</span></div>
+  {% elif v.review %}<div class="alert" role="status">{{ icon("info") }}<span>{{ _("Dars o‘zlashtirilgan. Materiallarni qayta ko‘rib, testni xohlagancha ishlashingiz mumkin: natija hech qayerda saqlanmaydi.") }}</span></div>
+  {% elif v.failed %}<div class="alert alert-yellow" role="status">{{ icon("info") }}<span>{{ _("Oldingi testda xato qilgan qismlaringiz: %(t)s. Faqat video va shu qismlar materiali ko‘rsatilmoqda.", t=v.failed|join("; ")) }}</span></div>
+  {% elif v.round %}<div class="alert alert-yellow" role="status">{{ icon("info") }}<span>{% if v.video %}{{ _("Videoni qayta ko‘ring — keyin yangi test beriladi.") }}{% else %}{{ _("Darsni qayta o‘qing — keyin yana test beriladi.") }}{% endif %}</span></div>{% endif %}
 
   {% macro read_box(pid, text, done_text, attrs="") %}
   {% set done = pid in v.read %}
+  {% if not v.review %}
   <div data-part>
     <form method="post" action="{{ url_for('user.lesson_flow', sid=sub.id) }}" data-read-form{% if done %} hidden{% endif %}>{{ csrf() }}
       <input type="hidden" name="action" value="oqildi"><input type="hidden" name="part" value="{{ pid }}">
       <button class="btn btn-outline" type="submit" {{ attrs }}>{{ icon("check", "ico-sm") }}{{ text }}</button></form>
     <p class="mat-done" data-read-done tabindex="-1"{% if not done %} hidden{% endif %}>{{ icon("check-circle", "ico-sm") }}{{ done_text }}</p>
   </div>
+  {% endif %}
   {% endmacro %}
 
-  <div class="mat-layout" data-lesson-read>
+  <div class="mat-layout"{% if not v.review %} data-lesson-read{% endif %}>
     <div class="stack stack-lg u-minw-0">
       {% if v.video %}
       <section class="card card-pad stack stack-sm" id="p0">
@@ -215,15 +255,21 @@
         <div class="video-frame"><iframe id="fl-video" src="{{ v.video }}" title="{{ sub.title }}" loading="lazy"
              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen
              referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        {% if 0 not in v.read %}<p class="small muted" data-video-wait>{{ _("Tugma video oxirigacha ko‘rilgach ochiladi.") }}</p>{% endif %}
+        {% if 0 not in v.read and not v.review %}<p class="small muted" data-video-wait>{{ _("Tugma video oxirigacha ko‘rilgach ochiladi.") }}</p>{% endif %}
         {{ read_box(0, _("Ko‘rib chiqdim"), _("Ko‘rib chiqildi"), "disabled data-video-done") }}
+      </section>
+      {% else %}
+      <section class="card card-pad stack stack-sm" id="p0">
+        <div><span class="eyebrow mat-eyebrow">{{ _("%(n)s-material", n=1) }}</span><h2 class="mat-title">{{ _("Video dars") }}</h2></div>
+        <p class="muted m-0 row row-sm">{{ icon("play", "ico-sm") }}<span>{{ _("Video dars tayyorlanmoqda. Hozircha quyidagi materiallarni o‘qing.") }}</span></p>
       </section>
       {% endif %}
       {% for p in mt.parts %}
       <article class="card card-pad stack prose-wrap" id="p{{ p.id }}">
-        <div><span class="eyebrow mat-eyebrow">{{ _("%(n)s-material", n=loop.index + (1 if v.video else 0)) }}</span>
+        <div><span class="eyebrow mat-eyebrow">{{ _("%(n)s-material", n=loop.index + 1) }}</span>
           <h2 class="mat-title">{{ p.title or sub.title }}</h2></div>
         {% for b in p.blocks %}<div>{{ render_block(b, p.title or sub.title) }}</div>{% endfor %}
+        {% for a in p.qa %}{{ tip_answers(a) }}{% endfor %}
         {{ read_box(p.id, _("O‘qib chiqdim"), _("O‘qib chiqildi")) }}
       </article>
       {% else %}
@@ -245,7 +291,7 @@
     </div>
 
     <aside class="card card-pad stack stack-sm mat-side" id="test" aria-label="{{ _('Dars jarayoni') }}">
-      <h2 class="mat-side-h">{{ _("Dars jarayoni") }}</h2>
+      {% if not v.review %}<h2 class="mat-side-h">{{ _("Dars jarayoni") }}</h2>{% endif %}
       {% if n_parts %}
       <div class="stack stack-xs">
         <div class="row between small"><span class="muted">{{ _("Materiallar") }}</span><b class="num" data-read-count aria-live="polite">{{ n_read }}/{{ n_parts }}</b></div>
@@ -253,9 +299,15 @@
       </div>
       {% endif %}
       {% if v.diag %}<div class="row between small"><span class="muted">{{ _("Diagnostika") }}</span><b class="num">{{ v.diag.pct }}%</b></div>{% endif %}
-      <hr class="mat-hr">
+      {% if not v.review %}<hr class="mat-hr">{% endif %}
       <h2 class="mat-side-h">{{ _("Dars testi") }}</h2>
-      {% if v.ready %}
+      {% if v.peek %}
+      <p class="small muted">{{ _("Materialni ko‘rib bo‘lgach, dars testiga qaytishingiz mumkin.") }}</p>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('user.lesson_flow', sid=sub.id) }}">{{ _("Dars testiga qaytish") }}{{ icon("arrow-right", "ico-sm") }}</a>
+      {% elif v.review %}
+      <p class="small muted">{{ _("Har tipdan oson, o‘rta va qiyin savol. Vaqt cheklanmagan, natija saqlanmaydi.") }}</p>
+      {% if v.ready %}{{ post_button("test", _("Testni ishlash"), "btn-primary btn-block", "play") }}{% endif %}
+      {% elif v.ready %}
       <dl class="mat-dl small">
         <div><dt>{{ _("Savollar") }}</dt><dd class="num">{{ _("%(n)s ta", n=v.info.n) }}</dd></div>
         <div><dt>{{ _("Vaqt") }}</dt><dd class="num">{{ _("%(n)s daqiqa", n=v.info.minutes) }}</dd></div>
@@ -264,7 +316,7 @@
       </dl>
       <p class="small mat-lock" data-read-lock{% if open %} hidden{% endif %}>{{ icon("lock", "ico-sm") }}<span>{{ _("Testni ochish uchun barcha materiallarni o‘qib chiqing.") }}</span></p>
       <form method="post" action="{{ url_for('user.lesson_flow', sid=sub.id) }}">{{ csrf() }}<input type="hidden" name="action" value="test">
-        <button class="btn btn-primary btn-lg btn-block" type="submit" data-read-test{% if not open %} disabled{% endif %}>{{ icon("play", "ico-sm") }}{{ _("Testni boshlash") }}</button></form>
+        <button class="btn btn-primary btn-block" type="submit" data-read-test{% if not open %} disabled{% endif %}>{{ icon("play", "ico-sm") }}{{ _("Testni boshlash") }}</button></form>
       {% else %}
       <p class="small muted">{{ _("Bu darsga hali test savoli qo‘shilmagan. Keyingi darsga o‘tishingiz mumkin.") }}</p>{{ next_link() }}
       {% endif %}
@@ -277,10 +329,11 @@
     <span class="ai-mark lg">{{ icon("check-circle") }}</span>
     <h1>{{ _("Dars o‘tildi") }}</h1>
     {{ next_link() }}
+    <a class="btn btn-ghost" href="{{ url_for('user.lesson_review', sid=sub.id) }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta o‘qish") }}</a>
   </section>
   {% endif %}
 </div>
 {% endblock %}
 
 {# O'ng pastda «Eslatmalar» va «AI tutor» tezkor tugmalari (20.12): dars materiali va natijasida; test paytida — yo'q #}
-{% block overlay %}{% if v.stage in ("test", "result") %}{% set obj_live = v.stage == "test" %}{% include "partials/objection_sheet.html" %}{% endif %}{% if v.stage != "test" %}{% with fab_ctx = "focus", fab_topic = topic.title if topic else sub.title %}{% include "partials/study_fab.html" %}{% endwith %}{% endif %}{% endblock %}
+{% block overlay %}{% if v.stage in ("test", "result") and not v.review %}{% set obj_live = v.stage == "test" %}{% include "partials/objection_sheet.html" %}{% endif %}{% if v.stage != "test" %}{% with fab_ctx = "focus", fab_topic = topic.title if topic else sub.title %}{% include "partials/study_fab.html" %}{% endwith %}{% endif %}{% endblock %}

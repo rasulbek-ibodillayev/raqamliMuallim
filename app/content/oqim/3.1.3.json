@@ -195,6 +195,28 @@
         "Har element jadvalidan A = 1, B = 0 qatorini oling.",
         "VA = 0, demak NAND = 1; YOKI = 1, demak NOR = 0."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Ikki kirishli elementning kirishlariga A = 0, B = 0 berilganda chiqishi 1 bo‘ldi. A = 1, B = 1 berilganda esa 0. A = 1, B = 0 da ham 0. Bu qaysi element?",
+       "qadamlar": [
+        "NOR faqat ikkala kirish 0 bo‘lganda 1 beradi.",
+        "NAND A = 1, B = 0 da 1 bergan bo‘lardi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "YOKI-EMAS (NOR)",
+         "VA-EMAS (NAND)",
+         "XOR",
+         "VA (AND)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -336,6 +358,50 @@
         "Doiracha — chiqishdagi inkor.",
         "Javob: inversiya (inkor)."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Kon’yunktor qaysi mantiqiy amalni bajaradi?",
+       "qadamlar": [
+        "Kon’yunktor — VA elementi.",
+        "Diz’yunktor — YOKI, invertor — EMAS."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "mantiqiy qo‘shish (YOKI)",
+         "mantiqiy ko‘paytirish (VA)",
+         "inkor (EMAS)",
+         "qat’iy diz’yunksiya (XOR)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "VA-EMAS (NAND) elementining ikkala kirishiga bitta A signali berildi. Bu element qaysi elementga teng ishlaydi?",
+       "qadamlar": [
+        "¬(A ∧ A) = ¬A.",
+        "Shuning uchun NAND dan inkorni ham yasash mumkin."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "VA (kon’yunktor)",
+         "YOKI (diz’yunktor)",
+         "EMAS (invertor)",
+         "XOR"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -672,6 +738,35 @@
        },
        "answer": {
         "value": "1"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Sxema bitta YOKI (A, B) elementidan iborat. Kirishlarning nechta to‘plamida chiqish 1 bo‘ladi?",
+       "qadamlar": [
+        "01, 10 va 11 da chiqish 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Sxema: 1-element VA (A, B); 2-element EMAS (C); 3-element YOKI (1-element, 2-element). Kirishlarning nechta to‘plamida chiqish 1 bo‘ladi?",
+       "qadamlar": [
+        "C = 0 da doim 1 — 4 ta.",
+        "C = 1 da faqat A = B = 1 — 1 ta. Jami 5."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
        }
       }
      ]
@@ -1227,6 +1322,20 @@
         "NAND ning ikkala kirishiga A beriladi: ¬(A ∧ A) = ¬A.",
         "Javob: 1."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "¬(A ∨ B) ∧ C ifodasi uchun sxema yig‘ilmoqda (har amal — alohida element, inkor ham). Nechta mantiqiy element kerak?",
+       "qadamlar": [
+        "YOKI, EMAS va VA — 3 ta amal, 3 ta element."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
       }
      ]
     },
@@ -1417,6 +1526,28 @@
          "YOKI-EMAS (NOR)",
          "istisno YOKI (XOR)",
          "takrorlagich (bufer)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "¬(A ∧ B) ∨ ¬C ifodasini bitta uch kirishli element bilan almashtirish mumkin. U qaysi element?",
+       "qadamlar": [
+        "De Morgan: ¬(A ∧ B) ∨ ¬C = ¬(A ∧ B ∧ C).",
+        "Bu uch kirishli NAND."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "uch kirishli VA-EMAS (NAND)",
+         "uch kirishli YOKI-EMAS (NOR)",
+         "uch kirishli VA (AND)",
+         "uch kirishli YOKI (OR)"
         ]
        },
        "answer": {
@@ -1671,6 +1802,36 @@
         "Uchta birni qo‘shing: 1 + 1 + 1 = 3 = 11₂.",
         "Kichik raqam — S, katta raqam — P."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Yarim summatorga A = 1, B = 1 berildi. Yig‘indi S nechaga teng?",
+       "qadamlar": [
+        "1 + 1 = 10₂.",
+        "S = 0, ko‘chirish P = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "To‘liq summatorga A = 1, B = 0 va oldingi ko‘chirish C = 1 berildi. S va P qiymatlarini shu tartibda ketma-ket yozing.",
+       "qadamlar": [
+        "1 + 0 + 1 = 10₂.",
+        "S = 0, P = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "01"
+       }
       }
      ]
     },
@@ -1805,6 +1966,21 @@
        },
        "answer": {
         "value": "7"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "To‘liq summator 2 ta yarim summator va 1 ta YOKI elementidan yig‘iladi. Yarim summator esa XOR va VA dan iborat. 8 xonali qo‘shish sxemasi faqat to‘liq summatorlardan qurilsa, nechta mantiqiy element kerak?",
+       "qadamlar": [
+        "Bitta to‘liq summator: 2 · 2 + 1 = 5 ta element.",
+        "8 xona: 8 · 5 = 40."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "40"
        }
       }
      ]

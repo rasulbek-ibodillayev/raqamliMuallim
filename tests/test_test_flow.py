@@ -330,8 +330,8 @@ def test_failed_topic_result_button(app, client):
     assert "Mavzuni qayta o‘zlashtirish" in foot and "Keyingi mavzu" not in foot
 
 
-@pytest.mark.parametrize("pct,before,after", [(95, "learn", "solid"), (75, "learn", "done"), (50, "learn", "relearn"),
-                                              (50, "done", "done"), (75, "solid", "solid"), (75, "relearn", "done")])
+@pytest.mark.parametrize("pct,before,after", [(95, "learn", "solid"), (75, "learn", "relearn"), (50, "learn", "relearn"),
+                                              (50, "done", "done"), (75, "solid", "solid"), (89, "relearn", "relearn"), (90, "relearn", "solid")])
 def test_topic_test_sets_status(app, pct, before, after):
     from app.services import progress
     with app.app_context():

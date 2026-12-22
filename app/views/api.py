@@ -24,7 +24,7 @@ from flask_login import current_user
 from ..extensions import db
 from ..models.testing import ATTEMPT_KINDS
 from ..services import attempts as at
-from ..services import exam_clock, offline
+from ..services import exam_clock
 from ..services.archive import rows as rows_of
 
 bp = Blueprint("api", __name__, url_prefix="/api")
@@ -72,7 +72,7 @@ def _attempt(attempt_uuid, kind):
         return None, _err(403, _("Bu urinish boshqa foydalanuvchiga tegishli"))
     if a.kind != kind:
         return None, _err(422, _("Urinish turi mos kelmaydi"))
-    return offline.activate(a), None                # oflayn paketdagi test: birinchi javob bilan boshlanadi
+    return a, None
 
 
 @bp.get("/token")
@@ -80,26 +80,6 @@ def token():
     """Yangi CSRF token: keshdan (oflayn) ochilgan sahifadagi token eski sessiyaniki bo'lishi mumkin."""
     from flask_wtf.csrf import generate_csrf
     return jsonify(ok=True, token=generate_csrf())
-
-
-@bp.post("/oflayn/<int:topic_id>")
-def offline_pack(topic_id):
-    """Paket tarkibi: yuklanadigan manzillar. Dars testlari shu yerda tayyorlanadi (services/offline.py)."""
-    try:
-        p = offline.build(current_user.id, topic_id)
-    except offline.OfflineError as e:
-        db.session.rollback()
-        return _err(422, str(e))
-    page = url_for("user.lesson_topic", topic_id=topic_id)
-    urls = [page, *(url_for("test.attempt", attempt_uuid=u) for u in p["tests"].values()),
-            *(url_for("static", filename=f) for f in p["images"])]
-    return jsonify(ok=True, topic=topic_id, name=p["name"], page=page, urls=urls, tests=len(p["tests"]), lessons=p["lessons"],
-                   bytes=p["bytes"], limit=offline.MAX_BYTES, days=offline.KEEP_DAYS)
-
-
-@bp.post("/oflayn/<int:topic_id>/ochirish")
-def offline_remove(topic_id):
-    return jsonify(ok=True, n=offline.release(current_user.id, topic_id))
 
 
 @bp.post("/urinish/<attempt_uuid>/javoblar")

@@ -179,7 +179,7 @@
               <select class="select w-auto" name="typed">
                 {% for v, l in [("", _("Avto")), ("ha", _("Ha")), ("yoq", _("Yo‘q, variantli"))] %}<option value="{{ v }}" {{ 'selected' if i.typed == v }}>{{ l }}</option>{% endfor %}
               </select></label>
-            <input class="input" name="typed_alt" value="{{ i.typed_alt or '' }}" maxlength="600" placeholder="{{ _('Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System') }}" aria-label="{{ _('Qo‘shimcha to‘g‘ri yozilishlar') }}">
+            <input class="input" name="typed_alt" value="{{ i.typed_alt or '' }}" maxlength="600" placeholder="{{ _('Vergul bilan: DNS, Domain Name System') }}" aria-label="{{ _('Qo‘shimcha to‘g‘ri yozilishlar') }}">
             <span class="hint">{{ _("Avto: to‘g‘ri javob butun son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. Kasr son javobli savol doim variantli. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.") }}</span>
           </div>
         </div></template>

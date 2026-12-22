@@ -306,6 +306,30 @@
         "Har kodni bajaring: tur muhim.",
         "'5' * 2 — '55'; 5 + 5.0 — 10.0."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "sep qiymatlar orasiga, end oxiriga yoziladi.",
+        "Birinchi print yangi qatorga o‘tmaydi: 1-2, keyin ! va 3."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "1 2 3",
+         "1-2-3",
+         "1-2!3",
+         "1 2-3!"
+        ],
+        "code": "print(1, 2, sep='-', end='!')\nprint(3)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     },
@@ -399,6 +423,45 @@
        },
        "answer": {
         "value": "35"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Python da qaysi nom xizmatchi so‘z bo‘lgani uchun o‘zgaruvchi nomi bo‘la olmaydi?",
+       "qadamlar": [
+        "while — xizmatchi so‘z.",
+        "Boshqa nomlar undan farq qiladi, ular mumkin."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "whilee",
+         "while",
+         "While2",
+         "my_while"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Foydalanuvchi 4 kiritdi. Dastur nima chiqaradi (input o‘rniga '4' yozilgan)?",
+       "qadamlar": [
+        "a — satr, a * 3 = '444'.",
+        "int('444') // 4 = 111."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "a = '4'\nprint(int(a * 3) // int(a))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "111"
        }
       }
      ]
@@ -873,6 +936,28 @@
         "Bo‘sh bo‘lmagan satr — True, 0 — False.",
         "'5' — str, int emas."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qaysi kod False chiqaradi?",
+       "qadamlar": [
+        "'5' — satr, turi str, shuning uchun int ga teng emas.",
+        "Qolganlari True."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "print(type(5 / 1) == float)",
+         "print(type('5') == int)",
+         "print(isinstance(True, bool))",
+         "print(type(str(5)) == str)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -1258,6 +1343,23 @@
        },
        "answer": {
         "value": "10"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "12 > 10 — x = 7.",
+        "Endi elif tekshirilmaydi, navbatdagi alohida if: 7 % 7 == 0 — x = 14."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "x = 12\nif x > 10:\n    x -= 5\nelif x > 5:\n    x = 0\nif x % 7 == 0:\n    x *= 2\nprint(x)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "14"
        }
       }
      ]
@@ -1710,6 +1812,49 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "n sonining oxirgi raqami 5 ekanini tekshiruvchi shart qaysi?",
+       "qadamlar": [
+        "Oxirgi raqam — 10 ga bo‘lgandagi qoldiq."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "n // 10 == 5",
+         "n % 10 == 5",
+         "n % 5 == 10",
+         "n / 10 == 5"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "a, b, c musbat sonlar uchburchak tomonlari bo‘la olishini to‘g‘ri tekshiruvchi shart qaysi?",
+       "qadamlar": [
+        "Har ikki tomon yig‘indisi uchinchisidan katta bo‘lishi shart.",
+        "Uchalasi ham bajarilishi kerak — and."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "a + b > c or a + c > b or b + c > a",
+         "a + b == c and a + c == b",
+         "a + b > c and a + c > b and b + c > a",
+         "a > b + c and b > a + c"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
         ]
        }
       }
@@ -2444,6 +2589,23 @@
         "a > 0 bo‘lmasa (a = 0 ham), else tarmog‘i bajariladi.",
         "Demak a ≤ 0 bo‘lsa — II yoki III."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "a > b — yolg‘on, tashqi else.",
+        "b % 4 = 8 % 4 = 0 — natija a + b = 14; 14 > 12 — 14 * 2 = 28."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "a, b = 6, 8\nif a > b:\n    print(a - b)\nelse:\n    if b % 4 == 0:\n        s = a + b\n        if s > 12:\n            s *= 2\n        print(s)\n    else:\n        print(0)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "28"
+       }
       }
      ]
     }

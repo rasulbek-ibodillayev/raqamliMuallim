@@ -2,7 +2,6 @@
 {# Mavzu (20.12): darslar ro'yxati. Har dars — test → xato bo'lsa dars videosi → yangi test (user/lesson_flow.html).
    Joriy dars o'tilmaguncha keyingilari yopiq; hamma dars o'tilgach — mavzu testi. Pastda ekspert qo'shgan manbalar. #}
 {% block title %}{{ topic.title }}{% endblock %}
-{% block page_js %}<script defer src="{{ url_for('static', filename='js/offline.js') }}"></script>{% endblock %}
 {# 20.12: chap menyu bilan (umumiy qobiq), yuqorida — «O'quv reja»ga qaytish #}
 {% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('user.plan') }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("O‘quv reja") }}</span>{% endblock %}
 
@@ -26,14 +25,11 @@
       {% if l.state == "current" %}<a class="btn btn-primary btn-sm" href="{{ url_for('user.lesson_flow', sid=l.id) }}">{{ _("Davom ettirish") if l.started else _("Darsni boshlash") }}</a>
       {% elif l.state == "wait" %}<a class="btn btn-ghost btn-sm" href="{{ url_for('user.lesson_flow', sid=l.id) }}">{{ _("Darsni ochish") }}</a>
       {% elif l.state == "done" %}
-      <form method="post" action="{{ url_for('user.lesson_flow', sid=l.id) }}" data-confirm="{{ _('Dars boshidan boshlanadi, oldingi natijasi o‘chadi. Davom etasizmi?') }}">{{ csrf() }}<input type="hidden" name="action" value="qayta">
-        <button class="btn btn-ghost btn-sm" type="submit">{{ _("Takrorlash") }}</button></form>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('user.lesson_review', sid=l.id) }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta o‘qish") }}</a>
       {% endif %}
     </li>
     {% endfor %}
   </ol>
-
-  {% with pack_topic = topic.id %}{% include "partials/offline_pack.html" %}{% endwith %}
 
   {% if all_done %}
   <a class="btn btn-primary btn-block" href="{{ url_for('test.question', turi='mavzu', mavzu=topic.id) }}">{{ _("Mavzu testini boshlash") }}</a>

@@ -178,6 +178,21 @@
        "answer": {
         "value": "2"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Yozuvlardan nechtasi to‘g‘ri IPv4 manzil? 1) 0.0.0.0 2) 192.168.300.1 3) 8.8.8.8 4) 10.1.2.3.4 5) 255.255.255.255 6) 100.-1.5.6",
+       "qadamlar": [
+        "To‘g‘ri: 1, 3 va 5 — 4 ta oktet, har biri 0–255.",
+        "2 da 300 > 255, 4 da 5 ta oktet, 6 da manfiy son."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
       }
      ]
     },
@@ -380,6 +395,28 @@
          "10.1.0.0",
          "10.0.255.256",
          "11.0.0.0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "192.168.4.0 manzilidan oldingi IP-manzil qaysi?",
+       "qadamlar": [
+        "Oxirgi oktet 0 — undan 1 ayirish uchinchi oktetdan «qarz» oladi.",
+        "4 → 3, 0 → 255."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "192.168.4.255",
+         "192.168.3.255",
+         "192.168.3.0",
+         "192.167.4.255"
         ]
        },
        "answer": {
@@ -649,6 +686,21 @@
        "answer": {
         "value": "255"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "IP-manzilning bir okteti ikkilikda 11001010. Oxirgi (eng o‘ng) ikki biti almashtirilsa, o‘nlik qiymati nechaga teng bo‘ladi?",
+       "qadamlar": [
+        "11001010 = 202. Oxirgi ikki bit «10» → «01»: 11001001.",
+        "128 + 64 + 8 + 1 = 201."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "201"
+       }
       }
      ]
     },
@@ -769,6 +821,36 @@
        },
        "answer": {
         "value": "13"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "168 soni 8 bitli ikkilik oktetda qanday yoziladi? 8 ta bitni ketma-ket yozing.",
+       "qadamlar": [
+        "168 = 128 + 32 + 8.",
+        "1-, 3- va 5-bitlar 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10101000"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "10.255.7.128 manzilining 32 bitli ikkilik yozuvida nechta nol bor?",
+       "qadamlar": [
+        "Birlar: 10 → 2, 255 → 8, 7 → 3, 128 → 1 — jami 14.",
+        "32 − 14 = 18."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "18"
        }
       }
      ]
@@ -1202,6 +1284,21 @@
        "answer": {
         "value": "12"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Maska 255.255.255.224 va 255.255.0.0. Ularning prefikslari ayirmasi nechaga teng?",
+       "qadamlar": [
+        "224 = 11100000 — 3 ta bir: 24 + 3 = 27.",
+        "27 − 16 = 11."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11"
+       }
       }
      ]
     }
@@ -1468,6 +1565,27 @@
         "222 = 11011110; maska 192 = 11000000; AND → 11000000 = 192.",
         "Tugun raqami 222 − 192 = 30."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "IP-manzil 172.16.45.9, maska 255.255.0.0. Tarmoq manzilini toping.",
+       "qadamlar": [
+        "Maskaning 255 turgan oktetlari qoladi, 0 turganlari nolga aylanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "172.16.45.0",
+         "172.16.0.0",
+         "172.0.0.0",
+         "172.16.255.255"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -1551,6 +1669,34 @@
        },
        "answer": {
         "value": "77"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "IP-manzil 10.20.30.142, maska 255.255.255.0. Tarmoqdagi tugun (kompyuter) raqami nechaga teng?",
+       "qadamlar": [
+        "/24 da oxirgi oktet — tugun raqami."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "142"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "192.168.7.0/24 tarmoqning broadcast (keng tarqatma) manzilida oxirgi oktet nechaga teng?",
+       "qadamlar": [
+        "Tugun bitlarining hammasi 1 bo‘ladi: 11111111 = 255."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "255"
        }
       }
      ]
@@ -1831,6 +1977,21 @@
        "answer": {
         "value": "254"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "/26 va /28 tarmoqlarda kompyuterlarga berish mumkin bo‘lgan manzillar soni ayirmasi nechaga teng?",
+       "qadamlar": [
+        "/26: 2⁶ − 2 = 62. /28: 2⁴ − 2 = 14.",
+        "62 − 14 = 48."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "48"
+       }
       }
      ]
     },
@@ -1898,6 +2059,35 @@
        "qadamlar": [
         "4 ta qism uchun 2 bit kerak.",
         "24 + 2 = 26."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "26"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "10.1.5.20 va 10.1.6.20 manzillari 255.255.255.0 maskada bitta tarmoqdami? Ha bo‘lsa 1, yo‘q bo‘lsa 0 yozing.",
+       "qadamlar": [
+        "Uchinchi oktetlar farq qiladi: 5 va 6 — tarmoqlar har xil."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Tarmoqda 50 ta kompyuter bor. Hammasiga yetadigan eng kichik tarmoqning prefiksi /n da n nechaga teng?",
+       "qadamlar": [
+        "2⁵ − 2 = 30 yetmaydi, 2⁶ − 2 = 62 yetadi.",
+        "32 − 6 = 26."
        ],
        "type": "open",
        "data": {
@@ -2214,6 +2404,20 @@
        "answer": {
         "value": "CBA"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "10.0 bilan boshlanadigan IP-manzil bo‘laklarga ajratilgan: A: «0.1»; B: «10.»; C: «7.2». To‘g‘ri tartibni harflar bilan yozing (manzil 10.0.17.2).",
+       "qadamlar": [
+        "10. + 0.1 + 7.2 = 10.0.17.2."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "BAC"
+       }
       }
      ]
     },
@@ -2312,6 +2516,49 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "IP bo‘lagi «192.» qayerda tura olmaydi?",
+       "qadamlar": [
+        "Bo‘lak nuqta bilan tugaydi, IP-manzil esa nuqta bilan tugamaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "eng boshida",
+         "ikkinchi oktetda",
+         "uchinchi oktetda",
+         "eng oxirida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bo‘laklar: «20», «3.1», «1.4», «5.7» — jami 3 ta nuqta bor. «20» ni «5.7» dan oldin qo‘yish mumkinmi?",
+       "qadamlar": [
+        "«20» + «5.7» = 205.7.",
+        "205 ≤ 255, nuqtalar soni o‘zgarmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "yo‘q, 205 oktetga sig‘maydi",
+         "yo‘q, raqamli bo‘lak faqat oxirda turadi",
+         "yo‘q, nuqtalar soni ko‘payib ketadi",
+         "ha, 205 hosil bo‘ladi — 255 dan oshmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -2526,6 +2773,50 @@
         "Xususiy oraliqlar: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
         "8.8.4.4 va 195.158.1.7 — ommaviy."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Lokal («kulrang», xususiy) IP-manzil nima?",
+       "qadamlar": [
+        "10.x, 172.16–31.x, 192.168.x diapazonlari ichki tarmoqlar uchun ajratilgan.",
+        "Zavod raqami — MAC-manzil."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Internetda yagona bo‘lgan manzil",
+         "ichki tarmoqda ishlatiladigan, Internetda marshrutlanmaydigan manzil",
+         "faqat serverga beriladigan manzil",
+         "tarmoq kartasining zavod raqami"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qaysi juftlikdagi ikkala manzil ham lokal (xususiy)?",
+       "qadamlar": [
+        "Xususiy diapazonlar: 10.x.x.x, 172.16–172.31, 192.168.x.x.",
+        "172.15, 192.169 va 11.x — global."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "10.200.1.1 va 172.31.0.5",
+         "10.1.1.1 va 172.15.0.5",
+         "192.168.1.1 va 192.169.1.1",
+         "172.16.0.1 va 11.0.0.1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -2688,6 +2979,28 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "fe80:0000:0000:0000:0a10:0000:0000:0001 IPv6 manzilining to‘g‘ri qisqa yozuvi qaysi?",
+       "qadamlar": [
+        "«::» faqat bir marta ishlatiladi.",
+        "Eng uzun nollar guruhi qisqaradi, 0a10 → a10, qolgan 0000 → 0."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "fe80::a10::1",
+         "fe80:0:a10::1",
+         "fe80::a1:0:0:1",
+         "fe80::a10:0:0:1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }

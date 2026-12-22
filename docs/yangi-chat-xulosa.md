@@ -20,25 +20,36 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Token tejash: fayllarni skriptlar o'qiydi, Claude faqat qisqa hisobot va 3–5 namunani ko'radi.
 - Kompyuter qayta yoqilsa — avval Docker Desktop (baza konteynerda).
 
-## Hozirgi holat (2026-12-22, kech) — avval shuni o‘qi
-- **Hammasi commit va push qilingan**: `backend`, oxirgi ish — «Backend 13m» («Testlar» sahifasining yangi tartibi, parallel test skripti).
-  PR ochilmagan (kompyuterda `gh` yo‘q, PR GitHub saytida ochiladi).
-- **Undan oldingi ish (13l)**: material kartali dars sahifasi, ekspertda «Dars materiallari», dars testida «E’tiroz bildirish», moslashtirishning yangi
-  tartibi va aniq natijasi, darsdan kelgan joyga qaytish, «Natijalarim»ning yangi dizayni. Tafsiloti — fayl oxiridagi «2026-12-22 (kech)».
-- **Testlar**: to‘liq test endi 3 ta alohida vaqtinchalik bazada parallel (foydalanuvchi ruxsati, 22.12), ~7 daqiqa, fonda:
-  `PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/testlar.py 3`. 13m da 1622 / 1622 o‘tdi. Alohida fayllar — avvalgidek bitta pytest:
+## Hozirgi holat (2026-12-22, tungi) — avval shuni o‘qi
+- **Commit va push qilingan**: `backend`, 13n gacha (`31a232b`). **Quyidagi 13o hali commit qilinmagan** — foydalanuvchi aytganda.
+- **13o — dars materiali va test bog‘lanishi, mavzu testi, «Qayta o‘qish», bank**:
+  - Har darsda 1-material — video (YouTube havolasi ekspertda biriktiriladi; yo‘q bo‘lsa «tayyorlanmoqda»). Har material qaysi tipga (A, B, C)
+    tegishli ekani belgilanadi (`services/lesson_tips.py`; ekspert o‘zgartira oladi), oxirida shu tip savollariga javoblar chiqadi.
+  - Dars testidan yiqilgach — faqat video va xato qilingan tiplar materiali (`lesson_flow.visible`).
+  - Mavzu testi — har dars × tip × 3 daraja bittadan (`test_builder.by_level`), o‘tish 90% (`scoring.pass_min`). Past bo‘lsa faqat xato
+    qilingan darslar qayta o‘zlashtiriladi va keyingi mavzu testi ham faqat shulardan.
+  - «Qayta o‘qish» (`services/lesson_review.py`, `/app/oqim/<dars>/qayta`): o‘zlashtirilgan dars materiallari va testi, hech narsa saqlanmaydi —
+    test holati imzolangan tokenda. Eski «Takrorlash» (natijani o‘chirardi) olib tashlandi.
+  - Ekspertda yangi material turi tanlanadi: matn, rasm, chizma (blok-sxema, graf, diagramma, Scratch, Mermaid), jadval, formula, kod, kod muhiti, eslatma.
+  - «Yechimini ko‘rish» dars testi natijasida ham (xato javobda): `services/solutions.py` — imzolangan `dars.<token>`; AI tutor bankdagi yechish
+    qadamlarini (`data.steps`), «AI bilan batafsil» esa modelning qadam-baqadam yechimini ko‘rsatadi (qadamlar bo‘lmasa model darhol chaqiriladi).
+  - Dizayn: hamma sahifa 1280 px (`--page-wide`), test va o‘qish oynasi 960 px; ≥1200 px ekranda reja, bosh sahifa va profil ikki ustunli
+    (`.plan-grid`, `.home-grid`, `.split-cols`); dars qatoridagi tugmalar — `.btn-xs`. Rejadagi mavzu testi soni endi haqiqiy (`test_n`).
+  - Bank: 650 ta yangi savol (`scripts/qoshimcha/t10–t17.txt` → `scripts/savol_qosh.py` → `app/content/oqim/*.json`), ishchi bazaga yuklandi.
+    Endi har tipning har darajasida kamida 2 tadan tasdiqlangan savol bor.
+- **Testlar**: `PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/testlar.py 3` (3 ta vaqtinchalik baza, fonda). Alohida fayllar — bitta pytest:
   `TEST_DATABASE_URL='postgresql+psycopg://raqamli:raqamli@127.0.0.1:5432/raqamli_test' .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --disable-warnings <fayl>`
 - **Fondagi to‘liq jarayon ketayotganda** kichik testni ham ishga tushirma, kodni ham tahrirlama — soxta xatolar chiqadi.
-- **Baza**: ishchi `raqamli` (migratsiya `f1a6d3c8b502`), 304 dars; savollar: 5425 tasdiqlangan, 1483 ekspert tasdig‘ini kutmoqda, 303 arxivda.
-  Nusxa baza yo‘q. Foydalanuvchi saytni o‘z akkaunti bilan sinayapti: `run.py` (5000) va `ai_service` (5100) uniki — to‘xtatma.
+- **Baza**: ishchi `raqamli` (migratsiya `f1a6d3c8b502`), 304 dars; savollar: 6079 tasdiqlangan, 1483 ekspert tasdig‘ini kutmoqda, 303 arxivda.
+  Savol yuklashdan oldingi zaxira — `zaxira/savol_oldin_1222_2149.dump`. Foydalanuvchi serverlari `run.py` (5000) va `ai_service` (5100) uniki — to‘xtatma.
 - **Nusxa baza** (foydalanuvchi serveri ulangan bo‘lsa `TEMPLATE raqamli` ishlamaydi):
   `docker exec raqamlimuallim-db-1 sh -c "createdb -U raqamli raqamli_nusxa && pg_dump -U raqamli -Fc raqamli | pg_restore -U raqamli -d raqamli_nusxa --no-owner"`.
   Unga alohida portda server ochiladi (`.claude/launch.json` ga vaqtincha yozuv); oxirida server to‘xtatiladi, `launch.json` tiklanadi, `dropdb`.
-- Python o‘zgarsa `run.py` qayta ishga tushishi, brauzerda Ctrl+F5 kerak bo‘lishi mumkin. CSS/JS o‘zgarsa `app/static/sw.js` dagi versiya oshiriladi (hozir `rm-v63`).
+- Python o‘zgarsa `run.py` qayta ishga tushishi, brauzerda Ctrl+F5 kerak bo‘lishi mumkin. CSS/JS o‘zgarsa `app/static/sw.js` dagi versiya oshiriladi (hozir `rm-v65`).
 
 ### Ochiq ishlar
 1. Foydalanuvchi sinovidan keladigan tuzatishlar (rasm yoki «tuzatish N.docx»).
-2. Ekspert ishi: 1483 qoralamani ko‘rib chiqish; 644 darajada bittadan savol bor (sariq ogohlantirish).
+2. Ekspert ishi: 303 darsga YouTube havolasi biriktirish (hozir faqat 1.1.01 da bor); 1483 qoralamani ko‘rib chiqish.
 3. Tekshirilmagan joy: video darsda YouTube videosi oxirigacha qo‘yib ko‘rilmagan (tugma video tugagach ochilishi kerak).
 4. Reja bo‘yicha keyingi bosqichlar — `docs/backend-reja.md` (16–17). Dars ovozi (TTS) va o‘qituvchi rejimi 20.12 olib tashlangan.
 
@@ -808,3 +819,20 @@ o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalar
 - `qoshimcha-yuklash` ni ishchi bazada yurgizmang: fayl 22.12 dagi bank tuzatishlaridan eski, nusxa bazada 254 savolni qaytarib yozdi.
 - Testlar: to‘liq (3 qismda) 1642 tadan 1641 tasi o‘tdi; yiqilgani yangi testning o‘zidagi xato edi, tuzatilgach shu fayl 40/40 o‘tdi. AI xizmati: 204/204.
   Kichik testlarda ham `TEST_DATABASE_URL` / `AI_TEST_DATABASE_URL` ni `127.0.0.1` bilan bering: `localhost` har ulanishda 5 soniya kutadi.
+
+## 2026-12-22 (kech tun): 13o davomi — dizayn va oflayn darslar
+- Bosh sahifa: «bugungi yo‘l» kartasi (`home.html` `.route*`): chapda navbatdagi dars va mavzu bekatlari, o‘ngda bugungi ishlar.
+- O‘qituvchi bo‘limlari sarlavhasi — `_ui.html` `ai_head(title, lead, ico, asks, flat)`: AI halqali belgi, nuqtalar to‘ri, AI tutorga tayyor savol (`?q=`).
+  Ikkalasining foni bitta `--ai-grad` (faqat gradient, shakllarsiz), chegarasi `.ai-card` niki kabi.
+- «Natijalarim»: sarlavha, ko‘rsatkichlar va saralash aylantirganda qotadi (`.res-sticky`); telefonda sarlavha chiqib ketadi.
+- «Keyingi sertifikat» bloki olib tashlandi. **Oflayn darslar butunlay olib tashlandi** (`services/offline.py`, `js/offline.js`, API); javoblar navbati
+  qoldi. `ATTEMPT_STATUS` dagi `offline` faqat bazadagi CHECK uchun turibdi.
+- Test sahifasi: 16 tadan ko‘p savolda kalkulyator raqamlar panelining o‘ng tomonida (`.q-layout.is-many`, ≥ 1120 px), oz bo‘lsa ostida.
+- Dars oynasidagi asosiy tugmalar `btn-sm`: foydalanuvchi katta tugmalarni yoqtirmaydi.
+- To‘liq test (22.12, commit oldidan): 1639 tadan 1638 tasi o‘tdi; yiqilgani `test_errors_page` dagi eski havola edi, tuzatilib `test_plan.py` qayta o‘tdi.
+- AI tutor yuklamasi (koddan): `tutor` zanjiri 4 bepul model, jami ≈ 120 so‘rov/daqiqa; kuniga ≈ 1800 + Gemma 14 000 (oxirgi holati — ketma-ket
+  xatolar). Foydalanuvchiga 20 ta/kun, 30 ta/soat. 1000 kishilik yuklama sinalmagan.
+- «Darsga o‘tish» (natijalar, xatolar): `/app/oqim/<dars>/material` — darsning materiali, testi emas. O‘tilgan dars — «Qayta o‘qish»; testi boshlangan
+  yoki yiqilgan dars — material faqat ko‘rish uchun, holat o‘zgarmaydi; o‘qilayotgan yoki yopiq dars — oqim qoidasi bo‘yicha.
+- Test natijasi sahifalaridan «Xatolarimni tushuntir» tugmasi olib tashlandi (har savolda «Yechimini ko‘rish» bor).
+- «Natijalarim»: tur tanlansa uch ko‘rsatkich va grafik shu turniki (`attempts.totals_by`).

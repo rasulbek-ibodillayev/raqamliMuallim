@@ -3,7 +3,7 @@
 O'quv testlarida (attestatsiya testidan tashqari hammasi) bitta javobli savol, to'g'ri javobi qisqa bo'lsa — butun son yoki
 3 belgigacha matn (masalan, «CB», «Kb») — variantlarsiz beriladi: o'quvchi javobni o'zi yozadi. Bankdagi savol o'zgarmaydi: urinishga
 (settings_snapshot.typed) bog'liq holda nusxasi ochiq savolga aylantiriladi (attempts._snapshots), shuning uchun
-pleyer, baholash, natija va oflayn paket odatdagi ochiq savol kabi ishlaydi. Oldin boshlangan testlar o'zgarmaydi.
+pleyer, baholash, natija odatdagi ochiq savol kabi ishlaydi. Oldin boshlangan testlar o'zgarmaydi.
 
 Ekspert savol bo'yicha boshqaradi: data.typed — True (yoziladi, agar javob shakli fits() ga mos bo'lsa) / False (hech qachon) / yo'q (avto);
 data.typed_accept — qo'shimcha to'g'ri yozilishlar (masalan, «DNS» va «Domain Name System»).

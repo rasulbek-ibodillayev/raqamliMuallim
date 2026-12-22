@@ -39,7 +39,7 @@
 <form id="answer" data-leave-guard x-data="rmTestPlayer({{ cfg|tojson|forceescape }})"
       x-effect="$dispatch('rm-q-tick', { text: fmt(left), left: left === null ? 999 : left }); $dispatch('rm-q-online', online); $dispatch('rm-q-state', { cur: cur, last: cur === cfg.questions.length - 1, busy: finishing, paused: paused })"
       @submit.prevent="next()" @rm-q-prev.window="go(cur - 1)" @change="save()" @input.debounce.400ms="save()">
-  <div class="q-layout">
+  <div class="q-layout {{ 'is-many' if qs|length > 16 }}">
   <div class="q-main">
   {# To'xtatilganda vaqt to'xtaydi va savollar yopiladi: test «Testlar» bo'limida yakunlanmagan bo'lib turadi #}
   <div class="card card-pad stack items-start" x-show="paused" x-cloak role="status">

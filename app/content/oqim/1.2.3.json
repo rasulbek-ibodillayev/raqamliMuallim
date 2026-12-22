@@ -350,6 +350,20 @@
         "ASCII da «0» … «9» kodlari 48 … 57 (00110000 … 00111001).",
         "00110101 = 53, 00111001 = 57, 00110000 = 48; 65 — «A», 47 — «/»."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Tekis kodli xabar uzunligi 24 bit, har belgi 3 bit bilan kodlangan. Xabarda nechta belgi bor?",
+       "qadamlar": [
+        "24 : 3 = 8."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       }
       }
      ]
     }
@@ -587,6 +601,20 @@
        "answer": {
         "value": "2"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Harflar kodlari: A — 1, B — 00, C — 01. 00101 xabarini dekodlang.",
+       "qadamlar": [
+        "00 — B, 1 — A, 01 — C."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "BAC"
+       }
       }
      ]
     },
@@ -671,6 +699,35 @@
        },
        "answer": {
         "value": "6"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Harflar kodlari: A — 0, B — 10, C — 110, D — 111. «BACDA» so‘zining kodi necha bitdan iborat?",
+       "qadamlar": [
+        "2 + 1 + 3 + 3 + 1 = 10."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Xabarda A harfi 20 marta, B — 8, C — 2, D — 2 marta uchraydi. Kodlar: A — 0, B — 10, C — 110, D — 111. Butun xabar necha bit?",
+       "qadamlar": [
+        "20 · 1 + 8 · 2 + 2 · 3 + 2 · 3.",
+        "20 + 16 + 6 + 6 = 48."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "48"
        }
       }
      ]
@@ -804,6 +861,44 @@
        "qadamlar": [
         "11010 → 110 | 10 to‘g‘ri; 01110 → 0 | 111 | 0 to‘g‘ri.",
         "1101 va 1011 oxirida ortiqcha bitlar qoladi. Javob 2."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Harflar kodlari: A — 0, B — 10, C — 11. Quyidagilardan qaysi yozuv oxirigacha to‘liq dekodlanmaydi?",
+       "qadamlar": [
+        "0111: A (0), C (11), keyin 1 qoladi.",
+        "1 bilan boshlanadigan kod to‘liq emas."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "0110",
+         "1011",
+         "1100",
+         "0111"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Harflar kodlari: A — 0, B — 10, C — 110, D — 111. Xabarlardan nechtasi oxirigacha to‘liq dekodlanadi? 1) 0110 2) 1011 3) 111010",
+       "qadamlar": [
+        "0110: A, C — to‘liq.",
+        "1011: B, keyin 11 — to‘liq emas.",
+        "111010: D, A, B — to‘liq."
        ],
        "type": "open",
        "data": {
@@ -1181,6 +1276,37 @@
         "Yangi kod mavjud kodlardan biri bilan boshlanmasligi va o‘zi ularning boshi bo‘lmasligi kerak.",
         "Mos keladi: 001."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Kodlar 0 va 10 tanlangan. Fano sharti saqlanib, yana ko‘pi bilan nechta ikki bitli kod qo‘shish mumkin?",
+       "qadamlar": [
+        "Ikki bitli kodlar: 00, 01 — 0 bilan boshlanadi, 10 band.",
+        "Faqat 11 qoladi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Harflar kodlari: A — 01, B — 1, C — 001. D harfi uchun Fano shartini buzmaydigan eng qisqa kodning uzunligi necha bit?",
+       "qadamlar": [
+        "1 bilan boshlanuvchi hamma kod band, 01 ham band.",
+        "00 — C ning boshlanishi, mumkin emas.",
+        "000 — mumkin, uzunligi 3."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
       }
      ]
     }
@@ -1508,6 +1634,36 @@
        "answer": {
         "value": "4"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "A harfining kodi — 10. Fano sharti saqlanishi uchun B va C harflari kodlari uzunliklari yig‘indisining eng kichik qiymati nechaga teng?",
+       "qadamlar": [
+        "B — 0 (1 bit), C — 11 (2 bit).",
+        "1 + 2 = 3."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Harflar kodlari: A — 00, B — 01. Fano sharti saqlanishi uchun C, D va E harflari kodlari uzunliklari yig‘indisining eng kichik qiymati nechaga teng?",
+       "qadamlar": [
+        "Bo‘sh qolgani — 1 bilan boshlanadigan kodlar.",
+        "10, 110, 111: 2 + 3 + 3 = 8."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       }
       }
      ]
     }
@@ -1684,6 +1840,22 @@
        "answer": {
         "value": "84"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "«TOSHKENT» so‘zi harflari (8 ta belgi) eng kam bitli tekis kod bilan kodlandi. So‘z kodi jami necha bit?",
+       "qadamlar": [
+        "Turli harflar: T, O, S, H, K, E, N — 7 ta.",
+        "7 ta harfga 3 bit.",
+        "8 · 3 = 24."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       }
       }
      ]
     },
@@ -1787,6 +1959,36 @@
        "answer": {
         "value": "100"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Tekis kod: A — 00, B — 01, C — 10, D — 11. «DAB» so‘zining kodini yozing.",
+       "qadamlar": [
+        "D — 11, A — 00, B — 01.",
+        "Ketma-ket: 110001."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "110001"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "A, B, C, D, E, F harflari 000 dan boshlab o‘sish tartibida 3 bitli tekis kod oldi. E harfining kodini yozing.",
+       "qadamlar": [
+        "A — 0, B — 1, C — 2, D — 3, E — 4.",
+        "4 = 100₂."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100"
+       }
       }
      ]
     },
@@ -1882,6 +2084,35 @@
        },
        "answer": {
         "value": "16"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "20 ta turli belgidan iborat xabar tekis kod bilan kodlandi. Bitta belgi kodi kamida necha bit?",
+       "qadamlar": [
+        "2⁴ = 16 yetmaydi, 2⁵ = 32 yetadi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Alifboda 26 ta harf va 10 ta raqam bor. Tekis kod uzunligini o‘zgartirmay, unga yana ko‘pi bilan nechta belgi qo‘shish mumkin?",
+       "qadamlar": [
+        "36 ta belgiga 6 bit kerak.",
+        "2⁶ = 64, 64 − 36 = 28."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "28"
        }
       }
      ]
@@ -2124,6 +2355,21 @@
         "N = mⁿ ni hisoblang.",
         "2⁶ = 4³ = 8² = 64; 3⁴ = 81, 6² = 36."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "3 harfli alifbodan tuzilgan, uzunligi 1, 2 yoki 3 bo‘lgan so‘zlar jami nechta?",
+       "qadamlar": [
+        "3 + 3² + 3³.",
+        "3 + 9 + 27 = 39."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "39"
+       }
       }
      ]
     },
@@ -2210,6 +2456,36 @@
        },
        "answer": {
         "value": "66924"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Kod bitta raqam (0–9) va undan keyingi bitta harfdan (A yoki B) iborat. Nechta turli kod bor?",
+       "qadamlar": [
+        "10 · 2 = 20."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "20"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Avtomobil raqami 3 ta raqam va 2 ta lotin harfidan (26 ta) iborat, 000 raqami ishlatilmaydi. Nechta turli raqam tuzish mumkin?",
+       "qadamlar": [
+        "Raqamlar qismi: 1000 − 1 = 999.",
+        "Harflar qismi: 26 · 26 = 676.",
+        "999 · 676 = 675 324."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "675324"
        }
       }
      ]
@@ -2536,6 +2812,21 @@
        },
        "answer": {
         "value": "9"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "A va B harflaridan tuzilgan 4 harfli so‘zlardan nechtasi B bilan tugaydi (harflar takrorlanishi mumkin)?",
+       "qadamlar": [
+        "Oxirgi harf aniq, qolgan 3 o‘rin 2 xildan.",
+        "2³ = 8."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
        }
       }
      ]
@@ -3076,6 +3367,49 @@
         "011 → 1, 100 → 0, 110 → 1, 000 → 0.",
         "Asl kod: 1010."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Har bit 3 marta takrorlab uzatiladi. 5 bitli xabarni uzatish uchun jami necha bit yuboriladi?",
+       "qadamlar": [
+        "5 · 3 = 15."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Har bit 3 marta takrorlab uzatildi. Qabul qilindi: 101 000 011. Asl kod qanday (ko‘pchilik ovoz)?",
+       "qadamlar": [
+        "101 → 1, 000 → 0, 011 → 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "101"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Har bit 3 marta takrorlab uzatildi. Qabul qilindi: 110 010 101 001 111. Asl kod qanday?",
+       "qadamlar": [
+        "110 → 1, 010 → 0, 101 → 1.",
+        "001 → 0, 111 → 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10101"
+       }
       }
      ]
     },
@@ -3175,6 +3509,36 @@
        },
        "answer": {
         "value": "1000"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "1100 XOR 1010 natijasini yozing.",
+       "qadamlar": [
+        "Har xil bitlar — 1, bir xillari — 0: 0110.",
+        "Boshidagi nolsiz: 110."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "110"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "X XOR 1100 = 1011 bo‘lsa, X XOR 1000 natijasini yozing.",
+       "qadamlar": [
+        "X = 1011 XOR 1100 = 0111.",
+        "0111 XOR 1000 = 1111."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1111"
        }
       }
      ]

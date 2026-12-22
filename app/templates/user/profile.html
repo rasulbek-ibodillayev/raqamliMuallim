@@ -2,12 +2,15 @@
 {% block title %}{{ _("Profil") }}{% endblock %}
 {% block content %}
 <div class="pt-16 stack stack-xl" x-data="{ open: '{{ open or '' }}', saved: '' }" @rm-saved="open = ''; saved = $event.detail">
-  <div class="row">
-    <span class="avatar lg">{{ acct.initials }}</span>
-    <div><h1 class="text-h2l">{{ acct.first }} {{ acct.last }}</h1><p class="muted num">{{ acct.phone }}</p></div>
+  <div class="ai-head">
+    <span class="ai-orb"><b>{{ acct.initials }}</b></span>
+    <div class="ai-head-text"><h1>{{ acct.first }} {{ acct.last }}</h1><p class="muted num">{{ acct.phone }}</p></div>
   </div>
 
   <div class="alert alert-green" x-show="saved" x-cloak x-transition role="status">{{ icon("check-circle") }}<span x-text="saved"></span></div>
+
+  <div class="split-cols">
+  <div class="stack stack-xl">
 
   <section class="stack stack-sm">
     <h2 class="eyebrow">{{ _("Akkaunt") }}</h2>
@@ -66,6 +69,8 @@
     </div>
   </section>
 
+  </div>
+  <div class="stack stack-xl">
   <section class="stack stack-sm">
     <h2 class="eyebrow">{{ _("Ko‘rinish") }}</h2>
     <div class="card list">
@@ -116,6 +121,8 @@
       <div class="justify-end row"><button class="btn btn-ghost" type="button" @click="del = false">{{ _("Bekor qilish") }}</button>
         <button class="btn btn-danger" type="submit" :disabled="busy || !sure">{{ icon("trash", "ico-sm") }}{{ _("O‘chirish") }}</button></div>
     </form>
+  </div>
+  </div>
   </div>
 </div>
 {% endblock %}

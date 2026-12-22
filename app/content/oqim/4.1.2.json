@@ -239,6 +239,21 @@
         "Darajalar yig‘indisi qirralar sonining 2 baravariga teng — u doim juft.",
         "Yig‘indisi toq bo‘lganlarini chiqarib tashlang."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Grafda 5 ta uch bor, darajalari: 4, 3, 3, 2, 2. Qirralar soni nechta?",
+       "qadamlar": [
+        "Darajalar yig‘indisi 14.",
+        "Har qirra ikki marta sanaladi: 14 / 2 = 7."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       }
       }
      ]
     },
@@ -321,6 +336,35 @@
        },
        "answer": {
         "value": "3"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "4 ta do‘st bir-biri bilan bir martadan qo‘l berib ko‘rishdi. Nechta ko‘rishish bo‘ldi?",
+       "qadamlar": [
+        "To‘liq graf: 4 · 3 / 2 = 6."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bir davrali turnirda jami 45 ta o‘yin o‘ynaldi (har juftlik bir marta). Nechta jamoa qatnashgan?",
+       "qadamlar": [
+        "n(n − 1) / 2 = 45 → n(n − 1) = 90.",
+        "10 · 9 = 90, n = 10."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
        }
       }
      ]
@@ -549,6 +593,21 @@
        "answer": {
         "value": "1"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "6 uchli yo‘nalishsiz grafning qo‘shnilik jadvalida 22 ta katak to‘ldirilgan. Graf to‘liq bo‘lishi uchun yana nechta qirra kerak?",
+       "qadamlar": [
+        "Jadvalda har qirra 2 katak: 22 / 2 = 11 qirra.",
+        "To‘liq grafda 6 · 5 / 2 = 15. 15 − 11 = 4."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       }
       }
      ]
     },
@@ -662,6 +721,42 @@
         "Katak to‘ldirilgan — uchlar qirra bilan tutashgan.",
         "Yo‘nalishsiz grafda jadval simmetrik: A–D bo‘lsa, D–A ham."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Jadval: A–B: 3; B–C: 6; C–D: 2; A–D: 7. Barcha yo‘llar uzunliklari yig‘indisi?",
+       "qadamlar": [
+        "3 + 6 + 2 + 7 = 18."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "18"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Yo‘nalishsiz graf qirralari: A–B, B–C, C–D, D–A, A–C. Qo‘shnilik jadvalida qaysi ikkita katak bo‘sh (bosh diagonaldan tashqari)?",
+       "qadamlar": [
+        "4 uchda 6 ta juftlik bor, qirrasi yo‘g‘i faqat B–D.",
+        "Jadval simmetrik, shuning uchun 2 ta katak bo‘sh."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "A qatori C ustuni va C qatori A ustuni",
+         "B qatori D ustuni va D qatori B ustuni",
+         "B qatori C ustuni va C qatori B ustuni",
+         "A qatori D ustuni va D qatori A ustuni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -1244,6 +1339,22 @@
        "answer": {
         "value": "11"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bir tomonlama yo‘llar: A→B, A→C, A→D, B→E, C→B, C→E, C→D, D→F, E→F, E→G, F→G. A dan G ga nechta turli yo‘l bor?",
+       "qadamlar": [
+        "A = 1, C = 1, B = 1 + 1 = 2, D = 1 + 1 = 2.",
+        "E = B + C = 3, F = D + E = 5.",
+        "G = E + F = 8."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       }
       }
      ]
     },
@@ -1359,6 +1470,43 @@
        },
        "answer": {
         "value": "2"
+       }
+      },
+      {
+       "difficulty": "easy",
+       "text": "Bir tomonlama yo‘llar: A→B, A→C, B→D, C→D, D→E, D→F, E→F. A dan F ga, C orqali o‘tadigan nechta yo‘l bor?",
+       "qadamlar": [
+        "A dan C ga 1 ta yo‘l.",
+        "C→D, D dan F ga: to‘g‘ridan-to‘g‘ri va E orqali — 2 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "«X orqali o‘tmaydigan» yo‘llar soni qanday topiladi?",
+       "qadamlar": [
+        "Har bir yo‘l yo X orqali o‘tadi, yo o‘tmaydi.",
+        "Shu natijani X uchini grafdan o‘chirib sanash ham beradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "jami yo‘llardan X orqali o‘tadiganlari ayiriladi",
+         "boshdan X gacha yo‘llar X dan oxirgacha yo‘llarga ko‘paytiriladi",
+         "X ga kiruvchi yo‘llar qo‘shiladi",
+         "jami yo‘llar 2 ga bo‘linadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
        }
       }
      ]
@@ -1569,6 +1717,34 @@
         "Barg — farzandi yo‘q uch.",
         "Barglar: 3, 5, 7, 8, 9."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Daraxtda 18 ta uch bor. Qirralar soni nechta?",
+       "qadamlar": [
+        "Daraxtda qirralar uchlardan 1 ta kam: 18 − 1 = 17."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "To‘liq ikkilik daraxtning ildizi 1-sathda, oxirgi 5-sathgacha hamma sath to‘lgan. Jami nechta uch bor?",
+       "qadamlar": [
+        "1 + 2 + 4 + 8 + 16 = 31 = 2⁵ − 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "31"
+       }
       }
      ]
     },
@@ -1709,6 +1885,35 @@
        },
        "answer": {
         "value": "7"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Uchlik daraxtda har ichki tugunning aniq 3 ta bolasi bor, ildiz 1-sathda, barglar hammasi 3-sathda. Barglar soni nechta?",
+       "qadamlar": [
+        "2-sathda 3 ta tugun, 3-sathda 3 · 3 = 9 ta barg."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Olimpiya tizimida (yutqazgan chiqadi) 25 ta o‘yinchi qatnashdi, ayrimlari 1-turni o‘yinsiz o‘tdi. Chempion aniqlanguncha nechta o‘yin o‘ynaladi?",
+       "qadamlar": [
+        "Har o‘yinda bitta o‘yinchi chiqib ketadi.",
+        "24 o‘yinchi chiqishi kerak — 24 o‘yin."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
        }
       }
      ]
@@ -1972,6 +2177,21 @@
        "answer": {
         "value": "5"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "O‘yinchi uyumga 1 ta tosh qo‘shishi yoki toshlar sonini 2 marta oshirishi mumkin. Uyumda 14 ta yoki undan ko‘p tosh hosil qilgan yutadi. Birinchi o‘yinchi bir yurishda yutadigan eng kichik boshlang‘ich tosh soni?",
+       "qadamlar": [
+        "7 · 2 = 14 — yutadi.",
+        "6 · 2 = 12 < 14 — yetmaydi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       }
       }
      ]
     },
@@ -2083,6 +2303,36 @@
         "n 4 ga karrali bo‘lsa — yutqazishli, aks holda — yutuqli.",
         "12 va 16 — yutqazishli."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Uyumda n ta tosh. O‘yinchilar navbat bilan 1 yoki 2 ta tosh oladi; oxirgi toshni olgan yutadi. n = 8 da birinchi o‘yinchi yutish uchun birinchi yurishda nechta tosh olishi kerak?",
+       "qadamlar": [
+        "Raqibga 3 ga karrali son qoldirish kerak.",
+        "8 − 2 = 6."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Uyumda n ta tosh. O‘yinchilar navbat bilan 1, 2, 3 yoki 4 ta tosh oladi; oxirgi toshni olgan yutadi. 1 dan 30 gacha n larning nechtasida ikkinchi o‘yinchi yutadi (ikkalasi ham to‘g‘ri o‘ynasa)?",
+       "qadamlar": [
+        "Ikkinchi o‘yinchi n = 5 ga karrali bo‘lganda yutadi.",
+        "5, 10, 15, 20, 25, 30 — 6 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       }
       }
      ]
     }

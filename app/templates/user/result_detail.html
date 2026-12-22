@@ -33,11 +33,8 @@
     <p class="small muted">{{ _("Aynan shu savollar emas — shu turdagi va shu mavzulardan yangi savollar beriladi. Natija «Natijalarim» bo‘limiga yangi qator bo‘lib qo‘shiladi.") }}</p>
     <div class="row wrap">
       <a class="btn btn-primary" href="{{ retry }}">{{ icon("refresh", "ico-sm") }}{{ _("Qayta topshirish") }}</a>
-      <a class="btn btn-ai" href="{{ url_for('user.tutor', q='Xatolarimni tushuntir: ' ~ r.name) }}">{{ icon("sparkle", "ico-sm") }}{{ _("Xatolarimni tushuntir") }}</a>
     </div>
   </section>
-  {% elif r.pct < 100 %}
-  <div class="row wrap"><a class="btn btn-ai" href="{{ url_for('user.tutor', q='Xatolarimni tushuntir: ' ~ r.name) }}">{{ icon("sparkle", "ico-sm") }}{{ _("Xatolarimni tushuntir") }}</a></div>
   {% endif %}
 </div>
 {% include "partials/objection_sheet.html" %}

@@ -292,6 +292,28 @@
         "Vektor tasvir formulalar bilan saqlanadi.",
         "Fotosurat va piksel tahriri — rastr grafikaning kuchli tomoni."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Vektor tasvirni ekranga yoki PNG ga chiqarish uchun piksellarga aylantirish nima deyiladi?",
+       "qadamlar": [
+        "Vektor → rastr — rasterizatsiya.",
+        "Teskarisi, rastr → vektor — trassirovka."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "rasterizatsiya (растеризация)",
+         "trassirovka",
+         "interpolyatsiya",
+         "kalibrlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -387,6 +409,49 @@
        "answer": {
         "keys": [
          1
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Qaysi dastur rastr grafik muharrir hisoblanadi?",
+       "qadamlar": [
+        "GIMP piksellar bilan ishlaydi.",
+        "Qolganlari — vektor muharrirlar."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "CorelDRAW",
+         "GIMP",
+         "Inkscape",
+         "Adobe Illustrator"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Fotosuratdan plakat (3 × 2 m) uchun yirik yozuv va belgi chiziladi, keyin turli o‘lchamda bosiladi. Yozuv va belgi qaysi muharrirda chizilgani ma’qul?",
+       "qadamlar": [
+        "Vektor shakllar formulalar bilan saqlanadi, istalgan o‘lchamda aniq chiqadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "rastr muharrirda — ranglari ko‘proq",
+         "matn muharririda — yozuv borligi uchun",
+         "vektor muharrirda — kattalashganda sifati buzilmaydi",
+         "farqi yo‘q — ikkalasi bir xil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
         ]
        }
       }
@@ -789,6 +854,28 @@
          0
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Fotosurat keyinchalik tahrirlanadi, sensordan olingan hamma ma’lumot siqilmasdan saqlansin. Fotoapparatda quyidagilardan qaysi format tanlanadi?",
+       "qadamlar": [
+        "RAW — sensorning qayta ishlanmagan ma’lumoti.",
+        "JPEG yo‘qotish bilan siqadi, GIF da 256 ta rang."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "RAW",
+         "JPEG",
+         "GIF",
+         "WebP (yo‘qotishli)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1151,6 +1238,28 @@
          1
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "CMYK modelida C = 100%, M = 0%, Y = 100%, K = 0% qaysi rangni beradi?",
+       "qadamlar": [
+        "Havorang (C) qizilni, sariq (Y) ko‘kni yutadi.",
+        "Yashil nur qaytadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ko‘k",
+         "yashil",
+         "qizil",
+         "binafsha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -1250,6 +1359,43 @@
         "keys": [
          2
         ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "RGB modelida (0, 0, 0) va (255, 255, 0) mos ravishda qaysi ranglar?",
+       "qadamlar": [
+        "Nur yo‘q — qora.",
+        "Qizil + yashil = sariq."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "oq va sariq",
+         "qora va sariq",
+         "qora va binafsha",
+         "oq va havorang"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "RGB (200, 100, 50) rangi uchun har kanal 255 gacha to‘ldiruvchi (inversiya) rang topildi. Yangi rangning G va B qiymatlari yig‘indisi?",
+       "qadamlar": [
+        "Inversiya: 255 − 200 = 55, 255 − 100 = 155, 255 − 50 = 205.",
+        "155 + 205 = 360."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "360"
        }
       }
      ]
@@ -1639,6 +1785,21 @@
        "answer": {
         "value": "10"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "15 × 10 dyuymli surat 200 dpi bilan skaner qilindi. Tasvirda necha million piksel bor?",
+       "qadamlar": [
+        "15 · 200 = 3000, 10 · 200 = 2000.",
+        "3000 · 2000 = 6 000 000."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       }
       }
      ]
     }
@@ -1973,6 +2134,28 @@
          1
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Uch o‘lchamli qahramon yaratish, uni harakatlantirish va tayyor videoni montaj qilish uchun mos dasturlar qatori qaysi?",
+       "qadamlar": [
+        "Blender — 3D modellash va animatsiya, Premiere — video montaj.",
+        "Audacity tovush, InDesign sahifalash uchun."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Blender, Blender, Adobe Premiere",
+         "Photoshop, Blender, Illustrator",
+         "InDesign, Paint, Audacity",
+         "CorelDRAW, Audacity, Premiere"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -2041,6 +2224,36 @@
        },
        "answer": {
         "value": "19"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "BAHOR so‘zi animatsiyasi: har harf 3 kadrda yoziladi, harflar orasida 1 ta bo‘sh kadr (oxirgisidan keyin yo‘q). Jami nechta kadr?",
+       "qadamlar": [
+        "5 ta harf: 15 kadr, 4 ta oraliq: 4 kadr.",
+        "15 + 4 = 19."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "19"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Animatsiya 24 kadr/s tezlikda 10 soniya davom etadi. Har 4 kadrda bitta yangi rasm chiziladi, qolganlari takrorlanadi. Nechta rasm chizish kerak?",
+       "qadamlar": [
+        "Jami 24 · 10 = 240 kadr.",
+        "240 / 4 = 60."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "60"
        }
       }
      ]
@@ -2238,6 +2451,21 @@
        },
        "answer": {
         "value": "12"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Siqilmagan stereo tovush: 40000 Hz, 16 bit, 2 kanal, 30 soniya. Hajmi necha kilobayt (1 kilobayt = 1000 bayt deb oling)?",
+       "qadamlar": [
+        "40000 · 2 bayt · 2 kanal · 30 = 4 800 000 bayt.",
+        "4800 kilobayt."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4800"
        }
       }
      ]
@@ -2451,6 +2679,28 @@
          "kodek va pleyer",
          "konteyner va kodek",
          "pleyer va subtitr formati"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Video bitreyti ikki marta kamaytirildi, o‘lchami va davomiyligi o‘zgarmadi. Nima bo‘ladi?",
+       "qadamlar": [
+        "Bitreyt — 1 soniyaga ajratilgan ma’lumot.",
+        "U kamaysa hajm ham, sifat ham kamayadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "fayl kattalashadi, sifat oshadi",
+         "davomiylik ikki marta kamayadi",
+         "fayl kichrayadi, tasvir sifati pasayadi",
+         "kadrlar soni ikki marta kamayadi"
         ]
        },
        "answer": {

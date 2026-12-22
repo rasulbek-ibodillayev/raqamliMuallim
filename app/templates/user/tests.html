@@ -9,9 +9,8 @@
   3) Majburiy testlar — taxminiy sana bilan qulflangan; navbati kelganda ochiladi va o'quv rejaga qo'shiladi.
   Yakunlanmagan testlar bazadan. Namunada (ishlab chiqishda): ?oylik=1 — yakunlanmagan majburiy (oylik) test, ?kun=boshqa.
 #}
-{% block page_class %}page-wide{% endblock %}
 {% block content %}
-{% call page_head(_("Testlar")) %}{% endcall %}
+{{ ai_head(_("Testlar"), _("Bilimingizni sinang: har natija o‘quv rejangizni aniqlashtiradi."), "clipboard", [_("Attestatsiya testiga qanday tayyorlanay?")]) }}
 <div class="stack stack-xl" x-data="{ gone: [] }">
 
   {% if blocker %}

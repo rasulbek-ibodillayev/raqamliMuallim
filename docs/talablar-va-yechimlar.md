@@ -315,22 +315,14 @@ sertifikat chiqmasin).
 
 ## 6. PWA va oflayn
 
-Bor: o'rnatish, sahifalar keshi, pleyer (javoblar qurilmada, internet tiklanganda yuboriladi), «Oflayn paket» (10c, 2026-11-26).
+Bor: o'rnatish, sahifalar keshi, pleyer (javoblar qurilmada, internet tiklanganda yuboriladi).
 AI tutor oflaynda faqat avvalgi javoblarni ko'rsatadi.
 
-**Oflayn paket** — mavzu darslari, rasmlari va oldindan tayyorlangan dars testlari (kalitsiz) bir bosishda yuklanadi:
-
-- Serverda fayl yo'q: odatdagi sahifalar brauzer keshiga (`rm-pack`) yoziladi. 4 darslik mavzu 3 ta testi bilan — 122 KB (o'lchandi).
-- Tayyor test — `status = offline` urinish. Savollari band (boshqa testga tushmaydi), lekin «yakunlanmagan» va «berilgan» emas; birinchi
-  javob kelganda boshlanadi. Onlayn shu dars testi boshlansa, o'sha test ishlatiladi: savol behuda sarflanmaydi.
-- Internetsiz keyingi dars joriy dars testi topshirilgach ochiladi (natijani server keyin baholaydi; 70% dan past bo'lsa, dars odatdagidek
-  qayta o'zlashtiriladi).
-- Cheklar: paket 30 MB, 10 ta mavzu, 30 kun. Paket o'chirilsa yoki muddati o'tsa, boshlanmagan testlar o'chib, savollari bankka qaytadi.
-- Keshdan ochilgan sahifaning himoya tokeni eskirgan bo'lsa, pleyer yangisini olib qayta yuboradi. Chiqishda yuborilmagan javoblar
-  bo'lsa ogohlantiriladi.
+**Oflayn paket (10c) 2026-12-22 da foydalanuvchi so'rovi bilan olib tashlandi**: menyu, sahifa, yuklash API va `rm-pack` keshi yo'q.
+Qoldi: javoblar navbati, eskirgan tokenni yangilash, chiqishda ogohlantirish va «Internet yo'q» sahifasi.
 
 Tuzatildi: internetsiz ochiladigan sahifa kirish talab qilardi va kirmasdan o'rnatilgan ilovada ochilmasdi; endi ommaviy `/oflayn`.
-Mavzu, kunlik va bosqichli testlar paketga kirmaydi (boshlangani keshdan davom etadi).
+Boshlangan test keshdan davom etadi.
 
 **Attestatsiya vaqti (qaror, 2026-11-26): vaqt tugagach test yakunlanadi, javob berilgan savollar tekshiriladi, javobsizlari 0 ball.**
 
@@ -604,7 +596,7 @@ Keyinroq: dasturlash darslarida kod ishga tushiriladigan muhit (Pyodide, faqat s
 ## 15. Dars oqimi masala turlari bo'yicha va sodda tushuntirish (qaror 2026-12-06, «dars reja 06.12.docx»)
 
 - Dars — masala turlari: kirish savoli → nazariya → yechish usuli → yarim yechilgan → mustaqil masala; dars va mavzu testi
-  har turdan bittadan, < 70% — qayta (mavzuda faqat xato qilingan darslar). Kontent: `app/content/oqim/<mavzu>.json`,
+  har turdan bittadan, < 70% — qayta (22.12 dan boshqacha, quyidagi 16-bo'lim). Kontent: `app/content/oqim/<mavzu>.json`,
   `flask oqim-yuklash`. Mavzular birma-bir: foydalanuvchi to'liq tekshiradi, keyin keyingisi.
 - Matnli javobi 3 belgidan uzun savol — yopiq (variantli) test; yoziladigan javob faqat butun son (uzunligi muhim emas) yoki 3 belgigacha matn.
   Kasr sonli javob (2,5; 0.75; 101,11₂) — yopiq test (22.12, `typed_answer.problem`, hamma manba uchun).
@@ -620,6 +612,16 @@ Keyinroq: dasturlash darslarida kod ishga tushiriladigan muhit (Pyodide, faqat s
 - Natija tahlilida xato savoldan o'z darsiga «Darsga o'tish» (dars oqimi / dars joyi / mavzu); «Xatolarim» ham shunday.
 - 1.1 yakuni: katalog mazmuni to'liq (tarix, ma'lumot–axborot–bilim, KiB, SI va katta ma'lumotlar) + «Informatika STEM
   5-7» 2-mavzusidan uzatish tezligi va alifbo quvvati turlari va savollari: 18 tur.
+
+## 16. Dars materiali, mavzu testi va «Qayta o'qish» (foydalanuvchi qarori 2026-12-22)
+
+- Har darsda 1-material — video (YouTube, havolani ekspert biriktiradi). Dars testi savollarining javoblari dars materiallarida beriladi.
+- Dars testi: har tipdan Oson, O'rta, Qiyin — bittadan. Yiqilgan o'quvchiga faqat video va xato qilgan tiplari materiali ko'rsatiladi.
+- Mavzu testi: har darsning har tipidan 3 darajada bittadan. O'tish — 90%. Past bo'lsa faqat xato qilingan darslar qayta o'zlashtiriladi,
+  keyingi mavzu testi ham faqat shu darslardan (o'quvchi biladigan testini qayta ishlamasin). Savollar ko'p bo'lgani uchun test uzunroq.
+- «Qayta o'qish»: o'zlashtirilgan darsning hamma materiali va testi xohlagancha ochiladi. Yechim: test holati bazada emas, sahifadagi
+  imzolangan tokenda — natija, xato, ko'rilgan savol, statistika va foizga hech narsa yozilmaydi (`tests/test_lesson_review.py` hamma jadvalni solishtiradi).
+- Yangi material usullari: matn, rasm, chizma, jadval, formula, dastur kodi, kod muhiti, eslatma. Chizmani ekspert oddiy matn bilan yozadi, sayt o'zi chizadi.
 
 ## Manbalar
 

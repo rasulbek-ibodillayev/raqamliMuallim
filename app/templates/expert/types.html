@@ -70,7 +70,8 @@
         {{ icon("note", "ico-sm faint") }}
         <span class="topic-toggle-text"><b>{{ t.t.code }}</b> <span class="strong">{{ t.t.title }}</span>
           <span class="xs muted">· {{ t.lessons|rejectattr("konspekt")|list|length }} {{ _("dars") }}</span>
-          {% set rv = t.lessons|sum(attribute="review") %}{% if rv %}<span class="badge">{{ rv }} {{ _("ta tasdiqlanmagan") }}</span>{% endif %}</span>
+          {% set rv = t.lessons|sum(attribute="review") %}{% if rv %}<span class="badge">{{ rv }} {{ _("ta tasdiqlanmagan") }}</span>{% endif %}
+          {% set nv = t.lessons|rejectattr("konspekt")|rejectattr("s.video_url")|list|length %}{% if nv %}<span class="badge badge-yellow">{{ nv }} {{ _("ta darsda video yo‘q") }}</span>{% endif %}</span>
         {{ icon("chevron-down", "ico-sm chev") }}
       </button>
       <div class="row row-sm ord">{{ order_btns("topic", t.t.id, t.t.id) }}</div>
@@ -103,6 +104,7 @@
           <div class="topic-row">
             <div class="row row-sm wrap"><b>{{ l.s.code }}</b> <span>{{ l.s.title }}</span>
               <span class="xs muted">· {{ l.types|length }} {{ _("tur") }}</span>
+              {% if not l.konspekt and not l.s.video_url %}<span class="badge badge-yellow">{{ _("Video yo‘q") }}</span>{% endif %}
               {% if l.review %}<span class="badge">{{ l.review }} {{ _("ta tasdiqlanmagan") }}</span>{% endif %}
               {% if l.orphans %}<span class="badge badge-red">{{ l.orphans }} {{ _("ta savol turisiz") }}</span>{% endif %}</div>
             <div class="row row-sm ord">{% if not l.konspekt %}{{ order_btns("lesson", l.s.id, t.t.id) }}{% endif %}

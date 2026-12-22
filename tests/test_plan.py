@@ -348,7 +348,7 @@ def test_errors_page(ctx, as_role):
     html = c.get("/app/xatolar").get_data(as_text=True)
     assert "Xato qilingan savollar · 4" in html and "2 marta xato" in html and a.id
     # Savol bosilganda — shu savol tegishli darsga, kichik mavzu joyiga (Tuzatish 02.12)
-    assert html.count(f'href="/app/oqim/{sub("T1a")}"') == 4 and f"/app/natijalar/{a.id}" not in html
+    assert html.count(f'href="/app/oqim/{sub("T1a")}/material"') == 4 and f"/app/natijalar/{a.id}" not in html
 
 
 def test_lesson_without_questions_does_not_block(app, as_role):

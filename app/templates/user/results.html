@@ -6,13 +6,10 @@
   To'g'ri — to'liq to'g'ri javoblar soni; ball — qisman ballar bilan. Qator bosilsa — savollar va javoblar tahlili.
   Telefonda jadval qatorlari karta ko'rinishida (app.css .res-table).
 #}
-{% block page_class %}page-wide{% endblock %}
 {% block content %}
-<div class="page-head"><div>
-  <h1>{{ _("Natijalarim") }}</h1>
-  <p class="lead">{{ _("Ishlagan barcha testlaringiz. Natijani ko‘rish uchun ustiga bosing.") }}</p>
-</div></div>
+{% macro head() %}<div class="res-head" x-ref="head">{{ ai_head(_("Natijalarim"), _("Ishlagan barcha testlaringiz. Natijani ko‘rish uchun ustiga bosing."), "chart", flat=True) }}</div>{% endmacro %}
 {% if not results %}
+{{ head() }}
 <div class="card empty">
   <span class="empty-ico">{{ icon("chart", "ico-lg") }}</span>
   <h2>{{ _("Hali natijalar yo‘q") }}</h2>
@@ -22,12 +19,25 @@
 {% else %}
 {% set present = results | map(attribute="group") | unique | list %}
 {% set tones = {"diagnostic": "blue", "final": "blue", "exam": "yellow", "interim": "yellow", "monthly": "yellow"} %}
-<div class="stack stack-lg res-page" x-data="{ f: '' }">
-  <div class="res-stats">
-    {% for ico, tone, value, label in [("check", "blue", totals.n, _("Topshirilgan test")), ("chart", "yellow", totals.avg ~ "%", _("O‘rtacha natija")),
-                                       ("award", "green", totals.best ~ "%", _("Eng yaxshi natija"))] %}
+{# Sarlavha, ko'rsatkichlar va saralash aylantirganda ham ekranda qoladi (22.12); telefonda va past ekranda sarlavha
+   yuqoriga chiqib ketadi (--head — uning balandligi), ko'rsatkichlar ixcham qotadi #}
+<div class="res-page" x-data="{ f: '', s: {{ stats|tojson|forceescape }}, stuck: false, head: 0 }" x-init="$nextTick(() => head = $refs.head.offsetHeight)"
+     @resize.window="head = $refs.head.offsetHeight" @scroll.window.passive="stuck = window.scrollY > 4">
+  <div class="res-sticky" :class="stuck && 'is-stuck'" :style="`--head: ${head}px`">
+  {{ head() }}
+  {# Ko'rsatkichlar tanlangan turniki (22.12): stats — {"": hammasi, tur: {n, avg, best}}; grafik ham shu turning oxirgi 12 testi #}
+  <div class="res-stats" aria-live="polite">
+    {% for ico, tone, key, unit, label in [("check", "blue", "n", "", _("Topshirilgan test")), ("chart", "yellow", "avg", "%", _("O‘rtacha natija")),
+                                           ("award", "green", "best", "%", _("Eng yaxshi natija"))] %}
     <div class="card res-stat"><span class="res-ico badge-{{ tone }}">{{ icon(ico) }}</span>
-      <div><b class="num">{{ value }}</b><span class="small muted">{{ label }}</span></div></div>
+      <div><b class="num" x-text="s[f].{{ key }} + '{{ unit }}'">{{ stats[""][key] }}{{ unit }}</b><span class="small muted">{{ label }}</span></div>
+      {% if ico == "chart" %}{% for g in [""] + present %}
+      {% set last = (results|selectattr("group", "equalto", g)|list if g else results)[:12]|map(attribute="pct")|list|reverse|list %}
+      {% if last|length > 2 %}
+      <svg class="res-spark" x-show="f === '{{ g }}'"{% if g %} x-cloak{% endif %} viewBox="0 0 120 44" role="img" aria-label="{{ _('Oxirgi testlar natijasi') }}: {{ last|join('%, ') }}%"><title>{{ _("Oxirgi testlar natijasi") }}</title>
+        <polyline points="{% for v in last %}{{ (4 + loop.index0 * 112 / (last|length - 1))|round(1) }},{{ (40 - v * 0.36)|round(1) }} {% endfor %}"/><circle cx="116" cy="{{ (40 - last[-1] * 0.36)|round(1) }}" r="3.5"/></svg>{% endif %}
+      {% endfor %}{% endif %}
+    </div>
     {% endfor %}
   </div>
   <div class="seg seg-wrap self-start result-filter" role="group" aria-label="{{ _('Test turi bo‘yicha saralash') }}">
@@ -41,6 +51,7 @@
     <option value="">{{ _("Barcha testlar") }} ({{ results|length }})</option>
     {% for k, v in test_types.items() if k in present %}<option value="{{ k }}">{{ v[0] }} ({{ results|selectattr("group", "equalto", k)|list|length }})</option>{% endfor %}
   </select>
+  </div>
   <div class="card res-card">
     <table class="table res-table">
       <thead><tr><th scope="col">{{ _("Test") }}</th><th scope="col">{{ _("Natija") }}</th><th scope="col" class="r">{{ _("To‘g‘ri") }}</th>

@@ -122,6 +122,52 @@ def render(data: dict | None) -> Markup:
     return Markup("").join(out)
 
 
+# Dars materialidagi chizma (22.12): ekspert sodda matn yozadi, server chizadi — AI xizmati yoki rasm fayli kerak emas
+DRAWINGS = ("flow", "graph", "chart", "scratch")
+
+
+def drawing_data(fig: str, src: str) -> dict:
+    """Chizma matni → render() maydoni. graph: har qatorda «A - B 5» (yo'nalishli: «A -> B 5», vazni ixtiyoriy); chart: «Nom: 30».
+    Matn noto'g'ri bo'lsa — ValueError (sababi bilan)."""
+    lines = [x.strip() for x in src.splitlines() if x.strip()]
+    if fig == "graph":
+        nodes, edges, arrows = [], [], set()
+        for n, line in enumerate(lines, 1):
+            m = re.fullmatch(r"(\w{1,3})\s*(->|→|-|–|—)\s*(\w{1,3})(?:\s+(\d+))?", line)
+            if not m:
+                raise ValueError(_("%(n)s-qator «A - B 5» yoki «A -> B» ko‘rinishida bo‘lsin", n=n))
+            arrows.add(m[2] in ("->", "→"))
+            nodes += [v for v in (m[1], m[3]) if v not in nodes]
+            edges.append([m[1], m[3]] + ([int(m[4])] if m[4] else []))
+        if len(arrows) > 1:
+            raise ValueError(_("«-» va «->» bitta grafda aralashmasin"))
+        data = {"graph": {"nodes": nodes, "edges": edges, "directed": arrows == {True}}}
+    elif fig == "chart":
+        labels, values = [], []
+        for n, line in enumerate(lines, 1):
+            m = re.fullmatch(r"(.{1,6}?)\s*:\s*(\d+(?:[.,]\d+)?)\s*%?", line)
+            if not m:
+                raise ValueError(_("%(n)s-qator «Nom: 30» ko‘rinishida bo‘lsin (nom 6 belgigacha)", n=n))
+            labels.append(m[1])
+            values.append(float(m[2].replace(",", ".")))
+        data = {"chart": {"labels": labels, "values": values}}
+    elif fig in ("flow", "scratch"):
+        data = {fig: src}
+    else:
+        raise ValueError(_("Chizma turini tanlang"))
+    errs = _check_scratch(src) if fig == "scratch" else figures.errors(data)
+    if errs:
+        raise ValueError(re.sub(r"^data\.\w+: ", "", errs[0]))
+    return data
+
+
+def drawing(fig: str, src: str) -> Markup:
+    try:
+        return render(drawing_data(fig, src or ""))
+    except ValueError:
+        return Markup('<pre class="code"><code>{}</code></pre>').format(src or "")
+
+
 def of(q) -> Markup:
     """Savol dict'i uchun: tayyor "media" bo'lsa — o'sha, aks holda maydonlaridan (namunaviy ekranlar)."""
     return q["media"] if "media" in q else render({k: q[k] for k in KEYS if q.get(k)})

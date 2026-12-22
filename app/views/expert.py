@@ -1099,7 +1099,7 @@ def lesson_page(sid):
                                              .order_by(Subtopic.position, Subtopic.id)).all(),
               "move_to": move_to}
     return render_template("expert/lesson_page.html", att_src=info.get("manba"), test=test, manage=manage,
-                           video_embed=video.embed(d["sub"].video_url), materials=ce.materials(sid), resources=lf.resources(sid),
+                           video_embed=video.embed(d["sub"].video_url), materials=ce.materials_view(sid, lf.types_of(sid)), resources=lf.resources(sid),
                            block_kinds=ce.LESSON_KINDS, **d, **_ctx())
 
 
@@ -1279,7 +1279,7 @@ _NEED.update({"lesson_video": "topics", "resource_new": "topics", "resource_edit
 
 def _block_fields() -> dict:
     """Blok formasi → muharrir maydonlari. Rasm fayli tanlangan bo'lsa — yuklanadi (src)."""
-    f = {k: request.form.get(k, "") for k in ("title", "body", "code", "lang", "src", "alt", "caption", "tex", "izoh")}
+    f = {k: request.form.get(k, "") for k in ("title", "body", "code", "lang", "src", "alt", "caption", "tex", "izoh", "fig", "intro")}
     f["head"] = request.form.get("head") == "1"
     src = save_image(request.files.get("image"))
     if src:
@@ -1289,7 +1289,7 @@ def _block_fields() -> dict:
 
 @bp.post("/dars/<int:sid>/blok")
 def lesson_block_new(sid):
-    """Yangi material (material=new: sarlavha va matn) yoki materialga blok (material=<blok id>): matn, rasm, chizma (sxema),
+    """Yangi material (material=new: sarlavha va tanlangan usul) yoki materialga blok (material=<blok id>): matn, rasm, chizma (sxema),
     jadval, formula, kod yoki eslatma (20.12, materiallar — 22.12). material berilmasa — dars oxiriga."""
     from ..models import Subtopic
     from ..services import content_editor as ce
@@ -1300,7 +1300,7 @@ def lesson_block_new(sid):
     try:
         to = field("material")
         if to == "new":
-            b = ce.add_material(sid, _block_fields(), current_user.id)
+            b = ce.add_material(sid, _block_fields(), current_user.id, field("kind") or "text")
         elif to:
             b = ce.add_to_material(sid, int(to) if to.isdigit() else 0, field("kind"), _block_fields(), current_user.id)
         else:
@@ -1327,6 +1327,10 @@ def lesson_material_edit(bid):
         ce.delete_material(bid, current_user.id)
         db.session.commit()
         return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor="matn"), message=_("Material o‘chirildi"))
+    if action == "tips":                               # 22.12: material qaysi tiplarga tegishli
+        ce.set_tips(bid, request.form.getlist("tip", type=int), current_user.id)
+        db.session.commit()
+        return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"m{bid}"), message=_("Material tiplari saqlandi"))
     if action not in ("up", "down"):
         abort(400)
     ce.move_material(bid, -1 if action == "up" else 1)

@@ -1,5 +1,5 @@
 """Dars oqimi (20.12): matnli dars — o'qish → test (≥ 90%); video dars — video → test (hammasi to'g'ri), xato bo'lsa
-video qayta va yangi test; mavzu testi har darsdan bittadan, xato qilingan darslargina qayta."""
+video qayta va yangi test; mavzu testi har darsning har tipidan uch daraja (22.12), xato qilingan darslargina qayta."""
 import pytest
 from sqlalchemy import func, select
 from werkzeug.datastructures import MultiDict
@@ -163,31 +163,37 @@ def test_video_dars_video_test_va_yangi_test(app, as_role):
 
 
 @pytest.mark.usefixtures("fresh_content")
-def test_mavzu_testi_har_darsdan_bittadan(app, as_role):
-    """18.12: mavzu testi — har darsdan bitta savol; < 70% — faqat xato qilingan darslar qayta o'tiladi va keyingi
-    mavzu testi faqat shu darslardan; ≥ 70% — belgilar olinadi."""
+def test_mavzu_testi_har_tip_uch_daraja(app, as_role):
+    """22.12: mavzu testi — har darsning har tipidan Oson, O'rta, Qiyin; < 90% — faqat xato qilingan darslar qayta o'tiladi va keyingi
+    mavzu testi faqat shu darslardan; ≥ 90% — belgilar olinadi."""
     as_role("user")
     with app.app_context():
         uid = demo_user("user").id
         tid, (sid, sid2), _doc = _setup()
         spec = tb.build(uid, "topic", topic_id=tid)
-        assert sorted(db.session.get(Question, p.question_id).subtopic_id for p in spec.parts[0]) == sorted([sid, sid2])
+        qs = [db.session.get(Question, p.question_id) for p in spec.parts[0]]
+        cells = [(q.subtopic_id, q.ptype_id, q.difficulty) for q in qs]
+        assert cells == [(s, t.id, lv) for s in (sid, sid2) for t in lf.types_of(s) for lv in lf.LEVELS]      # 2 × 2 × 3
+        assert len({q.id for q in qs}) == 12
+        from app.models import User
+        from app.services import plan
+        assert plan.build(db.session.get(User, uid)).current["test_n"] == 12
         a = at.create(uid, spec)
         snaps = at._snapshots(a)
         ans = []
         for p in at.active_positions(a):
             snap, s, _t = snaps[p]
-            good = s == sid2
+            good = s == sid2 or p not in [x for x in at.active_positions(a) if snaps[x][1] == sid][:2]      # sid da 2 ta xato
             v = (snap["answer"]["keys"][0] if snap["type"] == "single" else snap["answer"]["value"]) if good else None
             ans.append({"pos": p, "v": v, "dk": 0 if good else 1, "at": 1})
         at.save_answers(a, ans)
         at.finish(a)
-        assert a.score_pct < 70
+        assert 70 < a.score_pct < 90 and a.decision == "fail"                 # 10/12 — endi o'tmaydi
         row = db.session.get(UserTopicProgress, (uid, tid))
         assert progress.redo(row) == {sid} and progress.retest(row) == {sid}
         assert not lf.state(uid, sid).done                                  # xato dars qaytadan
         spec = tb.build(uid, "topic", topic_id=tid)
-        assert [db.session.get(Question, p.question_id).subtopic_id for p in spec.parts[0]] == [sid]   # faqat xato dars
+        assert [db.session.get(Question, p.question_id).subtopic_id for p in spec.parts[0]] == [sid] * 6   # faqat xato dars
         a = at.create(uid, spec)
         snaps = at._snapshots(a)
         ans = [{"pos": p, "v": (snaps[p][0]["answer"]["keys"][0] if snaps[p][0]["type"] == "single" else snaps[p][0]["answer"]["value"]),
@@ -239,7 +245,7 @@ def test_yuklash_qayta_va_sahifalar(app, as_role):
     for _ in range(3):
         assert c.post(f"/app/oqim/{sid}", data={"action": "javob", "dk": "1"}).status_code == 302
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
-    assert "0 / 3 to‘g‘ri (0%)." in html and "Darsni qayta o‘qish" in html
+    assert "0 / 3 to‘g‘ri (0%)." in html and "Xato qilgan qismlarni qayta o‘rganish" in html
     # 20.12: natija — xato / to'g'ri / umumiy bo'limlari, barcha variantlar, to'g'ri javob yashil
     assert "Xato javoblar" in html and "To‘g‘ri javoblar" in html and "Umumiy" in html
     assert "ans ans-right" in html and "To‘g‘ri javob" in html and "rf: 'bad'" in html
@@ -250,7 +256,7 @@ def test_yuklash_qayta_va_sahifalar(app, as_role):
     r = c.get(f"/app/oqim/{sid}")
     html = r.get_data(as_text=True)
     assert "youtube-nocookie.com/embed/dQw4w9WgXcQ" in html and "js/lesson-video.js" in html and "data-video-done" in html
-    assert "Videoni qayta ko‘ring" in html and "frame-src 'self' https://www.youtube-nocookie.com" in r.headers["Content-Security-Policy"]
+    assert "Oldingi testda xato qilgan qismlaringiz: A. T.01a" in html and "frame-src 'self' https://www.youtube-nocookie.com" in r.headers["Content-Security-Policy"]
     with app.app_context():
         read_all(demo_user("user").id, sid)
     c.post(f"/app/oqim/{sid}", data={"action": "test"})
@@ -313,16 +319,17 @@ def test_dars_attestatsiya_savolidan_boshlanadi(app, as_role):
         lf.act(uid, sid, MultiDict({"action": "material"}))
         assert att.id not in [q.id for q in _test(uid, sid)]
         assert lf.screen(uid, sid)["passed"]
-        lf.restart(uid, sid)
+        lf.reset(uid, sid)                                                  # mavzu testidan yiqilgach dars boshidan
+        db.session.commit()
         assert lf.screen(uid, sid)["stage"] == "material"
         assert att.id not in [q.id for q in _test(uid, sid)]
         assert sid in progress.skipped(db.session.get(UserTopicProgress, (uid, tid)))
 
 
 @pytest.mark.usefixtures("fresh_content")
-def test_dars_testi_kamida_3_va_takrorlash(app, as_role):
-    """08.12: dars testi kamida 3 savol (qo'shimchasi attestatsiya savoli turidan); «Takrorlash» — dars boshidan,
-    natijalar tozalanadi, testda boshqa savollar; test natijasidan to'g'ridan-to'g'ri darsga."""
+def test_dars_testi_kamida_3(app, as_role):
+    """08.12: dars testi kamida 3 savol (qo'shimchasi attestatsiya savoli turidan); keyingisida boshqa savollar; test natijasidan
+    to'g'ridan-to'g'ri darsga."""
     c = as_role("user")
     with app.app_context():
         uid = demo_user("user").id
@@ -342,24 +349,10 @@ def test_dars_testi_kamida_3_va_takrorlash(app, as_role):
         from app.views.test import _lesson_url
         with app.test_request_context():
             assert _lesson_url(a) == f"/app/oqim/{sid}"                   # yiqildi — shu dars oqimiga
-        lf.restart(uid, sid)
-        assert db.session.scalar(select(func.count()).select_from(at.TestAttempt)
-                                 .where(at.TestAttempt.user_id == uid, at.TestAttempt.subtopic_id == sid,
-                                        at.TestAttempt.kind == "lesson")) == 0   # dars oqimi testlari natijalarda qoladi
-        assert sid not in progress.skipped(db.session.get(UserTopicProgress, (uid, tid)))
-        st = lf.state(uid, sid)
-        assert st.stage == lf.MATERIAL and not st.done and st.data == {"round": 1}
-        st.done = True
+        lf.state(uid, sid).done = True                                      # dars qayta o'tildi
         db.session.commit()
         again = {p.question_id for p in tb.build(uid, "lesson", subtopic_id=sid).parts[0]}
         assert not again & first                                           # test savollari boshqa
-        st.done = True
-        db.session.commit()
-    html = c.get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert 'name="action" value="qayta"' in html and "data-confirm" in html   # «Takrorlash» — POST forma
-    assert c.post(f"/app/oqim/{sid}", data={"action": "qayta"}).status_code == 302
-    with app.app_context():
-        assert lf.state(uid, sid).done is False
 
 
 def test_dars_testi_zaxira_tugasa_ham_tuziladi(app, as_role):
@@ -525,14 +518,17 @@ def test_yopiq_dars_manzil_orqali_ochilmaydi(app, as_role):
     r = c.get(f"/app/oqim/{s2}")
     assert r.status_code == 302 and r.location == f"/app/dars/{tid}#k{s2}"
     assert "Bu dars hali yopiq" in c.get(f"/app/dars/{tid}").get_data(as_text=True)
-    for action in ("test", "qayta", "javob"):
+    for action in ("test", "javob"):
         assert c.post(f"/app/oqim/{s2}", data={"action": action}).location == f"/app/dars/{tid}#k{s2}"
     assert not started(s2)                                                  # yopiq dars holati yaratilmaydi
     assert opened(s1)
     with app.app_context():
         _test(uid, s1)
     assert opened(s2) and not opened(s3)                                    # birinchisi o'tildi — faqat keyingisi ochildi
-    c.post(f"/app/oqim/{s1}", data={"action": "qayta"})                     # oldingisi takrorlansa ham boshlangani ochiq
+    with app.app_context():
+        lf.state(uid, s2)                                                   # s2 boshlangan
+        lf.reset(uid, s1)                                                   # oldingisi qayta o'qitilsa ham boshlangani ochiq
+        db.session.commit()
     assert opened(s1) and opened(s2) and not opened(s3)
 
 

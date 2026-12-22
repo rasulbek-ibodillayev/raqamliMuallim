@@ -125,7 +125,7 @@ def create_app(config: dict | None = None) -> Flask:
 
     from flask import get_template_attribute
 
-    ui_macros = ("icon", "badge", "status_dot", "status_badge", "progress", "pct_color", "ring",
+    ui_macros = ("icon", "ai_head", "badge", "status_dot", "status_badge", "progress", "pct_color", "ring",
                  "code", "spark", "page_head", "back", "composer", "field_error", "objection_btn", "csrf", "eye", "no_autofill")
 
     @app.context_processor
@@ -173,7 +173,7 @@ def create_app(config: dict | None = None) -> Flask:
     import base64
 
     from .services import highlight, media
-    app.jinja_env.globals.update(media_html=media.of, option_html=media.option, option_text=media.option_text, hl=highlight.highlight, hl_lang=highlight.norm_lang)
+    app.jinja_env.globals.update(media_html=media.of, drawing=media.drawing, option_html=media.option, option_text=media.option_text, hl=highlight.highlight, hl_lang=highlight.norm_lang)
     from .services.attempts import LEVELS
     from .services.lesson_flow import tip_letter
     app.jinja_env.globals.update(tip_letter=tip_letter, level_name=lambda d: str(LEVELS.get(d, d)))   # 21.12: A, B … va Oson/O'rta/Qiyin

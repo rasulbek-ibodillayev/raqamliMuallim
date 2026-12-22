@@ -1,7 +1,7 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Sertifikatlarim") }}{% endblock %}
 {% block content %}
-{% call page_head(_("Sertifikatlarim")) %}{% endcall %}
+{{ ai_head(_("Sertifikatlarim"), _("Yakuniy diagnostikadan o‘tganingizni tasdiqlovchi hujjatlar."), "award") }}
 <div class="stack stack-xl">
   {# Bazadagi sertifikatlar (services/certificates.view); ishlab chiqishda bo'sh bo'lsa — namuna (?namuna=1) #}
   {% for v in mine or ([sample] if sample else []) %}
@@ -33,11 +33,6 @@
   </div>
   {% endfor %}
 
-  <section class="card card-pad stack stack-sm u-border-style-dashed">
-    <span class="eyebrow">{{ _("Keyingi sertifikat") }}</span>
-    <h3>{{ _("Pedagogika va metodika kursi") }}</h3>
-    <p class="small muted">{{ _("Kurs keyinroq qo‘shiladi. Sertifikat yakuniy diagnostikadan so‘ng beriladi.") }}</p>
-  </section>
   <p class="xs muted center">{{ _("Sertifikat davlat attestatsiyasi hujjati hisoblanmaydi. Haqiqiyligi QR-kod orqali tekshiriladi.") }}</p>
 </div>
 {% endblock %}

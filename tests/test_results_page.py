@@ -1,4 +1,6 @@
 """«Natijalarim» sahifasi (22.12): ko'rsatkichlar, tur bo'yicha saralash, jadval — to'liq to'g'ri javoblar va qisman ball."""
+import re
+from html import unescape
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -39,9 +41,13 @@ def test_natijalar_jadvali(app, as_role):
         db.session.commit()
         assert at.full_marks([one, two, three]) == {one.id: 2, two.id: 4, three.id: 1}
         assert at.totals(uid) == {"n": 3, "avg": 62, "best": 100} and at.full_marks([]) == {}
+        assert at.totals_by(uid) == {"lesson": {"n": 2, "avg": 81, "best": 100}, "daily": {"n": 1, "avg": 25, "best": 25}}
         rid = one.id
     html = c.get("/app/natijalar").get_data(as_text=True)
     assert "2/4" in html and "2.5 / 4" in html and "4 / 4" in html and "1/4" in html and "30.11.2026 13:19" in html
     assert "62%" in html and "Topshirilgan test" in html and "Eng yaxshi natija" in html
+    import json
+    stats = json.loads(unescape(re.search(r"s: (\{.*?\}\}), stuck", html)[1]))        # tur tanlansa — shu turning ko'rsatkichlari
+    assert stats[""]["n"] == 3 and stats["daily"] == {"n": 1, "avg": 25, "best": 25} and stats["lesson"]["avg"] == 81
     assert f'/app/natijalar/{rid}"' in html and "<div>Dars T.01</div>" in html                # tur nomda takrorlanmaydi
     assert html.count("f = 'lesson'") == 1 and "f = 'oqim'" not in html                    # ikkala dars testi — bitta bo'limda

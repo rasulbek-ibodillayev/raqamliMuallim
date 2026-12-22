@@ -110,7 +110,7 @@ def pick_from_bank(user_id: int, plan: dict[int, int], difficulty: str | None = 
 
 
 def _insert(user_id: int, kind: str, parts: list[list[Picked]], *, levels=None, topic_id=None, subtopic_id=None,
-            seconds=None, client_uuid=None, stage=None, settings=None, status="in_progress") -> TestAttempt:
+            seconds=None, client_uuid=None, stage=None, settings=None) -> TestAttempt:
     """Urinish va savollarini yozadi. Bosqichli testda faqat birinchi bosqich savollari «berilgan» deb belgilanadi:
     keyingilari test yakunlanmaguncha band turadi (seen.is_new), bosqichga yetib borilmasa — bankka qaytadi."""
     archive.compress_user(user_id)
@@ -129,7 +129,7 @@ def _insert(user_id: int, kind: str, parts: list[list[Picked]], *, levels=None, 
     if kind != "exam":                  # o'quv testlarida qisqa javobli savol yoziladi (typed_answer); attestatsiya — variantli
         snap["typed"] = True
     attempt = TestAttempt(
-        user_id=user_id, kind=kind, status=status, topic_id=topic_id, subtopic_id=subtopic_id, stage=stage, total=len(flat),
+        user_id=user_id, kind=kind, status="in_progress", topic_id=topic_id, subtopic_id=subtopic_id, stage=stage, total=len(flat),
         client_uuid=client_uuid or uuid.uuid4(), settings_snapshot=snap,
         deadline_at=now + timedelta(seconds=seconds) if seconds else None)
     attempt.items = [AttemptItem(position=i, question_id=p.question_id, question_version=p.version)
@@ -139,9 +139,6 @@ def _insert(user_id: int, kind: str, parts: list[list[Picked]], *, levels=None, 
         from . import exam_clock
         db.session.flush()
         exam_clock.schedule(attempt)
-    if status == "offline":                             # tayyor test: savollari band, lekin hali berilmagan; commit — paket bilan
-        db.session.flush()
-        return attempt
     seen.mark(user_id, [p.question_id for p in (parts[0] if "stages" in snap else flat)])
     db.session.commit()
     return attempt
@@ -151,10 +148,10 @@ def _seconds(part: list[Picked]) -> int:
     return sum(p.seconds for p in part)
 
 
-def create(user_id: int, spec, status: str = "in_progress") -> TestAttempt:
+def create(user_id: int, spec) -> TestAttempt:
     """test_builder.Spec bo'yicha urinish."""
     return _insert(user_id, spec.kind, spec.parts, levels=spec.levels, topic_id=spec.topic_id,
-                   subtopic_id=spec.subtopic_id, settings=spec.settings, status=status,
+                   subtopic_id=spec.subtopic_id, settings=spec.settings,
                    seconds=spec.seconds or sum(_seconds(p) for p in spec.parts))
 
 
@@ -311,7 +308,7 @@ def finish(a: TestAttempt, stage: int | None = None, ended: datetime | None = No
     scores = [i.score or 0 for i in a.items if i.position not in out]
     a.score_pct = scoring.percent(scores)
     a.correct = sum(scores) / 100
-    a.decision = scoring.decision(int(a.score_pct))
+    a.decision = scoring.decision(int(a.score_pct), a.kind)
     a.status, a.finished_at = "submitted", ended or datetime.now(timezone.utc)
     progress.record(a, snaps)
     if a.kind == "final":                                   # ≥ 70% — sertifikat (ekspertizadagi savol bo'lsa — keyin)
@@ -508,6 +505,12 @@ def _titles(a: TestAttempt) -> dict[int, str]:
 LEVELS = {"easy": _l("Oson"), "medium": _l("O‘rta"), "hard": _l("Qiyin")}
 
 
+def steps_of(data: dict) -> list[str]:
+    """Savolning yechish qadamlari (data.steps) — faqat AI tutordagi yechimda ko'rsatiladi (services/solutions.py)."""
+    steps = data.get("steps")
+    return [s.strip() for s in steps if isinstance(s, str) and s.strip()] if isinstance(steps, list) else []
+
+
 def review(a: TestAttempt) -> list[dict]:
     """Yakunlangan urinish tahlili (partials/answer_review.html). So'ralmagan savollar ko'rsatilmaydi."""
     from . import exam_clock
@@ -524,6 +527,7 @@ def review(a: TestAttempt) -> list[dict]:
              "level": LEVELS.get(snap["difficulty"]), "q": snap["text"], "media": media.render(data), "view": data.get("option_view"),
              "table": data.get("table"), "image": data.get("image"), "score": item.score or 0,
              "dropped": item.position in gone, "answered": v not in (None, "", []), "why": snap.get("explanation"), "notes": ans.get("notes"),
+             "steps": steps_of(data),
              "computed": bool(data.get("table") or any(data.get(k) for k in ("code", "sheet", "scratch", "logo"))) or snap["type"] == "open"}
         if snap["type"] in ("single", "multiple"):
             # O'quvchi ko'rgan tartibda (option_order): variantlar, to'g'ri, tanlangan va izohlar bir xil qayta tartiblanadi
@@ -588,6 +592,24 @@ def totals(user_id: int) -> dict:
     n, avg, best = db.session.execute(select(func.count(), func.avg(TestAttempt.score_pct), func.max(TestAttempt.score_pct)).where(
         TestAttempt.user_id == user_id, TestAttempt.status == "submitted")).one()
     return {"n": n, "avg": round(avg or 0), "best": int(best or 0)}
+
+
+def group_of(kind: str) -> str:
+    """«Natijalarim» bo'limi: dars oqimi testi ham «Dars testi»."""
+    return "lesson" if kind == "oqim" else kind
+
+
+def totals_by(user_id: int) -> dict[str, dict]:
+    """Tur tanlanganda ko'rinadigan ko'rsatkichlar (22.12): bo'lim → {"n", "avg", "best"}, totals bilan bir xil hisob."""
+    rows, got = db.session.execute(select(TestAttempt.kind, TestAttempt.score_pct).where(
+        TestAttempt.user_id == user_id, TestAttempt.status == "submitted")), {}
+    for kind, pct in rows:
+        got.setdefault(group_of(kind), []).append(pct)
+    out = {}
+    for g, all_ in got.items():
+        pcts = [p for p in all_ if p is not None]
+        out[g] = {"n": len(all_), "avg": round(sum(pcts) / len(pcts)) if pcts else 0, "best": int(max(pcts, default=0))}
+    return out
 
 
 def best(user_id: int) -> dict[str, dict]:

@@ -28,12 +28,9 @@ def mode(app):
 
 
 @pytest.mark.parametrize("url", ["/app/reja", "/app/testlar", "/app/tutor", "/app/eslatmalar", "/app/sertifikatlar",
-                                 "/test/savol?turi=dars", "/test/sinov", "/app/natijalar", "/app/muhokamalar", "/app/oflayn"])
+                                 "/test/savol?turi=dars", "/test/sinov", "/app/natijalar", "/app/muhokamalar"])
 def test_new_user_must_decide_first(newbie, url):
     r = newbie.get(url)
-    if url == "/app/oflayn":                                       # oflayn sahifa doim ochiq
-        assert r.status_code == 200
-        return
     assert r.status_code == 302 and r.location.endswith("/app/"), url
     assert newbie.get(url, headers=JSON).status_code == 403
 

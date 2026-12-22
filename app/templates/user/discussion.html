@@ -1,6 +1,7 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Muhokama") }}{% endblock %}
 {% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('user.discussions') }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("Muhokama") }}</span>{% endblock %}
+{% block page_class %}page-read{% endblock %}
 {% block content %}
 <h1 class="sr-only">{{ _("Muhokama") }}</h1>
 <div class="stack stack-lg" x-data="{ added: [] }" @rm-posted="added.push($event.detail)">

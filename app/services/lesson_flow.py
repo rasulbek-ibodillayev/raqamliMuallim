@@ -1,6 +1,9 @@
 """Dars oqimi (20.12, foydalanuvchi ko'rsatmasi): darslar ikki xil.
 
 0. Material (22.12) kartalarga bo'linadi (parts_of), har birida «O'qib chiqdim» (data.read); hammasi o'qilgach test ochiladi.
+   1-material — doim video dars; havolasi hali biriktirilmagan bo'lsa «tayyorlanmoqda» deb turadi va testni to'smaydi.
+   Test yiqilsa — faqat video va xato qilingan tiplarning materiali (visible, lesson_tips.link); savollarga javoblar har tip
+   materiali oxirida (lesson_tips.answers).
 1. Matnli dars (video bog'lanmagan): matn, rasm, chizma, jadval, formula, kod (dars bloklari va masala turlarining
    nazariyasi). O'quvchi «O'qib tugatdim» desa — test. ≥ TEXT_PASS% — dars o'tilgan, keyingi dars;
    aks holda dars qayta o'qiladi va yana test. Savollar takrorlanishi mumkin, har testda variantlar joyi boshqacha.
@@ -33,7 +36,7 @@ from sqlalchemy import case, func, select
 
 from ..extensions import db
 from ..models import LessonState, ProblemType, Question
-from . import generator, media, scoring, seen, typed_answer
+from . import generator, lesson_tips, media, scoring, seen, typed_answer
 
 FLOW_TYPES = ("single", "multiple", "open", "matching")   # moslashtirish — 21.12 dan; to'liq to'g'ri bo'lsagina to'g'ri
 LETTERS = "ABCDEFGH"
@@ -78,7 +81,7 @@ VIDEO_PART = 0                     # video — alohida material; qolgan material
 
 def _same(b: dict) -> str:
     """Blok mazmuni (xizmat maydonlarisiz): bir xil jadval yoki sxema bir darsda ikki marta ko'rsatilmaydi."""
-    return json.dumps([b["kind"], {k: v for k, v in b["data"].items() if k not in ("manba", "tur", "viz", "part")}], sort_keys=True)
+    return json.dumps([b["kind"], {k: v for k, v in b["data"].items() if k not in ("manba", "tur", "viz", "part", "tips")}], sort_keys=True)
 
 
 def parts_of(blocks: list[dict], with_hidden: bool = False) -> list[dict]:
@@ -127,9 +130,33 @@ def parts_of(blocks: list[dict], with_hidden: bool = False) -> list[dict]:
     return parts if len(parts) > 1 else split(True)
 
 
-def part_ids(sub, mat: dict | None = None) -> list[int]:
-    """O'qilishi kerak bo'lgan materiallar: video (bo'lsa) va matn materiallari."""
-    ids = [p["id"] for p in (mat or material(sub.id))["parts"]]
+def failed_types(data: dict) -> list[ProblemType] | None:
+    """Oldingi testda xato qilingan tiplar (data.wrong). None — cheklov yo'q: birinchi o'qish yoki xato savolning tipi noma'lum."""
+    wrong = [q for q in (data.get("wrong") or []) if isinstance(q, int)]
+    if not wrong:
+        return None
+    got: dict[int, ProblemType] = {}
+    for q in db.session.scalars(select(Question).where(Question.id.in_(wrong))):
+        pt = _type_of(q)
+        if pt is None:
+            return None
+        got[pt.id] = pt
+    return sorted(got.values(), key=lambda t: (t.position, t.id)) or None
+
+
+def visible(sub, mat: dict, data: dict) -> list[dict]:
+    """O'quvchiga hozir ko'rsatiladigan materiallar: yiqilgan bo'lsa — faqat xato qilgan tiplariniki (22.12)."""
+    failed = failed_types(data)
+    if failed is None or not mat["parts"]:
+        return mat["parts"]
+    types = types_of(sub.id)
+    linked, ids = lesson_tips.link(mat["parts"], types, lesson_tips.questions(types)), {t.id for t in failed}
+    return [p for p in mat["parts"] if ids & set(linked[p["id"]])] or mat["parts"]
+
+
+def part_ids(sub, mat: dict | None = None, data: dict | None = None) -> list[int]:
+    """O'qilishi kerak bo'lgan materiallar: video (havolasi bo'lsa) va matn materiallari (visible)."""
+    ids = [p["id"] for p in visible(sub, mat or material(sub.id), data or {})]
     return [VIDEO_PART, *ids] if kind_of(sub) == "video" else ids
 
 
@@ -142,7 +169,7 @@ def mark_read(user_id: int, sub, part: int | None) -> dict:
     """«O'qib chiqdim»: {"read", "total", "next"}. Qator qulflanadi — ketma-ket tez bosishlar bir-birini o'chirmasin."""
     state(user_id, sub.id)
     st = db.session.get(LessonState, (user_id, sub.id), with_for_update=True, populate_existing=True)
-    ids = part_ids(sub)
+    ids = part_ids(sub, data=st.data)
     if part in ids and st.stage == MATERIAL and not st.done and part not in read_ids(st.data or {}, ids):
         st.data = {**(st.data or {}), "read": [*read_ids(st.data or {}, ids), part]}
     read = read_ids(st.data or {}, ids)
@@ -217,6 +244,12 @@ def typed(subtopic_ids) -> set[int]:
         ProblemType.subtopic_id.in_(ids), ProblemType.is_draft.is_(False)).distinct()))
 
 
+def type_counts() -> dict[int, int]:
+    """{dars: tiplar soni} — mavzu testi hajmini oldindan aytish uchun (reja): har tipdan uch daraja."""
+    return dict(db.session.execute(select(ProblemType.subtopic_id, func.count()).where(ProblemType.is_draft.is_(False))
+                                   .group_by(ProblemType.subtopic_id)).all())
+
+
 def state(user_id: int, subtopic_id: int, create: bool = True) -> LessonState | None:
     st = db.session.get(LessonState, (user_id, subtopic_id))
     if st is None and create:
@@ -274,6 +307,8 @@ def _pick(user_id: int, pt: ProblemType, purpose: str, avoid: set[int], prefer: 
     order = []
     if level in NEAR:
         order.append(case((Question.difficulty == level, 0), (Question.difficulty == NEAR[level][0], 1), else_=2))
+    if not pt.generator and (shown := lesson_tips.shown_ids(pt)):       # materialda yechib ko'rsatilgani — darajada oxirgi
+        order.append(Question.id.in_(shown))
     if purpose == "entry":
         order.append((Question.type == "open").desc())
     if prefer:
@@ -612,7 +647,17 @@ def screen(user_id: int, subtopic_id: int, origin: str = "") -> dict:
         out["stage"] = "material"
         out["video"] = video.embed(sub.video_url, origin) if out["kind"] == "video" else None
         out["material"] = mat = material(subtopic_id)
-        ids = part_ids(sub, mat)
+        types, failed = types_of(subtopic_id), failed_types(data)
+        shown = {p["id"] for p in visible(sub, mat, data)}
+        # Tip javoblari shu tipning ko'rinadigan oxirgi materialida; xato qilinmagan tipniki yiqilgandan keyin chiqmaydi
+        mat["parts"] = [p for p in lesson_tips.attach(mat["parts"], types) if p["id"] in shown]
+        out["failed"] = None
+        if failed is not None:
+            ids_f = {t.id for t in failed}
+            for p in mat["parts"]:
+                p["qa"] = [a for a in p["qa"] if a["id"] in ids_f]
+            out["failed"] = [f"{tip_letter(i)}. {t.title}" for i, t in enumerate(types) if t.id in ids_f]
+        ids = part_ids(sub, mat, data)
         out["parts"], out["read"] = ids, read_ids(data, ids)
         out["no"], out["diag"], out["info"] = lesson_no(sub), diagnosed(user_id, sub.topic_id), test_info(sub, data)
         out["ready"] = bool(with_flow([subtopic_id]))
@@ -646,11 +691,13 @@ def screen(user_id: int, subtopic_id: int, origin: str = "") -> dict:
         out["pct"] = round(100 * sum(1 for a in ans if a.get("ok")) / len(ans))
         res = []
         from . import objections as ob
+        from . import solutions
         sent = ob.lesson_sent(user_id, [a["q"] for a in ans])
         for a in ans:
             q = db.session.get(Question, a["q"])
             if q is not None:                   # 21.12: natijadagi savolga e'tiroz — "dars:<kichik mavzu>:<savol>"
-                res.append({**_review(user_id, q, a, salt), "ref": ob.lesson_ref(subtopic_id, q.id), "objected": q.id in sent})
+                res.append({**_review(user_id, q, a, salt), "ref": ob.lesson_ref(subtopic_id, q.id), "objected": q.id in sent,
+                            "solve": None if a.get("ok") else solutions.lesson_ref(user_id, a, salt)})
         out["results"] = res
     db.session.commit()
     return out
@@ -680,6 +727,24 @@ def _value(qtype: str, form, n: int = 0) -> object:
     return v or None
 
 
+def grade_answer(user_id: int, q: Question, form, salt: int) -> dict:
+    """Formadagi javobni baholaydi: {"q", "ok", "dk", "mine" (o'quvchi ko'rgan harf yoki matn), "v"}. Bazaga yozmaydi."""
+    snap = _snap(q)
+    qtype = snap["type"]
+    dk = form.get("dk") == "1"
+    value = None if dk else _value(qtype, form, len((snap.get("data") or {}).get("left") or []))
+    ok = not dk and scoring.grade(qtype, snap["answer"], value) == 100     # moslashtirish ham — faqat hammasi to'g'ri
+    mine = None
+    if not dk and value is not None and qtype == "matching":
+        mine = _pairs_text(snap.get("data") or {}, value)
+    elif not dk and value is not None:
+        order = _order(user_id, q, salt)            # o'quvchi ko'rgan harf (variantlar aralashtirilgan)
+        letter = lambda k: LETTERS[order.index(k)] if k in order and order.index(k) < len(LETTERS) else "?"
+        mine = ", ".join(letter(i) for i in value) if qtype == "multiple" else (
+            letter(value) if qtype == "single" and isinstance(value, int) else str(value))
+    return {"q": q.id, "ok": ok, "dk": dk, "mine": mine, "v": value}
+
+
 # ---------------- Harakatlar ----------------
 
 def act(user_id: int, subtopic_id: int, form) -> None:
@@ -693,7 +758,7 @@ def act(user_id: int, subtopic_id: int, form) -> None:
     action = form.get("action")
     if action == "test":
         sub = db.session.get(Subtopic, subtopic_id)
-        ids = part_ids(sub)
+        ids = part_ids(sub, data=data)
         if st.stage == MATERIAL and not st.done and len(read_ids(data, ids)) == len(ids):   # 22.12: avval hamma material
             _new_test(user_id, subtopic_id, st, kind_of(sub))
             db.session.commit()
@@ -719,21 +784,7 @@ def act(user_id: int, subtopic_id: int, form) -> None:
     q = db.session.get(Question, qs[len(ans)])
     if q is None:
         return
-    salt = int(data.get("round") or 0)
-    snap = _snap(q)
-    qtype = snap["type"]
-    dk = form.get("dk") == "1"
-    value = None if dk else _value(qtype, form, len((snap.get("data") or {}).get("left") or []))
-    ok = not dk and scoring.grade(qtype, snap["answer"], value) == 100     # moslashtirish ham — faqat hammasi to'g'ri
-    mine = None
-    if not dk and value is not None and qtype == "matching":
-        mine = _pairs_text(snap.get("data") or {}, value)
-    elif not dk and value is not None:
-        order = _order(user_id, q, salt)            # o'quvchi ko'rgan harf (variantlar aralashtirilgan)
-        letter = lambda k: LETTERS[order.index(k)] if k in order and order.index(k) < len(LETTERS) else "?"
-        mine = ", ".join(letter(i) for i in value) if qtype == "multiple" else (
-            letter(value) if qtype == "single" and isinstance(value, int) else str(value))
-    ans.append({"q": q.id, "ok": ok, "dk": dk, "mine": mine, "v": value})
+    ans.append(grade_answer(user_id, q, form, int(data.get("round") or 0)))
     st.data = {**data, "ans": ans}
     if len(ans) == len(qs):
         _complete(user_id, subtopic_id, st)
@@ -772,29 +823,6 @@ def _record(user_id: int, subtopic_id: int, data: dict) -> int:
     pr._errors(att, snaps)
     pr._stats(att)
     return att.id
-
-
-def restart(user_id: int, subtopic_id: int) -> None:
-    """«Takrorlash»: dars materialdan (keyin yangi test), oldingi natijalari («o'tilgan»/«qayta» belgilari, xatolar, takrorlash jadvali)
-    tozalanadi. Ko'rilgan savollar belgisi qoladi — boshqa savollar beriladi; attestatsiya savoli qayta so'ralmaydi."""
-    from sqlalchemy import delete
-    from ..models import ErrorItem, ReviewSchedule, Subtopic, TestAttempt
-    from . import progress as pr
-    sub = db.session.get(Subtopic, subtopic_id)
-    db.session.execute(delete(TestAttempt).where(TestAttempt.user_id == user_id, TestAttempt.kind == "lesson",
-                                                 TestAttempt.subtopic_id == subtopic_id))
-    db.session.execute(delete(ErrorItem).where(ErrorItem.user_id == user_id, ErrorItem.subtopic_id == subtopic_id))
-    db.session.execute(delete(ReviewSchedule).where(ReviewSchedule.user_id == user_id, ReviewSchedule.subtopic_id == subtopic_id))
-    p = db.session.get(pr.UserTopicProgress, (user_id, sub.topic_id)) if sub else None
-    if p is not None:
-        p.flags = [f for f in (p.flags or []) if f not in (f"{pr.LESSON_FLAG}{subtopic_id}", f"{pr.REDO_FLAG}{subtopic_id}")]
-    st = state(user_id, subtopic_id)
-    st.stage, st.done = MATERIAL, False
-    st.data = {"round": max(1, int((st.data or {}).get("round") or 0))}
-    db.session.flush()
-    if p is not None:
-        pr._lesson_pct(user_id, sub.topic_id, p)
-    db.session.commit()
 
 
 def _lesson_done(user_id: int, subtopic_id: int) -> None:

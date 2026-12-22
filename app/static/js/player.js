@@ -277,11 +277,6 @@
         return new Session(d);
       }).then(function (s) { refreshPending().then(function (it) { if (it.length) emit({ state: "local" }); }); return s; });
     },
-    /* Shu qurilmada yakunlanganmi (oflayn paketdagi dars testi) */
-    finishedHere: function (uuid) {
-      return store.ready.catch(function () {}).then(function () { return store.get("sessions", uuid + ":0"); })
-        .then(function (d) { return !!d && d.status !== "in_progress"; }).catch(function () { return false; });
-    },
     /* Attestatsiya vaqti serverda: op — undefined (holat) | "pauza" | "davom". Internet bo'lmasa rad etiladi */
     clock: function (uuid, op) {
       var ctl = window.AbortController ? new AbortController() : null;

@@ -21,13 +21,15 @@
 </div>
 {% elif b.kind == "image" and d.src and not d.src.startswith(("http:", "https:", "//", "javascript:", "data:")) %}
 <figure class="card card-pad stack m-0">
+  {% if d.title and d.title != part_name %}<figcaption class="strong">{{ d.title }}</figcaption>{% endif %}
   <img class="lesson-diagram" src="{{ url_for('static', filename=d.src) }}" alt="{{ d.alt or '' }}" loading="lazy">
   {% if d.caption %}<figcaption class="xs muted">{{ d.caption }}</figcaption>{% endif %}
 </figure>
 {% elif b.kind == "mermaid" %}
 <figure class="card card-pad stack m-0">
   {% if not d.title or d.title != part_name %}<figcaption class="eyebrow">{{ d.title or _("Sxema") }}</figcaption>{% endif %}
-  {% if d.svg %}{% set sw = d.svg|svg_width %}<img class="lesson-diagram" src="data:image/svg+xml;base64,{{ d.svg|b64 }}" alt="{{ d.alt or d.title or _('Sxema') }}"{% if sw %} style="max-width: min(100%, {{ [sw, 560]|min }}px)"{% endif %}>
+  {% if d.fig %}<div role="group" aria-label="{{ d.alt or d.title or _('Chizma') }}">{{ drawing(d.fig, d.code) }}</div>
+  {% elif d.svg %}{% set sw = d.svg|svg_width %}<img class="lesson-diagram" src="data:image/svg+xml;base64,{{ d.svg|b64 }}" alt="{{ d.alt or d.title or _('Sxema') }}"{% if sw %} style="max-width: min(100%, {{ [sw, 560]|min }}px)"{% endif %}>
   {% else %}{{ code(d.code or "", "Mermaid") }}{% endif %}
 </figure>
 {% elif b.kind == "sandbox" and d.lang in ("js", "html", "python", "sql") %}

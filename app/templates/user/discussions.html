@@ -1,7 +1,7 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Muhokamalar") }}{% endblock %}
 {% block content %}
-{% call page_head(_("Muhokamalar"), _("Faqat javob bergan savollaringiz muhokamasi ko‘rinadi — bu savollar bankini himoya qiladi.")) %}{% endcall %}
+{{ ai_head(_("Muhokamalar"), _("Faqat javob bergan savollaringiz muhokamasi ko‘rinadi — bu savollar bankini himoya qiladi."), "message") }}
 <div class="stack stack-lg" x-data="{ f: 'all' }">
   <div class="seg">
     <button type="button" :class="f === 'all' && 'active'" @click="f = 'all'">{{ _("Hammasi") }}</button>

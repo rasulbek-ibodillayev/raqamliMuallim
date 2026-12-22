@@ -4,7 +4,8 @@
   to'liq to'g'ri javob bilan tuzatiladi: keyingi testlardagi har bir to'g'ri javob bitta (eng eski) xatoni yopadi.
 - Ixtiyoriy test o'zlashtirish foiziga ta'sir qilmaydi (xatolar baribir yoziladi).
 - Dars testi: mavzu «O'rganilmoqda»ga o'tadi, lesson_pct — ≥ 70% topshirilgan darslar ulushi.
-- Mavzu testi: best_pct — eng yaxshi natija; ≥ 90 — mustahkam, ≥ 70 — o'zlashtirilgan, < 70 — qayta o'zlashtirish.
+- Mavzu testi: best_pct — eng yaxshi natija; ≥ 90 — o'zlashtirilgan, < 90 — faqat xato qilingan darslar qayta o'zlashtiriladi va
+  keyingi mavzu testi faqat shulardan (22.12; ilgari chegara 70 edi).
   Bir marta o'zlashtirilgan mavzu mavzu testini qayta yomon topshirgani uchun pasaymaydi.
 - Oraliq sinov: < 70% chiqqan mavzular qayta o'zlashtirishga qaytadi.
 - Diagnostika (har mavzudan bosqichda 1 savol): uchala bosqich to'g'ri — mustahkam, "diagnostic" belgisi bilan (rejadan
@@ -36,7 +37,7 @@ def record(a: TestAttempt, snaps: dict) -> None:
     elif a.kind == "topic" and a.topic_id:
         p = _row(a.user_id, a.topic_id)
         _topic_result(p, int(a.score_pct))
-        if a.score_pct < scoring.PASS_MIN:          # faqat xato qilingan darslar qayta (dars rejasi 06.12)
+        if a.score_pct < scoring.pass_min("topic"):   # faqat xato qilingan darslar qayta (dars rejasi 06.12, 22.12)
             _redo_lessons(a, p, snaps)
         else:                                       # mavzu o'zlashtirildi — qayta test belgilari olinadi
             p.flags = [f for f in (p.flags or []) if not str(f).startswith(RETEST_FLAG)]
@@ -60,9 +61,10 @@ def upgrade(a: TestAttempt, items: list, snaps: dict, old_pct: float) -> None:
     elif a.kind == "topic" and a.topic_id:
         p, pct = _row(a.user_id, a.topic_id), int(a.score_pct)
         p.best_pct = max(p.best_pct or 0, pct)
-        if pct >= scoring.PASS_MIN and (p.status not in ("done", "solid") or (pct >= scoring.SOLID_MIN and p.status == "done")):
-            p.status = "solid" if pct >= scoring.SOLID_MIN else "done"
-            p.fail_streak = 0
+        if pct >= scoring.pass_min("topic"):
+            p.status, p.fail_streak = "solid", 0
+            if _latest_topic(a):                         # endi o'tdi — qayta o'zlashtirish belgilari ham olinadi
+                p.flags = [f for f in (p.flags or []) if not str(f).startswith((RETEST_FLAG, REDO_FLAG))]
     elif a.kind == "diagnostic":
         _diagnostic(a)
     elif a.kind == "interim":
@@ -144,14 +146,19 @@ def _row(user_id: int, topic_id: int) -> UserTopicProgress:
 
 def _topic_result(p: UserTopicProgress, pct: int) -> None:
     p.best_pct = max(p.best_pct or 0, pct)
-    if pct >= scoring.PASS_MIN:
-        p.fail_streak = 0
-        # relearn'dan qaytganda eski best_pct emas, shu natija hal qiladi
-        p.status = "solid" if pct >= scoring.SOLID_MIN or p.status == "solid" else "done"
+    if pct >= scoring.pass_min("topic"):
+        p.fail_streak, p.status = 0, "solid"
     else:
         p.fail_streak = (p.fail_streak or 0) + 1
         if p.status not in ("done", "solid"):
             p.status = "relearn"
+
+
+def _latest_topic(a: TestAttempt) -> bool:
+    """Shu mavzu bo'yicha keyinroq topshirilgan mavzu testi yo'q."""
+    return db.session.scalar(select(TestAttempt.id).where(
+        TestAttempt.user_id == a.user_id, TestAttempt.kind == "topic", TestAttempt.topic_id == a.topic_id,
+        TestAttempt.status == "submitted", TestAttempt.finished_at > a.finished_at).limit(1)) is None
 
 
 def _lesson(a: TestAttempt) -> None:

@@ -251,6 +251,28 @@
          2
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Brauzer varag‘ida (vkladkada) «Maktab» yozuvi chiqishi uchun qaysi yozuv kerak va u qayerda turadi?",
+       "qadamlar": [
+        "Varaq nomini <title> beradi.",
+        "<title> sahifaning xizmat qismi — <head> ichida yoziladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<h1>Maktab</h1> — <body> ichida",
+         "<header>Maktab</header> — <body> ichida",
+         "<title>Maktab</title> — <body> oxirida",
+         "<title>Maktab</title> — <head> ichida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     },
@@ -412,6 +434,49 @@
        "answer": {
         "keys": [
          2
+        ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "HTML da yopilmaydigan (juftsiz) teg qaysi?",
+       "qadamlar": [
+        "<br> qatorni uzadi, ichida matn bo‘lmaydi, shuning uchun yopuvchi tegi yo‘q."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<p>",
+         "<div>",
+         "<a>",
+         "<br>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "HTML faylda <!-- <p>Salom</p> --> yozilgan. Brauzer sahifasida nima ko‘rinadi?",
+       "qadamlar": [
+        "<!-- va --> orasidagi hamma narsa izoh.",
+        "Izoh sahifada ko‘rsatilmaydi, faqat kodda qoladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Salom so‘zi",
+         "<p>Salom</p> yozuvi",
+         "xatolik xabari",
+         "hech narsa ko‘rinmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -658,6 +723,21 @@
        "answer": {
         "value": "B"
        }
+      },
+      {
+       "difficulty": "easy",
+       "text": "<i>K</i><b>L</b><u>M</u> kodida qalin shriftda ko‘rinadigan harfni yozing.",
+       "qadamlar": [
+        "<b> — qalin (bold).",
+        "Uning ichida L harfi turibdi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "L"
+       }
       }
      ]
     },
@@ -859,6 +939,28 @@
        "answer": {
         "keys": [
          2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "«x» harfidan keyin 2 daraja, «a» harfidan keyin 1 indeks chiqishi kerak: x² va a₁. Qaysi yozuv to‘g‘ri?",
+       "qadamlar": [
+        "<sup> — yuqori yozuv (daraja).",
+        "<sub> — pastki yozuv (indeks)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "x<sup>2</sup> va a<sub>1</sub>",
+         "x<sub>2</sub> va a<sup>1</sup>",
+         "x<up>2</up> va a<down>1</down>",
+         "x<big>2</big> va a<small>1</small>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
         ]
        }
       }
@@ -1079,6 +1181,21 @@
        "answer": {
         "value": "X"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "<ol type=\"A\" start=\"4\"> ro‘yxatining uchinchi bandi qanday harf bilan belgilanadi?",
+       "qadamlar": [
+        "start=\"4\" — to‘rtinchi harf: D.",
+        "Keyingilari E va F, demak uchinchi band — F."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "F"
+       }
       }
      ]
     },
@@ -1246,6 +1363,43 @@
        },
        "answer": {
         "value": "5"
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "Raqamlari 1, 2, 3 emas, a, b, c bo‘ladigan tartibli ro‘yxat qanday yoziladi?",
+       "qadamlar": [
+        "Tartibli ro‘yxat — <ol>.",
+        "type=\"a\" — kichik lotin harflari bilan belgilash."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<ul type=\"a\">",
+         "<ol start=\"a\">",
+         "<li type=\"abc\">",
+         "<ol type=\"a\">"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "<ol start=\"10\" reversed> ro‘yxatida 4 ta band bor. Oxirgi band qaysi raqam bilan belgilanadi?",
+       "qadamlar": [
+        "reversed — kamayib boradi: 10, 9, 8, 7.",
+        "To‘rtinchi (oxirgi) band — 7."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
        }
       }
      ]
@@ -1492,6 +1646,27 @@
          1
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bosilganda pochta dasturida info@maktab.uz manziliga yangi xat ochadigan havola qaysi?",
+       "qadamlar": [
+        "Xat yozish havolasi mailto: bilan boshlanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<a href=\"info@maktab.uz\">Xat</a>",
+         "<a href=\"mailto:info@maktab.uz\">Xat</a>",
+         "<a mail=\"info@maktab.uz\">Xat</a>",
+         "<a href=\"tel:info@maktab.uz\">Xat</a>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     },
@@ -1658,6 +1833,28 @@
         "target=\"_blank\" — yangi varaq.",
         "Teglar orasidagi matn — havola matni."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Havola yangi varaqda ochilishi uchun <a> tegiga nima qo‘shiladi?",
+       "qadamlar": [
+        "target havola qayerda ochilishini belgilaydi.",
+        "_blank — yangi varaq, _self — shu varaqning o‘zi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "target=\"_self\"",
+         "rel=\"new\"",
+         "href=\"_blank\"",
+         "target=\"_blank\""
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1901,6 +2098,21 @@
        "answer": {
         "value": "300"
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Asl o‘lchami 1200 × 900 bo‘lgan rasmga faqat height=\"300\" berildi. Brauzerda eni necha piksel bo‘ladi?",
+       "qadamlar": [
+        "Balandlik 900 : 300 = 3 marta kichraydi.",
+        "Nisbat saqlanadi: 1200 : 3 = 400."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "400"
+       }
       }
      ]
     },
@@ -2087,6 +2299,28 @@
        "answer": {
         "keys": [
          1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sahifada audio pleyer tugmalari (ijro, pauza, ovoz) ko‘rinishi uchun <audio> tegiga qaysi atribut qo‘shiladi?",
+       "qadamlar": [
+        "controls — boshqaruv tugmalarini ko‘rsatadi.",
+        "autoplay o‘zi boshlaydi, loop takrorlaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "autoplay",
+         "loop",
+         "preload",
+         "controls"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
         ]
        }
       }
@@ -2355,6 +2589,22 @@
         "Ustunlar soni — qatordagi colspan lar yig‘indisi.",
         "1-qator: 1 + 1 + 1 = 3."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "<table><tr><td>A</td><td>B</td></tr><tr><td colspan=2>C</td></tr></table> — nechta td tegi ochilgan?",
+       "qadamlar": [
+        "Birinchi qatorda 2 ta: A va B.",
+        "Ikkinchi qatorda bitta birlashgan katak: C.",
+        "Jami 3 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
       }
      ]
     },
@@ -2500,6 +2750,21 @@
        },
        "answer": {
         "value": "6"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "4 × 3 kataklik jadvalda (4 qator, 3 ustun) birinchi qator bitta katak bo‘lib, colspan=\"3\" berildi. Jami nechta <td> yoziladi?",
+       "qadamlar": [
+        "Jami 12 ta katak o‘rni bor.",
+        "Birinchi qatorda 3 o‘rniga 1 ta <td>: 12 − 2 = 10."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
        }
       }
      ]
@@ -2819,6 +3084,28 @@
          2
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Foydalanuvchi 8 ta fandan bir nechtasini bir vaqtda belgilay olishi kerak. Qaysi element mos?",
+       "qadamlar": [
+        "Bir nechta tanlov — checkbox (bayroqcha).",
+        "radio faqat bittasini tanlatadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<input type=\"radio\">",
+         "<input type=\"text\">",
+         "<input type=\"submit\">",
+         "<input type=\"checkbox\">"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     },
@@ -2936,6 +3223,28 @@
        "answer": {
         "keys": [
          0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Formada maydon bo‘sh qoldirilsa, brauzer yuborishga ruxsat bermasligi uchun <input> ga qaysi atribut qo‘shiladi?",
+       "qadamlar": [
+        "required — to‘ldirilishi shart.",
+        "placeholder faqat xira namuna matnini ko‘rsatadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "placeholder",
+         "readonly",
+         "required",
+         "value"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
         ]
        }
       }
@@ -3238,6 +3547,28 @@
          0
         ]
        }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sahifaning asosiy menyusi va pastki qismidagi mualliflik yozuvi uchun mos teglar qaysi?",
+       "qadamlar": [
+        "<nav> — navigatsiya (menyu).",
+        "<footer> — sahifaning pastki qismi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<nav> va <footer>",
+         "<menu> va <bottom>",
+         "<header> va <aside>",
+         "<main> va <section>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     },
@@ -3378,6 +3709,43 @@
         "keys": [
          2
         ]
+       }
+      },
+      {
+       "difficulty": "medium",
+       "text": "<div> va <span> farqi nimada?",
+       "qadamlar": [
+        "<div> yangi qatordan boshlanadi va butun enni egallaydi.",
+        "<span> matn ichida, shu qatorda turadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "div — blokli, span — qator ichidagi konteyner",
+         "div — qator ichidagi, span — blokli konteyner",
+         "div — matn uchun, span — rasm uchun",
+         "ikkalasi ham bir xil ishlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bitta sahifada <main> tegi (ko‘rinadigan holda) ko‘pi bilan nechta bo‘lishi kerak?",
+       "qadamlar": [
+        "<main> — sahifaning yagona asosiy mazmuni.",
+        "Shuning uchun u bitta bo‘ladi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
        }
       }
      ]
@@ -4101,6 +4469,28 @@
          "DNS yozuvlari hali yangilanib tarqalmagan",
          "domen nomi juda uzun",
          "brauzer CSS ni qo‘llamaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sayt fayllari hostingga yuklandi, lekin domen ochilganda fayllar ro‘yxati chiqyapti. Eng ehtimoliy sabab nima?",
+       "qadamlar": [
+        "Server papkadan avval index.html ni izlaydi.",
+        "U topilmasa, papkadagi fayllar ro‘yxati ko‘rinishi mumkin."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "saytda rasm juda ko‘p",
+         "bosh sahifa index.html deb nomlanmagan",
+         "CSS fayli ulanmagan",
+         "domen nomi juda uzun"
         ]
        },
        "answer": {
