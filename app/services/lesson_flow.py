@@ -1,38 +1,74 @@
-"""Dars oqimi masala turlari bo'yicha (dars rejasi 06.12, foydalanuvchi qoidasi).
+"""Dars oqimi (20.12, foydalanuvchi ko'rsatmasi): darslar ikki xil.
 
-Dars attestatsiya savolidan boshlanadi (08.12, foydalanuvchi qoidasi): darsda «att» savoli bo'lsa (kontentda
-`attestatsiya`, sig «oqim:<dars>:att») — dars boshida shu beriladi. To'g'ri — dars o'tilgan (progress «dars:<id>»,
-keyingi dars ochiladi); xato yoki «Bilmayman» — dars tushuntiriladi: turlar kirish savolisiz, nazariyadan boshlanadi,
-attestatsiya savoli o'z turining usul bosqichida yechimi bilan ko'rsatiladi. Dars qaytadan o'tilsa (reset) qayta so'ralmaydi.
+1. Matnli dars (video bog'lanmagan): matn, rasm, chizma, jadval, formula, kod (dars bloklari va masala turlarining
+   nazariyasi). O'quvchi «O'qib tugatdim» desa — test. ≥ TEXT_PASS% — dars o'tilgan, keyingi dars;
+   aks holda dars qayta o'qiladi va yana test. Savollar takrorlanishi mumkin, har testda variantlar joyi boshqacha.
+2. Video va matnli dars (ekspert YouTube havolasini bog'lagan, services/video.py): video (va matn) ko'rilgach —
+   test. Hammasi to'g'ri — keyingi dars; aks holda video qayta ko'riladi va YANGI test: savol
+   o'quvchiga bir marta beriladi (seen); turda yangi savol oz qolsa AI yangilarini tuzadi (ai_drafts.want_type_questions).
 
-Har masala turi uchun (attestatsiya savoli bo'lmagan darsda):
-  0 — kirish savoli (attestatsiyaga o'xshash, imkon qadar ochiq). To'g'ri — tur o'tkazib yuboriladi (bilgan);
-      xato yoki «Bilmayman» — tur o'rgatiladi.
-  1 — qisqa nazariya.
-  2 — kirish savolining yechish usuli (bir nechta bo'lsa — tanlab ko'rish) va shu savolning yechimi.
-  3 — yarim yechilgan masala: yechimning boshi ko'rsatiladi, o'quvchi davom ettirib javob kiritadi. Xato yoki
-      «Bilmayman» — to'liq yechim ko'rsatiladi va yangi yarim yechilgan masala (yana 3). To'g'ri — 4.
-  4 — shu turdagi to'liq masala. To'g'ri — keyingi tur; xato — yechim ko'rsatiladi va 1-bosqichga qaytadi.
-Bilim turi (ta'rif, fakt; ProblemType.kind = "bilim") — qisqa: 0 → 1 (eslatma: nazariya, usullar va kirish savoli
-yechimi bitta sahifada) → 4 (jami BILIM_OK ta to'g'ri javob; xato — yechim ko'rsatiladi, 4 da qoladi).
-Son yoki ≤ 3 belgili javobli bitta javobli savol oqimda ham ochiq beriladi (typed_answer, testlar kabi).
-Turlar tugagach — dars testi (har turdan bittadan, test_builder._lesson); < 70% — dars qaytadan (reset).
-Savol takrorlanmaydi: ko'rsatilgan savol «berilgan» bo'ladi (seen), testlarga ham qayta tushmaydi; tur savollari
-tugasa — turning generatori, u ham bo'lmasa avval ko'rilganlardan (oqim to'xtab qolmasin).
-Javobdan keyin natija ekrani (fb) — «Davom etish» bilan keyingi bosqichga o'tiladi.
+Dars testi (21.12, foydalanuvchi ko'rsatmasi): darsning har tipidan (A, B, C … — ProblemType, position tartibida)
+Oson, O'rta va Qiyin darajadagi bittadan savol. Tipda biror darajada savol bo'lmasa — o'rniga qo'shni darajadagi
+(boshqa) savol, AI esa shu darajada yangisini tuzadi (ai_drafts.want_level_question, ekspert tasdiqlaydi).
+Birinchi testning birinchi savoli — attestatsiya savoli (bo'lsa). Darsda tip bo'lmasa — o'z savollaridan
+TEST_N (video) yoki TEXT_N (matnli) ta.
+
+Son yoki ≤ 3 belgili javobli bitta javobli savol ochiq beriladi (typed_answer, testlar kabi).
+LessonState: stage 1 — material (o'qish/video), 0 — test (data.qs savollar, data.ans javoblar; hammasiga javob
+berilgach — natija); data.round — nechanchi test, data.kind — test tuzilgandagi dars turi. done — dars o'tilgan.
+
+Vaqt (20.12): testga savollar vaqtining yig'indisi beriladi (time_limit_s, berilmagan savolga DEFAULT_SECONDS) —
+data.secs, data.deadline (ISO). «Testni to'xtatish» va «Testdan chiqish» vaqtni to'xtatadi: qolgan soniya data.left ga,
+deadline bo'shaydi; davom ettirilganda (dars sahifasi yoki «Testlar») qaytadan hisoblanadi. Vaqt tugasa javobsiz savollar
+xato («vaqt») hisoblanib test yakunlanadi. Eski (vaqtsiz) testlar vaqtsiz davom etadi.
+Qayta urinish (20.12): oldingi urinishda xato yoki «Bilmayman» bo'lgan savollargina (data.wrong) — har birining o'rniga
+shu turdagi boshqa savol, turi bo'lmasa yoki boshqasi topilmasa o'sha savolning o'zi; savollar soni shunga teng.
 """
 import random
+from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 
 from ..extensions import db
 from ..models import LessonState, ProblemType, Question
 from . import generator, media, scoring, seen, typed_answer
 
-ASK = (0, 3, 4)                    # savol beriladigan bosqichlar
-FLOW_TYPES = ("single", "multiple", "open")
+FLOW_TYPES = ("single", "multiple", "open", "matching")   # moslashtirish — 21.12 dan; to'liq to'g'ri bo'lsagina to'g'ri
 LETTERS = "ABCDEFGH"
-BILIM_OK = 2                       # bilim turida mashq: shuncha to'g'ri javob
+TEST_N = 3                         # tipsiz video darsi testidagi savollar soni (hammasi to'g'ri bo'lsin)
+TEXT_N = 10                        # tipsiz matnli dars testidagi savollar soni
+LEVELS = ("easy", "medium", "hard")                # har tipdan shu darajalarda bittadan (21.12)
+NEAR = {"easy": ("medium", "hard"), "medium": ("easy", "hard"), "hard": ("medium", "easy")}
+TEXT_PASS = 90                     # matnli dars: o'tish chegarasi, %
+TEST, MATERIAL = 0, 1
+NO_MATERIAL = ("quiz", "example")  # matnli darsda ko'rsatilmaydigan bloklar (mashq — testning o'zi)
+DEFAULT_SECONDS = 60               # savolda time_limit_s bo'lmasa (attempts.DEFAULT_SECONDS bilan bir xil)
+GRACE = 5                          # vaqt tugash paytida yo'lda bo'lgan javob uchun, soniya
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def tip_letter(i: int) -> str:
+    """Tip belgisi: 0 → A, 1 → B … (ekspert panelida va dars testida)."""
+    return chr(65 + i) if 0 <= i < 26 else f"T{i + 1}"
+
+
+def kind_of(sub) -> str:
+    """«video» — YouTube havolasi bog'langan dars, aks holda «matn»."""
+    from . import video
+    return "video" if sub is not None and video.youtube_id(sub.video_url) else "matn"
+
+
+def material(subtopic_id: int) -> dict:
+    """Dars materiali — «Dars matni» bloklari (ekspert muharriri). Turlar nazariyasi 20.12 da shu bloklarga aylantirilgan
+    (content_editor.types_to_blocks); mashq va misol bloklari ko'rsatilmaydi."""
+    from ..models import ContentBlock
+    blocks = [{"id": b.id, "kind": b.kind, "data": b.data or {}} for b in db.session.scalars(
+        select(ContentBlock).where(ContentBlock.subtopic_id == subtopic_id, ContentBlock.is_active.is_(True),
+                                   ContentBlock.kind.not_in(NO_MATERIAL)).order_by(ContentBlock.position, ContentBlock.id))]
+    return {"blocks": blocks}
 
 
 def types_of(subtopic_id: int) -> list[ProblemType]:
@@ -41,70 +77,91 @@ def types_of(subtopic_id: int) -> list[ProblemType]:
 
 
 def with_flow(subtopic_ids) -> set[int]:
-    """Masala turlari bor darslar (yangi oqim bilan o'tiladi)."""
+    """Oqim bilan o'tiladigan darslar: tasdiqlangan savoli (oqim turidagi) yoki masala turi bor darslar."""
     ids = list(subtopic_ids)
     if not ids:
         return set()
-    return set(db.session.scalars(select(ProblemType.subtopic_id).where(ProblemType.subtopic_id.in_(ids), ProblemType.is_draft.is_(False)).distinct()))
+    asks = set(db.session.scalars(select(Question.subtopic_id).where(
+        Question.subtopic_id.in_(ids), Question.status == "approved", Question.type.in_(FLOW_TYPES)).distinct()))
+    typed = set(db.session.scalars(select(ProblemType.subtopic_id).where(
+        ProblemType.subtopic_id.in_(ids), ProblemType.is_draft.is_(False)).distinct()))
+    return asks | typed
+
+
+def typed(subtopic_ids) -> set[int]:
+    """Masala turlari bor darslar: testlar tuzilishi (test_builder) shularni har turdan bittadan oladi."""
+    ids = list(subtopic_ids)
+    if not ids:
+        return set()
+    return set(db.session.scalars(select(ProblemType.subtopic_id).where(
+        ProblemType.subtopic_id.in_(ids), ProblemType.is_draft.is_(False)).distinct()))
 
 
 def state(user_id: int, subtopic_id: int, create: bool = True) -> LessonState | None:
     st = db.session.get(LessonState, (user_id, subtopic_id))
     if st is None and create:
-        st = LessonState(user_id=user_id, subtopic_id=subtopic_id, type_pos=0, stage=0, done=False, data={})
+        st = LessonState(user_id=user_id, subtopic_id=subtopic_id, type_pos=0, stage=MATERIAL, done=False, data={})
         db.session.add(st)
         db.session.flush()
     return st
 
 
 def attestation(subtopic_id: int) -> Question | None:
-    """Darsning attestatsiya savoli (dars boshida beriladi). data.att = {"manba", "tur"}."""
+    """Darsning attestatsiya savoli (birinchi testning birinchi savoli). data.att = {"manba", "tur"}."""
     return db.session.scalar(select(Question).where(Question.subtopic_id == subtopic_id, Question.sig.like("oqim:%:att"),
                                                     Question.status == "approved").limit(1))
 
 
-def _taught(att: Question) -> dict:
-    """Attestatsiya savoliga xato javob: dars tushuntiriladi — turlar nazariyadan, savol o'z turida «kirish» bo'ladi."""
-    tur = ((att.data or {}).get("att") or {}).get("tur", 0)
-    return {"att": "no", "att_q": att.id, "att_tur": tur}
-
-
-def _start_type(st: LessonState) -> None:
-    """Joriy turning boshlanishi: dars tushuntirilayotgan bo'lsa — kirish savolisiz nazariyadan."""
-    if st.data.get("att") == "no":
-        st.stage = 1
-        if st.data.get("att_tur") == st.type_pos:
-            st.data = {**st.data, "entry": st.data.get("att_q")}
-    else:
-        st.stage = 0
-
-
 def reset(user_id: int, subtopic_id: int) -> None:
-    """Dars qaytadan (dars testi < 70% yoki mavzu testida shu darsda xato). Ko'rilgan savollar qayta berilmaydi;
-    attestatsiya savoli qayta so'ralmaydi — dars nazariyadan boshlanadi."""
+    """Dars qaytadan (mavzu testida shu darsda xato): material va yangi test, attestatsiya savoli qayta so'ralmaydi."""
     st = state(user_id, subtopic_id, create=False)
     if st is not None:
-        keep = {k: v for k, v in st.data.items() if k in ("att_q", "att_tur")}
-        st.type_pos, st.done = 0, False
-        st.data = {**keep, "att": "no"} if keep or st.data.get("att") == "ok" else {}
-        if st.data and "att_q" not in st.data:              # «bilasiz» deb o'tilgan dars qayta — savol qaytadan topiladi
-            att = attestation(subtopic_id)
-            st.data = _taught(att) if att is not None else {}
-        _start_type(st)
+        st.stage, st.done = MATERIAL, False
+        st.data = {"round": max(1, int((st.data or {}).get("round") or 0))}
+
+
+def resources(sid: int) -> list:
+    """Darsning qo'shimcha manbalari (20.12): ekspert dars sahifasida qo'shadi, o'quvchi dars materialida ko'radi."""
+    from ..models import LessonResource
+    return db.session.scalars(select(LessonResource).where(LessonResource.subtopic_id == sid)
+                              .order_by(LessonResource.position, LessonResource.id)).all()
 
 
 # ---------------- Savol tanlash ----------------
 
-def _pick(user_id: int, pt: ProblemType, purpose: str, avoid: set[int]) -> Question | None:
-    """purpose: entry — ochiq savol afzal; half — yechim qadamlari (≥ 2) bor; full — istalgani."""
+def _mix(by_type: dict[str, list[int]], n: int, rnd: random.Random | None = None) -> list[int]:
+    """Savol xillarini aralashtirish (21.12): har xil (yopiq, ochiq, moslashtirish, ko'p javobli) navbat bilan olinadi —
+    bir xil ko'p bo'lsa ham test bir xildan iborat bo'lib qolmaydi; biror xil tugasa, qolganlari to'ldiradi."""
+    rnd = rnd or random.Random()
+    lists = {t: rnd.sample(ids, len(ids)) for t, ids in by_type.items() if ids}
+    kinds = rnd.sample(sorted(lists), len(lists))
+    out: list[int] = []
+    while len(out) < n and any(lists.values()):
+        for t in kinds:
+            if lists[t] and len(out) < n:
+                out.append(lists[t].pop())
+    return out
+
+
+def _pick(user_id: int, pt: ProblemType, purpose: str, avoid: set[int], prefer: list[str] | None = None,
+          level: str | None = None, fresh: bool = True) -> Question | None:
+    """purpose: entry — ochiq savol afzal; full — istalgani. prefer — afzal savol xillari (testda hali bo'lmaganlari).
+    level (21.12) — shu darajadagi savol afzal, bo'lmasa qo'shni darajadagi (NEAR). fresh=False (matnli dars) — savollar
+    takrorlanishi mumkin: ko'rilganlik hisobga olinmaydi."""
     base = select(Question).where(Question.ptype_id == pt.id, Question.status == "approved", Question.type.in_(FLOW_TYPES))
     if avoid:
         base = base.where(Question.id.not_in(avoid))
-    if purpose == "half":
-        base = base.where(func.jsonb_typeof(Question.data["steps"]) == "array", func.jsonb_array_length(Question.data["steps"]) >= 2)
-    order = [(Question.type == "open").desc()] if purpose == "entry" else []
+    order = []
+    if level in NEAR:
+        order.append(case((Question.difficulty == level, 0), (Question.difficulty == NEAR[level][0], 1), else_=2))
+    if purpose == "entry":
+        order.append((Question.type == "open").desc())
+    if prefer:
+        order.append(Question.type.in_(prefer).desc())
+    if not fresh:
+        return db.session.scalar(base.order_by(*order, func.random()).limit(1))
     q = db.session.scalar(base.where(seen.is_new(user_id)).order_by(*order, func.random()).limit(1))
-    if q is None and pt.generator and purpose != "half":
+    if q is None and pt.generator:
         made = generator.make(pt.subtopic_id, 1, types=FLOW_TYPES, names=[pt.generator], ptype_id=pt.id)
         q = made[0] if made else None
     if q is None:                                   # hammasi ko'rilgan — oqim to'xtamasin
@@ -119,13 +176,228 @@ def _pick(user_id: int, pt: ProblemType, purpose: str, avoid: set[int]) -> Quest
     return q
 
 
-# ---------------- Ekran ----------------
+def _pick_own(user_id: int, subtopic_id: int, avoid: set[int]) -> Question | None:
+    """Turi yo'q savollar (yoki darsda tur yo'q): darsning o'z tasdiqlangan savollaridan — yangisi, bo'lmasa eng eskisi."""
+    base = select(Question).where(Question.subtopic_id == subtopic_id, Question.status == "approved",
+                                  Question.type.in_(FLOW_TYPES))
+    if avoid:
+        base = base.where(Question.id.not_in(avoid))
+    q = db.session.scalar(base.where(seen.is_new(user_id)).order_by(func.random()).limit(1)) or \
+        db.session.scalar(base.order_by(seen.last_seen(user_id).nulls_first(), func.random()).limit(1))
+    if q is not None:
+        seen.mark(user_id, [q.id])
+    return q
 
-def _order(user_id: int, q: Question) -> list[int]:
-    """Variantlar tartibi o'quvchi va savol bo'yicha aralashtiriladi (to'g'ri javob doim bir joyda turmasin), qayta ochilganda o'zgarmaydi."""
+
+def _type_of(q: Question) -> ProblemType | None:
+    """Savol tipi; attestatsiya savolida (turi NULL) — data.att.tur (dars tiplari ichidagi tartib raqami, 0 dan)."""
+    if q.ptype_id:
+        pt = db.session.get(ProblemType, q.ptype_id)
+        return pt if pt is not None and not pt.is_draft else None
+    k = ((q.data or {}).get("att") or {}).get("tur")
+    if not isinstance(k, int) or k < 0:
+        return None
+    types = types_of(q.subtopic_id)
+    return types[k] if k < len(types) else None
+
+
+def _retry(user_id: int, wrong: list[int]) -> list[int]:
+    """Qayta urinish savollari: har xato savol o'rniga shu turdagi boshqasi (yangisi afzal; generator bo'lsa tuziladi).
+    Turi yo'q savol o'rniga — darsning boshqa savoli; topilmasa o'sha savolning o'zi (attestatsiya savoli bundan mustasno —
+    u qayta so'ralmaydi). O'chirilgan savollar tashlanadi."""
+    qs: list[int] = []
+    olds = {q.id: q for q in db.session.scalars(select(Question).where(Question.id.in_(wrong)))}
+    for qid in wrong:
+        old = olds.get(qid)
+        if old is None:
+            continue
+        avoid = set(wrong) | set(qs)
+        pt = _type_of(old)
+        new = _pick(user_id, pt, "full", avoid, level=old.difficulty) if pt is not None \
+            else _pick_own(user_id, old.subtopic_id, avoid)
+        if new is not None and new.id not in qs:
+            qs.append(new.id)
+        elif not (old.sig or "").endswith(":att") and old.id not in qs:
+            qs.append(old.id)
+    return qs
+
+
+def _seconds(qs: list[int]) -> int:
+    """Test vaqti — savollar vaqtining yig'indisi (ekspert savol muharririda beradi)."""
+    limits = dict(db.session.execute(select(Question.id, Question.time_limit_s).where(Question.id.in_(qs))).all())
+    return sum(limits.get(q) or DEFAULT_SECONDS for q in qs)
+
+
+def _by_tips(user_id: int, types: list[ProblemType], qs: list[int], fresh: bool) -> None:
+    """Har tipdan (position tartibida) Oson, O'rta, Qiyin — bittadan (qs ga qo'shadi). Darajada savol yo'q tipga
+    AI shu darajada yangisini tuzadi; test o'rniga qo'shni darajadagi savolni oladi."""
+    from . import ai_drafts
+    have = {(p, d) for p, d in db.session.execute(select(Question.ptype_id, Question.difficulty).where(
+        Question.ptype_id.in_([pt.id for pt in types]), Question.status == "approved",
+        Question.type.in_(FLOW_TYPES)).distinct())}
+    kinds = {t for (t,) in db.session.execute(select(Question.type).where(Question.id.in_(qs)))} if qs else set()
+    for pt in types:
+        for lv in LEVELS:
+            if (pt.id, lv) not in have and not pt.generator:
+                ai_drafts.want_level_question(pt.id, lv)
+            q = _pick(user_id, pt, "full", set(qs), prefer=[t for t in FLOW_TYPES if t not in kinds], level=lv, fresh=fresh)
+            if q is not None and q.id not in qs:
+                qs.append(q.id)
+                kinds.add(q.type)
+
+
+def _new_test(user_id: int, subtopic_id: int, st: LessonState, kind: str) -> None:
+    """Yangi test: birinchisida attestatsiya savoli, so'ng har tipdan uch daraja (_by_tips). Video darsi — savollar
+    takrorlanmaydi (seen); matnli dars — takrorlanishi mumkin. Tipsiz dars: o'z savollaridan TEST_N / TEXT_N ta.
+    Oldingi urinish yiqilgan bo'lsa (data.wrong) — faqat xato savollar o'rniga shu tip va darajadagilar (_retry)."""
+    rnd = int((st.data or {}).get("round") or 0)
+    wrong = [q for q in ((st.data or {}).get("wrong") or []) if isinstance(q, int)]
+    qs: list[int] = _retry(user_id, wrong) if wrong else []
+    if not qs:
+        if rnd == 0:
+            att = attestation(subtopic_id)
+            if att is not None:
+                qs.append(att.id)
+                seen.mark(user_id, [att.id])
+        types = types_of(subtopic_id)
+        if types:
+            _by_tips(user_id, types, qs, fresh=kind != "matn")
+        elif kind == "matn":
+            by_type: dict[str, list[int]] = {}
+            for qid, qtype in db.session.execute(select(Question.id, Question.type).where(
+                    Question.subtopic_id == subtopic_id, Question.status == "approved", Question.type.in_(FLOW_TYPES),
+                    Question.id.not_in(qs or [0]))):
+                by_type.setdefault(qtype, []).append(qid)
+            qs += _mix(by_type, TEXT_N - len(qs))
+        while not types and kind != "matn" and len(qs) < TEST_N:
+            q = _pick_own(user_id, subtopic_id, set(qs))
+            if q is None:
+                break
+            qs.append(q.id)
+    st.stage, st.done = TEST, False
+    now, secs = _now(), _seconds(qs)
+    st.data = {"round": rnd + 1, "qs": qs, "ans": [], "kind": kind, "started": now.isoformat(), "retry": bool(wrong and qs),
+               "secs": secs, "deadline": (now + timedelta(seconds=secs)).isoformat() if qs else None}
+
+
+# ---------------- Vaqt ----------------
+
+def _running(data: dict) -> bool:
+    """Test boshlangan va hali hamma savolga javob berilmagan."""
+    qs = data.get("qs") or []
+    return bool(qs) and len(data.get("ans") or []) < len(qs)
+
+
+def paused(data: dict) -> bool:
+    return "left" in data
+
+
+def left(data: dict) -> int | None:
+    """Qolgan soniya; None — vaqtsiz (20.12 dan oldin boshlangan) test."""
+    if paused(data):
+        return int(data["left"])
+    if not data.get("deadline"):
+        return None
+    return max(0, round((datetime.fromisoformat(data["deadline"]) - _now()).total_seconds()))
+
+
+def _expire(user_id: int, subtopic_id: int, st: LessonState, grace: int = 0) -> bool:
+    """Vaqti tugagan testni yakunlaydi: javobsiz savollar xato («vaqt»). Commit qilmaydi. True — yakunlandi."""
+    data = dict(st.data or {})
+    if st.done or st.stage != TEST or not _running(data) or paused(data) or not data.get("deadline"):
+        return False
+    if _now() < datetime.fromisoformat(data["deadline"]) + timedelta(seconds=grace):
+        return False
+    ans = list(data.get("ans") or [])
+    ans += [{"q": q, "ok": False, "dk": False, "mine": None, "v": None, "vaqt": True} for q in data["qs"][len(ans):]]
+    st.data = {**data, "ans": ans, "timeout": True}
+    _complete(user_id, subtopic_id, st)
+    return True
+
+
+def _complete(user_id: int, subtopic_id: int, st: LessonState) -> None:
+    """Hamma savolga javob bor: natija yoziladi, o'tgan bo'lsa dars o'tilgan. Commit qilmaydi."""
+    st.data = {**st.data, "rid": _record(user_id, subtopic_id, st.data)}
+    if _passed(st.data):
+        st.done = True
+        _lesson_done(user_id, subtopic_id)
+
+
+def pause(st: LessonState) -> bool:
+    """«Testni to'xtatish» / «Testdan chiqish»: qolgan vaqt saqlanadi. Commit qilmaydi."""
+    data = dict(st.data or {})
+    if st.done or st.stage != TEST or not _running(data) or paused(data) or not data.get("deadline"):
+        return False
+    rest = left(data)
+    if not rest:
+        return False
+    data["left"], data["deadline"] = rest, None
+    st.data = data
+    return True
+
+
+def resume(st: LessonState) -> bool:
+    """Davom ettirish: vaqt qolgan joyidan. Commit qilmaydi."""
+    data = dict(st.data or {})
+    if st.done or st.stage != TEST or not paused(data):
+        return False
+    data["deadline"] = (_now() + timedelta(seconds=int(data.pop("left")))).isoformat()
+    st.data = data
+    return True
+
+
+def unfinished(user_id: int) -> list[dict]:
+    """«Testlar» bo'limi uchun yakunlanmagan dars testlari (vaqti tugaganlari shu yerda yakunlanadi):
+    [{"sid", "title", "topic", "i", "n", "left", "paused"}]."""
+    from ..models import Subtopic, Topic
+    out, changed = [], False
+    for st in db.session.scalars(select(LessonState).where(LessonState.user_id == user_id, LessonState.stage == TEST,
+                                                           LessonState.done.is_(False)).order_by(LessonState.subtopic_id)):
+        data = st.data or {}
+        if not _running(data):
+            continue
+        if _expire(user_id, st.subtopic_id, st):
+            changed = True
+            continue
+        sub = db.session.get(Subtopic, st.subtopic_id)
+        topic = db.session.get(Topic, sub.topic_id) if sub else None
+        if sub is None or topic is None or not topic.is_published:
+            continue
+        out.append({"sid": sub.id, "title": sub.title, "topic": topic.title, "i": len(data.get("ans") or []),
+                    "n": len(data["qs"]), "left": left(data), "paused": paused(data)})
+    if changed:
+        db.session.commit()
+    return out
+
+
+def _passed(data: dict) -> bool:
+    ans = data.get("ans") or []
+    if not ans or len(ans) < len(data.get("qs") or []):
+        return False
+    right = sum(1 for a in ans if a.get("ok"))
+    return right * 100 >= TEXT_PASS * len(ans) if data.get("kind") == "matn" else right == len(ans)
+
+
+def _order(user_id: int, q: Question, salt: int = 0) -> list[int]:
+    """Variantlar tartibi o'quvchi va savol bo'yicha aralashtiriladi (to'g'ri javob doim bir joyda turmasin), qayta ochilganda
+    o'zgarmaydi; salt — test raqami (matnli darsda savol qaytsa, variantlar joyi boshqacha)."""
     order = list(range(len((q.data or {}).get("options") or [])))
-    random.Random(f"oqim:{user_id}:{q.id}").shuffle(order)
+    random.Random(f"oqim:{user_id}:{q.id}" + (f":{salt}" if salt else "")).shuffle(order)
     return order
+
+
+def _rorder(user_id: int, q: Question, salt: int = 0) -> list[int]:
+    """Moslashtirish: o'ng ustun (javoblar) tartibi — _order kabi barqaror aralash."""
+    order = list(range(len((q.data or {}).get("right") or [])))
+    random.Random(f"oqim-m:{user_id}:{q.id}:{salt}").shuffle(order)
+    return order
+
+
+def _pairs_text(data: dict, value) -> str:
+    """Moslashtirish javobi matn ko'rinishida: «chap — o'ng; …» (tanlanmagani — «—»)."""
+    left, right = data.get("left") or [], data.get("right") or []
+    return "; ".join(f"{l} — {right[v] if isinstance(v, int) and 0 <= v < len(right) else '—'}"
+                     for l, v in zip(left, value or []))
 
 
 def _snap(q: Question) -> dict:
@@ -142,7 +414,7 @@ def _needs_calc(snap: dict) -> bool:
     return bool(opts) and all(isinstance(o, str) and num.match(o.replace(" ", "")) for o in opts)
 
 
-def _question(user_id: int, q: Question, steps_shown: int = 0) -> dict:
+def _question(user_id: int, q: Question, salt: int = 0) -> dict:
     snap = _snap(q)
     data = q.data or {}
     out = {"id": q.id, "type": snap["type"], "text": q.text, "media": media.render(data), "image": data.get("image"),
@@ -150,100 +422,114 @@ def _question(user_id: int, q: Question, steps_shown: int = 0) -> dict:
            "calc": _needs_calc(snap)}                                # hisob savoli — yonida kalkulyator
     if snap["type"] in ("single", "multiple"):                   # k — bankdagi indeks (javob shu bilan baholanadi)
         opts = data.get("options") or []
-        out["options"] = [{"k": k, "html": media.option(opts[k], data.get("option_view"))} for k in _order(user_id, q)]
-    if steps_shown:
-        out["steps"] = (data.get("steps") or [])[:steps_shown]
+        out["options"] = [{"k": k, "html": media.option(opts[k], data.get("option_view"))} for k in _order(user_id, q, salt)]
+    elif snap["type"] == "matching":                             # chap — tartibda, o'ng — aralash; qiymat — asl indeks
+        out["left"] = list(data.get("left") or [])
+        out["right"] = [{"k": r, "text": data["right"][r]} for r in _rorder(user_id, q, salt)]
     return out
 
 
-def _solution(user_id: int, q: Question) -> dict:
-    """Javobdan keyin: to'g'ri javob (o'quvchi ko'rgan harf bilan) va yechim qadamlari."""
+def _solution(user_id: int, q: Question, salt: int = 0) -> dict:
+    """Javobdan keyin: to'g'ri javob (o'quvchi ko'rgan harf bilan). Yechim qadamlari testda ko'rsatilmaydi (20.12)."""
     snap = _snap(q)
     data, ans = q.data or {}, snap["answer"]
     if snap["type"] in ("single", "multiple"):
-        opts, order = data.get("options") or [], _order(user_id, q)
+        opts, order = data.get("options") or [], _order(user_id, q, salt)
         right = ", ".join(f"{LETTERS[order.index(k)]}) {opts[k]}" for k in sorted(ans.get("keys", []), key=lambda k: order.index(k) if k in order else 99)
                           if 0 <= k < len(opts))
+    elif snap["type"] == "matching":
+        right = _pairs_text(data, ans.get("pairs") or [])
     else:
         right = str(ans.get("value", ""))
-    return {"right": right, "steps": data.get("steps") or ([q.explanation] if q.explanation else [])}
+    return {"right": right}
 
 
-def _half(q: Question) -> int:
-    n = len((q.data or {}).get("steps") or [])
-    return max(1, n // 2)
+def _review(user_id: int, q: Question, a: dict, salt: int = 0) -> dict:
+    """Natija sahifasi uchun savol tahlili (20.12): barcha variantlar o'quvchi ko'rgan tartibda, har biriga
+    right (to'g'ri javob) va mine (o'quvchi tanlagan) belgisi; ochiq savolda mine_text / right_text.
+    Tanlangan variantlar saqlangan harflardan (a["mine"], masalan «B» yoki «A, C») tiklanadi."""
+    snap = _snap(q)
+    item = {"ok": bool(a.get("ok")), "dk": a.get("dk"), "mine": a.get("mine"), "vaqt": bool(a.get("vaqt")),
+            "question": _question(user_id, q, salt=salt), **_solution(user_id, q, salt)}
+    if snap["type"] in ("single", "multiple"):
+        order = _order(user_id, q, salt)
+        letters = [x.strip() for x in (a.get("mine") or "").split(",") if x.strip()]
+        chosen = {order[LETTERS.index(x)] for x in letters if x in LETTERS and LETTERS.index(x) < len(order)}
+        right = set((snap["answer"] or {}).get("keys", []))
+        item["options"] = [{**o, "letter": LETTERS[i] if i < len(LETTERS) else "?", "right": o["k"] in right,
+                            "chosen": o["k"] in chosen} for i, o in enumerate(item["question"].get("options") or [])]
+    elif snap["type"] == "matching":                              # har juftlik: to'g'ri javob va o'quvchi tanlagani
+        data, pairs = q.data or {}, (snap["answer"] or {}).get("pairs") or []
+        mine = a.get("v") if isinstance(a.get("v"), list) else []
+        rights = data.get("right") or []
+        name = lambda r: rights[r] if isinstance(r, int) and 0 <= r < len(rights) else None
+        item["pairs"] = [{"left": l, "right": name(pairs[i]) if i < len(pairs) else None,
+                          "mine": name(mine[i]) if i < len(mine) else None,
+                          "ok": i < len(mine) and i < len(pairs) and mine[i] == pairs[i]}
+                         for i, l in enumerate(data.get("left") or [])]
+    else:
+        item["mine_text"], item["right_text"] = a.get("mine") or "", item["right"]
+    return item
 
 
-def screen(user_id: int, subtopic_id: int) -> dict:
-    """Joriy ekran: {"types", "pos", "stage", "type", "question"?, "theory"?, "methods"?, "entry"?, "fb"?, "done"}.
-    Savol kerak bo'lsa tanlanadi (commit qiladi)."""
-    types = types_of(subtopic_id)
+# ---------------- Ekran ----------------
+
+def screen(user_id: int, subtopic_id: int, origin: str = "") -> dict:
+    """Joriy ekran: {"kind", "stage": material|test|result|empty|done, "done", "round", "n", "i", "question"?,
+    "results"?, "passed"?, "pct"?, "video"?, "material"?, "next"?}. Test kerak bo'lsa tuziladi (commit qiladi)."""
+    from ..models import Subtopic
+    from . import video
+    sub = db.session.get(Subtopic, subtopic_id)
     st = state(user_id, subtopic_id)
-    out = {"types": [t.title for t in types], "pos": st.type_pos, "stage": st.stage, "done": st.done,
-           "known": st.data.get("known", [])}
-    if st.done or not types:
-        out["done"] = True
-        out["skipped"] = st.data.get("att") == "ok"
-        out["next"] = _next_lesson(subtopic_id)
-        out["next_flow"] = bool(out["next"] and with_flow([out["next"]]))
-        fb = st.data.get("fb")
-        if fb:                                   # oxirgi javob natijasi (attestatsiya savoli yoki oxirgi turning savoli)
-            q = db.session.get(Question, fb["q"])
-            out["fb"] = {"ok": fb["ok"], "dk": fb.get("dk"), "mine": fb.get("mine"), "reveal": fb.get("reveal", True),
-                         "known": fb.get("known", False), "question": _question(user_id, q) if q else None,
-                         **(_solution(user_id, q) if q else {"right": "", "steps": []})}
+    data = st.data or {}
+    out = {"kind": kind_of(sub), "done": st.done, "round": int(data.get("round") or 0), "next": _next_lesson(subtopic_id)}
+    out["next_flow"] = bool(out["next"] and with_flow([out["next"]]))
+    if st.done and not data.get("qs"):                   # o'tilgan dars (diagnostika yoki eski oqim)
+        out["stage"] = "done"
         db.session.commit()
         return out
-    if st.type_pos >= len(types):                   # turlar qayta yuklanib kamaygan — dars boshidan
-        st.type_pos, st.stage, st.data = 0, 0, {}
-        out["pos"], out["stage"], out["known"] = 0, 0, []
-    pt = types[st.type_pos]
-    out["type"] = {"id": pt.id, "title": pt.title, "n": st.type_pos + 1, "kind": pt.kind}
-    if pt.kind == "bilim":
-        out["ok_n"], out["need"] = st.data.get("ok_n", 0), BILIM_OK
-    att = attestation(subtopic_id) if "att" not in st.data and not st.done else None
-    if att is not None and st.type_pos == 0 and st.stage == 0:
-        out["att"] = (att.data or {}).get("att") or {}
-        if st.data.get("q") not in (None, att.id) and not st.data.get("fb"):   # oldin tanlangan, javobsiz kirish savoli
-            st.data = {k: v for k, v in st.data.items() if k not in ("q", "entry")}
-    fb = st.data.get("fb")
-    if fb:
-        q = db.session.get(Question, fb["q"])
-        out["fb"] = {"ok": fb["ok"], "dk": fb.get("dk"), "mine": fb.get("mine"), "reveal": fb.get("reveal", True),
-                     "known": fb.get("known", False),
-                     "question": _question(user_id, q) if q else None, **(_solution(user_id, q) if q else {"right": "", "steps": []})}
+    if st.stage == MATERIAL and not st.done:
+        out["stage"] = "material"
+        out["video"] = video.embed(sub.video_url, origin) if out["kind"] == "video" else None
+        out["material"] = material(subtopic_id)
+        out["ready"] = bool(with_flow([subtopic_id]))
         db.session.commit()
         return out
-    if st.stage in ASK and not st.data.get("q"):
-        avoid = {st.data.get("entry")} - {None}
-        if "att" in out:                            # dars boshida — attestatsiya savoli
-            q = att
-            seen.mark(user_id, [q.id])
-        else:
-            q = _pick(user_id, pt, {0: "entry", 3: "half", 4: "full"}[st.stage], avoid)
-        if q is None and st.stage == 3:             # yarim yechilgan masala yo'q — to'liq masalaga
-            st.stage = 4
-            q = _pick(user_id, pt, "full", avoid)
-        if q is None:                               # turning savoli umuman yo'q — keyingi tur
-            _next_type(st, types)
+    if not data.get("qs") and not st.done:
+        _new_test(user_id, subtopic_id, st, out["kind"])
+        data = st.data
+        out["round"] = data["round"]
+    if _expire(user_id, subtopic_id, st):               # vaqt tugagan — natija
+        data = st.data
+    qs, ans, salt = data.get("qs") or [], data.get("ans") or [], int(data.get("round") or 0)
+    out["n"], out["i"], out["test_kind"] = len(qs), len(ans), data.get("kind") or out["kind"]
+    out["left"], out["secs"], out["retry"], out["timeout"] = left(data), data.get("secs"), bool(data.get("retry")), bool(data.get("timeout"))
+    if not qs:
+        out["stage"] = "empty"
+    elif len(ans) < len(qs) and paused(data):
+        out["stage"] = "paused"
+    elif len(ans) < len(qs):
+        q = db.session.get(Question, qs[len(ans)])
+        if q is None:                                     # savol o'chirilgan — test qaytadan
+            st.data = {"round": max(0, out["round"] - 1)}
             db.session.commit()
-            return screen(user_id, subtopic_id)
-        st.data = {**st.data, "q": q.id, **({"entry": q.id} if st.stage == 0 else {})}
-    if st.stage in ASK:
-        q = db.session.get(Question, st.data["q"])
-        out["question"] = _question(user_id, q, _half(q) if st.stage == 3 else 0)
-    elif st.stage == 1:
-        out["theory"] = pt.theory or []
-    if st.stage == 2 or (st.stage == 1 and pt.kind == "bilim"):
-        out["methods"] = pt.methods or []
-        entry = db.session.get(Question, st.data.get("entry")) if st.data.get("entry") else None
-        if entry is not None:
-            out["entry"] = {"question": _question(user_id, entry), **_solution(user_id, entry)}
+            return screen(user_id, subtopic_id, origin)
+        out["stage"], out["question"] = "test", _question(user_id, q, salt=salt)
+    else:
+        out["stage"] = "result"
+        out["passed"] = _passed(data)
+        out["pct"] = round(100 * sum(1 for a in ans if a.get("ok")) / len(ans))
+        res = []
+        from . import objections as ob
+        sent = ob.lesson_sent(user_id, [a["q"] for a in ans])
+        for a in ans:
+            q = db.session.get(Question, a["q"])
+            if q is not None:                   # 21.12: natijadagi savolga e'tiroz — "dars:<kichik mavzu>:<savol>"
+                res.append({**_review(user_id, q, a, salt), "ref": ob.lesson_ref(subtopic_id, q.id), "objected": q.id in sent})
+        out["results"] = res
     db.session.commit()
     return out
 
-
-# ---------------- Harakatlar ----------------
 
 def _next_lesson(subtopic_id: int) -> int | None:
     """Mavzudagi keyingi dars (tartib bo'yicha) — «Keyingi darsga» havolasi uchun."""
@@ -255,16 +541,11 @@ def _next_lesson(subtopic_id: int) -> int | None:
                              .order_by(Subtopic.position, Subtopic.id).limit(1)) if sub else None
 
 
-def _next_type(st: LessonState, types: list[ProblemType]) -> None:
-    keep = {k: v for k, v in st.data.items() if k in ("known", "att", "att_q", "att_tur")}
-    if st.type_pos + 1 >= len(types):
-        st.done, st.stage, st.data = True, 0, keep
-    else:
-        st.type_pos, st.data = st.type_pos + 1, keep
-        _start_type(st)
-
-
-def _value(qtype: str, form) -> object:
+def _value(qtype: str, form, n: int = 0) -> object:
+    """Formadan javob. matching: m0..m{n-1} — har chap band uchun o'ng ustundagi asl indeks (tanlanmagani None)."""
+    if qtype == "matching":
+        out = [int(v) if str(v := form.get(f"m{i}") or "").isdigit() else None for i in range(n)]
+        return out if any(v is not None for v in out) else None
     if qtype == "single":
         v = form.get("v")
         return int(v) if v is not None and str(v).isdigit() else None
@@ -274,92 +555,101 @@ def _value(qtype: str, form) -> object:
     return v or None
 
 
+# ---------------- Harakatlar ----------------
+
 def act(user_id: int, subtopic_id: int, form) -> None:
-    """Forma: action = javob (v yoki dk=1) | davom. Bosqichdan tashqari harakat e'tiborsiz (ikki marta bosish)."""
-    types = types_of(subtopic_id)
+    """Forma: action = test (materialdan testga) | javob (v yoki dk=1) | material (natijadan darsni qayta o'qish/video) |
+    pauza («Testni to'xtatish») | chiqish («Testdan chiqish» — ham vaqtni to'xtatadi) | davom (to'xtatilgan testni davom
+    ettirish). Bosqichdan tashqari harakat e'tiborsiz (ikki marta bosish, eski sahifa)."""
+    from ..models import Subtopic
     st = state(user_id, subtopic_id)
+    data = dict(st.data or {})
+    qs, ans = list(data.get("qs") or []), list(data.get("ans") or [])
     action = form.get("action")
-    if st.done and action == "davom" and st.data.get("fb") and st.data.get("att") != "ok":
-        st.data = {k: v for k, v in st.data.items() if k != "fb"}      # oxirgi javob natijasidan — dars testiga
+    if action == "test":
+        if st.stage == MATERIAL and not st.done:
+            _new_test(user_id, subtopic_id, st, kind_of(db.session.get(Subtopic, subtopic_id)))
+            db.session.commit()
+        return
+    if action == "material":
+        if st.stage == TEST and not st.done and qs and len(ans) == len(qs) and not _passed(data):
+            # Keyingi urinish (20.12) — faqat shu testdagi xato / «Bilmayman» savollar (yoki shu turdagilar)
+            st.stage, st.data = MATERIAL, {"round": int(data.get("round") or 0), "wrong": [a["q"] for a in ans if not a.get("ok")]}
+            db.session.commit()
+        return
+    if action in ("pauza", "chiqish", "davom"):
+        if not _expire(user_id, subtopic_id, st):
+            (resume if action == "davom" else pause)(st)
         db.session.commit()
         return
-    if st.done or not types:
+    if action != "javob" or st.done or st.stage != TEST or len(ans) >= len(qs) or paused(data):
         return
-    data = dict(st.data)
-    if action == "davom":
-        if data.pop("fb", None) is not None:
-            st.data = data
-        elif st.stage == 1 and types[st.type_pos].kind == "bilim":       # eslatmadan — mashqqa
-            st.stage, data["q"] = 4, None
-            st.data = data
-        elif st.stage == 1:
-            st.stage = 2
-        elif st.stage == 2:
-            st.stage, data["q"] = 3, None
-            st.data = data
+    if _expire(user_id, subtopic_id, st, grace=GRACE):   # javob vaqt tugagandan keyin keldi
         db.session.commit()
         return
-    if action != "javob" or st.stage not in ASK or not data.get("q") or data.get("fb"):
+    if form.get("q") and str(form.get("q")) != str(qs[len(ans)]):      # boshqa savolning eski formasi
         return
-    q = db.session.get(Question, data["q"])
+    q = db.session.get(Question, qs[len(ans)])
+    if q is None:
+        return
+    salt = int(data.get("round") or 0)
     snap = _snap(q)
     qtype = snap["type"]
     dk = form.get("dk") == "1"
-    value = None if dk else _value(qtype, form)
-    ok = not dk and scoring.grade(qtype, snap["answer"], value) == 100
+    value = None if dk else _value(qtype, form, len((snap.get("data") or {}).get("left") or []))
+    ok = not dk and scoring.grade(qtype, snap["answer"], value) == 100     # moslashtirish ham — faqat hammasi to'g'ri
     mine = None
-    if not dk and value is not None:
-        order = _order(user_id, q)                  # o'quvchi ko'rgan harf (variantlar aralashtirilgan)
+    if not dk and value is not None and qtype == "matching":
+        mine = _pairs_text(snap.get("data") or {}, value)
+    elif not dk and value is not None:
+        order = _order(user_id, q, salt)            # o'quvchi ko'rgan harf (variantlar aralashtirilgan)
         letter = lambda k: LETTERS[order.index(k)] if k in order and order.index(k) < len(LETTERS) else "?"
         mine = ", ".join(letter(i) for i in value) if qtype == "multiple" else (
             letter(value) if qtype == "single" and isinstance(value, int) else str(value))
-    # Kirish savolida xato: yechim 2-bosqichda (usul bilan birga) ko'rsatiladi — natija ekranida emas
-    data["fb"] = {"q": q.id, "ok": ok, "dk": dk, "mine": mine, "reveal": not (st.stage == 0 and not ok)}
-    data["q"] = None
-    if st.stage == 0 and st.type_pos == 0 and "att" not in data and (q.sig or "").endswith(":att"):
-        if ok:                                      # attestatsiya savolini biladi — dars o'tilgan
-            data["fb"]["known"] = True
-            st.data, st.done = {**data, "att": "ok"}, True
-            _skip_lesson(user_id, subtopic_id)
-        else:                                       # dars tushuntiriladi: turlar nazariyadan
-            # «entry» — 1-turniki emas: attestatsiya savoli o'z turida (_start_type) ko'rsatiladi
-            st.data = {**{k: v for k, v in data.items() if k != "entry"}, **_taught(q)}
-            _start_type(st)
-        db.session.commit()
-        return
-    if st.stage == 0:
-        if ok:
-            data["known"] = sorted({*data.get("known", []), st.type_pos})
-            data["fb"]["known"] = True
-            st.data = data
-            _next_type(st, types)
-            st.data = {**st.data, "fb": data["fb"]}
-        else:
-            st.stage, st.data = 1, data
-    elif st.stage == 3:
-        st.stage, st.data = (4 if ok else 3), data
-    elif st.stage == 4 and types[st.type_pos].kind == "bilim":
-        data["ok_n"] = data.get("ok_n", 0) + (1 if ok else 0)
-        if data["ok_n"] >= BILIM_OK:
-            st.data = data
-            _next_type(st, types)
-            st.data = {**st.data, "fb": data["fb"]}
-        else:
-            st.data = data
-    elif st.stage == 4:
-        if ok:
-            st.data = data
-            _next_type(st, types)
-            st.data = {**st.data, "fb": data["fb"]}
-        else:
-            st.stage, st.data = 1, data
+    ans.append({"q": q.id, "ok": ok, "dk": dk, "mine": mine, "v": value})
+    st.data = {**data, "ans": ans}
+    if len(ans) == len(qs):
+        _complete(user_id, subtopic_id, st)
     db.session.commit()
 
 
+def _record(user_id: int, subtopic_id: int, data: dict) -> int:
+    """Yakunlangan dars testi (20.12): «Natijalarim»ga urinish (kind = oqim), xato javoblar — «Xatolar analitikasi»ga,
+    savol statistikasi yangilanadi. Darsning o'tilgani/foizi dars oqimining o'zida (lesson_states) — bu yozuv unga ta'sir
+    qilmaydi (kind = lesson emas: o'tish chegarasi boshqa). Commit qilmaydi; urinish id'si qaytadi."""
+    from datetime import datetime, timezone
+    import uuid
+    from ..models import AttemptItem, Subtopic, TestAttempt
+    from . import progress as pr
+    sub = db.session.get(Subtopic, subtopic_id)
+    ans = data.get("ans") or []
+    qs = {q.id: q for q in db.session.scalars(select(Question).where(Question.id.in_([a["q"] for a in ans])))}
+    items, snaps = [], {}
+    for i, a in enumerate(ans):
+        q = qs.get(a["q"])
+        if q is None:
+            continue
+        v = None if a.get("dk") else a.get("v")
+        items.append(AttemptItem(position=i, question_id=q.id, question_version=q.version,
+                                 answer=None if v is None else {"v": v}, score=100 if a.get("ok") else 0))
+        snaps[i] = (_snap(q), q.subtopic_id, sub.topic_id)
+    now = datetime.now(timezone.utc)
+    pct = scoring.percent([it.score for it in items])
+    att = TestAttempt(user_id=user_id, kind="oqim", status="submitted", topic_id=sub.topic_id, subtopic_id=subtopic_id,
+                      total=len(items), client_uuid=uuid.uuid4(), settings_snapshot={"typed": True, "lesson_kind": data.get("kind")},
+                      score_pct=pct, correct=sum(it.score for it in items) / 100, decision=scoring.decision(int(pct)),
+                      started_at=data.get("started") and datetime.fromisoformat(data["started"]) or now, finished_at=now)
+    att.items = items
+    db.session.add(att)
+    db.session.flush()
+    pr._errors(att, snaps)
+    pr._stats(att)
+    return att.id
+
+
 def restart(user_id: int, subtopic_id: int) -> None:
-    """«Takrorlash» (08.12): dars boshidan, oldingi natijalari tozalangan holda — dars testlari, xatolar, takrorlash jadvali,
-    «o'tilgan»/«qayta» belgilari o'chadi. Ko'rilgan savollar belgisi qoladi: oqimda va testda boshqa savollar beriladi.
-    Attestatsiya savoli qayta so'ralmaydi — dars nazariyadan boshlanadi. Commit qiladi."""
+    """«Takrorlash»: dars materialdan (keyin yangi test), oldingi natijalari («o'tilgan»/«qayta» belgilari, xatolar, takrorlash jadvali)
+    tozalanadi. Ko'rilgan savollar belgisi qoladi — boshqa savollar beriladi; attestatsiya savoli qayta so'ralmaydi."""
     from sqlalchemy import delete
     from ..models import ErrorItem, ReviewSchedule, Subtopic, TestAttempt
     from . import progress as pr
@@ -372,35 +662,40 @@ def restart(user_id: int, subtopic_id: int) -> None:
     if p is not None:
         p.flags = [f for f in (p.flags or []) if f not in (f"{pr.LESSON_FLAG}{subtopic_id}", f"{pr.REDO_FLAG}{subtopic_id}")]
     st = state(user_id, subtopic_id)
-    att = attestation(subtopic_id)
-    st.type_pos, st.done = 0, False
-    st.data = _taught(att) if att is not None else {}
-    _start_type(st)
+    st.stage, st.done = MATERIAL, False
+    st.data = {"round": max(1, int((st.data or {}).get("round") or 0))}
     db.session.flush()
     if p is not None:
         pr._lesson_pct(user_id, sub.topic_id, p)
     db.session.commit()
 
 
-def _skip_lesson(user_id: int, subtopic_id: int) -> None:
-    """Attestatsiya savoliga to'g'ri javob: dars o'tilgan (diagnostika kabi «dars:<id>»), keyingi dars ochiladi."""
+def _lesson_done(user_id: int, subtopic_id: int) -> None:
+    """Test to'liq to'g'ri: dars o'zlashtirilgan, qayta o'rganish belgisi olinadi."""
     from ..models import Subtopic
     from . import progress as pr
     sub = db.session.get(Subtopic, subtopic_id)
     p = pr._row(user_id, sub.topic_id)
-    p.flags = sorted({*(p.flags or []), f"{pr.LESSON_FLAG}{subtopic_id}"})
+    p.flags = sorted({*(f for f in (p.flags or []) if f != f"{pr.REDO_FLAG}{subtopic_id}"), f"{pr.LESSON_FLAG}{subtopic_id}"})
     if p.status == "none":
         p.status = "learn"
     pr._lesson_pct(user_id, sub.topic_id, p)
 
 
+def passed_pcts(user_id: int) -> dict[int, int]:
+    """O'tilgan darslar testining o'zlashtirish foizi: {dars: foiz} (o'quv rejada ko'rsatish uchun, 20.12)."""
+    out = {}
+    for r in db.session.scalars(select(LessonState).where(LessonState.user_id == user_id, LessonState.done.is_(True))):
+        ans = (r.data or {}).get("ans") or []
+        if ans:
+            out[r.subtopic_id] = round(100 * sum(1 for a in ans if a.get("ok")) / len(ans))
+    return out
+
+
 def progress(user_id: int, subtopic_ids) -> dict[int, dict]:
-    """Dars sahifasi uchun: {dars: {"done", "pos", "n"}} — boshlangan darslar."""
+    """Mavzu sahifasi uchun: {dars: {"done", "round", "stage"}} — boshlangan darslar."""
     ids = list(subtopic_ids)
     if not ids:
         return {}
-    n = dict(db.session.execute(select(ProblemType.subtopic_id, func.count()).where(ProblemType.subtopic_id.in_(ids), ProblemType.is_draft.is_(False))
-                                .group_by(ProblemType.subtopic_id)).all())
     rows = db.session.scalars(select(LessonState).where(LessonState.user_id == user_id, LessonState.subtopic_id.in_(ids)))
-    return {r.subtopic_id: {"done": r.done, "pos": r.type_pos, "n": n.get(r.subtopic_id, 0), "skipped": (r.data or {}).get("att") == "ok"}
-            for r in rows}
+    return {r.subtopic_id: {"done": r.done, "round": int((r.data or {}).get("round") or 0), "stage": r.stage} for r in rows}

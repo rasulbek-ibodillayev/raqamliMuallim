@@ -3,7 +3,7 @@
 {% block heading %}{{ _("Sozlamalar") }}{% endblock %}
 {% block content %}
 {# items: [(kalit, Item, qiymat)] — services/settings.py #}
-<form action="{{ url_for('admin.settings') }}" method="post" novalidate x-data="rmForm({ tab: 'count', groups: {{ groups|tojson|forceescape }} })" x-init="initForm()"
+<form action="{{ url_for('admin.settings') }}" method="post" novalidate x-data="rmForm({ tab: 'exam', groups: {{ groups|tojson|forceescape }} })" x-init="initForm()"
       x-effect="const k = Object.keys(errors)[0]; if (k && groups[k]) tab = groups[k]" data-errors="{{ errors|tojson|forceescape }}" @submit.prevent="submit($event)">
 {% include "partials/form_open.html" %}
 {% call page_head(_("Sozlamalar"), _("O‘zgarishlar faqat yangi boshlangan testlarga ta’sir qiladi.")) %}
@@ -12,16 +12,25 @@
 {% if errors %}<div class="alert alert-red mb-16" role="alert">{{ icon("alert") }}<span>{{ _("Ba’zi qiymatlar noto‘g‘ri") }}</span></div>{% endif %}
 <div class="split">
   <nav class="card u-p-8" aria-label="{{ _('Sozlama bo‘limlari') }}">
-    {% for k, ic, l in [("count", "list", _("Savollar soni")), ("plan", "route", _("O‘quv reja")), ("ai", "sparkle", _("AI va ovoz")), ("fixed", "lock", _("O‘zgarmas qoidalar")), ("roles", "shield", _("Rollar va huquqlar"))] %}
+    {% for k, ic, l in [("exam", "calendar", _("Attestatsiya")), ("count", "list", _("Savollar soni")), ("plan", "route", _("O‘quv reja")), ("ai", "sparkle", _("AI")), ("fixed", "lock", _("O‘zgarmas qoidalar")), ("roles", "shield", _("Rollar va huquqlar"))] %}
     <button class="nav-item u-w-100p u-b-0 u-bg-none u-cur-pointer" type="button" :class="tab === '{{ k }}' && 'active'" @click="tab = '{{ k }}'">{{ icon(ic) }}{{ l }}</button>
     {% endfor %}
   </nav>
 
   <div class="stack stack-lg">
-    {% for g, title in [("count", _("Savollar soni")), ("plan", _("O‘quv reja")), ("ai", _("AI va ovoz"))] %}
-    <section class="card" x-show="tab === '{{ g }}'" {{ 'x-cloak' if g != 'count' }}>
-      <div class="card-head"><div><div class="strong">{{ title }}</div>
-        {% if g == "ai" %}<div class="xs muted">{{ _("Server ovozi:") }} {{ _("yoqilgan") if voice.on else (_("kalit bor, o‘chiq — darslar tayyor bo‘lgach «Darsda server ovozi»ni 1 qiling") if voice.key else _("ulanmagan (AZURE_SPEECH_KEY)")) }} · {{ _("%(n)s ta ovoz, %(mb)s MB", n=voice.n, mb=voice.mb) }} · <a href="{{ url_for('admin.voices') }}">{{ _("Dars ovozlarini oldindan yaratish") }}</a></div>{% endif %}</div></div>
+    {# 21.12: attestatsiya sanasi barcha o'qituvchilar uchun bitta; o'quv reja shundan hisoblanadi (services/plan.exam_day) #}
+    <section class="card" x-show="tab === 'exam'">
+      <div class="card-head"><div><div class="strong">{{ _("Attestatsiya") }}</div><div class="xs muted">{{ _("Sana barcha o‘qituvchilar uchun bitta. O‘quv reja qolgan mavzularni shu sanagacha taqsimlaydi.") }}</div></div></div>
+      <div class="list">
+        <div class="list-item"><div class="grow"><label for="s-exam_date">{{ _("Attestatsiya sanasi") }}</label>
+          <div class="sub">{% if exam_date %}{{ _("Hozir: %(d)s", d=exam_date.strftime("%d.%m.%Y")) }}{% else %}{{ _("Kiritilmagan — reja standart sur’atda tuziladi") }}{% endif %}</div>{{ field_error("exam_date", errors) }}</div>
+          <input class="input w-auto num" id="s-exam_date" name="exam_date" type="date" value="{{ form.get('exam_date', exam_date.isoformat() if exam_date else '') }}" aria-describedby="exam_date-err" :aria-invalid="!!err('exam_date')" @input="clear('exam_date')"></div>
+        <label class="list-item check"><input type="checkbox" name="notify" value="1" checked><span class="grow small">{{ _("Sana o‘zgarsa, barcha o‘qituvchilarga xabar berish (%(n)s nafar)", n=teachers) }}</span></label>
+      </div>
+    </section>
+    {% for g, title in [("count", _("Savollar soni")), ("plan", _("O‘quv reja")), ("ai", _("AI"))] %}
+    <section class="card" x-show="tab === '{{ g }}'" x-cloak>
+      <div class="card-head"><div><div class="strong">{{ title }}</div></div></div>
       <div class="list">
         {% for key, i, value in items if i.group == g %}
         <div class="list-item"><div class="grow"><label for="s-{{ key }}">{{ i.label }}</label><div class="sub">{{ i.hint }} · {{ _("standart: %(n)s", n=i.default) }}</div>{{ field_error(key, errors) }}</div>

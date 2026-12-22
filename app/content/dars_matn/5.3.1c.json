@@ -1,0 +1,208 @@
+{
+ "mavzu": "5.3.1c",
+ "darslar": [
+  {
+   "kod": "5.3.1c.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Satr: indeks va kesma",
+      "body": "**Satr (str)** — belgilar ketma-ketligi. Har bir belgining **indeksi** bor: chapdan 0, 1, 2, …, o‘ngdan −1, −2, …\n\n**Kesma** s[a:b:k] — a dan b gacha (**b kirmaydi**), k qadam bilan:\n- s[2:5] — 2, 3, 4-belgilar;\n- s[:3] — boshidan 3 ta; s[3:] — 3-dan oxirigacha;\n- s[::-1] — teskari satr; s[::2] — har ikkinchi belgi.\n\nSatr **o‘zgarmas**: s[0] = 'A' xato beradi; o‘zgartirish uchun yangi satr hosil qilinadi."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Satr metodlari",
+      "head": [
+       "Metod",
+       "Natija ('Salom dunyo')"
+      ],
+      "rows": [
+       [
+        "upper() / lower()",
+        "'SALOM DUNYO' / 'salom dunyo'"
+       ],
+       [
+        "len(s)",
+        "11"
+       ],
+       [
+        "find('d')",
+        "6 (topilmasa −1)"
+       ],
+       [
+        "count('o')",
+        "2"
+       ],
+       [
+        "replace('o', '0')",
+        "'Sal0m duny0'"
+       ],
+       [
+        "split()",
+        "['Salom', 'dunyo']"
+       ],
+       [
+        "s.startswith('Sa')",
+        "True"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Kesmalar",
+      "code": "s = \"Informatika\"\nprint(s[2:6], s[-4:], s[::3])\nprint(s[::-1][:4], len(s), s.count(\"a\"))\nprint(s.replace(\"a\", \"\").upper())\n\n# Natija:\n# form tika Ioak\n# akit 11 2\n# INFORMTIK\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Kesmada **oxirgi indeks kirmaydi**: s[2:6] — 4 ta belgi. Manfiy indeks o‘ngdan: s[-1] — oxirgi belgi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1c.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ro‘yxat (list)",
+      "body": "**Ro‘yxat** — kvadrat qavs **[ ]** ichidagi elementlar ketma-ketligi; elementlar har xil turda bo‘lishi mumkin va ro‘yxat **o‘zgaruvchan**.\n\nIndeks va kesmalar satrdagidek ishlaydi. Asosiy metodlar:\n- append(x) — oxiriga qo‘shish; insert(i, x) — i-o‘ringa qo‘yish;\n- pop() — oxirgisini olib tashlash (pop(i) — i-chisini); remove(x) — birinchi x ni o‘chirish;\n- sort(), reverse() — joyida saralash/teskarilash; index(x), count(x)."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Ro‘yxat ustida amallar",
+      "code": "a = [5, 2, 8, 1]\na.append(7)\na.insert(1, 9)\na.remove(8)\nx = a.pop()\nprint(a, x)\na[1::2] = [0, 0]\nprint(a)\n\n# Natija:\n# [5, 9, 2, 1] 7\n# [5, 0, 2, 0]\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "append, insert, sort kabi metodlar **ro‘yxatni o‘zgartiradi va None qaytaradi**: b = a.sort() bo‘lsa, b = None. Kesmaga qiymat berish (a[1::2] = …) bir nechta elementni almashtiradi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1c.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ro‘yxat funksiyalari",
+      "body": "- len(a), sum(a), min(a), max(a), sorted(a) — yangi saralangan ro‘yxat (asl o‘zgarmaydi).\n- **Generator (ro‘yxat yig‘ish)**: [ifoda for x in … if shart] — qisqa yozuv.\n- **in** — element ro‘yxatda bormi: 3 in [1, 2, 3] → True.\n- Ro‘yxatlarni qo‘shish (+) va takrorlash (*): [1] * 3 = [1, 1, 1]."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Generatorlar",
+      "code": "a = [3, 8, 5, 12, 7]\njuft = [x for x in a if x % 2 == 0]\nkv = [x * x for x in range(1, 5)]\nprint(juft, kv)\nprint(sum(a) // len(a), max(a) - min(a), sorted(a)[1])\n\n# Natija:\n# [8, 12] [1, 4, 9, 16]\n# 7 9 5\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Ro‘yxat — **kvadrat qavs [ ]**; kortej — oddiy qavs ( ), to‘plam va lug‘at — figurali qavs { }. sorted() yangi ro‘yxat qaytaradi, sort() esa asl ro‘yxatni o‘zgartiradi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1c.04",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "To‘plam turlari",
+      "head": [
+       "Tur",
+       "Yozilishi",
+       "Xususiyati"
+      ],
+      "rows": [
+       [
+        "Kortej (tuple)",
+        "(1, 2, 3)",
+        "o‘zgarmas, tartibli"
+       ],
+       [
+        "To‘plam (set)",
+        "{1, 2, 3}",
+        "takrorsiz elementlar, tartibsiz"
+       ],
+       [
+        "Lug‘at (dict)",
+        "{'a': 1, 'b': 2}",
+        "kalit → qiymat juftliklari"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "To‘plam amallari",
+      "body": "- a | b — birlashma; a & b — kesishma; a − b — ayirma; a ^ b — simmetrik ayirma.\n- set(ro‘yxat) — takrorlarni olib tashlaydi.\n\n**Lug‘at**: d[kalit] — qiymatni olish; d[kalit] = qiymat — qo‘shish yoki o‘zgartirish; d.keys(), d.values(), d.items(); d.get(k, 0) — kalit bo‘lmasa 0."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "To‘plam va lug‘at",
+      "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(a | b, a & b, a - b)\nprint(len(set([1, 1, 2, 3, 3, 3])))\nd = {}\nfor h in \"kitob\":\n    d[h] = d.get(h, 0) + 1\nprint(d[\"o\"], len(d))\n\n# Natija:\n# {1, 2, 3, 4, 5} {3, 4} {1, 2}\n# 3\n# 1 5\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "To‘plamda takror element **saqlanmaydi**: len({1, 1, 2}) = 2. Butun sonlar to‘plami chop etilganda odatda o‘sish tartibida ko‘rinadi, lekin to‘plam tartibsiz tur."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1c.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Massivda qidiruv va saralash",
+      "body": "**Eng katta element va uning indeksi**: max(a), a.index(max(a)).\n\n**Chiziqli qidiruv**: ro‘yxatni boshidan ko‘rib chiqish; topilsa — indeks, aks holda −1.\n\n**Saralash**: sort() yoki sorted(); teskari — reverse=True; kalit bo‘yicha — key=len, key=abs va hokazo.\n\n**Almashtirish**: a[i], a[j] = a[j], a[i]."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Saralash va almashtirish",
+      "code": "a = [9, 2, 6, 1]\na[0], a[-1] = a[-1], a[0]\nprint(a)\nprint(sorted(a, reverse=True), sorted([\"olma\", \"anor\", \"un\"], key=len))\ni = a.index(max(a))\nprint(i)\n\n# Natija:\n# [1, 2, 6, 9]\n# [9, 6, 2, 1] ['un', 'olma', 'anor']\n# 3\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "key=len bo‘yicha saralashda uzunligi teng elementlar **asl tartibini saqlaydi** (barqaror saralash): «olma» «anor» dan oldin qoladi."
+     }
+    }
+   ]
+  }
+ ]
+}

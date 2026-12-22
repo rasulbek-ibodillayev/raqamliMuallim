@@ -3,7 +3,7 @@
 {% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('admin.users') }}" aria-label="{{ _('Foydalanuvchilarga qaytish') }}">{{ icon("arrow-left") }}</a>{{ _("Foydalanuvchi") }}</span>{% endblock %}
 {% block content %}
 {# O'qituvchining to'liq kartasi (services/admin_users.card). Faqat ko'rish va boshqaruv amallari; kontentga tegmaydi. #}
-<div class="stack stack-lg" x-data="{ edit: null, saved: '' }" @rm-saved="saved = $event.detail; edit = null">
+<div class="stack stack-lg" x-data="{ saved: '' }" @rm-saved="saved = $event.detail">
   <div class="alert alert-green" x-show="saved" x-cloak role="status">{{ icon("check-circle") }}<span x-text="saved"></span></div>
   {% if reset_link %}
   <div class="alert alert-yellow alert-col" role="status">
@@ -63,9 +63,6 @@
         <div class="list">
           <div class="list-item"><span class="grow small muted">{{ _("Ro‘yxatdan o‘tgan") }}</span><span class="small">{{ u.registered }}</span></div>
           <div class="list-item"><span class="grow small muted">{{ _("Oxirgi kirish") }}</span><span class="small">{{ u.last }}</span></div>
-          <div class="list-item"><span class="grow small muted">{{ _("Attestatsiya sanasi") }}</span>
-            <button class="btn btn-ghost btn-sm u-p-0-8" type="button" @click="edit = {{ {'id': u.id, 'name': u.name, 'date': u.exam.isoformat() if u.exam else ''}|tojson|forceescape }}">
-              {% if u.exam %}<span class="num">{{ u.exam.strftime("%d.%m.%Y") }}</span>{% else %}<span class="t-yellow">{{ _("Kiritilmagan") }}</span>{% endif %}{{ icon("edit", "ico-sm faint") }}</button></div>
         </div>
       </section>
       <section class="card">
@@ -111,6 +108,5 @@
     </form>
   </section>
 
-  {% include "admin/_exam_date_sheet.html" %}
 </div>
 {% endblock %}

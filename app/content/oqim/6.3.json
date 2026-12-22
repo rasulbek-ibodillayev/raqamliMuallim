@@ -6,8 +6,9 @@
    "kod": "6.3.01",
    "turlar": [
     {
-     "nom": "PowerPoint oynasi va slaydlar",
+     "nom": "Slaydlar bilan ishlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -94,6 +95,130 @@
         "Javob: Ctrl+N."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "PowerPoint dan chiqish tugmalari?",
+       "data": {
+        "options": [
+         "Alt+F4",
+         "Ctrl+W",
+         "Esc",
+         "F5"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Close app.",
+        "Javob: Alt+F4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kontekst menyu orqali yangi slayd?",
+       "data": {
+        "options": [
+         "eskizlar sohasida o‘ng tugma → «Создать слайд»",
+         "slayd ichida 2 marta bosish",
+         "Esc",
+         "F2"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "New slide.",
+        "Javob: eskizlar sohasida o‘ng tugma → «Создать слайд»."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Slaydni o‘chirish?",
+       "data": {
+        "options": [
+         "eskizni belgilab Delete",
+         "Ctrl+M",
+         "F5",
+         "Ctrl+D"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Delete slide.",
+        "Javob: eskizni belgilab Delete."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Amalni bajarish usuli bilan moslashtiring.",
+       "data": {
+        "left": [
+         "yangi slayd qo‘shish",
+         "joriy slayd nusxasini qo‘shish",
+         "namoyishni boshidan boshlash",
+         "namoyishni joriy slayddan boshlash",
+         "yangi taqdimot yaratish"
+        ],
+        "right": [
+         "Ctrl+N",
+         "Ctrl+D",
+         "Shift+F5",
+         "F5",
+         "Ctrl+M"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         4,
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "M — new slide, D — duplicate.",
+        "F5 — boshidan, Shift+F5 — joriy slayddan."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "10 ta slaydli taqdimotda 3-slayd Ctrl+D bilan nusxalandi, keyin 1-slayd o‘chirildi. Avvalgi 5-slayd endi nechanchi?",
+       "qadamlar": [
+        "Nusxa 3-dan keyin qo‘shiladi: 5-slayd 6-bo‘ladi.",
+        "1-slayd o‘chgach yana 5-bo‘ladi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "PowerPoint oynasi va ko‘rinishlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -185,28 +310,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "PowerPoint dan chiqish tugmalari?",
-       "data": {
-        "options": [
-         "Alt+F4",
-         "Ctrl+W",
-         "Esc",
-         "F5"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Close app.",
-        "Javob: Alt+F4."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Slaydlar eskizlari qayerda?",
        "data": {
         "options": [
@@ -224,50 +327,6 @@
        "qadamlar": [
         "Thumbnails.",
         "Javob: oynaning chap qismida."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Kontekst menyu orqali yangi slayd?",
-       "data": {
-        "options": [
-         "eskizlar sohasida o‘ng tugma → «Создать слайд»",
-         "slayd ichida 2 marta bosish",
-         "Esc",
-         "F2"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "New slide.",
-        "Javob: eskizlar sohasida o‘ng tugma → «Создать слайд»."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Slaydni o‘chirish?",
-       "data": {
-        "options": [
-         "eskizni belgilab Delete",
-         "Ctrl+M",
-         "F5",
-         "Ctrl+D"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Delete slide.",
-        "Javob: eskizni belgilab Delete."
        ]
       },
       {
@@ -291,6 +350,53 @@
         "Status bar.",
         "Javob: holat satrida («Слайд 3 из 7»)."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "PowerPoint ko‘rinish rejimlari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Обычный",
+         "Сортировщик слайдов",
+         "Страницы заметок",
+         "Разметка страницы",
+         "Черновик"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ko‘rinishlar Вид lentasida.",
+        "«Разметка страницы» va «Черновик» — Word rejimlari."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Har slaydning kichik tasviri ostida ma’ruzachi matni bilan qog‘ozga chop etish uchun qaysi ko‘rinish ishlatiladi?",
+       "qadamlar": [
+        "Saralovchi — tartiblash uchun, o‘qish rejimi — ko‘rish uchun.",
+        "Slayd va izoh birga — «Страницы заметок»."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Страницы заметок",
+         "Сортировщик слайдов",
+         "Режим чтения",
+         "Образец слайдов"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -317,8 +423,9 @@
    "kod": "6.3.02",
    "turlar": [
     {
-     "nom": "Maket, mavzu va namuna slayd",
+     "nom": "Maket va joy egallovchilar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -383,6 +490,134 @@
         "Javob: Титульный слайд."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Maketni o‘zgartirish qayerda?",
+       "data": {
+        "options": [
+         "Главная → Макет",
+         "Вид → Макет",
+         "Вставка → Таблица",
+         "Рецензирование"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Layout.",
+        "Javob: Главная → Макет."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Пустой слайд» maketida nima bo‘ladi?",
+       "data": {
+        "options": [
+         "joy egallovchilar yo‘q",
+         "faqat sarlavha",
+         "ikki ustun",
+         "jadval"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Blank.",
+        "Javob: joy egallovchilar yo‘q."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Joy egallovchi (placeholder) nima?",
+       "data": {
+        "options": [
+         "slayddagi matn yoki obyekt uchun ajratilgan ramka",
+         "animatsiya turi",
+         "fayl formati",
+         "slayd o‘tishi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Placeholder.",
+        "Javob: slayddagi matn yoki obyekt uchun ajratilgan ramka."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "maket (макет)",
+         "mavzu (тема)",
+         "namuna slayd (образец слайдов)",
+         "Титульный слайд"
+        ],
+        "right": [
+         "barcha slaydlar uchun umumiy shablon",
+         "ranglar, shriftlar va effektlarning tayyor to‘plami",
+         "slayddagi joy egallovchilar (sarlavha, matn, rasm) joylashuvi",
+         "birinchi (sarlavha) slayd maketi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Maket — joylashuv, mavzu — dizayn.",
+        "Namuna slaydda o‘zgartirish hamma slaydlarga ta’sir qiladi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Slayddagi joy egallovchilar surilib, o‘lchami buzilgan. Maketdagi dastlabki holatga qaytaruvchi buyruq qaysi?",
+       "qadamlar": [
+        "«Сбросить» joy egallovchilar o‘rni, o‘lchami va formatini maketdagiga qaytaradi.",
+        "Matn o‘chmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Вставка → Надпись",
+         "Вид → Масштаб",
+         "Главная → Сбросить",
+         "Дизайн → Размер слайда"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Mavzu, fon va namuna slayd",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -496,72 +731,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Maketni o‘zgartirish qayerda?",
-       "data": {
-        "options": [
-         "Главная → Макет",
-         "Вид → Макет",
-         "Вставка → Таблица",
-         "Рецензирование"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Layout.",
-        "Javob: Главная → Макет."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "«Пустой слайд» maketida nima bo‘ladi?",
-       "data": {
-        "options": [
-         "joy egallovchilar yo‘q",
-         "faqat sarlavha",
-         "ikki ustun",
-         "jadval"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Blank.",
-        "Javob: joy egallovchilar yo‘q."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Joy egallovchi (placeholder) nima?",
-       "data": {
-        "options": [
-         "slayddagi matn yoki obyekt uchun ajratilgan ramka",
-         "animatsiya turi",
-         "fayl formati",
-         "slayd o‘tishi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Placeholder.",
-        "Javob: slayddagi matn yoki obyekt uchun ajratilgan ramka."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Faqat bitta slayd fonini o‘zgartirish mumkinmi?",
        "data": {
         "options": [
@@ -602,6 +771,53 @@
         "Header & Footer.",
         "Javob: Вставка → Колонтитулы."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Namuna slaydda (Вид → Образец слайдов) nima qilish mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "barcha slaydlarga logotip qo‘yish",
+         "sarlavhalar shriftini birdaniga o‘zgartirish",
+         "maketlarni tahrirlash",
+         "faqat bitta slayd fonini o‘zgartirish",
+         "taqdimotni namoyish qilish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Namuna — umumiy shablon.",
+        "Bitta slayd uchun — oddiy rejimda formatlanadi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "50 ta slaydning hammasiga logotip qo‘yish va keyin uni bir joyda almashtirish uchun eng to‘g‘ri usul qaysi?",
+       "qadamlar": [
+        "Namuna slayddagi obyekt barcha slaydlarda ko‘rinadi.",
+        "Bir joyda o‘zgartirilsa, hammasida o‘zgaradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "logotipni namuna slaydga (Образец слайдов) qo‘yish",
+         "logotipni har slaydga nusxalash",
+         "logotipni izohlar maydoniga qo‘yish",
+         "logotipni o‘tish effektiga qo‘shish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -635,8 +851,9 @@
    "kod": "6.3.03",
    "turlar": [
     {
-     "nom": "Obyektlarni joylashtirish",
+     "nom": "Obyekt qo‘yish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -703,6 +920,184 @@
       },
       {
        "type": "single",
+       "difficulty": "easy",
+       "text": "Matn maydoni (надпись) qo‘yish?",
+       "data": {
+        "options": [
+         "Вставка → Надпись",
+         "Главная → Абзац",
+         "Вид → Текст",
+         "Дизайн → Текст"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Text box.",
+        "Javob: Вставка → Надпись."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Slaydga audio qo‘yish?",
+       "data": {
+        "options": [
+         "Вставка → Звук",
+         "Анимация → Звук",
+         "Переходы → Звук (faqat)",
+         "Вид → Звук"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Audio.",
+        "Javob: Вставка → Звук."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Jadval qo‘yish?",
+       "data": {
+        "options": [
+         "Вставка → Таблица",
+         "Главная → Таблица",
+         "Вид → Таблица",
+         "Дизайн → Таблица"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Table.",
+        "Javob: Вставка → Таблица."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Diagramma ma’lumotlari qayerda tahrirlanadi?",
+       "data": {
+        "options": [
+         "ochiladigan Excel oynasida",
+         "slayd izohida",
+         "holat satrida",
+         "Word da"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Chart data.",
+        "Javob: ochiladigan Excel oynasida."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Slaydga qo‘yiladigan obyektni buyruq bilan moslashtiring.",
+       "data": {
+        "left": [
+         "video",
+         "jadval",
+         "diagramma",
+         "tovush",
+         "tuzilma sxemasi"
+        ],
+        "right": [
+         "Вставка → Видео",
+         "Вставка → Звук",
+         "Вставка → Диаграмма",
+         "Вставка → SmartArt",
+         "Вставка → Таблица"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         4,
+         2,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Barcha obyektlar Вставка lentasida.",
+        "Nomlari o‘zlari nimani qo‘yishini aytadi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Slaydga qaysi obyektlarni qo‘yish mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "rasm",
+         "video",
+         "giperhavola",
+         "Excel formulasi hisob-kitobi bilan katak",
+         "dastur kodi bajarilishi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "PowerPoint — media va matn obyektlari.",
+        "Formula hisoblash va kod bajarish — boshqa dasturlarning ishi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Excel jadvali o‘zgarganda slaydda ham yangilanishi uchun u qanday qo‘yiladi?",
+       "qadamlar": [
+        "Rasm, matn va skrinshot — o‘zgarmas nusxa.",
+        "Bog‘langan obyekt manba fayl bilan aloqani saqlaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "rasm sifatida",
+         "«Специальная вставка → Связать» orqali",
+         "matn sifatida",
+         "skrinshot sifatida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Obyektlarni boshqarish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "medium",
        "text": "Slayddagi obyektni qayta nomlash?",
        "data": {
@@ -743,28 +1138,6 @@
        "qadamlar": [
         "Bring to front.",
         "Javob: Упорядочить → На передний план."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Matn maydoni (надпись) qo‘yish?",
-       "data": {
-        "options": [
-         "Вставка → Надпись",
-         "Главная → Абзац",
-         "Вид → Текст",
-         "Дизайн → Текст"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Text box.",
-        "Javob: Вставка → Надпись."
        ]
       },
       {
@@ -813,28 +1186,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Slaydga audio qo‘yish?",
-       "data": {
-        "options": [
-         "Вставка → Звук",
-         "Анимация → Звук",
-         "Переходы → Звук (faqat)",
-         "Вид → Звук"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Audio.",
-        "Javob: Вставка → Звук."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Bir nechta obyektni chap chetlari bo‘yicha tekislash?",
        "data": {
@@ -853,50 +1204,6 @@
        "qadamlar": [
         "Align left.",
         "Javob: Формат → Выровнять → По левому краю."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Jadval qo‘yish?",
-       "data": {
-        "options": [
-         "Вставка → Таблица",
-         "Главная → Таблица",
-         "Вид → Таблица",
-         "Дизайн → Таблица"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Table.",
-        "Javob: Вставка → Таблица."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Diagramma ma’lumotlari qayerda tahrirlanadi?",
-       "data": {
-        "options": [
-         "ochiladigan Excel oynasida",
-         "slayd izohida",
-         "holat satrida",
-         "Word da"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Chart data.",
-        "Javob: ochiladigan Excel oynasida."
        ]
       },
       {
@@ -953,8 +1260,9 @@
    "kod": "6.3.04",
    "turlar": [
     {
-     "nom": "Animatsiya va o‘tishlar",
+     "nom": "Animatsiya vaqtini hisoblash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1075,6 +1383,29 @@
         "35 s."
        ]
       },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Uch obyekt «После предыдущего» bilan: 1 s, 1,5 s, 2 s (kechikishsiz). Oxirgisi tugashigacha necha soniya?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4,5"
+       },
+       "qadamlar": [
+        "1 + 1,5 + 2 = 4,5."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Animatsiya va o‘tish sozlamalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -1208,18 +1539,72 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Animatsiya boshlanish parametrini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "По щелчку",
+         "С предыдущим",
+         "После предыдущего"
+        ],
+        "right": [
+         "oldingi animatsiya tugagach o‘zi boshlanadi",
+         "sichqoncha bosilganda boshlanadi",
+         "oldingi animatsiya bilan bir vaqtda"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Parametr nomi qachon boshlanishini aytadi.",
+        "С — bilan birga, После — keyin."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Slaydda 3 ta animatsiya: 1-«По щелчку», 2-«С предыдущим», 3-«По щелчку». Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "hammasini ko‘rsatish uchun 2 marta bosish kerak",
+         "1 va 2 animatsiyalar bir vaqtda boshlanadi",
+         "3-animatsiya 2-bosishda boshlanadi",
+         "3 marta bosish kerak",
+         "2-animatsiya alohida bosishni kutadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "«С предыдущим» alohida bosish talab qilmaydi.",
+        "Bosishlar soni — «По щелчку» lar soni."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Slaydda: 1-animatsiya «По щелчку» 2 s; 2-si «С предыдущим» 3 s; 3-si «После предыдущего» 1 s. Bosilgandan keyin hammasi necha sekundda tugaydi?",
+       "qadamlar": [
+        "1 va 2 birga boshlanadi: max(2, 3) = 3 s.",
+        "Keyin 3-si: 3 + 1 = 4 s."
+       ],
        "type": "open",
-       "difficulty": "easy",
-       "text": "Uch obyekt «После предыдущего» bilan: 1 s, 1,5 s, 2 s (kechikishsiz). Oxirgisi tugashigacha necha soniya?",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "4,5"
-       },
-       "qadamlar": [
-        "1 + 1,5 + 2 = 4,5."
-       ]
+        "value": "4"
+       }
       }
      ]
     }
@@ -1246,8 +1631,9 @@
    "kod": "6.3.05",
    "turlar": [
     {
-     "nom": "Giperhavolalar va boshqaruv tugmalari",
+     "nom": "Boshqaruv tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1336,50 +1722,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Giperhavola qaysi rejimda ishlaydi?",
-       "data": {
-        "options": [
-         "namoyish (Слайд-шоу) rejimida",
-         "faqat tahrirda",
-         "hech qachon",
-         "faqat chop etishda"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Slide show.",
-        "Javob: namoyish (Слайд-шоу) rejimida."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Giperhavola nimaga bo‘lishi mumkin?",
-       "data": {
-        "options": [
-         "slayd, fayl, veb-sahifa yoki elektron pochtaga",
-         "faqat veb-sahifaga",
-         "faqat rasmga",
-         "faqat birinchi slaydga"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Targets.",
-        "Javob: slayd, fayl, veb-sahifa yoki elektron pochtaga."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "«Действие» ustiga sichqoncha kelganda ishlashi mumkinmi?",
        "data": {
@@ -1442,6 +1784,112 @@
        "qadamlar": [
         "Home.",
         "Javob: birinchi slaydga."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Giperhavola yoki boshqaruv tugmasi amalini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Вставка → Ссылка",
+         "Вставка → Фигуры → Управляющие кнопки",
+         "Вставка → Действие",
+         "Ctrl+K"
+        ],
+        "right": [
+         "obyektga bosilganda bajariladigan amalni belgilash",
+         "boshqaruv tugmasini qo‘yish",
+         "giperhavola oynasini ochish",
+         "matn yoki obyektga havola qo‘yish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Havola va amallar Вставка lentasida.",
+        "Ctrl+K — havola qo‘yish."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Boshqaruv tugmasi 5-slaydga bog‘langan. 2-slayd o‘chirildi. Tugma endi qayerga olib boradi?",
+       "qadamlar": [
+        "Havola slaydning tartib raqamiga emas, slaydning o‘ziga bog‘lanadi.",
+        "Slayd surilsa ham tugma uni topadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "o‘sha slaydga, u endi 4-bo‘lgan",
+         "yangi 5-slaydga",
+         "2-slaydga",
+         "hech qayerga, havola uziladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Giperhavolalar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Giperhavola qaysi rejimda ishlaydi?",
+       "data": {
+        "options": [
+         "namoyish (Слайд-шоу) rejimida",
+         "faqat tahrirda",
+         "hech qachon",
+         "faqat chop etishda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Slide show.",
+        "Javob: namoyish (Слайд-шоу) rejimida."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Giperhavola nimaga bo‘lishi mumkin?",
+       "data": {
+        "options": [
+         "slayd, fayl, veb-sahifa yoki elektron pochtaga",
+         "faqat veb-sahifaga",
+         "faqat rasmga",
+         "faqat birinchi slaydga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Targets.",
+        "Javob: slayd, fayl, veb-sahifa yoki elektron pochtaga."
        ]
       },
       {
@@ -1531,6 +1979,53 @@
         "Object link.",
         "Javob: ha, istalgan obyektga."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Giperhavola qayerga olib borishi mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "shu taqdimotning boshqa slaydiga",
+         "veb-sahifaga",
+         "boshqa faylga",
+         "printerning sozlamalariga",
+         "BIOS ga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Havola — slayd, fayl, sayt yoki elektron pochta.",
+        "Printer va BIOS — havola manzili emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Slaydda kompyuterdagi video.mp4 fayliga giperhavola bor. Faqat .pptx fayl boshqa kompyuterga ko‘chirildi. Havola bosilsa nima bo‘ladi?",
+       "qadamlar": [
+        "Giperhavola faqat faylning manzilini saqlaydi.",
+        "Fayl o‘sha yo‘lda bo‘lmasa, havola ishlamaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ochiladi, fayl taqdimot ichida saqlangan",
+         "ochiladi, fayl Internetdan yuklanadi",
+         "taqdimotning birinchi slaydi ochiladi",
+         "ochilmaydi, faylni ham birga ko‘chirish kerak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1564,8 +2059,9 @@
    "kod": "6.3.06",
    "turlar": [
     {
-     "nom": "Namoyish rejimi",
+     "nom": "Namoyishda ko‘rsatiladigan slayd",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1749,6 +2245,30 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Taqdimotda 6 ta slayd (har birida o‘z raqami yozilgan). Tahrir rejimida 4-slayd tanlangan. Ketma-ket bosildi: Shift+F5, End, →, Home, PageDown, PageDown. Ekranda qaysi slayd raqami turibdi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "F5 — boshidan, Shift+F5 — joriy slayddan; PageDown/→/N — keyingi, PageUp/←/P — oldingi; Home/End — birinchi/oxirgi; «raqam + Enter» — shu slayd.",
+        "Natija: 3-slayd."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Namoyish tugmalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Namoyish vaqtida PageDown bosilsa?",
@@ -1837,19 +2357,85 @@
        ]
       },
       {
-       "type": "open",
+       "type": "matching",
        "difficulty": "medium",
-       "text": "Taqdimotda 6 ta slayd (har birida o‘z raqami yozilgan). Tahrir rejimida 4-slayd tanlangan. Ketma-ket bosildi: Shift+F5, End, →, Home, PageDown, PageDown. Ekranda qaysi slayd raqami turibdi?",
+       "text": "Namoyish paytida bosilgan tugmani natija bilan moslashtiring.",
        "data": {
-        "hint": "Faqat sonni kiriting"
+        "left": [
+         "PageDown / probel",
+         "PageUp / Backspace",
+         "Esc",
+         "B",
+         "raqam va Enter"
+        ],
+        "right": [
+         "shu raqamli slaydga o‘tish",
+         "ekranni qora qilish",
+         "oldingi slayd",
+         "keyingi slayd",
+         "namoyishni tugatish"
+        ]
        },
        "answer": {
-        "value": "3"
+        "pairs": [
+         3,
+         2,
+         4,
+         1,
+         0
+        ]
        },
        "qadamlar": [
-        "F5 — boshidan, Shift+F5 — joriy slayddan; PageDown/→/N — keyingi, PageUp/←/P — oldingi; Home/End — birinchi/oxirgi; «raqam + Enter» — shu slayd.",
-        "Natija: 3-slayd."
+        "Oldinga — PageDown, probel, →; orqaga — PageUp, ←.",
+        "B — black, W — white ekran."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Namoyishni qanday boshlash mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "F5",
+         "Shift+F5",
+         "Слайд-шоу → С начала",
+         "Ctrl+M",
+         "F7"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "F5 — boshidan, Shift+F5 — joriy slayddan.",
+        "Ctrl+M — yangi slayd, F7 — imlo."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Namoyish paytida 12 terilib, Enter bosilsa nima bo‘ladi?",
+       "qadamlar": [
+        "Namoyishda raqam + Enter — shu raqamli slaydga o‘tish.",
+        "12-slayd ochiladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "12 sekunddan keyin tugaydi",
+         "slayd 12 marta kattalashadi",
+         "12 ta slayd o‘tkazib yuboriladi",
+         "12-slaydga o‘tiladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1883,8 +2469,9 @@
    "kod": "6.3.08",
    "turlar": [
     {
-     "nom": "Saqlash formatlari va tezkor tugmalar",
+     "nom": "Saqlash formatlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2018,6 +2605,137 @@
       {
        "type": "single",
        "difficulty": "easy",
+       "text": "Har bir slaydni rasm sifatida saqlash formati?",
+       "data": {
+        "options": [
+         "PNG yoki JPEG",
+         "MP3",
+         "TXT",
+         "XLSX"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Images.",
+        "Javob: PNG yoki JPEG."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Taqdimotni PDF ga saqlash mumkinmi?",
+       "data": {
+        "options": [
+         "ha, «Сохранить как» → PDF",
+         "yo‘q",
+         "faqat chop etib",
+         "faqat Word orqali"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "PDF.",
+        "Javob: ha, «Сохранить как» → PDF."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Fayl formatini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         ".pptx",
+         ".ppsx",
+         ".potx",
+         ".pdf"
+        ],
+        "right": [
+         "oddiy taqdimot fayli",
+         "tahrirlanmaydigan hujjat ko‘rinishi",
+         "ochilganda darhol namoyish boshlanadi",
+         "taqdimot shabloni"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "s — show (namoyish), t — template (shablon).",
+        "PDF — universal hujjat formati."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "PowerPoint taqdimotini qaysi formatlarda saqlash mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         ".pptx",
+         ".ppsx",
+         ".mp4 (video)",
+         ".xlsx",
+         ".docm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Taqdimot videoga ham eksport qilinadi.",
+        ".xlsx — Excel, .docm — Word."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Taqdimot tahrirlanmaydi, faqat ko‘riladi va istalgan qurilmada shriftlari buzilmasligi kerak. Qaysi formatda saqlanadi?",
+       "qadamlar": [
+        "PDF sahifa ko‘rinishini va shriftlarni o‘zida saqlaydi.",
+        ".rtf dizaynni yo‘qotadi, .ppt va .potx tahrirlash uchun."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "PowerPoint shabloni (.potx)",
+         "matn fayli (.rtf)",
+         "eski taqdimot (.ppt)",
+         "PDF hujjat (.pdf)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Tezkor tugmalar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
        "text": "Saqlash, chop etish va yangi oyna tugmalari?",
        "data": {
         "options": [
@@ -2084,28 +2802,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Har bir slaydni rasm sifatida saqlash formati?",
-       "data": {
-        "options": [
-         "PNG yoki JPEG",
-         "MP3",
-         "TXT",
-         "XLSX"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Images.",
-        "Javob: PNG yoki JPEG."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Ilgari yaratilgan taqdimotni ochish?",
        "data": {
         "options": [
@@ -2123,28 +2819,6 @@
        "qadamlar": [
         "Open.",
         "Javob: Ctrl+O."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Taqdimotni PDF ga saqlash mumkinmi?",
-       "data": {
-        "options": [
-         "ha, «Сохранить как» → PDF",
-         "yo‘q",
-         "faqat chop etib",
-         "faqat Word orqali"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "PDF.",
-        "Javob: ha, «Сохранить как» → PDF."
        ]
       },
       {
@@ -2168,6 +2842,21 @@
         "Save As.",
         "Javob: F12 tugmasi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "5 ta slaydli taqdimotda slaydlar panelida ketma-ket Ctrl+M, Ctrl+M, Ctrl+Z, Ctrl+D bosildi. Endi nechta slayd bor?",
+       "qadamlar": [
+        "Ctrl+M ikki marta: 7; Ctrl+Z oxirgisini bekor qiladi: 6.",
+        "Ctrl+D tanlangan slayd nusxasini qo‘shadi: 7."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       }
       }
      ]
     }
@@ -2201,8 +2890,9 @@
    "kod": "6.3.07",
    "turlar": [
     {
-     "nom": "Taqdimot dizayni tamoyillari",
+     "nom": "Matn va dizayn qoidalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2314,28 +3004,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Animatsiyadan qanday foydalanish kerak?",
-       "data": {
-        "options": [
-         "kam va maqsadli",
-         "har obyektga turli animatsiya",
-         "umuman ishlatmaslik shart",
-         "faqat ovozli"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Chalg‘itmaslik.",
-        "Javob: kam va maqsadli."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Slaydga butun ma’ruza matnini yozish to‘g‘rimi?",
        "data": {
         "options": [
@@ -2357,7 +3025,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Sarlavha uchun tavsiya etilgan shrift o‘lchami?",
        "data": {
         "options": [
@@ -2375,6 +3043,112 @@
        "qadamlar": [
         "Title size.",
         "Javob: 32–44 pt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fon va matn rangi qanday bo‘lishi kerak?",
+       "data": {
+        "options": [
+         "kontrast (och fon — to‘q matn)",
+         "bir xil rangda",
+         "ikkalasi ham to‘q",
+         "ikkalasi ham och"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Contrast.",
+        "Javob: kontrast (och fon — to‘q matn)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Taqdimot dizayni tamoyilini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "6×6 qoidasi",
+         "kontrast",
+         "yagona uslub",
+         "o‘qiladigan o‘lcham"
+        ],
+        "right": [
+         "matn kamida 24 pt atrofida",
+         "barcha slaydlarda bir xil shrift va ranglar",
+         "slaydda 6 qatorgacha, qatorda 6 so‘zgacha",
+         "matn va fon rangi aniq farqlansin"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tamoyillar slaydni o‘qishni osonlashtiradi.",
+        "Kam matn, aniq kontrast, bir xil uslub."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qora fonda to‘q ko‘k matn o‘qilmayapti. Qaysi tamoyil buzilgan va qanday tuzatiladi?",
+       "qadamlar": [
+        "Matn va fon yorqinligi deyarli bir xil.",
+        "To‘q fonga oq yoki och sariq matn — kontrast tiklanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "tekislash — matnni markazga surish",
+         "yaqinlik — bandlarni birlashtirish",
+         "kontrast — matnni och rangga o‘zgartirish",
+         "takrorlash — barcha slaydga ko‘k rang berish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Taqdimot tuzilishi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Animatsiyadan qanday foydalanish kerak?",
+       "data": {
+        "options": [
+         "kam va maqsadli",
+         "har obyektga turli animatsiya",
+         "umuman ishlatmaslik shart",
+         "faqat ovozli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Chalg‘itmaslik.",
+        "Javob: kam va maqsadli."
        ]
       },
       {
@@ -2424,28 +3198,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Fon va matn rangi qanday bo‘lishi kerak?",
-       "data": {
-        "options": [
-         "kontrast (och fon — to‘q matn)",
-         "bir xil rangda",
-         "ikkalasi ham to‘q",
-         "ikkalasi ham och"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Contrast.",
-        "Javob: kontrast (och fon — to‘q matn)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Bir slaydga nechta asosiy g‘oya?",
        "data": {
         "options": [
@@ -2486,6 +3238,46 @@
         "Navigation.",
         "Javob: savol-javobda kerakli slaydga tez qaytish uchun."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Yaxshi taqdimot uchun qaysi tavsiyalar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bir slaydda bitta asosiy fikr",
+         "ko‘p matn o‘rniga rasm va sxemalar",
+         "2–3 tadan ortiq shrift ishlatmaslik",
+         "har slaydda boshqa animatsiya va rang",
+         "butun ma’ruza matnini slaydga yozish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Slayd — nutqni to‘ldiradi, takrorlamaydi.",
+        "Ortiqcha effekt va matn diqqatni chalg‘itadi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "12 daqiqalik chiqishning 3 daqiqasi savol-javobga ajratilgan. Har slaydga o‘rtacha 1,5 daqiqa sarflansa, nechta slayd tayyorlanadi?",
+       "qadamlar": [
+        "Slaydlar uchun vaqt: 12 − 3 = 9 daqiqa.",
+        "9 : 1,5 = 6."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       }
       }
      ]
     }

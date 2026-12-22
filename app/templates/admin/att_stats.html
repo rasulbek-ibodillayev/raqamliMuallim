@@ -26,7 +26,7 @@
       {% if m.diff is not none %}<li>{{ _("O‘rtacha farq (attestatsiya − sayt)") }}: <b>{{ "%+d"|format(m.diff) }}</b> {{ _("foiz punkti") }}</li>{% endif %}
       {% if m.r is not none %}<li>{{ _("Bog‘liqlik (Pearson r)") }}: <b>{{ m.r }}</b> <span class="xs muted">{{ _("1 ga yaqin — sayt natijasi attestatsiyani yaxshi bashorat qiladi") }}</span></li>{% endif %}
     </ul>
-    {% else %}<p class="small muted">{{ _("Hali natija yozilmagan. O‘qituvchilar «Attestatsiya natijam» sahifasida yozadi.") }}</p>{% endif %}
+    {% else %}<p class="small muted">{{ _("Hali natija yozilmagan.") }}</p>{% endif %}
   </section>
 </div>
 <section class="card"><div class="card-head"><h2 class="m-0">{{ _("Bo‘limlar bo‘yicha") }}</h2></div>

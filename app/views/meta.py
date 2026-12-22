@@ -118,9 +118,9 @@ SCREENS = [
     ]),
     ("Ekspert paneli", [
         ("expert.questions", "Savollar banki (kartalar bilan)", {}),
-        ("expert.queue", "Tekshiruv navbati — AI savollari", {}),
+        ("expert.queue", "Ekspert nazorati", {}),
         ("expert.editor", "Savol qo‘shish", {}),
-        ("expert.topics", "Mavzular va dars muharriri", {}),
+        ("expert.types", "Mavzular", {}),
         ("expert.objections", "E’tirozlar", {}),
         ("expert.profile", "Ekspert profili", {}),
     ]),
@@ -130,8 +130,6 @@ SCREENS = [
         ("admin.sample_user", "Foydalanuvchi — to‘liq ma’lumot", {}),
         ("admin.experts", "Ekspertlar", {}),
         ("admin.settings", "Sozlamalar", {}),
-        ("admin.journal", "Amallar jurnali", {}),
-        ("admin.jobs", "Fon vazifalari", {}),
         ("admin.profile", "Admin profili", {}),
     ]),
 ]
@@ -225,7 +223,7 @@ def sample_topic(kind):
                             .order_by(Topic.id).limit(1))
     if tid is None:
         abort(404)
-    return redirect(url_for("user.topic" if kind == "mavzu" else "user.lesson_topic", topic_id=tid))
+    return redirect(url_for("user.lesson_topic", topic_id=tid))
 
 
 @bp.get("/ekranlar")

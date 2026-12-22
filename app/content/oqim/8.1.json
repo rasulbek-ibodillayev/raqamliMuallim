@@ -6,8 +6,9 @@
    "kod": "8.1.01",
    "turlar": [
     {
-     "nom": "Grafika turlari",
+     "nom": "Grafika turi va xossalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -107,28 +108,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "CorelDRAW qanday muharrir?",
-       "data": {
-        "options": [
-         "vektor grafik muharrir",
-         "rastr muharrir",
-         "matn muharriri",
-         "audio muharrir"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Vector.",
-        "Javob: vektor grafik muharrir."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Fotosurat qanday grafikaga kiradi?",
        "data": {
         "options": [
@@ -195,28 +174,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Blender qanday dastur?",
-       "data": {
-        "options": [
-         "3D modellashtirish dasturi",
-         "rastr muharrir",
-         "matn muharriri",
-         "brauzer"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "3D.",
-        "Javob: 3D modellashtirish dasturi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Rastr tasvirning eng kichik elementi?",
        "data": {
         "options": [
@@ -234,28 +191,6 @@
        "qadamlar": [
         "Pixel.",
         "Javob: piksel."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Inkscape qanday muharrir?",
-       "data": {
-        "options": [
-         "vektor (ochiq kodli)",
-         "rastr",
-         "audio",
-         "video"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Vector, SVG.",
-        "Javob: vektor (ochiq kodli)."
        ]
       },
       {
@@ -301,6 +236,159 @@
         "Tracing.",
         "Javob: trassirovka (vektorlashtirish)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Grafika turini xossasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "rastr grafika",
+         "vektor grafika",
+         "fraktal grafika",
+         "uch o‘lchamli (3D) grafika"
+        ],
+        "right": [
+         "geometrik shakllar va formulalar bilan tasvirlanadi, sifat yo‘qolmaydi",
+         "o‘z-o‘ziga o‘xshash tasvirlar formulalar bilan quriladi",
+         "fazoviy modellar va ularning proyeksiyasi",
+         "nuqtalardan (piksellardan) iborat, kattalashtirilsa sifati yomonlashadi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Rastr — piksel, vektor — formula.",
+        "Fraktal — o‘z-o‘ziga o‘xshashlik."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Vektor grafikaning afzalliklari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "kattalashtirilsa sifat yo‘qolmaydi",
+         "fayl hajmi odatda kichik",
+         "shakllarni alohida tahrirlash oson",
+         "fotosuratlarni aniq tasvirlaydi",
+         "har bir pikselni alohida tahrirlash mumkin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Vektor tasvir formulalar bilan saqlanadi.",
+        "Fotosurat va piksel tahriri — rastr grafikaning kuchli tomoni."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Grafik muharrir turi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CorelDRAW qanday muharrir?",
+       "data": {
+        "options": [
+         "vektor grafik muharrir",
+         "rastr muharrir",
+         "matn muharriri",
+         "audio muharrir"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Vector.",
+        "Javob: vektor grafik muharrir."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blender qanday dastur?",
+       "data": {
+        "options": [
+         "3D modellashtirish dasturi",
+         "rastr muharrir",
+         "matn muharriri",
+         "brauzer"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "3D.",
+        "Javob: 3D modellashtirish dasturi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Inkscape qanday muharrir?",
+       "data": {
+        "options": [
+         "vektor (ochiq kodli)",
+         "rastr",
+         "audio",
+         "video"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Vector, SVG.",
+        "Javob: vektor (ochiq kodli)."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "SVG logotip 100 × 100 pikselli PNG qilib saqlandi, keyin PNG 10 marta kattalashtirildi. Sifatga nima bo‘ladi va nega?",
+       "qadamlar": [
+        "PNG ga saqlash vektorni piksellarga aylantiradi.",
+        "Rastr kattalashtirilsa, piksellar ko‘rinib qoladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "o‘zgarmaydi, chunki asli vektor bo‘lgan",
+         "buziladi, chunki PNG — rastr tasvir",
+         "yaxshilanadi, chunki piksellar ko‘payadi",
+         "o‘zgarmaydi, chunki PNG siqilmagan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -336,6 +424,7 @@
     {
      "nom": "Grafik fayl formatlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -619,6 +708,87 @@
         "Vector set.",
         "Javob: SVG, CDR, AI."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Grafik fayl formatini xossasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         ".jpg",
+         ".png",
+         ".gif",
+         ".svg",
+         ".psd"
+        ],
+        "right": [
+         "Photoshop qatlamlari bilan",
+         "fotosuratlar uchun yo‘qotishli siqish",
+         "veb uchun vektor format",
+         "shaffof fonli, yo‘qotishsiz siqish",
+         "oddiy animatsiya, 256 rang"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         4,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har format nima uchun yaratilganini eslang.",
+        "svg — vektor, psd — Photoshop."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari vektor grafik formatlari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         ".svg",
+         ".cdr",
+         ".ai",
+         ".bmp",
+         ".jpg"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "svg — veb, cdr — CorelDRAW, ai — Illustrator.",
+        "bmp va jpg — rastr formatlari."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Shaffof fonli, yarim soyali, 16 million rangli harakatsiz tasvir uchun qaysi format mos?",
+       "qadamlar": [
+        "JPEG shaffoflikni saqlamaydi, GIF — ko‘pi bilan 256 rang.",
+        "PNG — to‘liq rang va yarim shaffoflik."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "PNG formati",
+         "JPEG formati",
+         "GIF formati",
+         "BMP formati"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -654,6 +824,7 @@
     {
      "nom": "Rang modellari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -799,28 +970,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "RGB da uchala tashkil etuvchi maksimal bo‘lsa qanday rang?",
-       "data": {
-        "options": [
-         "oq rang",
-         "qora rang",
-         "kulrang rang",
-         "sariq rang"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Additiv.",
-        "Javob: oq rang."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "HSB modelidagi H nima?",
        "data": {
         "options": [
@@ -882,28 +1031,6 @@
        "qadamlar": [
         "Additive.",
         "Javob: ranglar nur sifatida qo‘shiladi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Qizil + yashil (RGB) qanday rang beradi?",
-       "data": {
-        "options": [
-         "sariq",
-         "ko‘k",
-         "binafsha",
-         "qora"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "R + G = Y.",
-        "Javob: sariq."
        ]
       },
       {
@@ -971,6 +1098,159 @@
         "Indexed.",
         "Javob: indekslangan rang."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Rang modelini ishlatilish sohasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "RGB",
+         "CMYK",
+         "HSB",
+         "Grayscale"
+        ],
+        "right": [
+         "rang tusi, to‘yinganlik, yorqinlik",
+         "ekranda tasvirlash (qizil, yashil, ko‘k)",
+         "kulrang tuslar",
+         "bosmaxonada chop etish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "RGB — nur (qo‘shiluvchi), CMYK — bo‘yoq (ayiriluvchi).",
+        "HSB — inson qabul qilishiga yaqin model."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "CMYK modelida C = 0%, M = 100%, Y = 100%, K = 0% qaysi rangni beradi?",
+       "qadamlar": [
+        "Magenta yashilni, sariq ko‘kni yutadi.",
+        "Qaytadigan rang — qizil."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "yashil rang",
+         "qizil rang",
+         "ko‘k rang",
+         "sariq rang"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Ranglarni qo‘shish natijasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "RGB da uchala tashkil etuvchi maksimal bo‘lsa qanday rang?",
+       "data": {
+        "options": [
+         "oq rang",
+         "qora rang",
+         "kulrang rang",
+         "sariq rang"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Additiv.",
+        "Javob: oq rang."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qizil + yashil (RGB) qanday rang beradi?",
+       "data": {
+        "options": [
+         "sariq",
+         "ko‘k",
+         "binafsha",
+         "qora"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "R + G = Y.",
+        "Javob: sariq."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "RGB modelida qaysi ranglar to‘g‘ri yozilgan? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "(255, 0, 0) — qizil",
+         "(255, 255, 255) — oq",
+         "(0, 0, 0) — qora",
+         "(0, 255, 0) — ko‘k",
+         "(255, 255, 0) — binafsha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Tartib: R (qizil), G (yashil), B (ko‘k).",
+        "(0, 255, 0) — yashil, (255, 255, 0) — sariq."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Ekranda #FF00FF va #00FF00 nurlari to‘liq qo‘shilsa qaysi rang hosil bo‘ladi?",
+       "qadamlar": [
+        "Tashkil etuvchilar qo‘shiladi: FF, FF, FF.",
+        "#FFFFFF — oq."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "qora rang",
+         "sariq rang",
+         "oq rang",
+         "kulrang"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -1004,8 +1284,9 @@
    "kod": "8.1.04",
    "turlar": [
     {
-     "nom": "Ruxsat (dpi) va tasvir sifati",
+     "nom": "Tasvir hajmi va piksellar soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1102,6 +1383,136 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Ekran 1920 × 1080 piksel. Jami necha piksel?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2073600"
+       },
+       "qadamlar": [
+        "1920 · 1080 = 2 073 600."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Tasvir 800 × 600, 24 bit. Hajmi necha Kbayt (1 Kbayt = 1024 bayt; butun qismi)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1406"
+       },
+       "qadamlar": [
+        "1 440 000 bayt.",
+        "1 440 000 / 1024 ≈ 1406."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "5 × 5 sm tasvir 200 dpi (1 dyuym = 2,5 sm). Nechta piksel?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "160000"
+       },
+       "qadamlar": [
+        "2 dyuym · 200 = 400.",
+        "400 × 400 = 160 000."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Rasm 3 × 2 dyuym, 600 dpi, 1 bit (oq-qora). Hajmi necha bayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "270000"
+       },
+       "qadamlar": [
+        "1800 × 1200 piksel, 1 bit.",
+        "2 160 000 bit = 270 000 bayt."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Rasm 300 dpi da skanerlandi. Rasm o‘lchamini piksellardagi kengligi bilan moslashtiring (1 dyuym = 2,54 sm).",
+       "data": {
+        "left": [
+         "2 dyuym kenglikdagi rasm",
+         "3 dyuym kenglikdagi rasm",
+         "4 dyuym kenglikdagi rasm",
+         "5 dyuym kenglikdagi rasm"
+        ],
+        "right": [
+         "1500 piksel",
+         "600 piksel",
+         "1200 piksel",
+         "900 piksel"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Piksellar soni = dyuymlar × dpi.",
+        "3 dyuym × 300 = 900 piksel."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Rastr tasvir o‘lchami va rang chuqurligini (bit/piksel) fayl hajmi bilan moslashtiring (siqishsiz).",
+       "data": {
+        "left": [
+         "1024×768, 8 bit",
+         "512×512, 16 bit",
+         "640×480, 24 bit",
+         "1024×512, 4 bit"
+        ],
+        "right": [
+         "900 KB",
+         "256 KB",
+         "768 KB",
+         "512 KB"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Hajm = kenglik × balandlik × bit / 8 bayt.",
+        "1 KB = 1024 bayt."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ruxsat tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Bosma uchun tavsiya etiladigan ruxsat?",
@@ -1146,35 +1557,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Ekran 1920 × 1080 piksel. Jami necha piksel?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "2073600"
-       },
-       "qadamlar": [
-        "1920 · 1080 = 2 073 600."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Tasvir 800 × 600, 24 bit. Hajmi necha Kbayt (1 Kbayt = 1024 bayt; butun qismi)?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "1406"
-       },
-       "qadamlar": [
-        "1 440 000 bayt.",
-        "1 440 000 / 1024 ≈ 1406."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "dpi qisqartmasi nimani bildiradi?",
@@ -1194,21 +1576,6 @@
        "qadamlar": [
         "dots per inch.",
         "Javob: dyuymdagi nuqtalar soni."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "5 × 5 sm tasvir 200 dpi (1 dyuym = 2,5 sm). Nechta piksel?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "160000"
-       },
-       "qadamlar": [
-        "2 dyuym · 200 = 400.",
-        "400 × 400 = 160 000."
        ]
       },
       {
@@ -1234,19 +1601,44 @@
        ]
       },
       {
-       "type": "open",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Rasm bosma uchun tayyorlanmoqda. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bosma uchun 300 dpi tavsiya etiladi",
+         "ekran uchun 72–96 dpi yetarli",
+         "dpi oshsa, piksellar soni oshadi",
+         "dpi oshsa, fayl hajmi kamayadi",
+         "bosma uchun 72 dpi eng yaxshi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "dpi — dyuymdagi nuqtalar soni.",
+        "Ko‘proq nuqta — sifat yuqori, hajm katta."
+       ]
+      },
+      {
        "difficulty": "hard",
-       "text": "Rasm 3 × 2 dyuym, 600 dpi, 1 bit (oq-qora). Hajmi necha bayt?",
+       "text": "3000 × 2400 pikselli rasm 300 dpi bilan bosmaga chiqariladi. Bosma kengligi necha dyuym?",
+       "qadamlar": [
+        "Kenglik = piksellar : dpi.",
+        "3000 : 300 = 10."
+       ],
+       "type": "open",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "270000"
-       },
-       "qadamlar": [
-        "1800 × 1200 piksel, 1 bit.",
-        "2 160 000 bit = 270 000 bayt."
-       ]
+        "value": "10"
+       }
       }
      ]
     }
@@ -1280,8 +1672,9 @@
    "kod": "8.1.05",
    "turlar": [
     {
-     "nom": "Grafik va animatsiya dasturlari",
+     "nom": "Dastur vazifasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1388,36 +1781,6 @@
        "qadamlar": [
         "Vector.",
         "Javob: vektor."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Animatsiya 12 kadr/s, 60 kadr. Davomiyligi necha soniya?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "5"
-       },
-       "qadamlar": [
-        "60 / 12 = 5."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "GENIUS so‘zi animatsiyasi: har harf 4 kadrda yoziladi, harflar orasida 3 ta bo‘sh kadr (oxirgisidan keyin yo‘q). Jami kadrlar?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "39"
-       },
-       "qadamlar": [
-        "6 harf · 4 = 24.",
-        "5 oraliq · 3 = 15.",
-        "Jami 39."
        ]
       },
       {
@@ -1531,6 +1894,126 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Dasturni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Adobe Photoshop",
+         "CorelDRAW",
+         "AutoCAD",
+         "Blender",
+         "Adobe Premiere Pro"
+        ],
+        "right": [
+         "vektor grafika",
+         "muhandislik chizmalari",
+         "video montaj",
+         "rastr tasvirlarni tahrirlash",
+         "3D modellashtirish va animatsiya"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         4,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har dastur qaysi turdagi ish uchun ekanini eslang.",
+        "AutoCAD — chizma, Blender — 3D."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi dasturlar vektor grafika bilan ishlaydi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "CorelDRAW",
+         "Adobe Illustrator",
+         "Inkscape",
+         "Paint",
+         "Adobe Photoshop (asosiy vazifasi)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Vektor muharrirlar: CorelDRAW, Illustrator, Inkscape.",
+        "Paint va Photoshop — rastr muharrirlari."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Kitob muqovasi uchun: 1) fotoni retush qilish, 2) logotip chizish, 3) matnli sahifalarni terish kerak. Mos dasturlar qatori qaysi?",
+       "qadamlar": [
+        "Foto — rastr (Photoshop), logotip — vektor (Illustrator).",
+        "Sahifalash — InDesign."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "InDesign, Photoshop, Illustrator",
+         "Photoshop, Illustrator, InDesign",
+         "Illustrator, InDesign, Photoshop",
+         "Paint, Photoshop, Excel"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Animatsiya kadrlarini hisoblash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Animatsiya 12 kadr/s, 60 kadr. Davomiyligi necha soniya?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "60 / 12 = 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "GENIUS so‘zi animatsiyasi: har harf 4 kadrda yoziladi, harflar orasida 3 ta bo‘sh kadr (oxirgisidan keyin yo‘q). Jami kadrlar?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "39"
+       },
+       "qadamlar": [
+        "6 harf · 4 = 24.",
+        "5 oraliq · 3 = 15.",
+        "Jami 39."
+       ]
+      },
+      {
        "type": "open",
        "difficulty": "easy",
        "text": "Animatsiya 24 kadr/s da 3 soniya. Nechta kadr kerak?",
@@ -1543,6 +2026,22 @@
        "qadamlar": [
         "24 · 3 = 72."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "OYU so‘zi animatsiyasi: har harf 5 kadrda yoziladi, harflar orasida 2 ta bo‘sh kadr (oxirgisidan keyin yo‘q). Jami nechta kadr?",
+       "qadamlar": [
+        "Harflar: 3 · 5 = 15 kadr.",
+        "Oraliqlar: 2 · 2 = 4 kadr.",
+        "15 + 4 = 19."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "19"
+       }
       }
      ]
     }
@@ -1568,8 +2067,9 @@
    "kod": "8.1.06",
    "turlar": [
     {
-     "nom": "Multimedia: audio va video",
+     "nom": "Audio va video formatlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1611,6 +2111,143 @@
        ]
       }
      ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Siqilmagan audio format?",
+       "data": {
+        "options": [
+         "WAV formati",
+         "MP3 formati",
+         "AAC formati",
+         "OGG formati"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "PCM.",
+        "Javob: WAV formati."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Notalar (ijro ko‘rsatmalari) saqlanadigan format?",
+       "data": {
+        "options": [
+         "MIDI",
+         "MP3",
+         "WAV",
+         "FLAC"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "MIDI.",
+        "Javob: MIDI."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi biri video formati?",
+       "data": {
+        "options": [
+         "MP4 formati",
+         "MP3 formati",
+         "PNG formati",
+         "DOCX formati"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Video.",
+        "Javob: MP4 formati."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Yo‘qotishsiz siqilgan audio format?",
+       "data": {
+        "options": [
+         "FLAC",
+         "MP3",
+         "AAC",
+         "MIDI"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Lossless.",
+        "Javob: FLAC."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari audio fayl formatlari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         ".mp3",
+         ".wav",
+         ".flac",
+         ".mp4",
+         ".avi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "mp3 — siqilgan, wav — siqilmagan, flac — yo‘qotishsiz siqilgan.",
+        "mp4 va avi — video formatlari."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MP3 fayl bitreyti 320 kbit/s, davomiyligi 5 daqiqa. Hajmi necha Mbayt (1 Mbayt = 8000 kbit deb oling)?",
+       "qadamlar": [
+        "320 · 300 = 96 000 kbit.",
+        "96 000 : 8000 = 12 Mbayt."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Multimedia tushunchalari va dasturlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
      "savollar": [
       {
        "type": "single",
@@ -1702,50 +2339,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Siqilmagan audio format?",
-       "data": {
-        "options": [
-         "WAV formati",
-         "MP3 formati",
-         "AAC formati",
-         "OGG formati"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "PCM.",
-        "Javob: WAV formati."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Notalar (ijro ko‘rsatmalari) saqlanadigan format?",
-       "data": {
-        "options": [
-         "MIDI",
-         "MP3",
-         "WAV",
-         "FLAC"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "MIDI.",
-        "Javob: MIDI."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Video tahrirda fragmentni o‘chirish tartibi?",
        "data": {
@@ -1791,50 +2384,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Qaysi biri video formati?",
-       "data": {
-        "options": [
-         "MP4 formati",
-         "MP3 formati",
-         "PNG formati",
-         "DOCX formati"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Video.",
-        "Javob: MP4 formati."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Yo‘qotishsiz siqilgan audio format?",
-       "data": {
-        "options": [
-         "FLAC",
-         "MP3",
-         "AAC",
-         "MIDI"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Lossless.",
-        "Javob: FLAC."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "fps nimani bildiradi?",
        "data": {
         "options": [
@@ -1853,6 +2402,62 @@
         "Frames per second.",
         "Javob: sekundiga kadrlar soni."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Multimedia tushunchasini ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "bitreyt",
+         "pleylist",
+         "kadr",
+         "FPS",
+         "diskretlash chastotasi"
+        ],
+        "right": [
+         "sekunddagi kadrlar soni",
+         "ijro ro‘yxati",
+         "videodagi alohida tasvir",
+         "sekundiga uzatiladigan bitlar soni",
+         "sekundda olinadigan tovush o‘lchovlari soni"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         2,
+         0,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Bit — ma’lumot, kadr — tasvir.",
+        "FPS — frames per second."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "film.mkv faylida H.264 video, AAC tovush va subtitr bor. MKV va H.264 mos ravishda nima?",
+       "qadamlar": [
+        "MKV turli oqimlarni birga saqlaydi — konteyner.",
+        "H.264 — videoni siqish usuli, kodek."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "kodek va konteyner",
+         "kodek va pleyer",
+         "konteyner va kodek",
+         "pleyer va subtitr formati"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }

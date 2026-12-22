@@ -6,8 +6,9 @@
    "kod": "1.2.1b.01",
    "turlar": [
     {
-     "nom": "Turli asosdagi sonlarni taqqoslash va tartiblash",
+     "nom": "Turli asosdagi sonlarni tartiblash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -104,6 +105,96 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Ushbu sonlardan yig‘indisi eng kichik bo‘ladigan ikkitasini ko‘rsating: 1) 11100001₂  2) 334₈  3) 215₁₀  4) CD₁₆",
+       "data": {
+        "options": [
+         "3 va 4",
+         "1 va 2",
+         "1 va 3",
+         "1 va 4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "O‘nlikka: 11100001₂ = 225, 334₈ = 220, 215₁₀ = 215, CD₁₆ = 205.",
+        "Yig‘indi eng kichik — eng kichik ikki son: 3 va 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Ushbu sonlardan yig‘indisi eng kichik bo‘ladigan ikkitasini ko‘rsating: 1) 1100100₂  2) 145₈  3) 98₁₀  4) 63₁₆",
+       "data": {
+        "options": [
+         "3 va 4",
+         "1 va 2",
+         "1 va 3",
+         "1 va 4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "O‘nlikka: 1100100₂ = 100, 145₈ = 101, 98₁₀ = 98, 63₁₆ = 99.",
+        "Yig‘indi eng kichik — eng kichik ikki son: 3 va 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Sonlarni o‘sish tartibida joylashtiring: 1) 1110₂  2) 17₈  3) D₁₆",
+       "data": {
+        "options": [
+         "3, 1, 2",
+         "1, 2, 3",
+         "2, 1, 3",
+         "3, 2, 1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hammasini o‘nlikka o‘tkazamiz: 1110₂ = 14, 17₈ = 15, D₁₆ = 13.",
+        "O‘sish tartibi: 3, 1, 2."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Sonlarni o‘sish tartibida joylashtirib, tartib raqamlarini yozing (masalan, 123): 1) 101₂  2) 3₁₀  3) 7₈",
+       "qadamlar": [
+        "101₂ = 5, 3₁₀ = 3, 7₈ = 7.",
+        "O‘sish tartibi: 3, 5, 7 → 213."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "213"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Eng katta yoki eng kichik son",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "easy",
        "text": "Qaysi son eng katta? Tartib raqamini yozing: 1) 11001₂  2) 31₈  3) 1A₁₆",
@@ -134,49 +225,75 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Ushbu sonlardan yig‘indisi eng kichik bo‘ladigan ikkitasini ko‘rsating: 1) 11100001₂  2) 334₈  3) 215₁₀  4) CD₁₆",
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Qaysi son eng katta? Tartib raqamini yozing: 1) ABC₁₆  2) 5274₈  3) 2748₁₀",
        "data": {
-        "options": [
-         "3 va 4",
-         "1 va 2",
-         "1 va 3",
-         "1 va 4"
-        ]
+        "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "keys": [
-         0
-        ]
+        "value": "1"
        },
        "qadamlar": [
-        "O‘nlikka: 11100001₂ = 225, 334₈ = 220, 215₁₀ = 215, CD₁₆ = 205.",
-        "Yig‘indi eng kichik — eng kichik ikki son: 3 va 4."
+        "O‘nlikka: ABC₁₆ = 2748, 5274₈ = 2748, 2748₁₀ = 2748.",
+        "Eng kattasi — 2748, ya’ni 1-son."
        ]
       },
       {
-       "type": "single",
+       "type": "matching",
        "difficulty": "medium",
-       "text": "Ushbu sonlardan yig‘indisi eng kichik bo‘ladigan ikkitasini ko‘rsating: 1) 1100100₂  2) 145₈  3) 98₁₀  4) 63₁₆",
+       "text": "Sonni o‘nlik qiymati bilan moslashtiring.",
        "data": {
-        "options": [
-         "3 va 4",
-         "1 va 2",
-         "1 va 3",
-         "1 va 4"
+        "left": [
+         "10010110₂",
+         "9A₁₆",
+         "227₈",
+         "1001₃"
+        ],
+        "right": [
+         "151",
+         "150",
+         "28",
+         "154"
         ]
        },
        "answer": {
-        "keys": [
-         0
+        "pairs": [
+         1,
+         3,
+         0,
+         2
         ]
        },
        "qadamlar": [
-        "O‘nlikka: 1100100₂ = 100, 145₈ = 101, 98₁₀ = 98, 63₁₆ = 99.",
-        "Yig‘indi eng kichik — eng kichik ikki son: 3 va 4."
+        "Har sonni yoyilgan shakl bilan o‘nlikka o‘tkazing.",
+        "10010110₂ = 128 + 16 + 4 + 2 = 150; 9A₁₆ = 144 + 10 = 154; 227₈ = 128 + 16 + 7 = 151; 1001₃ = 27 + 1 = 28."
        ]
       },
+      {
+       "difficulty": "hard",
+       "text": "Eng katta va eng kichik son ayirmasini o‘nlikda toping: 1) 1011011₂  2) 132₈  3) 5D₁₆  4) 92₁₀",
+       "qadamlar": [
+        "O‘nlikda: 91, 90, 93, 92.",
+        "93 − 90 = 3."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Shartga mos sonlar soni",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "open",
        "difficulty": "medium",
@@ -210,41 +327,44 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Sonlarni o‘sish tartibida joylashtiring: 1) 1110₂  2) 17₈  3) D₁₆",
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi sonlar o‘nlik 100 dan katta? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "3, 1, 2",
-         "1, 2, 3",
-         "2, 1, 3",
-         "3, 2, 1"
+         "1100101₂",
+         "63₁₆",
+         "200₈",
+         "60₁₆",
+         "1111111₂"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         2,
+         4
         ]
        },
        "qadamlar": [
-        "Hammasini o‘nlikka o‘tkazamiz: 1110₂ = 14, 17₈ = 15, D₁₆ = 13.",
-        "O‘sish tartibi: 3, 1, 2."
+        "Sonlarni o‘nlikka o‘tkazib, 100 bilan solishtiring.",
+        "1100101₂ = 101, 200₈ = 128, 1111111₂ = 127 — katta; 63₁₆ = 99, 60₁₆ = 96."
        ]
       },
       {
-       "type": "open",
        "difficulty": "easy",
-       "text": "Qaysi son eng katta? Tartib raqamini yozing: 1) ABC₁₆  2) 5274₈  3) 2748₁₀",
+       "text": "Berilgan sonlardan nechtasi o‘nlik 10 dan katta? 1) 1011₂  2) 12₈  3) C₁₆",
+       "qadamlar": [
+        "O‘nlikda: 11, 10, 12.",
+        "10 dan kattalari: 11 va 12 — 2 ta."
+       ],
+       "type": "open",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "1"
-       },
-       "qadamlar": [
-        "O‘nlikka: ABC₁₆ = 2748, 5274₈ = 2748, 2748₁₀ = 2748.",
-        "Eng kattasi — 2748, ya’ni 1-son."
-       ]
+        "value": "2"
+       }
       }
      ]
     }
@@ -278,8 +398,9 @@
    "kod": "1.2.1b.02",
    "turlar": [
     {
-     "nom": "Shartli eng kichik son va oraliqdagi sonlar soni",
+     "nom": "Shartli eng kichik son",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -365,7 +486,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "8 likdagi 5 raqami qatnashgan eng kichik 3 xonali sonni o‘nlikda toping.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -427,7 +548,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "5 likdagi 4 raqami qatnashgan eng kichik 3 xonali sonni o‘nlikda toping.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -486,12 +607,69 @@
         "B: xuddi shunday 107₈ = 71.",
         "Sonlar soni: 71 − 29 + 1 = 43."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Shartni unga mos eng kichik natural son bilan moslashtiring.",
+       "data": {
+        "left": [
+         "ikkilik yozuvi 4 xonali",
+         "sakkizlik yozuvi 3 xonali",
+         "o‘n oltilik yozuvi 2 xonali",
+         "uchlik yozuvi 3 xonali"
+        ],
+        "right": [
+         "8",
+         "64",
+         "9",
+         "16"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "b asosdagi eng kichik k xonali son — 100…0 (k−1 ta nol), ya’ni b^(k−1).",
+        "2³ = 8, 8² = 64, 16¹ = 16, 3² = 9."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi sonlarning ikkilik yozuvida aynan 3 ta bir bor? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "7",
+         "11",
+         "12",
+         "14",
+         "16"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Sonlarni ikkilikka o‘tkazib, birlarni sanang.",
+        "7 = 111, 11 = 1011, 14 = 1110 — uchtadan; 12 = 1100, 16 = 10000."
+       ]
       }
      ]
     },
     {
      "nom": "Ketma-ket yozilgan raqamlar",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -543,7 +721,7 @@
      "savollar": [
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "medium",
        "text": "Ali 8 lik sanoq sistemasida 1 dan boshlab sonlarni ketma-ket, bo‘sh joysiz yozdi. Jami 25 ta raqam yozilgan bo‘lsa, oxirgi yozilgan sonni toping (8 likda).",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -663,7 +841,7 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "medium",
        "text": "Soli 2 lik sanoq sistemasida 1 dan boshlab sonlarni ketma-ket, bo‘sh joysiz yozdi. Jami 33 ta raqam yozilgan bo‘lsa, Soli nechta son yozgan?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -675,12 +853,28 @@
         "Ketma-ket yozamiz va raqamlarni sanaymiz: oxirgi son 1011₂.",
         "1 dan 1011 gacha — 11 ta son."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Ali 2 lik sanoq sistemasida 0 dan o‘nlik 4 gacha (4 ham kiradi) sonlarni ketma-ket, bo‘sh joysiz yozdi. U jami nechta raqam yozdi?",
+       "qadamlar": [
+        "Yozuvlar: 0, 1, 10, 11, 100.",
+        "1 + 1 + 2 + 2 + 3 = 9 ta raqam."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       }
       }
      ]
     },
     {
-     "nom": "Har xil asosdagi sonlar bilan so‘z masalalari",
+     "nom": "Har xil asosdagi sonlar bilan so‘z masalasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -734,7 +928,7 @@
      "savollar": [
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "medium",
        "text": "Alisherda 263₈ dona olma, Mansurda esa bir qancha olma bor edi. Mansur Alisherdan 111010₂ dona olma oldi va ulardagi olmalar soni tenglashdi. Avvalida Mansurda nechta olma bo‘lgan (o‘nlikda)?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -782,7 +976,7 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "medium",
        "text": "Alisherda 312₈ dona olma, Mansurda esa bir qancha olma bor edi. Mansur Alisherdan 101101₂ dona olma oldi va ulardagi olmalar soni tenglashdi. Avvalida Mansurda nechta olma bo‘lgan (o‘nlikda)?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -830,7 +1024,7 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "medium",
        "text": "Alisherda 177₈ dona olma, Mansurda esa bir qancha olma bor edi. Mansur Alisherdan 100100₂ dona olma oldi va ulardagi olmalar soni tenglashdi. Avvalida Mansurda nechta olma bo‘lgan (o‘nlikda)?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -875,6 +1069,21 @@
         "Ikki joylashuv: (12 : 3) · (12 : 4) = 12, (12 : 4) · (12 : 3) = 12.",
         "Ko‘pi bilan 12 ta."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Savatda 12₅ ta olma va 11₂ ta nok bor. Jami nechta meva bor (o‘nlikda)?",
+       "qadamlar": [
+        "12₅ = 7, 11₂ = 3.",
+        "7 + 3 = 10."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       }
       }
      ]
     }
@@ -902,8 +1111,9 @@
    "kod": "1.2.1b.03",
    "turlar": [
     {
-     "nom": "Kasr sonlarni o‘tkazish",
+     "nom": "Kasr sonni o‘nlikka o‘tkazish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -989,7 +1199,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "7,4₈ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1003,6 +1213,47 @@
         "Javob: 7,5."
        ]
       },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A,8₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10,5"
+       },
+       "qadamlar": [
+        "Butun qismi: A₁₆ = 10.",
+        "Kasr qismi: 8·16⁻1 = 0,5.",
+        "Javob: 10,5."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "1A,8₁₆ − 11010,011₂ ayirmani o‘nlik sanoq sistemasida toping.",
+       "qadamlar": [
+        "1A,8₁₆ = 26 + 8/16 = 26,5.",
+        "11010,011₂ = 26 + 1/4 + 1/8 = 26,375.",
+        "26,5 − 26,375 = 0,125."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0,125"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "O‘nlik kasrni ikkilikka o‘tkazish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "open",
        "difficulty": "medium",
@@ -1036,8 +1287,73 @@
        ]
       },
       {
-       "type": "open",
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "O‘nlik kasrni ikkilik yozuvi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "0,5",
+         "0,25",
+         "0,75",
+         "0,125"
+        ],
+        "right": [
+         "0,1₂",
+         "0,11₂",
+         "0,01₂",
+         "0,001₂"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Kasr qismni 2 ga ketma-ket ko‘paytiring, butun qismlarni tartib bilan yozing.",
+        "0,5 = 0,1₂; 0,25 = 0,01₂; 0,75 = 0,11₂; 0,125 = 0,001₂."
+       ]
+      },
+      {
+       "type": "multiple",
        "difficulty": "hard",
+       "text": "Qaysi o‘nlik kasrlar ikkilikda chekli kasr bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "0,5",
+         "0,375",
+         "0,1",
+         "0,2",
+         "0,625"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Kasr maxraji 2 ning darajasi bo‘lsa, ikkilikda chekli: 0,375 = 3/8, 0,625 = 5/8.",
+        "0,1 = 1/10 va 0,2 = 1/5 — maxrajida 5 bor, ikkilikda cheksiz davriy kasr."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ikkilik kasrlar: sakkizlikka va amallar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
        "text": "1011,1₂ sonini 8 lik sanoq sistemasiga o‘tkazing.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1100,20 +1416,19 @@
        ]
       },
       {
+       "difficulty": "easy",
+       "text": "101,1₂ sonini 8 lik sanoq sistemasiga o‘tkazing.",
+       "qadamlar": [
+        "Butun qism: 101 → 5.",
+        "Kasr qism o‘ngdan to‘ldiriladi: 1 → 100 → 4. Javob 5,4."
+       ],
        "type": "open",
-       "difficulty": "medium",
-       "text": "A,8₁₆ sonini o‘nlik sanoq sistemasiga o‘tkazing.",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "10,5"
-       },
-       "qadamlar": [
-        "Butun qismi: A₁₆ = 10.",
-        "Kasr qismi: 8·16⁻1 = 0,5.",
-        "Javob: 10,5."
-       ]
+        "value": "5,4"
+       }
       }
      ]
     }
@@ -1141,8 +1456,9 @@
    "kod": "1.2.1b.04",
    "turlar": [
     {
-     "nom": "Noma’lum asosni topish",
+     "nom": "Tenglik qaysi sanoq sistemasida to‘g‘ri",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1225,7 +1541,7 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "easy",
        "text": "13 · 4 = 52 tenglik qaysi sanoq sistemasida to‘g‘ri?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1237,54 +1553,6 @@
         "Eng katta raqam 5 — asos kamida 6.",
         "Asoslarni sinab ko‘ramiz: 10 likda 13 = 13, 4 = 4, 52 = 52.",
         "13 · 4 = 52 — javob: 10."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Qaysi sanoq sistemasida 101 yozuvi o‘nlikdagi 26 soniga teng?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "5"
-       },
-       "qadamlar": [
-        "Asos b bo‘lsin: 101 ning yoyilgan shakli b bo‘yicha ifoda.",
-        "b = 5 da 101₅ = 26.",
-        "Javob: 5."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Qaysi sanoq sistemasida 24 yozuvi o‘nlikdagi 18 soniga teng?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "7"
-       },
-       "qadamlar": [
-        "Asos b bo‘lsin: 24 ning yoyilgan shakli b bo‘yicha ifoda.",
-        "b = 7 da 24₇ = 18.",
-        "Javob: 7."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "323 sonining 4 lik sanoq sistemasidagi oxirgi raqamini toping.",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "3"
-       },
-       "qadamlar": [
-        "Oxirgi raqam — 4 ga bo‘lgandagi qoldiq.",
-        "323 : 4 — qoldiq 3.",
-        "Javob: 3."
        ]
       },
       {
@@ -1306,6 +1574,78 @@
       {
        "type": "open",
        "difficulty": "hard",
+       "text": "25 + 16 = 42 tenglik qaysi sanoq sistemasida to‘g‘ri?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Eng katta raqam 6 — asos kamida 7.",
+        "Asoslarni sinab ko‘ramiz: 9 likda 25 = 23, 16 = 15, 42 = 38.",
+        "23 + 15 = 38 — javob: 9."
+       ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "25 + 14 = 41 tenglik qaysi asosli sanoq sistemasida to‘g‘ri?",
+       "qadamlar": [
+        "Asos b: (2b + 5) + (b + 4) = 4b + 1.",
+        "3b + 9 = 4b + 1, b = 8."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Yozuv qiymatidan asosni topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Qaysi sanoq sistemasida 101 yozuvi o‘nlikdagi 26 soniga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Asos b bo‘lsin: 101 ning yoyilgan shakli b bo‘yicha ifoda.",
+        "b = 5 da 101₅ = 26.",
+        "Javob: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Qaysi sanoq sistemasida 24 yozuvi o‘nlikdagi 18 soniga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Asos b bo‘lsin: 24 ning yoyilgan shakli b bo‘yicha ifoda.",
+        "b = 7 da 24₇ = 18.",
+        "Javob: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
        "text": "Qaysi sanoq sistemasida 1000 yozuvi o‘nlikdagi 343 soniga teng?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1317,6 +1657,103 @@
         "Asos b bo‘lsin: 1000 ning yoyilgan shakli b bo‘yicha ifoda.",
         "b = 7 da 1000₇ = 343.",
         "Javob: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Qaysi sanoq sistemasida 121 yozuvi o‘nlikdagi 49 soniga teng?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Asos b bo‘lsin: 121 ning yoyilgan shakli b bo‘yicha ifoda.",
+        "b = 6 da 121₆ = 49.",
+        "Javob: 6."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tenglikni noma’lum asos x bilan moslashtiring.",
+       "data": {
+        "left": [
+         "21ₓ = 7",
+         "11ₓ = 6",
+         "100ₓ = 49",
+         "13ₓ = 11"
+        ],
+        "right": [
+         "5",
+         "7",
+         "3",
+         "8"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Chap tomonni yoyilgan shaklda yozing: 21ₓ = 2x + 1, 100ₓ = x².",
+        "2x + 1 = 7 → x = 3; x + 1 = 6 → x = 5; x² = 49 → x = 7; x + 3 = 11 → x = 8."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "24ₓ yozuvi qaysi asoslarda bo‘lishi mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "3",
+         "4",
+         "5",
+         "8",
+         "16"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2,
+         3,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Asos yozuvdagi eng katta raqamdan katta bo‘lishi kerak: 4 < x.",
+        "x = 5, 8, 16 — mumkin; 3 va 4 da «4» raqami yo‘q."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Sonning oxirgi raqami",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "323 sonining 4 lik sanoq sistemasidagi oxirgi raqamini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Oxirgi raqam — 4 ga bo‘lgandagi qoldiq.",
+        "323 : 4 — qoldiq 3.",
+        "Javob: 3."
        ]
       },
       {
@@ -1337,39 +1774,7 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
-       "text": "Qaysi sanoq sistemasida 121 yozuvi o‘nlikdagi 49 soniga teng?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "6"
-       },
-       "qadamlar": [
-        "Asos b bo‘lsin: 121 ning yoyilgan shakli b bo‘yicha ifoda.",
-        "b = 6 da 121₆ = 49.",
-        "Javob: 6."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "25 + 16 = 42 tenglik qaysi sanoq sistemasida to‘g‘ri?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "9"
-       },
-       "qadamlar": [
-        "Eng katta raqam 6 — asos kamida 7.",
-        "Asoslarni sinab ko‘ramiz: 9 likda 25 = 23, 16 = 15, 42 = 38.",
-        "23 + 15 = 38 — javob: 9."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "500 sonining 9 lik sanoq sistemasidagi oxirgi raqamini toping.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1382,6 +1787,21 @@
         "500 : 9 — qoldiq 5.",
         "Javob: 5."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "2025 sonining 6 lik sanoq sistemasidagi yozuvi qaysi ikki raqam bilan tugaydi? Ikki raqamni yozing.",
+       "qadamlar": [
+        "Oxirgi ikki raqam — 36 ga bo‘lgandagi qoldiq: 2025 = 36 · 56 + 9.",
+        "9 = 13₆."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "13"
+       }
       }
      ]
     }
@@ -1409,8 +1829,9 @@
    "kod": "1.2.1b.05",
    "turlar": [
     {
-     "nom": "Sanoq sistemasidagi yozuv xossalari",
+     "nom": "Darajaning oxirgi raqami",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1480,7 +1901,7 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "medium",
        "text": "3^10 sonining 4 lik sanoq sistemasidagi oxirgi raqamini toping.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1496,7 +1917,7 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
+       "difficulty": "medium",
        "text": "2^15 sonining 3 lik sanoq sistemasidagi oxirgi raqamini toping.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1508,58 +1929,6 @@
         "Oxirgi raqam — 3 ga bo‘lgandagi qoldiq.",
         "Qoldiqlar davriy takrorlanadi: 2^1, 2^2, … ni 3 ga bo‘lib ko‘ring.",
         "2^15 : 3 — qoldiq 2. Javob: 2."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "1000 sonining 2 lik yozuvi necha xonali?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "10"
-       },
-       "qadamlar": [
-        "2 ning darajalari: 2^9 = 512 ≤ 1000 < 1024 = 2^10.",
-        "Demak 10 xonali (1111101000₂)."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "500 sonining 8 lik yozuvi necha xonali?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "3"
-       },
-       "qadamlar": [
-        "8 ning darajalari: 8^2 = 64 ≤ 500 < 512 = 8^3.",
-        "Demak 3 xonali (764₈)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "hard",
-       "text": "Ikkilik yozuvida aynan 6 ta nol qatnashgan eng katta 4 xonali 16 lik sonni ko‘rsating.",
-       "data": {
-        "options": [
-         "FFC0",
-         "FFBF",
-         "FFBE",
-         "0CFF"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "4 xonali 16 lik son ikkilikda 16 xonagacha; eng katta bo‘lishi uchun birlar chapda, 6 ta nol eng o‘ngda: 1111111111000000₂.",
-        "Tetradalarga bo‘lamiz: FFC0₁₆."
        ]
       },
       {
@@ -1580,22 +1949,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
-       "text": "4096 sonining 16 lik yozuvi necha xonali?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "16 ning darajalari: 16^3 = 4096 ≤ 4096 < 65536 = 16^4.",
-        "Demak 4 xonali (1000₁₆)."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "2025 sonining 16 lik sanoq sistemasidagi oxirgi raqamini toping.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1624,10 +1978,64 @@
         "Qoldiqlar davriy takrorlanadi: 9^1, 9^2, … ni 5 ga bo‘lib ko‘ring.",
         "9^11 : 5 — qoldiq 4. Javob: 4."
        ]
+      }
+     ]
+    },
+    {
+     "nom": "Yozuvdagi xonalar soni",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "1000 sonining 2 lik yozuvi necha xonali?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "2 ning darajalari: 2^9 = 512 ≤ 1000 < 1024 = 2^10.",
+        "Demak 10 xonali (1111101000₂)."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "500 sonining 8 lik yozuvi necha xonali?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "8 ning darajalari: 8^2 = 64 ≤ 500 < 512 = 8^3.",
+        "Demak 3 xonali (764₈)."
+       ]
       },
       {
        "type": "open",
        "difficulty": "medium",
+       "text": "4096 sonining 16 lik yozuvi necha xonali?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "16 ning darajalari: 16^3 = 4096 ≤ 4096 < 65536 = 16^4.",
+        "Demak 4 xonali (1000₁₆)."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
        "text": "255 sonining 2 lik yozuvi necha xonali?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1653,6 +2061,108 @@
        "qadamlar": [
         "3 ning darajalari: 3^4 = 81 ≤ 100 < 243 = 3^5.",
         "Demak 5 xonali (10201₃)."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "16 lik sanoq sistemasidagi eng kichik 5 xonali son 2 lik sanoq sistemasida necha xonali?",
+       "qadamlar": [
+        "10000₁₆ = 16⁴ = 2¹⁶.",
+        "2¹⁶ ikkilikda 1 va 16 ta nol — 17 xona."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Yozuv xossalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Ikkilik yozuvida aynan 6 ta nol qatnashgan eng katta 4 xonali 16 lik sonni ko‘rsating.",
+       "data": {
+        "options": [
+         "FFC0",
+         "FFBF",
+         "FFBE",
+         "0CFF"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "4 xonali 16 lik son ikkilikda 16 xonagacha; eng katta bo‘lishi uchun birlar chapda, 6 ta nol eng o‘ngda: 1111111111000000₂.",
+        "Tetradalarga bo‘lamiz: FFC0₁₆."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Sanoq sistemasini undagi eng katta raqam bilan moslashtiring.",
+       "data": {
+        "left": [
+         "ikkilik",
+         "beshlik",
+         "sakkizlik",
+         "o‘n oltilik"
+        ],
+        "right": [
+         "4",
+         "7",
+         "F",
+         "1"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "b asosda raqamlar 0 dan b − 1 gacha.",
+        "2 → 1, 5 → 4, 8 → 7, 16 → F (15)."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi ikkilik sonlar 4 ga qoldiqsiz bo‘linadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "1100₂",
+         "10100₂",
+         "1110₂",
+         "100000₂",
+         "101₂"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Ikkilik son 4 ga bo‘linishi uchun oxirgi ikki raqami 00 bo‘lishi kerak.",
+        "1100, 10100, 100000 — bo‘linadi; 1110 va 101 — yo‘q."
        ]
       }
      ]
@@ -1681,8 +2191,9 @@
    "kod": "1.2.1b.06",
    "turlar": [
     {
-     "nom": "Bitli amallar: &, |, ^, ~, <<, >>",
+     "nom": "Bitli VA, YOKI, XOR amallari",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1820,52 +2331,7 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "Python: print(5 << 3) natijasini toping.",
-       "data": {
-        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
-       },
-       "answer": {
-        "value": "40"
-       },
-       "qadamlar": [
-        "5 · 2³ = 40.",
-        "Natija: 40."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Python: print(100 >> 2) natijasini toping.",
-       "data": {
-        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
-       },
-       "answer": {
-        "value": "25"
-       },
-       "qadamlar": [
-        "100 : 2² = 25.",
-        "Natija: 25."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Python: print(~14) natijasini toping.",
-       "data": {
-        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
-       },
-       "answer": {
-        "value": "-15"
-       },
-       "qadamlar": [
-        "~x = −x − 1.",
-        "~14 = −15."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Python: print(25 & 19) natijasini toping.",
        "data": {
         "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
@@ -1912,6 +2378,91 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Bitli amalni natijasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "5 & 3",
+         "5 | 3",
+         "5 ^ 3",
+         "5 << 1"
+        ],
+        "right": [
+         "7",
+         "10",
+         "6",
+         "1"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "5 = 101₂, 3 = 011₂: & — ikkalasi 1, | — kamida bittasi 1, ^ — har xil bo‘lsa 1; << 1 — chapga surish (·2).",
+        "101 & 011 = 001 = 1; 101 | 011 = 111 = 7; 101 ^ 011 = 110 = 6; 101 << 1 = 1010 = 10."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Siljitish va bitli inkor",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Python: print(5 << 3) natijasini toping.",
+       "data": {
+        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
+       },
+       "answer": {
+        "value": "40"
+       },
+       "qadamlar": [
+        "5 · 2³ = 40.",
+        "Natija: 40."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Python: print(100 >> 2) natijasini toping.",
+       "data": {
+        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
+       },
+       "answer": {
+        "value": "25"
+       },
+       "qadamlar": [
+        "100 : 2² = 25.",
+        "Natija: 25."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Python: print(~14) natijasini toping.",
+       "data": {
+        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
+       },
+       "answer": {
+        "value": "-15"
+       },
+       "qadamlar": [
+        "~x = −x − 1.",
+        "~14 = −15."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Python’dagi ~ belgisi qaysi amal?",
@@ -1931,6 +2482,31 @@
        "qadamlar": [
         "~ — bitli inkor: ~x = −x − 1.",
         "Javob: bitli inkor."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi ifodalarning qiymati 8 ga teng? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "1 << 3",
+         "16 >> 1",
+         "12 & 10",
+         "6 | 1",
+         "9 ^ 3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sonlarni ikkilikda yozib, amalni xona bo‘yicha bajaring.",
+        "1 << 3 = 8; 16 >> 1 = 8; 1100 & 1010 = 1000 = 8; 6 | 1 = 7; 1001 ^ 0011 = 1010 = 10."
        ]
       }
      ]
@@ -1959,8 +2535,9 @@
    "kod": "1.2.1b.07",
    "turlar": [
     {
-     "nom": "Manfiy sonlar: qo‘shimcha kod va bitli amallar",
+     "nom": "Manfiy sonlar bilan VA va YOKI",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2029,7 +2606,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "Python: print(-3 & 2) natijasini toping.",
        "data": {
         "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
@@ -2077,21 +2654,6 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "Python: print(~(-14)) natijasini toping.",
-       "data": {
-        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
-       },
-       "answer": {
-        "value": "13"
-       },
-       "qadamlar": [
-        "~(−x) = x − 1.",
-        "~(−14) = 13."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "hard",
        "text": "Python: print(-7 | 5) natijasini toping.",
        "data": {
@@ -2120,21 +2682,6 @@
         "Manfiy son qo‘shimcha kodda: −x = ~(x − 1), ya’ni x − 1 ning hamma bitlari teskari.",
         "Amalni bitlar bo‘yicha bajaramiz.",
         "Natija: -3."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Python: print(~-18) natijasini toping.",
-       "data": {
-        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
-       },
-       "answer": {
-        "value": "17"
-       },
-       "qadamlar": [
-        "~(−x) = x − 1.",
-        "~(−18) = 17."
        ]
       },
       {
@@ -2170,6 +2717,101 @@
        ]
       }
      ]
+    },
+    {
+     "nom": "Bitli inkor va qo‘shimcha kod",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Python: print(~(-14)) natijasini toping.",
+       "data": {
+        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "~(−x) = x − 1.",
+        "~(−14) = 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Python: print(~-18) natijasini toping.",
+       "data": {
+        "hint": "Butun sonni kiriting (manfiy bo‘lishi mumkin)"
+       },
+       "answer": {
+        "value": "17"
+       },
+       "qadamlar": [
+        "~(−x) = x − 1.",
+        "~(−18) = 17."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Sonni 8 bitli qo‘shimcha kodi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "−1",
+         "−2",
+         "−128",
+         "−5"
+        ],
+        "right": [
+         "11111011",
+         "10000000",
+         "11111110",
+         "11111111"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qo‘shimcha kod: |x| ning ikkilik yozuvini teskarilab (~), 1 qo‘shing.",
+        "−5: 00000101 → 11111010 → 11111011."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "8 bitli qo‘shimcha kod haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "eng katta bit 1 bo‘lsa, son manfiy",
+         "−x = ~x + 1",
+         "0 ning ikki xil ko‘rinishi bor",
+         "eng kichik son −128",
+         "eng katta son 128"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "8 bitda qo‘shimcha kod oralig‘i −128 … 127; eng katta bit — ishora.",
+        "Nol yagona (00000000); 128 sig‘maydi."
+       ]
+      }
+     ]
     }
    ],
    "attestatsiya": {
@@ -2195,8 +2837,9 @@
    "kod": "1.2.1b.08",
    "turlar": [
     {
-     "nom": "Haqiqiy sonlar kompyuterda: suzuvchi nuqta",
+     "nom": "Normallashgan shakl",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2240,28 +2883,6 @@
      ],
      "savollar": [
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Haqiqiy son kompyuterda qanday shaklda saqlanadi?",
-       "data": {
-        "options": [
-         "suzuvchi nuqtali (mantissa va tartib)",
-         "faqat butun son ko‘rinishida",
-         "matn ko‘rinishida",
-         "rim raqamlarida"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Haqiqiy son — mantissa · asos^tartib.",
-        "Javob: suzuvchi nuqtali shakl."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "medium",
        "text": "0,00345 sonining normallashgan shakli 0,345 · 10^k. k ni toping.",
@@ -2289,6 +2910,104 @@
        "qadamlar": [
         "Vergul 4 xona chapga surildi.",
         "k = 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Normallashgan shaklda mantissa qanday oraliqda bo‘ladi (o‘nlikda)?",
+       "data": {
+        "options": [
+         "0,1 ≤ m < 1",
+         "1 ≤ m < 10",
+         "0 ≤ m < 0,1",
+         "istalgan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Birinchi qiymatli raqam verguldan keyin turadi.",
+        "Javob: 0,1 ≤ m < 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "125,6 = 0,1256 · 10^k. k ni toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Vergul 3 xona chapga surildi.",
+        "k = 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "0,000072 = 0,72 · 10^k. k ni toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "-4"
+       },
+       "qadamlar": [
+        "Vergul 4 xona o‘ngga surildi.",
+        "k = −4."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "(0,4 · 10⁵) · (0,25 · 10⁻²) ko‘paytma normallashgan 0,1 · 10^k ko‘rinishida yozildi. k ni toping.",
+       "qadamlar": [
+        "0,4 · 0,25 = 0,1.",
+        "Tartiblar qo‘shiladi: 5 + (−2) = 3."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Suzuvchi nuqtali son xossalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Haqiqiy son kompyuterda qanday shaklda saqlanadi?",
+       "data": {
+        "options": [
+         "suzuvchi nuqtali (mantissa va tartib)",
+         "faqat butun son ko‘rinishida",
+         "matn ko‘rinishida",
+         "rim raqamlarida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Haqiqiy son — mantissa · asos^tartib.",
+        "Javob: suzuvchi nuqtali shakl."
        ]
       },
       {
@@ -2337,43 +3056,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Normallashgan shaklda mantissa qanday oraliqda bo‘ladi (o‘nlikda)?",
-       "data": {
-        "options": [
-         "0,1 ≤ m < 1",
-         "1 ≤ m < 10",
-         "0 ≤ m < 0,1",
-         "istalgan"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Birinchi qiymatli raqam verguldan keyin turadi.",
-        "Javob: 0,1 ≤ m < 1."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "125,6 = 0,1256 · 10^k. k ni toping.",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "3"
-       },
-       "qadamlar": [
-        "Vergul 3 xona chapga surildi.",
-        "k = 3."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Suzuvchi nuqtali sonning qaysi qismi aniqlikni belgilaydi?",
        "data": {
@@ -2392,21 +3074,6 @@
        "qadamlar": [
         "Mantissa — sonning raqamlari, xonasi ko‘p bo‘lsa aniqroq.",
         "Tartib — kattaligi (oraliq)."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "0,000072 = 0,72 · 10^k. k ni toping.",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "-4"
-       },
-       "qadamlar": [
-        "Vergul 4 xona o‘ngga surildi.",
-        "k = −4."
        ]
       },
       {
@@ -2429,6 +3096,59 @@
        "qadamlar": [
         "Nuqtali yozuv — float.",
         "3 — int, \"3\" — matn, True — mantiqiy."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Suzuvchi nuqtali son qismini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "mantissa",
+         "tartib (eksponenta)",
+         "ishora biti"
+        ],
+        "right": [
+         "vergulning o‘rni (son kattaligi)",
+         "son musbat yoki manfiyligi",
+         "sonning raqamlari (aniqligi)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Son M · 2^E ko‘rinishida saqlanadi.",
+        "M — raqamlar, E — kattalik, alohida bit — ishora."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Suzuvchi nuqtali sonlar haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "0,1 ikkilikda aniq ifodalanmaydi",
+         "son mantissa va tartib orqali saqlanadi",
+         "har qanday o‘nlik kasr aniq saqlanadi",
+         "juda katta va juda kichik sonlarni ifodalash mumkin",
+         "faqat butun sonlarni saqlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Mantissa va tartib tufayli keng oraliqdagi sonlar saqlanadi.",
+        "Maxraji 2 ning darajasi bo‘lmagan kasrlar (0,1) taxminiy saqlanadi."
        ]
       }
      ]

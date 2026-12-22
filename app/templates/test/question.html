@@ -31,7 +31,8 @@
     <h2 class="strong" id="fs-gate-t">{{ tname }}</h2>
     <p class="small muted">{{ _("Test to‘liq ekranda o‘tadi: ekranda faqat savollar qoladi.") }}</p>
     <button class="btn btn-primary btn-lg" type="button" data-fs-start autofocus>{{ _("Testni boshlash") }}</button>
-    <button class="btn btn-ghost btn-sm" type="button" data-fs-skip>{{ _("To‘liq ekransiz davom etish") }}</button>
+    {# 21.12: «To'liq ekransiz davom etish» o'rniga — o'quv rejaga qaytish (test javoblari saqlanadi, keyin davom ettiriladi) #}
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('user.plan') }}" data-safe-leave>{{ _("O‘quv rejaga qaytish") }}</a>
   </div>
 </div>
 {# Javob har o'zgarishda qurilmaga (IndexedDB) yoziladi va navbat orqali serverga yuboriladi: static/js/player.js #}
@@ -70,7 +71,7 @@
     <fieldset class="fieldset-reset options">
       <legend class="sr-only">{{ _("Bitta javobni tanlang") }}</legend>
       {% for o in q.options %}
-      <label class="option"><input type="radio" name="a{{ i }}" value="{{ loop.index0 }}"><span class="key">{{ "ABCDEFGHIJ"[loop.index0] }}</span><span class="grow">{{ option_html(o, q.view) }}</span></label>
+      <label class="option"><input type="radio" name="a{{ i }}" value="{{ q["keys"][loop.index0] if q["keys"] else loop.index0 }}"><span class="key">{{ "ABCDEFGHIJ"[loop.index0] }}</span><span class="grow">{{ option_html(o, q.view) }}</span></label>
       {% endfor %}
     </fieldset>
 
@@ -78,7 +79,7 @@
     <fieldset class="fieldset-reset options">
       <legend class="mb-10 hint">{{ _("Bir nechta javobni belgilang") }}</legend>
       {% for o in q.options %}
-      <label class="option multi"><input type="checkbox" name="a{{ i }}" value="{{ loop.index0 }}"><span class="key">{{ icon("check", "ico-sm") }}</span><span class="grow">{{ option_html(o, q.view) }}</span></label>
+      <label class="option multi"><input type="checkbox" name="a{{ i }}" value="{{ q["keys"][loop.index0] if q["keys"] else loop.index0 }}"><span class="key">{{ icon("check", "ico-sm") }}</span><span class="grow">{{ option_html(o, q.view) }}</span></label>
       {% endfor %}
     </fieldset>
 

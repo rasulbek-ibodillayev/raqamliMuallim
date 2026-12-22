@@ -6,8 +6,9 @@
    "kod": "12.0.01",
    "turlar": [
     {
-     "nom": "SMM tushunchasi va platformalar",
+     "nom": "Ijtimoiy tarmoqlar va platformalar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -96,50 +97,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Tashkilot va jamoatchilik o‘rtasidagi axborot oqimini boshqarish?",
-       "data": {
-        "options": [
-         "PR (public relations)",
-         "MOOC (ommaviy ochiq onlayn kurslar)",
-         "CMS (kontentni boshqarish tizimi)",
-         "SEO (qidiruv optimizatsiyasi)"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "PR.",
-        "Javob: PR (public relations)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "SMM mutaxassisi — bu?",
-       "data": {
-        "options": [
-         "Internetda ijtimoiy media marketingni yurituvchi shaxs",
-         "sayt dasturchisi",
-         "kompyuter ta’mirchisi",
-         "o‘qituvchi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "SMM specialist.",
-        "Javob: Internetda ijtimoiy media marketingni yurituvchi shaxs."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "YouTube qachon ro‘yxatdan o‘tgan?",
        "data": {
@@ -180,6 +137,139 @@
        "qadamlar": [
         "Public.",
         "Javob: Public channel (ochiq kanal)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Telegram yaratilgan yil?",
+       "data": {
+        "options": [
+         "2013-yil",
+         "2005-yil",
+         "2010-yil",
+         "2004-yil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Telegram.",
+        "Javob: 2013-yil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Ushbu dastur natijasi «Facebook» bo‘lishi uchun x, y, z qiymatlari qanday bo‘lishi kerak?",
+       "data": {
+        "options": [
+         "x = False, y = False, z = True",
+         "x = True, y = True, z = True",
+         "x = True, y = False, z = False",
+         "x = False, y = True, z = False"
+        ],
+        "code": "x = ...\ny = ...\nz = ...\nif not x and y:\n    print(\"Youtube\")\nelif not x or not y and z:\n    print(\"Facebook\")\nelif not x or y or not y and x:\n    print(\"Instagram\")\nelse:\n    print(\"Telegram\")",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "TTT va TFF da 3-shart (Instagram), FTF da 1-shart (Youtube).",
+        "FFT: 1-shart False; 2-shart not x = True → Facebook."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Ijtimoiy tarmoqni asosiy kontent turi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "YouTube",
+         "Instagram",
+         "Telegram kanali",
+         "LinkedIn",
+         "TikTok"
+        ],
+        "right": [
+         "kasbiy aloqalar va rezyume",
+         "xabarlarni obunachilarga tarqatish",
+         "qisqa vertikal videolar",
+         "uzun videoroliklar",
+         "rasm va qisqa video (Reels)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         4,
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har platformaning asosiy formatini eslang.",
+        "LinkedIn — kasbiy tarmoq."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "SMM tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Tashkilot va jamoatchilik o‘rtasidagi axborot oqimini boshqarish?",
+       "data": {
+        "options": [
+         "PR (public relations)",
+         "MOOC (ommaviy ochiq onlayn kurslar)",
+         "CMS (kontentni boshqarish tizimi)",
+         "SEO (qidiruv optimizatsiyasi)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "PR.",
+        "Javob: PR (public relations)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "SMM mutaxassisi — bu?",
+       "data": {
+        "options": [
+         "Internetda ijtimoiy media marketingni yurituvchi shaxs",
+         "sayt dasturchisi",
+         "kompyuter ta’mirchisi",
+         "o‘qituvchi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "SMM specialist.",
+        "Javob: Internetda ijtimoiy media marketingni yurituvchi shaxs."
        ]
       },
       {
@@ -229,28 +319,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Telegram yaratilgan yil?",
-       "data": {
-        "options": [
-         "2013-yil",
-         "2005-yil",
-         "2010-yil",
-         "2004-yil"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Telegram.",
-        "Javob: 2013-yil."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
        "text": "Reklama matnini tuzuvchi va g‘oya topuvchi shaxs?",
        "data": {
         "options": [
@@ -271,28 +339,51 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "hard",
-       "text": "Ushbu dastur natijasi «Facebook» bo‘lishi uchun x, y, z qiymatlari qanday bo‘lishi kerak?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "SMM (ijtimoiy media marketing) vazifalari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "x = False, y = False, z = True",
-         "x = True, y = True, z = True",
-         "x = True, y = False, z = False",
-         "x = False, y = True, z = False"
-        ],
-        "code": "x = ...\ny = ...\nz = ...\nif not x and y:\n    print(\"Youtube\")\nelif not x or not y and z:\n    print(\"Facebook\")\nelif not x or y or not y and x:\n    print(\"Instagram\")\nelse:\n    print(\"Telegram\")",
-        "lang": "python"
+         "auditoriyani jalb qilish",
+         "brend yoki xizmatni tanitish",
+         "obunachilar bilan muloqot",
+         "sayt serverini sozlash",
+         "ma’lumotlar bazasini normallashtirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "SMM — ijtimoiy tarmoqlarda targ‘ibot.",
+        "Server va baza — texnik ishlar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Reklama faqat Toshkentda yashovchi, 25–40 yoshli o‘qituvchilarga ko‘rsatildi. Bu sozlash qanday ataladi?",
+       "qadamlar": [
+        "SEO — qidiruvdagi o‘rinni oshirish, kopirayting — matn.",
+        "Auditoriyani belgilar bo‘yicha tanlash — targeting."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "targeting (maqsadli reklama)",
+         "SEO (qidiruvga moslash)",
+         "hosting (joylashtirish)",
+         "kopirayting (matn yozish)"
+        ]
        },
        "answer": {
         "keys": [
          0
         ]
-       },
-       "qadamlar": [
-        "TTT va TFF da 3-shart (Instagram), FTF da 1-shart (Youtube).",
-        "FFT: 1-shart False; 2-shart not x = True → Facebook."
-       ]
+       }
       }
      ]
     }
@@ -325,8 +416,9 @@
    "kod": "12.0.02",
    "turlar": [
     {
-     "nom": "Kontent rejasi va statistika",
+     "nom": "Statistika ko‘rsatkichlarini hisoblash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -442,6 +534,69 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Kanalda 4000 obunachi, ER 2,5%. Postdagi umumiy faollik (layk+izoh+ulashish) nechta?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100"
+       },
+       "qadamlar": [
+        "4000 · 2,5 / 100 = 100."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Post qamrovi 2000, layklar 150, izohlar 30, ulashishlar 20. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "jami reaksiyalar 200",
+         "ER = 10%",
+         "ko‘rishlar soni qamrovdan kam bo‘lishi mumkin emas",
+         "ER = 20%",
+         "qamrov — layklar soni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "ER = (layk + izoh + ulashish) / qamrov · 100.",
+        "(150 + 30 + 20) / 2000 · 100 = 10%."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Kanalda 100 obunachi bor, postga 10 ta reaksiya bildirildi. ER (jalb etilganlik) necha foiz?",
+       "qadamlar": [
+        "ER = faollik / obunachilar · 100%.",
+        "10 / 100 · 100% = 10%."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Kontent reja va statistika vositalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Postni ko‘rgan noyob foydalanuvchilar soni?",
@@ -530,20 +685,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Kanalda 4000 obunachi, ER 2,5%. Postdagi umumiy faollik (layk+izoh+ulashish) nechta?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "100"
-       },
-       "qadamlar": [
-        "4000 · 2,5 / 100 = 100."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Auditoriya faolligini oshiruvchi kontent?",
@@ -608,6 +749,59 @@
         "Timing.",
         "Javob: statistika bo‘yicha auditoriya faol soatlarini ko‘rib."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Statistika ko‘rsatkichini ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "qamrov (reach)",
+         "ko‘rishlar (impressions)",
+         "jalb etish (engagement)",
+         "ER (engagement rate)"
+        ],
+        "right": [
+         "jalb etishning qamrovga nisbati, %",
+         "layk, izoh va ulashishlar",
+         "postni ko‘rgan noyob foydalanuvchilar soni",
+         "post jami necha marta ko‘rsatilgani"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qamrov — noyob odamlar, ko‘rishlar — jami ko‘rsatishlar.",
+        "ER = reaksiyalar / qamrov · 100%."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Postning qamrovi yuqori, lekin ER juda past. Bu nimani bildiradi?",
+       "qadamlar": [
+        "Qamrov — ko‘rganlar soni, ER — munosabat bildirganlar ulushi.",
+        "Ko‘rib, munosabat bildirmagan — mazmun yoki shaklni o‘zgartirish kerak."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "postni ko‘p odam ko‘rgan, lekin u qiziqtirmagan",
+         "postni deyarli hech kim ko‘rmagan",
+         "post o‘chirilgan",
+         "obunachilar soni noldan boshlangan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -634,8 +828,9 @@
    "kod": "12.0.03",
    "turlar": [
     {
-     "nom": "CMS tushunchasi",
+     "nom": "CMS turlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -678,28 +873,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Saytdagi barcha ma’lumotlar saqlanishi uchun serverdan ajratilgan joy?",
-       "data": {
-        "options": [
-         "hosting",
-         "plagin",
-         "forum",
-         "domen"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Hosting.",
-        "Javob: hosting."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -768,50 +941,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "CMS ga qo‘shimcha funksiya qo‘shuvchi modul?",
-       "data": {
-        "options": [
-         "plagin",
-         "shablon",
-         "domen",
-         "hosting"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Plugin.",
-        "Javob: plagin."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Tayyor dizayn namunasi?",
-       "data": {
-        "options": [
-         "shablon (template)",
-         "plagin",
-         "server",
-         "brauzer"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Template.",
-        "Javob: shablon (template)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Kodini ko‘rish va o‘zgartirish mumkin bo‘lmagan, shifrlangan dasturiy ta’minot?",
        "data": {
@@ -830,28 +959,6 @@
        "qadamlar": [
         "Closed.",
         "Javob: yopiq kodli platforma."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "CMS ning afzalligi?",
-       "data": {
-        "options": [
-         "dasturlashni bilmasdan sayt yaratish va yangilash",
-         "faqat dasturchilar uchun",
-         "Internetsiz ishlash",
-         "bepul domen (har doim)"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Benefit.",
-        "Javob: dasturlashni bilmasdan sayt yaratish va yangilash."
        ]
       },
       {
@@ -919,6 +1026,206 @@
         "Bitrix.",
         "Javob: yopiq kodli (tijoriy)."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari ochiq kodli CMS? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "WordPress",
+         "Joomla",
+         "Drupal",
+         "Wix (yopiq platforma)",
+         "Tilda (yopiq platforma)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ochiq kodli CMS bepul o‘rnatiladi va o‘zgartiriladi.",
+        "Wix va Tilda — yopiq kodli konstruktorlar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dasturlashsiz, hosting va dizayn shablonlari ichida bo‘lgan onlayn sayt konstruktori qaysi?",
+       "qadamlar": [
+        "Drupal va Joomla — o‘z hostingiga o‘rnatiladigan CMS, PostgreSQL — MBBT.",
+        "Hammasi tayyor bulutli konstruktor — Tilda, Wix."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Drupal",
+         "Tilda (yoki Wix)",
+         "Joomla",
+         "PostgreSQL"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "CMS tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Saytdagi barcha ma’lumotlar saqlanishi uchun serverdan ajratilgan joy?",
+       "data": {
+        "options": [
+         "hosting",
+         "plagin",
+         "forum",
+         "domen"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hosting.",
+        "Javob: hosting."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CMS ga qo‘shimcha funksiya qo‘shuvchi modul?",
+       "data": {
+        "options": [
+         "plagin",
+         "shablon",
+         "domen",
+         "hosting"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Plugin.",
+        "Javob: plagin."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Tayyor dizayn namunasi?",
+       "data": {
+        "options": [
+         "shablon (template)",
+         "plagin",
+         "server",
+         "brauzer"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Template.",
+        "Javob: shablon (template)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CMS ning afzalligi?",
+       "data": {
+        "options": [
+         "dasturlashni bilmasdan sayt yaratish va yangilash",
+         "faqat dasturchilar uchun",
+         "Internetsiz ishlash",
+         "bepul domen (har doim)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Benefit.",
+        "Javob: dasturlashni bilmasdan sayt yaratish va yangilash."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "CMS",
+         "hosting",
+         "domen",
+         "admin panel",
+         "plagin"
+        ],
+        "right": [
+         "saytning nomi (manzili)",
+         "sayt kontentini boshqarish tizimi",
+         "saytga qo‘shimcha imkoniyat qo‘shuvchi modul",
+         "sayt ma’lumotlari saqlanadigan server joyi",
+         "saytni boshqarish oynasi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         4,
+         2
+        ]
+       },
+       "qadamlar": [
+        "CMS — dasturlashsiz sayt yuritish.",
+        "Plagin — kengaytma."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "CMS dagi saytning mavzusi (tema) almashtirildi. Maqolalar matniga nima bo‘ladi?",
+       "qadamlar": [
+        "CMS da kontent va ko‘rinish ajratilgan.",
+        "Mavzu faqat ko‘rinishni o‘zgartiradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "o‘chib ketadi, chunki mavzu ichida turadi",
+         "boshqa tilga tarjima qilinadi",
+         "saqlanib qoladi, chunki kontent bazada alohida turadi",
+         "faqat birinchi maqola qoladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -951,8 +1258,9 @@
    "kod": "12.0.04",
    "turlar": [
     {
-     "nom": "CMS da sayt yuritish",
+     "nom": "WordPress elementlari va rollari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1107,50 +1415,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Saytda aloqa formasi qo‘shish?",
-       "data": {
-        "options": [
-         "forma plaginini o‘rnatish",
-         "mavzuni o‘chirish",
-         "domenni almashtirish",
-         "hosting sotib olish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Plugin.",
-        "Javob: forma plaginini o‘rnatish."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "CMS saytining xavfsizligi uchun?",
-       "data": {
-        "options": [
-         "CMS va plaginlarni yangilab turish",
-         "admin parolini 12345 qilish",
-         "zaxirani o‘chirish",
-         "hamma rolni administrator qilish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Updates.",
-        "Javob: CMS va plaginlarni yangilab turish."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Faqat o‘z postlarini yoza oladigan rol?",
        "data": {
@@ -1191,6 +1455,115 @@
        "qadamlar": [
         "Menus.",
         "Javob: Tashqi ko‘rinish → Menyular."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "WordPress elementini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "sahifa (page)",
+         "yozuv (post)",
+         "mavzu (theme)",
+         "plagin",
+         "menyu"
+        ],
+        "right": [
+         "sahifalarga navigatsiya",
+         "qo‘shimcha funksiya (forma, SEO va h.k.)",
+         "sana bo‘yicha chiqadigan yangiliklar",
+         "«Biz haqimizda» kabi doimiy material",
+         "saytning tashqi ko‘rinishi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         4,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Sahifa — doimiy, yozuv — vaqt bo‘yicha.",
+        "Mavzu — dizayn, plagin — funksiya."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "WordPress da «Muallif» (author) roli nimani qila olmaydi?",
+       "qadamlar": [
+        "Muallif faqat o‘z yozuvlari bilan ishlaydi.",
+        "Boshqalarning yozuvi — muharrir va administrator huquqi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "o‘z yozuvini nashr qilishni",
+         "boshqa foydalanuvchi yozuvini o‘chirishni",
+         "o‘z yozuvini tahrirlashni",
+         "rasm yuklashni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Saytni yuritish amaliyoti",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Saytda aloqa formasi qo‘shish?",
+       "data": {
+        "options": [
+         "forma plaginini o‘rnatish",
+         "mavzuni o‘chirish",
+         "domenni almashtirish",
+         "hosting sotib olish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Plugin.",
+        "Javob: forma plaginini o‘rnatish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "CMS saytining xavfsizligi uchun?",
+       "data": {
+        "options": [
+         "CMS va plaginlarni yangilab turish",
+         "admin parolini 12345 qilish",
+         "zaxirani o‘chirish",
+         "hamma rolni administrator qilish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Updates.",
+        "Javob: CMS va plaginlarni yangilab turish."
        ]
       },
       {
@@ -1236,6 +1609,53 @@
         "Workflow.",
         "Javob: admin panelida yangi yozuv qo‘shish."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "WordPress admin panelida nima qilish mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "yangi yozuv qo‘shish",
+         "mavzuni almashtirish",
+         "plagin o‘rnatish",
+         "server protsessorini almashtirish",
+         "domen narxini belgilash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Admin panel — kontent va ko‘rinish.",
+        "Server va domen — hosting/registrator ishi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Plagin yangilangandan keyin sayt ochilmay qoldi. Birinchi navbatda nima qilish to‘g‘ri?",
+       "qadamlar": [
+        "Nosozlik o‘zgarishdan keyin boshlangan — sabab plagin.",
+        "Shuning uchun yangilashdan oldin zaxira nusxa olinadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "saytni qaytadan noldan yaratish",
+         "domen nomini almashtirish",
+         "barcha maqolalarni o‘chirish",
+         "o‘sha plaginni o‘chirib qo‘yish yoki zaxiradan tiklash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1269,8 +1689,9 @@
    "kod": "12.0.05",
    "turlar": [
     {
-     "nom": "LMS tushunchasi",
+     "nom": "LMS platformalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1313,28 +1734,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "LMS qisqartmasi?",
-       "data": {
-        "options": [
-         "Learning Management System",
-         "Local Media Service",
-         "Light Mail System",
-         "Link Map Site"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "LMS.",
-        "Javob: Learning Management System."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -1403,28 +1802,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Masofaviy mashg‘ulot materiallari, topshiriqlar va natijalarni bir tizimda boshqarish?",
-       "data": {
-        "options": [
-         "LMS (ta’limni boshqarish tizimi)",
-         "CMS (kontentni boshqarish tizimi)",
-         "SMM (ijtimoiy media marketing)",
-         "MOOC (ommaviy ochiq onlayn kurslar)"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "LMS.",
-        "Javob: LMS (ta’limni boshqarish tizimi)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "WordPress uchun LMS plagini?",
        "data": {
@@ -1443,28 +1820,6 @@
        "qadamlar": [
         "LearnDash.",
         "Javob: LearnDash."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "LMS da o‘qituvchi nimani kuzatadi?",
-       "data": {
-        "options": [
-         "o‘quvchilar topshiriq va test natijalarini",
-         "sayt reklamasini",
-         "server haroratini",
-         "ijtimoiy tarmoq layklarini"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Monitoring.",
-        "Javob: o‘quvchilar topshiriq va test natijalarini."
        ]
       },
       {
@@ -1512,6 +1867,134 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "LMS platformasini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Moodle",
+         "Google Classroom",
+         "Canvas",
+         "Edmodo"
+        ],
+        "right": [
+         "o‘qituvchi, o‘quvchi va ota-onalar uchun ijtimoiy tarmoqsimon platforma",
+         "universitetlarda keng tarqalgan bulutli LMS",
+         "ochiq kodli, test va monitoring imkoniyatli LMS",
+         "Google xizmatlariga bog‘langan sinf xonasi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "LMS — Learning Management System.",
+        "Moodle — ochiq kodli."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Maktab LMS ni o‘z serveriga o‘rnatib, kodini moslashtirmoqchi. Qaysi platforma mos?",
+       "qadamlar": [
+        "Qolganlari — bulutli yoki yopiq kodli xizmatlar.",
+        "Ochiq kodli va o‘z serverida ishlaydigani — Moodle."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Google Classroom",
+         "Schoology",
+         "iSpring Learn",
+         "Moodle"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "LMS tushunchasi va imkoniyatlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "LMS qisqartmasi?",
+       "data": {
+        "options": [
+         "Learning Management System",
+         "Local Media Service",
+         "Light Mail System",
+         "Link Map Site"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "LMS.",
+        "Javob: Learning Management System."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Masofaviy mashg‘ulot materiallari, topshiriqlar va natijalarni bir tizimda boshqarish?",
+       "data": {
+        "options": [
+         "LMS (ta’limni boshqarish tizimi)",
+         "CMS (kontentni boshqarish tizimi)",
+         "SMM (ijtimoiy media marketing)",
+         "MOOC (ommaviy ochiq onlayn kurslar)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "LMS.",
+        "Javob: LMS (ta’limni boshqarish tizimi)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "LMS da o‘qituvchi nimani kuzatadi?",
+       "data": {
+        "options": [
+         "o‘quvchilar topshiriq va test natijalarini",
+         "sayt reklamasini",
+         "server haroratini",
+         "ijtimoiy tarmoq layklarini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Monitoring.",
+        "Javob: o‘quvchilar topshiriq va test natijalarini."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "LMS va CMS farqi?",
@@ -1554,6 +2037,53 @@
         "Cloud.",
         "Javob: o‘rnatish va server kerak emas."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "LMS ning asosiy imkoniyatlari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "kurs materiallarini joylash",
+         "test va topshiriqlar berish",
+         "o‘quvchilar natijasini kuzatish",
+         "videomontaj qilish",
+         "grafik dizayn yaratish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "LMS — o‘qitishni boshqarish.",
+        "Montaj va dizayn — boshqa dasturlar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "LMS da SCORM standarti nima uchun kerak?",
+       "qadamlar": [
+        "SCORM — kurs paketi va natija almashish formati.",
+        "Shu tufayli kurs boshqa LMS ga ko‘chiriladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "bitta o‘quv kursini turli LMS larda ishlatish uchun",
+         "foydalanuvchi parolini shifrlash uchun",
+         "videoni siqish uchun",
+         "server tezligini oshirish uchun"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1587,8 +2117,9 @@
    "kod": "12.0.06",
    "turlar": [
     {
-     "nom": "LMS da kurs tashkil etish",
+     "nom": "Google Classroom da ishlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1677,6 +2208,137 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "O‘quvchi topshiriqni muddatidan keyin yuborsa Classroom?",
+       "data": {
+        "options": [
+         "«Kechikib topshirildi» deb belgilaydi",
+         "qabul qilmaydi (har doim)",
+         "o‘chiradi",
+         "o‘qituvchiga ko‘rinmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Late.",
+        "Javob: «Kechikib topshirildi» deb belgilaydi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Classroom da barcha baholar jadvali?",
+       "data": {
+        "options": [
+         "Grades (Baholar)",
+         "Stream",
+         "People",
+         "Calendar"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Grades.",
+        "Javob: Grades (Baholar)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Google Classroom elementini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "sinf kodi",
+         "topshiriq",
+         "Google Forms testi",
+         "lenta (stream)"
+        ],
+        "right": [
+         "muddat va maksimal ball bilan vazifa",
+         "avtomatik baholanadigan test",
+         "e’lonlar va muhokamalar",
+         "o‘quvchilar sinfga qo‘shilishi uchun"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har element o‘qituvchining qaysi ishini bajaradi?",
+        "Testlar Google Forms da tuziladi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Google Classroom da topshiriq yaratishda nima belgilanadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "muddat",
+         "maksimal ball",
+         "biriktirilgan fayllar",
+         "o‘quvchilarning parollari",
+         "maktab direktorining imzosi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Topshiriq: sarlavha, ko‘rsatma, ball, muddat, fayllar.",
+        "Parol va imzo — kerak emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Google Classroom da har o‘quvchi o‘qituvchi hujjatining alohida nusxasida ishlashi uchun qaysi variant tanlanadi?",
+       "qadamlar": [
+        "«Ko‘rish» — o‘zgartirib bo‘lmaydi, «tahrirlash» — hamma bitta faylda yozadi.",
+        "Alohida nusxa — har o‘quvchiga o‘z fayli."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "«O‘quvchilar faylni ko‘rishi mumkin»",
+         "«Har bir o‘quvchi uchun nusxa yaratish»",
+         "«O‘quvchilar faylni tahrirlashi mumkin»",
+         "«Faylni arxivlash»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Kurs tuzilishi va Moodle",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Moodle da muhokama uchun faoliyat?",
        "data": {
@@ -1717,28 +2379,6 @@
        "qadamlar": [
         "Structure.",
         "Javob: kurs → bo‘limlar → materiallar va topshiriqlar."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "O‘quvchi topshiriqni muddatidan keyin yuborsa Classroom?",
-       "data": {
-        "options": [
-         "«Kechikib topshirildi» deb belgilaydi",
-         "qabul qilmaydi (har doim)",
-         "o‘chiradi",
-         "o‘qituvchiga ko‘rinmaydi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Late.",
-        "Javob: «Kechikib topshirildi» deb belgilaydi."
        ]
       },
       {
@@ -1805,28 +2445,6 @@
        "qadamlar": [
         "Feedback.",
         "Javob: baholash va fikr-mulohaza."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Classroom da barcha baholar jadvali?",
-       "data": {
-        "options": [
-         "Grades (Baholar)",
-         "Stream",
-         "People",
-         "Calendar"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Grades.",
-        "Javob: Grades (Baholar)."
        ]
       },
       {
@@ -1905,8 +2523,9 @@
    "kod": "12.0.07",
    "turlar": [
     {
-     "nom": "MOOC platformalari",
+     "nom": "MOOC platformalari va tarixi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1951,28 +2570,6 @@
      "savollar": [
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "MOOC qisqartmasi?",
-       "data": {
-        "options": [
-         "Massive Open Online Courses",
-         "Media Open Office Course",
-         "Mobile Online Offline Class",
-         "Main Open Order Center"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "MOOC.",
-        "Javob: Massive Open Online Courses."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "MOOC atamasi paydo bo‘lgan yil?",
        "data": {
@@ -1991,28 +2588,6 @@
        "qadamlar": [
         "2008.",
         "Javob: 2008-yil."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "MOOC kamchiligi?",
-       "data": {
-        "options": [
-         "topshiriqlarni bajarishni to‘liq nazorat qilib bo‘lmaydi",
-         "juda qimmat",
-         "faqat bitta o‘quvchi",
-         "o‘qituvchi yo‘q (hammasida)"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Cons.",
-        "Javob: topshiriqlarni bajarishni to‘liq nazorat qilib bo‘lmaydi."
        ]
       },
       {
@@ -2057,6 +2632,134 @@
        "qadamlar": [
         "Coursera.",
         "Javob: Coursera."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Udacity qaysi yo‘nalishga ixtisoslashgan?",
+       "data": {
+        "options": [
+         "texnologiya va dasturlash kurslari",
+         "oziq-ovqat yetkazish",
+         "taksi",
+         "musiqa striming"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Udacity.",
+        "Javob: texnologiya va dasturlash kurslari."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "MOOC platformasini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Coursera",
+         "edX",
+         "Khan Academy",
+         "Stepik"
+        ],
+        "right": [
+         "universitetlar bilan hamkorlikdagi kurslar va sertifikatlar",
+         "bepul maktab darslari",
+         "rus tilidagi dasturlash kurslari ko‘p platforma",
+         "Garvard va MIT tashkil etgan platforma"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "MOOC — Massive Open Online Courses.",
+        "edX — Harvard va MIT."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MIT va Garvard universitetlari 2012-yilda birgalikda asos solgan MOOC platformasi qaysi?",
+       "qadamlar": [
+        "Coursera — Stenford professorlari, Khan Academy — Salmon Xon.",
+        "MIT va Garvard — edX."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Coursera platformasi",
+         "edX platformasi",
+         "Udemy platformasi",
+         "Khan Academy platformasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "MOOC tushunchasi va xususiyatlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MOOC qisqartmasi?",
+       "data": {
+        "options": [
+         "Massive Open Online Courses",
+         "Media Open Office Course",
+         "Mobile Online Offline Class",
+         "Main Open Order Center"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "MOOC.",
+        "Javob: Massive Open Online Courses."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MOOC kamchiligi?",
+       "data": {
+        "options": [
+         "topshiriqlarni bajarishni to‘liq nazorat qilib bo‘lmaydi",
+         "juda qimmat",
+         "faqat bitta o‘quvchi",
+         "o‘qituvchi yo‘q (hammasida)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Cons.",
+        "Javob: topshiriqlarni bajarishni to‘liq nazorat qilib bo‘lmaydi."
        ]
       },
       {
@@ -2149,28 +2852,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Udacity qaysi yo‘nalishga ixtisoslashgan?",
-       "data": {
-        "options": [
-         "texnologiya va dasturlash kurslari",
-         "oziq-ovqat yetkazish",
-         "taksi",
-         "musiqa striming"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Udacity.",
-        "Javob: texnologiya va dasturlash kurslari."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "MOOC da o‘qish uchun eng muhim sifat?",
        "data": {
@@ -2190,6 +2871,53 @@
         "Self-study.",
         "Javob: mustaqil o‘qish va o‘z-o‘zini nazorat."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "MOOC ning xususiyatlari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "ommaviy (ko‘p ishtirokchi)",
+         "ochiq (har kim yozila oladi)",
+         "onlayn",
+         "faqat yuzma-yuz darslar",
+         "faqat bitta o‘quvchi uchun"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Massive — ommaviy, Open — ochiq, Online — onlayn.",
+        "Yuzma-yuz va yakka — MOOC emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "xMOOC va cMOOC farqi nimada?",
+       "qadamlar": [
+        "xMOOC an’anaviy kurs tuzilmasida: video, test, muddat.",
+        "cMOOC (konnektivizm) — bilimni ishtirokchilar birga yaratadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "xMOOC — pullik, cMOOC — faqat bepul",
+         "xMOOC — maktab, cMOOC — bog‘cha uchun",
+         "xMOOC — ma’ruza va testlar, cMOOC — ishtirokchilar hamkorligi asosida",
+         "xMOOC — matnli, cMOOC — faqat video"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -2223,8 +2951,9 @@
    "kod": "12.0.08",
    "turlar": [
     {
-     "nom": "Web-freelance",
+     "nom": "Frilans platformalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2289,6 +3018,134 @@
         "Javob: Upwork."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Pulni ish tugaguncha platforma ushlab turishi?",
+       "data": {
+        "options": [
+         "escrow (kafolatli to‘lov)",
+         "avans",
+         "kredit",
+         "soliq"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Escrow.",
+        "Javob: escrow (kafolatli to‘lov)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Xizmatlarni «kwork» (paket) sifatida sotish platformasi?",
+       "data": {
+        "options": [
+         "Fiverr (Kwork)",
+         "Upwork Enterprise",
+         "Coursera",
+         "Moodle"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Gigs.",
+        "Javob: Fiverr (Kwork)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Freelancer saytlari qatori?",
+       "data": {
+        "options": [
+         "Upwork, Freelancer.com, Fiverr",
+         "Moodle, Coursera, edX",
+         "WordPress, Joomla, Drupal",
+         "Telegram, Instagram, Facebook"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Sites.",
+        "Javob: Upwork, Freelancer.com, Fiverr."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Frilans platformasini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Upwork",
+         "Fiverr",
+         "Kwork",
+         "Behance"
+        ],
+        "right": [
+         "xizmatlar «gig» ko‘rinishida sotiladi",
+         "rus tilidagi frilans birjasi",
+         "dizaynerlar portfoliosi",
+         "xalqaro frilans platformasi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Frilans — buyurtma asosida mustaqil ish.",
+        "Behance — portfolio, birja emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Upwork da ish hajmi oldindan noma’lum va tez-tez o‘zgaradi. Qaysi shartnoma turi mos?",
+       "qadamlar": [
+        "Qat’iy narx aniq hajmli ishga mos.",
+        "Noaniq hajmda ishlangan soat uchun to‘lov adolatli."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "qat’iy narxli (fixed-price) shartnoma",
+         "soatbay (hourly) shartnoma",
+         "shartnomasiz to‘lov",
+         "oldindan to‘liq to‘lov"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Frilanser faoliyati",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -2357,28 +3214,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Pulni ish tugaguncha platforma ushlab turishi?",
-       "data": {
-        "options": [
-         "escrow (kafolatli to‘lov)",
-         "avans",
-         "kredit",
-         "soliq"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Escrow.",
-        "Javob: escrow (kafolatli to‘lov)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Frilansda buyurtmachi ishonchi uchun?",
        "data": {
@@ -2397,28 +3232,6 @@
        "qadamlar": [
         "Reputation.",
         "Javob: reyting va sharhlar."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Xizmatlarni «kwork» (paket) sifatida sotish platformasi?",
-       "data": {
-        "options": [
-         "Fiverr (Kwork)",
-         "Upwork Enterprise",
-         "Coursera",
-         "Moodle"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Gigs.",
-        "Javob: Fiverr (Kwork)."
        ]
       },
       {
@@ -2488,26 +3301,44 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Freelancer saytlari qatori?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Frilanser muvaffaqiyati uchun nima muhim? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "Upwork, Freelancer.com, Fiverr",
-         "Moodle, Coursera, edX",
-         "WordPress, Joomla, Drupal",
-         "Telegram, Instagram, Facebook"
+         "sifatli portfolio",
+         "buyurtmachi bilan aniq kelishuv (muddat, narx)",
+         "ijobiy sharhlar",
+         "ishni muddatidan kechiktirish",
+         "buyurtmachiga javob bermaslik"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Sites.",
-        "Javob: Upwork, Freelancer.com, Fiverr."
+        "Ishonch — portfolio va sharhlar.",
+        "Kechikish va javobsizlik reytingni tushiradi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Buyurtma 200 dollar. Platforma 20% komissiya oladi, pulni yechishda yana 10 dollar ushlanadi. Frilanser qo‘liga necha dollar oladi?",
+       "qadamlar": [
+        "200 · 0,8 = 160.",
+        "160 − 10 = 150."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "150"
+       }
       }
      ]
     }
@@ -2541,8 +3372,9 @@
    "kod": "12.0.09",
    "turlar": [
     {
-     "nom": "Vaziyatga mos tizimni tanlash",
+     "nom": "Vaziyatga mos tizim",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2836,6 +3668,87 @@
         "Blog.",
         "Javob: WordPress (CMS)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Vaziyatni unga mos tizim bilan moslashtiring.",
+       "data": {
+        "left": [
+         "kutubxona sayti sahifalarini admin panel orqali yangilash",
+         "Instagram va Telegramda xizmatni targ‘ib qilish",
+         "o‘quvchilarga onlayn kurs, test va baholash",
+         "dunyo universitetlari kursini bepul o‘qish",
+         "chet ellik buyurtmachiga sayt yasab berish"
+        ],
+        "right": [
+         "frilans",
+         "CMS",
+         "LMS",
+         "SMM",
+         "MOOC"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         2,
+         4,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Vaziyatdagi kalit so‘zga qarang.",
+        "Sayt kontenti — CMS, targ‘ibot — SMM, o‘qitish — LMS."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Maktab uchun o‘quvchilar topshiriq topshiradigan va baholanadigan tizim kerak. Qaysilar mos? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Moodle",
+         "Google Classroom",
+         "Canvas",
+         "WordPress (faqat sayt)",
+         "Instagram"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Topshiriq va baholash — LMS vazifasi.",
+        "WordPress — CMS, Instagram — SMM."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Maktabga: 1) yangiliklar sayti, 2) topshiriq va baholar yuritish, 3) o‘qituvchilar uchun ochiq onlayn malaka kurslari kerak. Mos tizimlar tartibi?",
+       "qadamlar": [
+        "Sayt — CMS, ta’lim jarayoni — LMS.",
+        "Ommaviy ochiq kurslar — MOOC."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "LMS, CMS, SMM",
+         "MOOC, CMS, LMS",
+         "SMM, MOOC, CMS",
+         "CMS, LMS, MOOC"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }

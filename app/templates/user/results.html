@@ -19,7 +19,7 @@
   <div class="chips result-filter" role="group" aria-label="{{ _('Test turi bo‘yicha saralash') }}">
     <button class="chip" type="button" :class="!f && 'active'" @click="f = ''" :aria-pressed="!f">{{ _("Hammasi") }} <span class="num muted">{{ results|length }}</span></button>
     {% for k, v in test_types.items() if k in present %}
-    <button class="chip" type="button" :class="f === '{{ k }}' && 'active'" @click="f = '{{ k }}'" :aria-pressed="f === '{{ k }}'">{{ v[0] }}</button>
+    <button class="chip" type="button" :class="f === '{{ k }}' && 'active'" @click="f = '{{ k }}'" :aria-pressed="f === '{{ k }}'">{{ v[0] }} <span class="num muted">{{ results|selectattr("type", "equalto", k)|list|length }}</span></button>
     {% endfor %}
   </div>
   {# Tor ekranda (telefon) chiplar o'rniga bitta ro'yxat: test nomlari ekranga sig'adi #}

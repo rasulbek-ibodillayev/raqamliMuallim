@@ -1,0 +1,45 @@
+{# Ekspert savol kartasi (19.12): matn, rasm, barcha variantlar (to'g'risi belgilangan) yoki ochiq javob / juftliklar, yechim;
+   tahrirlash, tasdiqlash, o'chirish, tip va daraja tanlash (21.12). lesson_page va lesson_questions umumiy. #}
+{% macro question_card(v, sub, types, back, compact=False) %}{% set q = v.q %}
+<article class="card card-pad stack stack-sm {{ 'q-pending' if q.status == 'review' }}" id="q{{ q.id }}">
+  <div class="row row-sm wrap small">
+    {% if q.status == "review" %}<span class="badge">{{ _("tasdiqlanmagan") }}</span>{% else %}<span class="badge badge-green">{{ _("bankda") }}</span>{% endif %}
+    <span class="badge badge-gray">{{ {"ai": "AI", "att": _("attestatsiya"), "import": _("import"), "expert": _("ekspert"), "template": _("shablon")}.get(q.source, q.source) }}</span>
+    {% if v.ai == "muammoli" %}<span class="badge badge-red">{{ _("Tekshiruvchi model kelishmadi") }}</span>{% endif %}
+    <span class="xs muted">#{{ q.id }} · {{ level_name(q.difficulty) }}</span>
+  </div>
+  <p class="strong">{{ q.text }}</p>
+  {{ v.media }}
+  {% set img = (q.data or {}).get("image") %}{% if img and img.src %}<img class="q-image" src="{{ url_for('static', filename=img.src) }}" alt="{{ img.alt or '' }}" loading="lazy">{% endif %}
+  {% if v.options %}
+  <ol class="list-reset stack stack-sm">{% for o in v.options %}
+    <li class="row row-sm {{ 't-green strong' if o.right }}"><b>{{ "ABCDEFGH"[loop.index0] }})</b> {{ o.text }}{% if o.right %} {{ icon("check", "ico-sm") }}{% endif %}</li>{% endfor %}</ol>
+  {% elif v.pairs %}
+  <ul class="list-reset stack stack-sm small">{% for l, r in v.pairs %}<li>{{ l }} → <b class="t-green">{{ r }}</b></li>{% endfor %}</ul>
+  {% else %}<p class="small">{{ _("To‘g‘ri javob:") }} <b class="t-green">{{ v.value }}</b></p>{% endif %}
+  <div class="row row-sm wrap">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('expert.editor', id=q.id, qaytish=back) }}">{{ icon("edit", "ico-sm") }}{{ _("Tahrirlash") }}</a>
+    {% if q.status == "review" %}
+    <form method="post" action="{{ url_for('expert.lesson_question', qid=q.id) }}">{{ csrf() }}<input type="hidden" name="action" value="approve"><input type="hidden" name="qaytish" value="{{ back }}">
+      <button class="btn btn-primary btn-sm" type="submit">{{ icon("check", "ico-sm") }}{{ _("Tasdiqlash") }}</button></form>
+    {% endif %}
+    <form method="post" action="{{ url_for('expert.lesson_question', qid=q.id) }}" data-confirm="{{ _('Savol o‘chirilsinmi?') }}">{{ csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="qaytish" value="{{ back }}">
+      <button class="btn btn-ghost btn-sm t-red" type="submit">{{ icon("trash", "ico-sm") }}{{ _("O‘chirish") }}</button></form>
+    {% set is_att = (q.sig or "").endswith(":att") %}{% set att_k = ((q.data or {}).get("att") or {}).get("tur") %}
+    {% set cur = (types[att_k].id if att_k is number and 0 <= att_k < types|length else None) if is_att else q.ptype_id %}
+    {% if types %}
+    {# 21.12: tip (A, B, C …) va qiyinlik darajasi — tanlanishi bilan saqlanadi; dars testi har tipdan 3 darajada #}
+    <form class="row row-sm wrap" method="post" action="{{ url_for('expert.lesson_question', qid=q.id) }}">{{ csrf() }}<input type="hidden" name="action" value="tip"><input type="hidden" name="qaytish" value="{{ back }}">
+      <label class="row row-sm small">{{ _("Tip") }}
+        <select class="select select-sm w-auto" name="ptype" data-autosubmit>
+          {% if not cur %}<option value="" selected>{{ _("tanlang") }}</option>{% endif %}
+          {% for t in types %}<option value="{{ t.id }}" {{ 'selected' if t.id == cur }}>{{ tip_letter(loop.index0) }} — {{ t.title|truncate(40) }}</option>{% endfor %}
+          <option value="new">+ {{ _("Yangi tip") }}</option></select></label>
+      <label class="row row-sm small">{{ _("Daraja") }}
+        <select class="select select-sm w-auto" name="level" data-autosubmit>
+          {% for d in ("easy", "medium", "hard") %}<option value="{{ d }}" {{ 'selected' if d == q.difficulty }}>{{ level_name(d) }}</option>{% endfor %}</select></label>
+    </form>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}

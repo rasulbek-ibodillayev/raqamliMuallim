@@ -440,10 +440,17 @@ def test_body_limits(app, guest, client, as_role):
     assert guest.post("/yoq-sahifa", data=big).status_code == 404
     e = as_role("expert")
     png = b"\x89PNG\r\n\x1a\n" + b"0" * (1024 * 1024)
-    r = e.post("/ekspert/mavzular/rasm", data={"image": (io.BytesIO(png * 7), "a.png")}, headers=JSON)
+    sid = _first_subtopic(app)
+    r = e.post(f"/ekspert/dars/{sid}/blok", data={"kind": "image", "alt": "x", "image": (io.BytesIO(png * 7), "a.png")}, headers=JSON)
     assert r.status_code == 413 and "6 MB" in r.json["error"]
-    r = e.post("/ekspert/mavzular/rasm", data={"image": (io.BytesIO(png * 3), "a.png")}, headers=JSON)
-    assert r.status_code == 422 and "2 MB" in r.json["error"]
+    r = e.post(f"/ekspert/dars/{sid}/blok", data={"kind": "image", "alt": "x", "image": (io.BytesIO(png * 3), "a.png")}, headers=JSON)
+    assert r.status_code == 422 and "2 MB" in r.json["errors"]["block"]
+
+
+def _first_subtopic(app):
+    from app.models import Subtopic
+    with app.app_context():
+        return db.session.scalar(select(Subtopic.id).order_by(Subtopic.id).limit(1))
 
 
 def test_body_limit_names_are_real_endpoints(app):

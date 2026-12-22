@@ -218,6 +218,9 @@ def write_type_questions(conn, cfg: Config, body: dict, state: dict | None = Non
     parts = [f"Dars: {code} {_txt(body.get('dars'), 200)}", f"Masala turi: {_txt(body.get('tur'), 200)}",
              f"Turi: {'hisoblash masalasi' if body.get('kind') == 'hisob' else 'bilim (eslab qolish)'}",
              f"Savollar soni: {n}"]
+    level = {"easy": "oson", "medium": "o‘rta", "hard": "qiyin"}.get(body.get("daraja"))
+    if level:                                      # 21.12: tipda shu qiyinlik darajasidagi savol yetishmaydi
+        parts.append(f"Qiyinlik darajasi: hamma savollar {level} (difficulty: {body['daraja']})")
     if body.get("nazariya"):
         parts.append("Shu tur nazariyasi:\n" + _txt(body["nazariya"], 2500))
     samples = [_txt(x, 900) for x in (body.get("namunalar") or [])[:6] if _txt(x, 900)]

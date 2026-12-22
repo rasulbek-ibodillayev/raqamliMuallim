@@ -17,7 +17,7 @@ import json
 import re
 from pathlib import Path
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 
 from ..extensions import db
 from ..models import Course, Question, Section, Subtopic, TestAttempt, Topic, TopicPrerequisite
@@ -135,11 +135,24 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
     # Ekspert o'zgartirgan mavzu va dars nomlari (09.12, expert.rename) — katalogdan bosib ketilmaydi
     from ..models import AuditLog
     renamed = set(db.session.execute(select(AuditLog.entity, AuditLog.entity_id).where(AuditLog.action == "title_edit")).all())
+    # Ekspert tuzilmasi (19.12, services/structure): o'chirilgani qayta yaratilmaydi, tartibi va joyi bosib ketilmaydi
+    from . import structure
+    gone, ordered, moved = structure.marks(structure.DELETE), structure.marks(structure.ORDER), structure.marks(structure.PARENT)
+    parent_of = {"sections": ("courses", lambda f: structure.ALL_SECTIONS), "topics": ("sections", lambda f: f["_parent"]),
+                 "subtopics": ("topics", lambda f: f["_parent"])}
 
     def upsert(model, code, **fields):
+        table = model.__tablename__
+        ptable, pcode = parent_of[table]
+        parent = pcode(fields)
+        fields.pop("_parent", None)
         obj = db.session.scalar(select(model).where(model.code == code))
-        if obj is not None and (model.__tablename__, code) in renamed:
+        if obj is not None and (table, code) in renamed:
             fields.pop("title", None)
+        if obj is not None and (ptable, parent) in ordered:
+            fields.pop("position", None)
+        if obj is not None and (table, code) in moved:
+            fields.pop("section_id", None), fields.pop("topic_id", None), fields.pop("position", None)
         if obj is None:
             obj = model(code=code, **fields)
             db.session.add(obj)
@@ -157,8 +170,10 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
     # Bo'limlar spetsifikatsiya tartibida (I → XII; foydalanuvchi talabi 09.12 — avval o'qish bosqichi tartibida edi).
     # Mavzu oldinidan keladigan mavzu («oldin») hech qachon keyingi bo'limda emas, shuning uchun tartib ziddiyatsiz.
     order = sorted({t["bolim"] for t in topics}, key=lambda c: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", str(c)) if x])
+    order = [c for c in order if ("sections", c) not in gone]
     sec = {code: upsert(Section, code, course_id=course.id, title=names[code], position=i,
                          quota=quota[code]) for i, code in enumerate(order)}
+    topics = [t for t in topics if t["bolim"] in sec and ("topics", t["kod"]) not in gone]
 
     gens: dict[str, list[str]] = {}
     for g, code in GENERATOR_LESSON.items():
@@ -168,20 +183,25 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
     for t in topics:
         pos[t["bolim"]] = pos.get(t["bolim"], -1) + 1
         topic = upsert(Topic, t["kod"], section_id=sec[t["bolim"]].id, title=t["nom"], position=pos[t["bolim"]],
-                       is_published=True)
+                       is_published=True, _parent=t["bolim"])
         by_code[t["kod"]] = topic
         for i, l in enumerate(t["darslar"]):
-            sub = upsert(Subtopic, l["kod"], topic_id=topic.id, title=l["nom"], position=i,
+            if ("subtopics", l["kod"]) in gone:
+                continue
+            sub = upsert(Subtopic, l["kod"], topic_id=topic.id, title=l["nom"], position=i, _parent=t["kod"],
                          weight=0 if l["daraja"] >= OPTIONAL_LEVEL else 1,
                          relevance=round(100 * float(l.get("dolzarblik") or 0)))
             want = [g for g in gens.get(l["kod"], []) if g not in sub.generators]
             if want:
                 sub.generators = sub.generators + want
         konspekt = db.session.scalar(select(Subtopic).where(Subtopic.code == t["kod"] + ".K"))
-        if konspekt is not None:                   # ekspert qo'shgan mavzu konspekti — doim darslardan keyin
-            konspekt.position = len(t["darslar"])
+        if konspekt is not None and konspekt.topic_id == topic.id:   # mavzu konspekti — doim darslardan keyin
+            konspekt.position = 1 + (db.session.scalar(select(func.max(Subtopic.position)).where(
+                Subtopic.topic_id == topic.id, Subtopic.id != konspekt.id)) or 0)
     for t in topics:
         for p in t["oldin"]:
+            if p not in by_code:                   # ekspert o'chirgan mavzu
+                continue
             key = (by_code[t["kod"]].id, by_code[p].id)
             if db.session.get(TopicPrerequisite, key) is None:
                 db.session.add(TopicPrerequisite(topic_id=key[0], prerequisite_id=key[1]))
@@ -189,14 +209,24 @@ def sync(course: Course, catalog: dict, lessons: dict) -> dict:
     return made
 
 
+EXPERT_RE = r"(^|\.)E\d+$"          # ekspert panelda yaratgan bo'lim/mavzu/dars (18.12): katalog qayta yuklansa qoladi
+
+
+def expert_code(code: str | None) -> bool:
+    return bool(code and re.search(EXPERT_RE, code))
+
+
 def replace_old(lessons: dict) -> dict:
     """Katalogda yo'q kichik mavzu, mavzu va bo'limlarni o'chiradi; savollar va urinishlar darsga ko'chadi. Dars
     bloklari, mavzu progressi va eslatmalar eski mavzu bilan o'chadi (darslar mazmuni katalogdan qayta yoziladi).
     Commit qilmaydi."""
+    from . import structure
+    gone = structure.deleted_codes("subtopics")              # ekspert o'chirgan dars (19.12) — savol unga ko'chmaydi
     by_leaf: dict[str, list[dict]] = {}
     for t in lessons["mavzular"]:
         for l in t["darslar"]:
-            by_leaf.setdefault(lesson_leaf(t, l), []).append(l)
+            if l["kod"] not in gone:
+                by_leaf.setdefault(lesson_leaf(t, l), []).append(l)
     lesson_codes = {l["kod"] for ls in by_leaf.values() for l in ls}
     topic_codes = {t["kod"] for t in lessons["mavzular"]}
     section_codes = {t["bolim"] for t in lessons["mavzular"]}
@@ -206,7 +236,7 @@ def replace_old(lessons: dict) -> dict:
     # Ekspert qo'shgan dars («<mavzu>.E<n>», 09.12, attestatsiyadagi yangi savollar uchun) — mavzusi bo'lsa qoladi
     old = [s for s in db.session.scalars(select(Subtopic)) if s.code not in lesson_codes
            and not (s.code and s.code.endswith(".K") and s.code[:-2] in topic_codes)
-           and not (s.code and re.search(r"\.E\d+$", s.code) and s.code.rsplit(".", 1)[0] in topic_codes)]
+           and not expert_code(s.code)]
     leaf_of = {s.id: (s.code if s.code in by_leaf else MANUAL_TO_LEAF.get(s.title)) for s in old}
     konspekt = {s.id for s in old if s.code and s.code.endswith(".K")}     # savolsiz: mavzusi bilan o'chadi
     old = [s for s in old if s.id not in konspekt or leaf_of[s.id] in by_leaf]
@@ -232,10 +262,10 @@ def replace_old(lessons: dict) -> dict:
     db.session.flush()
     gone = {"subtopics": db.session.execute(delete(Subtopic).where(Subtopic.id.in_([s.id for s in old]))).rowcount
             if old else 0}
-    old_topics = [t.id for t in db.session.scalars(select(Topic)) if t.code not in topic_codes]
+    old_topics = [t.id for t in db.session.scalars(select(Topic)) if t.code not in topic_codes and not expert_code(t.code)]
     if old_topics:
         db.session.execute(update(TestAttempt).where(TestAttempt.topic_id.in_(old_topics)).values(topic_id=None))
     gone["topics"] = db.session.execute(delete(Topic).where(Topic.id.in_(old_topics))).rowcount if old_topics else 0
     gone["sections"] = db.session.execute(
-        delete(Section).where(Section.code.is_(None) | Section.code.not_in(section_codes))).rowcount
+        delete(Section).where(Section.code.is_(None) | (Section.code.not_in(section_codes) & Section.code.op("!~")(EXPERT_RE)))).rowcount
     return moved | {"deleted": gone}

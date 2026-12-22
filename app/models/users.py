@@ -48,7 +48,6 @@ class User(Timestamps, db.Model):
     region: Mapped[str | None] = mapped_column(String(80))
     district: Mapped[str | None] = mapped_column(String(80))
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # maxfiylik siyosatiga rozilik
-    exam_date: Mapped[date | None] = mapped_column(Date)                          # attestatsiya sanasi (admin kiritadi)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     start_mode: Mapped[str | None] = mapped_column(String(6))                    # START_MODES

@@ -1,0 +1,415 @@
+{
+ "mavzu": "1.2.1a",
+ "darslar": [
+  {
+   "kod": "1.2.1a.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sanoq sistemasi nima",
+      "body": "**Sanoq sistemasi** — sonlarni belgilar (raqamlar) yordamida yozish va ular ustida amal bajarish qoidalari majmui.\n\n- **Nopozitsion** sistemada raqamning qiymati turgan joyiga bog‘liq emas. Masalan, rim raqamlarida X har doim 10 ni bildiradi: XXX = 30.\n- **Pozitsion** sistemada raqamning qiymati uning **o‘rniga (razryadiga)** bog‘liq: 333 sonida birinchi 3 — uch yuz, oxirgisi — uch.\n\nPozitsion sistemaning **asosi** (q) — undagi raqamlar soni. q asosli sistemada 0 dan q − 1 gacha bo‘lgan raqamlar ishlatiladi: ikkilikda 0 va 1, sakkizlikda 0…7, o‘n oltilikda 0…9 va A(10), B(11), C(12), D(13), E(14), F(15)."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Son qaysi sistemada yozilishi mumkin",
+      "body": "Sondagi **eng katta raqam** asosdan kichik bo‘lishi shart. Demak, sonni yozish mumkin bo‘lgan eng kichik asos = eng katta raqam + 1.\n\n**Misol.** 14362: eng katta raqam 6, demak eng kichik asos **7**. 2A7 da A = 10 bor, demak eng kichik asos **11**.\n\n**Eng katta k xonali son** q asosda barcha raqamlari q − 1 bo‘lgan son: q asosda eng katta uch xonali son 666₇ = 7³ − 1 = 342. Umumiy qoida: q asosdagi eng katta k xonali son = qᵏ − 1, eng kichigi = qᵏ⁻¹."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol: attestatsiya masalasi",
+      "body": "«14362 ni yozish mumkin bo‘lgan eng kichik asosdagi eng katta uch xonali son x. x ning ikkilik yozuvi necha xonali?»\n\n1. Eng katta raqam 6 → asos 7.\n2. x = 666₇ = 7³ − 1 = 342.\n3. 2⁸ = 256 ≤ 342 < 512 = 2⁹, demak ikkilikda **9 xonali**.\n\nXonalar sonini topish qoidasi: 2ᵏ⁻¹ ≤ N < 2ᵏ bo‘lsa, N ikkilikda k xonali."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Asos eng katta raqamdan **bitta katta**: 7 raqami bor sonning asosi kamida 8. O‘n oltilik harflarni son qiymatiga aylantirishni unutmang: F = 15, demak F qatnashgan son faqat 16 va undan katta asosda yoziladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sonning yoyilgan shakli",
+      "body": "Pozitsion sistemada har bir razryad asosning darajasiga mos keladi: o‘ngdan birinchi razryad — q⁰, keyingisi — q¹, q², … Sonning **yoyilgan shakli** — har bir raqamni o‘z razryadi og‘irligiga ko‘paytirib qo‘shish:\n\naₙ…a₁a₀ (q) = aₙ·qⁿ + … + a₁·q¹ + a₀·q⁰\n\nBu yig‘indini hisoblasak, son **o‘nlik sanoq sistemasiga** o‘tadi. Shuning uchun yoyish — istalgan asosdan o‘nlikka o‘tkazishning asosiy usuli."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misollar",
+      "body": "**1011₂** = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = **11**.\n\n**213₈** = 2·8² + 1·8¹ + 3·8⁰ = 128 + 8 + 3 = **139**.\n\n**2F₁₆** = 2·16 + 15 = **47**.\n\nKasr qismi bo‘lsa, verguldan keyingi razryadlar manfiy darajalar oladi: 0,1₂ = 1·2⁻¹ = 0,5."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "son, asos = \"1201\", 3\nnatija = 0\nfor i, r in enumerate(reversed(son)):\n    natija += int(r, 16) * asos ** i       # raqam × asos^razryad\n    print(r, \"×\", asos, \"^\", i)\nprint(\"o‘nlikda:\", natija, \"| tekshiruv:\", int(son, asos))\n",
+      "title": "Yoyilgan shaklni hisoblash",
+      "izoh": "son va asosni o‘zgartiring (asos 2…16)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Darajalar **o‘ngdan, noldan** boshlab sanaladi: oxirgi raqam doim q⁰ = 1 ga ko‘paytiriladi. «Yoyish natijasida qaysi sistemadagi son hosil bo‘ladi?» — **o‘nlik**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ikkilik sanoq sistemasi",
+      "body": "Ikkilik sistemada faqat ikki raqam bor: **0** va **1**. Kompyuter barcha axborotni shu ko‘rinishda saqlaydi. Razryad og‘irliklari — 2 ning darajalari: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.\n\n**Ikkilikdan o‘nlikka:** 1 turgan razryadlarning og‘irliklarini qo‘shing. 101101₂ = 32 + 8 + 4 + 1 = **45**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘nlikdan ikkilikka: ketma-ket bo‘lish",
+      "body": "Sonni 2 ga ketma-ket bo‘lib, qoldiqlarni yozib boring; bo‘linma 0 bo‘lganda to‘xtating. Qoldiqlar **pastdan yuqoriga** o‘qiladi.\n\n**Misol.** 37: 37:2 = 18 (1), 18:2 = 9 (0), 9:2 = 4 (1), 4:2 = 2 (0), 2:2 = 1 (0), 1:2 = 0 (1). Pastdan o‘qiymiz: **100101₂**.\n\nTezroq usul — 2 ning darajalariga ajratish: 37 = 32 + 4 + 1 → 32, 4 va 1 razryadlariga 1, qolganiga 0: 100101."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol: so‘z masalasi",
+      "body": "«Pol 18 × 50 m. Bir idish bo‘yoq 1010000₂ m² ga yetadi. Nechta idish kerak?»\n\n1. Maydon: 18 · 50 = 900 m².\n2. 1010000₂ = 64 + 16 = 80 m².\n3. 900 : 80 = 11,25 → kamida **12** idish. Agar 6 ta idish bor bo‘lsa, yana **6** ta kerak.\n\nSo‘z masalalarida avval hamma sonni o‘nlikka o‘tkazing, hisoblang va savol nimani so‘rayotganini qayta o‘qing."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "n = 37\nprint(bin(n), \"→\", bin(n)[2:])        # o‘nlik → ikkilik\nprint(int(\"100101\", 2))              # ikkilik → o‘nlik\nqoldiqlar = []\nwhile n > 0:\n    qoldiqlar.append(n % 2); n //= 2\nprint(\"qoldiqlar (pastdan yuqoriga o‘qing):\", qoldiqlar[::-1])\n",
+      "title": "Ikkilikka o‘tkazish",
+      "izoh": "n ni o‘zgartirib, qoldiqlar ketma-ketligini kuzating."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qoldiqlar **teskari tartibda** yoziladi — eng ko‘p uchraydigan xato ularni yuqoridan o‘qish. Tekshirish: javobni qaytadan o‘nlikka yoyib ko‘ring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ikkilikda qo‘shish",
+      "body": "Ikkilikda qo‘shish ustun bilan, o‘ngdan chapga bajariladi. Qoidalar:\n\n- 0 + 0 = 0\n- 0 + 1 = 1 + 0 = 1\n- 1 + 1 = 10 (0 yoziladi, 1 keyingi razryadga o‘tadi)\n- 1 + 1 + 1 = 11 (1 yoziladi, 1 o‘tadi)\n\n**Misol.** 1011₂ + 110₂: 1+0 = 1; 1+1 = 10 → 0, 1 o‘tadi; 0+1+1 = 10 → 0, 1 o‘tadi; 1+1 = 10. Javob: **10001₂** (11 + 6 = 17 ✓)."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ayirish va ko‘paytirish",
+      "body": "Ayirishda 0 − 1 bo‘lsa, chapdagi razryaddan **qarz** olinadi: qarz olingan joyda 10₂ = 2 bo‘ladi, ya’ni 10 − 1 = 1.\n\n**Misol.** 101011₂ − 10101₂ = 43 − 21 = 22 = **10110₂**.\n\nKo‘paytirish oddiy: 1·1 = 1, qolgani 0. Ikkilik sonni 2 ga ko‘paytirish — oxiriga **0 qo‘shish** (10₂ · 101₂ = 1010₂), 2ᵏ ga ko‘paytirish — k ta nol qo‘shish."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ishonchli usul: o‘nlik orqali",
+      "body": "Attestatsiyada vaqtni tejash va xatoni kamaytirish uchun ko‘pincha shunday qilinadi:\n1. Ikkala sonni o‘nlikka o‘tkazing.\n2. Amalni o‘nlikda bajaring.\n3. Natijani ikkilikka qaytaring.\n\n**Misol.** Sinfda 10011₂ qiz va 1101₂ o‘g‘il bor, ustoz ham qo‘shiladi. Jami: 19 + 13 + 1 = 33 = **100001₂**. So‘z masalasida kim qo‘shilishi yoki ayrilishini diqqat bilan o‘qing."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, b = \"1011\", \"110\"\nx, y = int(a, 2), int(b, 2)\nprint(a, \"+\", b, \"=\", bin(x + y)[2:], f\"({x} + {y} = {x + y})\")\nprint(a, \"-\", b, \"=\", bin(x - y)[2:], f\"({x} - {y} = {x - y})\")\nprint(a, \"*\", b, \"=\", bin(x * y)[2:], f\"({x} * {y} = {x * y})\")\n",
+      "title": "Ikkilikda amallar",
+      "izoh": "a va b ni o‘zgartiring; ustun bilan o‘zingiz bajarib, natijani solishtiring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "1 + 1 = **10**, 1 + 1 + 1 = **11** — o‘tkazmani unutmang. Natija variantlarini tez tekshirish: javobni o‘nlikka o‘tkazib, o‘nlikdagi natija bilan solishtiring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sakkizlik sistema va triadalar",
+      "body": "Sakkizlik sistemada raqamlar 0…7. Asosiy xossa: 8 = 2³, shuning uchun **har bir sakkizlik raqam aniq 3 ta ikkilik raqamga (triadaga)** mos keladi.\n\n- **Sakkizlikdan ikkilikka:** har bir raqamni 3 xonali ikkilik kodga almashtiring.\n- **Ikkilikdan sakkizlikka:** sonni **o‘ngdan** 3 tadan guruhlang (chap chetdagi guruh to‘lmasa, oldiga 0 qo‘shiladi), har guruhni raqamga almashtiring."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Triadalar jadvali",
+      "head": [
+       "8 lik",
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "rows": [
+       [
+        "2 lik",
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misollar",
+      "body": "**5050₈** → 5 = 101, 0 = 000, 5 = 101, 0 = 000 → **101000101000₂**.\n\n**17₈** → 001 111 → oldingi nollar tashlanadi: **1111₂**.\n\n**1101011₂** → o‘ngdan guruhlaymiz: 1 | 101 | 011 → 001 101 011 → **153₈**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Har bir raqam **aynan 3 xona** bilan yoziladi: 0 → 000, 2 → 010 (faqat «10» emas!). Guruhlash har doim **o‘ngdan** boshlanadi; chapdan guruhlash — eng ko‘p uchraydigan xato."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sakkizlikda qo‘shish",
+      "body": "Sakkizlikda qo‘shish o‘nlikdagidek ustun bilan bajariladi, faqat razryad yig‘indisi **8 ga yetsa**, 8 ayriladi va keyingi razryadga 1 o‘tadi.\n\n**Misol.** 345₈ + 27₈:\n1. 5 + 7 = 12 → 12 − 8 = 4, 1 o‘tadi.\n2. 4 + 2 + 1 = 7 → 7.\n3. 3 → 3.\nJavob: **374₈**.\n\n**Tekshirish:** 345₈ = 229, 27₈ = 23, 229 + 23 = 252 = 3·64 + 7·8 + 4 = 374₈ ✓."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sakkizlikda ayirish",
+      "body": "Ayirishda yuqoridagi raqam kichik bo‘lsa, chapdagi razryaddan qarz olinadi va bu razryadga **8** qo‘shiladi.\n\n**Misol.** 52₈ − 17₈: 2 < 7 → qarz: 2 + 8 − 7 = 3; 5 − 1 − 1 = 3. Javob: **33₈** (42 − 15 = 27 = 33₈ ✓)."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, b = \"345\", \"27\"\ns = int(a, 8) + int(b, 8)\nprint(a, \"+\", b, \"=\", oct(s)[2:], \"(8 lik)\", \"| o‘nlikda:\", s)\nd = int(a, 8) - int(b, 8)\nprint(a, \"-\", b, \"=\", oct(d)[2:], \"(8 lik)\")\n",
+      "title": "Sakkizlikda amallar",
+      "izoh": "Boshqa sonlar bilan sinab ko‘ring: avval qo‘lda, keyin kod bilan."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Sakkizlikda **8 va 9 raqamlari yo‘q**. Javob variantida 8 yoki 9 qatnashgan bo‘lsa — u darhol noto‘g‘ri."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘n oltilik sistema",
+      "body": "O‘n oltilik sistemada 16 ta raqam bor: 0…9 va A, B, C, D, E, F (10…15). U dasturlashda qisqa yozuv uchun keng ishlatiladi: ranglar (#FF8800), xotira manzillari.\n\n16 = 2⁴, shuning uchun har bir o‘n oltilik raqam **4 ta ikkilik raqamga (tetradaga)** mos keladi. Ikkilikdan o‘n oltilikka o‘tishda son **o‘ngdan 4 tadan** guruhlanadi."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Tetradalar (harfli raqamlar)",
+      "head": [
+       "16 lik",
+       "10 lik",
+       "2 lik"
+      ],
+      "rows": [
+       [
+        "8",
+        "8",
+        "1000"
+       ],
+       [
+        "9",
+        "9",
+        "1001"
+       ],
+       [
+        "A",
+        "10",
+        "1010"
+       ],
+       [
+        "B",
+        "11",
+        "1011"
+       ],
+       [
+        "C",
+        "12",
+        "1100"
+       ],
+       [
+        "D",
+        "13",
+        "1101"
+       ],
+       [
+        "E",
+        "14",
+        "1110"
+       ],
+       [
+        "F",
+        "15",
+        "1111"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘nlikka o‘tkazish va misollar",
+      "body": "**7E6₁₆** = 7·16² + 14·16 + 6 = 1792 + 224 + 6 = **2022**.\n\n**FA4₁₆** → F = 1111, A = 1010, 4 = 0100 → **111110100100₂**.\n\n**10111010₂** → 1011 | 1010 → **BA₁₆**.\n\nO‘nlikdan o‘n oltilikka — 16 ga ketma-ket bo‘lish: 300 : 16 = 18 (12 = C), 18 : 16 = 1 (2), 1 → **12C₁₆**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "print(hex(2022), int(\"7E6\", 16))\ns = \"FA4\"\nprint(\" \".join(bin(int(r, 16))[2:].zfill(4) for r in s))   # har raqam — 4 bit\nprint(int(\"10111010\", 2), hex(int(\"10111010\", 2)))\n",
+      "title": "O‘n oltilik bilan ishlash",
+      "izoh": "s ga boshqa son yozing va tetradalarni jadval bilan solishtiring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Harflarni son sifatida hisoblang: **E = 14**, ko‘pincha 15 deb xato qilinadi. Tetradada 4 = **0100** — oldingi nollarni tashlab yubormang (faqat sonning eng chap boshidagi nollar tashlanadi)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘n oltilikda qo‘shish",
+      "body": "Razryad yig‘indisi **16 ga yetsa**, 16 ayriladi va keyingi razryadga 1 o‘tadi. Hisoblashni harflarning son qiymatlari bilan bajaring.\n\n**Misol.** A5₁₆ + 1B₁₆: 5 + 11 = 16 → 0, 1 o‘tadi; 10 + 1 + 1 = 12 = C. Javob: **C0₁₆**.\n\n**Misol.** 1F₁₆ + 1 = 15 + 1 = 16 → 0, 1 o‘tadi → **20₁₆**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘n oltilikda ayirish",
+      "body": "Yuqoridagi raqam kichik bo‘lsa, chapdan qarz olinadi va razryadga **16** qo‘shiladi.\n\n**Misol.** D035₁₆ − BCD₁₆ (ustunlarni tekislaymiz: D035 − 0BCD):\n1. 5 − D(13): qarz → 21 − 13 = 8.\n2. 3 − 1 − C(12): 2 − 12 → qarz → 18 − 12 = 6.\n3. 0 − 1 − B(11): qarz → 15 − 11 = 4.\n4. D(13) − 1 − 0 = 12 = C.\nJavob: **C468₁₆**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, b = \"D035\", \"BCD\"\nprint(a, \"-\", b, \"=\", hex(int(a, 16) - int(b, 16))[2:].upper())\nprint(\"A5 + 1B =\", hex(0xA5 + 0x1B)[2:].upper())\n",
+      "title": "O‘n oltilikda amallar",
+      "izoh": "Boshqa sonlarni yozing; natijani avval qo‘lda hisoblang."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qarz olinganda razryadga **16** qo‘shiladi (o‘nlikdagidek 10 emas). Shubha bo‘lsa — ikkala sonni o‘nlikka o‘tkazib, natijani tekshiring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1a.09",
+   "bloklar": [
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "O‘tkazish yo‘llari",
+      "code": "flowchart TD\n  Q[\"q asosli son\"] -- \"yoyilgan shakl\" --> D[\"O‘nlik son\"]\n  D -- \"q ga ketma-ket bo‘lish\" --> Q\n  B[\"Ikkilik son\"] -- \"3 tadan guruh\" --> O[\"Sakkizlik\"]\n  B -- \"4 tadan guruh\" --> H[\"O‘n oltilik\"]\n  O -- \"har raqam → 3 bit\" --> B\n  H -- \"har raqam → 4 bit\" --> B\n",
+      "alt": "Sanoq sistemalari orasida o‘tkazish: q asosdan o‘nlikka yoyish, o‘nlikdan q asosga bo‘lish; ikkilik, sakkizlik va o‘n oltilik orasida 3 va 4 bitli guruhlar",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 853px; background-color: white;\" viewBox=\"4 4 853 231\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M118.96875,57L118.96875,69.92893218813452Q118.96875,77 111.89768218813452,77L71.57106781186548,77Q64.5,77 64.5,84.07106781186548L64.5,154.92893218813452Q64.5,162 71.57106781186548,162L111.89768218813452,162Q118.96875,162 118.96875,169.07106781186548L118.96875,178\" id=\"my-svg-L_Q_D_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 215.28077697753906 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_Q_D_0\" data-points=\"W3sieCI6MTE4Ljk2ODc1LCJ5Ijo1N30seyJ4IjoxMTguOTY4NzUsInkiOjc3fSx7IngiOjY0LjUsInkiOjc3fSx7IngiOjY0LjUsInkiOjE2Mn0seyJ4IjoxMTguOTY4NzUsInkiOjE2Mn0seyJ4IjoxMTguOTY4NzUsInkiOjE4Mn1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M162.96875,182L162.96875,169.07106781186548Q162.96875,162 170.03981781186548,162L210.36643218813452,162Q217.4375,162 217.4375,154.92893218813452L217.4375,84.07106781186548Q217.4375,77 210.36643218813452,77L170.03981781186548,77Q162.96875,77 162.96875,69.92893218813452L162.96875,61\" id=\"my-svg-L_D_Q_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 215.28082275390625 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_D_Q_0\" data-points=\"W3sieCI6MTYyLjk2ODc1LCJ5IjoxODJ9LHsieCI6MTYyLjk2ODc1LCJ5IjoxNjJ9LHsieCI6MjE3LjQzNzUsInkiOjE2Mn0seyJ4IjoyMTcuNDM3NSwieSI6Nzd9LHsieCI6MTYyLjk2ODc1LCJ5Ijo3N30seyJ4IjoxNjIuOTY4NzUsInkiOjU3fV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M537.32578125,57L537.32578125,69.92893218813452Q537.32578125,77 530.2547134381346,77L377.4929428118655,77Q370.421875,77 370.421875,84.07106781186548L370.421875,154.92893218813452Q370.421875,162 377.4929428118655,162L410.2101821881345,162Q417.28125,162 417.28125,169.07106781186548L417.28125,178\" id=\"my-svg-L_B_O_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 320.106689453125 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_B_O_0\" data-points=\"W3sieCI6NTM3LjMyNTc4MTI1LCJ5Ijo1N30seyJ4Ijo1MzcuMzI1NzgxMjUsInkiOjc3fSx7IngiOjM3MC40MjE4NzUsInkiOjc3fSx7IngiOjM3MC40MjE4NzUsInkiOjE2Mn0seyJ4Ijo0MTcuMjgxMjUsInkiOjE2Mn0seyJ4Ijo0MTcuMjgxMjUsInkiOjE4Mn1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M590.12578125,57L590.12578125,89.92893218813452Q590.12578125,97 597.1968490618656,97L638.6398696881345,97Q645.7109375,97 645.7109375,104.07106781186548L645.7109375,154.92893218813452Q645.7109375,162 652.7820053118655,162L685.7492446881345,162Q692.8203125,162 692.8203125,169.07106781186548L692.8203125,178\" id=\"my-svg-L_B_H_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 209.03793334960938 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_B_H_0\" data-points=\"W3sieCI6NTkwLjEyNTc4MTI1LCJ5Ijo1N30seyJ4Ijo1OTAuMTI1NzgxMjUsInkiOjk3fSx7IngiOjY0NS43MTA5Mzc1LCJ5Ijo5N30seyJ4Ijo2NDUuNzEwOTM3NSwieSI6MTYyfSx7IngiOjY5Mi44MjAzMTI1LCJ5IjoxNjJ9LHsieCI6NjkyLjgyMDMxMjUsInkiOjE4Mn1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M461.28125,182L461.28125,169.07106781186548Q461.28125,162 468.3523178118655,162L501.0695571881345,162Q508.140625,162 508.140625,154.92893218813452L508.140625,104.07106781186548Q508.140625,97 515.2116928118655,97L556.6547134381344,97Q563.72578125,97 563.72578125,89.92893218813452L563.72578125,61\" id=\"my-svg-L_O_B_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 208.78793334960938 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_O_B_0\" data-points=\"W3sieCI6NDYxLjI4MTI1LCJ5IjoxODJ9LHsieCI6NDYxLjI4MTI1LCJ5IjoxNjJ9LHsieCI6NTA4LjE0MDYyNSwieSI6MTYyfSx7IngiOjUwOC4xNDA2MjUsInkiOjk3fSx7IngiOjU2My43MjU3ODEyNSwieSI6OTd9LHsieCI6NTYzLjcyNTc4MTI1LCJ5Ijo1N31d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M736.8203125,182L736.8203125,169.07106781186548Q736.8203125,162 743.8913803118655,162L776.8586196881345,162Q783.9296875,162 783.9296875,154.92893218813452L783.9296875,84.07106781186548Q783.9296875,77 776.8586196881345,77L623.5968490618654,77Q616.52578125,77 616.52578125,69.92893218813452L616.52578125,61\" id=\"my-svg-L_H_B_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 320.8567199707031 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_H_B_0\" data-points=\"W3sieCI6NzM2LjgyMDMxMjUsInkiOjE4Mn0seyJ4Ijo3MzYuODIwMzEyNSwieSI6MTYyfSx7IngiOjc4My45Mjk2ODc1LCJ5IjoxNjJ9LHsieCI6NzgzLjkyOTY4NzUsInkiOjc3fSx7IngiOjYxNi41MjU3ODEyNSwieSI6Nzd9LHsieCI6NjE2LjUyNTc4MTI1LCJ5Ijo1N31d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"><g class=\"edgeLabel\" transform=\"translate(64.21875, 129.5)\"><g class=\"label\" data-id=\"L_Q_D_0\" transform=\"translate(0.5, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-52.71875\" y=\"-3\" width=\"104.4375\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">yoyilgan</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> shakl</tspan></tspan></text></g></g></g><g class=\"edgeLabel\" transform=\"translate(217.4296875, 129.5)\"><g class=\"label\" data-id=\"L_D_Q_0\" transform=\"translate(0, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-80.9921875\" y=\"-3\" width=\"161.984375\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">q</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ga</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ketma-ket</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> bo‘lish</tspan></tspan></text></g></g></g><g class=\"edgeLabel\" transform=\"translate(370.28125, 129.5)\"><g class=\"label\" data-id=\"L_B_O_0\" transform=\"translate(0, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-51.859375\" y=\"-3\" width=\"103.71875\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">3</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> tadan</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> guruh</tspan></tspan></text></g></g></g><g class=\"edgeLabel\" transform=\"translate(645.5703125, 129.5)\"><g class=\"label\" data-id=\"L_B_H_0\" transform=\"translate(0.5, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-52.859375\" y=\"-3\" width=\"104.71875\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">4</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> tadan</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> guruh</tspan></tspan></text></g></g></g><g class=\"edgeLabel\" transform=\"translate(507.67578125, 129.5)\"><g class=\"label\" data-id=\"L_O_B_0\" transform=\"translate(-0.28515625, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-65.25\" y=\"-3\" width=\"131.0703125\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">har</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> raqam</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> →</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 3</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> bit</tspan></tspan></text></g></g></g><g class=\"edgeLabel\" transform=\"translate(783.46484375, 129.5)\"><g class=\"label\" data-id=\"L_H_B_0\" transform=\"translate(-0.28515625, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-65.25\" y=\"-3\" width=\"131.0703125\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">har</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> raqam</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> →</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 4</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> bit</tspan></tspan></text></g></g></g></g><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-Q-0\" data-look=\"neo\" transform=\"translate(140.96875, 34.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">q</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> asosli</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> son</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-D-1\" data-look=\"neo\" transform=\"translate(140.96875, 204.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">O‘nlik</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> son</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-B-4\" data-look=\"neo\" transform=\"translate(576.92578125, 34.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Ikkilik</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> son</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-O-5\" data-look=\"neo\" transform=\"translate(439.28125, 204.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Sakkizlik</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-H-7\" data-look=\"neo\" transform=\"translate(714.8203125, 204.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">O‘n</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> oltilik</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Har xil asosli sonlar bilan ifoda",
+      "body": "Ifodada turli asosdagi sonlar bo‘lsa, eng ishonchli yo‘l — **hammasini o‘nlikka o‘tkazish**, hisoblash, keyin natijani kerakli asosga qaytarish.\n\n**Misol.** 11₁₆ − 111₈ + 1110111₂ = 17 − 73 + 119 = **63**.\n\n**Misol.** «8B₁₆ + 25₈ dan nechta son kichik?» 8B₁₆ = 139, 25₈ = 21, yig‘indi 160. Variantlarni o‘nlikka o‘tkazib, 160 bilan solishtiramiz."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘nlikdan istalgan asosga",
+      "body": "O‘nlikdan q asosga — sonni **q ga ketma-ket bo‘lish**, qoldiqlarni pastdan yuqoriga o‘qish. Qoldiq 9 dan katta bo‘lsa, harf bilan yoziladi.\n\n**Misol.** 100 ni 3 likka: 100:3 = 33 (1), 33:3 = 11 (0), 11:3 = 3 (2), 3:3 = 1 (0), 1:3 = 0 (1) → **10201₃**.\n\nIkkilik ↔ sakkizlik ↔ o‘n oltilik orasida o‘nlikdan o‘tmasdan, ikkilik orqali (guruhlar bilan) o‘tish tezroq: 2F₁₆ = 0010 1111₂ = 101 111₂ = 57₈."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "def asosga(n, q):\n    raqam = \"0123456789ABCDEF\"\n    s = \"\"\n    while n > 0:\n        s = raqam[n % q] + s\n        n //= q\n    return s or \"0\"\n\nifoda = int(\"11\", 16) - int(\"111\", 8) + int(\"1110111\", 2)\nprint(\"natija:\", ifoda, \"| 3 likda:\", asosga(ifoda, 3), \"| 16 likda:\", asosga(ifoda, 16))\n",
+      "title": "Istalgan asosga o‘tkazish",
+      "izoh": "ifodani o‘zgartiring yoki asosga() ni boshqa asos bilan chaqiring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Ifodadagi har bir sonning **asosiga** qarang — 111₈ va 111₂ butunlay boshqa sonlar (73 va 7). Hisoblashdan oldin har birini alohida o‘nlikka o‘tkazib yozib qo‘ying."
+     }
+    }
+   ]
+  }
+ ]
+}

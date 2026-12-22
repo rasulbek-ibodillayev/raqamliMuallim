@@ -6,8 +6,9 @@
    "kod": "2.2.1.01",
    "turlar": [
     {
-     "nom": "Dasturiy ta’minot sinflari",
+     "nom": "Dasturni sinfga ajratish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -63,28 +64,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Kompyuter resurslari va qurilmalarini boshqaruvchi dastur qaysi?",
-       "data": {
-        "options": [
-         "operatsion tizim",
-         "matn muharriri",
-         "brauzer",
-         "kompilyator"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "OT — asosiy tizimli dastur.",
-        "Javob: operatsion tizim."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Microsoft Word qaysi sinfga kiradi?",
        "data": {
         "options": [
@@ -106,7 +85,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Dasturlash tizimlari (masalan, PyCharm) qaysi sinfga kiradi?",
        "data": {
         "options": [
@@ -124,28 +103,6 @@
        "qadamlar": [
         "Dastur yaratish vositasi — instrumental.",
         "Javob: instrumental dasturiy ta’minot."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Drayver nima?",
-       "data": {
-        "options": [
-         "qurilmani operatsion tizim bilan ishlashini ta’minlovchi dastur",
-         "matn muharriri",
-         "o‘yin dasturi",
-         "kompyuter virusi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Drayver — tizimli dastur.",
-        "Javob: qurilmani operatsion tizim bilan ishlashini ta’minlovchi dastur."
        ]
       },
       {
@@ -172,7 +129,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Arxivator qaysi sinfga kiradi?",
        "data": {
         "options": [
@@ -190,28 +147,6 @@
        "qadamlar": [
         "Utilitalar — tizimli.",
         "Javob: tizimli (xizmatchi dastur)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Kompilyator nima qiladi?",
-       "data": {
-        "options": [
-         "dastur matnini mashina kodiga o‘giradi",
-         "rasm chizadi",
-         "faylni arxivlaydi",
-         "virusni topadi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Instrumental vosita.",
-        "Javob: dastur matnini mashina kodiga o‘giradi."
        ]
       },
       {
@@ -238,29 +173,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Texnik ta’minotga nima kiradi?",
-       "data": {
-        "options": [
-         "kompyuter qurilmalari (apparat qismi)",
-         "operatsion tizim",
-         "amaliy dasturlar",
-         "dasturlash tillari"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Texnik — hardware.",
-        "Javob: kompyuter qurilmalari (apparat qismi)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Qaysi biri tizimli dasturiy ta’minotga kirmaydi?",
        "data": {
         "options": [
@@ -301,6 +214,181 @@
         "OT nomlari.",
         "Javob: Windows, Linux, macOS."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Dasturni u tegishli dasturiy ta’minot sinfi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Windows 11",
+         "Microsoft Excel",
+         "Python tarjimoni",
+         "antivirus"
+        ],
+        "right": [
+         "tizimli dasturiy ta’minot",
+         "xizmatchi dastur (utilita)",
+         "dasturlash vositalari (instrumental)",
+         "amaliy dasturiy ta’minot"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har dastur nima uchun ishlatilishini eslang.",
+        "OT — tizimli; Excel — amaliy; tarjimon — dasturlash vositasi; antivirus — xizmatchi dastur."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysilari amaliy dasturiy ta’minotga kiradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Microsoft Word",
+         "grafik muharrir",
+         "brauzer",
+         "operatsion tizim",
+         "drayver"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Amaliy dastur foydalanuvchining aniq vazifasini bajaradi.",
+        "OT va drayver — tizimli dasturiy ta’minot."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Dasturiy va texnik ta’minot tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kompyuter resurslari va qurilmalarini boshqaruvchi dastur qaysi?",
+       "data": {
+        "options": [
+         "operatsion tizim",
+         "matn muharriri",
+         "brauzer",
+         "kompilyator"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "OT — asosiy tizimli dastur.",
+        "Javob: operatsion tizim."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Drayver nima?",
+       "data": {
+        "options": [
+         "qurilmani operatsion tizim bilan ishlashini ta’minlovchi dastur",
+         "matn muharriri",
+         "o‘yin dasturi",
+         "kompyuter virusi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Drayver — tizimli dastur.",
+        "Javob: qurilmani operatsion tizim bilan ishlashini ta’minlovchi dastur."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kompilyator nima qiladi?",
+       "data": {
+        "options": [
+         "dastur matnini mashina kodiga o‘giradi",
+         "rasm chizadi",
+         "faylni arxivlaydi",
+         "virusni topadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Instrumental vosita.",
+        "Javob: dastur matnini mashina kodiga o‘giradi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Texnik ta’minotga nima kiradi?",
+       "data": {
+        "options": [
+         "kompyuter qurilmalari (apparat qismi)",
+         "operatsion tizim",
+         "amaliy dasturlar",
+         "dasturlash tillari"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Texnik — hardware.",
+        "Javob: kompyuter qurilmalari (apparat qismi)."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Ona platadagi mikrosxemada saqlanadigan UEFI (BIOS) qaysi ta’minotga kiradi?",
+       "qadamlar": [
+        "Mikrosxemaning o‘zi — texnik ta’minot, undagi kod esa dastur.",
+        "UEFI — tizimli dasturiy ta’minot (mikrodastur)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "texnik ta’minotga — mikrosxemada turgani uchun",
+         "amaliy dasturlarga — foydalanuvchi ochgani uchun",
+         "dasturiy ta’minotga — u qurilmaga yozilgan dastur",
+         "hech biriga — u faqat ma’lumot"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -334,8 +422,9 @@
    "kod": "2.2.1.02",
    "turlar": [
     {
-     "nom": "Operatsion tizim: vazifalari va turlari",
+     "nom": "Operatsion tizim vazifalari va turlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -378,28 +467,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Foydalanuvchiga tizim tomonidan berilgan huquqlar majmui nima deb ataladi?",
-       "data": {
-        "options": [
-         "avtorizatsiya",
-         "autentifikatsiya",
-         "identifikatsiya",
-         "formatlash"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Huquq berish — avtorizatsiya.",
-        "Javob: avtorizatsiya."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -447,28 +514,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Foydalanuvchi parolini tekshirib, shaxsini tasdiqlash nima deyiladi?",
-       "data": {
-        "options": [
-         "autentifikatsiya",
-         "avtorizatsiya",
-         "arxivlash",
-         "defragmentatsiya"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Parol tekshiruvi — autentifikatsiya.",
-        "Javob: autentifikatsiya."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Buyruq satri interfeysli OT qaysi?",
        "data": {
         "options": [
@@ -512,7 +557,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Bir vaqtda bir nechta dasturni bajaradigan OT qanday ataladi?",
        "data": {
         "options": [
@@ -578,6 +623,152 @@
       },
       {
        "type": "single",
+       "difficulty": "easy",
+       "text": "Apple kompyuterlarining operatsion tizimi qaysi?",
+       "data": {
+        "options": [
+         "macOS",
+         "Android",
+         "Windows",
+         "Linux Ubuntu"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Apple — macOS (kompyuter), iOS (telefon).",
+        "Javob: macOS."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "operatsion tizim",
+         "BIOS",
+         "drayver",
+         "autentifikatsiya"
+        ],
+        "right": [
+         "OTga aniq qurilma bilan ishlashni o‘rgatadi",
+         "kompyuter yoqilganda qurilmalarni tekshirib, OTni yuklaydi",
+         "kompyuter resurslarini boshqaradi va foydalanuvchi bilan muloqotni ta’minlaydi",
+         "foydalanuvchi shaxsini tekshirish (login va parol)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har tushunchaning asosiy vazifasini ajrating.",
+        "OT — boshqaruv; BIOS — yuklash; drayver — qurilma; autentifikatsiya — shaxsni tekshirish."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari operatsion tizimlar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Linux",
+         "Android",
+         "macOS",
+         "Google Chrome",
+         "Microsoft Office"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "OT kompyuter yoki qurilmani boshqaradi.",
+        "Chrome — brauzer, Office — amaliy dasturlar to‘plami."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "32 razryadli operatsion tizim 2³² ta baytni manzillay oladi. Bu necha Gbayt operativ xotira?",
+       "qadamlar": [
+        "1 Gbayt = 2³⁰ bayt.",
+        "2³² : 2³⁰ = 4."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Identifikatsiya, autentifikatsiya, avtorizatsiya",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Foydalanuvchiga tizim tomonidan berilgan huquqlar majmui nima deb ataladi?",
+       "data": {
+        "options": [
+         "avtorizatsiya",
+         "autentifikatsiya",
+         "identifikatsiya",
+         "formatlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Huquq berish — avtorizatsiya.",
+        "Javob: avtorizatsiya."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Foydalanuvchi parolini tekshirib, shaxsini tasdiqlash nima deyiladi?",
+       "data": {
+        "options": [
+         "autentifikatsiya",
+         "avtorizatsiya",
+         "arxivlash",
+         "defragmentatsiya"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Parol tekshiruvi — autentifikatsiya.",
+        "Javob: autentifikatsiya."
+       ]
+      },
+      {
+       "type": "single",
        "difficulty": "medium",
        "text": "Foydalanuvchi login (nom) orqali tanilishi nima deyiladi?",
        "data": {
@@ -599,26 +790,26 @@
        ]
       },
       {
-       "type": "single",
        "difficulty": "easy",
-       "text": "Apple kompyuterlarining operatsion tizimi qaysi?",
+       "text": "Foydalanuvchining login kiritib, tizimga o‘zini tanitishi nima deyiladi?",
+       "qadamlar": [
+        "Identifikatsiya — «men kimman».",
+        "Autentifikatsiya — shaxsni tasdiqlash, avtorizatsiya — huquq berish."
+       ],
+       "type": "single",
        "data": {
         "options": [
-         "macOS",
-         "Android",
-         "Windows",
-         "Linux Ubuntu"
+         "autentifikatsiya",
+         "avtorizatsiya",
+         "arxivlash",
+         "identifikatsiya"
         ]
        },
        "answer": {
         "keys": [
-         0
+         3
         ]
-       },
-       "qadamlar": [
-        "Apple — macOS (kompyuter), iOS (telefon).",
-        "Javob: macOS."
-       ]
+       }
       }
      ]
     }
@@ -652,8 +843,9 @@
    "kod": "2.2.1.03",
    "turlar": [
     {
-     "nom": "Windows interfeysi elementlari",
+     "nom": "Oyna elementlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -699,28 +891,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Windows da Pusk tugmasi qayerda joylashgan?",
-       "data": {
-        "options": [
-         "Vazifalar panelida",
-         "Savatda",
-         "sarlavha satrida",
-         "aylantirish polosasida"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Pusk — vazifalar panelining chap qismida.",
-        "Javob: Vazifalar panelida."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Oynani yopish tugmasi qayerda?",
        "data": {
         "options": [
@@ -738,50 +908,6 @@
        "qadamlar": [
         "×, □, — tugmalari o‘ng yuqorida.",
         "Javob: sarlavha satrining o‘ng yuqori burchagida."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Kontekst menyu qanday ochiladi?",
-       "data": {
-        "options": [
-         "sichqonchaning o‘ng tugmasi bilan",
-         "chap tugmani ikki marta bosish bilan",
-         "Esc bilan",
-         "Enter bilan"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Context menu — o‘ng tugma.",
-        "Javob: sichqonchaning o‘ng tugmasi bilan."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Yorliq (shortcut) o‘chirilsa nima bo‘ladi?",
-       "data": {
-        "options": [
-         "asl fayl saqlanib qoladi",
-         "asl fayl ham o‘chadi",
-         "kompyuter o‘chadi",
-         "disk formatlanadi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Yorliq — faqat havola.",
-        "Javob: asl fayl saqlanib qoladi."
        ]
       },
       {
@@ -808,7 +934,173 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Oyna mazmuni sig‘masa paydo bo‘ladigan element qaysi?",
+       "data": {
+        "options": [
+         "aylantirish polosasi",
+         "sarlavha satri",
+         "Pusk tugmasi",
+         "Savat"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Scrollbar — aylantirish.",
+        "Javob: aylantirish polosasi."
+       ]
+      },
+      {
+       "type": "single",
        "difficulty": "easy",
+       "text": "Oynani butun ekranga yoyish tugmasi qaysi?",
+       "data": {
+        "options": [
+         "«□» (yoyish)",
+         "«—» (yig‘ish)",
+         "«×» (yopish)",
+         "«Pusk»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Maximize — kvadrat.",
+        "Javob: «□» (yoyish)."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Oyna sarlavha satrida qaysi tugmalar bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "yopish",
+         "yig‘ish (minimallashtirish)",
+         "kattalashtirish / tiklash",
+         "Pusk",
+         "til almashtirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sarlavha satrining o‘ng yuqori burchagini eslang.",
+        "Pusk va til belgisi — vazifalar panelida."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Oyna butun ekranni egallagan. Uning sarlavha satriga sichqoncha ikki marta bosilsa nima bo‘ladi?",
+       "qadamlar": [
+        "Sarlavhaga ikki marta bosish «kattalashtirish / tiklash» tugmasi vazifasini bajaradi.",
+        "Oyna allaqachon katta, demak tiklanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "oyna yopiladi",
+         "oyna vazifalar paneliga yig‘iladi",
+         "oyna oldingi o‘lchamiga qaytadi",
+         "dasturning yangi nusxasi ochiladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Ish stoli va vazifalar paneli",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Windows da Pusk tugmasi qayerda joylashgan?",
+       "data": {
+        "options": [
+         "Vazifalar panelida",
+         "Savatda",
+         "sarlavha satrida",
+         "aylantirish polosasida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Pusk — vazifalar panelining chap qismida.",
+        "Javob: Vazifalar panelida."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kontekst menyu qanday ochiladi?",
+       "data": {
+        "options": [
+         "sichqonchaning o‘ng tugmasi bilan",
+         "chap tugmani ikki marta bosish bilan",
+         "Esc bilan",
+         "Enter bilan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Context menu — o‘ng tugma.",
+        "Javob: sichqonchaning o‘ng tugmasi bilan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Yorliq (shortcut) o‘chirilsa nima bo‘ladi?",
+       "data": {
+        "options": [
+         "asl fayl saqlanib qoladi",
+         "asl fayl ham o‘chadi",
+         "kompyuter o‘chadi",
+         "disk formatlanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Yorliq — faqat havola.",
+        "Javob: asl fayl saqlanib qoladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "Savatdagi faylni qayta tiklash mumkinmi?",
        "data": {
         "options": [
@@ -852,7 +1144,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Soat va bildirishnomalar odatda qayerda joylashadi?",
        "data": {
         "options": [
@@ -870,28 +1162,6 @@
        "qadamlar": [
         "Bildirishnoma sohasi — o‘ng pastda.",
         "Javob: vazifalar panelining o‘ng qismida."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Oyna mazmuni sig‘masa paydo bo‘ladigan element qaysi?",
-       "data": {
-        "options": [
-         "aylantirish polosasi",
-         "sarlavha satri",
-         "Pusk tugmasi",
-         "Savat"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Scrollbar — aylantirish.",
-        "Javob: aylantirish polosasi."
        ]
       },
       {
@@ -917,25 +1187,34 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Oynani butun ekranga yoyish tugmasi qaysi?",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Windows interfeysi elementini vazifasi bilan moslashtiring.",
        "data": {
-        "options": [
-         "«□» (yoyish)",
-         "«—» (yig‘ish)",
-         "«×» (yopish)",
-         "«Pusk»"
+        "left": [
+         "Vazifalar paneli",
+         "Ish stoli",
+         "Sarlavha satri",
+         "Kontekst menyu"
+        ],
+        "right": [
+         "ochiq dasturlar va Pusk tugmasi joylashgan qator",
+         "oynalar ostidagi asosiy ekran maydoni",
+         "sichqonchaning o‘ng tugmasi bilan ochiladigan menyu",
+         "oyna nomi va yopish, yig‘ish tugmalari"
         ]
        },
        "answer": {
-        "keys": [
-         0
+        "pairs": [
+         0,
+         1,
+         3,
+         2
         ]
        },
        "qadamlar": [
-        "Maximize — kvadrat.",
-        "Javob: «□» (yoyish)."
+        "Elementlar ekranning qayerida joylashganini eslang.",
+        "Vazifalar paneli — pastda; ish stoli — fon; sarlavha — oyna tepasida; kontekst menyu — o‘ng tugma."
        ]
       }
      ]
@@ -970,8 +1249,9 @@
    "kod": "2.2.1.04",
    "turlar": [
     {
-     "nom": "Disklar va fayl tizimlari",
+     "nom": "Fayl tizimlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1015,21 +1295,6 @@
      ],
      "savollar": [
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Windows o‘rnatilgan disk odatda qanday nomlanadi (harf va ikki nuqta)?",
-       "data": {
-        "hint": "Masalan, D:"
-       },
-       "answer": {
-        "value": "C:"
-       },
-       "qadamlar": [
-        "A: va B: — disketlar uchun band.",
-        "Tizim diski — C:."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Windows ning asosiy fayl tizimi qaysi?",
@@ -1049,6 +1314,149 @@
        "qadamlar": [
         "NTFS — Windows standarti.",
         "Javob: NTFS."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "5 Gbaytli videofaylni flesh-diskka yozib bo‘lmadi. Sabab nima bo‘lishi mumkin?",
+       "data": {
+        "options": [
+         "flesh-disk FAT32 da formatlangan",
+         "flesh-disk NTFS da",
+         "fayl nomi uzun",
+         "fayl kengaytmasi .mp4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "FAT32 — 4 Gbayt cheklovi.",
+        "Javob: flesh-disk FAT32 da formatlangan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Flesh-disklar uchun mo‘ljallangan zamonaviy fayl tizimi qaysi?",
+       "data": {
+        "options": [
+         "exFAT",
+         "FAT12",
+         "ISO 9660",
+         "HFS"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "exFAT — katta fayllar va flesh.",
+        "Javob: exFAT."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "CD/DVD disklar uchun fayl tizimi qaysi?",
+       "data": {
+        "options": [
+         "ISO 9660 / UDF",
+         "NTFS",
+         "FAT32",
+         "ext4"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Optik disklar — ISO 9660, UDF.",
+        "Javob: ISO 9660 / UDF."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Linux ning keng tarqalgan fayl tizimi qaysi?",
+       "data": {
+        "options": [
+         "ext4",
+         "NTFS",
+         "FAT32",
+         "exFAT"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "ext — Linux.",
+        "Javob: ext4."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Fayl tizimini u asosan ishlatiladigan joy bilan moslashtiring.",
+       "data": {
+        "left": [
+         "NTFS",
+         "FAT32",
+         "ext4",
+         "APFS"
+        ],
+        "right": [
+         "macOS tizimi",
+         "Linux tizimi",
+         "Windows ning asosiy diski",
+         "eski flesh-disklar (fayl ≤ 4 GB)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har fayl tizimi qaysi OT bilan bog‘liqligini eslang.",
+        "NTFS — Windows; FAT32 — flesh; ext4 — Linux; APFS — macOS."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Disk tuzilishi va formatlash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Windows o‘rnatilgan disk odatda qanday nomlanadi (harf va ikki nuqta)?",
+       "data": {
+        "hint": "Masalan, D:"
+       },
+       "answer": {
+        "value": "C:"
+       },
+       "qadamlar": [
+        "A: va B: — disketlar uchun band.",
+        "Tizim diski — C:."
        ]
       },
       {
@@ -1119,50 +1527,6 @@
       },
       {
        "type": "single",
-       "difficulty": "hard",
-       "text": "5 Gbaytli videofaylni flesh-diskka yozib bo‘lmadi. Sabab nima bo‘lishi mumkin?",
-       "data": {
-        "options": [
-         "flesh-disk FAT32 da formatlangan",
-         "flesh-disk NTFS da",
-         "fayl nomi uzun",
-         "fayl kengaytmasi .mp4"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "FAT32 — 4 Gbayt cheklovi.",
-        "Javob: flesh-disk FAT32 da formatlangan."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Flesh-disklar uchun mo‘ljallangan zamonaviy fayl tizimi qaysi?",
-       "data": {
-        "options": [
-         "exFAT",
-         "FAT12",
-         "ISO 9660",
-         "HFS"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "exFAT — katta fayllar va flesh.",
-        "Javob: exFAT."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Klaster nima?",
        "data": {
@@ -1206,47 +1570,28 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "CD/DVD disklar uchun fayl tizimi qaysi?",
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Diskni to‘liq formatlaganda nima bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "ISO 9660 / UDF",
-         "NTFS",
-         "FAT32",
-         "ext4"
+         "yangi fayl tizimi yaratiladi",
+         "diskdagi ma’lumotlar o‘chadi",
+         "disk ishlatishga tayyorlanadi",
+         "disk hajmi ikki baravar oshadi",
+         "fayllar arxivlanadi"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Optik disklar — ISO 9660, UDF.",
-        "Javob: ISO 9660 / UDF."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Linux ning keng tarqalgan fayl tizimi qaysi?",
-       "data": {
-        "options": [
-         "ext4",
-         "NTFS",
-         "FAT32",
-         "exFAT"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "ext — Linux.",
-        "Javob: ext4."
+        "Formatlash — diskni yangidan tayyorlash.",
+        "Hajm oshmaydi, fayllar saqlanmaydi."
        ]
       }
      ]
@@ -1281,8 +1626,9 @@
    "kod": "2.2.1.05",
    "turlar": [
     {
-     "nom": "Xizmatchi dasturlar: defragmentatsiya, arxivlash, antivirus",
+     "nom": "Defragmentatsiya natijasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1419,6 +1765,68 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Defragmentatsiyadan keyin fayllar hajmi qanday o‘zgaradi?",
+       "data": {
+        "options": [
+         "o‘zgarmaydi",
+         "2 marta kamayadi",
+         "ortadi",
+         "nolga teng bo‘ladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Faqat joylashuv o‘zgaradi.",
+        "Javob: o‘zgarmaydi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "Fragmentlangan joylashuvni defragmentatsiyadan keyingi joylashuv bilan moslashtiring (fayllar birinchi uchragan tartibda joylashadi).",
+       "data": {
+        "left": [
+         "[A B A C B]",
+         "[B A B C A]",
+         "[C A C B A]",
+         "[A C B C A]"
+        ],
+        "right": [
+         "A A C C B",
+         "C C A A B",
+         "B B A A C",
+         "A A B B C"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har fayl bo‘laklarini birinchi uchragan tartibda yonma-yon qo‘ying.",
+        "Masalan, [A B A C B] → A A B B C."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Arxivlash, antivirus va tozalash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Arxivlangan faylni qanday ochish mumkin?",
        "data": {
@@ -1507,28 +1915,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Defragmentatsiyadan keyin fayllar hajmi qanday o‘zgaradi?",
-       "data": {
-        "options": [
-         "o‘zgarmaydi",
-         "2 marta kamayadi",
-         "ortadi",
-         "nolga teng bo‘ladi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Faqat joylashuv o‘zgaradi.",
-        "Javob: o‘zgarmaydi."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Fayllarni siqishdan maqsad nima?",
        "data": {
@@ -1551,7 +1937,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Keraksiz vaqtinchalik fayllarni o‘chiruvchi xizmatchi dastur qaysi?",
        "data": {
         "options": [
@@ -1570,6 +1956,77 @@
         "Disk Cleanup.",
         "Javob: disk tozalash (Очистка диска)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Xizmatchi dasturni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "defragmentator",
+         "arxivator",
+         "antivirus",
+         "diskni tozalash"
+        ],
+        "right": [
+         "keraksiz vaqtinchalik fayllarni o‘chiradi",
+         "fayl bo‘laklarini diskda ketma-ket joylashtiradi",
+         "zararli dasturlarni topadi va yo‘q qiladi",
+         "fayllarni siqib, hajmini kichraytiradi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har dastur nima bilan ishlashini eslang.",
+        "Bo‘laklar — defragmentator; siqish — arxivator; virus — antivirus."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari arxiv fayllarining kengaytmalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         ".zip",
+         ".rar",
+         ".7z",
+         ".docx",
+         ".exe"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Arxivatorlar yaratadigan fayllarni eslang.",
+        ".docx — Word hujjati, .exe — dastur."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "600 Mbaytli fayllar arxivlanganda hajmi 40% kamaydi. Arxiv 100 Mbaytli qismlarga bo‘linsa, nechta qism hosil bo‘ladi?",
+       "qadamlar": [
+        "Arxiv: 600 · 0,6 = 360 Mbayt.",
+        "360 : 100 = 3,6 — 4 ta qism."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       }
       }
      ]
     }
@@ -1604,8 +2061,9 @@
    "kod": "2.2.1.06",
    "turlar": [
     {
-     "nom": "Dasturiy ta’minot litsenziyalari",
+     "nom": "Litsenziya turlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1695,28 +2153,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Qaysi dastur erkin (ochiq kodli)?",
-       "data": {
-        "options": [
-         "LibreOffice",
-         "Microsoft Office",
-         "Windows 11",
-         "Adobe Photoshop"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "LibreOffice — open source.",
-        "Javob: LibreOffice."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Microsoft Windows qanday litsenziyada tarqatiladi?",
        "data": {
         "options": [
@@ -1756,28 +2192,6 @@
        "qadamlar": [
         "GNU General Public License.",
         "Javob: erkin dasturiy ta’minot litsenziyasi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Litsenziyasiz dastur nusxasidan foydalanish nima deyiladi?",
-       "data": {
-        "options": [
-         "qaroqchilik (piratlik)",
-         "defragmentatsiya",
-         "avtorizatsiya",
-         "arxivlash"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Qonunga zid.",
-        "Javob: qaroqchilik (piratlik)."
        ]
       },
       {
@@ -1826,28 +2240,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Linux qanday litsenziyada tarqatiladi?",
-       "data": {
-        "options": [
-         "erkin (GPL)",
-         "tijorat",
-         "shareware",
-         "trial"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Linux yadrosi — GPL.",
-        "Javob: erkin (GPL)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Dasturning manba kodini ko‘rish va o‘zgartirish qaysi litsenziyada ruxsat etiladi?",
        "data": {
@@ -1866,6 +2258,134 @@
        "qadamlar": [
         "Ochiq kod.",
         "Javob: open source."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Litsenziya turini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "freeware",
+         "shareware",
+         "open source",
+         "proprietary (tijorat)"
+        ],
+        "right": [
+         "sotib olinadi, kodi yopiq",
+         "bepul, lekin kodi yopiq",
+         "kodi ochiq, o‘zgartirish mumkin",
+         "sinov muddatidan keyin pullik"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Narx va dastur kodining ochiqligiga qarang.",
+        "Freeware — bepul yopiq; shareware — sinovdan keyin pullik; open source — ochiq."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur kodini o‘zgartirib tarqatish mumkin, lekin o‘zgartirilgan nusxa ham aynan shu litsenziya bilan tarqatilishi shart. Bu qaysi litsenziya?",
+       "qadamlar": [
+        "Freeware va shareware da kod ochiq bo‘lishi shart emas, public domain da hech qanday shart yo‘q.",
+        "«Shu litsenziya saqlansin» sharti — kopileft, GPL."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "GPL (kopileft) litsenziyasi",
+         "freeware litsenziyasi",
+         "shareware litsenziyasi",
+         "public domain"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Erkin va ochiq kodli dasturlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi dastur erkin (ochiq kodli)?",
+       "data": {
+        "options": [
+         "LibreOffice",
+         "Microsoft Office",
+         "Windows 11",
+         "Adobe Photoshop"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "LibreOffice — open source.",
+        "Javob: LibreOffice."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Litsenziyasiz dastur nusxasidan foydalanish nima deyiladi?",
+       "data": {
+        "options": [
+         "qaroqchilik (piratlik)",
+         "defragmentatsiya",
+         "avtorizatsiya",
+         "arxivlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qonunga zid.",
+        "Javob: qaroqchilik (piratlik)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Linux qanday litsenziyada tarqatiladi?",
+       "data": {
+        "options": [
+         "erkin (GPL)",
+         "tijorat",
+         "shareware",
+         "trial"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Linux yadrosi — GPL.",
+        "Javob: erkin (GPL)."
        ]
       },
       {
@@ -1888,6 +2408,31 @@
        "qadamlar": [
         "Python — open source.",
         "Javob: bepul va ochiq kodli."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysilari ochiq kodli dasturlar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Linux",
+         "LibreOffice",
+         "Mozilla Firefox",
+         "Microsoft Windows",
+         "Adobe Photoshop"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ochiq kodli dasturning manba kodi hammaga ochiq.",
+        "Windows va Photoshop — tijorat, kodi yopiq."
        ]
       }
      ]
@@ -1922,8 +2467,9 @@
    "kod": "2.2.1.07",
    "turlar": [
     {
-     "nom": "Tezkor tugmalar (Windows va brauzer)",
+     "nom": "Windows tezkor tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1966,28 +2512,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Ctrl+Y nima qiladi?",
-       "data": {
-        "options": [
-         "bekor qilingan amalni qaytaradi",
-         "oxirgi amalni bekor qiladi",
-         "hujjatni saqlaydi",
-         "matnni nusxalaydi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Redo — Ctrl+Y.",
-        "Javob: bekor qilingan amalni qaytaradi."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -2034,7 +2558,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Win+Alt+D tugmalari nima qiladi?",
        "data": {
         "options": [
@@ -2209,6 +2733,68 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Windows tugmalar birikmasini amali bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Win + D",
+         "Win + E",
+         "Win + L",
+         "Ctrl + Shift + Esc"
+        ],
+        "right": [
+         "kompyuterni qulflaydi",
+         "Provodnikni ochadi",
+         "barcha oynalarni yig‘ib, ish stolini ko‘rsatadi",
+         "Vazifalar dispetcherini ochadi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Win tugmasi bilan birikmalarni eslang.",
+        "D — desktop, E — explorer, L — lock."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Hujjat va brauzer tugmalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ctrl+Y nima qiladi?",
+       "data": {
+        "options": [
+         "bekor qilingan amalni qaytaradi",
+         "oxirgi amalni bekor qiladi",
+         "hujjatni saqlaydi",
+         "matnni nusxalaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Redo — Ctrl+Y.",
+        "Javob: bekor qilingan amalni qaytaradi."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Brauzerda yangi vkladka ochuvchi tugmalar qaysi?",
@@ -2309,6 +2895,65 @@
        "qadamlar": [
         "A — All.",
         "Javob: Ctrl+A."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Tezkor tugmalarni bajaradigan amali bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Ctrl + C",
+         "Ctrl + V",
+         "Ctrl + Z",
+         "Ctrl + Y",
+         "Alt + F4"
+        ],
+        "right": [
+         "faol oynani yopish",
+         "oxirgi amalni bekor qilish",
+         "nusxa olish",
+         "bekor qilingan amalni qaytarish",
+         "qo‘yish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         4,
+         1,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Eng ko‘p ishlatiladigan tugmalarni eslang.",
+        "C — copy, V — paste, Z — undo, Y — redo, Alt+F4 — yopish."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Brauzerda qaysi tugmalar yangi yoki yopilgan varaq bilan ishlaydi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Ctrl + T — yangi varaq",
+         "Ctrl + W — joriy varaqni yopish",
+         "Ctrl + Shift + T — yopilgan varaqni qayta ochish",
+         "Ctrl + P — yangi varaq",
+         "Ctrl + S — varaqni yopish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "T — tab, W — window/varaqni yopish.",
+        "Ctrl+P — chop etish, Ctrl+S — saqlash."
        ]
       }
      ]

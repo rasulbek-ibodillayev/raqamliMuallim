@@ -6,8 +6,9 @@
    "kod": "8.3.01",
    "turlar": [
     {
-     "nom": "Photoshop interfeysi va tezkor tugmalar",
+     "nom": "Photoshop tezkor tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -162,28 +163,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "«История» (History) paneli vazifasi?",
-       "data": {
-        "options": [
-         "tasvirni oldingi holatlarga qaytarish",
-         "qatlamlar ro‘yxati",
-         "ranglar tanlash",
-         "filtrlar"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "History.",
-        "Javob: tasvirni oldingi holatlarga qaytarish."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Masshtabni kattalashtirish tugmalari?",
        "data": {
         "options": [
@@ -201,6 +180,137 @@
        "qadamlar": [
         "Zoom in.",
         "Javob: Ctrl++."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kanvas o‘lchamini o‘zgartirish tugmalari?",
+       "data": {
+        "options": [
+         "Alt+Ctrl+C",
+         "Alt+Ctrl+I",
+         "Ctrl+Alt+V",
+         "Ctrl+K"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Canvas Size.",
+        "Javob: Alt+Ctrl+C."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Erkin o‘zgartirish (Free Transform) tugmalari?",
+       "data": {
+        "options": [
+         "Ctrl+T",
+         "Ctrl+F",
+         "Ctrl+R",
+         "Ctrl+E"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Transform.",
+        "Javob: Ctrl+T."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Barcha ochiq hujjatlarni yopish?",
+       "data": {
+        "options": [
+         "Ctrl+Alt+W",
+         "Ctrl+N",
+         "Ctrl+Shift+N",
+         "Ctrl+P"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Close all.",
+        "Javob: Ctrl+Alt+W."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Photoshop tezkor tugmasini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Alt+Ctrl+I",
+         "Alt+Ctrl+C",
+         "Ctrl+T",
+         "Ctrl+0",
+         "Ctrl+Shift+S"
+        ],
+        "right": [
+         "boshqa nom bilan saqlash",
+         "kanvas (holst) o‘lchami",
+         "tasvir o‘lchamini o‘zgartirish",
+         "tasvirni ekranga moslash",
+         "erkin transformatsiya"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         4,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "I — image size, C — canvas size, T — transform.",
+        "Ctrl+0 — ekranga sig‘dirish."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Interfeys va panellar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«История» (History) paneli vazifasi?",
+       "data": {
+        "options": [
+         "tasvirni oldingi holatlarga qaytarish",
+         "qatlamlar ro‘yxati",
+         "ranglar tanlash",
+         "filtrlar"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "History.",
+        "Javob: tasvirni oldingi holatlarga qaytarish."
        ]
       },
       {
@@ -249,28 +359,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Kanvas o‘lchamini o‘zgartirish tugmalari?",
-       "data": {
-        "options": [
-         "Alt+Ctrl+C",
-         "Alt+Ctrl+I",
-         "Ctrl+Alt+V",
-         "Ctrl+K"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Canvas Size.",
-        "Javob: Alt+Ctrl+C."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Panellarni ko‘rsatish/yashirish qaysi menyuda?",
        "data": {
@@ -314,48 +402,51 @@
        ]
       },
       {
-       "type": "single",
+       "type": "multiple",
        "difficulty": "medium",
-       "text": "Erkin o‘zgartirish (Free Transform) tugmalari?",
+       "text": "Photoshop oynasining asosiy qismlari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "Ctrl+T",
-         "Ctrl+F",
-         "Ctrl+R",
-         "Ctrl+E"
+         "asboblar paneli",
+         "parametrlar paneli (asbob sozlamalari)",
+         "qatlamlar paneli",
+         "slaydlar paneli",
+         "formulalar qatori"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Transform.",
-        "Javob: Ctrl+T."
+        "Photoshop interfeysi: menyu, parametrlar, asboblar, panellar.",
+        "Slaydlar va formulalar — boshqa dasturlarda."
        ]
       },
       {
-       "type": "single",
        "difficulty": "hard",
-       "text": "Barcha ochiq hujjatlarni yopish?",
+       "text": "Photoshop panellari surilib, yo‘qolib qolgan. Standart joylashuvni qanday tiklash mumkin?",
+       "qadamlar": [
+        "«Файл → Восстановить» rasmni qaytaradi, panellarni emas.",
+        "Panellar joylashuvi — «Рабочая среда»."
+       ],
+       "type": "single",
        "data": {
         "options": [
-         "Ctrl+Alt+W",
-         "Ctrl+N",
-         "Ctrl+Shift+N",
-         "Ctrl+P"
+         "Файл → Восстановить",
+         "Изображение → Режим",
+         "Слой → Объединить видимые",
+         "Окно → Рабочая среда → Сбросить"
         ]
        },
        "answer": {
         "keys": [
-         0
+         3
         ]
-       },
-       "qadamlar": [
-        "Close all.",
-        "Javob: Ctrl+Alt+W."
-       ]
+       }
       }
      ]
     }
@@ -389,8 +480,9 @@
    "kod": "8.3.02",
    "turlar": [
     {
-     "nom": "Qatlamlar",
+     "nom": "Qatlam tezkor tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -477,6 +569,112 @@
         "Javob: Ctrl+E."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Qatlamlarni guruhlash?",
+       "data": {
+        "options": [
+         "Ctrl+G",
+         "Ctrl+E",
+         "Ctrl+J",
+         "Ctrl+L"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Group.",
+        "Javob: Ctrl+G."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Ko‘rinadigan barcha qatlamlarni birlashtirish?",
+       "data": {
+        "options": [
+         "Ctrl+Shift+E",
+         "Ctrl+E",
+         "Ctrl+Alt+N",
+         "Ctrl+Shift+N"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Merge visible.",
+        "Javob: Ctrl+Shift+E."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qatlamlar panelini ochish tugmasi?",
+       "data": {
+        "options": [
+         "F7 tugmasi",
+         "F5 tugmasi",
+         "F12 tugmasi",
+         "F1 tugmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Layers panel.",
+        "Javob: F7 tugmasi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Qatlam amalini tezkor tugma bilan moslashtiring.",
+       "data": {
+        "left": [
+         "qatlam nusxasini olish",
+         "yangi qatlam yaratish",
+         "qatlamlarni guruhlash",
+         "pastki qatlam bilan birlashtirish"
+        ],
+        "right": [
+         "Ctrl+G",
+         "Ctrl+J",
+         "Ctrl+E",
+         "Ctrl+Shift+N"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "J — nusxa (jump), G — group, E — merge.",
+        "Yangi qatlam — Ctrl+Shift+N."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Qatlamlar paneli elementlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -568,28 +766,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Qatlamlarni guruhlash?",
-       "data": {
-        "options": [
-         "Ctrl+G",
-         "Ctrl+E",
-         "Ctrl+J",
-         "Ctrl+L"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Group.",
-        "Javob: Ctrl+G."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
        "text": "Qatlam niqobi nima uchun?",
        "data": {
         "options": [
@@ -632,48 +808,51 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "hard",
-       "text": "Ko‘rinadigan barcha qatlamlarni birlashtirish?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qatlam xossalaridan qaysilari o‘zgartiriladi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "Ctrl+Shift+E",
-         "Ctrl+E",
-         "Ctrl+Alt+N",
-         "Ctrl+Shift+N"
+         "shaffoflik (Непрозрачность)",
+         "aralashish rejimi (Режим наложения)",
+         "ko‘rinishi (ko‘z belgisi)",
+         "dpi",
+         "fayl formati"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Merge visible.",
-        "Javob: Ctrl+Shift+E."
+        "Qatlamlar panelida har qatlam sozlanadi.",
+        "dpi va format — butun fayl xossalari."
        ]
       },
       {
+       "difficulty": "hard",
+       "text": "Qatlamda «Soya» uslubi bor. Uning «Заливка» (Fill) qiymati 0% qilindi. Nima ko‘rinadi?",
+       "qadamlar": [
+        "Fill faqat qatlam piksellariga ta’sir qiladi.",
+        "Opacity esa uslublar bilan birga kamaytiradi."
+       ],
        "type": "single",
-       "difficulty": "easy",
-       "text": "Qatlamlar panelini ochish tugmasi?",
        "data": {
         "options": [
-         "F7 tugmasi",
-         "F5 tugmasi",
-         "F12 tugmasi",
-         "F1 tugmasi"
+         "qatlam mazmuni yo‘qoladi, soya qoladi",
+         "qatlam ham, soya ham yo‘qoladi",
+         "soya yo‘qoladi, qatlam qoladi",
+         "hech narsa o‘zgarmaydi"
         ]
        },
        "answer": {
         "keys": [
          0
         ]
-       },
-       "qadamlar": [
-        "Layers panel.",
-        "Javob: F7 tugmasi."
-       ]
+       }
       }
      ]
     }
@@ -707,8 +886,9 @@
    "kod": "8.3.03",
    "turlar": [
     {
-     "nom": "Tanlash asboblari va niqoblar",
+     "nom": "Tanlash tezkor tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -775,28 +955,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Obyekt chegarasiga «yopishib» boruvchi lasso?",
-       "data": {
-        "options": [
-         "magnitli lasso",
-         "oddiy lasso",
-         "ko‘pburchakli lasso",
-         "to‘rtburchak"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Magnetic lasso.",
-        "Javob: magnitli lasso."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Tanlovga qo‘shish uchun qaysi tugma bosib turiladi?",
        "data": {
@@ -837,28 +995,6 @@
        "qadamlar": [
         "Subtract.",
         "Javob: Alt tugmasi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Tanlov chegarasini yumshatish?",
-       "data": {
-        "options": [
-         "Растушёвка (Feather)",
-         "Инверсия",
-         "Резкость",
-         "Шум"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Feather.",
-        "Javob: Растушёвка (Feather)."
        ]
       },
       {
@@ -929,28 +1065,6 @@
       },
       {
        "type": "single",
-       "difficulty": "hard",
-       "text": "Rang bo‘yicha sohani tanlash buyrug‘i?",
-       "data": {
-        "options": [
-         "Выделение → Цветовой диапазон",
-         "Изображение → Размер",
-         "Фильтр → Шум",
-         "Слои → Новый"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Color Range.",
-        "Javob: Выделение → Цветовой диапазон."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Hammasini tanlash?",
        "data": {
@@ -992,6 +1106,181 @@
         "Marquee.",
         "Javob: M tugmasi."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tanlash amalini tezkor tugma bilan moslashtiring.",
+       "data": {
+        "left": [
+         "hammasini tanlash",
+         "tanlovni bekor qilish",
+         "tanlovni teskari qilish (inversiya)",
+         "tanlovni qayta tiklash"
+        ],
+        "right": [
+         "Ctrl+Shift+I",
+         "Ctrl+Shift+D",
+         "Ctrl+A",
+         "Ctrl+D"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "A — all, D — deselect, I — inverse.",
+        "Shift qo‘shilsa — teskari yoki qayta tiklash."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Tanlangan sohani teskarisiga almashtirish va keyin tanlovni bekor qilish tugmalari qaysi?",
+       "qadamlar": [
+        "Shift+Ctrl+I — inversiya.",
+        "Ctrl+D — tanlovni olib tashlash."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Ctrl+D, keyin Shift+Ctrl+I",
+         "Shift+Ctrl+I, keyin Ctrl+D",
+         "Ctrl+A, keyin Ctrl+T",
+         "Ctrl+J, keyin Ctrl+E"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Tanlash asboblari va buyruqlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Obyekt chegarasiga «yopishib» boruvchi lasso?",
+       "data": {
+        "options": [
+         "magnitli lasso",
+         "oddiy lasso",
+         "ko‘pburchakli lasso",
+         "to‘rtburchak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Magnetic lasso.",
+        "Javob: magnitli lasso."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Tanlov chegarasini yumshatish?",
+       "data": {
+        "options": [
+         "Растушёвка (Feather)",
+         "Инверсия",
+         "Резкость",
+         "Шум"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Feather.",
+        "Javob: Растушёвка (Feather)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Rang bo‘yicha sohani tanlash buyrug‘i?",
+       "data": {
+        "options": [
+         "Выделение → Цветовой диапазон",
+         "Изображение → Размер",
+         "Фильтр → Шум",
+         "Слои → Новый"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Color Range.",
+        "Javob: Выделение → Цветовой диапазон."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari Photoshop tanlash asboblari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Прямоугольная область",
+         "Лассо",
+         "Волшебная палочка",
+         "Штамп",
+         "Кисть"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Tanlash asboblari sohani belgilaydi.",
+        "Shtamp va cho‘tka — chizish/retush asboblari."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "To‘g‘ri to‘rtburchak shaklidagi sohani tanlaydigan asbob qaysi?",
+       "qadamlar": [
+        "Lasso — erkin shakl, sehrli tayoqcha — rang bo‘yicha.",
+        "To‘rtburchak soha — «Прямоугольная область»."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "«Волшебная палочка»",
+         "«Лассо»",
+         "«Пипетка»",
+         "«Прямоугольная область»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1025,8 +1314,9 @@
    "kod": "8.3.04",
    "turlar": [
     {
-     "nom": "Rangni tuzatish va filtrlar",
+     "nom": "Rang tuzatish tezkor tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1159,6 +1449,93 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Rang balansi tugmalari?",
+       "data": {
+        "options": [
+         "Ctrl+B",
+         "Ctrl+L",
+         "Ctrl+I",
+         "Ctrl+R"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Color Balance.",
+        "Javob: Ctrl+B."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Rang tuzatish buyrug‘ini tezkor tugma bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Уровни (Levels)",
+         "Кривые (Curves)",
+         "Цветовой тон/Насыщенность",
+         "Инверсия",
+         "Обесцветить"
+        ],
+        "right": [
+         "Ctrl+I",
+         "Ctrl+L",
+         "Ctrl+M",
+         "Ctrl+Shift+U",
+         "Ctrl+U"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         4,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "L — levels, M — curves, U — saturation.",
+        "I — inversiya, Shift+U — rangsizlantirish."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Ctrl+L, Ctrl+U va Ctrl+B mos ravishda qaysi oynalarni ochadi?",
+       "qadamlar": [
+        "Ctrl+L — darajalar (Levels), Ctrl+U — ton/to‘yinganlik.",
+        "Ctrl+B — rang balansi; egri chiziqlar — Ctrl+M."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Цветовой баланс; Уровни; Кривые",
+         "Кривые; Цветовой баланс; Уровни",
+         "Уровни; Цветовой тон/Насыщенность; Цветовой баланс",
+         "Уровни; Кривые; Яркость/Контрастность"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Filtrlar va rang rejimlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Xiralashtirish filtri qayerda?",
        "data": {
@@ -1199,28 +1576,6 @@
        "qadamlar": [
         "Liquify.",
         "Javob: Пластика (Liquify)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Rang balansi tugmalari?",
-       "data": {
-        "options": [
-         "Ctrl+B",
-         "Ctrl+L",
-         "Ctrl+I",
-         "Ctrl+R"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Color Balance.",
-        "Javob: Ctrl+B."
        ]
       },
       {
@@ -1310,6 +1665,31 @@
         "Render.",
         "Javob: Рендеринг."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi buyruqlar rasm yorqinligi yoki kontrastini o‘zgartiradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Уровни",
+         "Кривые",
+         "Яркость/Контрастность",
+         "Размер холста",
+         "Повернуть на 90°"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Rang tuzatish — Изображение → Коррекция.",
+        "Kanvas o‘lchami va burish — geometrik o‘zgartirish."
+       ]
       }
      ]
     }
@@ -1343,8 +1723,9 @@
    "kod": "8.3.05",
    "turlar": [
     {
-     "nom": "Retush va kompozitsiya",
+     "nom": "Retush asboblari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1411,28 +1792,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Rasmni kesish (ramkalash) asbobi?",
-       "data": {
-        "options": [
-         "Рамка (Crop, C)",
-         "Лассо",
-         "Штамп",
-         "Ластик"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Crop.",
-        "Javob: Рамка (Crop, C)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Fotosuratdagi ortiqcha obyektni olib tashlab fonni avtomatik to‘ldirish?",
        "data": {
@@ -1451,28 +1810,6 @@
        "qadamlar": [
         "Content-Aware.",
         "Javob: «С учётом содержимого» (Content-Aware Fill)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "«Uchdan bir qoidasi» nima?",
-       "data": {
-        "options": [
-         "kadrni 3 × 3 ga bo‘lib, muhim obyektni chiziqlar kesishmasiga qo‘yish",
-         "rasmni 3 marta kichraytirish",
-         "3 ta rang ishlatish",
-         "3 qatlam qilish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Rule of thirds.",
-        "Javob: kadrni 3 × 3 ga bo‘lib, muhim obyektni chiziqlar kesishmasiga qo‘yish."
        ]
       },
       {
@@ -1517,6 +1854,137 @@
        "qadamlar": [
         "Patch.",
         "Javob: tanlangan sohani boshqa soha teksturasi bilan almashtiradi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Восстанавливающая кисть (Healing Brush) shtampdan farqi?",
+       "data": {
+        "options": [
+         "namuna teksturasini atrofdagi rang va yorug‘likka moslaydi",
+         "farqi yo‘q",
+         "faqat matnga ishlaydi",
+         "faqat oq-qora"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Blending.",
+        "Javob: namuna teksturasini atrofdagi rang va yorug‘likka moslaydi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Retush asbobini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Штамп (Clone Stamp)",
+         "Восстанавливающая кисть",
+         "Красные глаза",
+         "Размытие"
+        ],
+        "right": [
+         "nuqsonni atrofdagi teksturaga moslab yo‘qotadi",
+         "tasvirning bir qismini xiralashtiradi",
+         "Alt bilan olingan namunani boshqa joyga nusxalaydi",
+         "suratdagi qizil ko‘zni tuzatadi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har asbob nomi vazifasini aytadi.",
+        "Shtampda namuna Alt bilan olinadi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Suratdagi dog‘ yoki tirnalishni qaysi asboblar bilan yo‘qotish mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Штамп",
+         "Точечная восстанавливающая кисть",
+         "Заплатка",
+         "Текст",
+         "Рамка"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Retush asboblari nuqsonni atrof bilan to‘ldiradi.",
+        "Matn va ramka — boshqa vazifalar."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Kesish va kompozitsiya",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Rasmni kesish (ramkalash) asbobi?",
+       "data": {
+        "options": [
+         "Рамка (Crop, C)",
+         "Лассо",
+         "Штамп",
+         "Ластик"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Crop.",
+        "Javob: Рамка (Crop, C)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«Uchdan bir qoidasi» nima?",
+       "data": {
+        "options": [
+         "kadrni 3 × 3 ga bo‘lib, muhim obyektni chiziqlar kesishmasiga qo‘yish",
+         "rasmni 3 marta kichraytirish",
+         "3 ta rang ishlatish",
+         "3 qatlam qilish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rule of thirds.",
+        "Javob: kadrni 3 × 3 ga bo‘lib, muhim obyektni chiziqlar kesishmasiga qo‘yish."
        ]
       },
       {
@@ -1587,28 +2055,6 @@
       },
       {
        "type": "single",
-       "difficulty": "hard",
-       "text": "Восстанавливающая кисть (Healing Brush) shtampdan farqi?",
-       "data": {
-        "options": [
-         "namuna teksturasini atrofdagi rang va yorug‘likka moslaydi",
-         "farqi yo‘q",
-         "faqat matnga ishlaydi",
-         "faqat oq-qora"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Blending.",
-        "Javob: namuna teksturasini atrofdagi rang va yorug‘likka moslaydi."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Kesish asbobi tugmasi?",
        "data": {
@@ -1628,6 +2074,21 @@
         "Crop — C.",
         "Javob: C tugmasi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "6000 × 4000 pikselli rasmdan markaz bo‘yicha 1:1 nisbatdagi eng katta kvadrat kesib olindi. Chap chetdan necha piksel qirqildi?",
+       "qadamlar": [
+        "Kvadrat tomoni 4000.",
+        "Ortiqcha 6000 − 4000 = 2000, har chetdan 1000."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000"
+       }
       }
      ]
     }

@@ -1,0 +1,363 @@
+{
+ "mavzu": "1.2.1b",
+ "darslar": [
+  {
+   "kod": "1.2.1b.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Turli asosdagi sonlarni taqqoslash",
+      "body": "Har xil asosda yozilgan sonlarni bevosita solishtirib bo‘lmaydi: 100₂ (= 4) 99₁₀ dan kichik, garchi «uzunroq» ko‘rinsa ham. Ishonchli usul:\n\n1. Har bir sonni **o‘nlikka** o‘tkazing.\n2. O‘nlikdagi qiymatlarni solishtiring.\n3. Javobni **sonlarning tartib raqamlari** bilan yozing (masalan, 3, 1, 2).\n\nTezroq usul — hammasini **ikkilikka** o‘tkazish (sakkizlik va o‘n oltilikdan ikkilikka guruhlar bilan bir zumda o‘tiladi) va ikkilik yozuvlarni uzunligi, so‘ng chapdan solishtirish."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "«O‘sish tartibida joylashtiring: 1) 10011100₂ 2) 9F₁₆ 3) 222₈»\n\n- 10011100₂ = 128 + 16 + 8 + 4 = 156\n- 9F₁₆ = 9·16 + 15 = 159\n- 222₈ = 2·64 + 2·8 + 2 = 146\n\nO‘sish tartibi: 146 < 156 < 159 → **3, 1, 2**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "sonlar = [(\"10011100\", 2), (\"9F\", 16), (\"222\", 8)]\nqiymat = [(int(s, q), i + 1, f\"{s}({q})\") for i, (s, q) in enumerate(sonlar)]\nfor v, nomer, yozuv in sorted(qiymat):\n    print(nomer, yozuv, \"=\", v)\n",
+      "title": "Taqqoslab tartiblash",
+      "izoh": "sonlar ro‘yxatiga o‘zingiz son qo‘shing."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Savolda **o‘sish** yoki **kamayish** tartibi so‘ralganini tekshiring — ikkala variant ham javoblar ichida bo‘ladi. Javob sonlarning qiymati emas, ularning **tartib raqamlari** bilan yoziladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1b.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Shartli eng kichik va eng katta sonlar",
+      "body": "q asosda **eng kichik k xonali** son — 100…0 (qᵏ⁻¹), **eng katta** — barcha raqamlari q − 1 bo‘lgan son (qᵏ − 1).\n\nAgar sonda ma’lum raqam **albatta qatnashishi** kerak bo‘lsa, eng kichik son uchun o‘sha raqamni **eng o‘ngdagi** (eng kichik og‘irlikdagi) razryadga qo‘yamiz, qolganini iloji boricha kichik qilamiz:\n- 8 likda 5 qatnashgan eng kichik 3 xonali son: **105₈** = 69.\n- 16 likda C qatnashgan eng kichik 3 xonali son: **10C₁₆** = 268."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Oraliqdagi sonlar soni",
+      "body": "A dan B gacha (ikkala chegara ham kiradi) butun sonlar soni: **B − A + 1**. Chegaralar kirmasa — B − A − 1.\n\n**Misol.** 105₈ = 69 va 10C₁₆ = 268 orasida (chegaralar bilan): 268 − 69 + 1 = **200** ta son."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ketma-ket yozilgan raqamlar",
+      "body": "«1 dan N gacha sonlar ketma-ket yozilsa, nechta raqam ishlatiladi?» kabi masalalarda sonlarni **xonalar soni** bo‘yicha guruhlang. O‘nlikda: 1–9 → 9 ta bir xonali, 10–99 → 90 ta ikki xonali, 100–999 → 900 ta uch xonali. q asosda xuddi shunday: bir xonalilar q − 1 ta, ikki xonalilar (q − 1)·q ta va hokazo."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«Orasida» so‘zidan keyin **chegaralar kiradimi** — qavsdagi izohni albatta o‘qing. +1 ni unutish — eng ko‘p uchraydigan xato."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1b.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kasr qismli sonlar",
+      "body": "Verguldan keyingi razryadlar asosning **manfiy darajalariga** mos keladi: q⁻¹, q⁻², …\n\n**Ikkilikdan o‘nlikka:** 101,11₂ = 4 + 1 + 1·2⁻¹ + 1·2⁻² = 5 + 0,5 + 0,25 = **5,75**.\n\nEslab qoling: 2⁻¹ = 0,5; 2⁻² = 0,25; 2⁻³ = 0,125; 2⁻⁴ = 0,0625."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘nlik kasrni ikkilikka",
+      "body": "Butun qism odatdagidek bo‘lish orqali o‘tkaziladi. Kasr qism esa **2 ga ketma-ket ko‘paytiriladi**: har safar hosil bo‘lgan butun qism (0 yoki 1) navbatdagi raqam bo‘ladi va u yuqoridan pastga o‘qiladi.\n\n**Misol.** 0,375: 0,375·2 = 0,75 (0); 0,75·2 = 1,5 (1); 0,5·2 = 1,0 (1). Javob: **0,011₂**.\n\nKasrli sonlar ustida amallarda vergullarni bir ustunga tekislang: 101011₂ − 10101,1₂ = 43 − 21,5 = 21,5 = **10101,1₂**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "x = 0.375\nraqamlar = []\nfor _ in range(8):\n    x *= 2\n    raqamlar.append(int(x))\n    x -= int(x)\n    if x == 0:\n        break\nprint(\"0,\" + \"\".join(map(str, raqamlar)))\n",
+      "title": "Kasrni ikkilikka",
+      "izoh": "x ga 0.1 yozib ko‘ring — ikkilikda u cheksiz davriy kasr bo‘ladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Kasr qismni o‘tkazishda **ko‘paytiriladi**, butun qismni — **bo‘linadi**. Kasr raqamlari **yuqoridan pastga** o‘qiladi (butun qismdagiga teskari)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1b.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Noma’lum asosni topish",
+      "body": "«245 + 164 = 420 qaysi sanoq sistemasida?» kabi savollarda ikki yo‘l bor:\n\n**1. Pastki chegara.** Eng katta raqam 6 → asos kamida 7.\n\n**2. Ustunlab tekshirish.** O‘ngdan: 5 + 4 = 9, natijada 0 yozilgan va 1 o‘tgan bo‘lishi kerak → 9 = q + 0 → **q = 9**. Keyingi ustun: 4 + 6 + 1 = 11 = 9 + 2 → 2 ✓. Oxirgi: 2 + 1 + 1 = 4 ✓."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Tenglama tuzish usuli",
+      "body": "Har bir sonni q orqali yoyib, tenglama tuzish mumkin:\n\n54 + 43 = 107 → (5q + 4) + (4q + 3) = q² + 7 → 9q + 7 = q² + 7 → q² = 9q → **q = 9**.\n\nTenglama usuli ko‘paytirish va murakkab ifodalarda qulay; qo‘shishda ustunlab tekshirish tezroq."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "def tekshir(a, b, c):\n    for q in range(2, 17):\n        try:\n            if int(a, q) + int(b, q) == int(c, q):\n                print(\"asos:\", q)\n        except ValueError:\n            pass        # bu asosda bunday raqam yo‘q\ntekshir(\"36\", \"25\", \"63\")\n",
+      "title": "Asosni tanlab topish",
+      "izoh": "Boshqa tengliklarni tekshiring; ba’zan bir nechta asos to‘g‘ri chiqadi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Javob variantidagi asos sondagi **eng katta raqamdan katta** bo‘lishi shart — kichik asosli variantlarni darhol tashlang. Topgan asosingizni barcha ustunlarda tekshiring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1b.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Oxirgi raqam — qoldiq",
+      "body": "Sonning q asosdagi **oxirgi raqami** — uni **q ga bo‘lgandagi qoldiq**. Oxirgi k ta raqam — qᵏ ga bo‘lgandagi qoldiq.\n\nShu sababli «aⁿ soni q likda qanday raqam bilan tugaydi?» savoli — «aⁿ ni q ga bo‘lgandagi qoldiq nechaga teng?» degani."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Darajaning qoldig‘i",
+      "body": "Qoldiqlar davriy takrorlanadi. 7 ni 8 ga bo‘lgan qoldiq 7, ya’ni −1 ga teng:\n- 7¹ → 7, 7² = 49 → 1, 7³ → 7, 7⁴ → 1, …\n- Toq daraja → **7**, juft daraja → **1**.\n\nDemak 7²⁷ 8 likda **7** bilan, 7³⁰ esa **1** bilan tugaydi.\n\n3 ni 4 ga bo‘lganda qoldiq 3 (≡ −1): 3¹⁰ — juft daraja → **1**."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Boshqa foydali xossalar",
+      "head": [
+       "Xossa",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "Ikkilikda juft son 0 bilan, toq son 1 bilan tugaydi",
+        "14 = 1110₂, 15 = 1111₂"
+       ],
+       [
+        "qᵏ soni q likda 1 va k ta noldan iborat",
+        "8³ = 1000₈, 2⁵ = 100000₂"
+       ],
+       [
+        "qᵏ − 1 soni q likda k ta (q − 1) raqamidan iborat",
+        "2⁵ − 1 = 11111₂, 8² − 1 = 77₈"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, n, q = 7, 27, 8\nprint(\"qoldiq:\", pow(a, n, q))\nprint(\"oxirgi raqam (8 likda):\", oct(a ** n)[-1])\n",
+      "title": "Oxirgi raqamni tekshirish",
+      "izoh": "a, n, q ni o‘zgartirib, qoldiqlar davrini kuzating."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Katta darajani hisoblashga urinmang — **qoldiqlar davrini** toping (odatda 1–4 qadamda takrorlanadi)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1b.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Bitli (razryadli) amallar",
+      "body": "Bitli amallar sonlarning **ikkilik yozuvidagi har bir razryad** ustida alohida bajariladi:\n\n- **&** (VA) — ikkala bit 1 bo‘lsa 1.\n- **|** (YOKI) — kamida bittasi 1 bo‘lsa 1.\n- **^** (XOR) — bitlar har xil bo‘lsa 1.\n- **~** (inkor) — Python’da ~x = −x − 1.\n- **<<**, **>>** — siljitish: x << k = x · 2ᵏ, x >> k = x // 2ᵏ."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Misol: 6 va 11",
+      "head": [
+       "",
+       "8",
+       "4",
+       "2",
+       "1",
+       "Natija"
+      ],
+      "rows": [
+       [
+        "6",
+        "0",
+        "1",
+        "1",
+        "0",
+        ""
+       ],
+       [
+        "11",
+        "1",
+        "0",
+        "1",
+        "1",
+        ""
+       ],
+       [
+        "6 & 11",
+        "0",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "6 | 11",
+        "1",
+        "1",
+        "1",
+        "1",
+        "15"
+       ],
+       [
+        "6 ^ 11",
+        "1",
+        "1",
+        "0",
+        "1",
+        "13"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Hisoblash tartibi",
+      "body": "1. Ikkala sonni ikkilikka o‘tkazing va bir xil uzunlikka keltiring (oldiga nol qo‘shing).\n2. Har bir ustunda amalni bajaring.\n3. Natijani o‘nlikka qaytaring.\n\n**Misol.** 12 & 10: 1100 & 1010 = 1000 = **8**. 5 << 2 = 5 · 4 = **20**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, b = 6, 11\nprint(f\"{a:04b} & {b:04b} = {a & b:04b} = {a & b}\")\nprint(f\"{a:04b} | {b:04b} = {a | b:04b} = {a | b}\")\nprint(f\"{a:04b} ^ {b:04b} = {a ^ b:04b} = {a ^ b}\")\nprint(\"~a =\", ~a, \"| a << 2 =\", a << 2, \"| b >> 1 =\", b >> 1)\n",
+      "title": "Bitli amallar",
+      "izoh": "a va b ni o‘zgartirib, har bir ustunni o‘zingiz tekshiring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**|** — bu qo‘shish emas: 6 | 11 = 15, 6 + 11 = 17. Ikkala sonda 1 bo‘lgan razryad faqat bir marta hisobga olinadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1b.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Manfiy sonlar: qo‘shimcha kod",
+      "body": "Kompyuter manfiy butun sonlarni **qo‘shimcha kodda** saqlaydi. −x ni hosil qilish:\n1. x ning ikkilik kodini yozing.\n2. Barcha bitlarni teskarisiga almashtiring (inversiya).\n3. 1 qo‘shing.\n\n**Misol (8 bit).** 9 = 00001001 → inversiya 11110110 → +1 → **11110111** = −9.\n\nEng chap (ishora) biti: 0 — musbat, 1 — manfiy. Python’da sonlar cheksiz uzunlikda, ammo bitli amallar xuddi shu qoida bo‘yicha ishlaydi: manfiy sonning chap tomoni cheksiz 1 lar bilan to‘ldirilgan deb qaraladi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Manfiy son bilan & amali",
+      "body": "**−9 & 8:** −9 = …11110111, 8 = 00001000. 8 ning yagona 1 biti (3-razryad) −9 da 0 → natija **0**.\n\n**−10 & 6:** 10 = 1010 → inversiya …0101 → +1 → …0110, ya’ni −10 = …11110110. 6 = 0110 → & → 0110 = **6**.\n\nFoydali qoida: **−x = ~x + 1**, ya’ni ~x = −x − 1."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "x = -10\nprint(format(x & 0xFF, \"08b\"), \"(-10 ning 8 bitli qo‘shimcha kodi)\")\nprint(\"-10 & 6 =\", -10 & 6, \"| -9 & 8 =\", -9 & 8, \"| ~5 =\", ~5)\n",
+      "title": "Qo‘shimcha kod",
+      "izoh": "x ni o‘zgartiring; x & 0xFF manfiy sonning oxirgi 8 bitini ko‘rsatadi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qo‘shimcha kodda avval **inversiya**, keyin **+1** — tartibni almashtirmang. Natijani tekshirish: x + (−x) ning oxirgi 8 biti 00000000 bo‘lishi kerak."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "1.2.1b.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Haqiqiy sonlar: suzuvchi nuqta",
+      "body": "Kompyuter haqiqiy (kasr) sonlarni **suzuvchi nuqtali** (normallashgan) shaklda saqlaydi:\n\n**X = m · qᵖ**\n\n- **m — mantissa**: sonning qiymatli raqamlari; normallashgan shaklda 0,1 ≤ |m| < 1 (birinchi raqami 0 emas).\n- **p — tartib (daraja)**: asos qaysi darajaga ko‘tarilishini, ya’ni vergul qayerga «suzib» borishini bildiradi.\n- **q — asos** (o‘nlikda 10, kompyuterda 2)."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misollar",
+      "body": "- 0,00345 = **0,345 · 10⁻²** (vergul 2 xona o‘ngga surildi → tartib −2).\n- 1234,5 = **0,12345 · 10⁴**.\n- −0,07 = −0,7 · 10⁻¹.\n\nMantissaga ajratilgan bitlar **aniqlikni**, tartibga ajratilganlar esa sonlarning **diapazonini** (qanchalik katta yoki kichik bo‘lishini) belgilaydi."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "print(0.1 + 0.2)              # ikkilikda 0,1 aniq yozilmaydi\nprint(0.1 + 0.2 == 0.3)\nprint(f\"{0.00345:e}\")         # ilmiy (suzuvchi nuqta) yozuv\n",
+      "title": "Suzuvchi nuqtaning aniqligi",
+      "izoh": "Natija nega 0.30000000000000004 ekanini o‘ylab ko‘ring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Normallashgan shaklda mantissa **0,1 dan kichik bo‘lmaydi**: 0,0345 · 10⁻¹ — normallashgan emas, to‘g‘risi 0,345 · 10⁻². Tartib vergul **o‘ngga** surilsa manfiy, **chapga** surilsa musbat."
+     }
+    }
+   ]
+  }
+ ]
+}

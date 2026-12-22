@@ -12,6 +12,7 @@ Qoidalar:
 Bankdagi savollar bitta SQL so'rov bilan tanlanadi: har bir kichik mavzudan rejadagi sonicha, tasodifiy tartibda.
 """
 import random
+import re
 import uuid
 from collections import Counter
 from dataclasses import dataclass
@@ -88,7 +89,7 @@ def pick_from_bank(user_id: int, plan: dict[int, int], difficulty: str | None = 
     if difficulty:
         q = q.where(Question.difficulty == difficulty)
     if types:
-        q = q.where(Question.type.in_(types))
+        q = q.where(typed_answer.of_types(types))
     ranked = q.subquery()
     # Har bir kichik mavzu uchun o'z limiti: (subtopic_id, n) jadvali bilan solishtiriladi
     limits = select(func.unnest(list(plan.keys())).label("sid"),
@@ -254,7 +255,8 @@ def _snapshots(a: TestAttempt, items: list | None = None) -> dict[int, tuple[dic
         .join(Question, Question.id == QuestionVersion.question_id).join(Subtopic, Subtopic.id == Question.subtopic_id)
         .where(tuple_(QuestionVersion.question_id, QuestionVersion.version)
                .in_([(i.question_id, i.question_version) for i in items]))).all()
-    conv = typed_answer.convert if (a.settings_snapshot or {}).get("typed") else (lambda s: s)
+    conv = (typed_answer.convert if (a.settings_snapshot or {}).get("typed") else
+            typed_answer.closed if a.kind == "exam" else (lambda s: s))
     info = {(qid, ver): (conv(versions.read(values)), sid, tid) for qid, ver, sid, tid, *values in rows}
     return {i.position: info[i.question_id, i.question_version] for i in items if (i.question_id, i.question_version) in info}
 
@@ -402,6 +404,21 @@ def cancel(a: TestAttempt) -> None:
 
 # ---------------- Ko'rsatish ----------------
 
+# Variant boshqa variantlarga harfi yoki «barchasi» bilan ishora qilsa — tartib o'zgarmaydi (aralashtirilsa ma'nosi buziladi)
+_REFERS = re.compile(r"\b[A-J]\s*(?:va|,|\+|–|-)\s*[A-J]\b|barcha|hammasi|yuqoridagi|hech biri|hech qaysi", re.I)
+
+
+def option_order(a: TestAttempt, pos: int, options: list) -> list[int]:
+    """Variantlar ko'rsatish tartibi (21.12): urinish va savol bo'yicha barqaror aralash — to'g'ri javob doim A bo'lib
+    qolmasin (22.12 dan attestatsiya testida ham: dars savollarining kaliti bankda deyarli doim birinchi). Javob asl
+    indeksda saqlanadi va baholanadi (o'zgarmaydi)."""
+    order = list(range(len(options)))
+    if len(order) < 2 or any(isinstance(o, str) and _REFERS.search(o) for o in options):
+        return order
+    random.Random(f"{a.client_uuid}:v{pos}").shuffle(order)
+    return order
+
+
 def play_view(a: TestAttempt) -> list[dict]:
     """Joriy bosqich savollari pleyer uchun. To'g'ri javob (answer, explanation) sahifaga chiqmaydi."""
     snaps, titles = _snapshots(a), _titles(a)
@@ -412,7 +429,8 @@ def play_view(a: TestAttempt) -> list[dict]:
         q = {"pos": p, "kind": TYPE_TO_KIND[snap["type"]], "text": snap["text"], "topic": titles[p],
              "media": media.render(data), "view": data.get("option_view"), "image": data.get("image"), "table": data.get("table")}
         if snap["type"] in ("single", "multiple"):
-            q["options"] = data["options"]
+            order = option_order(a, p, data["options"])
+            q["options"], q["keys"] = [data["options"][k] for k in order], order   # keys — asl indeks (javob qiymati)
         elif snap["type"] == "matching" and a.kind == "exam":
             # Attestatsiya oynasi (Y2): 4 ta moslik kombinatsiyasidan bittasi tanlanadi, haqiqiy imtihondagidek
             perms, order = exam_combos(a, p, snap)
@@ -508,8 +526,14 @@ def review(a: TestAttempt) -> list[dict]:
              "dropped": item.position in gone, "answered": v not in (None, "", []), "why": snap.get("explanation"), "notes": ans.get("notes"),
              "computed": bool(data.get("table") or any(data.get(k) for k in ("code", "sheet", "scratch", "logo"))) or snap["type"] == "open"}
         if snap["type"] in ("single", "multiple"):
-            r["options"], r["right"] = data["options"], ans["keys"]
-            r["mine"] = v if isinstance(v, list) else ([] if v is None else [v])
+            # O'quvchi ko'rgan tartibda (option_order): variantlar, to'g'ri, tanlangan va izohlar bir xil qayta tartiblanadi
+            order = option_order(a, item.position, data["options"])
+            mine = v if isinstance(v, list) else ([] if v is None else [v])
+            r["options"] = [data["options"][k] for k in order]
+            r["right"] = [order.index(k) for k in ans["keys"] if k in order]
+            r["mine"] = [order.index(k) for k in mine if isinstance(k, int) and k in order]
+            if isinstance(r["notes"], list) and len(r["notes"]) == len(order):
+                r["notes"] = [r["notes"][k] for k in order]
         elif snap["type"] == "matching":
             mine = v if isinstance(v, list) else []
             mine = [m if isinstance(m, int) and 0 <= m < len(data["right"]) else None for m in mine]
@@ -543,7 +567,7 @@ def names(attempts: list[TestAttempt], type_names: dict) -> dict[int, str]:
     out = {}
     for a in attempts:
         base = str(type_names[a.kind])
-        detail = sub.get(a.subtopic_id) if a.kind == "lesson" else (top.get(a.topic_id) if a.kind == "topic" else None)
+        detail = sub.get(a.subtopic_id) if a.kind in ("lesson", "oqim") else (top.get(a.topic_id) if a.kind == "topic" else None)
         out[a.id] = f"{base}: {detail}" if detail else base
     return out
 

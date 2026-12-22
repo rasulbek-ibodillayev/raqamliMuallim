@@ -1,5 +1,7 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Diagnostika natijasi") }}{% endblock %}
+{# 21.12: ichki sahifa — yuqori panelda orqaga qaytish #}
+{% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('user.home') }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("Bosh sahifa") }}</span>{% endblock %}
 {% block content %}
 {# Diagnostikadan keyin: umumiy daraja → bo'limlar bo'yicha → savollar. Keyingi qadam bitta: rejani ochish #}
 <div class="stack stack-xl">

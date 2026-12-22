@@ -1,0 +1,41 @@
+{% extends "layouts/panel.html" %}
+{% from "expert/_question_card.html" import question_card with context %}
+{% block title %}{{ sub.title }} · {{ _("barcha savollar") }}{% endblock %}
+{% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('expert.lesson_page', sid=sub.id) }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("Dars") }}</span>{% endblock %}
+{% block content %}
+{#
+  Darsning barcha savollari (19.12): tiplar (A, B, C … 21.12) bo'yicha, har tipda darajalar soni; har savolda matn,
+  variantlar va to'g'ri javob. Tasdiqlanmaganlari — sariq: tip va daraja tanlash, tasdiqlash, tahrirlash, o'chirish.
+#}
+{% set here = url_for('expert.lesson_questions', sid=sub.id) %}
+{% call page_head(sub.code ~ " " ~ sub.title, _("Darsning barcha savollari") ~ " · " ~ total ~ (" · " ~ _("%(n)s tasi tasdiqlanmagan", n=review) if review else "")) %}
+  <a class="btn btn-primary btn-sm" href="{{ url_for('expert.editor', dars=sub.id, qaytish=here) }}">{{ icon("plus", "ico-sm") }}{{ _("Savol qo‘shish") }}</a>
+{% endcall %}
+
+{% if att %}
+<section class="stack stack-sm">
+  <h2>{{ _("Attestatsiya savoli") }}</h2>
+  {{ question_card(att, sub, types, here) }}
+</section>
+{% endif %}
+
+{% for g in groups %}{% set pt = g.pt %}
+<section class="stack stack-sm" id="t{{ pt.id }}">
+  <div class="row row-sm wrap">
+    <h2 class="m-0">{{ tip_letter(loop.index0) }} {{ _("tip") }}: {{ pt.title }} <span class="small muted">({{ g.qs|length }}{% if g.review %}, {{ g.review }} {{ _("tasdiqlanmagan") }}{% endif %})</span></h2>
+    {% for d in ("easy", "medium", "hard") %}<span class="badge {{ 'badge-gray' if g.levels[d] else 'badge-red' }}">{{ level_name(d) }}: {{ g.levels[d] }}</span>{% endfor %}
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('expert.editor', dars=sub.id, tip=pt.id, qaytish=here) }}">{{ icon("plus", "ico-sm") }}{{ _("Savol qo‘shish") }}</a>
+  </div>
+  {% if not g.levels.easy or not g.levels.medium or not g.levels.hard %}<p class="small t-red m-0">{{ _("Dars testida bu tipdan har darajadan bitta savol beriladi — yetishmagan daraja qo‘shni darajadan olinadi.") }}</p>{% endif %}
+  {% for v in g.qs %}{{ question_card(v, sub, types, here, True) }}{% else %}<p class="muted small">{{ _("Bu tipda hali savol yo‘q.") }}</p>{% endfor %}
+</section>
+{% endfor %}
+
+{% if loose %}
+<section class="stack stack-sm">
+  <h2>{{ _("Tipi belgilanmagan savollar") }} ({{ loose|length }})</h2>
+  <p class="small muted">{{ _("Tipi va darajasini tanlang, so‘ng tasdiqlang yoki o‘chiring. Tipi yo‘q savollar dars testiga tushmaydi.") }}</p>
+  {% for v in loose %}{{ question_card(v, sub, types, here, True) }}{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

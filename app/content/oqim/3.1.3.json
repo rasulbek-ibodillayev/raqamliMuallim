@@ -6,8 +6,9 @@
    "kod": "3.1.3.01",
    "turlar": [
     {
-     "nom": "Mantiqiy elementlar (ventillar)",
+     "nom": "Mantiqiy element chiqishi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -94,6 +95,116 @@
         "Javob: barcha kirishlar 0 bo‘lganda."
        ]
       },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "NAND elementiga A = 1, B = 1 berildi. Chiqish?",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "A ∧ B = 1.",
+        "¬1 = 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "NOR elementiga A = 0, B = 0 berildi. Chiqish?",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "A ∨ B = 0.",
+        "¬0 = 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "XOR elementiga A = 1, B = 1 berildi. Chiqish?",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "Kirishlar bir xil.",
+        "XOR = 0."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Mantiqiy elementni uning chiqishi 1 bo‘ladigan holat bilan moslashtiring.",
+       "data": {
+        "left": [
+         "VA (kon’yunktor)",
+         "YOKI (diz’yunktor)",
+         "EMAS (invertor)",
+         "XOR (istisno qiluvchi YOKI)"
+        ],
+        "right": [
+         "kirish 0 bo‘lganda",
+         "barcha kirishlar 1 bo‘lganda",
+         "kamida bitta kirish 1 bo‘lganda",
+         "kirishlar har xil bo‘lganda"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har element qaysi mantiqiy amalni bajarishini eslang.",
+        "VA — ∧, YOKI — ∨, EMAS — ¬, XOR — ⊕."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Ikki kirishli elementlarga A = 1, B = 0 berildi. Qaysi elementlarning chiqishi 1? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "YOKI",
+         "XOR",
+         "VA-EMAS (NAND)",
+         "VA",
+         "YOKI-EMAS (NOR)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har element jadvalidan A = 1, B = 0 qatorini oling.",
+        "VA = 0, demak NAND = 1; YOKI = 1, demak NOR = 0."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Elementlar belgisi va formulasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -183,51 +294,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "NAND elementiga A = 1, B = 1 berildi. Chiqish?",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "0"
-       },
-       "qadamlar": [
-        "A ∧ B = 1.",
-        "¬1 = 0."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "NOR elementiga A = 0, B = 0 berildi. Chiqish?",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "1"
-       },
-       "qadamlar": [
-        "A ∨ B = 0.",
-        "¬0 = 1."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "XOR elementiga A = 1, B = 1 berildi. Chiqish?",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "0"
-       },
-       "qadamlar": [
-        "Kirishlar bir xil.",
-        "XOR = 0."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "hard",
        "text": "Qaysi elementlardan har qanday mantiqiy sxemani yig‘ish mumkin?",
@@ -303,8 +369,9 @@
    "kod": "3.1.3.02",
    "turlar": [
     {
-     "nom": "Sxema natijasini hisoblash",
+     "nom": "Sxema chiqishini hisoblash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -450,6 +517,87 @@
       {
        "type": "open",
        "difficulty": "medium",
+       "text": "Sxema: 1-element EMAS (B); 2-element VA (A, 1-element); 3-element YOKI-EMAS (2-element, C). Sxema chiqishi — 3-element. Kirishlar: A = 1, B = 0, C = 0. Sxema chiqishida qanday qiymat hosil bo‘ladi?",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "Formula: ¬((A ∧ ¬B) ∨ C).",
+        "Qiymatlarni qo‘yib, elementlarni tartib bilan hisoblaymiz: natija 0."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Sxema: 1-element VA (A, B); 2-element EMAS (C); 3-element YOKI (1-element, 2-element). Chiqish — 3-element. Kirish qiymatlarini elementlar chiqishlari bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A = 1, B = 0, C = 0",
+         "A = 1, B = 1, C = 1",
+         "A = 0, B = 1, C = 1",
+         "A = 1, B = 1, C = 0"
+        ],
+        "right": [
+         "1-el. = 1, 2-el. = 0, 3-el. = 1",
+         "1-el. = 1, 2-el. = 1, 3-el. = 1",
+         "1-el. = 0, 2-el. = 1, 3-el. = 1",
+         "1-el. = 0, 2-el. = 0, 3-el. = 0"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Elementlarni tartib bilan hisoblang: avval 1 va 2, keyin 3-element.",
+        "1-el. = A ∧ B, 2-el. = ¬C, 3-el. = 1-el. ∨ 2-el."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Sxema: 1-element VA (A, B); 2-element EMAS (1-element); 3-element VA (2-element, C). Chiqish — 3-element. Qaysi kirishlarda chiqish 1 bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A = 0, B = 0, C = 0",
+         "A = 0, B = 0, C = 1",
+         "A = 0, B = 1, C = 0",
+         "A = 0, B = 1, C = 1",
+         "A = 1, B = 0, C = 0",
+         "A = 1, B = 0, C = 1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1,
+         3,
+         5
+        ]
+       },
+       "qadamlar": [
+        "Chiqish = ¬(A ∧ B) ∧ C.",
+        "C = 1 va A, B ikkalasi birdaniga 1 bo‘lmaganda chiqish 1."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Chiqish 1 bo‘ladigan kirishlar soni",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
        "text": "Sxema: 1-element YOKI (A, B); 2-element VA (A, B); 3-element EMAS (2-element); 4-element VA (1-element, 3-element). Sxema chiqishi — 4-element. Kirishlarning (A, B) nechta holatida chiqish «Yolg‘on» (0) bo‘ladi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -497,21 +645,6 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
-       "text": "Sxema: 1-element EMAS (B); 2-element VA (A, 1-element); 3-element YOKI-EMAS (2-element, C). Sxema chiqishi — 3-element. Kirishlar: A = 1, B = 0, C = 0. Sxema chiqishida qanday qiymat hosil bo‘ladi?",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "0"
-       },
-       "qadamlar": [
-        "Formula: ¬((A ∧ ¬B) ∨ C).",
-        "Qiymatlarni qo‘yib, elementlarni tartib bilan hisoblaymiz: natija 0."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "hard",
        "text": "Sxema: 1-element VA (A, B); 2-element EMAS (1-element); 3-element YOKI (B, C); 4-element VA (2-element, 3-element). Sxema chiqishi — 4-element. Kirishlarning (A, B, C) nechta holatida chiqish «Yolg‘on» (0) bo‘ladi?",
        "data": {
@@ -525,6 +658,21 @@
         "Jadval ustuni (ABC = 00…): 01110100.",
         "0 lar soni: 4."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Sxema bitta VA (A, B) elementidan iborat. Kirishlarning nechta to‘plamida chiqish 1 bo‘ladi?",
+       "qadamlar": [
+        "VA faqat ikkala kirish 1 bo‘lganda 1 beradi.",
+        "Bunday to‘plam bitta: A = 1, B = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       }
       }
      ]
     }
@@ -554,6 +702,7 @@
     {
      "nom": "Sxemadan ifoda yozish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -846,6 +995,62 @@
         "Kirishlardan chiqishga qarab har elementni formulaga aylantiramiz.",
         "Javob: ¬((A ∨ B) ∧ C)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Sxemani uning formulasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Sxema: 1-element VA (A, B); 2-element EMAS (A); 3-element YOKI (1-element, 2-element). Chiqish — 3-element.",
+         "Sxema: 1-element YOKI (A, B); 2-element EMAS (1-element). Chiqish — 2-element.",
+         "Sxema: 1-element EMAS (A); 2-element VA (1-element, B). Chiqish — 2-element.",
+         "Sxema: 1-element VA (A, B); 2-element EMAS (1-element). Chiqish — 2-element."
+        ],
+        "right": [
+         "¬A ∧ B",
+         "¬(A ∧ B)",
+         "(A ∧ B) ∨ ¬A",
+         "¬(A ∨ B)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Elementlarni kirishdan chiqishga qarab formulaga aylantiring.",
+        "Har element natijasini keyingi elementga qo‘ying."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Sxema: 1-element VA (A, B); 2-element EMAS (A); 3-element YOKI (1-element, 2-element). Chiqish — 3-element. Qaysi formulalar shu sxemaga teng kuchli? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "(A ∧ B) ∨ ¬A",
+         "¬A ∨ B",
+         "A → B",
+         "A ∧ B",
+         "¬A"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sxema formulasi (A ∧ B) ∨ ¬A; uni soddalashtiring.",
+        "(A ∧ B) ∨ ¬A = ¬A ∨ B = A → B."
+       ]
       }
      ]
     }
@@ -879,8 +1084,9 @@
    "kod": "3.1.3.04",
    "turlar": [
     {
-     "nom": "Ifodadan sxema qurish",
+     "nom": "Ifoda sxemasidagi elementlar soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -993,6 +1199,45 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "(¬A ∧ B) ∨ (A ∧ ¬B) ifodasi uchun sxema yig‘ilmoqda (har amal — alohida element, inkor ham). Nechta mantiqiy element kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Har ∧, ∨, ⊕ va ¬ — bitta element.",
+        "Amallarni sanaymiz: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Faqat 2 kirishli VA-EMAS elementlaridan invertor (¬A) yasash uchun nechta element kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "NAND ning ikkala kirishiga A beriladi: ¬(A ∧ A) = ¬A.",
+        "Javob: 1."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Sxemaning oxirgi elementi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "(A ∧ B) ∨ ¬A ifodasining sxemasida chiqishga eng yaqin (oxirgi) element qaysi?",
@@ -1081,36 +1326,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "(¬A ∧ B) ∨ (A ∧ ¬B) ifodasi uchun sxema yig‘ilmoqda (har amal — alohida element, inkor ham). Nechta mantiqiy element kerak?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "5"
-       },
-       "qadamlar": [
-        "Har ∧, ∨, ⊕ va ¬ — bitta element.",
-        "Amallarni sanaymiz: 5."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Faqat 2 kirishli VA-EMAS elementlaridan invertor (¬A) yasash uchun nechta element kerak?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "1"
-       },
-       "qadamlar": [
-        "NAND ning ikkala kirishiga A beriladi: ¬(A ∧ A) = ¬A.",
-        "Javob: 1."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "¬A ∧ (B ∨ C) ifodasining sxemasida chiqishga eng yaqin (oxirgi) element qaysi?",
@@ -1131,6 +1346,84 @@
         "Oxirgi element — formulada eng oxirida bajariladigan amal (qavs tashqarisidagi).",
         "Javob: VA (kon’yunktor)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Ifodani uning sxemasida chiqishga eng yaqin (oxirgi) element bilan moslashtiring.",
+       "data": {
+        "left": [
+         "¬(A ∨ B)",
+         "(A ∧ B) ∨ ¬A",
+         "¬A ∧ B",
+         "(A ∨ B) ⊕ C"
+        ],
+        "right": [
+         "VA (kon’yunktor)",
+         "YOKI (diz’yunktor)",
+         "EMAS (invertor)",
+         "istisno qiluvchi YOKI (XOR)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Oxirgi bajariladigan amalni toping (eng past ustuvorlik yoki tashqi qavs).",
+        "¬(…) — invertor; … ∨ … — YOKI; … ∧ … — VA."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "(A ∨ B) ∧ ¬C ifodasining sxemasida qaysi elementlar bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "YOKI",
+         "EMAS",
+         "VA",
+         "XOR",
+         "VA-EMAS (NAND)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ifodadagi har amal — bitta element.",
+        "∨ — YOKI, ¬ — EMAS, ∧ — VA."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "¬((A ∨ B) ∧ (C ∨ D)) ifodasi sxemasidagi oxirgi ikki amalni qaysi bitta element bajaradi?",
+       "qadamlar": [
+        "Oxirgi amallar: ∧, keyin inkor.",
+        "VA + EMAS = NAND."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "VA-EMAS (NAND)",
+         "YOKI-EMAS (NOR)",
+         "istisno YOKI (XOR)",
+         "takrorlagich (bufer)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1157,8 +1450,9 @@
    "kod": "3.1.3.05",
    "turlar": [
     {
-     "nom": "Yarim summator va summator",
+     "nom": "Summator chiqishlarini hisoblash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1293,6 +1587,101 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "To‘liq summator 8 ta kirish holatidan nechtasida ko‘chirish P = 1 bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "P = 1 — kamida ikkita kirish 1.",
+        "011, 101, 110, 111 — 4 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "To‘liq summator 8 ta kirish holatidan nechtasida yig‘indi S = 1 bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "S = 1 — 1 lar soni toq.",
+        "001, 010, 100, 111 — 4 ta."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "To‘liq summator kirishlarini (A, B va oldingi ko‘chirish C) uning chiqishlari (S — yig‘indi, P — ko‘chirish) bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A = 0, B = 0, C = 0",
+         "A = 1, B = 0, C = 0",
+         "A = 1, B = 1, C = 0",
+         "A = 1, B = 1, C = 1"
+        ],
+        "right": [
+         "S = 1, P = 0",
+         "S = 1, P = 1",
+         "S = 0, P = 0",
+         "S = 0, P = 1"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Uchala birni qo‘shing va natijani ikkilikda yozing.",
+        "Kichik raqam — S, katta raqam — P: 2 = 10₂ → S = 0, P = 1."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "To‘liq summatorga A = 1, B = 1, C (oldingi ko‘chirish) = 1 berildi. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "yig‘indi S = 1",
+         "ko‘chirish P = 1",
+         "natija ikkilik 11₂ = 3",
+         "yig‘indi S = 0",
+         "ko‘chirish P = 0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Uchta birni qo‘shing: 1 + 1 + 1 = 3 = 11₂.",
+        "Kichik raqam — S, katta raqam — P."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Summator tuzilishi va ikkilik qo‘shish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Yarim summatorda yig‘indi S qaysi amal bilan hisoblanadi?",
@@ -1334,36 +1723,6 @@
        "qadamlar": [
         "1 + 1 bo‘lgandagina ko‘chirish bor.",
         "Javob: A ∧ B (VA)."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "To‘liq summator 8 ta kirish holatidan nechtasida ko‘chirish P = 1 bo‘ladi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "P = 1 — kamida ikkita kirish 1.",
-        "011, 101, 110, 111 — 4 ta."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "To‘liq summator 8 ta kirish holatidan nechtasida yig‘indi S = 1 bo‘ladi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "S = 1 — 1 lar soni toq.",
-        "001, 010, 100, 111 — 4 ta."
        ]
       },
       {
@@ -1431,6 +1790,22 @@
         "Qo‘shish — AMQ.",
         "Javob: protsessorning arifmetik-mantiqiy qurilmasi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "4 xonali ikkita ikkilik sonni qo‘shuvchi sxemada eng kichik xona uchun yarim summator, qolgan xonalar uchun to‘liq summator ishlatilgan. To‘liq summator 2 ta yarim summator va YOKI dan quriladi. Jami nechta yarim summator kerak?",
+       "qadamlar": [
+        "Eng kichik xona — 1 ta.",
+        "Qolgan 3 xona: 3 · 2 = 6 ta.",
+        "Jami 7 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       }
       }
      ]
     }

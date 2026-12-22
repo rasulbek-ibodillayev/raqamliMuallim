@@ -185,7 +185,6 @@ window.rmMatch = function () {
       if (startBtn) startBtn.focus();
       gate.addEventListener("click", function (e) {
         if (e.target.closest("[data-fs-start]")) { enter(); gate.hidden = true; }
-        else if (e.target.closest("[data-fs-skip]")) { optedOut = true; gate.hidden = true; }
       });
     }
     document.addEventListener("pointerdown", function once(e) {

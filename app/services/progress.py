@@ -38,6 +38,8 @@ def record(a: TestAttempt, snaps: dict) -> None:
         _topic_result(p, int(a.score_pct))
         if a.score_pct < scoring.PASS_MIN:          # faqat xato qilingan darslar qayta (dars rejasi 06.12)
             _redo_lessons(a, p, snaps)
+        else:                                       # mavzu o'zlashtirildi — qayta test belgilari olinadi
+            p.flags = [f for f in (p.flags or []) if not str(f).startswith(RETEST_FLAG)]
     elif a.kind == "diagnostic":
         _diagnostic(a)
     elif a.kind == "interim":
@@ -81,6 +83,12 @@ def upgrade(a: TestAttempt, items: list, snaps: dict, old_pct: float) -> None:
 
 LESSON_FLAG = "dars:"
 REDO_FLAG = "qayta:"
+RETEST_FLAG = "mtq:"           # 18.12: mavzu testida xato qilingan darslar — keyingi mavzu testi faqat shulardan
+
+
+def retest(p: UserTopicProgress | None) -> set[int]:
+    return {int(f[len(RETEST_FLAG):]) for f in (p.flags if p is not None else None) or []
+            if isinstance(f, str) and f.startswith(RETEST_FLAG) and f[len(RETEST_FLAG):].isdigit()}
 
 
 def redo(p: UserTopicProgress | None) -> set[int]:
@@ -95,7 +103,8 @@ def _redo_lessons(a: TestAttempt, p: UserTopicProgress, snaps: dict) -> None:
     wrong = {snaps[i.position][1] for i in a.items if i.position not in gone and (i.score or 0) < 100}
     for sid in wrong:
         lesson_flow.reset(a.user_id, sid)
-    p.flags = sorted({*(p.flags or []), *(f"{REDO_FLAG}{sid}" for sid in wrong)})
+    keep = [f for f in (p.flags or []) if not str(f).startswith(RETEST_FLAG)]
+    p.flags = sorted({*keep, *(f"{REDO_FLAG}{sid}" for sid in wrong), *(f"{RETEST_FLAG}{sid}" for sid in wrong)})
     _lesson_pct(a.user_id, a.topic_id, p)
 
 

@@ -84,10 +84,18 @@ def all_topics() -> list[dict]:
             if any(x["testable"] for x in lessons.get(t, []))]
 
 
+def exam_day(today: date) -> date | None:
+    """Umumiy attestatsiya sanasi (21.12: admin «Sozlamalar»da kiritadi, barcha o'qituvchilar uchun bitta).
+    O'tib ketgan sana hisobga olinmaydi — reja standart sur'atda tuziladi."""
+    day = conf.exam_date()
+    return day if day and day >= today else None
+
+
 def pace(user: User, remaining: int, today: date) -> float:
     """Bitta mavzuga necha kun."""
-    if user.exam_date and remaining:
-        days = (user.exam_date - today).days - conf.get("reserve_days")
+    exam = exam_day(today)
+    if exam and remaining:
+        days = (exam - today).days - conf.get("reserve_days")
         return max(days, 1) / remaining
     return float(conf.get("pace_days"))
 
@@ -105,17 +113,21 @@ def build(user: User, *, sunday: bool | None = None) -> Plan:
             by_lesson[r.subtopic_id].append(r)
         elif r.kind == "topic":
             by_topic[r.topic_id].append(r)
-    started = {r.topic_id for r in rows if r.kind in ("lesson", "topic") and r.topic_id}
+    started = {r.topic_id for r in rows if r.kind in ("lesson", "topic", "oqim") and r.topic_id}
     progress = {p.topic_id: p for p in db.session.scalars(select(UserTopicProgress).where(UserTopicProgress.user_id == user.id))}
 
-    p = Plan(has_results=bool(by_kind["lesson"] or by_kind["topic"]))
+    from .lesson_flow import passed_pcts
+    flow = passed_pcts(user.id)                     # dars oqimida o'tilgan darslar foizi
+
+    # dars oqimidagi test (kind = oqim) yoki o'tilgan dars ham natija: bosh sahifada «Birinchi darsni o'qing» qayta chiqmasin (20.12)
+    p = Plan(has_results=bool(by_kind["lesson"] or by_kind["topic"] or by_kind["oqim"] or flow))
     for t in all_topics():
         pr = progress.get(t["id"])
         mastered = pr is not None and pr.status in tb.MASTERED
         if mastered and "diagnostic" in (pr.flags or []):
             p.excluded.append({"id": t["id"], "name": t["name"], "pct": int(pr.best_pct or 0)})
             continue
-        p.topics.append(_topic(t, pr, mastered, by_lesson, by_topic))
+        p.topics.append(_topic(t, pr, mastered, by_lesson, by_topic, flow))
 
     remaining = [t for t in p.topics if t["state"] != "done"]
     step = pace(user, len(remaining), today)
@@ -245,7 +257,7 @@ def _interim_attempts(groups: list[list[dict]], rows) -> dict[int, object]:
     return taken
 
 
-def _topic(t, pr, mastered, by_lesson, by_topic) -> dict:
+def _topic(t, pr, mastered, by_lesson, by_topic, flow=None) -> dict:
     est = t["est"] or LESSON_MIN * len(t["lessons"])
     each = max(2, round(est / len(t["lessons"])))
     lessons = []
@@ -255,7 +267,10 @@ def _topic(t, pr, mastered, by_lesson, by_topic) -> dict:
         r = _result(by_lesson.get(x["id"])) or {"pct": None, "rid": None, "when": None, "n": tb.LESSON_N, "tries": None}
         if x["id"] in again:
             r = {**r, "pct": None}
-        lessons.append({**x, **r, "min": each, "diag": x["id"] in known and x["id"] not in again, "redo": x["id"] in again,
+        diag = x["id"] in known and x["id"] not in again
+        lessons.append({**x, **r, "min": each, "diag": diag, "redo": x["id"] in again,
+                        # o'tilgan dars o'zlashtirish foizi: dars testidan, diagnostikada to'g'ri javob — 100%
+                        "known_pct": (flow or {}).get(x["id"], 100) if diag else None,
                         "ok": x["id"] not in again and (not x["testable"] or x["id"] in known
                                                         or (r["pct"] is not None and r["pct"] >= PASS_MIN))})
     ok = sum(1 for x in lessons if x["ok"])
@@ -305,8 +320,8 @@ def _summary(p: Plan, user: User, today: date, step: float, remaining: list[dict
     else:
         per_day = _("%(n)s kunda 1 mavzu", n=f"{round(step, 1):g}")
     p.summary = {"done": len(done) + len(p.excluded), "total": total, "avg": round(sum(pcts) / len(pcts)) if pcts else 0,
-                 "days_left": max(0, (user.exam_date - today).days) if user.exam_date else None,
-                 "exam": day_month(user.exam_date) if user.exam_date else None, "per_day": per_day, "next_control": control}
+                 "days_left": (exam - today).days if (exam := exam_day(today)) else None,
+                 "exam": day_month(exam) if exam else None, "per_day": per_day, "next_control": control}
 
 
 def interim_topics(user_id: int) -> list[int] | None:
@@ -329,7 +344,7 @@ def readiness(user: User, p: Plan) -> dict:
         select(func.count(func.distinct(TestAttempt.topic_id)))
         .where(TestAttempt.user_id == user.id, TestAttempt.kind == "topic", TestAttempt.status == "submitted",
                TestAttempt.score_pct >= PASS_MIN, TestAttempt.finished_at >= tk_now() - timedelta(days=FORECAST_DAYS)))
-    exam, days_left = user.exam_date, p.summary["days_left"]
+    exam, days_left = exam_day(today), p.summary["days_left"]
     ready = today + timedelta(days=math.ceil(left / (passed / FORECAST_DAYS))) if left and passed else (today if not left else None)
     margin = (exam - ready).days if exam and ready else None
     if ready is None or not p.topics and not p.excluded:

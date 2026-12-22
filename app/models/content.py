@@ -7,7 +7,7 @@ from ..extensions import db
 from ._base import JSONB, PK, Timestamps, one_of, pk
 
 BLOCK_KINDS = ("text", "code", "image", "table", "mermaid", "formula", "video", "callout", "example", "quiz",
-               "links")
+               "links", "sandbox")
 
 
 class Course(Timestamps, db.Model):
@@ -69,8 +69,22 @@ class Subtopic(Timestamps, db.Model):
     generators: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
     code: Mapped[str | None] = mapped_column(String(16), unique=True)   # spetsifikatsiya kodi (ai_service katalogi)
     relevance: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")  # bo'lim ichida dolzarblik, 0–100 (13g)
+    video_url: Mapped[str | None] = mapped_column(String(300))     # dars yechimi video darsi (YouTube, 20.12)
 
     topic: Mapped[Topic] = relationship(back_populates="subtopics")
+
+
+class LessonResource(Timestamps, db.Model):
+    """Dars uchun qo'shimcha manba (20.12): ekspert dars sahifasida qo'shadi — maqola, PDF, sayt yoki qo'shimcha video."""
+    __tablename__ = "lesson_resources"
+
+    id: Mapped[int] = pk()
+    subtopic_id: Mapped[int] = mapped_column(PK, ForeignKey("subtopics.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    url: Mapped[str] = mapped_column(String(500))
+    note: Mapped[str | None] = mapped_column(String(300))
+    position: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    author_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"))
 
 
 class TopicPrerequisite(db.Model):

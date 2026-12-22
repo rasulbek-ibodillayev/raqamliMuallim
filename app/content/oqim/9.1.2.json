@@ -6,8 +6,9 @@
    "kod": "9.1.2.01",
    "turlar": [
     {
-     "nom": "IP-manzil tuzilishi",
+     "nom": "IP-manzil to‘g‘riligini tekshirish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -53,28 +54,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Qurilmaning tarmoqdagi takrorlanmas manzili?",
-       "data": {
-        "options": [
-         "IP-manzil",
-         "URL",
-         "e-mail",
-         "domen"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "IP.",
-        "Javob: IP-manzil."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Qaysi IP-manzil to‘g‘ri?",
        "data": {
         "options": [
@@ -92,28 +71,6 @@
        "qadamlar": [
         "4 oktet, 0–255.",
         "Javob: 192.168.10.255."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Bitta oktet qanday qiymatlar oladi?",
-       "data": {
-        "options": [
-         "0 dan 255 gacha",
-         "0 dan 256 gacha",
-         "1 dan 999 gacha",
-         "0 dan 99 gacha"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "8 bit.",
-        "Javob: 0 dan 255 gacha."
        ]
       },
       {
@@ -158,6 +115,121 @@
        "qadamlar": [
         "300 > 255.",
         "Javob: 300.12.5.1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi manzil to‘g‘ri yozilgan?",
+       "data": {
+        "options": [
+         "10.0.0.1",
+         "10.0.0.01.",
+         "10..0.1",
+         "10.0.0.256"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Format.",
+        "Javob: 10.0.0.1."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari to‘g‘ri IPv4 manzillar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "192.168.0.1",
+         "10.255.0.254",
+         "8.8.4.4",
+         "256.1.1.1",
+         "192.168.1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "4 ta oktet, har biri 0 dan 255 gacha.",
+        "256 — oraliqdan tashqarida, uchta oktet — yetarli emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Yozuvlardan nechtasi to‘g‘ri IPv4 manzil? 1) 256.1.1.1  2) 10.10.10  3) 172.31.255.254  4) 1.2.3.4  5) 192.168.1.1.5",
+       "qadamlar": [
+        "1) 256 > 255; 2) 3 ta oktet; 5) 5 ta oktet — xato.",
+        "To‘g‘rilari: 3 va 4 — 2 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "IP-manzil tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qurilmaning tarmoqdagi takrorlanmas manzili?",
+       "data": {
+        "options": [
+         "IP-manzil",
+         "URL",
+         "e-mail",
+         "domen"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "IP.",
+        "Javob: IP-manzil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Bitta oktet qanday qiymatlar oladi?",
+       "data": {
+        "options": [
+         "0 dan 255 gacha",
+         "0 dan 256 gacha",
+         "1 dan 999 gacha",
+         "0 dan 99 gacha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "8 bit.",
+        "Javob: 0 dan 255 gacha."
        ]
       },
       {
@@ -264,26 +336,57 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "IP-manzil",
+         "oktet",
+         "tarmoq maskasi",
+         "MAC-manzil"
+        ],
+        "right": [
+         "manzilning tarmoq va tugun qismini ajratadi",
+         "IPv4 manzilning 8 bitli bo‘lagi (0–255)",
+         "qurilmaning tarmoqdagi takrorlanmas raqamli manzili",
+         "tarmoq kartasining jismoniy manzili"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "IPv4 — 4 ta oktet, har biri 0–255.",
+        "MAC — qurilmaga zavodda beriladi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "10.0.255.255 manzilidan keyin keladigan IP-manzil qaysi?",
+       "qadamlar": [
+        "Oxirgi oktet 255 dan keyin 0 bo‘lib, chapga 1 o‘tadi.",
+        "Uchinchi oktet ham 255 → 0, ikkinchisi 0 → 1: 10.1.0.0."
+       ],
        "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi manzil to‘g‘ri yozilgan?",
        "data": {
         "options": [
-         "10.0.0.1",
-         "10.0.0.01.",
-         "10..0.1",
-         "10.0.0.256"
+         "10.0.256.0",
+         "10.1.0.0",
+         "10.0.255.256",
+         "11.0.0.0"
         ]
        },
        "answer": {
         "keys": [
-         0
+         1
         ]
-       },
-       "qadamlar": [
-        "Format.",
-        "Javob: 10.0.0.1."
-       ]
+       }
       }
      ]
     }
@@ -317,8 +420,9 @@
    "kod": "9.1.2.02",
    "turlar": [
     {
-     "nom": "IP-manzilni ikkilikka va ikkilikdan o‘tkazish",
+     "nom": "Ikkilikdan o‘nlikka o‘tkazish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -467,6 +571,97 @@
       {
        "type": "open",
        "difficulty": "easy",
+       "text": "11111111.11111111.11110000.00000000 maskasi o‘nlikda — uchinchi oktet?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "240"
+       },
+       "qadamlar": [
+        "11110000 = 128 + 64 + 32 + 16 = 240."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ikkilikda yozilgan IP-manzilning o‘nlik ko‘rinishi qaysi: 01011011110101000101100100000100?",
+       "data": {
+        "options": [
+         "91.212.89.4",
+         "212.89.4.91",
+         "218.43.154.32",
+         "90.213.88.5"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "8 bitdan ajratamiz: 01011011 11010100 01011001 00000100 → 91.212.89.4.",
+        "Javob: 91.212.89.4."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "IP-manzilni ikkilik ko‘rinishi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "192.168.1.100",
+         "10.0.0.1",
+         "172.16.5.4",
+         "8.8.8.8"
+        ],
+        "right": [
+         "10101100.00010000.00000101.00000100",
+         "00001010.00000000.00000000.00000001",
+         "11000000.10101000.00000001.01100100",
+         "00001000.00001000.00001000.00001000"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har oktetni alohida 8 bitli ikkilik songa o‘tkazing.",
+        "192 = 11000000, 168 = 10101000."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "IP-manzilning ikkita okteti ikkilikda 10110110 va 01001001. Ularning o‘nlikdagi yig‘indisi nechaga teng?",
+       "qadamlar": [
+        "Bitlar bir-biriga to‘ldiruvchi: yig‘indi 11111111₂.",
+        "182 + 73 = 255."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "255"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "O‘nlikdan ikkilikka o‘tkazish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
        "text": "IP-manzil 192.168.5.77. Uning 4-baytini (oktetini) ikkilikda 8 xonada yozing.",
        "data": {
         "hint": "8 ta raqam"
@@ -524,42 +719,6 @@
       {
        "type": "open",
        "difficulty": "easy",
-       "text": "11111111.11111111.11110000.00000000 maskasi o‘nlikda — uchinchi oktet?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "240"
-       },
-       "qadamlar": [
-        "11110000 = 128 + 64 + 32 + 16 = 240."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Ikkilikda yozilgan IP-manzilning o‘nlik ko‘rinishi qaysi: 01011011110101000101100100000100?",
-       "data": {
-        "options": [
-         "91.212.89.4",
-         "212.89.4.91",
-         "218.43.154.32",
-         "90.213.88.5"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "8 bitdan ajratamiz: 01011011 11010100 01011001 00000100 → 91.212.89.4.",
-        "Javob: 91.212.89.4."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
        "text": "IP 128.0.0.1 ikkilik yozuvining birinchi biti?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -570,6 +729,47 @@
        "qadamlar": [
         "128 = 10000000."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi oktetlar ikkilikda to‘g‘ri yozilgan? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "192 = 11000000",
+         "255 = 11111111",
+         "100 = 01100100",
+         "168 = 10101001",
+         "64 = 00100000"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Oktetni 128, 64, 32, 16, 8, 4, 2, 1 xona qiymatlariga ajrating.",
+        "168 = 10101000, 64 = 01000000."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "172.16.254.1 manzilining 32 bitli ikkilik yozuvida nechta 1 bor?",
+       "qadamlar": [
+        "172 = 10101100 — 4 ta; 16 = 00010000 — 1 ta.",
+        "254 = 11111110 — 7 ta; 1 — 1 ta.",
+        "4 + 1 + 7 + 1 = 13."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "13"
+       }
       }
      ]
     }
@@ -603,8 +803,9 @@
    "kod": "9.1.2.03",
    "turlar": [
     {
-     "nom": "Tarmoq maskasi",
+     "nom": "Prefiksdan maskani topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -819,6 +1020,71 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Prefiks uzunligini (/n) tarmoq maskasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "/26",
+         "/24",
+         "/20",
+         "/28",
+         "/30"
+        ],
+        "right": [
+         "255.255.240.0",
+         "255.255.255.240",
+         "255.255.255.252",
+         "255.255.255.0",
+         "255.255.255.192"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         4,
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "/n — maskada n ta birlik, qolgani nol.",
+        "/26: 24 + 2 bit → oxirgi oktet 11000000 = 192."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Kompyuter IP-manzili 192.168.1.10/24. Tarmoq maskasi qaysi?",
+       "qadamlar": [
+        "/24 — 24 ta bir: uchta to‘liq oktet.",
+        "255.255.255.0."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "255.255.0.0",
+         "255.0.0.0",
+         "255.255.255.255",
+         "255.255.255.0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Maskadan prefiks va bitlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "easy",
        "text": "Maska 255.255.255.240. /n ko‘rinishida n = ?",
@@ -896,6 +1162,46 @@
        "qadamlar": [
         "32 − 24 = 8."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari to‘g‘ri tarmoq maskalari (birliklar ketma-ket, keyin nollar)? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "255.255.255.0",
+         "255.255.240.0",
+         "255.255.255.252",
+         "255.255.255.100",
+         "255.0.255.0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Maskada birliklar faqat chapda, ketma-ket turadi.",
+        "100 = 01100100 — birliklar uzilgan."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Maska 255.255.240.0. Uning ikkilik yozuvida nechta nol bor?",
+       "qadamlar": [
+        "240 = 11110000 — 4 ta nol.",
+        "Oxirgi oktet — 8 ta nol. Jami 12."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       }
       }
      ]
     }
@@ -929,8 +1235,9 @@
    "kod": "9.1.2.04",
    "turlar": [
     {
-     "nom": "Tarmoq manzili va tugun raqami",
+     "nom": "Tarmoq manzilini topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1071,6 +1378,107 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "IP-manzil 192.168.10.32, maska 255.255.255.224. Tarmoq manzilini toping.",
+       "data": {
+        "options": [
+         "192.168.10.32",
+         "192.168.10.255",
+         "192.168.11.32",
+         "192.168.0.0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tarmoq manzili = IP AND maska (bitma-bit): 192.168.10.32.",
+        "Javob: 192.168.10.32."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "IP 192.168.1.100/26. Tarmoq manzilining oxirgi okteti?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "64"
+       },
+       "qadamlar": [
+        "100 & 192 = 64."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "IP-manzil va prefiksni tarmoq manzili bilan moslashtiring.",
+       "data": {
+        "left": [
+         "177.68.32.5/23",
+         "192.168.7.222/26",
+         "10.20.130.7/17",
+         "172.16.45.200/28"
+        ],
+        "right": [
+         "10.20.128.0",
+         "177.68.32.0",
+         "172.16.45.192",
+         "192.168.7.192"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Tarmoq manzili = IP AND maska (bitma-bit).",
+        "To‘liq 255 oktetlar o‘zgarmaydi, 0 lar nolga aylanadi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "IP-manzil 192.168.7.222/26. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "tarmoq manzili 192.168.7.192",
+         "maska 255.255.255.192",
+         "keng tarqatish manzili 192.168.7.255",
+         "tarmoq manzili 192.168.7.0",
+         "tugun raqami 222"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "222 = 11011110; maska 192 = 11000000; AND → 11000000 = 192.",
+        "Tugun raqami 222 − 192 = 30."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Tugun raqami va broadcast",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "easy",
        "text": "IP-manzil 192.168.1.75, maska /24. Tarmoqdagi tugun (kompyuter) raqami nechaga teng?",
@@ -1116,42 +1524,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "IP-manzil 192.168.10.32, maska 255.255.255.224. Tarmoq manzilini toping.",
-       "data": {
-        "options": [
-         "192.168.10.32",
-         "192.168.10.255",
-         "192.168.11.32",
-         "192.168.0.0"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Tarmoq manzili = IP AND maska (bitma-bit): 192.168.10.32.",
-        "Javob: 192.168.10.32."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "IP 192.168.1.100/26. Tarmoq manzilining oxirgi okteti?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "64"
-       },
-       "qadamlar": [
-        "100 & 192 = 64."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "hard",
        "text": "IP 10.0.0.77/28. Broadcast manzilining oxirgi okteti?",
@@ -1165,6 +1537,21 @@
         "Tarmoq: 77 & 240 = 64.",
         "Broadcast: 64 + 15 = 79."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "IP-manzil 192.168.1.77, maska /24. Tarmoqdagi tugun (kompyuter) raqami nechaga teng?",
+       "qadamlar": [
+        "/24 da oxirgi oktet to‘liq tugunga tegishli.",
+        "Tugun raqami 77."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "77"
+       }
       }
      ]
     }
@@ -1200,6 +1587,7 @@
     {
      "nom": "Tarmoqdagi manzillar soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1357,6 +1745,103 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "IP 10.0.0.1/8 tarmog‘ida jami manzillar sonining ikkilik ko‘rsatkichi (2^k dagi k)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "32 − 8 = 24."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Prefiks uzunligini tarmoqdagi jami manzillar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "/27",
+         "/24",
+         "/30",
+         "/22",
+         "/29"
+        ],
+        "right": [
+         "4",
+         "32",
+         "1024",
+         "256",
+         "8"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         2,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Manzillar soni = 2^(32 − n).",
+        "/27 → 2⁵ = 32."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Tarmoq 192.168.10.0/27. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "jami 32 ta manzil",
+         "qurilmalar uchun 30 ta manzil",
+         "192.168.10.31 — keng tarqatish manzili",
+         "192.168.10.40 shu tarmoqqa tegishli",
+         "jami 64 ta manzil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "2^(32 − 27) = 32 ta manzil; tarmoq va broadcast manzillari qurilmaga berilmaydi.",
+        "Oraliq: .0 – .31."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "/22 tarmoq 4 ta teng qism tarmoqqa bo‘lindi. Har birida kompyuterlarga berish mumkin bo‘lgan nechta manzil bor?",
+       "qadamlar": [
+        "4 = 2² — prefiks 22 + 2 = 24.",
+        "2⁸ − 2 = 254."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "254"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Maskani tanlash va tarmoqni aniqlash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "hard",
        "text": "A — 192.0.10.32/27, B — 192.168.10.95/19. Mulohazalar: 1) A tarmog‘ida jami 32 manzil; 2) B tarmog‘ida 1024 manzil; 3) A va B bitta tarmoqda. Qaysilari rost?",
@@ -1396,20 +1881,6 @@
       {
        "type": "open",
        "difficulty": "easy",
-       "text": "IP 10.0.0.1/8 tarmog‘ida jami manzillar sonining ikkilik ko‘rsatkichi (2^k dagi k)?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "24"
-       },
-       "qadamlar": [
-        "32 − 8 = 24."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
        "text": "192.168.1.10/24 va 192.168.1.200/24 bitta tarmoqdami? Ha bo‘lsa 1, yo‘q bo‘lsa 0 yozing.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1420,6 +1891,21 @@
        "qadamlar": [
         "Ikkalasining tarmoq manzili 192.168.1.0."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "/24 tarmoq 4 ta teng qism tarmoqqa bo‘linadi. Yangi prefiks /n da n nechaga teng?",
+       "qadamlar": [
+        "4 ta qism uchun 2 bit kerak.",
+        "24 + 2 = 26."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "26"
+       }
       }
      ]
     }
@@ -1453,8 +1939,9 @@
    "kod": "9.1.2.06",
    "turlar": [
     {
-     "nom": "Manzilni bo‘laklardan tiklash",
+     "nom": "Bo‘laklardan IP tiklash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1662,28 +2149,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "IP bo‘lagi «.64» qayerda tura olmaydi?",
-       "data": {
-        "options": [
-         "eng boshida",
-         "o‘rtada",
-         "oxirida",
-         "istalgan joyda tura oladi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Nuqta bilan boshlanmaydi.",
-        "Javob: eng boshida."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "hard",
        "text": "IP-manzil to‘rt bo‘lak qog‘ozga yozilgan: A: «25»; B: «5.0»; C: «.10»; D: «1.2». Quyidagi tartiblardan qaysi birida to‘g‘ri IP-manzil hosil bo‘ladi?",
        "data": {
@@ -1702,6 +2167,83 @@
        "qadamlar": [
         "Har oktet 0–255, nuqta bilan to‘rtta son: ABCD → 255.0.101.2; qolgan variantlarda noto‘g‘ri oktet hosil bo‘ladi.",
         "Javob: ABCD."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "IP-manzil to‘rt bo‘lak qog‘ozga yozilgan: A: «2.16»; B: «.64»; C: «8.32»; D: «16». Tartibni hosil bo‘ladigan satr bilan moslashtiring.",
+       "data": {
+        "left": [
+         "DACB",
+         "ABCD",
+         "BACD",
+         "CADB"
+        ],
+        "right": [
+         ".642.168.3216",
+         "2.16.648.3216",
+         "8.322.1616.64",
+         "162.168.32.64"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Bo‘laklarni ketma-ket yopishtiring.",
+        "To‘g‘ri manzilda 4 ta oktet, har biri 0–255."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "192.168 bilan boshlanadigan IP-manzil bo‘laklarga ajratilgan: A: «1.5»; B: «168.»; C: «192.». To‘g‘ri tartibni harflar bilan yozing.",
+       "qadamlar": [
+        "192. + 168. + 1.5.",
+        "Tartib: CBA."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "CBA"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Bo‘laklar joylashuvi qoidalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "IP bo‘lagi «.64» qayerda tura olmaydi?",
+       "data": {
+        "options": [
+         "eng boshida",
+         "o‘rtada",
+         "oxirida",
+         "istalgan joyda tura oladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nuqta bilan boshlanmaydi.",
+        "Javob: eng boshida."
        ]
       },
       {
@@ -1725,6 +2267,53 @@
         "300 > 255 — oktet bo‘la olmaydi.",
         "Javob: «300.», «1.2», «.5», «7»."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Bo‘laklar: A: «2.16»; B: «.64»; C: «8.32»; D: «16». Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "DACB tartibi to‘g‘ri",
+         "hosil bo‘ladigan manzil 162.168.32.64",
+         "B bo‘lagi oxirida turadi",
+         "ABCD tartibi to‘g‘ri",
+         "A bo‘lagi birinchi turadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Nuqta bilan boshlangan bo‘lak («.64») birinchi bo‘la olmaydi; yig‘ilgan satrda 4 ta oktet, har biri 0–255 bo‘lishi kerak.",
+        "Yagona to‘g‘ri tartib: DACB."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "«25» bo‘lagidan keyin darhol «6.10» bo‘lagini qo‘yish mumkinmi?",
+       "qadamlar": [
+        "Bo‘laklar orasida nuqta yo‘q — raqamlar ulanadi: 256.",
+        "Oktetning eng katta qiymati 255."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "yo‘q, 256 hosil bo‘ladi — oktet 255 dan oshmaydi",
+         "ha, 256.10 to‘g‘ri qism",
+         "yo‘q, bo‘lak nuqta bilan tugashi shart",
+         "ha, oktet 999 gacha bo‘lishi mumkin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1758,8 +2347,9 @@
    "kod": "9.1.2.07",
    "turlar": [
     {
-     "nom": "Xususiy va ommaviy IP, DNS, IPv6",
+     "nom": "Xususiy va global IP",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1847,6 +2437,106 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Qaysi qator xususiy diapazonlarni ko‘rsatadi?",
+       "data": {
+        "options": [
+         "10.x, 172.16–31.x, 192.168.x",
+         "8.x, 9.x, 11.x",
+         "100.x, 200.x",
+         "1.x, 2.x, 3.x"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "RFC 1918.",
+        "Javob: 10.x, 172.16–31.x, 192.168.x."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Global («oq») IP-manzil nima?",
+       "data": {
+        "options": [
+         "Internetda yagona va marshrutlanadigan manzil",
+         "faqat lokal tarmoqda ishlaydigan manzil",
+         "noto‘g‘ri manzil",
+         "MAC-manzil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Public IP.",
+        "Javob: Internetda yagona va marshrutlanadigan manzil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Manzillar: 10.10.10.10, 100.43.5.7, 172.16.0.5, 192.168.100.1. Qaysi biri global («oq», Internetda ishlatiladigan) manzil bo‘la oladi?",
+       "data": {
+        "options": [
+         "100.43.5.7",
+         "10.10.10.10",
+         "172.16.0.5",
+         "192.168.100.1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Xususiy diapazonlar: 10.0.0.0/8, 172.16.0.0–172.31.255.255, 192.168.0.0/16 — ular lokal.",
+        "Javob: 100.43.5.7."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari xususiy (lokal) IP-manzillar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "10.5.1.20",
+         "192.168.0.15",
+         "172.20.3.4",
+         "8.8.4.4",
+         "195.158.1.7"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Xususiy oraliqlar: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+        "8.8.4.4 va 195.158.1.7 — ommaviy."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "DNS, NAT va IPv6",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "easy",
        "text": "IPv6 manzili necha bitdan iborat?",
@@ -1929,28 +2619,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Qaysi qator xususiy diapazonlarni ko‘rsatadi?",
-       "data": {
-        "options": [
-         "10.x, 172.16–31.x, 192.168.x",
-         "8.x, 9.x, 11.x",
-         "100.x, 200.x",
-         "1.x, 2.x, 3.x"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "RFC 1918.",
-        "Javob: 10.x, 172.16–31.x, 192.168.x."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
        "text": "IPv6 manzil qanday yoziladi?",
        "data": {
         "options": [
@@ -1971,48 +2639,57 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Global («oq») IP-manzil nima?",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
        "data": {
-        "options": [
-         "Internetda yagona va marshrutlanadigan manzil",
-         "faqat lokal tarmoqda ishlaydigan manzil",
-         "noto‘g‘ri manzil",
-         "MAC-manzil"
+        "left": [
+         "DNS",
+         "IPv6",
+         "xususiy (lokal) IP",
+         "DHCP"
+        ],
+        "right": [
+         "faqat ichki tarmoqda ishlatiladi (masalan, 192.168.x.x)",
+         "128 bitli manzil, o‘n oltilik yozuvda",
+         "domen nomini IP-manzilga aylantiradi",
+         "qurilmalarga IP-manzilni avtomatik beradi"
         ]
        },
        "answer": {
-        "keys": [
-         0
+        "pairs": [
+         2,
+         1,
+         0,
+         3
         ]
        },
        "qadamlar": [
-        "Public IP.",
-        "Javob: Internetda yagona va marshrutlanadigan manzil."
+        "IPv4 — 32 bit, IPv6 — 128 bit.",
+        "DNS — nom, DHCP — avtomatik manzil."
        ]
       },
       {
+       "difficulty": "hard",
+       "text": "2001:0db8:0000:0000:0000:0000:0000:0001 IPv6 manzilining qisqa yozuvi qaysi?",
+       "qadamlar": [
+        "Guruh boshidagi nollar tashlanadi.",
+        "Ketma-ket nolli guruhlar bir marta «::» bilan almashtiriladi."
+       ],
        "type": "single",
-       "difficulty": "medium",
-       "text": "Manzillar: 10.10.10.10, 100.43.5.7, 172.16.0.5, 192.168.100.1. Qaysi biri global («oq», Internetda ishlatiladigan) manzil bo‘la oladi?",
        "data": {
         "options": [
-         "100.43.5.7",
-         "10.10.10.10",
-         "172.16.0.5",
-         "192.168.100.1"
+         "2001:db8::1",
+         "2001:db8:1",
+         "2001::db8::1",
+         "2001:db8:0:1"
         ]
        },
        "answer": {
         "keys": [
          0
         ]
-       },
-       "qadamlar": [
-        "Xususiy diapazonlar: 10.0.0.0/8, 172.16.0.0–172.31.255.255, 192.168.0.0/16 — ular lokal.",
-        "Javob: 100.43.5.7."
-       ]
+       }
       }
      ]
     }

@@ -6,8 +6,9 @@
    "kod": "7.1.01",
    "turlar": [
     {
-     "nom": "Ma’lumotlar bazasi va MBBT",
+     "nom": "MBBT dasturlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -53,28 +54,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "MBBT nima?",
-       "data": {
-        "options": [
-         "ma’lumotlar bazasini boshqarish tizimi",
-         "matn muharriri",
-         "operatsion tizim",
-         "kompyuter qurilmasi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "DBMS.",
-        "Javob: ma’lumotlar bazasini boshqarish tizimi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Qaysi biri MBBT?",
        "data": {
         "options": [
@@ -97,28 +76,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Ma’lumotlar bazasi bilan ishlash uchun standart til qaysi?",
-       "data": {
-        "options": [
-         "SQL tili",
-         "HTML tili",
-         "CSS tili",
-         "LOGO tili"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Structured Query Language.",
-        "Javob: SQL tili."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Access 2007+ fayli kengaytmasi?",
        "data": {
         "options": [
@@ -136,6 +93,150 @@
        "qadamlar": [
         "Access database.",
         "Javob: «.accdb» kengaytmasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Qaysi biri ochiq kodli MBBT?",
+       "data": {
+        "options": [
+         "PostgreSQL",
+         "MS Access",
+         "Oracle (tijorat)",
+         "MS SQL Server (tijorat)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Open source.",
+        "Javob: PostgreSQL."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Eski Access fayli kengaytmasi?",
+       "data": {
+        "options": [
+         "«.mdb» kengaytmasi",
+         "«.accdb» kengaytmasi",
+         "«.dbf» (Excel)",
+         "«.xls» kengaytmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Access 97–2003.",
+        "Javob: «.mdb» kengaytmasi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "easy",
+       "text": "Qaysilari MBBT (ma’lumotlar bazasini boshqarish tizimi)? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "MySQL",
+         "PostgreSQL",
+         "MS Access",
+         "MS Word",
+         "Paint"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "MBBT — bazalar bilan ishlaydigan dasturlar.",
+        "Word va Paint — matn va grafik muharrirlari."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Alohida server o‘rnatilmaydigan, bazasi bitta faylda turadigan va mobil ilovalarda keng ishlatiladigan MBBT qaysi?",
+       "qadamlar": [
+        "PostgreSQL, Oracle va SQL Server — alohida server dasturi.",
+        "SQLite — ilova ichiga qo‘shiladigan kutubxona, baza bitta fayl."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "SQLite",
+         "PostgreSQL",
+         "Oracle Database",
+         "MS SQL Server"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Ma’lumotlar bazasi tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "MBBT nima?",
+       "data": {
+        "options": [
+         "ma’lumotlar bazasini boshqarish tizimi",
+         "matn muharriri",
+         "operatsion tizim",
+         "kompyuter qurilmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "DBMS.",
+        "Javob: ma’lumotlar bazasini boshqarish tizimi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ma’lumotlar bazasi bilan ishlash uchun standart til qaysi?",
+       "data": {
+        "options": [
+         "SQL tili",
+         "HTML tili",
+         "CSS tili",
+         "LOGO tili"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Structured Query Language.",
+        "Javob: SQL tili."
        ]
       },
       {
@@ -206,28 +307,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Qaysi biri ochiq kodli MBBT?",
-       "data": {
-        "options": [
-         "PostgreSQL",
-         "MS Access",
-         "Oracle (tijorat)",
-         "MS SQL Server (tijorat)"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Open source.",
-        "Javob: PostgreSQL."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "MB dan kerakli ma’lumotlarni ajratib olish nima deyiladi?",
        "data": {
@@ -271,26 +350,57 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "ma’lumotlar bazasi",
+         "MBBT",
+         "SQL",
+         "MS Access"
+        ],
+        "right": [
+         "ma’lumotlar bazasiga so‘rovlar tili",
+         "bazani yaratish va boshqarish dasturi",
+         "tartiblangan, o‘zaro bog‘langan ma’lumotlar to‘plami",
+         "relyatsion MBBT namunasi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Baza — ma’lumotlar, MBBT — uni boshqaradigan dastur.",
+        "SQL — so‘rovlar tili."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Pul o‘tkazmasida «bir hisobdan yechish» va «ikkinchisiga qo‘shish» amallari yo ikkalasi bajarilishi, yo hech biri bajarilmasligi kerak. Bu qaysi tushuncha?",
+       "qadamlar": [
+        "Indeks — qidiruvni tezlashtirish, replikatsiya — nusxalash.",
+        "«Hammasi yoki hech biri» — tranzaksiya."
+       ],
        "type": "single",
-       "difficulty": "medium",
-       "text": "Eski Access fayli kengaytmasi?",
        "data": {
         "options": [
-         "«.mdb» kengaytmasi",
-         "«.accdb» kengaytmasi",
-         "«.dbf» (Excel)",
-         "«.xls» kengaytmasi"
+         "tranzaksiya",
+         "indeks",
+         "replikatsiya",
+         "filtrlash"
         ]
        },
        "answer": {
         "keys": [
          0
         ]
-       },
-       "qadamlar": [
-        "Access 97–2003.",
-        "Javob: «.mdb» kengaytmasi."
-       ]
+       }
       }
      ]
     }
@@ -324,8 +434,9 @@
    "kod": "7.1.02",
    "turlar": [
     {
-     "nom": "Ma’lumotlar modellari",
+     "nom": "Misolga mos ma’lumotlar modeli",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -412,6 +523,112 @@
         "Javob: tarmoqli."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Oila shajarasi qaysi modelga yaxshi mos?",
+       "data": {
+        "options": [
+         "ierarxik",
+         "relyatsion",
+         "hujjatli",
+         "jadvalli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Daraxt.",
+        "Javob: ierarxik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Metro sxemasi (bekatlar va yo‘llar) qaysi modelga mos?",
+       "data": {
+        "options": [
+         "tarmoqli",
+         "ierarxik",
+         "relyatsion",
+         "chiziqli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Graf.",
+        "Javob: tarmoqli."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Misolni ma’lumotlar modeli bilan moslashtiring.",
+       "data": {
+        "left": [
+         "kompyuterdagi papkalar tuzilmasi",
+         "bir-biriga bog‘langan jadvallar",
+         "ijtimoiy tarmoqdagi do‘stlar aloqasi",
+         "bitta ro‘yxat ko‘rinishidagi jadval"
+        ],
+        "right": [
+         "jadvalli (yassi)",
+         "ierarxik",
+         "relyatsion",
+         "tarmoqli"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ierarxik — daraxt, tarmoqli — ixtiyoriy aloqalar, relyatsion — jadvallar.",
+        "Har bir misol tuzilmasini tasavvur qiling."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "O‘quvchi bir necha to‘garakka, to‘garakka esa ko‘p o‘quvchi qatnashadi. Bu bog‘liqlik relyatsion modelda qanday ifodalanadi?",
+       "qadamlar": [
+        "Relyatsion modelda katakda bitta qiymat bo‘ladi.",
+        "N:M bog‘lanish «o‘quvchi_id, togarak_id» maydonli alohida jadvalga ajratiladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "bitta katakka ro‘yxat yozib",
+         "to‘garaklarni papkalarga ajratib",
+         "ifodalab bo‘lmaydi",
+         "uchinchi — bog‘lovchi jadval bilan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Ma’lumotlar modellari tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -503,28 +720,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Oila shajarasi qaysi modelga yaxshi mos?",
-       "data": {
-        "options": [
-         "ierarxik",
-         "relyatsion",
-         "hujjatli",
-         "jadvalli"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Daraxt.",
-        "Javob: ierarxik."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Relyatsion modelning asosiy tushunchasi?",
        "data": {
         "options": [
@@ -589,26 +784,51 @@
        ]
       },
       {
-       "type": "single",
+       "type": "multiple",
        "difficulty": "medium",
-       "text": "Metro sxemasi (bekatlar va yo‘llar) qaysi modelga mos?",
+       "text": "Relyatsion model haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "tarmoqli",
-         "ierarxik",
-         "relyatsion",
-         "chiziqli"
+         "ma’lumotlar jadvallarda saqlanadi",
+         "jadvallar kalitlar orqali bog‘lanadi",
+         "so‘rovlar SQL tilida yoziladi",
+         "ma’lumotlar faqat daraxt ko‘rinishida",
+         "har bir yozuvning bir nechta otasi bor"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Graf.",
-        "Javob: tarmoqli."
+        "Relyatsion — jadval (munosabat) asosidagi model.",
+        "Daraxt — ierarxik, ko‘p ota — tarmoqli model."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Munosabatda (jadvalda) 6 ta atribut va 40 ta kortej bor. Uning darajasi va kardinal soni mos ravishda qancha?",
+       "qadamlar": [
+        "Daraja — atributlar (ustunlar) soni.",
+        "Kardinal son — kortejlar (qatorlar) soni."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "daraja 40, kardinal son 6",
+         "daraja 46, kardinal son 6",
+         "daraja 240, kardinal son 40",
+         "daraja 6, kardinal son 40"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -642,8 +862,9 @@
    "kod": "7.1.03",
    "turlar": [
     {
-     "nom": "Jadval, yozuv va maydon",
+     "nom": "Yozuv va maydonlarni sanash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -733,6 +954,89 @@
         "Ustunlar soni — 6."
        ]
       },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. So‘rov natijasida nechta yozuv (qator) chiqadi?",
+       "data": {
+        "hint": "Sonni kiriting",
+        "code": "SELECT * FROM teachers WHERE category = 'professor'",
+        "lang": "sql"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "WHERE shartini har yozuvga qo‘llaymiz.",
+        "Mos yozuvlar: 3 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Jadval foods(food_id, food_name, price_per_kg, full_weight, region, type): 1 Apple, 18000, 72, Uzbekistan, Golden; 2 Strawberry, 54000, 36, China, Allstar; 3 Grape, 34000, 51, Argentina, Concord; 4 Banana, 29000, 54, Brasil, Lady finger; 5 Lemon, 35000, 37, Spain, Lisbon. So‘rov natijasida nechta yozuv (qator) chiqadi?",
+       "data": {
+        "hint": "Sonni kiriting",
+        "code": "SELECT * FROM foods WHERE price_per_kg > 30000",
+        "lang": "sql"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "WHERE shartini har yozuvga qo‘llaymiz.",
+        "Mos yozuvlar: 3 ta."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "jadvalda 8 ta yozuv bor",
+         "jadvalda 6 ta maydon bor",
+         "experience maydoni sonli",
+         "jadvalda 6 ta yozuv bor",
+         "full_name maydoni sonli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Yozuvlar — qatorlar, maydonlar — ustunlar.",
+        "8 ta yozuv, 6 ta maydon."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Jadvalda 30 ta o‘quvchi: 18 tasining bahosi 5, 15 tasi qiz bola, 10 tasi ham qiz, ham bahosi 5. WHERE baho = 5 OR jins = 'q' sharti nechta yozuvni tanlaydi?",
+       "qadamlar": [
+        "Ikkalasi birga ikki marta sanalmasligi kerak.",
+        "18 + 15 − 10 = 23."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "23"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Jadval elementlari va maydon turlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -844,40 +1148,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. So‘rov natijasida nechta yozuv (qator) chiqadi?",
-       "data": {
-        "hint": "Sonni kiriting",
-        "code": "SELECT * FROM teachers WHERE category = 'professor'",
-        "lang": "sql"
-       },
-       "answer": {
-        "value": "3"
-       },
-       "qadamlar": [
-        "WHERE shartini har yozuvga qo‘llaymiz.",
-        "Mos yozuvlar: 3 ta."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Jadval foods(food_id, food_name, price_per_kg, full_weight, region, type): 1 Apple, 18000, 72, Uzbekistan, Golden; 2 Strawberry, 54000, 36, China, Allstar; 3 Grape, 34000, 51, Argentina, Concord; 4 Banana, 29000, 54, Brasil, Lady finger; 5 Lemon, 35000, 37, Spain, Lisbon. So‘rov natijasida nechta yozuv (qator) chiqadi?",
-       "data": {
-        "hint": "Sonni kiriting",
-        "code": "SELECT * FROM foods WHERE price_per_kg > 30000",
-        "lang": "sql"
-       },
-       "answer": {
-        "value": "3"
-       },
-       "qadamlar": [
-        "WHERE shartini har yozuvga qo‘llaymiz.",
-        "Mos yozuvlar: 3 ta."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "medium",
        "text": "Jadval tuzilmasi nima?",
@@ -920,6 +1190,59 @@
         "Currency.",
         "Javob: Денежный (valyuta)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Jadval elementini ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "yozuv",
+         "maydon",
+         "maydon turi",
+         "maydon nomi"
+        ],
+        "right": [
+         "ustundagi qiymatlar turi (son, matn, sana)",
+         "ustun sarlavhasi",
+         "jadvaldagi bitta ustun",
+         "jadvaldagi bitta qator"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Qator — yozuv, ustun — maydon.",
+        "Har maydonning nomi va turi bor."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "«+998901234567» ko‘rinishidagi telefon raqami uchun qaysi maydon turi to‘g‘ri va nega?",
+       "qadamlar": [
+        "Son turida «+» va bosh nollar yo‘qoladi.",
+        "Telefon ustida arifmetik amal bajarilmaydi — matnli tur."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "sonli — raqamlardan iborat",
+         "pul — uzun son sig‘adi",
+         "matnli — «+» saqlanadi, hisob-kitob qilinmaydi",
+         "hisoblagich — takrorlanmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -945,8 +1268,9 @@
    "kod": "7.1.04",
    "turlar": [
     {
-     "nom": "Kalitlar",
+     "nom": "Kalit turlari va xossalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1079,6 +1403,68 @@
       },
       {
        "type": "single",
+       "difficulty": "hard",
+       "text": "Tashqi kalit qiymati qanday bo‘lishi kerak?",
+       "data": {
+        "options": [
+         "bog‘langan jadvalda mavjud kalit qiymati (yoki bo‘sh)",
+         "istalgan son",
+         "faqat 0",
+         "faqat matn"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Referential integrity.",
+        "Javob: bog‘langan jadvalda mavjud kalit qiymati (yoki bo‘sh)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Kalit turini ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "birlamchi kalit",
+         "tashqi kalit",
+         "tarkibiy kalit",
+         "sun’iy kalit (id)"
+        ],
+        "right": [
+         "har yozuvni yagona aniqlaydi, takrorlanmaydi",
+         "faqat aniqlash uchun qo‘shilgan raqam",
+         "bir nechta maydondan iborat kalit",
+         "boshqa jadvalning birlamchi kalitiga havola"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Birlamchi — o‘z jadvalida, tashqi — boshqa jadvalga bog‘lanish.",
+        "Tarkibiy — bir nechta maydon birgalikda."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Kalitni tanlash va e’lon qilish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Indeks nima uchun?",
        "data": {
@@ -1189,28 +1575,6 @@
       },
       {
        "type": "single",
-       "difficulty": "hard",
-       "text": "Tashqi kalit qiymati qanday bo‘lishi kerak?",
-       "data": {
-        "options": [
-         "bog‘langan jadvalda mavjud kalit qiymati (yoki bo‘sh)",
-         "istalgan son",
-         "faqat 0",
-         "faqat matn"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Referential integrity.",
-        "Javob: bog‘langan jadvalda mavjud kalit qiymati (yoki bo‘sh)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "«Счётчик» turidagi maydon ko‘pincha nima sifatida ishlatiladi?",
        "data": {
@@ -1230,6 +1594,53 @@
         "AutoNumber PK.",
         "Javob: birlamchi kalit."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi maydonlar birlamchi kalit bo‘la oladi (har kishi uchun takrorlanmaydi)? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "JSHSHIR (shaxsiy raqam)",
+         "pasport seriya-raqami",
+         "talaba ID raqami",
+         "familiya",
+         "tug‘ilgan yil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Birlamchi kalit takrorlanmasligi va bo‘sh bo‘lmasligi kerak.",
+        "Familiya va tug‘ilgan yil takrorlanishi mumkin."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Baholar(oquvchi_id, fan_id, sana, baho): bir o‘quvchi bir fandan bir kunda bitta baho oladi. Birlamchi kalit qaysi?",
+       "qadamlar": [
+        "Alohida maydonlarning har biri takrorlanadi.",
+        "Uchta maydon birgalikda yozuvni yagona aniqlaydi — tarkibli kalit."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "oquvchi_id, fan_id va sana birgalikda",
+         "faqat oquvchi_id",
+         "oquvchi_id va baho birgalikda",
+         "faqat sana"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1263,8 +1674,9 @@
    "kod": "7.1.05",
    "turlar": [
     {
-     "nom": "Jadvallar orasidagi bog‘lanishlar",
+     "nom": "Misolga mos bog‘lanish turi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1363,6 +1775,149 @@
       },
       {
        "type": "single",
+       "difficulty": "easy",
+       "text": "Mijoz va uning buyurtmalari?",
+       "data": {
+        "options": [
+         "birga-ko‘p",
+         "birga-bir",
+         "ko‘pga-ko‘p",
+         "bog‘lanish yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1:M.",
+        "Javob: birga-ko‘p."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Sinf va sinf rahbari (har sinfda bitta rahbar, har o‘qituvchi bitta sinfga rahbar)?",
+       "data": {
+        "options": [
+         "birga-bir",
+         "birga-ko‘p",
+         "ko‘pga-ko‘p",
+         "bog‘lanish yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1:1.",
+        "Javob: birga-bir."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Mualliflar va kitoblar (kitobning bir necha muallifi bo‘lishi mumkin)?",
+       "data": {
+        "options": [
+         "ko‘pga-ko‘p",
+         "birga-bir",
+         "birga-ko‘p",
+         "bog‘lanish yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "M:M.",
+        "Javob: ko‘pga-ko‘p."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Bog‘lanishni bog‘lanish turi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "fuqaro va uning pasporti",
+         "sinf va o‘quvchilar",
+         "o‘quvchilar va fanlar"
+        ],
+        "right": [
+         "birga-bir (1:1)",
+         "ko‘pga-ko‘p (M:N)",
+         "birga-ko‘p (1:N)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har tomonda bitta yoki ko‘p yozuv mos kelishini tekshiring.",
+        "Ko‘pga-ko‘p oraliq jadval orqali amalga oshiriladi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Birga-ko‘p (1:N) bog‘lanishga qaysilar misol bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bo‘lim va xodimlar",
+         "muallif va uning kitoblari (har kitob bitta muallifli)",
+         "mijoz va uning buyurtmalari",
+         "fuqaro va pasport",
+         "talabalar va kurslar (har talaba ko‘p kursda)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "1:N — bir tomonda bitta, ikkinchisida ko‘p.",
+        "Pasport — 1:1, talaba–kurs — M:N."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "O‘quvchilar va to‘garaklar «ko‘pga-ko‘p» bog‘langan. Buni Access da amalga oshirish uchun jami nechta jadval kerak?",
+       "qadamlar": [
+        "O‘quvchilar, To‘garaklar va ularni bog‘lovchi jadval.",
+        "Jami 3 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Bog‘lanishni amalga oshirish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "medium",
        "text": "M:M bog‘lanish relyatsion MB da qanday amalga oshiriladi?",
        "data": {
@@ -1452,28 +2007,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Mijoz va uning buyurtmalari?",
-       "data": {
-        "options": [
-         "birga-ko‘p",
-         "birga-bir",
-         "ko‘pga-ko‘p",
-         "bog‘lanish yo‘q"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1:M.",
-        "Javob: birga-ko‘p."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Bog‘lanish qaysi maydonlar orqali?",
        "data": {
         "options": [
@@ -1491,50 +2024,6 @@
        "qadamlar": [
         "PK–FK.",
         "Javob: birlamchi kalit va tashqi kalit."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Sinf va sinf rahbari (har sinfda bitta rahbar, har o‘qituvchi bitta sinfga rahbar)?",
-       "data": {
-        "options": [
-         "birga-bir",
-         "birga-ko‘p",
-         "ko‘pga-ko‘p",
-         "bog‘lanish yo‘q"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1:1.",
-        "Javob: birga-bir."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Mualliflar va kitoblar (kitobning bir necha muallifi bo‘lishi mumkin)?",
-       "data": {
-        "options": [
-         "ko‘pga-ko‘p",
-         "birga-bir",
-         "birga-ko‘p",
-         "bog‘lanish yo‘q"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "M:M.",
-        "Javob: ko‘pga-ko‘p."
        ]
       },
       {
@@ -1591,8 +2080,9 @@
    "kod": "7.1.06",
    "turlar": [
     {
-     "nom": "MS Access obyektlari",
+     "nom": "Access obyektlari vazifasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1703,28 +2193,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Jadval maydonlari va turlarini o‘zgartirish rejimi?",
-       "data": {
-        "options": [
-         "konstruktor (Конструктор)",
-         "jadval rejimi",
-         "oldindan ko‘rish",
-         "SQL rejimi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Design view.",
-        "Javob: konstruktor (Конструктор)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Access da ma’lumotni forma orqali kiritish mumkinmi?",
        "data": {
@@ -1792,28 +2260,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "So‘rovni SQL matnida ko‘rish?",
-       "data": {
-        "options": [
-         "so‘rov → «Режим SQL»",
-         "Конструктор таблиц",
-         "Отчёт",
-         "Форма"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "SQL view.",
-        "Javob: so‘rov → «Режим SQL»."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Hisobotda guruhlash va jami (итоги) qo‘shish mumkinmi?",
        "data": {
         "options": [
@@ -1831,6 +2277,137 @@
        "qadamlar": [
         "Grouping.",
         "Javob: ha, mumkin."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Formaning asosi nima bo‘ladi?",
+       "data": {
+        "options": [
+         "jadval yoki so‘rov",
+         "hisobot",
+         "makros",
+         "modul"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Record source.",
+        "Javob: jadval yoki so‘rov."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "MS Access obyektini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "jadval (Таблица)",
+         "so‘rov (Запрос)",
+         "forma (Форма)",
+         "hisobot (Отчёт)",
+         "makros"
+        ],
+        "right": [
+         "amallarni avtomatlashtiradi",
+         "ma’lumotlarni saqlaydi",
+         "shart bo‘yicha ma’lumotlarni tanlaydi",
+         "ma’lumot kiritish uchun qulay oyna",
+         "chop etish uchun chiroyli ko‘rinish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         3,
+         4,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Jadval — saqlash, so‘rov — tanlash, forma — kiritish, hisobot — chop etish.",
+        "Makros — amallar ketma-ketligi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Har oy oxirida oy nomi so‘raladi va o‘sha oy ma’lumotlari guruhlanib qog‘ozga chiqariladi. Access da qaysi obyektlar birga ishlatiladi?",
+       "qadamlar": [
+        "Oy nomini so‘rash — parametrli so‘rov.",
+        "Guruhlab chop etish — hisobot (отчёт)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "jadval va modul",
+         "forma va makros",
+         "faqat jadval",
+         "parametrli so‘rov va hisobot"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Access ish rejimlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Jadval maydonlari va turlarini o‘zgartirish rejimi?",
+       "data": {
+        "options": [
+         "konstruktor (Конструктор)",
+         "jadval rejimi",
+         "oldindan ko‘rish",
+         "SQL rejimi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Design view.",
+        "Javob: konstruktor (Конструктор)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "So‘rovni SQL matnida ko‘rish?",
+       "data": {
+        "options": [
+         "so‘rov → «Режим SQL»",
+         "Конструктор таблиц",
+         "Отчёт",
+         "Форма"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "SQL view.",
+        "Javob: so‘rov → «Режим SQL»."
        ]
       },
       {
@@ -1856,26 +2433,51 @@
        ]
       },
       {
-       "type": "single",
+       "type": "multiple",
        "difficulty": "medium",
-       "text": "Formaning asosi nima bo‘ladi?",
+       "text": "MS Access da jadval qaysi rejimlarda ochiladi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "jadval yoki so‘rov",
-         "hisobot",
-         "makros",
-         "modul"
+         "Режим таблицы (ma’lumotlarni ko‘rish)",
+         "Конструктор (tuzilmani o‘zgartirish)",
+         "jadvalni ma’lumot kiritish uchun ochish",
+         "Слайд-шоу",
+         "Разметка страницы"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Record source.",
-        "Javob: jadval yoki so‘rov."
+        "Jadval — ma’lumot rejimi va konstruktor.",
+        "Слайд-шоу va Разметка — boshqa dasturlar rejimlari."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Konstruktorda tuzilgan so‘rovning SELECT matnini ko‘rish va tahrirlash uchun qaysi rejim ochiladi?",
+       "qadamlar": [
+        "Jadval rejimi natijani ko‘rsatadi, maket — forma va hisobot uchun.",
+        "SELECT matni — «Режим SQL»."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "«Режим таблицы»",
+         "«Режим макета»",
+         "«Режим SQL»",
+         "«Предварительный просмотр»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -1909,8 +2511,9 @@
    "kod": "7.1.07",
    "turlar": [
     {
-     "nom": "SQL: SELECT va WHERE",
+     "nom": "SELECT va WHERE so‘rovi natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2170,6 +2773,67 @@
         "Access — *, SQL — %.",
         "Javob: LIKE \"*n*\"."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. So‘rovni u qaytaradigan qatorlar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "SELECT * FROM teachers WHERE experience > 15",
+         "SELECT * FROM teachers WHERE category = 'professor'",
+         "SELECT * FROM teachers WHERE salary < 5500000",
+         "SELECT * FROM teachers WHERE experience BETWEEN 10 AND 14",
+         "SELECT * FROM teachers WHERE salary > 6000000"
+        ],
+        "right": [
+         "6",
+         "3",
+         "1",
+         "2",
+         "4"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         2,
+         4,
+         0
+        ]
+       },
+       "qadamlar": [
+        "WHERE sharti har yozuvga alohida tekshiriladi.",
+        "BETWEEN chegaralarni ham o‘z ichiga oladi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. SELECT full_name FROM teachers WHERE experience > 12 AND salary > 6700000 so‘rovi natijasida kimlar bor? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Akbarov Botir",
+         "Ashurov Umid",
+         "Usmonova Xadicha",
+         "Rahimov Farhod",
+         "Qurbonova Kamola",
+         "Rasulov Begzod",
+         "Akramova Malika"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1,
+         2,
+         6
+        ]
+       },
+       "qadamlar": [
+        "Ikkala shart ham bajarilishi kerak (AND).",
+        "Staj 12 dan katta va maosh 6 700 000 dan katta."
+       ]
       }
      ]
     }
@@ -2205,8 +2869,9 @@
    "kod": "7.1.08",
    "turlar": [
     {
-     "nom": "SQL: saralash, agregat va guruhlash",
+     "nom": "Saralash, agregat va guruhlash natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2475,6 +3140,62 @@
         "So‘rovni bajarib, agregat funksiyani hisoblaymiz.",
         "Natija: 10000."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. So‘rovni natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "SELECT COUNT(*) FROM teachers WHERE category = 'second category'",
+         "SELECT MAX(experience) FROM teachers",
+         "SELECT COUNT(DISTINCT category) FROM teachers",
+         "SELECT MIN(experience) FROM teachers WHERE category = 'professor'"
+        ],
+        "right": [
+         "2",
+         "22",
+         "12",
+         "4"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "COUNT — soni, MAX/MIN — eng katta/kichik, DISTINCT — takrorsiz.",
+        "Kategoriyalar: first, professor, assistant, second."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. SELECT category, COUNT(*) FROM teachers GROUP BY category natijasida qaysi qatorlar bor? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "professor, 3",
+         "first category, 2",
+         "second category, 2",
+         "assistant, 2",
+         "professor, 2"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "GROUP BY bir xil kategoriyalarni bitta qatorga yig‘adi.",
+        "professor — 3, first — 2, second — 2, assistant — 1."
+       ]
       }
      ]
     }
@@ -2503,8 +3224,9 @@
    "kod": "7.1.09",
    "turlar": [
     {
-     "nom": "Bog‘langan jadvallarda qidirish (JOIN)",
+     "nom": "JOIN so‘rovi natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2769,6 +3491,63 @@
         "WHERE shartini har yozuvga qo‘llaymiz.",
         "Mos yozuvlar: 3 ta."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. Jadval classes(class_id, name, teacher_id): 1 9-A, 1; 2 9-B, 3; 3 10-A, 3; 4 11-A, 6; 5 11-B, NULL. So‘rovni qaytaradigan qatorlar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "SELECT * FROM classes c JOIN teachers t ON c.teacher_id = t.id",
+         "SELECT * FROM classes c LEFT JOIN teachers t ON c.teacher_id = t.id",
+         "SELECT * FROM classes WHERE teacher_id IS NULL",
+         "SELECT DISTINCT t.id FROM classes c JOIN teachers t ON c.teacher_id = t.id"
+        ],
+        "right": [
+         "3",
+         "1",
+         "5",
+         "4"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "JOIN — faqat mosi bor qatorlar; LEFT JOIN — chap jadvalning hammasi.",
+        "NULL teacher_id ga mos o‘qituvchi yo‘q."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. Jadval classes(class_id, name, teacher_id): 1 9-A, 1; 2 9-B, 3; 3 10-A, 3; 4 11-A, 6; 5 11-B, NULL. SELECT t.full_name FROM classes c JOIN teachers t ON c.teacher_id = t.id natijasida kimlar bor? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Akbarov Botir",
+         "Ashurov Umid",
+         "Usmonova Xadicha",
+         "Rahimov Farhod",
+         "Qurbonova Kamola",
+         "Rasulov Begzod"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         2,
+         5
+        ]
+       },
+       "qadamlar": [
+        "teacher_id qiymatlari: 1, 3, 3, 6.",
+        "Shu id li o‘qituvchilar natijaga kiradi."
+       ]
       }
      ]
     }
@@ -2797,8 +3576,9 @@
    "kod": "7.1.10",
    "turlar": [
     {
-     "nom": "Ma’lumotlarni o‘zgartirish: INSERT, UPDATE, DELETE",
+     "nom": "O‘zgartirish so‘rovidan keyingi natija",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2963,6 +3743,63 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Jadval foods(food_id, food_name, price_per_kg, full_weight, region, type): 1 Apple, 18000, 72, Uzbekistan, Golden; 2 Strawberry, 54000, 36, China, Allstar; 3 Grape, 34000, 51, Argentina, Concord; 4 Banana, 29000, 54, Brasil, Lady finger; 5 Lemon, 35000, 37, Spain, Lisbon. Quyidagi buyruqlar bajarildi, so‘ng SELECT COUNT(*) FROM foods so‘rovi. Shundan keyin so‘rov natijasi?",
+       "data": {
+        "hint": "Sonni kiriting",
+        "code": "INSERT INTO foods VALUES (6, 'Kiwi', 40000, 20, 'Italy', 'Hayward');\nDELETE FROM foods WHERE full_weight > 50;",
+        "lang": "sql"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Buyruqlarni ketma-ket jadvalga qo‘llaymiz.",
+        "Natija: 3."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. Har buyruq alohida bajarildi. Buyruqni undan keyingi yozuvlar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "DELETE FROM teachers WHERE experience < 10",
+         "INSERT INTO teachers VALUES (9, 'Nazarov Ali', '1999-01-01', 'assistant', 1, 5000000)",
+         "DELETE FROM teachers WHERE category = 'professor'",
+         "UPDATE teachers SET salary = salary + 100000"
+        ],
+        "right": [
+         "8",
+         "9",
+         "6",
+         "5"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "DELETE — o‘chiradi, INSERT — qo‘shadi, UPDATE — sonni o‘zgartirmaydi.",
+        "Avval shartga mos yozuvlarni sanang."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "DML va DDL buyruqlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Jadvalga yangi yozuv qo‘shuvchi buyruq?",
@@ -3051,21 +3888,51 @@
        ]
       },
       {
-       "type": "open",
+       "type": "multiple",
        "difficulty": "medium",
-       "text": "Jadval foods(food_id, food_name, price_per_kg, full_weight, region, type): 1 Apple, 18000, 72, Uzbekistan, Golden; 2 Strawberry, 54000, 36, China, Allstar; 3 Grape, 34000, 51, Argentina, Concord; 4 Banana, 29000, 54, Brasil, Lady finger; 5 Lemon, 35000, 37, Spain, Lisbon. Quyidagi buyruqlar bajarildi, so‘ng SELECT COUNT(*) FROM foods so‘rovi. Shundan keyin so‘rov natijasi?",
+       "text": "Qaysi buyruqlar jadvaldagi ma’lumotni o‘zgartiradi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
-        "hint": "Sonni kiriting",
-        "code": "INSERT INTO foods VALUES (6, 'Kiwi', 40000, 20, 'Italy', 'Hayward');\nDELETE FROM foods WHERE full_weight > 50;",
-        "lang": "sql"
+        "options": [
+         "INSERT INTO",
+         "UPDATE … SET",
+         "DELETE FROM",
+         "SELECT",
+         "SELECT COUNT(*)"
+        ]
        },
        "answer": {
-        "value": "3"
+        "keys": [
+         0,
+         1,
+         2
+        ]
        },
        "qadamlar": [
-        "Buyruqlarni ketma-ket jadvalga qo‘llaymiz.",
-        "Natija: 3."
+        "DML buyruqlari: INSERT, UPDATE, DELETE.",
+        "SELECT — faqat o‘qiydi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "DELETE FROM oquvchi; va DROP TABLE oquvchi; buyruqlari farqi nimada?",
+       "qadamlar": [
+        "DELETE — DML: tuzilma qoladi.",
+        "DROP — DDL: jadval tuzilmasi bilan yo‘qoladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "DELETE jadvalni, DROP yozuvlarni o‘chiradi",
+         "ikkalasi ham faqat birinchi yozuvni o‘chiradi",
+         "farqi yo‘q",
+         "DELETE yozuvlarni o‘chiradi, DROP jadvalning o‘zini o‘chiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -3094,8 +3961,9 @@
    "kod": "7.1.11",
    "turlar": [
     {
-     "nom": "Normallashtirish",
+     "nom": "Normal shakllar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -3138,28 +4006,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Normallashtirishdan maqsad?",
-       "data": {
-        "options": [
-         "takrorlanish va anomaliyalarni kamaytirish",
-         "jadvalni chiroyli qilish",
-         "faylni siqish",
-         "parol qo‘yish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Normalization.",
-        "Javob: takrorlanish va anomaliyalarni kamaytirish."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -3224,6 +4070,87 @@
        "qadamlar": [
         "Partial dependency.",
         "Javob: tarkibli kalitli jadvallarda."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi jadval 1NF da?",
+       "data": {
+        "options": [
+         "har katakda bitta qiymat bo‘lgan jadval",
+         "bir katakda ro‘yxat bo‘lgan jadval",
+         "takrorlanuvchi ustun guruhlari bor jadval",
+         "sarlavhasiz jadval"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1NF.",
+        "Javob: har katakda bitta qiymat bo‘lgan jadval."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Normal shaklni talabi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "1NF",
+         "2NF",
+         "3NF"
+        ],
+        "right": [
+         "har katakda bitta (atomar) qiymat",
+         "kalit bo‘lmagan maydonlar bir-biriga bog‘liq emas (tranzitivlik yo‘q)",
+         "kalit bo‘lmagan maydonlar butun kalitga bog‘liq"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har keyingi shakl oldingisini talab qiladi.",
+        "1NF — atomarlik, 2NF — to‘liq bog‘liqlik, 3NF — tranzitivlik yo‘q."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Anomaliyalar va normallashtirish maqsadi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Normallashtirishdan maqsad?",
+       "data": {
+        "options": [
+         "takrorlanish va anomaliyalarni kamaytirish",
+         "jadvalni chiroyli qilish",
+         "faylni siqish",
+         "parol qo‘yish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Normalization.",
+        "Javob: takrorlanish va anomaliyalarni kamaytirish."
        ]
       },
       {
@@ -3295,28 +4222,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Qaysi jadval 1NF da?",
-       "data": {
-        "options": [
-         "har katakda bitta qiymat bo‘lgan jadval",
-         "bir katakda ro‘yxat bo‘lgan jadval",
-         "takrorlanuvchi ustun guruhlari bor jadval",
-         "sarlavhasiz jadval"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1NF.",
-        "Javob: har katakda bitta qiymat bo‘lgan jadval."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Ortiqchalik (redundancy) nima?",
        "data": {
         "options": [
@@ -3378,6 +4283,31 @@
        "qadamlar": [
         "Insert anomaly.",
         "Javob: kurs yo‘q talabani qo‘shib bo‘lmasligi (kurs maydoni kalitda)."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Normallashtirishning foydasi nimada? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "takrorlanuvchi ma’lumot kamayadi",
+         "o‘zgartirishdagi anomaliyalar kamayadi",
+         "ma’lumotlar yaxlitligi oshadi",
+         "jadvallar soni har doim kamayadi",
+         "so‘rovlar har doim tezlashadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Normallashtirish — jadvallarni to‘g‘ri bo‘lish.",
+        "Jadvallar soni odatda ortadi, tezlik har doim ham oshmaydi."
        ]
       }
      ]

@@ -16,12 +16,15 @@
     </div>
   </section>
 
-  {% if new_user %}
-  {# Birinchi kirishda: faol bo'lmagan akkaunt qoidasi haqida eslatma (yopilgach qayta chiqmaydi) #}
-  <div class="alert alert-yellow" role="note" x-data="{ hide: (() => { try { return !!localStorage.getItem('rm-6m-ok') } catch (e) { return false } })() }" x-show="!hide">
+  {% if notice_6m %}
+  {# 6 oylik qoida eslatmasi (20.12): faqat ro'yxatdan o'tish yoki kirishdan keyin bir marta; sahifa yangilansa chiqmaydi #}
+  <div class="alert alert-yellow" role="note" x-data="{ hide: false }" x-show="!hide">
     {{ icon("info") }}<span class="grow"><b>{{ _("Eslatma:") }}</b> {{ _("akkauntga") }} <b>{{ _("6 oy") }}</b> {{ _("davomida kirilmasa, u avtomatik o‘chiriladi. Undan 2 hafta oldin ogohlantiramiz.") }}</span>
-    <button class="icon-btn" type="button" aria-label="{{ _('Tushunarli') }}" @click="hide = true; try { localStorage.setItem('rm-6m-ok', '1') } catch (e) {}">{{ icon("x") }}</button>
+    <button class="icon-btn" type="button" aria-label="{{ _('Tushunarli') }}" @click="hide = true">{{ icon("x") }}</button>
   </div>
+  {% endif %}
+
+  {% if new_user %}
   {# ---------- Yangi foydalanuvchi: 3 qadam ---------- #}
   <section class="card card-pad stack" aria-labelledby="ob-title">
     <div class="row between wrap items-start">

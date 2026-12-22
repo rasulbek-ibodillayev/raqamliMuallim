@@ -36,7 +36,6 @@ NAV = {
     "user_groups": [
         (_l("O‘qish"), [
             ("user.tutor", _l("AI tutor"), "sparkle"),
-            ("user.sandbox", _l("Kod muhiti"), "code"),
             ("user.notes", _l("Eslatmalar"), "note"),
             ("user.offline", _l("Oflayn darslar"), "download"),
             ("user.discussions", _l("Muhokamalar"), "message"),
@@ -46,17 +45,14 @@ NAV = {
             ("user.errors", _l("Xatolar analitikasi"), "target"),
             ("user.objections", _l("E’tirozlarim"), "flag"),
             ("user.certificates", _l("Sertifikatlarim"), "award"),
-            ("user.att_result", _l("Attestatsiya natijam"), "check-circle"),
         ]),
     ],
     # Ekspert: kontent (mavzular, darslar, savollar) va sifat nazorati
     "expert": [
+        # 19.12 («19122026-1.docx»): faqat 4 bo'lim — Savollar banki, Mavzular, E'tirozlar, Profil (alohida)
         ("expert.questions", _l("Savollar banki"), "database", None),
-        ("expert.topics", _l("Mavzular va darslar"), "book", None),
+        ("expert.types", _l("Mavzular"), "book", None),
         ("expert.objections", _l("E’tirozlar"), "flag", None),
-        ("expert.solutions", _l("Yechimlar"), "check-circle", None),
-        ("expert.att_queue", _l("Attestatsiya savollari"), "inbox", None),
-        ("expert.types", _l("Masala turlari"), "layers", None),
     ],
     # Admin: foydalanuvchilar, ekspertlar, statistika va tizim sozlamalari (kontent bilan ishlamaydi)
     "admin": [
@@ -64,8 +60,6 @@ NAV = {
         ("admin.users", _l("Foydalanuvchilar"), "users", None),
         ("admin.experts", _l("Ekspertlar"), "shield", None),
         ("admin.settings", _l("Sozlamalar"), "settings", None),
-        ("admin.journal", _l("Jurnal"), "list", None),
-        ("admin.jobs", _l("Fon vazifalari"), "refresh", None),
         ("admin.att", _l("Attestatsiya savollari"), "upload", None),
         ("admin.att_stats", _l("Attestatsiya tahlili"), "graph", None),
     ],
@@ -222,6 +216,7 @@ TEST_TYPES = {
     "exam": ("Attestatsiya testi", "clock"), "interim": ("Oraliq sinov testi", "flag"), "weekly": ("Haftalik test", "calendar"),
     "optional": ("Ixtiyoriy test", "settings"), "monthly": ("Oylik test", "calendar"), "final": ("Yakuniy diagnostika", "award"),
     "errors": ("Xatolar ustida ishlash", "target"), "lesson": ("Dars testi", "note"),
+    "oqim": ("Dars testi", "note"),
 }
 
 # «Natijalarim»: dastlabki diagnostikadan boshlab barcha turdagi yakunlangan testlar (type — TEST_TYPES kaliti).

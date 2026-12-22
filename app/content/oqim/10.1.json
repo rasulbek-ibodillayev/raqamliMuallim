@@ -6,8 +6,9 @@
    "kod": "10.1.01",
    "turlar": [
     {
-     "nom": "Veb-sahifa va HTML hujjat",
+     "nom": "HTML hujjat tuzilishi teglari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -106,6 +107,162 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Hujjat HTML5 ekanini bildiruvchi birinchi qator?",
+       "data": {
+        "options": [
+         "<!DOCTYPE html>",
+         "<html5>",
+         "<?xml?>",
+         "<head>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Doctype.",
+        "Javob: <!DOCTYPE html>."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kodlash (UTF-8) qaysi tegda ko‘rsatiladi?",
+       "data": {
+        "options": [
+         "<meta charset=\"UTF-8\">",
+         "<title charset>",
+         "<body utf>",
+         "<p charset>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Meta.",
+        "Javob: <meta charset=\"UTF-8\">."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Sahifaga CSS faylni ulash tegi?",
+       "data": {
+        "options": [
+         "<link rel=\"stylesheet\" href=\"…\">",
+         "<css src=\"…\">",
+         "<style src=\"…\">",
+         "<script href=\"…\">"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Link.",
+        "Javob: <link rel=\"stylesheet\" href=\"…\">."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "HTML tegini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "<html>",
+         "<head>",
+         "<title>",
+         "<body>",
+         "<!DOCTYPE html>"
+        ],
+        "right": [
+         "xizmat ma’lumotlari (sarlavha, kodlash, uslublar)",
+         "brauzer varag‘idagi sarlavha",
+         "sahifada ko‘rinadigan mazmun",
+         "hujjat HTML5 ekanini bildiradi",
+         "butun hujjatni o‘raydigan ildiz teg"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         4,
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "HTML hujjat tuzilishi: DOCTYPE → html → head + body.",
+        "title — varaq nomi, body — ko‘rinadigan qism."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "<head> ichida odatda qaysi teglar bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "<title>",
+         "<meta charset=\"utf-8\">",
+         "<link rel=\"stylesheet\">",
+         "<h1>",
+         "<table>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "head — xizmat ma’lumotlari.",
+        "h1 va table — body ichidagi mazmun."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "<title> va <h1> teglari farqi nimada?",
+       "qadamlar": [
+        "<title> — <head> ichida, sahifa tanasida ko‘rinmaydi.",
+        "<h1> — <body> ichida, matn sarlavhasi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "title — sahifadagi sarlavha, h1 — vkladka nomi",
+         "ikkalasi ham faqat sahifada ko‘rinadi",
+         "title — brauzer vkladkasidagi nom, h1 — sahifadagi sarlavha",
+         "farqi yo‘q, ikkalasi head ichida yoziladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "HTML tili asoslari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Veb-sahifalar uchun keng tarqalgan fayl kengaytmasi?",
        "data": {
@@ -172,50 +329,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Hujjat HTML5 ekanini bildiruvchi birinchi qator?",
-       "data": {
-        "options": [
-         "<!DOCTYPE html>",
-         "<html5>",
-         "<?xml?>",
-         "<head>"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Doctype.",
-        "Javob: <!DOCTYPE html>."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Kodlash (UTF-8) qaysi tegda ko‘rsatiladi?",
-       "data": {
-        "options": [
-         "<meta charset=\"UTF-8\">",
-         "<title charset>",
-         "<body utf>",
-         "<p charset>"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Meta.",
-        "Javob: <meta charset=\"UTF-8\">."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "HTML hujjatni nima ochib ko‘rsatadi?",
        "data": {
@@ -261,28 +374,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Sahifaga CSS faylni ulash tegi?",
-       "data": {
-        "options": [
-         "<link rel=\"stylesheet\" href=\"…\">",
-         "<css src=\"…\">",
-         "<style src=\"…\">",
-         "<script href=\"…\">"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Link.",
-        "Javob: <link rel=\"stylesheet\" href=\"…\">."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
        "text": "HTML da izoh qanday yoziladi?",
        "data": {
         "options": [
@@ -301,6 +392,28 @@
         "Comment.",
         "Javob: <!-- izoh -->."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "<p>Bir <b>ikki</p></b> yozuvida qanday xato bor?",
+       "qadamlar": [
+        "Oxirgi ochilgan teg birinchi yopiladi.",
+        "To‘g‘risi: <p>Bir <b>ikki</b></p>."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<b> tegi yopilmagan",
+         "<p> ichida matn yozib bo‘lmaydi",
+         "teglar noto‘g‘ri tartibda yopilgan",
+         "teglar katta harfda yozilishi kerak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -329,8 +442,9 @@
    "kod": "10.1.02",
    "turlar": [
     {
-     "nom": "Teglar va atributlar: matn formatlash",
+     "nom": "Formatlangan matn natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -497,6 +611,64 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Brauzerda faqat og‘ma shriftda (qalin ham, tagchiziqli ham emas) ko‘rinadigan harflarni yozing (tartib bilan, bo‘shliqsiz).",
+       "data": {
+        "hint": "Harflarni kiriting",
+        "code": "<em>K</em><b><cite>L</cite></b><u><i>M</i></u><var>N</var><strong>O</strong>",
+        "lang": "html"
+       },
+       "answer": {
+        "value": "KN"
+       },
+       "qadamlar": [
+        "Har harf atrofidagi ochiq teglarni yozamiz: og‘ma — i, em, cite; qalin — b, strong; tagchiziq — u.",
+        "Faqat og‘ma: KN."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Brauzerda ham og‘ma, ham qalin shriftda ko‘rinadigan rim sonlari yig‘indisini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "<i><b>XIX</b></i><cite>XI</cite><b>VI</b><em><strong>IX</strong></em>",
+        "lang": "html"
+       },
+       "answer": {
+        "value": "28"
+       },
+       "qadamlar": [
+        "Mos kelganlar: XIX = 19, IX = 9.",
+        "Yig‘indi: 28."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "<b>A</b><i>B</i><u>C</u> kodida og‘ma shriftda ko‘rinadigan harfni yozing.",
+       "qadamlar": [
+        "<b> — qalin, <u> — tagchiziqli.",
+        "<i> — og‘ma: B."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "B"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Formatlash teglari va atributlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Matn ustiga chiziq chizish teglari?",
@@ -563,23 +735,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Brauzerda faqat og‘ma shriftda (qalin ham, tagchiziqli ham emas) ko‘rinadigan harflarni yozing (tartib bilan, bo‘shliqsiz).",
-       "data": {
-        "hint": "Harflarni kiriting",
-        "code": "<em>K</em><b><cite>L</cite></b><u><i>M</i></u><var>N</var><strong>O</strong>",
-        "lang": "html"
-       },
-       "answer": {
-        "value": "KN"
-       },
-       "qadamlar": [
-        "Har harf atrofidagi ochiq teglarni yozamiz: og‘ma — i, em, cite; qalin — b, strong; tagchiziq — u.",
-        "Faqat og‘ma: KN."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "medium",
        "text": "<cite> tegi nimani bildiradi?",
@@ -624,21 +779,88 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Brauzerda ham og‘ma, ham qalin shriftda ko‘rinadigan rim sonlari yig‘indisini toping.",
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Matn formatlash tegini natija bilan moslashtiring.",
        "data": {
-        "hint": "Faqat sonni kiriting",
-        "code": "<i><b>XIX</b></i><cite>XI</cite><b>VI</b><em><strong>IX</strong></em>",
-        "lang": "html"
+        "left": [
+         "<b>",
+         "<i>",
+         "<u>",
+         "<sup>",
+         "<sub>",
+         "<del>"
+        ],
+        "right": [
+         "yuqori indeks (x³)",
+         "qalin",
+         "tagiga chizilgan",
+         "ustidan chizilgan",
+         "pastki indeks (H₂O)",
+         "kursiv"
+        ]
        },
        "answer": {
-        "value": "28"
+        "pairs": [
+         1,
+         5,
+         2,
+         0,
+         4,
+         3
+        ]
        },
        "qadamlar": [
-        "Mos kelganlar: XIX = 19, IX = 9.",
-        "Yig‘indi: 28."
+        "b — bold, i — italic, u — underline.",
+        "sup — superscript, sub — subscript."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi teglar matnni qalin yoki ajratilgan qilib ko‘rsatadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "<b>",
+         "<strong>",
+         "<mark>",
+         "<br>",
+         "<hr>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "strong — muhim (qalin), mark — sariq fon bilan ajratish.",
+        "br — qator uzish, hr — gorizontal chiziq."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "H<sub>2</sub>O va m<sup>2</sup> brauzerda qanday ko‘rinadi?",
+       "qadamlar": [
+        "<sub> — pastki indeks.",
+        "<sup> — yuqori indeks (daraja)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "H²O va m₂",
+         "H₂O va m₂",
+         "H₂O va m²",
+         "H2O va m2"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -667,8 +889,9 @@
    "kod": "10.1.03",
    "turlar": [
     {
-     "nom": "Sarlavha, abzats va ro‘yxatlar",
+     "nom": "Ro‘yxat bandlari belgisi va soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -789,6 +1012,84 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "<ul><li>Olma</li><li>Anor</li><li>Behi<ul><li>Banan</li><li>Ananas</li><li>Kivi</li></ul></li></ul> — sahifada nechta band ko‘rinadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Tashqi ro‘yxat: 3 band; Behi ichida: 3 band.",
+        "Jami 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "<ol type=\"I\" start=\"9\"> ning ikkinchi bandi belgisi?",
+       "data": {
+        "hint": "Belgini kiriting"
+       },
+       "answer": {
+        "value": "X"
+       },
+       "qadamlar": [
+        "9 — IX, 10 — X."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "<ol start=\"3\" type=\"A\"><li>…</li><li>…</li><li>…</li></ol> ro‘yxati haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "birinchi element «C» bilan belgilanadi",
+         "oxirgi element «E» bilan belgilanadi",
+         "bu raqamlangan ro‘yxat",
+         "birinchi element «A» bilan belgilanadi",
+         "bu markerli ro‘yxat"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "start — boshlanish raqami, type=\"A\" — katta harflar.",
+        "3-harf — C, keyin D, E."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "<ol type=\"I\" start=\"8\"> ro‘yxatining uchinchi bandi qanday belgi bilan boshlanadi? Belgini yozing.",
+       "qadamlar": [
+        "Boshlanishi 8, uchinchi band: 8, 9, 10.",
+        "Rim raqamida 10 = X."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "X"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Sarlavha, abzats va ro‘yxat teglari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Eng katta sarlavha tegi?",
@@ -855,21 +1156,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "<ul><li>Olma</li><li>Anor</li><li>Behi<ul><li>Banan</li><li>Ananas</li><li>Kivi</li></ul></li></ul> — sahifada nechta band ko‘rinadi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "6"
-       },
-       "qadamlar": [
-        "Tashqi ro‘yxat: 3 band; Behi ichida: 3 band.",
-        "Jami 6."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "medium",
        "text": "Kvadrat markerli ro‘yxat?",
@@ -914,18 +1200,53 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "<ol type=\"I\" start=\"9\"> ning ikkinchi bandi belgisi?",
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Tegni vazifasi bilan moslashtiring.",
        "data": {
-        "hint": "Belgini kiriting"
+        "left": [
+         "<h1>",
+         "<p>",
+         "<ul>",
+         "<ol>",
+         "<li>"
+        ],
+        "right": [
+         "eng katta sarlavha",
+         "raqamlangan ro‘yxat",
+         "markerli ro‘yxat",
+         "abzats",
+         "ro‘yxat elementi"
+        ]
        },
        "answer": {
-        "value": "X"
+        "pairs": [
+         0,
+         3,
+         2,
+         1,
+         4
+        ]
        },
        "qadamlar": [
-        "9 — IX, 10 — X."
+        "h1–h6 — sarlavhalar, h1 eng kattasi.",
+        "ul — unordered, ol — ordered."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "<ol reversed> ro‘yxatida 5 ta band bor. Birinchi band qaysi raqam bilan belgilanadi?",
+       "qadamlar": [
+        "reversed — raqamlash teskari: 5, 4, 3, 2, 1.",
+        "Birinchi band — 5."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
       }
      ]
     }
@@ -951,8 +1272,9 @@
    "kod": "10.1.04",
    "turlar": [
     {
-     "nom": "Giperhavolalar",
+     "nom": "Havola turini yozish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1008,28 +1330,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Havola manzili qaysi atributda?",
-       "data": {
-        "options": [
-         "href",
-         "src",
-         "alt",
-         "link"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Hypertext reference.",
-        "Javob: href."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Elektron pochtaga havola?",
        "data": {
         "options": [
@@ -1069,50 +1369,6 @@
        "qadamlar": [
         "Anchor.",
         "Javob: <a href=\"#natija\">."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Havola ustiga sichqoncha kelganda chiqadigan maslahat atributi?",
-       "data": {
-        "options": [
-         "title",
-         "alt",
-         "href",
-         "target"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Tooltip.",
-        "Javob: title."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Facebook ning rasmiy sayti manzili?",
-       "data": {
-        "options": [
-         "facebook.com",
-         "facebook.uz",
-         "fb.org",
-         "facebook.net"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Domain.",
-        "Javob: facebook.com."
        ]
       },
       {
@@ -1182,6 +1438,137 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Havolani u ochadigan narsa bilan moslashtiring.",
+       "data": {
+        "left": [
+         "<a href=\"https://edu.uz\">",
+         "<a href=\"#bob2\">",
+         "<a href=\"mailto:ali@mail.uz\">",
+         "<a href=\"tel:+998901234567\">",
+         "<a href=\"fayl.pdf\" download>"
+        ],
+        "right": [
+         "telefon qo‘ng‘irog‘i",
+         "pochta dasturida xat yozish",
+         "faylni yuklab olish",
+         "boshqa sayt",
+         "shu sahifadagi id=\"bob2\" joy"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         4,
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "href — havola manzili.",
+        "# — sahifa ichidagi joy, mailto — pochta, tel — telefon."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Boshqa sahifa (kitob.html) ichidagi id=\"bob2\" bo‘lgan joyga havola qaysi?",
+       "qadamlar": [
+        "Avval fayl nomi, keyin «#» va id.",
+        "«?» — so‘rov parametri, id atributi havola bermaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<a href=\"#kitob.html/bob2\">",
+         "<a href=\"kitob.html#bob2\">",
+         "<a id=\"kitob.html#bob2\">",
+         "<a href=\"kitob.html?bob2\">"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Havola teglari va atributlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Havola manzili qaysi atributda?",
+       "data": {
+        "options": [
+         "href",
+         "src",
+         "alt",
+         "link"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hypertext reference.",
+        "Javob: href."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Havola ustiga sichqoncha kelganda chiqadigan maslahat atributi?",
+       "data": {
+        "options": [
+         "title",
+         "alt",
+         "href",
+         "target"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tooltip.",
+        "Javob: title."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Facebook ning rasmiy sayti manzili?",
+       "data": {
+        "options": [
+         "facebook.com",
+         "facebook.uz",
+         "fb.org",
+         "facebook.net"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Domain.",
+        "Javob: facebook.com."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Havola tegining nomi?",
@@ -1246,6 +1633,31 @@
         "Download.",
         "Javob: download."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "<a href=\"https://edu.uz\" target=\"_blank\">EDU</a> havolasi haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "yangi varaqda ochiladi",
+         "sahifada «EDU» matni ko‘rinadi",
+         "manzil href atributida",
+         "joriy varaqni yopadi",
+         "rasm sifatida ko‘rinadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "target=\"_blank\" — yangi varaq.",
+        "Teglar orasidagi matn — havola matni."
+       ]
       }
      ]
     }
@@ -1279,8 +1691,9 @@
    "kod": "10.1.05",
    "turlar": [
     {
-     "nom": "Rasm va multimedia",
+     "nom": "Rasm atributlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1355,6 +1768,149 @@
         "Javob: «alt» tegi."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Rasm kengligi atributi?",
+       "data": {
+        "options": [
+         "width",
+         "size",
+         "length",
+         "w"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Width.",
+        "Javob: width."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Rasmni sahifa kengligiga moslash?",
+       "data": {
+        "options": [
+         "width=\"100%\"",
+         "width=\"full\"",
+         "size=\"max\"",
+         "fit=\"page\""
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Percent.",
+        "Javob: width=\"100%\"."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "<img> tegi qanday teg?",
+       "data": {
+        "options": [
+         "yakka (yopilmaydigan)",
+         "juft",
+         "ro‘yxat tegi",
+         "jadval tegi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Void.",
+        "Javob: yakka (yopilmaydigan)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Rasmni chapga surib, matnni o‘ngdan oqizish?",
+       "data": {
+        "options": [
+         "style=\"float: left\"",
+         "align=\"top\"",
+         "src=\"left\"",
+         "alt=\"left\""
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Float.",
+        "Javob: style=\"float: left\"."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "<img> atributini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "src",
+         "alt",
+         "width",
+         "title"
+        ],
+        "right": [
+         "rasm fayli manzili",
+         "rasm ochilmasa ko‘rinadigan matn",
+         "sichqoncha olib kelinganda chiqadigan izoh",
+         "rasm kengligi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "src — source, alt — alternative.",
+        "width — kenglik, title — maslahat matni."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Asl o‘lchami 800 × 600 bo‘lgan rasmga faqat width=\"400\" berildi. Brauzerda balandligi necha piksel bo‘ladi?",
+       "qadamlar": [
+        "Balandlik berilmasa, nisbat saqlanadi.",
+        "600 · (400 / 800) = 300."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "300"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Multimedia teglari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -1446,28 +2002,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Rasm kengligi atributi?",
-       "data": {
-        "options": [
-         "width",
-         "size",
-         "length",
-         "w"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Width.",
-        "Javob: width."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Video qayta-qayta takrorlanishi uchun?",
        "data": {
         "options": [
@@ -1510,70 +2044,51 @@
        ]
       },
       {
-       "type": "single",
+       "type": "multiple",
        "difficulty": "medium",
-       "text": "Rasmni sahifa kengligiga moslash?",
+       "text": "Qaysi teglar multimedia qo‘yadi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "width=\"100%\"",
-         "width=\"full\"",
-         "size=\"max\"",
-         "fit=\"page\""
+         "<video>",
+         "<audio>",
+         "<iframe> (masalan, YouTube video)",
+         "<table>",
+         "<form>"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Percent.",
-        "Javob: width=\"100%\"."
+        "video, audio va iframe — media yoki tashqi sahifa.",
+        "table va form — jadval va forma."
        ]
       },
       {
+       "difficulty": "hard",
+       "text": "Video sahifa ochilishi bilan ovozsiz boshlanib, takrorlanib turishi uchun qaysi yozuv to‘g‘ri?",
+       "qadamlar": [
+        "autoplay — o‘zi boshlanadi, muted — ovozsiz, loop — takrorlanadi.",
+        "Brauzerlar avtomatik ijroni odatda faqat muted bilan ruxsat etadi."
+       ],
        "type": "single",
-       "difficulty": "easy",
-       "text": "<img> tegi qanday teg?",
        "data": {
         "options": [
-         "yakka (yopilmaydigan)",
-         "juft",
-         "ro‘yxat tegi",
-         "jadval tegi"
+         "<video src=\"a.mp4\" controls poster>",
+         "<video src=\"a.mp4\" autoplay muted loop>",
+         "<audio src=\"a.mp4\" autoplay>",
+         "<video href=\"a.mp4\" start repeat>"
         ]
        },
        "answer": {
         "keys": [
-         0
+         1
         ]
-       },
-       "qadamlar": [
-        "Void.",
-        "Javob: yakka (yopilmaydigan)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Rasmni chapga surib, matnni o‘ngdan oqizish?",
-       "data": {
-        "options": [
-         "style=\"float: left\"",
-         "align=\"top\"",
-         "src=\"left\"",
-         "alt=\"left\""
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Float.",
-        "Javob: style=\"float: left\"."
-       ]
+       }
       }
      ]
     }
@@ -1607,8 +2122,9 @@
    "kod": "10.1.06",
    "turlar": [
     {
-     "nom": "Jadvallar: kataklar va kengliklar",
+     "nom": "Jadval kataklarini hisoblash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1801,6 +2317,55 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "<table><tr><td colspan=3>A</td></tr><tr><td>B</td><td>C</td><td>D</td></tr></table> — nechta td tegi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "1-qatorda 1, 2-qatorda 3.",
+        "Jami 4."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Jadvalda 3 ta qator: 1-qatorda 3 ta oddiy <td>; 2-qatorda <td colspan=\"2\"> va <td>; 3-qatorda <td colspan=\"3\">. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "jadvalda 3 ta ustun bor",
+         "jami 6 ta <td> tegi bor",
+         "3-qatordagi katak butun kenglikni egallaydi",
+         "jadvalda 6 ta ustun bor",
+         "2-qatorda 3 ta katak ko‘rinadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ustunlar soni — qatordagi colspan lar yig‘indisi.",
+        "1-qator: 1 + 1 + 1 = 3."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Jadval teglari va atributlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Gorizontal yonma-yon kataklarni birlashtirish atributi?",
@@ -1867,21 +2432,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "<table><tr><td colspan=3>A</td></tr><tr><td>B</td><td>C</td><td>D</td></tr></table> — nechta td tegi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "1-qatorda 1, 2-qatorda 3.",
-        "Jami 4."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "medium",
        "text": "Jadval nomini (sarlavhasini) jadval ustida ko‘rsatish tegi?",
@@ -1902,6 +2452,55 @@
         "Caption.",
         "Javob: <caption>."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Jadval tegini yoki atributini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "<tr>",
+         "<td>",
+         "<th>",
+         "colspan",
+         "rowspan"
+        ],
+        "right": [
+         "oddiy katak",
+         "sarlavha katagi",
+         "jadval qatori",
+         "kataklarni gorizontal birlashtirish",
+         "kataklarni vertikal birlashtirish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         1,
+         3,
+         4
+        ]
+       },
+       "qadamlar": [
+        "tr — table row, td — table data, th — table header.",
+        "col — ustun, row — qator."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "3 × 3 kataklik jadvalning birinchi katagiga rowspan=\"2\" colspan=\"2\" berildi. Jadvalda jami nechta <td> yoziladi?",
+       "qadamlar": [
+        "Birlashgan katak 4 ta o‘rinni egallaydi.",
+        "9 − 4 + 1 = 6."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       }
       }
      ]
     }
@@ -1931,8 +2530,9 @@
    "kod": "10.1.07",
    "turlar": [
     {
-     "nom": "Formalar",
+     "nom": "Forma elementlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2098,28 +2698,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Maydonni majburiy qilish atributi?",
-       "data": {
-        "options": [
-         "required",
-         "placeholder",
-         "value",
-         "disabled"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Required.",
-        "Javob: required."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Ochiluvchi ro‘yxat elementi?",
        "data": {
         "options": [
@@ -2137,6 +2715,140 @@
        "qadamlar": [
         "Option.",
         "Javob: <option>."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sana tanlash maydoni?",
+       "data": {
+        "options": [
+         "<input type=\"date\">",
+         "<input type=\"time\"> (sana)",
+         "<calendar>",
+         "<date>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Date.",
+        "Javob: <input type=\"date\">."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "<input> turini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "type=\"password\"",
+         "type=\"radio\"",
+         "type=\"checkbox\"",
+         "type=\"email\"",
+         "type=\"submit\""
+        ],
+        "right": [
+         "parol (yashirin belgilar)",
+         "elektron pochta manzili",
+         "formani yuborish tugmasi",
+         "bir nechta variantni belgilash",
+         "bir nechta variantdan bittasini tanlash"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         4,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Tur nomi maydon vazifasini aytadi.",
+        "radio — bitta, checkbox — bir nechta."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari forma elementlari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "<input>",
+         "<select>",
+         "<textarea>",
+         "<img>",
+         "<nav>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Forma elementlari ma’lumot kiritadi.",
+        "img — rasm, nav — navigatsiya."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Foydalanuvchi 3 ta ko‘rinib turgan variantdan faqat bittasini tanlashi kerak. Qaysi element mos?",
+       "qadamlar": [
+        "checkbox bir nechtasini tanlashga ruxsat beradi.",
+        "Bir xil name li radio — faqat bittasi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "uchta <input type=\"checkbox\">",
+         "bitta <input type=\"text\">",
+         "bir xil name li <input type=\"radio\">",
+         "<textarea> maydoni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Forma atributlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Maydonni majburiy qilish atributi?",
+       "data": {
+        "options": [
+         "required",
+         "placeholder",
+         "value",
+         "disabled"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Required.",
+        "Javob: required."
        ]
       },
       {
@@ -2206,26 +2918,26 @@
        ]
       },
       {
+       "difficulty": "hard",
+       "text": "Parol yuboriladigan formada nega method=\"get\" ishlatilmaydi?",
+       "qadamlar": [
+        "GET ma’lumotni manzilga «?parol=…» ko‘rinishida qo‘shadi.",
+        "POST ma’lumotni so‘rov tanasida yuboradi."
+       ],
        "type": "single",
-       "difficulty": "easy",
-       "text": "Sana tanlash maydoni?",
        "data": {
         "options": [
-         "<input type=\"date\">",
-         "<input type=\"time\"> (sana)",
-         "<calendar>",
-         "<date>"
+         "parol URL da ochiq ko‘rinib qoladi",
+         "get faqat rasm yuboradi",
+         "get bilan forma ishlamaydi",
+         "get faqat raqam qabul qiladi"
         ]
        },
        "answer": {
         "keys": [
          0
         ]
-       },
-       "qadamlar": [
-        "Date.",
-        "Javob: <input type=\"date\">."
-       ]
+       }
       }
      ]
     }
@@ -2259,8 +2971,9 @@
    "kod": "10.1.08",
    "turlar": [
     {
-     "nom": "Semantik teglar",
+     "nom": "Semantik teglar vazifasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2425,6 +3138,118 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Sahifa boshi (logotip, sarlavha)?",
+       "data": {
+        "options": [
+         "<header>",
+         "<head>",
+         "<title>",
+         "<h1> (faqat)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Header vs head.",
+        "Javob: <header>."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Semantik tegni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "<header>",
+         "<nav>",
+         "<main>",
+         "<article>",
+         "<footer>"
+        ],
+        "right": [
+         "pastki qism (mualliflik, kontaktlar)",
+         "navigatsiya menyusi",
+         "mustaqil maqola",
+         "sahifa yoki bo‘limning yuqori qismi",
+         "asosiy mazmun"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         4,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Semantik teglar mazmunning ma’nosini bildiradi.",
+        "header — tepa, footer — past, nav — menyu."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari semantik teglar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "<section>",
+         "<aside>",
+         "<article>",
+         "<div>",
+         "<span>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Semantik teg — ma’noli nom.",
+        "div va span — ma’nosiz konteynerlar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Blog sahifasida mustaqil maqola va u bilan bog‘liq yon panel uchun mos teglar qaysi?",
+       "qadamlar": [
+        "<article> — o‘zi alohida o‘qiladigan mazmun.",
+        "<aside> — asosiy mazmunga qo‘shimcha."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "<article> va <aside>",
+         "<aside> va <article>",
+         "<nav> va <footer>",
+         "<header> va <main>"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Konteynerlar va semantika foydasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Blokli ma’nosiz konteyner?",
        "data": {
@@ -2491,28 +3316,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Sahifa boshi (logotip, sarlavha)?",
-       "data": {
-        "options": [
-         "<header>",
-         "<head>",
-         "<title>",
-         "<h1> (faqat)"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Header vs head.",
-        "Javob: <header>."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Mavzuli bo‘lim tegi?",
        "data": {
@@ -2554,6 +3357,28 @@
         "Distinction.",
         "Javob: head — xizmat ma’lumoti (ko‘rinmaydi), header — sahifadagi ko‘rinadigan bosh qism."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Faqat <div> lardan tuzilgan sahifa semantik teglarga o‘tkazildi, CSS o‘zgarmadi. Asosiy foyda nima?",
+       "qadamlar": [
+        "Semantik teg ko‘rinishni emas, ma’noni bildiradi.",
+        "Foydasi — qulay foydalanish va qidiruv."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "sahifa avtomatik chiroyli bo‘ladi",
+         "sahifa serversiz ishlaydi",
+         "qidiruv tizimlari va ekran o‘quvchi dasturlar tuzilmani tushunadi",
+         "JavaScript tezroq bajariladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -2589,6 +3414,7 @@
     {
      "nom": "Kod natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2828,6 +3654,65 @@
         "Har harf atrofidagi ochiq teglarni yozamiz: og‘ma — i, em, cite; qalin — b, strong; tagchiziq — u.",
         "Faqat og‘ma: BD."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Kod bo‘lagini brauzerda ko‘rinishi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "H<sub>2</sub>O",
+         "x<sup>2</sup>",
+         "&lt;p&gt;",
+         "5 &amp; 6",
+         "&copy; 2026"
+        ],
+        "right": [
+         "© 2026",
+         "5 & 6",
+         "H₂O",
+         "<p>",
+         "x²"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         4,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "sub — pastki, sup — yuqori indeks.",
+        "&lt; — <, &amp; — &, &copy; — ©."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "<pre> tegi haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "probellarni saqlaydi",
+         "qator uzilishlarini saqlaydi",
+         "odatda bir xil kenglikdagi shriftda chiqaradi",
+         "matnni qalin qiladi",
+         "rasm qo‘yadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "pre — preformatted (oldindan formatlangan) matn.",
+        "Qalin — b/strong, rasm — img."
+       ]
       }
      ]
     }
@@ -2858,6 +3743,7 @@
     {
      "nom": "Saytni nashr qilish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -3141,6 +4027,87 @@
         "SEO.",
         "Javob: sarlavha, meta-tavsif va semantik teglar."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "domen",
+         "hosting",
+         "index.html",
+         "FTP",
+         "SSL sertifikat"
+        ],
+        "right": [
+         "saytning bosh sahifasi fayli",
+         "saytning Internetdagi nomi",
+         "https orqali shifrlangan ulanish",
+         "sayt fayllari joylashgan server xizmati",
+         "fayllarni serverga yuklash protokoli"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         4,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Domen — nom, hosting — joy.",
+        "index.html — bosh sahifa."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Saytni Internetda nashr qilish uchun nima kerak? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "domen nomi",
+         "hosting (server)",
+         "sayt fayllarini serverga yuklash",
+         "printer",
+         "skaner"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sayt — serverdagi fayllar va ularga nom.",
+        "Printer va skaner kerak emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sayt yangi hostingga ko‘chirildi, lekin domen hali eski serverni ochmoqda. Eng ehtimoliy sabab nima?",
+       "qadamlar": [
+        "Domenni server IP-manziliga DNS bog‘laydi.",
+        "O‘zgarish keshlar tufayli bir necha soatda tarqaladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "HTML faylda <title> yo‘q",
+         "DNS yozuvlari hali yangilanib tarqalmagan",
+         "domen nomi juda uzun",
+         "brauzer CSS ni qo‘llamaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }

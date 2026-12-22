@@ -1,0 +1,402 @@
+{
+ "mavzu": "9.1.1",
+ "darslar": [
+  {
+   "kod": "9.1.1.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kompyuter tarmog‘i",
+      "body": "**Kompyuter tarmog‘i** — aloqa kanallari orqali o‘zaro bog‘langan, ma’lumot va resurslarni (printer, fayl, Internet) birgalikda ishlatadigan kompyuterlar va qurilmalar majmui.\n\nTarmoq afzalliklari: ma’lumot almashish, umumiy resurslardan foydalanish, muloqot, markazlashgan boshqaruv."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Internet tarixi",
+      "head": [
+       "Yil",
+       "Voqea"
+      ],
+      "rows": [
+       [
+        "1969",
+        "AQSh Mudofaa vazirligi (ARPA) loyihasi — ARPANET ishga tushdi (Internet asosi)"
+       ],
+       [
+        "1971",
+        "birinchi elektron xat (R. Tomlinson, @ belgisi)"
+       ],
+       [
+        "1983",
+        "ARPANET TCP/IP protokoliga o‘tdi — «Internet» tug‘ildi"
+       ],
+       [
+        "1989–1991",
+        "Tim Berners-Li (CERN) WWW, HTML, HTTP va birinchi brauzerni yaratdi"
+       ],
+       [
+        "1995",
+        "O‘zbekistonda Internetga ulanish; .uz domeni"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Harbiy maqsadda yaratilgan, Internet asosi bo‘lgan tarmoq — **ARPANET** (1969). WWW muallifi — **Tim Berners-Li**. Internet va WWW bir narsa emas: WWW — Internet xizmatlaridan biri."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "9.1.1.02",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Tarmoq turlari (hudud bo‘yicha)",
+      "head": [
+       "Tur",
+       "To‘liq nomi",
+       "Hudud"
+      ],
+      "rows": [
+       [
+        "PAN",
+        "Personal Area Network",
+        "bir kishining qurilmalari (Bluetooth): bir necha metr"
+       ],
+       [
+        "LAN",
+        "Local Area Network — lokal",
+        "xona, bino, maktab"
+       ],
+       [
+        "MAN",
+        "Metropolitan Area Network — shahar",
+        "shahar miqyosi"
+       ],
+       [
+        "WAN",
+        "Wide Area Network — global",
+        "davlatlar va qit’alar; eng kattasi — Internet"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Boshqa tasniflar",
+      "body": "- **Bir rangli (peer-to-peer)** tarmoq — barcha kompyuterlar teng huquqli.\n- **Server asosidagi** tarmoq — markaziy kompyuter (server) xizmat ko‘rsatadi, qolganlari — mijozlar.\n- **Intranet** — tashkilotning ichki, Internet texnologiyalari asosidagi yopiq tarmog‘i."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**LAN** — lokal (bino), **MAN** — shahar, **WAN** — global. Rost-yolg‘on mulohazalarda ta’riflar almashtirib berilishi mumkin — har birini alohida tekshiring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "9.1.1.03",
+   "bloklar": [
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Tarmoq topologiyalari",
+      "code": "flowchart TD\n  subgraph Y[\"Yulduz\"]\n    S((\"Kommutator\")) --- Y1[\"PC\"]\n    S --- Y2[\"PC\"]\n    S --- Y3[\"PC\"]\n  end\n  subgraph Sh[\"Shina\"]\n    Z1[\"PC\"] --- K1[\"umumiy kabel\"] --- Z2[\"PC\"]\n  end\n  subgraph H[\"Halqa\"]\n    H1[\"PC\"] --> H2[\"PC\"] --> H3[\"PC\"] --> H1\n  end\n",
+      "alt": "Tarmoq topologiyalari: yulduz — markaziy kommutator, shina — umumiy kabel, halqa — yopiq zanjir",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 1144.5px; background-color: white;\" viewBox=\"4 3 1144.5 344\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"><g class=\"cluster\" id=\"my-svg-H\" data-look=\"neo\"><rect style=\"\" x=\"12\" y=\"12\" width=\"244.5\" height=\"327\"/><g class=\"cluster-label\" transform=\"translate(113.78125, 12)\"><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Halqa</tspan></tspan></text></g></g></g><g class=\"cluster\" id=\"my-svg-Sh\" data-look=\"neo\"><rect style=\"\" x=\"296.5\" y=\"48\" width=\"200\" height=\"255\"/><g class=\"cluster-label\" transform=\"translate(377.1875, 48)\"><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Shina</tspan></tspan></text></g></g></g><g class=\"cluster\" id=\"my-svg-Y\" data-look=\"neo\"><rect style=\"\" x=\"536.5\" y=\"25.16014862060547\" width=\"604\" height=\"300.67970275878906\"/><g class=\"cluster-label\" transform=\"translate(813.875, 25.16014862060547)\"><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Yulduz</tspan></tspan></text></g></g></g></g><g class=\"edges edgePaths\"><path d=\"M838.5,196.83985173892134L838.5,256.83985137939453\" id=\"my-svg-L_S_Y1_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 59.99998474121094 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S_Y1_0\" data-points=\"W3sieCI6ODM4LjUsInkiOjE5Ni44Mzk4NTE3Mzg5MjEzNH0seyJ4Ijo4MzguNSwieSI6MjU2LjgzOTg1MTM3OTM5NDUzfV0=\" data-look=\"neo\"/><path d=\"M864.0199256896972,191.3284534159102L864.0199256896972,196.83985137939453L864.0199256896972,219.76878356752906Q864.0199256896972,226.83985137939453 871.0909935015627,226.83985137939453L1033.4289321881345,226.83985137939453Q1040.5,226.83985137939453 1040.5,233.91091919126L1040.5,256.83985137939453\" id=\"my-svg-L_S_Y2_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 236.66319274902344 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S_Y2_0\" data-points=\"W3sieCI6ODY0LjAxOTkyNTY4OTY5NzIsInkiOjE5MS4zMjg0NTM0MTU5MTAyfSx7IngiOjg2NC4wMTk5MjU2ODk2OTcyLCJ5IjoxOTYuODM5ODUxMzc5Mzk0NTN9LHsieCI6ODY0LjAxOTkyNTY4OTY5NzIsInkiOjIyNi44Mzk4NTEzNzkzOTQ1M30seyJ4IjoxMDQwLjUsInkiOjIyNi44Mzk4NTEzNzkzOTQ1M30seyJ4IjoxMDQwLjUsInkiOjI1Ni44Mzk4NTEzNzkzOTQ1M31d\" data-look=\"neo\"/><path d=\"M812.9800743103027,191.3284534159102L812.9800743103027,196.83985137939453L812.9800743103027,219.76878356752906Q812.9800743103027,226.83985137939453 805.9090064984373,226.83985137939453L643.5710678118655,226.83985137939453Q636.5,226.83985137939453 636.5,233.91091919126L636.5,256.83985137939453\" id=\"my-svg-L_S_Y3_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 236.66319274902344 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S_Y3_0\" data-points=\"W3sieCI6ODEyLjk4MDA3NDMxMDMwMjcsInkiOjE5MS4zMjg0NTM0MTU5MTAyfSx7IngiOjgxMi45ODAwNzQzMTAzMDI3LCJ5IjoxOTYuODM5ODUxMzc5Mzk0NTN9LHsieCI6ODEyLjk4MDA3NDMxMDMwMjcsInkiOjIyNi44Mzk4NTEzNzkzOTQ1M30seyJ4Ijo2MzYuNSwieSI6MjI2LjgzOTg1MTM3OTM5NDUzfSx7IngiOjYzNi41LCJ5IjoyNTYuODM5ODUxMzc5Mzk0NTN9XQ==\" data-look=\"neo\"/><path d=\"M396.5,141L396.5,165\" id=\"my-svg-L_Z1_K1_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 24 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_Z1_K1_0\" data-points=\"W3sieCI6Mzk2LjUsInkiOjE0MX0seyJ4IjozOTYuNSwieSI6MTY1fV0=\" data-look=\"neo\"/><path d=\"M396.5,210L396.5,234\" id=\"my-svg-L_K1_Z2_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 24 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_K1_Z2_0\" data-points=\"W3sieCI6Mzk2LjUsInkiOjIxMH0seyJ4IjozOTYuNSwieSI6MjM0fV0=\" data-look=\"neo\"/><path d=\"M133.7333333333333,105L133.7333333333333,127.92893218813452Q133.7333333333333,135 140.80440114519877,135L149.4289321881345,135Q156.49999999999997,135 156.49999999999997,142.07106781186548L156.49999999999997,161\" id=\"my-svg-L_H1_H2_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 69.43829345703125 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_H1_H2_0\" data-points=\"W3sieCI6MTMzLjczMzMzMzMzMzMzMzMsInkiOjEwNX0seyJ4IjoxMzMuNzMzMzMzMzMzMzMzMywieSI6MTM1fSx7IngiOjE1Ni40OTk5OTk5OTk5OTk5NywieSI6MTM1fSx7IngiOjE1Ni40OTk5OTk5OTk5OTk5NywieSI6MTY1fV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M156.49999999999997,210L156.49999999999997,232.92893218813452Q156.49999999999997,240 149.4289321881345,240L140.80440114519877,240Q133.7333333333333,240 133.7333333333333,247.07106781186548L133.7333333333333,266\" id=\"my-svg-L_H2_H3_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 69.43833923339844 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_H2_H3_0\" data-points=\"W3sieCI6MTU2LjQ5OTk5OTk5OTk5OTk3LCJ5IjoyMTB9LHsieCI6MTU2LjQ5OTk5OTk5OTk5OTk3LCJ5IjoyNDB9LHsieCI6MTMzLjczMzMzMzMzMzMzMzMsInkiOjI0MH0seyJ4IjoxMzMuNzMzMzMzMzMzMzMzMywieSI6MjcwfV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M90.26666666666665,270L90.26666666666665,247.07106781186548Q90.26666666666665,240 83.19559885480118,240L74.57106781186546,240Q67.49999999999999,240 67.49999999999999,232.92893218813452L67.49999999999999,142.07106781186548Q67.49999999999999,135 74.57106781186546,135L83.19559885480118,135Q90.26666666666665,135 90.26666666666665,127.92893218813452L90.26666666666665,109\" id=\"my-svg-L_H3_H1_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 191.87667846679688 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_H3_H1_0\" data-points=\"W3sieCI6OTAuMjY2NjY2NjY2NjY2NjUsInkiOjI3MH0seyJ4Ijo5MC4yNjY2NjY2NjY2NjY2NSwieSI6MjQwfSx7IngiOjY3LjQ5OTk5OTk5OTk5OTk5LCJ5IjoyNDB9LHsieCI6NjcuNDk5OTk5OTk5OTk5OTksInkiOjEzNX0seyJ4Ijo5MC4yNjY2NjY2NjY2NjY2NSwieSI6MTM1fSx7IngiOjkwLjI2NjY2NjY2NjY2NjY1LCJ5IjoxMDV9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-S-0\" data-look=\"neo\" transform=\"translate(838.5, 135)\"><circle class=\"basic label-container\" style=\"\" r=\"61.83985173892133\" cx=\"0\" cy=\"0\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Kommutator</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-Y1-1\" data-look=\"neo\" transform=\"translate(838.5, 279.33985137939453)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-Y2-3\" data-look=\"neo\" transform=\"translate(1040.5, 279.33985137939453)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-Y3-5\" data-look=\"neo\" transform=\"translate(636.5, 279.33985137939453)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-Z1-6\" data-look=\"neo\" transform=\"translate(396.5, 118.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-K1-7\" data-look=\"neo\" transform=\"translate(396.5, 187.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">umumiy</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> kabel</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-Z2-8\" data-look=\"neo\" transform=\"translate(396.5, 256.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-H1-9\" data-look=\"neo\" transform=\"translate(112, 82.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-H2-10\" data-look=\"neo\" transform=\"translate(156.5, 187.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-H3-11\" data-look=\"neo\" transform=\"translate(112, 292.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">PC</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Topologiyalar",
+      "head": [
+       "Topologiya",
+       "Tuzilishi",
+       "Xususiyati"
+      ],
+      "rows": [
+       [
+        "Shina (umumiy magistral)",
+        "barcha kompyuterlar bitta kabelga ulangan",
+        "ma’lumot ikkala yo‘nalishda; kabel uzilsa, tarmoq ishlamaydi"
+       ],
+       [
+        "Yulduz",
+        "har kompyuter markaziy qurilmaga (kommutator) ulangan",
+        "bitta kabel uzilsa, faqat shu kompyuter uziladi; eng keng tarqalgan"
+       ],
+       [
+        "Halqa",
+        "har kompyuter ikki qo‘shnisiga ulangan, yopiq zanjir",
+        "ma’lumot bir yo‘nalishda aylanadi"
+       ],
+       [
+        "To‘rsimon (mesh)",
+        "kompyuterlar bir-biriga ko‘p yo‘llar bilan ulangan",
+        "ishonchli, lekin qimmat"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«Bitta umumiy kabel» — **shina**; «markaziy qurilma» — **yulduz**; «bir yo‘nalish, ikki qo‘shni» — **halqa**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "9.1.1.04",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Tarmoq qurilmalari",
+      "head": [
+       "Qurilma",
+       "Vazifa"
+      ],
+      "rows": [
+       [
+        "Tarmoq kartasi (adapter)",
+        "kompyuterni tarmoqqa ulaydi; MAC-manzili bor"
+       ],
+       [
+        "Konsentrator (hub)",
+        "kelgan signalni barcha portlarga yuboradi"
+       ],
+       [
+        "Kommutator (switch)",
+        "paketni faqat qabul qiluvchi portiga yuboradi"
+       ],
+       [
+        "Marshrutizator (router)",
+        "turli tarmoqlarni bog‘laydi, paket yo‘lini tanlaydi"
+       ],
+       [
+        "Modem",
+        "raqamli signalni analogga va aksincha o‘giradi (modulyatsiya–demodulyatsiya)"
+       ],
+       [
+        "Kirish nuqtasi (access point)",
+        "simsiz (Wi-Fi) qurilmalarni tarmoqqa ulaydi"
+       ],
+       [
+        "Repiter",
+        "signalni kuchaytirib, masofani oshiradi"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Marshrutlash",
+      "body": "**Marshrutlash** — ma’lumot paketini kerakli manzilga uzatish **yo‘lini aniqlash** jarayoni. Uni **marshrutizator** bajaradi: paketdagi IP-manzilga qarab, eng qulay yo‘lni tanlaydi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Hub — **hammaga**, switch — **faqat kerakli portga**. Modem nomi — **mo**dulyator + **dem**odulyator."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "9.1.1.05",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Aloqa liniyalari",
+      "head": [
+       "Tur",
+       "Xususiyati"
+      ],
+      "rows": [
+       [
+        "O‘ralgan juftlik (UTP, «vitaya para»)",
+        "Ethernet tarmoqlarida eng keng tarqalgan, RJ-45 ulagichi, 100 m gacha"
+       ],
+       [
+        "Koaksial kabel",
+        "markaziy o‘tkazgich va ekran; televidenie, eski tarmoqlar"
+       ],
+       [
+        "Optik tola",
+        "ma’lumot yorug‘lik impulslari bilan; eng tez, uzoq masofa, xalaqitga chidamli"
+       ],
+       [
+        "Wi-Fi",
+        "radiokanal orqali simsiz lokal tarmoq (2,4 / 5 GHz)"
+       ],
+       [
+        "Bluetooth",
+        "qisqa masofali simsiz aloqa (~10 m)"
+       ],
+       [
+        "Mobil aloqa (3G, 4G, 5G)",
+        "uyali tarmoq orqali Internet"
+       ],
+       [
+        "Sun’iy yo‘ldosh",
+        "olis hududlarda Internet"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Internetga **barcha mavjud aloqa liniyalari** orqali ulanish mumkin. Optik tolada — **yorug‘lik**, mis kabelda — elektr signali."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "9.1.1.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Protokollar",
+      "body": "**Protokol** — tarmoqda ma’lumot almashish **qoidalari** to‘plami. Internetning asosiy protokollar to‘plami — **TCP/IP**:\n- **IP** — paketlarni manzillash va yo‘naltirish;\n- **TCP** — ma’lumotni ishonchli yetkazish (paketlarni tartiblash, yo‘qolganini qayta so‘rash)."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Amaliy protokollar",
+      "head": [
+       "Protokol",
+       "Vazifa"
+      ],
+      "rows": [
+       [
+        "HTTP / HTTPS",
+        "veb-sahifalarni uzatish (HTTPS — shifrlangan)"
+       ],
+       [
+        "FTP",
+        "fayllarni uzatish"
+       ],
+       [
+        "SMTP",
+        "elektron pochta yuborish"
+       ],
+       [
+        "POP3 / IMAP",
+        "elektron pochtani qabul qilish"
+       ],
+       [
+        "DNS",
+        "domen nomini IP-manzilga o‘girish"
+       ],
+       [
+        "DHCP",
+        "qurilmaga IP-manzilni avtomatik berish"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "OSI modelining 7 sathi",
+      "head": [
+       "№",
+       "Sath",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "7",
+        "Amaliy (Application)",
+        "HTTP, FTP, SMTP"
+       ],
+       [
+        "6",
+        "Taqdimot (Presentation)",
+        "shifrlash, kodlash"
+       ],
+       [
+        "5",
+        "Seans (Session)",
+        "aloqa seansi"
+       ],
+       [
+        "4",
+        "Transport",
+        "TCP, UDP"
+       ],
+       [
+        "3",
+        "Tarmoq (Network)",
+        "IP, marshrutizator"
+       ],
+       [
+        "2",
+        "Kanal (Data Link)",
+        "Ethernet, MAC, kommutator"
+       ],
+       [
+        "1",
+        "Fizik (Physical)",
+        "kabel, signal"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Pochta **yuborish** — SMTP, **qabul qilish** — POP3/IMAP. Internetning asosiy protokoli — **TCP/IP**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "9.1.1.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Uzatish vaqti",
+      "body": "**Vaqt = hajm / tezlik**. Avval birliklarni bir xil qiling: tezlik **bit/s** da bo‘lsa, hajmni ham **bitga** o‘tkazing (1 bayt = 8 bit).\n\nIkkilik birliklar: 1 Kbayt = 2¹⁰ bayt, 1 Mbayt = 2²⁰ bayt = 2²³ bit. Masalada o‘nlik birlik ko‘rsatilsa (1 Mbit = 10⁶ bit), shunga amal qiling."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misollar",
+      "body": "**1.** Tezlik 2²² bit/s, fayl 3 Mbayt.\n3 Mbayt = 3 · 2²³ bit → 3 · 2²³ / 2²² = 3 · 2 = **6 s**.\n\n**2.** Tezlik 40 Mbit/s, fayl 15 Mbayt (o‘nlik birliklar).\n15 Mbayt = 120 Mbit → 120 / 40 = **3 s**.\n\n**3.** 1 daqiqada 2²⁴ bit/s tezlikda qancha Mbayt? 60 · 2²⁴ bit = 60 · 2²¹ bayt = 60 · 2 Mbayt = **120 Mbayt**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**Bayt va bitni** chalkashtirmang: tezlik odatda bit/s da (Mbit/s), fayl esa baytda. Daraja ko‘rsatkichlarini qo‘shib-ayirish hisobni osonlashtiradi."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "mavzu": "2.2.1",
+ "darslar": [
+  {
+   "kod": "2.2.1.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kompyuter ta’minoti",
+      "body": "Kompyuter ikki turdagi ta’minotdan iborat:\n- **Texnik ta’minot (hardware)** — qurilmalar: protsessor, xotira, monitor va hokazo.\n- **Dasturiy ta’minot (software)** — kompyuterda ishlaydigan dasturlar majmui.\n\nDasturiy ta’minot uch sinfga bo‘linadi."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Dasturiy ta’minot sinflari",
+      "code": "flowchart TD\n  D[\"Dasturiy ta’minot\"] --> S[\"Tizimli\"]\n  D --> A[\"Amaliy\"]\n  D --> U[\"Dasturlash tizimlari<br/>(instrumental)\"]\n  S --> S1[\"operatsion tizim, drayverlar,<br/>utilitalar, antiviruslar\"]\n  A --> A1[\"Word, Excel, brauzer,<br/>o‘yinlar, grafik muharrirlar\"]\n  U --> U1[\"Python, kompilyatorlar,<br/>dasturlash muhitlari\"]\n",
+      "alt": "Dasturiy ta’minot uch sinfi: tizimli (OT, drayverlar, utilitalar), amaliy (Word, Excel, brauzer) va dasturlash tizimlari (kompilyatorlar, muhitlar)",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 552px; background-color: white;\" viewBox=\"4 4 552 336.6000061035156\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M247,74.5999984741211L247,87.52893066225562Q247,94.5999984741211 239.92893218813452,94.5999984741211L95.07106781186548,94.5999984741211Q88,94.5999984741211 88,101.67106628598657L88,128.1999969482422\" id=\"my-svg-L_D_S_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 203.2716522216797 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_D_S_0\" data-points=\"W3sieCI6MjQ3LCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjI0NywieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo4OCwieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo4OCwieSI6MTMyLjE5OTk5Njk0ODI0MjJ9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M280,74.5999984741211L280,128.1999969482422\" id=\"my-svg-L_D_A_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 49.599998474121094 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_D_A_0\" data-points=\"W3sieCI6MjgwLCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjI4MCwieSI6MTMyLjE5OTk5Njk0ODI0MjJ9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M313,74.5999984741211L313,87.52893066225562Q313,94.5999984741211 320.0710678118655,94.5999984741211L464.9289321881345,94.5999984741211Q472,94.5999984741211 472,101.67106628598657L472,110.5999984741211\" id=\"my-svg-L_D_U_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 185.67172241210938 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_D_U_0\" data-points=\"W3sieCI6MzEzLCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjMxMywieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo0NzIsInkiOjk0LjU5OTk5ODQ3NDEyMTF9LHsieCI6NDcyLCJ5IjoxMTQuNTk5OTk4NDc0MTIxMX1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M88,177.1999969482422L88,230.79999542236328\" id=\"my-svg-L_S_S1_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 49.59999084472656 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S_S1_0\" data-points=\"W3sieCI6ODgsInkiOjE3Ny4xOTk5OTY5NDgyNDIyfSx7IngiOjg4LCJ5IjoyMzQuNzk5OTk1NDIyMzYzMjh9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M280,177.1999969482422L280,230.79999542236328\" id=\"my-svg-L_A_A1_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 49.59999084472656 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_A_A1_0\" data-points=\"W3sieCI6MjgwLCJ5IjoxNzcuMTk5OTk2OTQ4MjQyMn0seyJ4IjoyODAsInkiOjIzNC43OTk5OTU0MjIzNjMyOH1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M472,194.79999542236328L472,230.79999542236328\" id=\"my-svg-L_U_U1_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_U_U1_0\" data-points=\"W3sieCI6NDcyLCJ5IjoxOTQuNzk5OTk1NDIyMzYzMjh9LHsieCI6NDcyLCJ5IjoyMzQuNzk5OTk1NDIyMzYzMjh9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-D-0\" data-look=\"neo\" transform=\"translate(280, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Dasturiy</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">ta’minot</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-S-1\" data-look=\"neo\" transform=\"translate(88, 154.6999969482422)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Tizimli</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-A-3\" data-look=\"neo\" transform=\"translate(280, 154.6999969482422)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Amaliy</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-U-5\" data-look=\"neo\" transform=\"translate(472, 154.6999969482422)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-40.099998474121094\" width=\"152\" height=\"80.19999694824219\"/><g class=\"label\" style=\"\" transform=\"translate(0, -28.099998474121094)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Dasturlash</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">tizimlari</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"2.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">(instrumental)</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-S1-7\" data-look=\"neo\" transform=\"translate(88, 283.6999969482422)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-48.900001525878906\" width=\"152\" height=\"97.80000305175781\"/><g class=\"label\" style=\"\" transform=\"translate(0, -36.900001525878906)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">operatsion</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> tizim,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">drayverlar,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"2.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">utilitalar,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"3.2em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">antiviruslar</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-A1-9\" data-look=\"neo\" transform=\"translate(280, 283.6999969482422)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-48.900001525878906\" width=\"152\" height=\"97.80000305175781\"/><g class=\"label\" style=\"\" transform=\"translate(0, -36.900001525878906)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Word,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> Excel,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">brauzer,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"2.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">o‘yinlar,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> grafik</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"3.2em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">muharrirlar</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-U1-11\" data-look=\"neo\" transform=\"translate(472, 283.6999969482422)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-48.900001525878906\" width=\"152\" height=\"97.80000305175781\"/><g class=\"label\" style=\"\" transform=\"translate(0, -36.900001525878906)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Python,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">kompilyatorlar,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"2.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">dasturlash</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"3.2em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">muhitlari</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sinflarni farqlash",
+      "body": "- **Tizimli** dasturlar kompyuterning o‘zini boshqaradi va unga xizmat ko‘rsatadi. Eng muhimi — **operatsion tizim**: u kompyuter resurslari va qurilmalarini boshqaradi.\n- **Amaliy** dasturlar foydalanuvchining aniq vazifasini hal qiladi: matn yozish (Word), hisob-kitob (Excel), rasm chizish.\n- **Dasturlash tizimlari** yangi dasturlar yaratish uchun xizmat qiladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Antivirus va arxivator — **tizimli** (xizmatchi) dasturlar, Word va Excel — **amaliy**. «Ta’minot necha turga bo‘linadi?» — **texnik va dasturiy**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.2.1.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Operatsion tizim vazifalari",
+      "body": "**Operatsion tizim (OT)** — kompyuter yoqilganda yuklanadigan va foydalanuvchi, dasturlar hamda qurilmalar orasida vositachilik qiladigan dasturlar majmui. Vazifalari:\n- protsessor, xotira va qurilmalarni boshqarish;\n- fayllar bilan ishlash (fayl tizimi);\n- dasturlarni ishga tushirish;\n- foydalanuvchi interfeysi va himoya (foydalanuvchilar, huquqlar)."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Yuklanish tartibi va huquqlar",
+      "body": "Kompyuter yoqilganda avval **BIOS** (UEFI) ishga tushadi: u qurilmalarni tekshiradi va diskdan **operatsion tizimni yuklaydi**.\n\n- **Autentifikatsiya** — foydalanuvchining shaxsini tasdiqlash (login va parol).\n- **Avtorizatsiya** — foydalanuvchiga tizim tomonidan berilgan **huquqlar majmui** (qaysi fayllarni ko‘ra yoki o‘zgartira oladi)."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Operatsion tizimlar",
+      "head": [
+       "OT",
+       "Qayerda"
+      ],
+      "rows": [
+       [
+        "Windows",
+        "shaxsiy kompyuterlar"
+       ],
+       [
+        "Linux (Ubuntu va boshqalar)",
+        "serverlar, kompyuterlar; ochiq kodli"
+       ],
+       [
+        "macOS",
+        "Apple kompyuterlari"
+       ],
+       [
+        "Android, iOS",
+        "smartfon va planshetlar"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**Autentifikatsiya** — «kimsiz?» (tekshirish), **avtorizatsiya** — «nimaga ruxsat?» (huquqlar). Kompyuter yoqilganda birinchi — **BIOS**, undan keyin OT."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.2.1.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Windows interfeysi elementlari",
+      "body": "- **Ish stoli** — tizim yuklangandan keyingi asosiy ekran; unda belgilar (yorliqlar) joylashadi.\n- **Vazifalar paneli** — ekranning pastki qismidagi panel: unda **Pusk (Пуск)** tugmasi, ochiq dasturlar va bildirishnomalar sohasi (soat, til) bor.\n- **Yorliq** — dastur yoki faylga havola (burchagida kichik o‘q bor); uni o‘chirsangiz, faylning o‘zi o‘chmaydi.\n- **Kontekst menyu** — sichqonchaning o‘ng tugmasi bilan ochiladi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Oyna tuzilishi",
+      "body": "- **Sarlavha satri** — oynaning yuqori qismi, dastur yoki hujjat nomi yoziladi.\n- Sarlavha satrining **o‘ng yuqori burchagida** uchta tugma: **yig‘ish** (—), **yoyish/tiklash** (□), **yopish** (×).\n- Menyu satri yoki lenta, asboblar paneli, ish sohasi, holat satri (pastda), aylantirish chiziqlari."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Pusk tugmasi — **vazifalar panelida**. Yopish/yoyish/yig‘ish tugmalari — **sarlavha satrining o‘ng yuqori burchagida**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.2.1.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Disklar va fayl tizimlari",
+      "body": "Windows’da har bir disk (yoki disk bo‘limi) **lotin harfi va ikki nuqta** bilan nomlanadi:\n- **C:** — odatda Windows o‘rnatilgan tizim diski;\n- D:, E:, … — qo‘shimcha disklar, flesh xotira, DVD.\n\n**Fayl tizimi** — diskda fayllarni joylashtirish va saqlash usuli. Windows’ning asosiy fayl tizimi — **NTFS**; flesh xotiralarda **FAT32** va **exFAT** ko‘p uchraydi. FAT32 da bitta fayl 4 Gbaytdan katta bo‘la olmaydi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Mulohazalarni tekshirish",
+      "body": "Attestatsiyada bir nechta mulohazaning to‘g‘riligi so‘raladi. Ko‘p uchraydiganlari:\n- 1-avlod EHM ning asosi — **elektron lampalar** (yarimo‘tkazgichlar emas) → noto‘g‘ri.\n- BIOS yuklangach birinchi ishga tushadigan dasturiy ta’minot — **operatsion tizim** → to‘g‘ri.\n- Tezkor xotira elektr o‘chganda ma’lumotni saqlaydi → noto‘g‘ri."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Har bir mulohazani alohida tekshiring va javobni ketma-ketlik bilan yozing. Bitta so‘z (lampa ↔ tranzistor, saqlaydi ↔ o‘chadi) butun mulohazani noto‘g‘ri qiladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.2.1.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Xizmatchi dasturlar (utilitalar)",
+      "body": "- **Defragmentatsiya** — fayllarning diskda tarqalib ketgan bo‘laklarini yonma-yon joylashtiradi; disk tezroq ishlaydi.\n- **Diskni tozalash** — vaqtinchalik va keraksiz fayllarni o‘chiradi.\n- **Diskni tekshirish** — xato sektorlarni topadi.\n- **Arxivatorlar** (WinRAR, 7-Zip) — fayllarni siqadi.\n- **Antiviruslar** — zararli dasturlarni aniqlaydi va yo‘q qiladi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Defragmentatsiya masalasi",
+      "body": "Fragmentatsiyada bitta faylning bo‘laklari diskning turli joylarida turadi. Defragmentatsiyadan keyin har bir faylning bo‘laklari **ketma-ket** joylashadi, fayllar esa diskdagi **birinchi uchrash tartibida** keladi.\n\n**Misol.** [C A B B A C D A C] → fayllar tartibi C, A, B, D; bo‘laklar soni C — 3, A — 3, B — 2, D — 1 → **C C C A A A B B D**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Bo‘laklar sonini **sanab** tekshiring: natijadagi har bir harf soni boshlang‘ich holatdagi bilan teng bo‘lishi kerak. Fayllar tartibi — birinchi uchragan joyi bo‘yicha."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.2.1.06",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Litsenziya turlari",
+      "head": [
+       "Tur",
+       "Ma’nosi",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "Commercial (tijorat)",
+        "sotib olinadi",
+        "Windows, MS Office"
+       ],
+       [
+        "Shareware (shartli bepul)",
+        "sinov muddati yoki cheklangan imkoniyat, keyin to‘lov",
+        "30 kunlik sinov versiyalari"
+       ],
+       [
+        "Freeware (bepul)",
+        "tekin, lekin kodi yopiq",
+        "ko‘p brauzerlar va pleyerlar"
+       ],
+       [
+        "Open source / GNU GPL",
+        "bepul, kodi ochiq, o‘zgartirish mumkin",
+        "Linux, LibreOffice"
+       ],
+       [
+        "Demo / Trial",
+        "namoyish yoki sinov versiyasi",
+        "o‘yinlarning demo versiyalari"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Mualliflik huquqi",
+      "body": "Dasturlar mualliflik huquqi bilan himoyalanadi. Litsenziyasiz (buzilgan) dasturdan foydalanish — qonunbuzarlik; bundan tashqari, bunday dasturlarda ko‘pincha zararli kod bo‘ladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«30 kun bepul, keyin to‘lov» — **shareware**. «Bepul, kodi yopiq» — **freeware**. «Bepul va kodi ochiq» — **open source**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.2.1.07",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Windows tezkor tugmalari",
+      "head": [
+       "Tugmalar",
+       "Vazifa"
+      ],
+      "rows": [
+       [
+        "Ctrl + C / Ctrl + X / Ctrl + V",
+        "nusxa olish / qirqib olish / qo‘yish"
+       ],
+       [
+        "Ctrl + Z / Ctrl + Y",
+        "amalni bekor qilish / bekor qilinganni qaytarish"
+       ],
+       [
+        "Ctrl + A",
+        "hammasini belgilash"
+       ],
+       [
+        "F2",
+        "fayl yoki papka nomini o‘zgartirish"
+       ],
+       [
+        "Delete / Shift + Delete",
+        "savatga o‘chirish / butunlay o‘chirish"
+       ],
+       [
+        "Alt + F4",
+        "faol oynani yopish"
+       ],
+       [
+        "Alt + Tab",
+        "oynalar orasida o‘tish"
+       ],
+       [
+        "Win + D",
+        "barcha oynalarni yig‘ib, Ish stolini ko‘rsatish"
+       ],
+       [
+        "Win + E",
+        "Provodnikni ochish"
+       ],
+       [
+        "Ctrl + Shift + Esc",
+        "Vazifalar dispetcherini ochish"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Brauzer tugmalari",
+      "head": [
+       "Tugmalar",
+       "Vazifa"
+      ],
+      "rows": [
+       [
+        "Ctrl + T / Ctrl + W",
+        "yangi varaq / varaqni yopish"
+       ],
+       [
+        "F5",
+        "sahifani yangilash"
+       ],
+       [
+        "Ctrl + F",
+        "sahifadan qidirish"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**F2** — nomini o‘zgartirish, **F5** — yangilash. **Shift + Delete** faylni savatga tashlamaydi — butunlay o‘chiradi."
+     }
+    }
+   ]
+  }
+ ]
+}

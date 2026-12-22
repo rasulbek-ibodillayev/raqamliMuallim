@@ -6,8 +6,9 @@
    "kod": "1.2.2.01",
    "turlar": [
     {
-     "nom": "Alifbo quvvati va belgi vazni: N = 2^i",
+     "nom": "Alifbo quvvati va belgi vazni (N = 2^i)",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -211,7 +212,7 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Alifbo belgisi 7 bit bilan kodlanadi. Alifboda ko‘pi bilan nechta belgi bo‘lishi mumkin?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -226,7 +227,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Alifbo quvvati 2 marta oshsa, belgi vazni qanday o‘zgaradi?",
        "data": {
         "options": [
@@ -245,12 +246,44 @@
         "N = 2^i: N ni 2 ga ko‘paytirish — darajani 1 ga oshirish.",
         "Javob: 1 bitga ortadi."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Alifbo quvvati N ni bitta belgining axborot vazni i bilan moslashtiring.",
+       "data": {
+        "left": [
+         "16",
+         "64",
+         "128",
+         "512"
+        ],
+        "right": [
+         "4 bit",
+         "6 bit",
+         "9 bit",
+         "7 bit"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "N = 2ⁱ: N ni hosil qilish uchun 2 ning nechanchi darajasi kerakligini toping.",
+        "16 = 2⁴, 64 = 2⁶, 128 = 2⁷, 512 = 2⁹."
+       ]
       }
      ]
     },
     {
      "nom": "Axborot birliklarini o‘tkazish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -334,7 +367,7 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "16384 bit necha Kbayt bo‘ladi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -364,7 +397,7 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "1,5 Mbayt necha Kbayt bo‘ladi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -424,7 +457,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Qaysi biri eng katta?",
        "data": {
         "options": [
@@ -442,6 +475,31 @@
        "qadamlar": [
         "Baytga keltiramiz: 1 Kbayt = 1024 bayt, 8000 bit = 1000 bayt, 1024 bit = 128 bayt.",
         "Eng kattasi — 1 Kbayt."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi qiymatlar 2 Kbayt ga teng? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "2048 bayt",
+         "16384 bit",
+         "2000 bayt",
+         "2048 bit",
+         "1/512 Mbayt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "2 Kbayt = 2 · 1024 = 2048 bayt = 2048 · 8 = 16384 bit; 1 Mbayt / 512 = 1024 / 512 = 2 Kbayt.",
+        "2000 bayt — 1000 lik emas, 1024 lik birlik; 2048 bit = 256 bayt."
        ]
       }
      ]
@@ -469,8 +527,9 @@
    "kod": "1.2.2.02",
    "turlar": [
     {
-     "nom": "Matn hajmi: I = K · i",
+     "nom": "Sahifali matn hajmi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -623,7 +682,16 @@
         "I = K · i = 9600 · 6 = 57600 bit.",
         "57600 bit : 8 = 7200 bayt."
        ]
-      },
+      }
+     ]
+    },
+    {
+     "nom": "Xabar va so‘z hajmi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "open",
        "difficulty": "easy",
@@ -692,6 +760,62 @@
         "Belgilar soni o‘zgarmaydi, belgi vazni 8 dan 16 bitga — 2 marta.",
         "Hajm ham 2 marta ortadi."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Matndagi belgilar soni K va belgi vazni i ni matn hajmi I = K · i bilan moslashtiring.",
+       "data": {
+        "left": [
+         "K = 100, i = 8 bit",
+         "K = 1024, i = 8 bit",
+         "K = 2048, i = 16 bit",
+         "K = 64, i = 4 bit"
+        ],
+        "right": [
+         "1 Kbayt",
+         "4 Kbayt",
+         "32 bayt",
+         "100 bayt"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "I = K · i bitni hisoblab, baytga (: 8), keyin Kbaytga (: 1024) o‘tkazing.",
+        "100 · 8 = 800 bit = 100 bayt; 1024 · 8 bit = 1 Kbayt; 2048 · 16 bit = 4 Kbayt; 64 · 4 = 256 bit = 32 bayt."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "16 bitli Unicode da yozilgan matn hajmi 1 Kbayt. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "matn 512 ta belgidan iborat",
+         "hajm 8192 bit",
+         "8 bitli kodlashda hajm 512 bayt bo‘ladi",
+         "matn 1024 ta belgidan iborat",
+         "hajm 4096 bit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "1 Kbayt = 8192 bit; K = 8192 : 16 = 512 belgi.",
+        "8 bitli kodlashda 512 · 8 = 4096 bit = 512 bayt."
+       ]
       }
      ]
     }
@@ -718,8 +842,9 @@
    "kod": "1.2.2.03",
    "turlar": [
     {
-     "nom": "Teskari masala: belgilar soni yoki alifbo quvvati",
+     "nom": "Hajmdan belgilar sonini topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -790,38 +915,6 @@
       {
        "type": "open",
        "difficulty": "medium",
-       "text": "2048 ta belgidan iborat xabar hajmi 1,25 Kbayt. Xabar yozilgan alifbo ko‘pi bilan nechta belgidan iborat?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "32"
-       },
-       "qadamlar": [
-        "Hajm bitda: 1,25 Kbayt = 10240 bit.",
-        "i = I : K = 10240 : 2048 = 5 bit.",
-        "N = 2^5 = 32."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "262144 ta belgidan iborat xabar hajmi 0,25 Mbayt. Xabar yozilgan alifbo ko‘pi bilan nechta belgidan iborat?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "256"
-       },
-       "qadamlar": [
-        "Hajm bitda: 0,25 Mbayt = 2097152 bit.",
-        "i = I : K = 2097152 : 262144 = 8 bit.",
-        "N = 2^8 = 256."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
        "text": "16 belgili alifboda yozilgan xabar hajmi 3 Kbayt. Xabarda nechta belgi bor?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -852,7 +945,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Kitob 160 bet, har betda 48 qator, har qatorda 64 belgi (1 belgi — 1 bayt). O‘quvchi daqiqasiga 384 bayt o‘qisa, kitobni necha daqiqada o‘qib tugatadi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -927,6 +1020,47 @@
         "Hajm bitda: 1,75 Kbayt = 14336 bit.",
         "K = I : i = 14336 : 7 = 2048."
        ]
+      }
+     ]
+    },
+    {
+     "nom": "Hajmdan alifbo quvvatini topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "2048 ta belgidan iborat xabar hajmi 1,25 Kbayt. Xabar yozilgan alifbo ko‘pi bilan nechta belgidan iborat?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "32"
+       },
+       "qadamlar": [
+        "Hajm bitda: 1,25 Kbayt = 10240 bit.",
+        "i = I : K = 10240 : 2048 = 5 bit.",
+        "N = 2^5 = 32."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "262144 ta belgidan iborat xabar hajmi 0,25 Mbayt. Xabar yozilgan alifbo ko‘pi bilan nechta belgidan iborat?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "256"
+       },
+       "qadamlar": [
+        "Hajm bitda: 0,25 Mbayt = 2097152 bit.",
+        "i = I : K = 2097152 : 262144 = 8 bit.",
+        "N = 2^8 = 256."
+       ]
       },
       {
        "type": "open",
@@ -943,6 +1077,77 @@
         "i = I : K = 24576 : 4096 = 6 bit.",
         "N = 2^6 = 64."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Berilganlarga ko‘ra noma’lumni moslashtiring.",
+       "data": {
+        "left": [
+         "I = 1 Kbayt, i = 8 bit, K = ?",
+         "I = 600 bit, K = 100, i = ?",
+         "I = 600 bit, K = 100, N = ?",
+         "I = 2 Kbayt, K = 2048, i = ?"
+        ],
+        "right": [
+         "6 bit",
+         "1024 ta belgi",
+         "64 ta belgi",
+         "8 bit"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "K = I : i, i = I : K, N = 2ⁱ; hajmni avval bitga o‘tkazing.",
+        "8192 : 8 = 1024; 600 : 100 = 6 bit → N = 2⁶ = 64; 16384 : 2048 = 8 bit."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "100 belgili xabarning hajmi 500 bit. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bir belgi 5 bit",
+         "alifbo quvvati 32 dan oshmaydi",
+         "alifbo quvvati 64 bo‘lishi mumkin",
+         "xabar hajmi 62,5 bayt",
+         "bir belgi 1 bayt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "i = 500 : 100 = 5 bit; N ≤ 2⁵ = 32.",
+        "500 : 8 = 62,5 bayt; 64 belgili alifbo uchun 6 bit kerak bo‘lardi."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "80 ta belgidan iborat xabar hajmi 40 bayt. Xabar yozilgan alifbo ko‘pi bilan nechta belgidan iborat?",
+       "qadamlar": [
+        "40 bayt = 320 bit; 320 : 80 = 4 bit.",
+        "N = 2⁴ = 16."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "16"
+       }
       }
      ]
     }
@@ -970,8 +1175,9 @@
    "kod": "1.2.2.04",
    "turlar": [
     {
-     "nom": "Rang chuqurligi va palitra",
+     "nom": "Rang chuqurligi va ranglar soni",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1090,6 +1296,98 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Palitrada 1000 xil rang bo‘lishi uchun rang chuqurligi eng kamida necha bit?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       },
+       "qadamlar": [
+        "512 < 1000 ≤ 1024 = 2¹⁰.",
+        "i = 10."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi rang chuqurligi «True Color» deb ataladi?",
+       "data": {
+        "options": [
+         "24 bit",
+         "8 bit",
+         "1 bit",
+         "4 bit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "True Color — har tashkil etuvchiga 8 bitdan: 24 bit.",
+        "Javob: 24 bit."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Palitradagi ranglar sonini rang chuqurligi (bir piksel uchun bit) bilan moslashtiring.",
+       "data": {
+        "left": [
+         "2",
+         "16",
+         "256",
+         "65536"
+        ],
+        "right": [
+         "16 bit",
+         "1 bit",
+         "8 bit",
+         "4 bit"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ranglar soni N = 2ⁱ, i — rang chuqurligi.",
+        "2 = 2¹, 16 = 2⁴, 256 = 2⁸, 65536 = 2¹⁶."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Rang chuqurligi 3 bitga oshirilgach, palitradagi ranglar soni 64 ta bo‘ldi. Avval nechta rang bor edi?",
+       "qadamlar": [
+        "64 = 2⁶ — yangi chuqurlik 6 bit.",
+        "Avvalgi chuqurlik 6 − 3 = 3 bit, ranglar 2³ = 8."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Rastr va vektor tasvir",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Rastr tasvir nimadan iborat?",
@@ -1156,40 +1454,28 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Palitrada 1000 xil rang bo‘lishi uchun rang chuqurligi eng kamida necha bit?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "10"
-       },
-       "qadamlar": [
-        "512 < 1000 ≤ 1024 = 2¹⁰.",
-        "i = 10."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Qaysi rang chuqurligi «True Color» deb ataladi?",
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Rastr tasvir haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "24 bit",
-         "8 bit",
-         "1 bit",
-         "4 bit"
+         "piksellardan iborat",
+         "kattalashtirilsa sifati yomonlashadi",
+         "har piksel rangi bitlar bilan kodlanadi",
+         "chiziq va aylana formulalari bilan tavsiflanadi",
+         "kattalashtirilganda sifati o‘zgarmaydi"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "True Color — har tashkil etuvchiga 8 bitdan: 24 bit.",
-        "Javob: 24 bit."
+        "Rastr tasvir — piksellar to‘ri; kattalashtirilsa piksellar ko‘rinib qoladi.",
+        "Formulalar bilan tavsiflanish va sifat yo‘qolmasligi — vektor tasvir xossasi."
        ]
       }
      ]
@@ -1217,8 +1503,9 @@
    "kod": "1.2.2.05",
    "turlar": [
     {
-     "nom": "Tasvir hajmi: V = eni · bo‘yi · i",
+     "nom": "Tasvir hajmi (eni · bo‘yi · i)",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1410,12 +1697,69 @@
         "360 · 480 · 2 = 345 600 bayt = 337,5 Kbayt.",
         "Da’vo noto‘g‘ri."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tasvir o‘lchami va ranglar sonini uning hajmi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "100 × 100, 256 rang",
+         "64 × 64, 2 rang",
+         "128 × 128, 16 rang",
+         "32 × 32, 65536 rang"
+        ],
+        "right": [
+         "512 bayt",
+         "10 000 bayt",
+         "8 Kbayt",
+         "2 Kbayt"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "V = eni · bo‘yi · i, i = log₂(ranglar soni).",
+        "100·100·8 bit = 10 000 bayt; 64·64·1 bit = 512 bayt; 128·128·4 bit = 8 Kbayt; 32·32·16 bit = 2 Kbayt."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "256 × 256 o‘lchamli tasvir hajmi 32 Kbayt. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bir piksel 4 bit",
+         "palitrada 16 xil rang",
+         "palitrada 256 xil rang",
+         "piksellar soni 65536",
+         "bir piksel 1 bayt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Piksellar: 256 · 256 = 65536; hajm 32 · 1024 · 8 = 262144 bit.",
+        "i = 262144 : 65536 = 4 bit → 2⁴ = 16 rang."
+       ]
       }
      ]
     },
     {
-     "nom": "Skanerlash: santimetr va dpi dan hajmga",
+     "nom": "Skanerlash: dpi dan hajmga",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1590,6 +1934,7 @@
     {
      "nom": "Teskari masala: ranglar soni yoki o‘lcham",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1747,6 +2092,21 @@
         "Piksellar: 128 · 1024 : 2 = 65 536.",
         "Bo‘yi: 65 536 : 256 = 256."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "100 × 80 pikselli tasvir hajmi 1000 bayt. Tasvirda ko‘pi bilan nechta rang ishlatish mumkin?",
+       "qadamlar": [
+        "1000 bayt = 8000 bit, piksellar 8000 ta — har pikselga 1 bit.",
+        "2¹ = 2 rang."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     }
@@ -1775,8 +2135,9 @@
    "kod": "1.2.2.06",
    "turlar": [
     {
-     "nom": "Rang tashkil etuvchilari: RGB bitlari",
+     "nom": "RGB tashkil etuvchilari bitlari",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1946,12 +2307,38 @@
         "Bir piksel: 96 · 8 : 64 = 12 bit.",
         "12 : 3 = 4 bit."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "RGB modelida har tashkil etuvchi 8 bit bilan kodlanadi. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bir piksel 24 bit",
+         "ranglar soni 2²⁴ ≈ 16,7 million",
+         "har tashkil etuvchi 256 xil qiymat oladi",
+         "ranglar soni 256 · 3 = 768",
+         "bir piksel 8 bit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "3 tashkil etuvchi · 8 bit = 24 bit; ranglar 2²⁴ = 16 777 216.",
+        "Ranglar ko‘paytiriladi (256³), qo‘shilmaydi."
+       ]
       }
      ]
     },
     {
-     "nom": "HEX rang kodlari (#RRGGBB)",
+     "nom": "HEX rang kodlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2084,7 +2471,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "HTML da #FFFF00 kodi qaysi rangni bildiradi?",
        "data": {
         "options": [
@@ -2106,7 +2493,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "HTML da #808080 kodi qaysi rangni bildiradi?",
        "data": {
         "options": [
@@ -2128,7 +2515,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "#12AB34 rangida yashil tashkil etuvchining o‘nlik qiymati nechaga teng?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -2154,6 +2541,37 @@
        "qadamlar": [
         "6 ta 16 lik raqam, har biri 4 bit.",
         "6 · 4 = 24 bit."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "HEX rang kodini rangi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "#FF0000",
+         "#00FF00",
+         "#0000FF",
+         "#FFFFFF"
+        ],
+        "right": [
+         "yashil",
+         "ko‘k",
+         "oq",
+         "qizil"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "#RRGGBB: juft-juft raqamlar — qizil, yashil, ko‘k tashkil etuvchilar (00 — yo‘q, FF — to‘liq).",
+        "FF0000 — faqat qizil; 00FF00 — yashil; 0000FF — ko‘k; FFFFFF — hammasi to‘liq: oq."
        ]
       }
      ]
@@ -2181,8 +2599,9 @@
    "kod": "1.2.2.07",
    "turlar": [
     {
-     "nom": "Tovush fayli hajmi: V = f · i · t · k",
+     "nom": "Tovush fayli hajmi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2293,37 +2712,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "48000 Hz, 16 bitli mono yozuv hajmi 5625 Kbayt. Yozuv necha sekund davom etgan?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "60"
-       },
-       "qadamlar": [
-        "Hajm bitda: 5625 · 8192 = 46 080 000 bit.",
-        "Bir sekund: 48 000 · 16 = 768 000 bit.",
-        "t = 46 080 000 : 768 000 = 60 s."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Chastota 2 marta, kod uzunligi 1,5 marta oshirildi. Fayl hajmi necha marta ortadi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "3"
-       },
-       "qadamlar": [
-        "Hajm f va i ga proporsional.",
-        "2 · 1,5 = 3 marta."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Diskretlash chastotasi nimani bildiradi?",
@@ -2376,6 +2764,102 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Tovush fayli formulasidagi kattalikni ma’nosi bilan moslashtiring (V = f · i · t · k).",
+       "data": {
+        "left": [
+         "f",
+         "i",
+         "t",
+         "k"
+        ],
+        "right": [
+         "yozuv davomiyligi",
+         "bitta o‘lchovga ajratilgan bitlar",
+         "kanallar soni (mono — 1, stereo — 2)",
+         "bir sekunddagi o‘lchovlar soni"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "f — diskretlash chastotasi, i — kodlash chuqurligi.",
+        "t — vaqt (sekund), k — kanallar soni."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi o‘zgarish tovush fayli hajmini 2 marta oshiradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "monodan stereoga o‘tish",
+         "chastotani 22 kHz dan 44 kHz ga oshirish",
+         "kodlash chuqurligini 8 bitdan 16 bitga oshirish",
+         "davomiylikni 2 marta qisqartirish",
+         "kodlash chuqurligini 16 bitdan 24 bitga oshirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "V = f · i · t · k — har ko‘paytuvchi 2 marta oshsa, hajm ham 2 marta oshadi.",
+        "Davomiylik qisqarsa hajm kamayadi; 16 → 24 bit — 1,5 marta."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Hajmdan vaqt yoki chastotani topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "48000 Hz, 16 bitli mono yozuv hajmi 5625 Kbayt. Yozuv necha sekund davom etgan?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "60"
+       },
+       "qadamlar": [
+        "Hajm bitda: 5625 · 8192 = 46 080 000 bit.",
+        "Bir sekund: 48 000 · 16 = 768 000 bit.",
+        "t = 46 080 000 : 768 000 = 60 s."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Chastota 2 marta, kod uzunligi 1,5 marta oshirildi. Fayl hajmi necha marta ortadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Hajm f va i ga proporsional.",
+        "2 · 1,5 = 3 marta."
+       ]
+      },
+      {
        "type": "open",
        "difficulty": "hard",
        "text": "Mono yozuv 8 bitli kod bilan 1 daqiqa davom etdi, hajmi 480 000 bayt. Diskretlash chastotasi necha Hz?",
@@ -2389,6 +2873,21 @@
         "Hajm bitda: 480 000 · 8 = 3 840 000 bit.",
         "f = 3 840 000 : (8 · 60) = 8000 Hz."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "8000 Hz, 8 bitli mono yozuv hajmi 80 000 bayt. Yozuv necha sekund davom etgan?",
+       "qadamlar": [
+        "Bir sekundga 8000 · 1 = 8000 bayt.",
+        "80 000 : 8000 = 10 s."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       }
       }
      ]
     }
@@ -2416,8 +2915,9 @@
    "kod": "1.2.2.08",
    "turlar": [
     {
-     "nom": "Video: kadr, bitreyt va hajm",
+     "nom": "Kadrlar soni va video hajmi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2502,6 +3002,61 @@
         "300 · 25 · 4 = 30 000 Kbayt."
        ]
       },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Video 30 kadr/s tezlikda 2 daqiqa davom etadi. Unda nechta kadr bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3600"
+       },
+       "qadamlar": [
+        "2 daqiqa = 120 s.",
+        "30 · 120 = 3600 kadr."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Bitreyt 2 Mbit/s bo‘lgan 1 daqiqalik video hajmi necha Mbayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "2 · 60 = 120 Mbit.",
+        "120 : 8 = 15 Mbayt."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "640 × 480 pikselli, 256 rangli, 25 kadr/s tezlikdagi tovushsiz video 8 sekund davom etadi. U 10 marta siqildi. Siqilgan hajm necha Kbayt?",
+       "qadamlar": [
+        "Kadr: 640 · 480 · 1 bayt = 307 200 bayt = 300 Kbayt.",
+        "300 · 25 · 8 = 60 000 Kbayt.",
+        "60 000 : 10 = 6000 Kbayt."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6000"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Video tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -2591,38 +3146,8 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Video 30 kadr/s tezlikda 2 daqiqa davom etadi. Unda nechta kadr bor?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "3600"
-       },
-       "qadamlar": [
-        "2 daqiqa = 120 s.",
-        "30 · 120 = 3600 kadr."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Bitreyt 2 Mbit/s bo‘lgan 1 daqiqalik video hajmi necha Mbayt?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "15"
-       },
-       "qadamlar": [
-        "2 · 60 = 120 Mbit.",
-        "120 : 8 = 15 Mbayt."
-       ]
-      },
-      {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Video hajmini kamaytirish uchun qaysi amal ishlatiladi?",
        "data": {
         "options": [
@@ -2641,6 +3166,77 @@
         "Kodek (H.264 va b.) videoni siqadi.",
         "Qolganlari hajmni oshiradi."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Video tushunchasini ma’nosi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "kadr chastotasi",
+         "bitreyt",
+         "ruxsat (o‘lcham)",
+         "kodek"
+        ],
+        "right": [
+         "kadrdagi piksellar soni (eni × bo‘yi)",
+         "bir sekunddagi kadrlar soni (fps)",
+         "ijroning bir sekundiga to‘g‘ri keladigan bitlar",
+         "videoni siqish va ochish dasturi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har tushunchaning kalit so‘zini eslang: kadr — fps, bit/s — bitreyt.",
+        "O‘lcham — piksellar, kodek — siqish."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "easy",
+       "text": "Qaysilari video fayl formatlari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "MP4",
+         "AVI",
+         "MKV",
+         "MP3",
+         "PNG"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "MP4, AVI, MKV — video konteynerlar.",
+        "MP3 — tovush, PNG — rasm formati."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Siqilmagan tovushsiz videoning kadrlar chastotasi 30 dan 24 kadr/s ga tushirildi, qolgan parametrlari o‘zgarmadi. Hajm necha foizga kamayadi?",
+       "qadamlar": [
+        "Hajm kadrlar chastotasiga to‘g‘ri proporsional: 24 / 30 = 0,8.",
+        "100% − 80% = 20%."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "20"
+       }
       }
      ]
     }
@@ -2674,8 +3270,9 @@
    "kod": "1.2.2.09",
    "turlar": [
     {
-     "nom": "Uzatish: hajm = tezlik · vaqt",
+     "nom": "Uzatish vaqtini topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2775,6 +3372,45 @@
       },
       {
        "type": "open",
+       "difficulty": "easy",
+       "text": "Tezlik 2¹⁶ bit/s. 40 Kbayt fayl necha sekundda uzatiladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "40 Kbayt = 327 680 bit.",
+        "327 680 : 65 536 = 5 s."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Fayl 2 marta tezroq kanal orqali uzatilsa, uzatish vaqti 40 s ga qisqardi. Eski kanalda necha sekund ketgan edi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "80"
+       },
+       "qadamlar": [
+        "Tezlik 2 marta — vaqt 2 marta kam: t − t/2 = 40.",
+        "t = 80 s."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Uzatilgan hajm yoki tezlikni topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
        "difficulty": "medium",
        "text": "Ulanish tezligi 128 Kbit/s (1 Kbit = 1024 bit). 1 daqiqada necha Kbayt uzatiladi?",
        "data": {
@@ -2801,21 +3437,6 @@
        "qadamlar": [
         "375 · 8192 = 3 072 000 bit.",
         "3 072 000 : 16 = 192 000 bit/s."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Tezlik 2¹⁶ bit/s. 40 Kbayt fayl necha sekundda uzatiladi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "5"
-       },
-       "qadamlar": [
-        "40 Kbayt = 327 680 bit.",
-        "327 680 : 65 536 = 5 s."
        ]
       },
       {
@@ -2873,18 +3494,59 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Fayl 2 marta tezroq kanal orqali uzatilsa, uzatish vaqti 40 s ga qisqardi. Eski kanalda necha sekund ketgan edi?",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Uzatish tezligi va vaqtini uzatilgan axborot hajmi bilan moslashtiring.",
        "data": {
-        "hint": "Faqat sonni kiriting"
+        "left": [
+         "1024 bit/s, 8 s",
+         "256 bit/s, 4 s",
+         "8192 bit/s, 10 s",
+         "64 bit/s, 1 min"
+        ],
+        "right": [
+         "10 Kbayt",
+         "128 bayt",
+         "480 bayt",
+         "1 Kbayt"
+        ]
        },
        "answer": {
-        "value": "80"
+        "pairs": [
+         3,
+         1,
+         0,
+         2
+        ]
        },
        "qadamlar": [
-        "Tezlik 2 marta — vaqt 2 marta kam: t − t/2 = 40.",
-        "t = 80 s."
+        "Hajm = tezlik · vaqt (vaqt sekundda).",
+        "1024·8 bit = 1 Kbayt; 256·4 = 1024 bit = 128 bayt; 8192·10 bit = 10 Kbayt; 64·60 = 3840 bit = 480 bayt."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "1 Mbayt fayl 8 sekundda uzatildi. Uzatish tezligi qaysi qiymatlarga teng? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "1024 Kbit/s",
+         "128 Kbayt/s",
+         "1 Mbayt/s",
+         "131072 bayt/s",
+         "8 Mbit/s"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Tezlik = hajm : vaqt = 1024 Kbayt : 8 s = 128 Kbayt/s = 131072 bayt/s.",
+        "128 Kbayt/s · 8 = 1024 Kbit/s."
        ]
       }
      ]
@@ -2912,8 +3574,9 @@
    "kod": "1.2.2.10",
    "turlar": [
     {
-     "nom": "Parol va o‘lchov natijalari hajmi",
+     "nom": "Parol va kodlar hajmi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -3000,38 +3663,6 @@
       {
        "type": "open",
        "difficulty": "medium",
-       "text": "Sportchilar 1 dan 300 gacha raqamlangan; har raqam minimal bit bilan yoziladi. 200 sportchining raqami ketma-ket yozildi. Ma’lumotlar hajmi necha bayt?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "225"
-       },
-       "qadamlar": [
-        "Belgi vazni: 300 ≤ 2^9 → i = 9 bit.",
-        "Bitta yozuv: 1 · 9 = 9 bit.",
-        "200 ta: 1800 bit = 225 bayt."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Harorat −50 dan 50 gacha butun son; har o‘lchov minimal bit bilan yoziladi. 120 marta o‘lchandi, natijalar ketma-ket yozildi. Ma’lumotlar hajmi necha bayt?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "105"
-       },
-       "qadamlar": [
-        "Belgi vazni: 101 ≤ 2^7 → i = 7 bit.",
-        "Bitta yozuv: 1 · 7 = 7 bit.",
-        "120 ta: 840 bit = 105 bayt."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
        "text": "Identifikator 15 belgidan iborat, 12 xil belgi ishlatiladi; har belgi minimal bit bilan, har identifikator butun baytlarda yoziladi. 25 ta identifikator saqlandi. Ma’lumotlar hajmi necha bayt?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -3064,22 +3695,6 @@
       {
        "type": "open",
        "difficulty": "medium",
-       "text": "Velosiped poygasida 754 ishtirokchi; har raqam minimal bit bilan yoziladi. 600 ishtirokchi marradan o‘tdi, ularning raqamlari ketma-ket yozildi. Ma’lumotlar hajmi necha bayt?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "750"
-       },
-       "qadamlar": [
-        "Belgi vazni: 754 ≤ 2^10 → i = 10 bit.",
-        "Bitta yozuv: 1 · 10 = 10 bit.",
-        "600 ta: 6000 bit = 750 bayt."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
        "text": "Talabalar guvohnomasi raqami 6 belgidan iborat: faqat 10 ta raqam ishlatiladi; har belgi minimal bit bilan, har raqam butun baytlarda yoziladi. 100 ta guvohnoma saqlandi. Ma’lumotlar hajmi necha bayt?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -3091,6 +3706,135 @@
         "Belgi vazni: 10 ≤ 2^4 → i = 4 bit.",
         "Bitta yozuv: 6 · 4 = 24 bit → butun baytlarda 3 bayt.",
         "100 ta: 300 bayt."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Parol 8 belgidan iborat: 52 ta harf (katta va kichik) va 10 raqam ishlatiladi; har belgi minimal bit bilan, har parol butun baytlarda yoziladi. 30 ta parol saqlandi. Ma’lumotlar hajmi necha bayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "180"
+       },
+       "qadamlar": [
+        "Belgi vazni: 62 ≤ 2^6 → i = 6 bit.",
+        "Bitta yozuv: 8 · 6 = 48 bit → butun baytlarda 6 bayt.",
+        "30 ta: 180 bayt."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Alifbo quvvatini bitta belgini kodlash uchun kerakli eng kam bitlar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "26 ta belgi",
+         "10 ta belgi",
+         "33 ta belgi",
+         "100 ta belgi"
+        ],
+        "right": [
+         "5 bit",
+         "6 bit",
+         "7 bit",
+         "4 bit"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Eng kichik i ni toping: 2ⁱ ≥ N.",
+        "26 → 2⁵ = 32; 10 → 2⁴ = 16; 33 → 2⁶ = 64; 100 → 2⁷ = 128."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "12 belgili parol 26 ta lotin bosh harfidan tuziladi; har belgi eng kam bitlar bilan, har parol butun baytlarda saqlanadi. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bir belgi 5 bit",
+         "bir parol 60 bit",
+         "bir parol 8 bayt egallaydi",
+         "bir parol 12 bayt egallaydi",
+         "bir belgi 8 bit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "26 ≤ 2⁵ → 5 bit; 12 · 5 = 60 bit.",
+        "60 : 8 = 7,5 → yuqoriga yaxlitlanadi: 8 bayt."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "O‘lchov natijalari hajmi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Sportchilar 1 dan 300 gacha raqamlangan; har raqam minimal bit bilan yoziladi. 200 sportchining raqami ketma-ket yozildi. Ma’lumotlar hajmi necha bayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "225"
+       },
+       "qadamlar": [
+        "Belgi vazni: 300 ≤ 2^9 → i = 9 bit.",
+        "Bitta yozuv: 1 · 9 = 9 bit.",
+        "200 ta: 1800 bit = 225 bayt."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Harorat −50 dan 50 gacha butun son; har o‘lchov minimal bit bilan yoziladi. 120 marta o‘lchandi, natijalar ketma-ket yozildi. Ma’lumotlar hajmi necha bayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "105"
+       },
+       "qadamlar": [
+        "Belgi vazni: 101 ≤ 2^7 → i = 7 bit.",
+        "Bitta yozuv: 1 · 7 = 7 bit.",
+        "120 ta: 840 bit = 105 bayt."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Velosiped poygasida 754 ishtirokchi; har raqam minimal bit bilan yoziladi. 600 ishtirokchi marradan o‘tdi, ularning raqamlari ketma-ket yozildi. Ma’lumotlar hajmi necha bayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "750"
+       },
+       "qadamlar": [
+        "Belgi vazni: 754 ≤ 2^10 → i = 10 bit.",
+        "Bitta yozuv: 1 · 10 = 10 bit.",
+        "600 ta: 6000 bit = 750 bayt."
        ]
       },
       {
@@ -3110,20 +3854,20 @@
        ]
       },
       {
-       "type": "open",
        "difficulty": "hard",
-       "text": "Parol 8 belgidan iborat: 52 ta harf (katta va kichik) va 10 raqam ishlatiladi; har belgi minimal bit bilan, har parol butun baytlarda yoziladi. 30 ta parol saqlandi. Ma’lumotlar hajmi necha bayt?",
+       "text": "Harorat −20 dan 43 gacha butun son; har o‘lchov eng kam bit bilan yoziladi. 3 ta datchik har 10 daqiqada o‘lchaydi. Bir sutkalik natijalar hajmi necha bayt?",
+       "qadamlar": [
+        "Qiymatlar soni 64 ta — 6 bit.",
+        "Sutkada 24 · 6 = 144 marta, 3 datchik: 432 o‘lchov.",
+        "432 · 6 : 8 = 324 bayt."
+       ],
+       "type": "open",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "180"
-       },
-       "qadamlar": [
-        "Belgi vazni: 62 ≤ 2^6 → i = 6 bit.",
-        "Bitta yozuv: 8 · 6 = 48 bit → butun baytlarda 6 bayt.",
-        "30 ta: 180 bayt."
-       ]
+        "value": "324"
+       }
       }
      ]
     }

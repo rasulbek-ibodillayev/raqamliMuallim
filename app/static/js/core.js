@@ -16,6 +16,8 @@ window.rmT = (function () {
     tutorOff: "AI tutor hozir ishlamayapti",
     tutorExcerpts: "Darslikdan topilgan parchalar:",
     tutorCut: "Javob uzildi. Qayta so‘rang",
+    tutorBank: "Savollar bankidan · AI ishlatilmadi", tutorBook: "Darslikdan · AI ishlatilmadi",
+    tutorDeep: "AI bilan batafsil: «{q}»",
     tutorDemo: "Bu namunaviy javob. Backend ulanganda AI tutor «{q}» savoliga darslik asosida javob beradi.",
     sections: "Bo‘limlar", notes: "Eslatmalar", copied: "Nusxalandi",
     resume: "So‘nggi o‘qigan joyingiz:", fromStart: "Boshidan",
@@ -374,4 +376,19 @@ window.rmPwGate = function (url) {
 document.addEventListener("submit", function (e) {
   var f = e.target;
   if (f && f.dataset && f.dataset.confirm && !window.confirm(f.dataset.confirm)) e.preventDefault();
+}, true);
+
+/* Katta ro'yxatlar bir marta (<template id>): <details> ochilganda ichidagi <select data-opts="id" data-skip="qiymat"> to'ldiriladi.
+   Ekspert «Mavzular»: har darsda mavzular/darslar ro'yxati takrorlanmaydi — sahifa yengil (20.12). */
+document.addEventListener("toggle", function (e) {
+  var d = e.target;
+  if (!d.open || !d.querySelectorAll) return;
+  d.querySelectorAll("select[data-opts]:not([data-filled])").forEach(function (sel) {
+    var tpl = document.getElementById(sel.dataset.opts);
+    if (!tpl) return;
+    sel.appendChild(tpl.content.cloneNode(true));
+    if (sel.dataset.skip) sel.querySelectorAll('option[value="' + sel.dataset.skip + '"]').forEach(function (o) { o.remove(); });
+    sel.querySelectorAll("optgroup").forEach(function (g) { if (!g.children.length) g.remove(); });
+    sel.dataset.filled = "1";
+  });
 }, true);

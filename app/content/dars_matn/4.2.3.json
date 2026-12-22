@@ -1,0 +1,283 @@
+{
+ "mavzu": "4.2.3",
+ "darslar": [
+  {
+   "kod": "4.2.3.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘quv ijrochilari",
+      "body": "Algoritmlashni o‘rganishda **o‘quv ijrochilari** ishlatiladi: ularning buyruqlar tizimi kichik va natija ko‘zga ko‘rinadi.\n\n- **Robot** — katakli maydonda yuradi, devorlarni tekshiradi, kataklarni bo‘yaydi.\n- **Toshbaqa (LOGO tili)** — ekranda yurib, iz (chiziq) qoldiradi.\n- **Chizuvchi** — koordinata tekisligida pero bilan chizadi."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Toshbaqa (LOGO) buyruqlari",
+      "head": [
+       "Buyruq",
+       "Vazifa"
+      ],
+      "rows": [
+       [
+        "FD n (FORWARD)",
+        "n qadam oldinga"
+       ],
+       [
+        "BK n (BACK)",
+        "n qadam orqaga"
+       ],
+       [
+        "RT a (RIGHT)",
+        "a gradusga o‘ngga burilish"
+       ],
+       [
+        "LT a (LEFT)",
+        "a gradusga chapga burilish"
+       ],
+       [
+        "PU (PEN UP)",
+        "peroni ko‘tarish — iz qoldirmaydi"
+       ],
+       [
+        "PD (PEN DOWN)",
+        "peroni tushirish — iz qoldiradi"
+       ],
+       [
+        "REPEAT n [ … ]",
+        "qavs ichidagi buyruqlarni n marta takrorlash"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**LT** — chapga, **RT** — o‘ngga burilish (left/right). Burilish buyruqlari toshbaqani **joyidan siljitmaydi**, faqat yo‘nalishini o‘zgartiradi. PU dan keyin toshbaqa yuradi, lekin chizmaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.3.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Robot ijrochisi",
+      "body": "Robot katakli maydonda yuradi. Buyruqlari: **YUQORIGA**, **PASTGA**, **CHAPGA**, **O‘NGGA** (yonidagi son — kataklar soni, son bo‘lmasa — 1 katak), shuningdek devorni tekshirish va katakni bo‘yash.\n\nOxirgi joyni topish uchun **gorizontal** va **vertikal** siljishlarni alohida qo‘shing: o‘ngga +, chapga −; yuqoriga +, pastga −."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "O‘NGGA 2, YUQORIGA 3, CHAPGA 5, PASTGA:\n- gorizontal: +2 − 5 = −3 → **3 katak chapda**;\n- vertikal: +3 − 1 = +2 → **2 katak yuqorida**.\n\nTAKRORLA 3 [YUQORIGA 2, O‘NGGA]: har aylanishda +2 yuqoriga, +1 o‘ngga → 3 ta aylanishda **6 yuqoriga, 3 o‘ngga**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Sonsiz buyruq (masalan, «O‘NGGA») — **1 katak**. TAKRORLA ichidagi siljishlarni aylanishlar soniga ko‘paytiring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.3.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Toshbaqaning harakati",
+      "body": "Toshbaqa boshida odatda **yuqoriga** qaragan bo‘ladi. FD — qaragan tomonga yuradi, RT 90 — o‘ngga buriladi.\n\nMasofa so‘ralsa, harakatni **koordinatalar** bilan kuzating: yuqoriga — y ortadi, o‘ngga — x ortadi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol: boshlang‘ich nuqtagacha masofa",
+      "body": "FD 50 RT 90 FD 120:\n1. FD 50 — 50 birlik yuqoriga: (0, 50).\n2. RT 90 — endi o‘ngga qaraydi.\n3. FD 120 — 120 birlik o‘ngga: (120, 50).\n\nBoshlang‘ich nuqtagacha masofa — to‘g‘ri burchakli uchburchak gipotenuzasi: √(120² + 50²) = √16 900 = **130**.\n\nPifagor uchliklari tez-tez uchraydi: 3–4–5, 5–12–13, 6–8–10, 9–12–15."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "import math\nx, y, burchak = 0, 0, 90          # 90° — yuqoriga\nfor buyruq, n in [(\"FD\", 50), (\"RT\", 90), (\"FD\", 120)]:\n    if buyruq == \"FD\":\n        x += n * math.cos(math.radians(burchak)); y += n * math.sin(math.radians(burchak))\n    elif buyruq == \"RT\":\n        burchak -= n\n    elif buyruq == \"LT\":\n        burchak += n\nprint(round(x, 2), round(y, 2), \"masofa:\", round(math.hypot(x, y), 2))\n",
+      "title": "Toshbaqa koordinatalari",
+      "izoh": "Buyruqlar ro‘yxatini o‘zgartiring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Masofa — **to‘g‘ri chiziq** bo‘yicha (Pifagor), bosib o‘tilgan yo‘l emas: 50 + 120 = 170 — noto‘g‘ri javob."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.3.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "REPEAT va muntazam ko‘pburchak",
+      "body": "**REPEAT n [FD a RT 360/n]** — tomoni a bo‘lgan **muntazam n burchak** chizadi. Toshbaqa to‘liq aylanib (360°) boshlang‘ich nuqtaga qaytadi.\n\nPerimetr = n · a."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Muntazam ko‘pburchaklar",
+      "head": [
+       "Buyruq",
+       "Shakl",
+       "Perimetr (a = 20)"
+      ],
+      "rows": [
+       [
+        "REPEAT 3 [FD 20 RT 120]",
+        "teng tomonli uchburchak",
+        "60"
+       ],
+       [
+        "REPEAT 4 [FD 20 RT 90]",
+        "kvadrat",
+        "80"
+       ],
+       [
+        "REPEAT 5 [FD 20 RT 72]",
+        "muntazam beshburchak",
+        "100"
+       ],
+       [
+        "REPEAT 6 [FD 20 RT 60]",
+        "muntazam oltiburchak",
+        "120"
+       ],
+       [
+        "REPEAT 8 [FD 20 RT 45]",
+        "muntazam sakkizburchak",
+        "160"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Burilish burchagi — **tashqi** burchak (360/n), ichki burchak emas: uchburchak uchun RT 120, RT 60 emas. RT 360/n · n ≠ 360 bo‘lsa, shakl yopilmaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.3.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ichma-ich REPEAT",
+      "body": "**REPEAT m [REPEAT n [FD a RT 360/n] RT 360/m]** — m ta bir xil ko‘pburchak, har biri oldingisidan 360/m gradusga burilgan holda bitta nuqta atrofida chiziladi («gul» shakli).\n\n**Misol.** REPEAT 6 [REPEAT 3 [FD 40 RT 120] RT 60] — 6 ta uchburchak, har biri 60° burilgan."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Yurilgan masofa",
+      "body": "Ichma-ich siklda yurilgan yo‘l = tashqi aylanishlar × ichki aylanishlar × qadam.\n\nREPEAT 6 [REPEAT 3 [FD 40 RT 120] RT 60] → 6 · 3 · 40 = **720**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Shakldan buyruqni topish",
+      "body": "1. Shakl nechta bir xil bo‘lakdan iborat → tashqi REPEAT soni m.\n2. Har bir bo‘lak qanday ko‘pburchak → ichki REPEAT n va burchak 360/n.\n3. Bo‘laklar orasidagi burilish → 360/m.\n\nChapga yoki o‘ngga burilish yo‘nalishi shaklning ko‘rinishiga ta’sir qiladi, lekin yo‘l uzunligiga ta’sir qilmaydi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Masofani hisoblashda faqat **FD** (va BK) buyruqlari qo‘shiladi; burilishlar masofa bermaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.3.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "To‘g‘ri to‘rtburchak: perimetr va yuz",
+      "body": "**REPEAT 2 [FD a RT 90 FD b RT 90]** — tomonlari a va b bo‘lgan to‘g‘ri to‘rtburchak.\n- Perimetr = 2 · (a + b)\n- Yuz = a · b\n\n**Misol.** REPEAT 2 [FD 6 RT 90 FD 4 RT 90]: perimetr 20, yuz **24**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ichki butun nuqtalar soni",
+      "body": "Uchlari butun koordinatalarda bo‘lgan a × b to‘g‘ri to‘rtburchak **ichidagi** (chegaradan tashqari) butun koordinatali nuqtalar soni:\n\n**(a − 1) · (b − 1)**\n\nChegaradagi nuqtalar ham kerak bo‘lsa: (a + 1) · (b + 1).\n\n**Misol.** 6 × 4: ichida (6 − 1) · (4 − 1) = **15** nuqta; chegara bilan 7 · 5 = 35."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, b = 6, 4\nichki = sum(1 for x in range(1, a) for y in range(1, b))\nprint(\"ichida:\", ichki, \"| chegara bilan:\", (a + 1) * (b + 1))\n",
+      "title": "Nuqtalarni sanash",
+      "izoh": "a va b ni o‘zgartiring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Shart «chegarasiz» yoki «chegara bilan» ekanini tekshiring — javoblar keskin farq qiladi. Yuz (a · b) va nuqtalar soni har xil narsa."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.3.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Chizuvchi ijrochisi",
+      "body": "Chizuvchi koordinata tekisligida ishlaydi. **Siljit(a, b)** — joriy nuqtadan x bo‘yicha a ga, y bo‘yicha b ga siljiydi: (x, y) → (x + a, y + b). **Takrorla n [ … ]** — ichidagi buyruqlarni n marta bajaradi.\n\nOxirgi nuqtani topish: barcha siljishlarni **alohida x va y bo‘yicha qo‘shing**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "(0, 0) dan: Takrorla 3 [Siljit(1, 2) Siljit(2, −1)].\n- Bir aylanish: x bo‘yicha 1 + 2 = 3, y bo‘yicha 2 − 1 = 1.\n- 3 aylanish: (9, 3).\n- Koordinatalar yig‘indisi: 9 + 3 = **12**.\n\nTakrorlashdan tashqaridagi buyruqlarni ham qo‘shishni unutmang."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Muharrir ijrochisi",
+      "body": "**Muharrir** satrlar bilan ishlaydi: **almashtir(v, w)** — satrdagi birinchi v ni w ga almashtiradi; **topildi(v)** — satrda v bormi. «topildi ekan, almashtir» sikli satr o‘zgarmay qolguncha bajariladi. Har qadamda satrni yozib boring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Takrorla ichidagi siljishlarni **avval bir aylanish uchun** qo‘shing, keyin aylanishlar soniga ko‘paytiring — bu eng tez va ishonchli yo‘l."
+     }
+    }
+   ]
+  }
+ ]
+}

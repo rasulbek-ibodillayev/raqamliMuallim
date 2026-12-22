@@ -23,13 +23,14 @@ from sqlalchemy import func, select
 
 from ..extensions import db
 from ..models import AuditLog, ContentBlock, Course, Question, Section, Subtopic, Topic
+from ..models.content import BLOCK_KINDS
 from .content_import import _hash
-from . import tts
 from .question_templates import TEMPLATES
 
 NAME_MAX, TEXT_MAX, CODE_MAX, BLOCKS_MAX, SUBS_MAX = 120, 20_000, 10_000, 60, 40
 SAY_MAX, SAY_ITEMS = 600, 200                       # ssenariy: bitta izoh uzunligi va bo'laklar soni
-EDITABLE = ("text", "code", "image", "table", "mermaid", "formula", "video", "callout", "links", "quiz")
+EDITABLE = ("text", "code", "image", "table", "mermaid", "formula", "video", "callout", "links", "quiz", "sandbox")
+SANDBOX_LANGS = ("js", "python", "sql", "html")
 TM_KINDS = ("text", "callout", "code", "table", "mermaid", "image", "formula")      # ssenariy yoziladigan bloklar
 QUIZ_Q, QUIZ_OPT, QUIZ_MIN, QUIZ_MAX = 1000, 300, 2, 6    # mashq: savol va variant uzunligi, variantlar soni
 QUIZ_TYPES = ("choice", "fill", "order", "self", "task")
@@ -220,7 +221,7 @@ def _to_form(kind: str, d: dict) -> dict:
     if kind in EDITABLE:
         keys = {"text": ("title", "body"), "code": ("title", "code", "lang"), "image": ("src", "alt", "caption"),
                 "mermaid": ("title", "code", "alt"), "formula": ("title", "tex"), "video": ("title", "url"),
-                "callout": ("title", "body")}[kind]
+                "callout": ("title", "body"), "sandbox": ("title", "lang", "code", "izoh")}[kind]
         out = {k: d.get(k) or "" for k in keys}
         if kind == "callout" and not out["body"]:
             out["body"] = d.get("text") or ""
@@ -277,9 +278,12 @@ def _clean_fields(kind: str, d: dict, old: dict) -> dict:
         return {"links": links}
     if kind == "quiz":
         return _quiz(d)
-    need = {"text": "body", "code": "code", "image": "src", "mermaid": "code", "formula": "tex", "video": "url", "callout": "body"}[kind]
+    need = {"text": "body", "code": "code", "image": "src", "mermaid": "code", "formula": "tex", "video": "url", "callout": "body",
+            "sandbox": "code"}[kind]
     out = {k: _s(d, k, CODE_MAX if k in ("code", "tex") else (TEXT_MAX if k == "body" else 300)) for k in _to_form(kind, {}) if k != "say"}
-    if kind in ("code", "mermaid"):                     # kodda boshidagi bo'sh joylar ahamiyatli
+    if kind == "sandbox" and out.get("lang") not in SANDBOX_LANGS:
+        raise EditError(_("Kod muhiti: tilni tanlang va kod yozing"))
+    if kind in ("code", "mermaid", "sandbox"):          # kodda boshidagi bo'sh joylar ahamiyatli
         out["code"] = (d.get("code") if isinstance(d.get("code"), str) else "").strip("\n")[:CODE_MAX]
     if not out[need].strip() and not (kind == "mermaid" and old.get("svg")):     # tayyor SVG bor — matni shart emas
         raise EditError({"image": _("Rasmni yuklang"), "video": _("Video havolasini kiriting")}.get(kind, _("Blok bo‘sh")))
@@ -510,9 +514,116 @@ def _save_blocks(s: Subtopic, incoming, existing: dict[int, ContentBlock], actor
         else:
             if data != b.data:
                 b.data, b.version, b.content_hash = data, b.version + 1, _hash(kind, data)
-                tts.drop_for_blocks([b.id])             # eski matnning ovozi endi kerak emas
             b.position = pos
         kept.add(b.id)
-    tts.drop_for_blocks(existing.keys() - kept)
     for bid in existing.keys() - kept:
         db.session.delete(existing[bid])
+
+
+# ---------------- Dars matni: bitta darsning bloklari (20.12, ekspert dars sahifasi) ----------------
+# Matnli darsda o'quvchi shu bloklarni o'qiydi (lesson_flow.material). Har blok alohida forma bilan saqlanadi;
+# tekshiruv — muharrirdagi bilan bir xil (_clean_fields): rasm tavsifi shart, sxema SVG'ga chiziladi va h.k.
+
+LESSON_KINDS = ("text", "image", "mermaid", "table", "formula", "code", "sandbox", "callout")
+THEORY_SKIP = ("quiz", "example")                         # mashq va misol — dars matniga o'tmaydi
+
+
+def lesson_blocks(subtopic_id: int) -> list[dict]:
+    """Darsning bloklari: {"id", "kind", "data", "form"} — form muharrir maydonlari (ssenariysiz)."""
+    rows = db.session.scalars(select(ContentBlock).where(ContentBlock.subtopic_id == subtopic_id, ContentBlock.is_active.is_(True))
+                              .order_by(ContentBlock.position, ContentBlock.id)).all()
+    return [{"id": b.id, "kind": b.kind, "data": b.data or {}, "editable": b.kind in LESSON_KINDS,
+             "form": {k: v for k, v in _to_form(b.kind, b.data or {}).items() if k != "say"}} for b in rows]
+
+
+def save_block(subtopic_id: int, kind: str, fields: dict, actor_id: int, block_id: int | None = None) -> ContentBlock:
+    """Blok qo'shish (block_id yo'q — oxiriga) yoki tahrirlash. EditError — maydonlar noto'g'ri."""
+    b = db.session.get(ContentBlock, block_id) if block_id else None
+    if block_id and (b is None or b.subtopic_id != subtopic_id):
+        raise EditError(_("Blok topilmadi"))
+    kind = b.kind if b is not None else kind
+    if kind not in LESSON_KINDS:
+        raise EditError(_("Blok turi noto‘g‘ri"))
+    old = (b.data or {}) if b is not None else {}
+    data = _clean_fields(kind, fields, old)
+    data.update({k: old[k] for k in ("tur", "manba") if k in old})   # kelib chiqish belgilari (types_to_blocks, lesson_text)
+    if b is not None and old.get("say"):                     # eski ssenariy (o'qituvchi rejimi) endi kerak emas
+        data.pop("say", None)
+    if b is None:
+        n = db.session.scalar(select(func.count()).select_from(ContentBlock).where(ContentBlock.subtopic_id == subtopic_id)) or 0
+        if n >= BLOCKS_MAX:
+            raise EditError(_("Bloklar juda ko‘p"))
+        last = db.session.scalar(select(func.max(ContentBlock.position)).where(ContentBlock.subtopic_id == subtopic_id))
+        b = ContentBlock(subtopic_id=subtopic_id, kind=kind, position=(last if last is not None else -1) + 1, data=data,
+                         content_hash=_hash(kind, data), author_id=actor_id)
+        db.session.add(b)
+        db.session.flush()
+        _audit(actor_id, "create", "content_blocks", b.id, {"kind": kind})
+    elif data != b.data:
+        b.data, b.version, b.content_hash = data, b.version + 1, _hash(kind, data)
+        _audit(actor_id, "update", "content_blocks", b.id, {"version": b.version})
+    return b
+
+
+def delete_block(block_id: int, actor_id: int) -> None:
+    b = db.session.get(ContentBlock, block_id)
+    if b is not None:
+        _audit(actor_id, "delete", "content_blocks", b.id, {"kind": b.kind})
+        db.session.delete(b)
+
+
+def move_block(block_id: int, step: int) -> None:
+    b = db.session.get(ContentBlock, block_id)
+    if b is None:
+        return
+    rows = list(db.session.scalars(select(ContentBlock).where(ContentBlock.subtopic_id == b.subtopic_id)
+                                   .order_by(ContentBlock.position, ContentBlock.id)))
+    i = rows.index(b)
+    j = i + (1 if step > 0 else -1)
+    if 0 <= j < len(rows):
+        rows[i], rows[j] = rows[j], rows[i]
+        for k, x in enumerate(rows):
+            x.position = k
+
+
+def types_to_blocks(subtopic_ids=None, actor_id: int | None = None) -> dict:
+    """20.12: masala turlarining nazariyasi → «Dars matni» bloklari (bir martalik; qayta chaqirish xavfsiz).
+
+    Har tur bir marta aylantiriladi (blok data.tur = tur id). Turning birinchi matn blokiga tur nomi sarlavha bo'ladi,
+    eski sarlavhasi matn boshiga o'tadi. Mashq (quiz) va misol bloklari o'tmaydi; qoralama turlar o'tkazib yuboriladi.
+    Turlarning o'zi va savollar o'zgarmaydi. Natija: {"darslar", "turlar", "bloklar"}."""
+    from ..models import ProblemType
+    q = select(ProblemType).where(ProblemType.is_draft.is_(False)).order_by(ProblemType.subtopic_id, ProblemType.position, ProblemType.id)
+    if subtopic_ids is not None:
+        q = q.where(ProblemType.subtopic_id.in_(list(subtopic_ids)))
+    done = {int(t) for t in db.session.scalars(select(ContentBlock.data["tur"].astext).where(ContentBlock.data.has_key("tur"))) if t}
+    out = {"darslar": set(), "turlar": 0, "bloklar": 0}
+    pos: dict[int, int] = {}
+    for pt in db.session.scalars(q):
+        if pt.id in done:
+            continue
+        theory = [b for b in pt.theory or [] if isinstance(b, dict) and b.get("kind") in BLOCK_KINDS and b.get("kind") not in THEORY_SKIP]
+        if not theory:
+            continue
+        sid = pt.subtopic_id
+        if sid not in pos:
+            last = db.session.scalar(select(func.max(ContentBlock.position)).where(ContentBlock.subtopic_id == sid))
+            pos[sid] = last if last is not None else -1
+        titled = False
+        for b in theory:
+            data = dict(b.get("data") or {})
+            if not titled and b["kind"] in ("text", "callout"):
+                old, body = (data.get("title") or "").strip(), (data.get("body") or data.get("text") or "").strip()
+                data["title"], data["body"] = pt.title, (f"{old}: {body}" if old and body else old or body)
+                data.pop("text", None)
+                titled = True
+            data["tur"] = pt.id
+            pos[sid] += 1
+            db.session.add(ContentBlock(subtopic_id=sid, kind=b["kind"], position=pos[sid], data=data,
+                                        content_hash=_hash(b["kind"], data), author_id=actor_id))
+            out["bloklar"] += 1
+        out["turlar"] += 1
+        out["darslar"].add(sid)
+    if out["turlar"]:
+        _audit(actor_id, "types_to_blocks", "content_blocks", "-", {"turlar": out["turlar"], "bloklar": out["bloklar"]})
+    return {**out, "darslar": len(out["darslar"])}

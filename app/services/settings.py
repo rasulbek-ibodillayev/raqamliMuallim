@@ -38,8 +38,6 @@ ITEMS: dict[str, Item] = {
     "reserve_days": Item(3, 0, 30, "plan", _l("Attestatsiyadan oldingi zaxira"), _l("Yakuniy diagnostika va takrorlash uchun"), _l("kun")),
     "tutor_daily": Item(20, 0, 200, "ai", _l("AI tutor: kunlik savollar"), _l("Bitta foydalanuvchiga; AI ulangach ishlaydi (0 — o‘chirilgan)"), _l("ta")),
     # Server ovozi sukut bo'yicha o'chiq: darslar yakunlanib tasdiqlangach admin yoqadi (talab 2026-12-02)
-    "tts_on": Item(0, 0, 1, "ai", _l("Darsda server ovozi"), _l("0 — o‘chiq, 1 — yoqilgan. Darslar yakunlanib tasdiqlangach yoqing: ovoz o‘quvchi darsni o‘qituvchi rejimida tinglaganda yaratiladi va Azure limitidan sarflanadi"), ""),
-    "tts_storage_mb": Item(200, 20, 5000, "ai", _l("Ovoz ombori"), _l("Darsdagi server ovozi fayllari uchun joy; to‘lsa eng uzoq tinglanmagan ovozlar o‘chiriladi va kerak bo‘lganda qayta yaratiladi"), _l("MB")),
 }
 
 
@@ -55,6 +53,43 @@ def get(key: str) -> int:
     item = ITEMS[key]
     v = _stored().get(key, item.default)
     return v if isinstance(v, int) and not isinstance(v, bool) and item.low <= v <= item.high else item.default
+
+
+# ---------------- Attestatsiya sanasi (21.12: barcha o'qituvchilar uchun bitta) ----------------
+
+EXAM_KEY = "exam_date"
+
+
+def exam_date():
+    """Admin kiritgan umumiy attestatsiya sanasi (datetime.date) yoki None. O'quv reja shundan hisoblanadi."""
+    from datetime import date
+    if not has_app_context():
+        return None
+    if "exam_day" not in g:
+        v = db.session.scalar(select(Setting.value).where(Setting.key == EXAM_KEY))
+        try:
+            g.exam_day = date.fromisoformat(v) if isinstance(v, str) else None
+        except ValueError:
+            g.exam_day = None
+    return g.exam_day
+
+
+def set_exam_date(day, actor_id: int) -> bool:
+    """Commit qilmaydi. day — date yoki None (o'chirish). Natija — o'zgardimi."""
+    old = exam_date()
+    if day == old:
+        return False
+    row = db.session.get(Setting, EXAM_KEY)
+    if day is None:
+        if row is not None:
+            db.session.delete(row)
+    elif row is None:
+        db.session.add(Setting(key=EXAM_KEY, value=day.isoformat(), updated_by=actor_id))
+    else:
+        row.value, row.updated_by = day.isoformat(), actor_id
+    db.session.flush()
+    g.pop("exam_day", None)
+    return True
 
 
 def save(values: dict[str, int], actor_id: int) -> dict[str, list[int]]:

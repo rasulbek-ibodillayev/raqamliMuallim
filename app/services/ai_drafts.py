@@ -230,6 +230,17 @@ def want_type_questions(pt_id: int, new_left: int) -> bool:
     return True
 
 
+def want_level_question(pt_id: int, level: str) -> bool:
+    """Tipda shu darajada tasdiqlangan savol yo'q (21.12): dars testi qo'shni darajadan oladi, AI esa shu darajada
+    yangisini tuzadi — ekspert tasdiqlaydi. Navbatda shu darajadagi savol bo'lsa so'ralmaydi. Commit qilmaydi."""
+    from . import jobs
+    if db.session.scalar(select(Question.id).where(Question.ptype_id == pt_id, Question.difficulty == level,
+                                                   Question.status.in_(("approved", "review"))).limit(1)):
+        return False
+    jobs.add("ai_tur_savol", {"pt": pt_id, "daraja": level}, key=f"ai_tur:{pt_id}:{level}")
+    return True
+
+
 def _sample(q: Question) -> str:
     parts = [q.text]
     if (q.data or {}).get("code"):
@@ -244,13 +255,29 @@ def _sample(q: Question) -> str:
     return "\n".join(parts)
 
 
-def request_type_questions(pt_id: int) -> dict:
+def _strings(value):
+    """Ichma-ich qiymatdagi barcha matnlar (SVG ichidagi yozuvlar ham)."""
+    import re as _re
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            if k == "svg" and isinstance(v, str):
+                yield " ".join(_re.findall(r">([^<>]{1,200})<", v))
+            else:
+                yield from _strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from _strings(v)
+
+
+def request_type_questions(pt_id: int, level: str | None = None) -> dict:
     """AI xizmatidan bitta tur uchun yangi savollar → ekspert navbati va AI zahirasi. → {"added", "similar", "bad"}.
+    level (21.12) — tipda yetishmagan qiyinlik darajasi: savollar shu darajada so'raladi va belgilanadi.
     Unavailable — AI xizmati ishlamayapti yoki band (vazifa keyinroq qayta urinadi)."""
     from sqlalchemy import func
 
     from ..models import ProblemType
-    from .tts import _strings
     pt = db.session.get(ProblemType, pt_id)
     if pt is None:
         return {"added": 0, "similar": 0, "bad": 0}
@@ -263,6 +290,8 @@ def request_type_questions(pt_id: int) -> dict:
     body = {"lesson_code": sub.code, "topic_code": topic.code, "dars": sub.title, "tur": pt.title, "kind": pt.kind,
             "nazariya": " ".join(_strings(pt.theory or [])), "namunalar": samples,
             "bor": [q.text for q in rows][:60], "soni": TYPE_BATCH}
+    if level in ("easy", "medium", "hard"):
+        body["daraja"] = level
     got = _post("/v1/tur-savollari", body, TYPE_TIMEOUT).get("savollar") or []
     rep = {"added": 0, "similar": 0, "bad": 0}
     known = [_grams(q.text, q.data) for q in rows]
@@ -276,7 +305,8 @@ def request_type_questions(pt_id: int) -> dict:
             rep["similar"] += 1
             continue
         known.append(grams)
-        row = Question(subtopic_id=sub.id, ptype_id=pt.id, type=q["type"], difficulty=q["difficulty"], text=q["text"].strip(),
+        diff = level if level in ("easy", "medium", "hard") else q["difficulty"]
+        row = Question(subtopic_id=sub.id, ptype_id=pt.id, type=q["type"], difficulty=diff, text=q["text"].strip(),
                        data={**(q.get("data") or {}), CHECK_KEY: _check(r)}, answer=q["answer"],
                        explanation=q.get("explanation"), source="ai", status="review", sig=sig,
                        time_limit_s=approved[0].time_limit_s if approved else None)

@@ -95,7 +95,8 @@
     <div class="card-head"><span class="strong">{{ _("E’tibor talab qiladi") }}</span></div>
     <div class="list">
       {% for x in s.attention %}
-      <a class="list-item" href="{{ url_for(x.url, **(x.args or {})) }}"><span class="list-ico {{ x.cls }}">{{ icon(x.icon) }}</span><div class="grow"><div>{{ x.title }}</div><div class="sub">{{ x.sub }}</div></div>{{ icon("chevron-right", "ico-sm chev") }}</a>
+      {% if x.url %}<a class="list-item" href="{{ url_for(x.url, **(x.args or {})) }}"><span class="list-ico {{ x.cls }}">{{ icon(x.icon) }}</span><div class="grow"><div>{{ x.title }}</div><div class="sub">{{ x.sub }}</div></div>{{ icon("chevron-right", "ico-sm chev") }}</a>
+      {% else %}<div class="list-item"><span class="list-ico {{ x.cls }}">{{ icon(x.icon) }}</span><div class="grow"><div>{{ x.title }}</div><div class="sub">{{ x.sub }}</div></div></div>{% endif %}
       {% else %}<p class="card-pad small muted">{{ _("Hozircha hammasi joyida.") }}</p>{% endfor %}
     </div>
   </section>

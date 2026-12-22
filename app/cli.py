@@ -89,6 +89,47 @@ def init_app(app):
                     click.echo(f"  - {err}", err=True)
                 raise click.ClickException(f"{code}: {len(e.errors)} ta xato, bazaga yozilmadi")
             click.echo(f"{code}: {r['turlar']} tur, yangi savol {r['savollar']}, yangilangan {r['yangilandi']}, arxivlangan {r['arxivlandi']}")
+        from .extensions import db
+        from .services import content_editor as ce
+        b = ce.types_to_blocks()                      # 20.12: yangi turlar nazariyasi — dars matniga (bor bloklar tegilmaydi)
+        db.session.commit()
+        if b["turlar"]:
+            click.echo(f"dars matniga: {b['turlar']} tur, {b['bloklar']} blok")
+
+    @app.cli.command("dars-matn-yuklash")
+    @click.argument("mavzular", nargs=-1)
+    def load_lesson_text(mavzular):
+        """Dars matni (20.12): app/content/dars_matn/<mavzu>.json → darsning boshiga bloklar. Mavzu berilmasa — hammasi.
+        Avval fayl tekshiriladi; ekspert tahrirlagan darslar o'tkazib yuboriladi."""
+        from .extensions import db
+        from .services import lesson_text as lt
+        codes = mavzular or sorted(p.stem for p in lt.DIR.glob("*.json"))
+        for code in codes:
+            try:
+                r = lt.load(lt.read(code))
+            except FileNotFoundError:
+                raise click.ClickException(f"{code}: fayl yo'q ({lt.DIR})")
+            except lt.LessonTextError as e:
+                db.session.rollback()
+                for err in e.errors[:50]:
+                    click.echo(f"  - {err}", err=True)
+                raise click.ClickException(f"{code}: {len(e.errors)} ta xato, bazaga yozilmadi")
+            db.session.commit()
+            skip = f", ekspert tahrirlagani uchun o'tkazildi: {', '.join(r['otkazildi'])}" if r["otkazildi"] else ""
+            click.echo(f"{code}: {r['darslar']} dars, {r['bloklar']} blok{skip}")
+
+    @app.cli.command("nazariya-bloklarga")
+    @click.option("--sinov", is_flag=True, help="Faqat sanaydi, bazaga yozmaydi")
+    def theory_to_blocks(sinov):
+        """20.12: masala turlarining nazariyasini «Dars matni» bloklariga aylantiradi (qayta ishga tushirish xavfsiz)."""
+        from .extensions import db
+        from .services import content_editor as ce
+        r = ce.types_to_blocks()
+        click.echo(f"darslar {r['darslar']}, turlar {r['turlar']}, bloklar {r['bloklar']}" + (" (sinov — yozilmadi)" if sinov else ""))
+        if sinov:
+            db.session.rollback()
+        else:
+            db.session.commit()
 
     @app.cli.command("y2-yuklash")
     def load_y2():
@@ -104,7 +145,9 @@ def init_app(app):
         from .services import question_bank as qb
         from .services.content_import import check_question
         items = json.loads((Path(app.root_path) / "content" / "y2.json").read_text(encoding="utf-8"))["savollar"]
-        subs = dict(db.session.execute(select(Subtopic.code, Subtopic.id)).all())
+        from .services import structure
+        subs, skip = structure.lesson_ids()               # ekspert o'chirgan dars — savollari ko'chgan darsga (19.12)
+        items = [q for q in items if q["dars"] not in skip]
         errs = [f"{q['sig']}: {e}" for q in items for e in check_question(q)] +                [f"{q['sig']}: katalogda yo'q dars {q['dars']}" for q in items if q["dars"] not in subs]
         if errs:
             for e in errs[:30]:
@@ -130,6 +173,59 @@ def init_app(app):
         db.session.commit()
         click.echo(f"Y2: {len(items)} savol — yangi {new}, yangilangan {changed}, arxivlangan {len(gone)}")
 
+    @app.cli.command("namuna-yuklash")
+    def load_samples():
+        """Namunaviy attestatsiya savollari (18.12): app/content/namuna_2026.json (scripts/namuna_2026.py) → mos darsga,
+        TASDIQLANMAGAN holda (ekspert dars sahifasida tasdiqlaydi yoki o'chiradi), masala turi o'xshashlik bilan.
+        Darsda deyarli bir xil savol bo'lsa o'tkaziladi; qayta yuklash xavfsiz (sig «namuna26:<id>» bo'lsa — o'tkaziladi)."""
+        import json
+        from pathlib import Path
+
+        from sqlalchemy import select
+
+        from .extensions import db
+        from .models import Question, QuestionVersion, Subtopic
+        from .services import ai_drafts, att_intake
+        from .services.content_import import check_question
+        items = json.loads((Path(app.root_path) / "content" / "namuna_2026.json").read_text(encoding="utf-8"))
+        from .services import structure
+        subs, skip = structure.lesson_ids()               # ekspert o'chirgan dars — savollari ko'chgan darsga (19.12)
+        items = [it for it in items if it["dars"] not in skip]
+        rep = {"yangi": 0, "bor": 0, "oxshash": 0, "turga": 0, "xato": 0}
+        grams: dict[int, list] = {}
+        tcache: dict = {}
+        for it in items:
+            sig = f"namuna26:{it['id']}"
+            sid = subs.get(it["dars"])
+            q = {"type": "single", "difficulty": it["difficulty"], "text": it["text"],
+                 "data": {**it["data"], "steps": it["qadamlar"], "manba": it["manba"]}, "answer": it["answer"],
+                 "explanation": it["explanation"]}
+            if sid is None or check_question(q):
+                click.echo(f"  - {it['id']}: {'dars yo‘q' if sid is None else check_question(q)}", err=True)
+                rep["xato"] += 1
+                continue
+            if db.session.scalar(select(Question.id).where(Question.sig == sig)):
+                rep["bor"] += 1
+                continue
+            g = ai_drafts._grams(q["text"], q["data"])
+            if any(ai_drafts.similar(g, k) >= ai_drafts.SIMILAR for k in ai_drafts._known(sid, grams)):
+                rep["oxshash"] += 1
+                continue
+            ai_drafts._known(sid, grams).append(g)
+            pt, _score = att_intake.classify(sid, g, tcache)
+            if pt is None:                       # o'xshashi past — eng yaqin tur (bo'lmasa darsning birinchi turi); ekspert tuzatadi
+                types = att_intake._type_grams(sid, tcache)
+                pt = max(types, key=lambda t: max((ai_drafts.similar(g, x) for x in types[t]), default=0.0), default=None)
+            row = Question(subtopic_id=sid, ptype_id=pt, source="import", status="review", sig=sig, **q)
+            db.session.add(row)
+            db.session.flush()
+            db.session.add(QuestionVersion(question_id=row.id, version=1, change_note="namuna 2026"))
+            rep["yangi"] += 1
+            rep["turga"] += pt is not None
+        db.session.commit()
+        click.echo(f"Namunaviy savollar: yangi {rep['yangi']} (turga biriktirilgan {rep['turga']}), bor {rep['bor']}, "
+                   f"o'xshashi bor {rep['oxshash']}, xato {rep['xato']}")
+
     @app.cli.command("qoshimcha-yuklash")
     def load_extra():
         """Qo'shimcha savollar: app/content/qoshimcha.json (scripts/ys — kurs uy vazifalari, 09.12) → dars turiga, tasdiqlangan.
@@ -145,7 +241,9 @@ def init_app(app):
         from .services import question_bank as qb
         from .services.content_import import check_question
         items = json.loads((Path(app.root_path) / "content" / "qoshimcha.json").read_text(encoding="utf-8"))["savollar"]
-        subs = dict(db.session.execute(select(Subtopic.code, Subtopic.id)).all())
+        from .services import structure
+        subs, skip = structure.lesson_ids()               # ekspert o'chirgan dars — savollari ko'chgan darsga (19.12)
+        items = [q for q in items if q["dars"] not in skip]
         errs = [f"{q['sig']}: {e}" for q in items for e in check_question(q)] +                [f"{q['sig']}: katalogda yo'q dars {q['dars']}" for q in items if q["dars"] not in subs]
         if errs:
             for e in errs[:30]:

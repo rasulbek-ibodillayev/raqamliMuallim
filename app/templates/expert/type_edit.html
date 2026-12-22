@@ -63,12 +63,6 @@
     {{ field_error("theory") }}
   </section>
   <section class="card card-pad stack stack-sm">
-    <h2 class="m-0">{{ _("Yechish usullari") }}</h2>
-    <p class="xs muted">{{ _("Har usul — alohida bo‘lak (bo‘sh qator bilan ajrating): birinchi qator — usul nomi, keyingi qatorlar — qadamlar.") }}</p>
-    <textarea class="textarea" name="methods" rows="10" aria-label="{{ _('Yechish usullari') }}">{{ form.methods }}</textarea>
-    {{ field_error("methods") }}
-  </section>
-  <section class="card card-pad stack stack-sm">
     <label class="row row-sm"><input type="checkbox" name="draft" value="1" {{ 'checked' if pt.is_draft }}>{{ _("Qoralama (o‘quvchilarga hali ko‘rinmasin)") }}</label>
     {{ field_error("draft") }}
     <div class="row justify-end"><button class="btn btn-primary" type="submit" :disabled="busy">{{ icon("check", "ico-sm") }}{{ _("Saqlash") }}</button></div>

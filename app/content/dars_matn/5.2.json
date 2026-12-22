@@ -1,0 +1,349 @@
+{
+ "mavzu": "5.2",
+ "darslar": [
+  {
+   "kod": "5.2.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Scratch",
+      "body": "**Scratch** — MIT (AQSh) da yaratilgan vizual dasturlash muhiti: dastur matn bilan emas, rangli **bloklarni** sudrab, bir-biriga ulash orqali tuziladi.\n\nAsosiy tushunchalar:\n- **Sahna** — harakat bo‘ladigan maydon (480 × 360 piksel).\n- **Sprayt** — sahnadagi obyekt (qahramon); har bir spraytning o‘z **skriptlari**, **kostyumlari** va tovushlari bor.\n- **Skript** — ulangan bloklar ketma-ketligi.\n- Loyiha fayli kengaytmasi — **.sb3** (eski versiyalarda .sb2, .sb)."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Sahna koordinatalari",
+      "code": "flowchart TD\n  T[\"yuqori chekka: y = 180\"] --- M[\"markaz: x = 0, y = 0\"]\n  L[\"chap chekka: x = −240\"] --- M\n  M --- R[\"o‘ng chekka: x = 240\"]\n  M --- B[\"pastki chekka: y = −180\"]\n",
+      "alt": "Scratch sahnasi: markaz (0, 0), x −240 dan 240 gacha, y −180 dan 180 gacha",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 360px; background-color: white;\" viewBox=\"4 4 360 283.79998779296875\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M88,74.5999984741211L88,87.52893066225562Q88,94.5999984741211 95.07106781186548,94.5999984741211L154.92893218813452,94.5999984741211Q162,94.5999984741211 162,101.67106628598657L162,114.5999984741211\" id=\"my-svg-L_T_M_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 108.67163848876953 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_T_M_0\" data-points=\"W3sieCI6ODgsInkiOjc0LjU5OTk5ODQ3NDEyMTF9LHsieCI6ODgsInkiOjk0LjU5OTk5ODQ3NDEyMTF9LHsieCI6MTYyLCJ5Ijo5NC41OTk5OTg0NzQxMjExfSx7IngiOjE2MiwieSI6MTE0LjU5OTk5ODQ3NDEyMTF9XQ==\" data-look=\"neo\"/><path d=\"M280,74.5999984741211L280,87.52893066225562Q280,94.5999984741211 272.9289321881345,94.5999984741211L213.07106781186548,94.5999984741211Q206,94.5999984741211 206,101.67106628598657L206,114.5999984741211\" id=\"my-svg-L_L_M_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 108.67166900634766 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_L_M_0\" data-points=\"W3sieCI6MjgwLCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjI4MCwieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4IjoyMDYsInkiOjk0LjU5OTk5ODQ3NDEyMTF9LHsieCI6MjA2LCJ5IjoxMTQuNTk5OTk4NDc0MTIxMX1d\" data-look=\"neo\"/><path d=\"M162,177.1999969482422L162,190.1289291363767Q162,197.1999969482422 154.92893218813452,197.1999969482422L95.07106781186548,197.1999969482422Q88,197.1999969482422 88,204.27106476010766L88,217.1999969482422\" id=\"my-svg-L_M_R_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 108.67166137695312 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_M_R_0\" data-points=\"W3sieCI6MTYyLCJ5IjoxNzcuMTk5OTk2OTQ4MjQyMn0seyJ4IjoxNjIsInkiOjE5Ny4xOTk5OTY5NDgyNDIyfSx7IngiOjg4LCJ5IjoxOTcuMTk5OTk2OTQ4MjQyMn0seyJ4Ijo4OCwieSI6MjE3LjE5OTk5Njk0ODI0MjJ9XQ==\" data-look=\"neo\"/><path d=\"M206,177.1999969482422L206,190.1289291363767Q206,197.1999969482422 213.07106781186548,197.1999969482422L272.9289321881345,197.1999969482422Q280,197.1999969482422 280,204.27106476010766L280,217.1999969482422\" id=\"my-svg-L_M_B_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 108.67170715332031 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_M_B_0\" data-points=\"W3sieCI6MjA2LCJ5IjoxNzcuMTk5OTk2OTQ4MjQyMn0seyJ4IjoyMDYsInkiOjE5Ny4xOTk5OTY5NDgyNDIyfSx7IngiOjI4MCwieSI6MTk3LjE5OTk5Njk0ODI0MjJ9LHsieCI6MjgwLCJ5IjoyMTcuMTk5OTk2OTQ4MjQyMn1d\" data-look=\"neo\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-T-0\" data-look=\"neo\" transform=\"translate(88, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">yuqori</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> chekka:</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> y</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">=</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 180</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-M-1\" data-look=\"neo\" transform=\"translate(184, 145.89999771118164)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">markaz:</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> x</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> =</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 0,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> y</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">=</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 0</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-L-2\" data-look=\"neo\" transform=\"translate(280, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">chap</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> chekka:</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> x</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> =</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">−240</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-R-5\" data-look=\"neo\" transform=\"translate(88, 248.49999618530273)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">o‘ng</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> chekka:</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> x</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> =</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">240</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-B-7\" data-look=\"neo\" transform=\"translate(280, 248.49999618530273)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">pastki</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> chekka:</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> y</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">=</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> −180</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Sahna markazi — **(0, 0)**; x: **−240 … 240**, y: **−180 … 180**. Yo‘nalish: 90° — o‘ngga, 0° — yuqoriga, −90° — chapga, 180° — pastga."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.02",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Harakat bloklari",
+      "head": [
+       "Blok",
+       "Vazifa"
+      ],
+      "rows": [
+       [
+        "(10) qadam yur",
+        "joriy yo‘nalishda 10 piksel yuradi"
+       ],
+       [
+        "o‘ngga (15) gradus buril",
+        "yo‘nalishni o‘zgartiradi"
+       ],
+       [
+        "x: (0) y: (0) ga o‘t",
+        "aniq nuqtaga o‘tadi"
+       ],
+       [
+        "x ni (10) ga o‘zgartir",
+        "x = x + 10"
+       ],
+       [
+        "y ni (−20) ga o‘zgartir",
+        "y = y − 20"
+       ],
+       [
+        "(90) yo‘nalishga buril",
+        "yo‘nalishni aniq o‘rnatadi"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Koordinatani kuzatish",
+      "body": "Sprayt boshida (0, 0), yo‘nalish 90° (o‘ngga). Skript:\n1. 30 qadam yur → (30, 0)\n2. y ni −40 ga o‘zgartir → (30, −40)\n3. 180 yo‘nalishga buril (pastga)\n4. 10 qadam yur → (30, −50)\n5. x ni −50 ga o‘zgartir → **(−20, −50)**\n\nYo‘nalish faqat «qadam yur» blokiga ta’sir qiladi; «x/y ni o‘zgartir» bloklari yo‘nalishga qaramaydi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ko‘rinish bloklari",
+      "body": "«salom de (2) soniya», «kostyumni almashtir», «o‘lchamni (10) ga o‘zgartir», «ko‘rsat / yashir». Ular spraytning tashqi ko‘rinishini o‘zgartiradi, joylashuvini emas."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Har blokdan keyin (x, y) ni yozib boring. «qadam yur» joriy **yo‘nalishga** bog‘liq: 180° da y kamayadi, −90° da x kamayadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Hodisalar",
+      "body": "Skript **hodisa bloki** bilan boshlanadi: «yashil bayroq bosilganda», «[probel] tugmasi bosilganda», «sprayt bosilganda», «[xabar] olinganda»."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Boshqaruv bloklari",
+      "head": [
+       "Blok",
+       "Python’dagi o‘xshashi"
+      ],
+      "rows": [
+       [
+        "(10) marta takrorla",
+        "for i in range(10):"
+       ],
+       [
+        "doimo takrorla",
+        "while True:"
+       ],
+       [
+        "… gacha takrorla",
+        "while not shart:"
+       ],
+       [
+        "agar … bo‘lsa",
+        "if shart:"
+       ],
+       [
+        "agar … bo‘lsa, aks holda",
+        "if … else"
+       ],
+       [
+        "(1) soniya kut",
+        "time.sleep(1)"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "«bayroq bosilganda → 4 marta takrorla [10 qadam yur]» — sprayt jami 4 · 10 = **40** qadam yuradi.\n\n«… gacha takrorla» sikli shart **rost bo‘lguncha** ishlaydi (Python’dagi while dan farqli: u yerda shart rost **ekan** ishlaydi)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**«… gacha takrorla»** — shart rost bo‘lganda **to‘xtaydi**. Masalan, «son > 4 gacha takrorla [son ni 1 ga o‘zgartir]» son 0 dan boshlansa, 5 da to‘xtaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘zgaruvchilar",
+      "body": "«O‘zgaruvchilar» bo‘limida yangi o‘zgaruvchi yaratiladi. Bloklar:\n- **[son] ni (0) ga o‘rnat** — qiymat beradi (son = 0);\n- **[son] ni (1) ga o‘zgartir** — qiymatga qo‘shadi (son = son + 1).\n\nHisoblash uchun yashil **operatorlar** bloklari: ( ) + ( ), ( ) * ( ), ( ) mod ( ), tasodifiy son va taqqoslash ( ) > ( )."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "«s ni 0 ga o‘rnat; i ni 1 ga o‘rnat; 4 marta takrorla [s ni (i) ga o‘zgartir; i ni 2 ga o‘zgartir]; (s) de»\n- 1-aylanish: s = 1, i = 3\n- 2: s = 4, i = 5\n- 3: s = 9, i = 7\n- 4: s = 16, i = 9\nSprayt **16** deydi (birinchi 4 ta toq son yig‘indisi)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**«o‘rnat»** — qiymatni almashtiradi, **«o‘zgartir»** — qo‘shadi. Bu ikki blokni chalkashtirish — eng ko‘p uchraydigan xato."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Qalam (Pen) kengaytmasi",
+      "body": "Qalam bloklari spraytni chizuvchiga aylantiradi:\n- **qalamni tushir** — sprayt yurganda iz qoldiradi;\n- **qalamni ko‘tar** — iz qoldirmaydi;\n- **hammasini o‘chir** — sahnadagi chizmalarni tozalaydi;\n- qalam rangi va qalinligini o‘rnatish."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Shaklni aniqlash",
+      "body": "Harakatlarni koordinatalarda kuzatib, chiziqlarni qog‘ozga chizing.\n\n**Misol.** (0, 0) dan, qalam tushirilgan: x: 50 y: 0 ga o‘t → x: 50 y: 60 ga o‘t → x: 0 y: 60 ga o‘t.\nChiziqlar: o‘ngga, yuqoriga, chapga — chap tomoni ochiq to‘rtburchak (**⊐ shakli**). Agar oxirgi buyruq x: 0 y: 0 bo‘lsa, diagonal chiziq tushib, **uchburchak** hosil bo‘lardi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qalam **ko‘tarilgan** paytdagi harakatlar chizilmaydi — shakl uzilishi mumkin. Har bir harakatning boshlanish va tugash nuqtasini yozib boring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘z bloklari (protseduralar)",
+      "body": "«Mening bloklarim» bo‘limida yangi blok yaratiladi — bu boshqa tillardagi **funksiya (protsedura)**. Blokka **parametrlar** (kirish qiymatlari) qo‘shish mumkin.\n\n**Misol.** «ko‘pburchak (n) (a)»: (n) marta takrorla [(a) qadam yur; o‘ngga (360 / n) gradus buril].\n«ko‘pburchak [4] [25]» chaqirilsa — tomoni 25 bo‘lgan kvadrat: perimetr 4 · 25 = **100**, har burilish 360 / 4 = 90°."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Perimetr = n · a, burilish = 360 / n. Parametrlar qaysi tartibda berilganiga qarang: «ko‘pburchak [6] [30]» da n = 6, a = 30."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ichma-ich sikllar",
+      "body": "Sikl ichida sikl bo‘lsa, ichki sikl tashqi siklning **har bir aylanishida** to‘liq bajariladi. Ichki tana jami **tashqi × ichki** marta ishlaydi.\n\n**Misol.** «son ni 0 ga o‘rnat; 3 marta takrorla [4 marta takrorla [son ni 2 ga o‘zgartir]]; (son) de» → 3 · 4 · 2 = **24**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Aralash sikl",
+      "body": "Ichki siklda ham, tashqi siklda ham amal bo‘lsa, ularni alohida hisoblang:\n«s ni 0 ga o‘rnat; 4 marta [s ni 1 ga o‘zgartir; 3 marta [s ni 5 ga o‘zgartir]]» → tashqi: 4 · 1 = 4, ichki: 4 · 3 · 5 = 60 → jami **64**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qaysi blok **qaysi sikl ichida** turganiga diqqat qiling (bloklar chekkasi bo‘yicha). Tashqi sikldagi amal ichki sikl soniga ko‘paytirilmaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Xabarlar",
+      "body": "Spraytlar bir-biri bilan **xabarlar** orqali muloqot qiladi:\n- **[xabar] yuborish** — barcha spraytlarga xabar jo‘natadi;\n- **[xabar] yuborish va kutish** — qabul qiluvchilarning skriptlari tugashini kutadi;\n- **[xabar] olinganda** — hodisa bloki: xabar kelganda skript ishga tushadi.\n\nShunday qilib bir spraytdan boshqa spraytning skriptini ishga tushirish mumkin."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Klonlar",
+      "body": "**Klon** — spraytning ish paytida yaratiladigan nusxasi (masalan, ko‘plab o‘q yoki yomg‘ir tomchilari).\n- **[o‘zim] nusxasini yarat** — klon yaratadi;\n- **men nusxa sifatida boshlanganda** — klon uchun hodisa bloki;\n- **bu nusxani o‘chir** — klonni yo‘q qiladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Spraytlar orasida skriptni ishga tushirish — **«xabar yuborish»**. Klonning o‘z skripti **«men nusxa sifatida boshlanganda»** blokidan boshlanadi (bayroq bosilganda emas)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.2.09",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ro‘yxat nima",
+      "body": "O‘zgaruvchi bitta qiymat saqlaydi, **ro‘yxat** esa ko‘p qiymatni tartib bilan: o‘yindagi ballar, savollar, ismlar. «O‘zgaruvchilar» bo‘limida **Ro‘yxat yaratish** tugmasi bilan ochiladi."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Ro‘yxat bloklari",
+      "head": [
+       "Blok",
+       "Natija (ro‘yxat: 5, 8)"
+      ],
+      "rows": [
+       [
+        "[3] ni [r] ga qo‘sh",
+        "5, 8, 3"
+       ],
+       [
+        "[r] ning [1] - elementini o‘chir",
+        "8"
+       ],
+       [
+        "[9] ni [r] ning [1] - o‘rniga kirit",
+        "9, 5, 8"
+       ],
+       [
+        "[r] ning [2] - elementi",
+        "8"
+       ],
+       [
+        "[r] uzunligi",
+        "2"
+       ],
+       [
+        "[r] ning hammasini o‘chir",
+        "bo‘sh ro‘yxat"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ovoz bloklari",
+      "body": "- **ovozni ijro et** — boshlaydi, skript kutmaydi;\n- **ovozni oxirigacha ijro et** — tugagunicha keyingi blok bajarilmaydi;\n- **barcha ovozlarni to‘xtat**;\n- **ovoz balandligini [50]% ga o‘rnat**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kostyum bilan animatsiya",
+      "body": "Bir necha kostyum ketma-ket almashsa, sprayt harakatlanayotgandek ko‘rinadi:\n\n1. bayroq bosilganda;\n2. doim takrorla;\n3. keyingi kostyum, 10 qadam yur;\n4. 0,2 soniya kut."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Scratchda ro‘yxat **1 dan** sanaladi. Bayroq qayta bosilganda ro‘yxat **tozalanmaydi** — skript boshida «hammasini o‘chir» bo‘lmasa, elementlar ustiga qo‘shilib boradi."
+     }
+    }
+   ]
+  }
+ ]
+}

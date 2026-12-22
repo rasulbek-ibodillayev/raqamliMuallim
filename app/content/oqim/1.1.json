@@ -6,8 +6,9 @@
    "kod": "1.1.01",
    "turlar": [
     {
-     "nom": "Ta’rifdan atamani topish: informatika, axborot texnologiyasi, kibernetika",
+     "nom": "Ta’rifdan atamani topish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -77,7 +78,7 @@
      "savollar": [
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Qaysi ta’rif kibernetikaga tegishli?",
        "data": {
         "options": [
@@ -146,7 +147,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Axborot texnologiyasiga to‘g‘ri ta’rif berilgan javobni belgilang.",
        "data": {
         "options": [
@@ -169,7 +170,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Informatikaga to‘g‘ri ta’rif berilgan javobni belgilang.",
        "data": {
         "options": [
@@ -188,50 +189,6 @@
         "Informatika — «…usullarini o‘rganuvchi fan», kompyuter yordamida.",
         "«Vositalar majmui» — axborot texnologiyasi, «boshqarish» — kibernetika.",
         "Javob: kompyuter yordamida usullarni o‘rganuvchi fan."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Ta’rifida «boshqarish» so‘zi kalit hisoblanadigan fan qaysi?",
-       "data": {
-        "options": [
-         "Kibernetika",
-         "Informatika",
-         "Axborot texnologiyasi",
-         "Dokumentalistika"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "«Boshqarish» — kibernetikaning kalit so‘zi.",
-        "Javob: kibernetika."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Kibernetika fanining asoschisi kim?",
-       "data": {
-        "options": [
-         "Norbert Viner",
-         "Klod Shennon",
-         "Charlz Bebbij",
-         "Jon fon Neyman"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Kibernetika — boshqarish haqidagi fan, 1948-yilda Norbert Vinerning kitobi bilan boshlangan.",
-        "Javob: Norbert Viner."
        ]
       },
       {
@@ -258,7 +215,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "«Kompyuter va kommunikatsion texnologiyalar yordamida axborotni katta tezlikda izlash, to‘plash, saqlash, qayta ishlash va uzatish usullarini o‘rgatuvchi fan». Bu ta’rif qaysi atamaga tegishli?",
        "data": {
         "options": [
@@ -280,7 +237,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "«Inson faoliyatining turli sohalarida axborotni izlash, to‘plash, saqlash, qayta ishlash va uzatish jarayonida ishlatiladigan usullar va texnik vositalar». Bu qaysi atamaning ta’rifi?",
        "data": {
         "options": [
@@ -301,32 +258,39 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "«Kibernetika» atamasining asosiy ma’nosi qaysi so‘z bilan bog‘liq?",
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "Atamani ta’rifi bilan moslashtiring.",
        "data": {
-        "options": [
-         "boshqarish",
-         "hisoblash",
-         "saqlash",
-         "uzatish"
+        "left": [
+         "Informatika",
+         "Kibernetika",
+         "Axborot texnologiyasi"
+        ],
+        "right": [
+         "axborotni yig‘ish, qayta ishlash va uzatish uchun usul va vositalar majmui",
+         "boshqarish va aloqa jarayonlarining umumiy qonuniyatlarini o‘rganuvchi fan",
+         "axborotni kompyuter yordamida izlash, saqlash, qayta ishlash va uzatish usullarini o‘rganuvchi fan"
         ]
        },
        "answer": {
-        "keys": [
+        "pairs": [
+         2,
+         1,
          0
         ]
        },
        "qadamlar": [
-        "Kibernetika — boshqarish va aloqa qonuniyatlari haqidagi fan.",
-        "Javob: boshqarish."
+        "Har ta’rifdagi kalit so‘zni toping: «fan … kompyuter», «boshqarish va aloqa», «usul va vositalar majmui».",
+        "Informatika — kompyuter bilan axborot; kibernetika — boshqarish; axborot texnologiyasi — vositalar majmui."
        ]
       }
      ]
     },
     {
-     "nom": "Informatika tarkibi, atamaning kelib chiqishi va olimlar",
+     "nom": "Informatika tarkibi va obyekti",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -396,7 +360,7 @@
      "savollar": [
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Informatika fanini tashkil etuvchi bo‘limlarni ko‘rsating.",
        "data": {
         "options": [
@@ -463,8 +427,108 @@
        ]
       },
       {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Informatika tarkibiga kiruvchi qismlarni belgilang (barcha to‘g‘ri javoblarni).",
+       "data": {
+        "options": [
+         "Hardware — texnik ta’minot",
+         "Software — dasturiy ta’minot",
+         "Brainware — aqliy ta’minot",
+         "Network — tarmoq ta’minoti",
+         "Dataware — ma’lumotlar ta’minoti"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Informatika uch qismdan iborat: texnik (Hardware), dasturiy (Software) va aqliy (Brainware) ta’minot.",
+        "Qolgan ikki variant informatika tarkibi sifatida ajratilmaydi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Atamalar tarixi va olimlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ta’rifida «boshqarish» so‘zi kalit hisoblanadigan fan qaysi?",
+       "data": {
+        "options": [
+         "Kibernetika",
+         "Informatika",
+         "Axborot texnologiyasi",
+         "Dokumentalistika"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«Boshqarish» — kibernetikaning kalit so‘zi.",
+        "Javob: kibernetika."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "medium",
+       "text": "Kibernetika fanining asoschisi kim?",
+       "data": {
+        "options": [
+         "Norbert Viner",
+         "Klod Shennon",
+         "Charlz Bebbij",
+         "Jon fon Neyman"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kibernetika — boshqarish haqidagi fan, 1948-yilda Norbert Vinerning kitobi bilan boshlangan.",
+        "Javob: Norbert Viner."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Kibernetika» atamasining asosiy ma’nosi qaysi so‘z bilan bog‘liq?",
+       "data": {
+        "options": [
+         "boshqarish",
+         "hisoblash",
+         "saqlash",
+         "uzatish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kibernetika — boshqarish va aloqa qonuniyatlari haqidagi fan.",
+        "Javob: boshqarish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
        "text": "«Informatika» atamasi qaysi so‘zlardan hosil bo‘lgan?",
        "data": {
         "options": [
@@ -487,7 +551,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "AQShda informatika fani qanday ataladi?",
        "data": {
         "options": [
@@ -587,6 +651,7 @@
     {
      "nom": "Axborot turlari va qabul qilinishi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -646,7 +711,7 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Inson axborotning taxminan necha foizini ko‘rish orqali oladi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -664,7 +729,7 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
+       "difficulty": "hard",
        "text": "Inson axborotning taxminan necha foizini eshitish orqali oladi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -769,12 +834,44 @@
         "Termometr ustuni sakramasdan ko‘tariladi.",
         "Javob: termometr."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Sezgi a’zosini u qabul qiladigan axborot bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Ko‘z",
+         "Quloq",
+         "Til",
+         "Teri"
+        ],
+        "right": [
+         "eshitish axboroti",
+         "ta’m axboroti",
+         "ko‘rish axboroti",
+         "sezish (taktil) axboroti"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har sezgi a’zosi bitta axborot turini qabul qiladi.",
+        "Ko‘z — ko‘rish, quloq — eshitish, til — ta’m, teri — sezish."
+       ]
       }
      ]
     },
     {
-     "nom": "Axborot xossalari; ma’lumot, axborot, bilim",
+     "nom": "Axborot xossalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -822,6 +919,175 @@
       {
        "type": "single",
        "difficulty": "easy",
+       "text": "Kechikib kelgan poyezd jadvali qaysi xossani yo‘qotgan?",
+       "data": {
+        "options": [
+         "dolzarblik",
+         "to‘liqlik",
+         "tushunarlilik",
+         "aniqlik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«Kechikdi», «eskirdi» — dolzarblik.",
+        "Javob: dolzarblik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Telefon raqamining oxirgi ikki raqami yozilmagan. Axborotning qaysi xossasi yo‘q?",
+       "data": {
+        "options": [
+         "to‘liqlik",
+         "dolzarblik",
+         "ishonchlilik",
+         "foydalilik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«Qismi yo‘q» — to‘liqlik.",
+        "Javob: to‘liqlik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Xabar inglizcha yozilgan, o‘quvchi ingliz tilini bilmaydi. Axborotning qaysi xossasi yo‘q?",
+       "data": {
+        "options": [
+         "tushunarlilik",
+         "to‘liqlik",
+         "dolzarblik",
+         "ishonchlilik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«Tilini bilmaydi» — tushunarlilik.",
+        "Javob: tushunarlilik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Haqiqatga to‘g‘ri keladigan, buzilmagan axborot qanday ataladi?",
+       "data": {
+        "options": [
+         "ishonchli",
+         "dolzarb",
+         "to‘liq",
+         "foydali"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«Rost», «haqiqatga mos» — ishonchlilik.",
+        "Javob: ishonchli."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Quyidagilardan qaysilari axborot xossalari?",
+       "data": {
+        "options": [
+         "dolzarblik",
+         "to‘liqlik",
+         "ishonchlilik",
+         "diskretlik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Xossalar: to‘liqlik, ishonchlilik, dolzarblik, foydalilik, aniqlik, tushunarlilik.",
+        "Diskretlik — axborot turi, xossa emas.",
+        "Javob: dolzarblik, to‘liqlik, ishonchlilik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ob-havo ma’lumoti haqiqiy holatga to‘g‘ri kelmadi. Axborotning qaysi xossasi buzilgan?",
+       "data": {
+        "options": [
+         "ishonchlilik",
+         "dolzarblik",
+         "to‘liqlik",
+         "tushunarlilik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«Haqiqatga mos emas» — ishonchlilik.",
+        "Javob: ishonchlilik."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Quyidagilardan qaysilari axborotning xossalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "to‘liqligi",
+         "ishonchliligi",
+         "dolzarbligi",
+         "rangliligi",
+         "og‘irligi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Axborot xossalari: to‘liqlik, ishonchlilik, dolzarblik, aniqlik, tushunarlilik, foydalilik.",
+        "Rang va og‘irlik — moddiy narsalarning xossasi, axborotniki emas."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ma’lumot, axborot va bilim",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "Ilmiy axborotga to‘g‘ri ta’rif berilgan javobni belgilang.",
        "data": {
         "options": [
@@ -866,119 +1132,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Kechikib kelgan poyezd jadvali qaysi xossani yo‘qotgan?",
-       "data": {
-        "options": [
-         "dolzarblik",
-         "to‘liqlik",
-         "tushunarlilik",
-         "aniqlik"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "«Kechikdi», «eskirdi» — dolzarblik.",
-        "Javob: dolzarblik."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Telefon raqamining oxirgi ikki raqami yozilmagan. Axborotning qaysi xossasi yo‘q?",
-       "data": {
-        "options": [
-         "to‘liqlik",
-         "dolzarblik",
-         "ishonchlilik",
-         "foydalilik"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "«Qismi yo‘q» — to‘liqlik.",
-        "Javob: to‘liqlik."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Xabar inglizcha yozilgan, o‘quvchi ingliz tilini bilmaydi. Axborotning qaysi xossasi yo‘q?",
-       "data": {
-        "options": [
-         "tushunarlilik",
-         "to‘liqlik",
-         "dolzarblik",
-         "ishonchlilik"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "«Tilini bilmaydi» — tushunarlilik.",
-        "Javob: tushunarlilik."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Haqiqatga to‘g‘ri keladigan, buzilmagan axborot qanday ataladi?",
-       "data": {
-        "options": [
-         "ishonchli",
-         "dolzarb",
-         "to‘liq",
-         "foydali"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "«Rost», «haqiqatga mos» — ishonchlilik.",
-        "Javob: ishonchli."
-       ]
-      },
-      {
-       "type": "multiple",
-       "difficulty": "medium",
-       "text": "Quyidagilardan qaysilari axborot xossalari?",
-       "data": {
-        "options": [
-         "dolzarblik",
-         "to‘liqlik",
-         "ishonchlilik",
-         "diskretlik"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0,
-         1,
-         2
-        ]
-       },
-       "qadamlar": [
-        "Xossalar: to‘liqlik, ishonchlilik, dolzarblik, foydalilik, aniqlik, tushunarlilik.",
-        "Diskretlik — axborot turi, xossa emas.",
-        "Javob: dolzarblik, to‘liqlik, ishonchlilik."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Inson nazariy va amaliy faoliyatining natijasi bo‘lib, tajribani jamlagan axborot qanday ataladi?",
        "data": {
         "options": [
@@ -1000,7 +1153,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Tabiat, jamiyat va tafakkurning obyektiv qonuniyatlarini ifodalovchi mantiqiy axborot qanday ataladi?",
        "data": {
         "options": [
@@ -1022,7 +1175,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "hard",
        "text": "Qayd etilgan, lekin hali ma’nosi tahlil qilinmagan faktlar qanday ataladi?",
        "data": {
         "options": [
@@ -1040,28 +1193,6 @@
        "qadamlar": [
         "Ma’lumot — qayd etilgan faktlar.",
         "Ma’nosi tushunilsa — axborot, tizimlashsa — bilim."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Ob-havo ma’lumoti haqiqiy holatga to‘g‘ri kelmadi. Axborotning qaysi xossasi buzilgan?",
-       "data": {
-        "options": [
-         "ishonchlilik",
-         "dolzarblik",
-         "to‘liqlik",
-         "tushunarlilik"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "«Haqiqatga mos emas» — ishonchlilik.",
-        "Javob: ishonchlilik."
        ]
       }
      ]
@@ -1097,8 +1228,9 @@
    "kod": "1.1.03",
    "turlar": [
     {
-     "nom": "Axborot jarayonlari va uzatish sxemasi",
+     "nom": "Axborot jarayonlarini aniqlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1237,54 +1369,8 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Axborot uzatish sxemasida axborot qaysi qism orqali o‘tadi?",
-       "data": {
-        "options": [
-         "aloqa kanali",
-         "manba",
-         "qabul qiluvchi",
-         "dekodlovchi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Manba → kodlovchi → kanal → dekodlovchi → qabul qiluvchi.",
-        "Axborot kanal orqali o‘tadi.",
-        "Javob: aloqa kanali."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Xat yozib, pochta orqali yubordingiz. Pochta bu sxemada nima?",
-       "data": {
-        "options": [
-         "aloqa kanali",
-         "manba",
-         "qabul qiluvchi",
-         "kodlovchi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Siz — manba, do‘stingiz — qabul qiluvchi.",
-        "Pochta xatni yetkazadi — kanal.",
-        "Javob: aloqa kanali."
-       ]
-      },
-      {
        "type": "multiple",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Quyidagilardan qaysilari axborot jarayonlari?",
        "data": {
         "options": [
@@ -1308,7 +1394,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Kutubxonachi kitoblarni mualliflar bo‘yicha alifbo tartibida saraladi. Bu qaysi axborot jarayoni?",
        "data": {
         "options": [
@@ -1352,7 +1438,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Sotsiolog aholi o‘rtasida so‘rovnoma o‘tkazdi. Bu qaysi axborot jarayoni?",
        "data": {
         "options": [
@@ -1393,6 +1479,117 @@
         "Fe’l — «ko‘chirib qo‘ydi» (keyinroq foydalanish uchun).",
         "Javob: saqlash."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Vaziyatni axborot jarayoni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "O‘quvchi kitobdan kerakli ma’lumotni qidirmoqda",
+         "Hujjat fleshkaga yozib qo‘yildi",
+         "Baholarning o‘rtachasi hisoblandi",
+         "Xat elektron pochta orqali yuborildi"
+        ],
+        "right": [
+         "saqlash",
+         "uzatish",
+         "qayta ishlash",
+         "izlash"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har vaziyatda axborot bilan nima qilinayotganini aniqlang.",
+        "Qidirish — izlash, yozib qo‘yish — saqlash, hisoblash — qayta ishlash, yuborish — uzatish."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Axborot uzatish sxemasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Axborot uzatish sxemasida axborot qaysi qism orqali o‘tadi?",
+       "data": {
+        "options": [
+         "aloqa kanali",
+         "manba",
+         "qabul qiluvchi",
+         "dekodlovchi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Manba → kodlovchi → kanal → dekodlovchi → qabul qiluvchi.",
+        "Axborot kanal orqali o‘tadi.",
+        "Javob: aloqa kanali."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Xat yozib, pochta orqali yubordingiz. Pochta bu sxemada nima?",
+       "data": {
+        "options": [
+         "aloqa kanali",
+         "manba",
+         "qabul qiluvchi",
+         "kodlovchi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Siz — manba, do‘stingiz — qabul qiluvchi.",
+        "Pochta xatni yetkazadi — kanal.",
+        "Javob: aloqa kanali."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Axborot uzatish sxemasining tarkibiy qismlarini belgilang (barcha to‘g‘ri javoblarni).",
+       "data": {
+        "options": [
+         "axborot manbai (uzatuvchi)",
+         "aloqa kanali",
+         "axborotni qabul qiluvchi",
+         "kompilyator",
+         "operativ xotira"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Uzatish sxemasi: manba → (kodlash) → aloqa kanali → (dekodlash) → qabul qiluvchi; kanalga shovqin ta’sir qiladi.",
+        "Kompilyator va operativ xotira — kompyuter qurilmasi va dasturi, sxema qismi emas."
+       ]
       }
      ]
     }
@@ -1427,8 +1624,9 @@
    "kod": "1.1.04",
    "turlar": [
     {
-     "nom": "Kodlash: ikkilik kod, ASCII, Unicode",
+     "nom": "ASCII va Unicode",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1539,6 +1737,99 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Unicode kodlashda bitta belgi necha bayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Unicode — 16 bit.",
+        "16 : 8 = 2 bayt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kompyuterda matnli axborotni kodlash uchun qaysi jadval ishlatiladi?",
+       "data": {
+        "options": [
+         "ASCII",
+         "HTML",
+         "JPEG",
+         "MP3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "HTML — veb-sahifa tili, JPEG — rasm, MP3 — tovush formati.",
+        "Javob: ASCII."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "ASCII qisqartmasidagi oxirgi ikki «I» harfi nimani bildiradi?",
+       "data": {
+        "options": [
+         "Information Interchange",
+         "International Internet",
+         "Information Internet",
+         "International Interchange"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "ASCII — axborot almashinuvi kodi.",
+        "Javob: Information Interchange."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Quyidagi tasdiqlardan qaysilari to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Kompyuterda matn ikkilik kod ko‘rinishida saqlanadi",
+         "ASCII jadvalida lotin harflari va raqamlar bor",
+         "Unicode jadvalida dunyodagi ko‘p alifbolar belgilari bor",
+         "ASCII da «a» va «A» kodi bir xil",
+         "Unicode faqat ingliz alifbosini kodlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Kompyuter har qanday axborotni 0 va 1 bilan saqlaydi; ASCII — lotin harflari, raqamlar va belgilar jadvali.",
+        "Unicode ko‘p tillar uchun yaratilgan; kichik va bosh harflar kodi har xil (97 va 65)."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Kodlash usullari va belgilar soni",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Kompyuterda axborotni kodlash usuli nima deb ataladi?",
@@ -1584,43 +1875,6 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "Unicode kodlashda bitta belgi necha bayt?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "2"
-       },
-       "qadamlar": [
-        "Unicode — 16 bit.",
-        "16 : 8 = 2 bayt."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Kompyuterda matnli axborotni kodlash uchun qaysi jadval ishlatiladi?",
-       "data": {
-        "options": [
-         "ASCII",
-         "HTML",
-         "JPEG",
-         "MP3"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "HTML — veb-sahifa tili, JPEG — rasm, MP3 — tovush formati.",
-        "Javob: ASCII."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "medium",
        "text": "8 bit yordamida nechta turli belgini kodlash mumkin?",
        "data": {
@@ -1635,25 +1889,34 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "ASCII qisqartmasidagi oxirgi ikki «I» harfi nimani bildiradi?",
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "Belgini uning ASCII (o‘nlik) kodi bilan moslashtiring.",
        "data": {
-        "options": [
-         "Information Interchange",
-         "International Internet",
-         "Information Internet",
-         "International Interchange"
+        "left": [
+         "«A»",
+         "«a»",
+         "«0»",
+         "probel"
+        ],
+        "right": [
+         "97",
+         "65",
+         "32",
+         "48"
         ]
        },
        "answer": {
-        "keys": [
-         0
+        "pairs": [
+         1,
+         0,
+         3,
+         2
         ]
        },
        "qadamlar": [
-        "ASCII — axborot almashinuvi kodi.",
-        "Javob: Information Interchange."
+        "ASCII da bosh lotin harflari 65 dan, kichiklari 97 dan, raqamlar 48 dan boshlanadi; probel — 32.",
+        "Kichik harf kodi bosh harfnikidan 32 ga katta: 97 − 65 = 32."
        ]
       }
      ]
@@ -1689,8 +1952,9 @@
    "kod": "1.1.05",
    "turlar": [
     {
-     "nom": "Birliklarni o‘tkazish va taqqoslash",
+     "nom": "Birliklarni o‘tkazish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1881,7 +2145,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "1 Kbayt = 2ˣ bit. x ni toping.",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1896,8 +2160,32 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "1 Kbayt necha bit?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8192"
+       },
+       "qadamlar": [
+        "1 Kbayt = 1024 bayt.",
+        "1024 · 8 = 8192 bit."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Tengliklar va taqqoslash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Quyidagi tengliklardan qaysi biri noto‘g‘ri?",
        "data": {
         "options": [
@@ -1920,7 +2208,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Qaysi biri eng katta hajm?",
        "data": {
         "options": [
@@ -1987,21 +2275,6 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
-       "text": "1 Kbayt necha bit?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "8192"
-       },
-       "qadamlar": [
-        "1 Kbayt = 1024 bayt.",
-        "1024 · 8 = 8192 bit."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "easy",
        "text": "Axborotning eng kichik o‘lchov birligi qanday ataladi?",
        "data": {
@@ -2013,6 +2286,62 @@
        "qadamlar": [
         "Eng kichik birlik — bit (0 yoki 1).",
         "Javob: bit."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Teng hajmlarni moslashtiring.",
+       "data": {
+        "left": [
+         "1 bayt",
+         "1 Kbayt",
+         "1 Mbayt",
+         "1 Gbayt"
+        ],
+        "right": [
+         "1024 Mbayt",
+         "8 bit",
+         "1024 Kbayt",
+         "1024 bayt"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "1 bayt = 8 bit; keyingi har bir birlik oldingisidan 1024 marta katta.",
+        "Kbayt → bayt, Mbayt → Kbayt, Gbayt → Mbayt (har biri 1024)."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Quyidagi tengliklardan qaysilari to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "2 Kbayt = 2048 bayt",
+         "16 bit = 2 bayt",
+         "1 Mbayt = 1000 Kbayt",
+         "1 Tbayt = 1024 Gbayt",
+         "4 bayt = 24 bit"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "2 · 1024 = 2048 bayt; 16 : 8 = 2 bayt; 1 Tbayt = 1024 Gbayt — to‘g‘ri.",
+        "1 Mbayt = 1024 Kbayt (1000 emas); 4 bayt = 4 · 8 = 32 bit (24 emas)."
        ]
       }
      ]
@@ -2048,8 +2377,9 @@
    "kod": "1.1.06",
    "turlar": [
     {
-     "nom": "N = 2ⁱ: hodisalar soni va axborot miqdori",
+     "nom": "Axborot miqdori i ni topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2165,21 +2495,6 @@
       {
        "type": "open",
        "difficulty": "easy",
-       "text": "Xabar 7 bit axborot beradi. Nechta teng ehtimolli variant bo‘lgan?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "128"
-       },
-       "qadamlar": [
-        "i = 7.",
-        "N = 2⁷ = 128."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
        "text": "Shaxmat taxtasidagi 64 ta katakdan biri tanlandi. Necha bit axborot olindi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -2194,7 +2509,7 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "1 dan 100 gacha o‘ylangan sonni topish uchun kamida necha bit axborot kerak?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -2226,21 +2541,6 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "4 bit bilan nechta turli holatni kodlash mumkin?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "16"
-       },
-       "qadamlar": [
-        "i = 4.",
-        "N = 2⁴ = 16."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "hard",
        "text": "Lotoreyada 200 ta chiptadan biri yutdi. Bu xabarni kodlash uchun kamida necha bit kerak?",
        "data": {
@@ -2253,21 +2553,6 @@
         "N = 200.",
         "2⁷ = 128 < 200 ≤ 256 = 2⁸.",
         "Javob: 8."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Xabar 10 bit axborot beradi. Nechta teng ehtimolli variant bo‘lgan?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "1024"
-       },
-       "qadamlar": [
-        "i = 10.",
-        "N = 2¹⁰ = 1024."
        ]
       },
       {
@@ -2333,6 +2618,116 @@
         "2³ = 8 < 12 ≤ 16 = 2⁴.",
         "Javob: 4."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi xabarlar 3 bit axborot beradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "8 ta bir xil eshikdan biri ochildi",
+         "Shaxmat taxtasining bir qatoridagi 8 katakdan biri tanlandi",
+         "Tanga tashlanganda «gerb» tushdi",
+         "16 ta bir xil shardan biri olindi",
+         "8 yoqli o‘yin toshi tashlanganda yoqlardan biri tushdi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "3 bit — N = 2³ = 8 ta teng ehtimolli hodisadan biri.",
+        "Tanga — 2 hodisa (1 bit), 16 ta shar — 4 bit; qolgan uchtasida 8 ta hodisa."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Hodisalar soni N ni topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Xabar 7 bit axborot beradi. Nechta teng ehtimolli variant bo‘lgan?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "128"
+       },
+       "qadamlar": [
+        "i = 7.",
+        "N = 2⁷ = 128."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "4 bit bilan nechta turli holatni kodlash mumkin?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "16"
+       },
+       "qadamlar": [
+        "i = 4.",
+        "N = 2⁴ = 16."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Xabar 10 bit axborot beradi. Nechta teng ehtimolli variant bo‘lgan?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1024"
+       },
+       "qadamlar": [
+        "i = 10.",
+        "N = 2¹⁰ = 1024."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "Teng ehtimolli hodisalar soni N ni xabardagi axborot miqdori i (bit) bilan moslashtiring.",
+       "data": {
+        "left": [
+         "N = 8",
+         "N = 32",
+         "N = 64",
+         "N = 256"
+        ],
+        "right": [
+         "3 bit",
+         "5 bit",
+         "8 bit",
+         "6 bit"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "N = 2ⁱ formulasidan i ni toping: 2 ni necha marta ko‘paytirsak N hosil bo‘ladi.",
+        "8 = 2³, 32 = 2⁵, 64 = 2⁶, 256 = 2⁸."
+       ]
       }
      ]
     }
@@ -2360,8 +2755,9 @@
    "kod": "1.1.07",
    "turlar": [
     {
-     "nom": "Axborotlashgan jamiyat: asosiy belgilar",
+     "nom": "Jamiyat belgilari va resurslari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2447,50 +2843,6 @@
        "qadamlar": [
         "Asosiy resurs va mahsulot — axborot va bilim.",
         "Javob: axborot va bilim."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Axborot bilan to‘g‘ri ishlash, uni izlash, baholash va qo‘llash ko‘nikmasi nima deb ataladi?",
-       "data": {
-        "options": [
-         "axborot madaniyati",
-         "axborot xavfsizligi",
-         "axborot texnologiyasi",
-         "kibernetika"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Kalit so‘z — «ko‘nikma», «to‘g‘ri ishlash».",
-        "Javob: axborot madaniyati."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "O‘zbekistonda raqamli iqtisodiyotni rivojlantirish strategiyasi qanday nomlanadi?",
-       "data": {
-        "options": [
-         "«Raqamli O‘zbekiston — 2030»",
-         "«Elektron O‘zbekiston — 2020»",
-         "«Axborotlashgan O‘zbekiston — 2025»",
-         "«IT-O‘zbekiston — 2035»"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Strategiya 2020-yilda qabul qilingan.",
-        "Javob: «Raqamli O‘zbekiston — 2030»."
        ]
       },
       {
@@ -2585,7 +2937,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Quyidagilardan qaysi biri axborotlashgan jamiyat belgisi emas?",
        "data": {
         "options": [
@@ -2606,8 +2958,92 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Jamiyat bosqichini uning asosiy resursi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Agrar jamiyat",
+         "Industrial (sanoat) jamiyat",
+         "Axborotlashgan jamiyat"
+        ],
+        "right": [
+         "axborot va bilim",
+         "xomashyo va energiya",
+         "yer"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har bosqichda boylikning asosiy manbai nima bo‘lganini eslang.",
+        "Agrar — yer, industrial — xomashyo va energiya, axborotlashgan — axborot va bilim."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Axborotlashgan jamiyatning belgilarini belgilang (barcha to‘g‘ri javoblarni).",
+       "data": {
+        "options": [
+         "ishlovchilarning ko‘pchiligi axborot bilan band",
+         "axborot eng muhim resursga aylanadi",
+         "aholining ko‘pchiligi qishloq xo‘jaligida band",
+         "kompyuter va telekommunikatsiyalar keng tarqalgan",
+         "asosiy mahsulot — sanoat mahsulotlari"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Axborotlashgan jamiyatda axborot asosiy resurs, ko‘pchilik axborot bilan ishlaydi, kompyuter va aloqa hamma joyda.",
+        "Qishloq xo‘jaligi — agrar, sanoat mahsulotlari — industrial jamiyat belgisi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Axborot madaniyati va strategiya",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
+       "text": "Axborot bilan to‘g‘ri ishlash, uni izlash, baholash va qo‘llash ko‘nikmasi nima deb ataladi?",
+       "data": {
+        "options": [
+         "axborot madaniyati",
+         "axborot xavfsizligi",
+         "axborot texnologiyasi",
+         "kibernetika"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kalit so‘z — «ko‘nikma», «to‘g‘ri ishlash».",
+        "Javob: axborot madaniyati."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "Axborot madaniyati deganda nima tushuniladi?",
        "data": {
         "options": [
@@ -2625,6 +3061,28 @@
        "qadamlar": [
         "Madaniyat — ko‘nikma va odob.",
         "Javob: axborot bilan to‘g‘ri ishlash ko‘nikmasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "O‘zbekistonda raqamli iqtisodiyotni rivojlantirish strategiyasi qanday nomlanadi?",
+       "data": {
+        "options": [
+         "«Raqamli O‘zbekiston — 2030»",
+         "«Elektron O‘zbekiston — 2020»",
+         "«Axborotlashgan O‘zbekiston — 2025»",
+         "«IT-O‘zbekiston — 2035»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Strategiya 2020-yilda qabul qilingan.",
+        "Javob: «Raqamli O‘zbekiston — 2030»."
        ]
       }
      ]

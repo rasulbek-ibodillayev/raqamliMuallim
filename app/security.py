@@ -15,8 +15,9 @@ from werkzeug.exceptions import SecurityError
 
 KB, MB = 1024, 1024 * 1024
 BODY_MAX, EDITOR_MAX, UPLOAD_MAX = 512 * KB, 2 * MB, 6 * MB      # 6 MB: Excel 5 MB (services/xlsx.py) + forma maydonlari
-BODY_LIMITS = {"expert.lesson_save": EDITOR_MAX, **dict.fromkeys(
-    ("expert.editor_save", "expert.editor_preview", "expert.excel_import", "expert.lesson_image", "admin.dates_import"), UPLOAD_MAX)}
+BODY_LIMITS = dict.fromkeys(
+    ("expert.editor_save", "expert.editor_preview", "expert.excel_import", "expert.lesson_block_new", "expert.lesson_block_edit"),
+    UPLOAD_MAX)
 
 
 class LimitedRequest(Request):
@@ -92,6 +93,10 @@ def init_app(app: Flask) -> None:
                     f"script-src 'self' 'nonce-{g.csp_nonce}' 'unsafe-eval'{extra}; "
                     "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
                     f"connect-src 'self'{extra}; media-src 'self' blob:; worker-src 'self'{' blob:' if extra else ''}; manifest-src 'self'; "
+                    # frame-src: 'self' — kod muhiti ishlovchisi (/muhit/ishga, sandbox iframe) va HTML natijasi (srcdoc);
+                    # dars videosi (20.12) — faqat YouTube'ning cookie'siz domeni (services/video.py). 'self' tushib qolsa
+                    # kod muhiti «Bajarilmoqda…»da qotadi (20.12 da shunday bo'ldi)
+                    "frame-src 'self' https://www.youtube-nocookie.com; "
                     "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
             resp.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)")
             resp.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")

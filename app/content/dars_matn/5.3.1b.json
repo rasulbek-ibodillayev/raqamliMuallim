@@ -1,0 +1,229 @@
+{
+ "mavzu": "5.3.1b",
+ "darslar": [
+  {
+   "kod": "5.3.1b.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "for sikli",
+      "body": "**for** sikli ketma-ketlik (range, satr, ro‘yxat) elementlarini navbat bilan oladi:\n\nfor i in range(…):\n    tana\n\n**range** shakllari:\n- range(n) — 0, 1, …, n − 1\n- range(a, b) — a, a + 1, …, b − 1 (**b kirmaydi**)\n- range(a, b, k) — a dan k qadam bilan; k manfiy bo‘lsa — kamayib boradi"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "range misollari",
+      "head": [
+       "Ifoda",
+       "Qiymatlar"
+      ],
+      "rows": [
+       [
+        "range(4)",
+        "0, 1, 2, 3"
+       ],
+       [
+        "range(2, 6)",
+        "2, 3, 4, 5"
+       ],
+       [
+        "range(1, 10, 3)",
+        "1, 4, 7"
+       ],
+       [
+        "range(10, 0, -3)",
+        "10, 7, 4, 1"
+       ],
+       [
+        "range(5, 5)",
+        "bo‘sh"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Satr va ro‘yxat bo‘yicha sikl",
+      "code": "s = 0\nfor i in range(1, 10, 3):\n    s += i\nprint(s)\nfor harf in \"abc\":\n    print(harf * 2, end=\" \")\n\n# Natija:\n# 12\n# aa bb cc \n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "range ning **ikkinchi chegarasi kirmaydi**. Aylanishlar soni: range(a, b) da b − a ta. Manfiy qadamda boshlang‘ich son katta bo‘lishi kerak."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1b.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "while sikli",
+      "body": "**while** sikli shart **rost ekan** takrorlanadi. Aylanishlar soni oldindan noma’lum bo‘lganda ishlatiladi. Tana ichida shartga ta’sir qiluvchi o‘zgaruvchi o‘zgarishi shart — aks holda sikl **cheksiz** bo‘ladi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "2 ning darajalari",
+      "code": "n = 1\nk = 0\nwhile n < 100:\n    n *= 2\n    k += 1\nprint(n, k)\n\n# Natija:\n# 128 7\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kuzatish",
+      "body": "n: 1 → 2 → 4 → 8 → 16 → 32 → 64 → 128. 128 < 100 yolg‘on — to‘xtaydi. Natija: n = **128**, aylanishlar k = **7**.\n\nSiklning **oxirgi** qiymati shartdan **oshib ketgan** bo‘ladi — chunki shart tana bajarilgandan keyin tekshiriladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Sikldan keyingi o‘zgaruvchi qiymati shartni **buzgan** birinchi qiymat (128, 64 emas). Chegarani tekshirishda < va <= farqiga e’tibor bering."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1b.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "break, continue, else",
+      "body": "- **break** — siklni darhol to‘xtatadi.\n- **continue** — joriy aylanishning qolgan qismini o‘tkazib, keyingisiga o‘tadi.\n- **sikl else** — sikl **break siz** (oxirigacha) tugasa bajariladi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "continue va break",
+      "code": "for i in range(1, 10):\n    if i % 3 == 0:\n        continue\n    if i > 7:\n        break\n    print(i, end=\" \")\n\n# Natija:\n# 1 2 4 5 7 \n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Sikl else: tub sonni tekshirish",
+      "code": "n = 21\nfor d in range(2, n):\n    if n % d == 0:\n        print(\"tub emas, bo‘luvchi\", d)\n        break\nelse:\n    print(\"tub\")\n\n# Natija:\n# tub emas, bo‘luvchi 3\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "continue **siklni tugatmaydi**, faqat qolgan qatorlarni o‘tkazib yuboradi. Sikl else break bo‘lmasagina ishlaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1b.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ichma-ich sikllar",
+      "body": "Ichki sikl tashqi siklning **har bir** aylanishida to‘liq bajariladi. Ichki tananing bajarilishlar soni = tashqi × ichki (agar ichki range tashqi o‘zgaruvchiga bog‘liq bo‘lmasa).\n\nIchki range tashqi o‘zgaruvchiga bog‘liq bo‘lsa (range(i)), har aylanishni alohida sanang."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Sanash",
+      "code": "k = 0\nfor i in range(3):\n    for j in range(4):\n        k += 1\nprint(k)\nt = 0\nfor i in range(1, 5):\n    for j in range(i):\n        t += 1\nprint(t)\n\n# Natija:\n# 12\n# 10\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ikkinchi siklni tushuntirish",
+      "body": "i = 1 → 1 marta, i = 2 → 2, i = 3 → 3, i = 4 → 4. Jami 1 + 2 + 3 + 4 = **10**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Ichki range ning chegarasi **i ga bog‘liq** bo‘lsa, ko‘paytirmang — yig‘indini hisoblang."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1b.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ro‘yxatni o‘zgartiruvchi sikllar",
+      "body": "Sikl ichida ro‘yxatga element qo‘shish (**append**), o‘zgartirish yoki almashtirish natijani qadam-baqadam kuzatishni talab qiladi.\n\nFoydali usul: jadval tuzing — aylanish raqami, i, ro‘yxatning holati."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "append bilan to‘ldirish",
+      "code": "a = []\nfor i in range(1, 5):\n    for j in range(i):\n        a.append(2 * i - 1)\nprint(a)\n\n# Natija:\n# [1, 3, 3, 5, 5, 5, 7, 7, 7, 7]\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Qo‘shni elementlarni almashtirish",
+      "code": "a = [4, 1, 3, 2]\nfor i in range(len(a) - 1):\n    if a[i] > a[i + 1]:\n        a[i], a[i + 1] = a[i + 1], a[i]\nprint(a)\n\n# Natija:\n# [1, 3, 2, 4]\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Almashtirishdan keyin keyingi taqqoslash **yangi** ro‘yxat bilan bajariladi. Pufakchali saralashning bitta o‘tishi faqat eng katta elementni oxiriga olib boradi, ro‘yxat to‘liq saralanmaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1b.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sonlar bilan algoritmlar",
+      "body": "- **Raqamlar yig‘indisi**: while n > 0: s += n % 10; n //= 10.\n- **Bo‘luvchilar**: for d in range(1, n + 1): if n % d == 0.\n- **Tub son**: 1 va o‘zidan boshqa bo‘luvchisi yo‘q.\n- **EKUB**: Evklid algoritmi — while b: a, b = b, a % b.\n- **Mukammal son**: o‘zidan boshqa bo‘luvchilari yig‘indisi o‘ziga teng (6, 28, 496)."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Bir nechta algoritm",
+      "code": "n = 3594\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)\nprint(sum(d for d in range(1, 11) if 10 % d == 0))\na, b = 84, 36\nwhile b:\n    a, b = b, a % b\nprint(a)\n\n# Natija:\n# 21\n# 18\n# 12\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«Dastur nimani hisoblaydi?» savolida kichik son (masalan, 6) bilan kodni qo‘lda bajarib ko‘ring: 1 + 2 + 3 + 6 = 12 chiqsa — bo‘luvchilar yig‘indisi."
+     }
+    }
+   ]
+  }
+ ]
+}

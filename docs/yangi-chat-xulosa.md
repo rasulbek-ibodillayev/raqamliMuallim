@@ -1,4 +1,4 @@
-# raqamliMuallim — yangi chat uchun xulosa (2026-12-08)
+# raqamliMuallim — yangi chat uchun xulosa (2026-12-20)
 
 PWA: informatika o'qituvchilarini attestatsiyaga tayyorlaydi (faqat informatika; pedagogika va metodika yo'q).
 Stek: Flask 3, Jinja2, Alpine.js, PostgreSQL 16 + pgvector (Docker: `raqamlimuallim-db-1`), SQLAlchemy 2, Alembic.
@@ -606,10 +606,44 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Muhit: bu kompyuterda `localhost` avval IPv6 bilan 2 daqiqa kutadi — testlarda `TEST_DATABASE_URL` va
   `AI_TEST_DATABASE_URL` ni `127.0.0.1` bilan bering.
 
+## 2026-12-18 (kech): «Ko'rsatmalar.docx» — attestatsiyaga urg'u, yangi dars qoidasi, ekspert tuzilmasi
+- **Dars oqimi** (services/lesson_flow.py): har tur — shu turdagi savol; to'g'ri — keyingi tur; xato/«Bilmayman» —
+  yechish usullari (bir nechta — tanlab ko'rish) + shu savol yechimi → shu turdagi YANGI savol, to'g'ri javobgacha.
+  Nazariya ixtiyoriy: usul sahifasida «Mavzuni o'qituvchi bilan ko'rish» (o'qituvchi rejimi, ovoz). Yarim yechilgan
+  bosqich va dars testi olib tashlandi: turlar tugasa dars o'zlashtirilgan («dars:<id>»), keyingi dars.
+  Savol tugasa AI tuzadi, ekspertga yuboradi, rad etilsa o'quvchiga xabar (oldingi ai_tur_savol mexanizmi).
+- **Mavzu testi**: har darsdan bitta savol (test_builder.one_per_lesson); < 70% — faqat xato darslar qayta
+  («qayta:<id>») va keyingi mavzu testi faqat shu darslardan («mtq:<id>», progress.retest); ≥ 70% — belgilar olinadi.
+- **Ekspert «Bo'limlar va darslar»** (/ekspert/turlar): bo'lim, mavzu, dars yaratish va nomini o'zgartirish (kodlar
+  «E<n>» — katalog qayta yuklansa qoladi, spec_catalog.expert_code). **Dars sahifasi** (/ekspert/dars/<id>):
+  attestatsiya savoli, har tur bo'yicha namunaviy savol (to'g'ri javob belgilangan, yechimi), yechish usullari va yangi
+  usul qo'shish, shu turdagi barcha testlar — tasdiqlash, tahrirlash (dars sahifasiga qaytadi), o'chirish, turga ko'chirish.
+- **110 ta namunaviy savol** (Demo 2026 kuz, Demo test, Ikkinchi darajali — faqat skrinshot, kalitsiz): qo'lda o'qilib
+  yechilgan, kodlilari bajarib tekshirilgan (scripts/namuna_2026.py → app/content/namuna_2026.json, rasmlar
+  app/static/img/namuna/). 109 tasi (1 takror) `flask namuna-yuklash` bilan darslarga TASDIQLANMAGAN holda, eng yaqin
+  turga biriktirildi — foydalanuvchi har darsda tasdiqlaydi yoki o'chiradi. 2 savolda asl matn tuzatildi (izohda).
+
+## 2026-12-19: ekspert tuzilmasi — o'chirish, tartib, ko'chirish
+- `services/structure.py`, ekspert «Bo'limlar va darslar» (`/ekspert/tuzilma/ochirish|tartib|kochirish`): bo'lim — faqat
+  mavzusiz, mavzu — faqat darssiz o'chadi; savolli dars o'chirilsa savollari (arxivdagilari ham), masala turlari
+  (`origin=baza` bo'ladi) va test urinishlari tanlangan darsga ko'chadi. ↑/↓ tartib (konspekt «.K» doim oxirida); dars
+  boshqa mavzuga («dars:» belgisi yangi mavzuga ko'chadi, «qayta:/mtq:» olinadi), mavzu boshqa bo'limga.
+- Katalog qayta yuklansa ham saqlanadi — audit jurnali orqali: `struct_delete` (qayta yaratilmaydi; `oqim-yuklash`
+  o'tkazib yuboradi; `y2/namuna/qoshimcha-yuklash` savollarni ko'chgan darsga yozadi — `structure.lesson_ids`),
+  `order_edit` (ota ichidagi tartib), `parent_edit` (joyi).
+- Testlar 1434 (hammasi o'tdi). Nusxa bazada brauzerda: 1.1.02 o'chirildi (57 savol, 2 tur → 1.1.03), ↓, 1.1.07 → 1.2.1a.
+
 ## Keyingi qadamlar
-0. **Hozirgi ish:** 40 mavzu (294 dars) dars oqimi tayyor va ishchi bazada. Foydalanuvchi o'zi ro'yxatdan o'tib
-   tizimni to'liq tekshiradi (diagnostika → reja yoki umumiy reja); topgan kamchiliklarini tuzatish. Mavzu kontentini
-   o'zgartirish: `scripts/oqim_<kod>.py` → `oqim_tekshir.py <kod>` → `flask oqim-yuklash <kod>` (xotira: lesson-content-style).
+0. **Hozirgi holat (19.12):** oxirgi push — `4f52251` (attestatsiya savollarini kiritish, ekspertda to'liq tahrir).
+   Undan keyingi ish («Ko'rsatmalar.docx»: yangi dars qoidasi, mavzu testi har darsdan 1 ta, ekspert tuzilmasi va dars
+   sahifasi, 109 namunaviy savol) ishchi bazada, testlar o'tgan (sayt 1432, AI 198), lekin **commit qilinmagan** —
+   foydalanuvchi aytganda commit/push (`.claude/launch.json` ni avval tiklash; `raqamli_sinov_tekshiruv` nusxa bazasini
+   o'chirish). Foydalanuvchi saytni tekshirmoqda va 109 namunaviy savolni har darsda (ekspert «Bo'limlar va darslar» →
+   «Darsni ochish») tasdiqlaydi yoki o'chiradi; ko'pi eng yaqin turga taxminan biriktirilgan — «Turga ko'chirish».
+   Bu kompyuterda `localhost` IPv6 da 2 daqiqa kutadi: `.env` dagi baza manzillari `127.0.0.1` ga o'zgartirilgan,
+   testlarda `TEST_DATABASE_URL`/`AI_TEST_DATABASE_URL` ni `127.0.0.1` bilan bering.
+   Mavzu kontentini o'zgartirish: ekspert paneli (afzal) yoki `scripts/oqim_<kod>.py` → `flask oqim-yuklash <kod>`
+   (ekspert tahrirlagan tur/savolni qayta yuklash bosib ketmaydi).
 1. Fondagi ishlar natijasini ko'rib chiqish: 109 muammoli savol, 306 tekshirilmagan, chizma xatosi 9.1.1.
 2. Katalog bo'shliqlari — bajarildi (yuqoridagi bo'lim). Yangi 8 dars qoralamasi `dars` navbatida (oddiy ishga
    tushirishda yoziladi); mazmuni o'zgargan darslarning eski qoralamalari — kerak bo'lsa `dars <kod> --qayta`.
@@ -622,3 +656,96 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 7. 13f, 13g, 15 bajarildi. 14: dars ovozi tayyor (Azure kaliti kutilmoqda), savolni ovozda berish qolgan. Keyin 16–17.
 8. 16-bosqichda nginx: `location /app/tutor/oqim/ { proxy_pass http://127.0.0.1:5100/v1/oqim/; proxy_buffering off; }`,
    AI xizmati gevent worker'lari bilan.
+
+## 2026-12-20: ekspert paneli «19122026-1.docx» bo'yicha (commit qilinmagan)
+- Menyu: Savollar banki, Mavzular, E'tirozlar, Profil. Yechimlar / Attestatsiya savollari / eski muharrir menyudan olindi (manzillar ishlaydi; bloklar muharriri `/ekspert/mavzular/bloklar`).
+- Savollar banki: sarlavha tugmalari, filtrlar va jadval yo'q — «Ekspert nazorati» (avval «Tekshiruv navbati») va «Savol yaratish» kartalari.
+- Ekspert nazorati: har qanday manbadagi `review` savollar (AI, attestatsiya, namunaviy/import), barcha turlar javobi bilan; rad — bazadan o'chadi (berilgan bo'lsa arxiv), tasdiq — bankka.
+- Mavzular (`/ekspert/mavzular`, `/turlar` → 301): chapda bo'limlar, o'ngda mavzular (?mavzu= → darslar). Dars sahifasi: attestatsiya savoli, yechish usullari (att turi birinchi), «Darsning barcha savollari» (`/ekspert/dars/<id>/savollar`), «Darsga savol qo'shish» (`/ekspert/savol?dars=`).
+- To'liq testlar: 1434 o'tdi + 1 kutilgan (yechimlar menyusi) tuzatildi; ekspert testlari 104 o'tdi.
+
+## 2026-12-20: ikki xil dars, video, manbalar; o'qituvchi rejimi va TTS olib tashlandi (commit qilinmagan)
+- Migratsiya `a4d9e7c2b815` (ishchi bazaga qo'llangan; zaxira `zaxira/raqamli_20261220_video_oldidan.dump`):
+  `subtopics.video_url`; `b7e2c9d4a160` — qo'shimcha manbalar darsga (`lesson_resources`, zaxira `zaxira/raqamli_20261220_manba_darsga_oldidan.dump`). `audio_assets` jadvali hali turibdi.
+- Dars turi `lesson_flow.kind_of`: YouTube havolasi bor — **video dars**, yo'q — **matnli dars**.
+  - Matnli: material (bloklar + tur nazariyasi va usullari) → «O'qib tugatdim» → 10 savol (`TEXT_N`), ≥ 90% (`TEXT_PASS`) —
+    keyingi dars; aks holda materialga qaytadi. Savollar takrorlanishi mumkin, variantlar joyi urinish bo'yicha aralashadi.
+  - Video: video (+ matn) → tugagach (`lesson-video.js`, postMessage; 20 s zaxira) 3 savol (`TEST_N`); hammasi to'g'ri —
+    keyingi dars, aks holda videoga qaytadi va **yangi** savollar (`seen`, takrorlanmaydi); 1-testda 1-savol — attestatsiya.
+  - `LessonState.stage`: 0 test, 1 material. Mavzu sahifasi (`/app/dars/<tid>`) — darslar ro'yxati, qo'shimcha manbalar,
+    AI tutor; 45 daqiqalik dam olish taklifi saqlangan. Oflayn paket tugmasi mavzu sahifasida endi yo'q (infratuzilma qoldi).
+- Ekspert dars sahifasi: «Dars turi», «Video dars» (havola, ko'rish), «Dars matni» (blok: matn, rasm, sxema, jadval,
+  formula, kod, eslatma; ↑↓, tahrir, o'chirish — `/ekspert/dars/<sid>/blok`, `/ekspert/blok/<bid>`), «Dars testi».
+  Dars sahifasida «Qo'shimcha manbalar» (`/ekspert/dars/<sid>/manba`, `/ekspert/manba/<rid>`) va «Darsni tahrirlash» (nomi, ko'chirish, o'chirish); Mavzular — ochiladigan ro'yxat, dars qatorida faqat ↑↓ va «Darsni ochish». Testlarda yechim qadamlari, darsda va ekspertda yechish usullari ko'rsatilmaydi («Tur qo'shish» formasi va `/ekspert/tur/<id>/usul` olib tashlandi; ProblemType.methods bazada qoladi).
+- Olib tashlandi: o'qituvchi rejimi (teacher.js, tm-script.js, teacher_ui), TTS/Azure (tts.py, admin «Ovozlar»),
+  eski bloklar muharriri API va sahifasi, ekspert «Yechimlar» va «Attestatsiya savollari» sahifalari, dars tushuntirish/ovoz
+  route'lari. CSP: `frame-src https://www.youtube-nocookie.com`. `sw.js` `rm-v43`.
+- Testlar: `tests/test_video_lesson.py` (yangi), `test_lesson_flow.py` qayta yozildi; olib tashlangan funksiyalar testlari o'chirildi.
+
+## 2026-12-20 (kech): nazariya dars matniga, dars matni kontenti (commit qilinmagan)
+
+- **Turlar nazariyasi → «Dars matni»**: `content_editor.types_to_blocks` (`flask nazariya-bloklarga`, `oqim-yuklash` ham chaqiradi). Har blokda `data.tur`; takror ishga tushirish xavfsiz. Ishchi bazada: 294 dars, 304 tur, 425 blok. Kod muhiti (`sandbox`) ham dars bloki — migratsiya `c3f8a1e6d924` qo'llandi (zaxira `zaxira/raqamli_20261220_nazariya_va_tozalashdan_oldin.dump`).
+- **Foydalanuvchi sinov ma'lumotlari tozalandi** (o'quvchi id 10: urinishlar, progress, lesson_states, xatolar, user_seen; question_stats, daily_stats, rate_limits; start_mode = NULL). Ekspert (2) va admin (3) tegilmadi.
+- **Dars matni kontenti**: `scripts/dars_matn_<mavzu>.py` (yordamchilar `scripts/dars_matn_yordam.py`: T, C, TB, KOD, SB, MM; sxema SVG si mmdc bilan, kesh `scripts/.dars_matn_svg.json` — gitignore) → `app/content/dars_matn/<mavzu>.json` → `flask dars-matn-yuklash [mavzu…]` (`app/services/lesson_text.py`). Bloklar darsning boshiga, `data.manba = "dars_matn"`; aylantirilgan tur matn/eslatma bloklari yashiriladi (`is_active = False`), jadval/sxema/kod muhiti qoladi; ekspert tahrirlagan dars (version > 1) qayta yuklashda o'tkazib yuboriladi.
+- Matn formati (`rich_text` filtri): bo'sh qator — xatboshi, `- ` ro'yxat, `1. ` raqamli ro'yxat, `**qalin**` (Python `**` amaliga tegmaydi). Kursiv yo'q.
+- **Barcha 40 mavzu to'ldirildi**: 294 darsning hammasida dars matni bor (jami 1031 blok), ishchi bazaga yuklangan. Misollar attestatsiya javoblarini ochib qo'ymaydi (boshqa sonlar bilan).
+- `KOD(..., natija=...)` Python va JS (Node) kodini ishga tushirib, chiqishni tekshiradi va «Natija» izohini qo'shadi; SQL natijalari sqlite3 da, IP hisoblari `ipaddress` da tekshirilgan. `TB` jadval kataklarida `**qalin**` ni rad etadi (Python `**` amali mumkin). Matnda HTML teglarini to'g'ridan-to'g'ri `<b>` deb yozing (rich_text o'zi ekranlaydi, `&lt;` ishlatmang).
+- Testlar: `tests/test_lesson_text.py`.
+
+## 2026-12-20 (kechqurun): telefon, natija, reja foizi, sahifalar (commit qilinmagan)
+
+- **Telefonga moslashuv** (`app.css` oxiridagi «Telefon uchun moslashuv» bloki): ichma-ich flex formalar o‘raladi,
+  uzun email/chip satri sindirilmaydi, kartadagi karta ichki chetlari kichik, savol/natijadagi kod telefonda o‘raladi,
+  `.seg` filtr tugmalari kengayadi. 360 px da barcha o‘qituvchi, ekspert, admin va kirish sahifalari tekshirildi —
+  gorizontal toshib chiqish yo‘q; 768 px va kompyuterda ham.
+- **Dars testi natijasi** (`lesson_flow._review`, `lesson_flow.html`): uch bo‘lim — «Xato javoblar» (xato bo‘lsa ochiq),
+  «To‘g‘ri javoblar», «Umumiy»; har savolda barcha variantlar, to‘g‘risi yashil, o‘quvchining xatosi qizil.
+  Umumiy natija sahifasi (`partials/answer_review.html`) ham shu tartibda.
+- **Dars testlari «Natijalarim» va «Xatolar analitikasi»da**: yangi urinish turi `oqim` (migratsiya `d4a8e2c71f03`,
+  ishchi bazaga qo‘llangan, zaxira `zaxira/raqamli_20261220_oqim.dump`). Test tugashi bilan `lesson_flow._record`
+  `TestAttempt(kind="oqim")` yozadi, xatolari `ErrorItem`ga, savol statistikasi yangilanadi; `lesson_states.data.rid`
+  — urinish id. `kind = lesson` emas, chunki o‘tish chegarasi boshqa (matnli 90%, video 100%) — darsning o‘tilgani faqat
+  `lesson_states`da. «Takrorlash» oqim urinishlarini o‘chirmaydi (natijalarda qoladi).
+- **O‘quv reja**: «savolga to‘g‘ri javob — o‘tildi» o‘rniga o‘zlashtirish foizi (`lesson_flow.passed_pcts`: dars testi
+  foizi, diagnostikada to‘g‘ri — 100%). Bosh sahifadagi «2 qadamda boshlang» dars oqimida test topshirilgach yo‘qoladi
+  (`Plan.has_results` oqim urinishlari va o‘tilgan darslarni ham hisoblaydi).
+- **«Mavzu natijasi» sahifasi olib tashlandi**: `/app/bilim/<id>` → 301 `/app/dars/<id>` (barcha havolalar
+  `user.lesson_topic`ga; `catalog.topic_view` va `user/topic.html` o‘chirildi). Mavzu darslari sahifasi endi umumiy qobiqda
+  (chap menyu, «O‘quv reja» belgilanadi): har o‘tilgan dars yonida foiz, oflayn yuklash kartasi, hamma dars o‘tilgach
+  «Mavzu testini boshlash», o‘ng pastda «Eslatmalar» / «AI tutor».
+- **Dars sahifasi** (`/app/oqim/<id>`): o‘ng pastdagi «Eslatmalar» va «AI tutor» tugmalari qaytarildi (test paytida yo‘q).
+  45 daqiqalik dam olish taklifi ishlaydi (`?dam=1` bilan darhol ko‘rish mumkin).
+- **Olib tashlandi**: «Kod muhiti» (`/app/muhit`) va «Attestatsiya natijam» (`/app/attestatsiya-natija`) bo‘limlari —
+  ikkalasi bosh sahifaga 301. Darsdagi «Kod muhiti» bloki va `/muhit/ishga` ishlayveradi; ilgari yozilgan attestatsiya
+  natijalari admin tahlilida qoladi.
+- **«6 oy kirilmasa o‘chiriladi» eslatmasi** bosh sahifada faqat ro‘yxatdan o‘tish yoki kirishdan keyin bir marta
+  (`auth._sign_in` → `session["notice_6m"]`); ro‘yxatdan o‘tish formasidagi ogohlantirish o‘z joyida.
+- Tarjimalar: «Umumiy», «O‘zlashtirish» qo‘shildi, `translate.py --extract` bajarildi.
+- Testlar: o‘zgargan qismlar bo‘yicha 460 + 45 + 66 ta o‘tdi; yangi testlar `test_lesson_flow.py` (natija bo‘limlari,
+  oqim urinishi va xatolar, reja foizi), `test_catalog.py` (eski manzil → darslar), `test_sandbox.py`, `test_att_intake.py`,
+  `test_inactive.py` (eslatma). **To‘liq pytest** oxirgi o‘zgarishlardan oldin boshlangan — yangi chatda qayta ishga
+  tushiring (bitta jarayon, ~22 daqiqa).
+- Holat: nusxa baza o‘chirilgan, `.claude/launch.json` tiklangan. Commit/push — foydalanuvchi aytganda.
+
+## 2026-12-22: savollar banki testologik tekshiruvi va 10 ta yangi dars (commit qilinmagan)
+Topshiriq: hamma savolni tekshirish, yetishmagan savollarni tuzish, tip va daraja, qisqa javobli yopiq savollarni ochiqqa
+o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalarni tekshirish.
+- **Zaxira**: `zaxira/raqamli-20261222.dump`, `zaxira/raqamli-20261222-oxirgi.dump` (o‘zgarishlardan oldingi holat).
+- **Bank**: `scripts/bank_tuzatish.py` (`--tekshir` — quruq sinov) ishchi bazaga bir marta qo‘llangan: 154 savolda kalit / matn /
+  izoh tuzatildi, importda matni uzilgan 23 savol tiklandi (3.1.1.09), 410 savol ochiqqa o‘tdi, 1397 savolga tip biriktirildi,
+  125 yaroqsiz qoralama arxivlandi. Qoralamalar (1483) hali ham ekspert tasdig‘ini kutadi.
+- **Ochiq/yopiq qoidasi** (foydalanuvchi qarori): to‘g‘ri javob son yoki ≤ 3 belgi — ochiq; uzun matn — yopiq. Variantlar
+  `data.variants`da saqlanadi: attestatsiya testi shu savolni variantli beradi (`typed_answer.to_open / closed / of_types`).
+  Javobi variantlarga bog‘liq savollar («qaysi son shartlarga mos?») `data.typed = false` bilan yopiq qoladi.
+- **Attestatsiya testida variantlar aralashadi** (`attempts.option_order`): ilgari to‘g‘ri javob deyarli doim A edi. Sahifaga
+  `keys` beriladi, javob asl indeksda saqlanadi (`exam.html` `val()`).
+- **336 savol** (`scripts/savol_qosh.py`) yetishmagan darajalarga; endi 586 tipning hammasida Oson, O‘rta, Qiyin bor.
+- **10 yangi dars** (`scripts/yangi_darslar_1.py`, `_2.py`, yordamchi `yangi_darslar_yordam.py` — katalog, oqim va dars matni JSON
+  ini birga yozadi, javoblarni kod bilan tekshiradi): 3.1.1.10, 4.2.1.08, 5.1.07, 5.2.09, 5.3.1d.07, 5.3.1d.08, 5.3.2.09, 10.2.09,
+  10.2.10, 11.2.06. Jami **304 dars**. Yangi dars tartibi: JSON → `katalog-yuklash` → `oqim-yuklash` → `dars-matn-yuklash`.
+- **Ekspert ogohlantirishi** (`question_bank.shortage`) endi tip × daraja bo‘yicha, tipi yo‘q darsda — dars × daraja: qizil — bo‘sh daraja, sariq — zaxirasi bitta.
+  Hozir bo‘sh daraja yo‘q; 644 darajada bittadan savol, 291 tasiga navbatda qoralama bor.
+- Eslatma: `oqim:` belgili savollar faqat JSON da tuzatiladi — bazadagi tahrir qayta yuklashda bosib ketiladi.
+- Yopiq dars manzil orqali ham ochilmaydi (`views/user._lesson_states`): mavzu sahifasiga xabar bilan qaytaradi; o‘tilgan, boshlangan va testi tayyor bo‘lmagan darslar ochiq.
+- Testlar (22.12): to‘liq pytest 1607 o‘tdi, 2 yiqildi (ogohlantirishda tipsiz darslar tushib qolgan edi — tuzatildi; dolzarblik testida
+  namuna kichik edi — 4000 ga oshirildi). Tuzatishdan keyin tegishli fayllar: 540 o‘tdi. To‘liq jarayon qayta yuritilmagan.

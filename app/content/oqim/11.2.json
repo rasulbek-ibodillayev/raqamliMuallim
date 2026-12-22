@@ -6,8 +6,9 @@
    "kod": "11.2.01",
    "turlar": [
     {
-     "nom": "Elektron hukumat",
+     "nom": "Elektron hukumat yo‘nalishlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -106,6 +107,112 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Elektron hukumat yo‘nalishlari soni (darslikda)?",
+       "data": {
+        "options": [
+         "to‘rtta: G2G, G2C, G2B, G2F",
+         "ikkita",
+         "oltita",
+         "bitta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Four.",
+        "Javob: to‘rtta: G2G, G2C, G2B, G2F."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Davlatning xorijliklarga xizmati?",
+       "data": {
+        "options": [
+         "G2F yo‘nalishi",
+         "G2C yo‘nalishi",
+         "G2G yo‘nalishi",
+         "F2F yo‘nalishi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "G2F.",
+        "Javob: G2F yo‘nalishi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Elektron hukumat yo‘nalishini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "G2G",
+         "G2B",
+         "G2C",
+         "G2E"
+        ],
+        "right": [
+         "davlatning o‘z xodimlari bilan munosabati",
+         "davlatning tadbirkorlarga xizmati",
+         "davlatning fuqarolarga xizmati",
+         "davlat organlarining o‘zaro elektron hamkorligi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "G — government, B — business, C — citizen, E — employee.",
+        "Ikkinchi harf xizmat oluvchini bildiradi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "1) Soliq va bojxona organlari bazalari ma’lumot almashadi. 2) Fuqaro onlayn ma’lumotnoma oladi. Bular qaysi yo‘nalishlar?",
+       "qadamlar": [
+        "G — davlat (Government), C — fuqaro (Citizen).",
+        "Organlararo — G2G, fuqaroga xizmat — G2C."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "1 — G2C, 2 — G2G",
+         "1 — G2B, 2 — G2G",
+         "1 — G2G, 2 — G2C",
+         "1 — B2B, 2 — B2C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Elektron hukumat afzalliklari va shartlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Elektron hukumatning afzalligi?",
        "data": {
@@ -151,28 +258,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Elektron hukumat yo‘nalishlari soni (darslikda)?",
-       "data": {
-        "options": [
-         "to‘rtta: G2G, G2C, G2B, G2F",
-         "ikkita",
-         "oltita",
-         "bitta"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Four.",
-        "Javob: to‘rtta: G2G, G2C, G2B, G2F."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
        "text": "Korrupsiyani kamaytirishga qanday yordam beradi?",
        "data": {
         "options": [
@@ -212,28 +297,6 @@
        "qadamlar": [
         "Law.",
         "Javob: 2015-yil."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Davlatning xorijliklarga xizmati?",
-       "data": {
-        "options": [
-         "G2F yo‘nalishi",
-         "G2C yo‘nalishi",
-         "G2G yo‘nalishi",
-         "F2F yo‘nalishi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "G2F.",
-        "Javob: G2F yo‘nalishi."
        ]
       },
       {
@@ -301,6 +364,31 @@
         "Interop.",
         "Javob: fuqarodan ma’lumotnoma so‘ralmaydi — idoralar o‘zaro oladi."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Elektron hukumatning afzalliklari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "xizmatlarni uydan turib olish",
+         "navbat va qog‘ozbozlikning kamayishi",
+         "korrupsiya xavfining kamayishi",
+         "internet talab qilinmasligi",
+         "barcha xizmatlar faqat davlat idorasida ko‘rsatilishi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Elektron xizmat — onlayn va shaffof.",
+        "Internet kerak, idoraga borish shart emas."
+       ]
       }
      ]
     }
@@ -336,6 +424,7 @@
     {
      "nom": "Davlat xizmatlari portallari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -619,6 +708,84 @@
         "Open.",
         "Javob: har qanday fuqaro va tashkilot."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Portalni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "my.gov.uz",
+         "lex.uz",
+         "OneID (id.egov.uz)",
+         "data.egov.uz"
+        ],
+        "right": [
+         "Yagona interaktiv davlat xizmatlari portali",
+         "ochiq ma’lumotlar portali",
+         "qonun hujjatlari ma’lumotlari bazasi",
+         "yagona identifikatsiya tizimi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har portal nomi vazifasiga ishora qiladi.",
+        "lex — qonun, id — identifikatsiya."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "my.gov.uz orqali qaysi xizmatlarni olish mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "ma’lumotnoma va guvohnomalar olish",
+         "davlat organlariga murojaat yuborish",
+         "davlat bojini to‘lash",
+         "kitob sotib olish",
+         "ijtimoiy tarmoqda post joylash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Portal — davlat xizmatlari uchun.",
+        "Savdo va ijtimoiy tarmoq — boshqa platformalar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "1) Fuqaro davlat xizmatiga ariza bermoqchi. 2) Tadqiqotchi davlat ochiq ma’lumotlar to‘plamini yuklamoqchi. Mos portallar qaysi?",
+       "qadamlar": [
+        "my.gov.uz — yagona interaktiv davlat xizmatlari portali.",
+        "data.egov.uz — ochiq ma’lumotlar portali."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "1 — data.egov.uz, 2 — my.gov.uz",
+         "1 — xarid.uzex.uz, 2 — my.gov.uz",
+         "1 — lex.uz, 2 — xarid.uzex.uz",
+         "1 — my.gov.uz, 2 — data.egov.uz"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -652,8 +819,9 @@
    "kod": "11.2.03",
    "turlar": [
     {
-     "nom": "Raqamli iqtisodiyot va elektron to‘lovlar",
+     "nom": "Elektron savdo modellari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -740,6 +908,112 @@
         "Javob: B2B modeli."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Elektron tijoratning afzalligi?",
+       "data": {
+        "options": [
+         "istalgan vaqtda va joydan xarid",
+         "faqat ish vaqtida",
+         "faqat naqd pul",
+         "tovarni ko‘rib bo‘lmaydi (afzallik)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "E-commerce.",
+        "Javob: istalgan vaqtda va joydan xarid."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Soliq idorasining tadbirkorga onlayn xizmati qaysi model?",
+       "data": {
+        "options": [
+         "G2B modeli",
+         "C2C modeli",
+         "B2C modeli",
+         "C2G modeli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "G2B.",
+        "Javob: G2B modeli."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Elektron savdo modelini misol bilan moslashtiring.",
+       "data": {
+        "left": [
+         "B2C",
+         "B2B",
+         "C2C",
+         "C2B"
+        ],
+        "right": [
+         "internet-do‘kon xaridorga sotadi",
+         "fuqarolar o‘zaro sotadi (OLX)",
+         "fuqaro kompaniyaga xizmat sotadi (frilans)",
+         "kompaniyalar o‘rtasidagi savdo"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Birinchi harf — sotuvchi, ikkinchisi — xaridor.",
+        "C — iste’molchi, B — biznes."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "1) Ikki fuqaro e’lonlar saytida velosiped sotadi va oladi. 2) Xaridor internet-do‘kondan kitob oladi. 3) Zavod boshqa zavodga xomashyo sotadi. Modellar tartibi?",
+       "qadamlar": [
+        "C — iste’molchi, B — biznes.",
+        "Fuqaro–fuqaro: C2C; do‘kon–xaridor: B2C; zavod–zavod: B2B."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "B2C, C2C, B2B",
+         "C2C, B2C, B2B",
+         "B2B, B2C, C2C",
+         "C2C, B2B, B2C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Elektron to‘lovlar va xavfsizlik",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -895,48 +1169,51 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Elektron tijoratning afzalligi?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari elektron to‘lov tizimlari? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "istalgan vaqtda va joydan xarid",
-         "faqat ish vaqtida",
-         "faqat naqd pul",
-         "tovarni ko‘rib bo‘lmaydi (afzallik)"
+         "Click",
+         "Payme",
+         "Uzum Bank ilovasi",
+         "Telegram kanali",
+         "Google Docs"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "E-commerce.",
-        "Javob: istalgan vaqtda va joydan xarid."
+        "To‘lov tizimlari pul o‘tkazish va to‘lash uchun.",
+        "Telegram kanali va Google Docs — to‘lov tizimi emas."
        ]
       },
       {
+       "difficulty": "hard",
+       "text": "Onlayn to‘lovda karta ma’lumoti to‘g‘ri kiritilgach ham bank SMS bilan bir martalik kod so‘raydi. Bu nima uchun kerak?",
+       "qadamlar": [
+        "Kod faqat egasining telefoniga keladi — ikkinchi omil.",
+        "Karta raqamining o‘zi to‘lov uchun yetmaydi."
+       ],
        "type": "single",
-       "difficulty": "medium",
-       "text": "Soliq idorasining tadbirkorga onlayn xizmati qaysi model?",
        "data": {
         "options": [
-         "G2B modeli",
-         "C2C modeli",
-         "B2C modeli",
-         "C2G modeli"
+         "kartani o‘g‘irlab olgan shaxs to‘lay olmasligi uchun",
+         "to‘lov komissiyasini hisoblash uchun",
+         "karta muddatini uzaytirish uchun",
+         "do‘konga telefon raqamini berish uchun"
         ]
        },
        "answer": {
         "keys": [
          0
         ]
-       },
-       "qadamlar": [
-        "G2B.",
-        "Javob: G2B modeli."
-       ]
+       }
       }
      ]
     }
@@ -970,8 +1247,9 @@
    "kod": "11.2.04",
    "turlar": [
     {
-     "nom": "Elektron hujjat aylanishi",
+     "nom": "Elektron hujjat aylanishi tizimlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1017,28 +1295,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Elektron imzo qaysi algoritmda yaratilgan?",
-       "data": {
-        "options": [
-         "RSA algoritmida",
-         "AES algoritmida",
-         "ZIP algoritmida",
-         "JPEG algoritmida"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "RSA.",
-        "Javob: RSA algoritmida."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Elektron hisob-faktura tizimi?",
        "data": {
         "options": [
@@ -1078,28 +1334,6 @@
        "qadamlar": [
         "Speed.",
         "Javob: hujjat tez yetadi va oson topiladi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "ERI — bu?",
-       "data": {
-        "options": [
-         "yopiq kalit egasini identifikatsiya qilish imkonini beruvchi imzo",
-         "skaner qilingan imzo",
-         "parol",
-         "login"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "ERI.",
-        "Javob: yopiq kalit egasini identifikatsiya qilish imkonini beruvchi imzo."
        ]
       },
       {
@@ -1170,28 +1404,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Skanerlangan qo‘l imzosi ERI o‘rnini bosadimi?",
-       "data": {
-        "options": [
-         "yo‘q — u kriptografik himoyaga ega emas",
-         "ha, har doim",
-         "faqat PDF da",
-         "faqat rangli bo‘lsa"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Scan.",
-        "Javob: yo‘q — u kriptografik himoyaga ega emas."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "EHA tizimida hujjat holati?",
        "data": {
@@ -1235,6 +1447,134 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "elektron hujjat aylanishi",
+         "ERI kaliti",
+         "Faktura.uz",
+         "elektron arxiv"
+        ],
+        "right": [
+         "elektron hisob-faktura tizimi",
+         "elektron hujjatni imzolash vositasi",
+         "hujjatlarni elektron shaklda yaratish, yuborish va saqlash",
+         "hujjatlarning elektron saqlanishi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Elektron hujjat — qog‘ozsiz ish yuritish.",
+        "ERI — imzo, faktura — hisob-faktura."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qog‘oz buyruq skanerlanib, PDF holida elektron hujjat aylanishi tizimiga yuklandi, ERI qo‘yilmadi. U nima hisoblanadi?",
+       "qadamlar": [
+        "Elektron hujjat ERI bilan tasdiqlanadi va rekvizitlarga ega bo‘ladi.",
+        "Imzosiz skaner — faqat nusxa."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "qog‘oz hujjatning elektron nusxasi",
+         "yuridik kuchga ega elektron hujjat asli",
+         "ochiq kalit sertifikati",
+         "elektron imzo"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "ERI va yuridik kuch",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Elektron imzo qaysi algoritmda yaratilgan?",
+       "data": {
+        "options": [
+         "RSA algoritmida",
+         "AES algoritmida",
+         "ZIP algoritmida",
+         "JPEG algoritmida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "RSA.",
+        "Javob: RSA algoritmida."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "ERI — bu?",
+       "data": {
+        "options": [
+         "yopiq kalit egasini identifikatsiya qilish imkonini beruvchi imzo",
+         "skaner qilingan imzo",
+         "parol",
+         "login"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "ERI.",
+        "Javob: yopiq kalit egasini identifikatsiya qilish imkonini beruvchi imzo."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Skanerlangan qo‘l imzosi ERI o‘rnini bosadimi?",
+       "data": {
+        "options": [
+         "yo‘q — u kriptografik himoyaga ega emas",
+         "ha, har doim",
+         "faqat PDF da",
+         "faqat rangli bo‘lsa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Scan.",
+        "Javob: yo‘q — u kriptografik himoyaga ega emas."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "ERI qaysi algoritmlarga asoslanadi?",
@@ -1255,6 +1595,53 @@
         "Asymmetric.",
         "Javob: El-Gamal, RSA."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Elektron hujjat qog‘ozdagi bilan teng yuridik kuchga ega bo‘lishi uchun nima kerak? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "ERI bilan imzolangan bo‘lishi",
+         "rekvizitlari to‘liq bo‘lishi",
+         "belgilangan tizim orqali yuborilishi",
+         "rangli printerda chop etilishi",
+         "skanerdan o‘tkazilishi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Yuridik kuch — ERI va rekvizitlar bilan.",
+        "Chop etish yoki skaner shart emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Elektron hujjat qog‘oz hujjatga teng yuridik kuchga ega bo‘lishi uchun nima shart?",
+       "qadamlar": [
+        "Format yoki chop etish kuch bermaydi.",
+        "Muallif va yaxlitlikni ERI tasdiqlaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ERI bilan tasdiqlangani va zarur rekvizitlari borligi",
+         "rangli printerda chop etilgani",
+         "Word formatida saqlangani",
+         "pochta orqali ikki marta yuborilgani"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1288,8 +1675,9 @@
    "kod": "11.2.05",
    "turlar": [
     {
-     "nom": "Shaxsga doir ma’lumotlar",
+     "nom": "Shaxsga doir ma’lumotlar tushunchasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1332,28 +1720,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Shaxsga doir ma’lumotlarni qayta ishlash sharti?",
-       "data": {
-        "options": [
-         "ma’lumot egasining roziligi",
-         "faqat internet",
-         "hech qanday shart yo‘q",
-         "faqat pul to‘lash"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Consent.",
-        "Javob: ma’lumot egasining roziligi."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "medium",
@@ -1400,50 +1766,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Ijtimoiy tarmoqda xavfsiz harakat?",
-       "data": {
-        "options": [
-         "uy manzili va hujjat rasmlarini joylamaslik",
-         "pasport rasmini joylash",
-         "karta raqamini yozish",
-         "parolni ulashish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Privacy.",
-        "Javob: uy manzili va hujjat rasmlarini joylamaslik."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Ilova kontaktlar va joylashuvga keraksiz ruxsat so‘rasa?",
-       "data": {
-        "options": [
-         "ruxsat bermaslik",
-         "darhol ruxsat berish",
-         "telefonni o‘chirish",
-         "parolni yuborish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Permissions.",
-        "Javob: ruxsat bermaslik."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Fuqarolar shaxsiy ma’lumotlari qayerda saqlanishi talab qilinadi?",
        "data": {
@@ -1484,28 +1806,6 @@
        "qadamlar": [
         "PINFL.",
         "Javob: jismoniy shaxsning shaxsiy identifikatsiya raqami."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Shaxsiy ma’lumotlar sizib chiqishining oqibati?",
-       "data": {
-        "options": [
-         "firibgarlik va shaxsini o‘g‘irlash",
-         "kompyuter tezlashadi",
-         "foyda",
-         "hech narsa"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Risk.",
-        "Javob: firibgarlik va shaxsini o‘g‘irlash."
        ]
       },
       {
@@ -1573,6 +1873,225 @@
         "Privacy policy.",
         "Javob: sayt yoki ilova ma’lumotlarni qanday yig‘ishi va ishlatishini tushuntiruvchi hujjat."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Shaxsga doir ma’lumotlar bilan bog‘liq tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "shaxsga doir ma’lumot",
+         "ma’lumot egasi (subyekt)",
+         "operator",
+         "rozilik"
+        ],
+        "right": [
+         "ma’lumot tegishli bo‘lgan shaxs",
+         "egasining ma’lumotni qayta ishlashga ruxsati",
+         "ma’lumotlarni qayta ishlovchi tashkilot",
+         "shaxsni aniqlash imkonini beruvchi ma’lumot"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Qonun 2019-yilda qabul qilingan.",
+        "Qayta ishlash uchun odatda egasining roziligi kerak."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari shaxsga doir ma’lumotlar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "pasport ma’lumotlari",
+         "telefon raqami",
+         "yashash manzili",
+         "ob-havo ma’lumoti",
+         "valyuta kursi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Shaxsni aniqlashga imkon beruvchi ma’lumotlar.",
+        "Ob-havo va kurs — umumiy ma’lumot."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qaysi qatorda alohida himoyalanadigan maxsus toifadagi shaxsiy ma’lumotlar keltirilgan?",
+       "qadamlar": [
+        "Maxsus ma’lumotlar kamsitishga sabab bo‘lishi mumkin.",
+        "Shuning uchun sog‘liq, e’tiqod va qarashlar alohida himoyalanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "maktab nomi, darslar jadvali, sinf raqami",
+         "ob-havo, valyuta kursi, manzillar kitobi",
+         "kompaniya nomi, telefoni, veb-sayti",
+         "sog‘lig‘i, diniy e’tiqodi, siyosiy qarashlari"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Shaxsiy ma’lumotlarni himoya qilish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Shaxsga doir ma’lumotlarni qayta ishlash sharti?",
+       "data": {
+        "options": [
+         "ma’lumot egasining roziligi",
+         "faqat internet",
+         "hech qanday shart yo‘q",
+         "faqat pul to‘lash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Consent.",
+        "Javob: ma’lumot egasining roziligi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ijtimoiy tarmoqda xavfsiz harakat?",
+       "data": {
+        "options": [
+         "uy manzili va hujjat rasmlarini joylamaslik",
+         "pasport rasmini joylash",
+         "karta raqamini yozish",
+         "parolni ulashish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Privacy.",
+        "Javob: uy manzili va hujjat rasmlarini joylamaslik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ilova kontaktlar va joylashuvga keraksiz ruxsat so‘rasa?",
+       "data": {
+        "options": [
+         "ruxsat bermaslik",
+         "darhol ruxsat berish",
+         "telefonni o‘chirish",
+         "parolni yuborish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Permissions.",
+        "Javob: ruxsat bermaslik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Shaxsiy ma’lumotlar sizib chiqishining oqibati?",
+       "data": {
+        "options": [
+         "firibgarlik va shaxsini o‘g‘irlash",
+         "kompyuter tezlashadi",
+         "foyda",
+         "hech narsa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Risk.",
+        "Javob: firibgarlik va shaxsini o‘g‘irlash."
+       ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "«Fonar» ilovasi telefon kontaktlari va mikrofonga ruxsat so‘radi. To‘g‘ri harakat qaysi?",
+       "qadamlar": [
+        "Ilova vazifasi uchun kerak bo‘lmagan ruxsat — xavf belgisi.",
+        "Ruxsat bermaslik yoki boshqa ilova tanlash kerak."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "barcha ruxsatlarni berish",
+         "faqat kontaktlarga ruxsat berish",
+         "kontaktlarni o‘chirib, ruxsat berish",
+         "ruxsat bermaslik — vazifasiga aloqasi yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Maktab saytiga o‘quvchilarning ism, manzil va telefonlari ro‘yxati ochiq qo‘yilgan. Birinchi navbatda nima qilinadi?",
+       "qadamlar": [
+        "Shaxsiy ma’lumotni egasi (ota-onasi) roziligisiz tarqatish mumkin emas.",
+        "Avval tarqalish to‘xtatiladi, keyin rozilik va kirish huquqi tartibga solinadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ro‘yxatga suratlarni qo‘shish",
+         "ro‘yxatni ijtimoiy tarmoqda e’lon qilish",
+         "sayt dizaynini yangilash",
+         "ro‘yxatni ochiq kirishdan olib tashlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1599,6 +2118,447 @@
     "qadamlar": [
      "Shaxsni aniqlaydi.",
      "Javob: fuqaroning JShShIR raqami."
+    ]
+   }
+  },
+  {
+   "kod": "11.2.06",
+   "turlar": [
+    {
+     "nom": "Blockchain tuzilishi",
+     "tur": "bilim",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Zanjir qanday tuzilgan",
+        "body": "Blok = ma’lumot (tranzaksiyalar) + vaqt + oldingi blok xeshi + o‘z xeshi. Birinchi blok — genezis. Bitta blokdagi ma’lumot o‘zgarsa, xeshi o‘zgaradi va keyingi blokdagi yozuvga mos kelmay qoladi — soxtalashtirish darhol bilinadi. Xesh — istalgan ma’lumotdan olinadigan bir xil uzunlikdagi «barmoq izi» (SHA-256 — 256 bit), undan ma’lumotni tiklab bo‘lmaydi. Nusxa har tugunda (node) saqlanadi — markaziy server yo‘q."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "import hashlib\n\noldingi = '0'\nfor yozuv in ['Ali -> Vali: 10', 'Vali -> Soli: 4']:\n    xesh = hashlib.sha256((oldingi + yozuv).encode()).hexdigest()[:12]\n    print(yozuv, '| oldingi:', oldingi, '| xesh:', xesh)\n    oldingi = xesh\n",
+        "title": "Sinab ko‘ring"
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "3-blok o‘zgartirilsa, birinchi bo‘lib qaysi blokdagi «oldingi xesh» mos kelmay qoladi?",
+        "options": [
+         "4-blok",
+         "2-blok",
+         "1-blok",
+         "3-blok"
+        ],
+        "answer": 0,
+        "why": [
+         "4-blok 3-blokning eski xeshini saqlaydi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Bog‘lovchi — oldingi blok xeshi.",
+        "«Markazlashmagan» — nusxalar ko‘p tugunda.",
+        "O‘zgarsa — keyingi hamma bloklar buziladi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blockchainda bloklar bir-biri bilan nima orqali bog‘lanadi?",
+       "data": {
+        "options": [
+         "oldingi blok xeshi",
+         "fayl nomi",
+         "IP-manzil",
+         "parol"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har blok oldingisining xeshini saqlaydi.",
+        "Javob: oldingi blok xeshi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blockchain zanjiridagi eng birinchi blok nima deyiladi?",
+       "data": {
+        "options": [
+         "genezis blok",
+         "root blok",
+         "server blok",
+         "master blok"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Genesis — boshlanish.",
+        "Javob: genezis blok."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "SHA-256 xesh uzunligi necha bayt?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "32"
+       },
+       "qadamlar": [
+        "256 bit : 8 = 32 bayt.",
+        "Javob: 32."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Xesh-funksiyaning xossasi qaysi?",
+       "data": {
+        "options": [
+         "ma’lumot biroz o‘zgarsa, xesh butunlay o‘zgaradi",
+         "xeshdan ma’lumotni tiklash oson",
+         "uzun matnning xeshi ham uzun",
+         "xesh har hisoblashda har xil chiqadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Xesh bir tomonlama va uzunligi o‘zgarmas.",
+        "Javob: ma’lumot biroz o‘zgarsa, xesh butunlay o‘zgaradi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Atamani ma’nosi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Tugun (node)",
+         "Xesh",
+         "Tranzaksiya",
+         "Genezis"
+        ],
+        "right": [
+         "ma’lumotning raqamli «barmoq izi»",
+         "blokka yoziladigan amal",
+         "zanjirning birinchi bloki",
+         "zanjir nusxasini saqlovchi kompyuter"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Asosiy atamalar."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Zanjirda 10 ta blok bor. 6-blokdagi yozuv soxtalashtirilsa, zanjir izchil ko‘rinishi uchun nechta blokning xeshini qayta hisoblash kerak (6-blok bilan birga)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "6, 7, 8, 9, 10-bloklar.",
+        "10 − 6 + 1 = 5.",
+        "Javob: 5."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Blockchainni soxtalashtirish nega qiyin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "keyingi hamma bloklarni qayta hisoblash kerak",
+         "nusxalar ko‘p tugunda saqlanadi",
+         "yangi blok konsensus bilan tasdiqlanadi",
+         "ma’lumotlar bitta serverda yashirin turadi",
+         "xesh har kuni o‘zgarib turadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Himoya — xesh zanjiri, ko‘p nusxa va konsensus."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Konsensus va qo‘llanishi",
+     "tur": "bilim",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Kelishuv va sohalar",
+        "body": "Konsensus — tugunlar yangi blokni qabul qilish qoidasi: PoW (Proof of Work) — hisoblash ishi, mayning, ko‘p elektr (Bitcoin); PoS (Proof of Stake) — garovga qo‘yilgan ulush, tejamkor (Ethereum). Aqlli shartnoma (smart contract) — shart bajarilganda o‘zi ishlaydigan dastur. Sohalar: kriptovalyuta, kadastr va diplom reyestri, yetkazib berish zanjiri, ovoz berish. Turlari: ochiq (hamma qo‘shiladi) va yopiq (ruxsat bilan)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Shart bajarilganda pulni o‘zi o‘tkazadigan dastur nima?",
+        "options": [
+         "aqlli shartnoma",
+         "antivirus",
+         "xesh-funksiya",
+         "genezis blok"
+        ],
+        "answer": 0,
+        "why": [
+         "Smart contract vositachisiz bajariladi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Hisoblash, mayning — PoW; ulush, garov — PoS.",
+        "Vositachisiz avtomatik ijro — aqlli shartnoma.",
+        "Blockchain ≠ Bitcoin: Bitcoin — uning bitta qo‘llanishi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blockchain asosida yaratilgan birinchi kriptovalyuta qaysi?",
+       "data": {
+        "options": [
+         "Bitcoin",
+         "PayPal",
+         "Humo",
+         "WebMoney"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "2009-yilda ishga tushgan.",
+        "Javob: Bitcoin."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Mayning qaysi jarayonni bildiradi?",
+       "data": {
+        "options": [
+         "hisoblash orqali yangi blokni topish",
+         "fayllarni siqish",
+         "virusni o‘chirish",
+         "saytni bezash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Mayner blok uchun mukofot oladi.",
+        "Javob: hisoblash orqali yangi blokni topish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Garovga qo‘yilgan ulushga asoslangan konsensus qaysi?",
+       "data": {
+        "options": [
+         "Proof of Stake",
+         "Proof of Work",
+         "Proof of Hash",
+         "Proof of Time"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Stake — ulush, garov.",
+        "Javob: Proof of Stake."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Shart bajarilganda vositachisiz avtomatik ishlaydigan blockchain dasturi nima deyiladi?",
+       "data": {
+        "options": [
+         "aqlli shartnoma",
+         "elektron imzo",
+         "cookie fayl",
+         "makros"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Smart contract.",
+        "Javob: aqlli shartnoma."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Sohani blockchain beradigan foyda bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Diplomlar reyestri",
+         "Yetkazib berish",
+         "Kadastr",
+         "To‘lovlar"
+        ],
+        "right": [
+         "mahsulot yo‘lini kuzatish",
+         "mulk egasi tarixi o‘zgarmaydi",
+         "banksiz o‘tkazma",
+         "soxta hujjatni tez aniqlash"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Hammasida asos — o‘zgarmas, ochiq yozuv."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Qaysi holatda blockchain ortiqcha, oddiy ma’lumotlar bazasi yetarli?",
+       "data": {
+        "options": [
+         "bitta maktabning ichki kitoblar ro‘yxati",
+         "bir-biriga ishonmaydigan banklar hisob-kitobi",
+         "davlatlararo yuk hujjatlari",
+         "ochiq diplomlar reyestri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bitta ishonchli ega bo‘lsa, markazlashmagan tarmoq kerak emas.",
+        "Javob: bitta maktabning ichki kitoblar ro‘yxati."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Bitcoin taxminan har 10 daqiqada bitta blok yaratadi. Bir sutkada nechta blok yaratiladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "144"
+       },
+       "qadamlar": [
+        "24 · 60 = 1440 daqiqa.",
+        "1440 : 10 = 144.",
+        "Javob: 144."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "medium",
+    "text": "Blockchain texnologiyasiga to‘g‘ri ta’rifni tanlang.",
+    "data": {
+     "options": [
+      "bloklari xesh bilan bog‘langan, ko‘p kompyuterda saqlanadigan ma’lumotlar zanjiri",
+      "bitta serverda saqlanadigan himoyalangan jadval",
+      "fayllarni siqib arxivlash usuli",
+      "virusga qarshi dastur turi"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Kalit so‘zlar: zanjir, xesh, markazlashmagan (ko‘p nusxa).",
+     "Bitta server — markazlashgan tizim, blockchain emas.",
+     "Javob: bloklari xesh bilan bog‘langan, ko‘p kompyuterda saqlanadigan ma’lumotlar zanjiri."
     ]
    }
   }

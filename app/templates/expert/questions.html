@@ -2,21 +2,15 @@
 {% block title %}{{ _("Savollar banki") }}{% endblock %}
 {% block heading %}{{ _("Savollar banki") }}{% endblock %}
 {% block content %}
-{# «Tekshiruv navbati» va «Savol yaratish» alohida bo'lim emas — shu sahifadagi kartalar #}
-{% call page_head(_("Savollar banki"), _("%(n)s ta savol · bo‘lim, mavzu va darslar «Mavzular va darslar» sahifasidan avtomatik qo‘shiladi", n=found)) %}
-<a class="btn btn-outline btn-sm" href="{{ url_for('expert.questions_export', **f) }}" download>{{ icon("download", "ico-sm") }}{{ _("Eksport") }}</a>
-{% if "questions" in can %}
-<a class="btn btn-outline btn-sm" href="{{ url_for('expert.editor') }}">{{ icon("upload", "ico-sm") }}{{ _("Excel import") }}</a>
-<a class="btn btn-primary btn-sm" href="{{ url_for('expert.editor') }}">{{ icon("plus", "ico-sm") }}{{ _("Savol qo‘shish") }}</a>
-{% endif %}
-{% endcall %}
+{# 19.12: jadval, filtrlar, eksport va import tugmalari olib tashlandi (foydalanuvchi talabi) #}
+{% call page_head(_("Savollar banki"), None) %}{% endcall %}
 <div class="stack">
   <div class="grid-2 bank-cards">
     {% if "review" in can %}<a class="card card-pad bank-card" href="{{ url_for('expert.queue') }}">
       <span class="ai-mark">{{ icon("sparkle") }}</span>
       <div class="grow">
-        <div class="row between"><span class="strong">{{ _("Tekshiruv navbati") }}</span><span class="badge badge-blue num">{{ queue_n }}</span></div>
-        <p class="small muted">{{ _("AI har bir mavzu va dars bo‘yicha tuzgan savollar. Tahrirlang, tasdiqlang yoki rad eting.") }}</p>
+        <div class="row between"><span class="strong">{{ _("Ekspert nazorati") }}</span><span class="badge badge-blue num">{{ queue_n }}</span></div>
+        <p class="small muted">{{ _("Tasdiqlanmagan barcha savollar: AI tuzgan, attestatsiya va namunaviy. Tahrirlang, tasdiqlang yoki rad eting.") }}</p>
       </div>
       {{ icon("chevron-right", "ico-sm chev") }}
     </a>{% endif %}
@@ -36,58 +30,19 @@
     <ul class="list-reset stack stack-sm small">{% for s in low %}<li>{{ s.topic }} · <b>{{ s.name }}</b> — {{ _("%(n)s ta o‘qituvchida kam qoldi", n=s.low) }}{% if s.empty %}, {{ _("%(n)s tasida dars testiga yetmaydi", n=s.empty) }}{% endif %}</li>{% endfor %}</ul>
   </details>
   {% endif %}
-  {% if short %}
+  {% set missing = short|selectattr("missing")|list %}
+  {% if missing %}
   <details class="alert alert-red alert-col">
-    <summary class="row pointer summary-plain">{{ icon("alert") }}<span class="grow"><b>{{ _("%(n)s ta darsda savollar yetarli emas.", n=short|length) }}</b> {{ _("Har dars va daraja bo‘yicha testdagidan kamida %(k)s baravar ko‘p tasdiqlangan savol bo‘lishi kerak.", k=min_ratio) }}</span><span class="link nowrap">{{ _("Ko‘rish") }}</span></summary>
-    <ul class="list-reset stack stack-sm small">{% for s in short %}<li>{{ s.topic }} · <b>{{ s.name }}</b> — {{ _("har darajada kamida %(n)s ta", n=s.need) }}</li>{% endfor %}</ul>
+    <summary class="row pointer summary-plain">{{ icon("alert") }}<span class="grow"><b>{{ _("%(n)s ta darsda savollar yetarli emas.", n=missing|length) }}</b> {{ _("Dars testi har tipdan Oson, O‘rta va Qiyin savol oladi — ayrim darajalarda tasdiqlangan savol yo‘q.") }}</span><span class="link nowrap">{{ _("Ko‘rish") }}</span></summary>
+    <ul class="list-reset stack stack-sm small">{% for s in missing %}<li>{{ s.topic }} · <a class="link" href="{{ url_for('expert.lesson_questions', sid=s.id) }}">{{ s.name }}</a> — {{ _("%(n)s ta daraja bo‘sh", n=s.missing) }}</li>{% endfor %}</ul>
   </details>
   {% endif %}
-  {# Filtrlar serverda qo'llanadi (JS'siz ham ishlaydi); tanlov o'zgarsa forma avtomatik yuboriladi #}
-  <form class="row wrap row-sm" action="{{ url_for('expert.questions') }}" method="get" @change="if ($event.target.name === 'mavzu') $el.dars.value = ''; $el.requestSubmit()">
-    <div class="minw-220 input-group grow"><span class="addon-plain addon">{{ icon("search", "ico-sm") }}</span><input class="input" name="q" value="{{ f.q }}" placeholder="{{ _('Savol qidirish') }}" aria-label="{{ _('Savol qidirish') }}"></div>
-    <select class="w-auto select" name="mavzu" aria-label="{{ _('Bo‘lim') }}"><option value="">{{ _("Barcha bo‘limlar") }}</option>{% for t in content %}<option value="{{ t.id }}" {{ 'selected' if f.mavzu == t.id|string }}>{{ t.name }}</option>{% endfor %}</select>
-    <select class="w-auto select" name="dars" aria-label="{{ _('Mavzu') }}" {{ 'disabled' if not lessons }}><option value="">{{ _("Barcha mavzular") if lessons else _("Avval bo‘limni tanlang") }}</option>{% for l in lessons or [] %}<option value="{{ l.id }}" {{ 'selected' if f.dars == l.id|string }}>{{ l.name }}</option>{% endfor %}</select>
-    <select class="w-auto select" name="daraja" aria-label="{{ _('Daraja') }}"><option value="">{{ _("Barcha darajalar") }}</option>{% for l in levels %}<option value="{{ l }}" {{ 'selected' if f.daraja == l }}>{{ _(l) }}</option>{% endfor %}</select>
-    <select class="w-auto select" name="turi" aria-label="{{ _('Turi') }}"><option value="">{{ _("Barcha turlar") }}</option>{% for k, l in kinds.items() %}<option value="{{ k }}" {{ 'selected' if f.turi == k }}>{{ l }}</option>{% endfor %}</select>
-    <select class="w-auto select" name="holat" aria-label="{{ _('Holat') }}"><option value="">{{ _("Barcha holatlar") }}</option>{% for k in ["approved", "review", "draft", "paused", "archived"] %}<option value="{{ k }}" {{ 'selected' if f.holat == k }}>{{ state[k][0] }}</option>{% endfor %}</select>
-    <noscript><button class="btn btn-outline" type="submit">{{ _("Filtrlash") }}</button></noscript>
-  </form>
-  <div class="table-wrap" x-data="{ gone: [] }">
-    <table class="table">
-      <thead><tr><th>{{ _("Savol") }}</th><th>{{ _("Mavzu · dars") }}</th><th>{{ _("Daraja") }}</th><th>{{ _("Turi") }}</th><th>{{ _("Holat") }}</th><th>{{ _("To‘g‘ri %%") }}</th><th></th></tr></thead>
-      <tbody>
-        {% for q in items %}
-        {% set label, color = state[q.status] %}
-        <tr x-show="!gone.includes({{ q.id }})">
-          <td class="q"><div class="maxw-360 truncate">{{ q.text }}</div>{% if q.doubt %}<span class="xs t-yellow row row-sm u-mt-2">{{ icon("alert", "ico-sm") }}{{ _("Daraja shubhali") }}</span>{% endif %}</td>
-          <td class="nowrap"><span class="d-block">{{ q.topic }}</span><span class="xs muted">{{ q.subtopic }}</span></td>
-          <td class="nowrap">{{ _(q.level) }}</td>
-          <td class="nowrap muted">{{ kinds[q.kind] }}</td>
-          <td>{{ status_dot(label, color) }}</td>
-          <td class="num">{{ q.pct ~ "%" if q.pct is not none else "—" }}</td>
-          <td class="nowrap">
-            {% if q.status != "archived" and "questions" in can %}
-            <a class="icon-btn" href="{{ url_for('expert.editor', id=q.id) }}" aria-label="{{ _('Tahrirlash') }}">{{ icon("edit", "ico-sm") }}</a>
-            <form class="u-d-inline" action="{{ url_for('expert.question_delete', qid=q.id) }}" method="post"
-                  x-data="rmForm({}, function () { gone.push({{ q.id }}); rmToast({{ _('Savol o‘chirildi')|tojson|forceescape }}); return false; })"
-                  @submit.prevent="if (confirm({{ _('Savol o‘chirilsinmi? U testlarga tushmaydi, o‘tgan natijalar saqlanadi.')|tojson|forceescape }})) submit($event)">
-              {{ csrf() }}<button class="icon-btn" type="submit" aria-label="{{ _('O‘chirish') }}">{{ icon("trash", "ico-sm") }}</button>
-            </form>
-            {% endif %}
-          </td>
-        </tr>
-        {% else %}
-        <tr><td colspan="7" class="muted">{{ _("Savol topilmadi.") }}{% if f.q or f.mavzu or f.daraja or f.turi or f.holat %} <a class="link" href="{{ url_for('expert.questions') }}">{{ _("Filtrni tozalash") }}</a>{% endif %}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% if pages > 1 %}
-  <nav class="pager" aria-label="{{ _('Sahifalar') }}">
-    <a class="btn btn-outline btn-sm {{ 'disabled' if page == 1 }}" href="{{ url_for('expert.questions', sahifa=page - 1, **f) }}" aria-label="{{ _('Oldingi sahifa') }}">{{ icon("arrow-left", "ico-sm") }}</a>
-    <span class="xs muted">{{ page }} / {{ pages }}</span>
-    <a class="btn btn-outline btn-sm {{ 'disabled' if page == pages }}" href="{{ url_for('expert.questions', sahifa=page + 1, **f) }}" aria-label="{{ _('Keyingi sahifa') }}">{{ icon("arrow-right", "ico-sm") }}</a>
-  </nav>
+  {% set single = short|selectattr("single")|list %}
+  {% if single %}
+  <details class="alert alert-yellow alert-col">
+    <summary class="row pointer summary-plain">{{ icon("info") }}<span class="grow"><b>{{ _("%(n)s ta darsda savol zaxirasi kam.", n=single|length) }}</b> {{ _("Ayrim darajalarda bittadan savol bor: qayta testda o‘sha savol takrorlanadi. Navbatdagi savollarni tasdiqlasangiz, zaxira ko‘payadi.") }}</span><span class="link nowrap">{{ _("Ko‘rish") }}</span></summary>
+    <ul class="list-reset stack stack-sm small">{% for s in single %}<li>{{ s.topic }} · <a class="link" href="{{ url_for('expert.lesson_questions', sid=s.id) }}">{{ s.name }}</a> — {{ _("%(n)s ta darajada bittadan savol", n=s.single) }}{% if s.waiting %}, {{ _("%(n)s tasiga navbatda savol bor", n=s.waiting) }}{% endif %}</li>{% endfor %}</ul>
+  </details>
   {% endif %}
 </div>
 {% endblock %}

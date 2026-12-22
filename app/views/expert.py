@@ -21,16 +21,13 @@ from ..extensions import db
 from . import account
 from ..forms import field, required, respond, validate
 from ..services import ai_drafts
-from ..services import content_editor as ce
 from ..services import experts
 from ..services import media
 from ..services import objection_review as rv
 from ..services import question_bank as qb
-from ..services import solution_review as sr
 from ..services import stock
 from ..services import ui_icons
 from ..services.highlight import LANGS
-from ..services.question_templates import TEMPLATES
 from ..services.uploads import UploadError, save_image
 
 bp = Blueprint("expert", __name__, url_prefix="/ekspert")
@@ -41,10 +38,8 @@ account.register(bp, "expert")
 
 # Amal → kerakli huquq. Bu yerda yo'q sahifalar (savollar banki, profil) hamma ekspertga ochiq
 _NEED = {"queue": "review", "queue_decide": "review", "editor": "questions", "editor_save": "questions",
-         "editor_preview": "questions", "excel_sample": "questions", "excel_import": "questions", "question_delete": "questions", "topics": "topics",
-         "topics_api": "topics", "lesson_get": "topics", "lesson_ai": "topics", "queue_ai_import": "review", "lesson_save": "topics", "lesson_image": "topics",
-         "objections": "objections", "objection_decide": "objections", "objection_pause": "objections",
-         "solutions": "review", "solution_decide": "review", "solution_image": "review", "method_delete": "review"}
+         "editor_preview": "questions", "excel_sample": "questions", "excel_import": "questions", "question_delete": "questions",
+         "queue_ai_import": "review", "objections": "objections", "objection_decide": "objections", "objection_pause": "objections"}
 
 
 @bp.before_request
@@ -54,21 +49,23 @@ def _check_perm():
         abort(403)
 
 
+# Ichki sahifa → yon menyudagi bo'lim (faol ko'rinishi uchun)
+NAV_ALIAS = {**{f"expert.{e}": "expert.types" for e in ("lesson_page", "lesson_questions", "type_edit", "topics")},
+             "expert.queue": "expert.questions", "expert.editor": "expert.questions"}
+
+
 @bp.context_processor
 def _nav_counts():
     """Yon menyu: faqat ruxsat etilgan bo'limlar, yonida — kutayotgan AI savollari va e'tirozlar soni (bazadan)."""
     if not current_user.is_authenticated or current_user.role != "expert":
         return {}
     allowed, areas = experts.perms(current_user), experts.my_areas()
-    _items, n, _pages, _p = qb.list_questions(qb.Filters(), 1, source="ai", status="review", areas=areas)
+    _items, n, _pages, _p = qb.list_questions(qb.Filters(), 1, status="review", areas=areas)
     counts = {"expert.questions": n, "expert.objections": rv.count(areas) if "objections" in allowed else 0}
-    if "review" in allowed:
-        from ..services import att_intake
-        counts["expert.att_queue"] = db.session.scalar(select(func.count()).select_from(att_intake.queue_query(areas).subquery()))
     nav = dict(m.NAV)
     nav["expert"] = [(e, label, ic, counts.get(e) or None) for e, label, ic, _c in m.NAV["expert"]
                      if _NEED.get(e.removeprefix("expert."), "") in ("", *allowed)]
-    return {"nav": nav, "can": allowed}
+    return {"nav": nav, "can": allowed, "nav_ep": NAV_ALIAS.get(request.endpoint, request.endpoint)}
 
 
 def _ctx(**extra):
@@ -93,20 +90,23 @@ def _page():
         return 1
 
 
+def seen_ever(qid: int) -> bool:
+    from ..services import seen
+    return seen.ever_given(qid)
+
+
 def _lessons(tree, section_id: str):
     return next((s["lessons"] for s in tree if str(s["id"]) == section_id), None)
 
 
 @bp.get("/")
 def questions():
-    f = qb.Filters.from_args(request.args)
+    """19.12: savollar jadvali va filtrlar olib tashlandi — «Ekspert nazorati», «Savol yaratish» va ogohlantirishlar.
+    Darsning barcha savollari — «Mavzular va darslar» → dars → «Barcha savollar»."""
     areas = experts.my_areas()
-    items, found, pages, page = qb.list_questions(f, _page(), areas=areas)
-    _, queue_n, _, _ = qb.list_questions(qb.Filters(), 1, source="ai", status="review", areas=areas)
-    ctx = _ctx()
-    return render_template("expert/questions.html", items=items, found=found, pages=pages, page=page, f=vars(f),
-                           state=m.Q_STATE, queue_n=queue_n, short=qb.shortage(areas), low=stock.current(areas), min_ratio=qb.MIN_RATIO,
-                           lessons=_lessons(ctx["content"], f.mavzu), **ctx)
+    _, queue_n, _, _ = qb.list_questions(qb.Filters(), 1, status="review", areas=areas)
+    return render_template("expert/questions.html", queue_n=queue_n, short=qb.shortage(areas), low=stock.current(areas),
+                           **_ctx())
 
 
 @bp.get("/savollar")
@@ -118,8 +118,8 @@ def questions_old():
 def queue():
     f = qb.Filters.from_args(request.args)
     areas = experts.my_areas()
-    items, found, pages, page = qb.list_questions(f, _page(), source="ai", status="review", areas=areas)
-    _, total, _, _ = qb.list_questions(qb.Filters(), 1, source="ai", status="review", areas=areas)
+    items, found, pages, page = qb.list_questions(f, _page(), status="review", areas=areas)
+    _, total, _, _ = qb.list_questions(qb.Filters(), 1, status="review", areas=areas)
     ctx = _ctx()
     return render_template("expert/queue.html", items=items, page=page, pages=pages, total=total, found=found,
                            f={k: v for k, v in vars(f).items() if k in ("q", "mavzu", "dars", "daraja")},
@@ -140,17 +140,30 @@ def queue_ai_import():
 
 @bp.post("/navbat/<int:qid>")
 def queue_decide(qid):
-    """Tasdiqlash (tahrirlangan holda) — savol bankka qo'shiladi; rad etish — o'chiriladi (berilgan bo'lsa arxivlanadi)."""
+    """«Ekspert nazorati» (19.12: har qanday manba). Tasdiqlash (tahrirlangan holda) — savol bankka qo'shiladi; rad etish —
+    o'chiriladi (berilgan bo'lsa arxivlanadi, natijalar qayta hisoblanib o'qituvchiga xabar boradi)."""
+    from ..services import att_intake
     q = _own_question(qid)
-    if q is None or q.source != "ai" or q.status != "review":
+    if q is None or q.status != "review":
         return respond(errors={"text": _("Savol topilmadi yoki allaqachon ko‘rib chiqilgan")}, template="expert/queue.html",
                        items=[], page=1, pages=1, total=0, found=0, f={}, lessons=None, **_ctx())
     if field("action") == "reject":
-        qb.reject(qid, current_user.id)
-        return respond(redirect_to=url_for("expert.queue"), message=_("Savol rad etildi"))
+        if q.source == "att" and not seen_ever(q.id):
+            att_intake.reject(q, current_user.id)
+        else:
+            qb.reject(qid, current_user.id)
+        return respond(redirect_to=url_for("expert.queue"), message=_("Savol rad etildi va o‘chirildi"))
     text = field("text") or q.text
     opts = [o.strip() for o in request.form.getlist("opt")]
     right = sorted({int(r) for r in request.form.getlist("right") if r.isdigit()})
+    if q.source == "att":                               # attestatsiya savoli: dars va tur bilan birga (att_intake.approve)
+        errors = att_intake.approve(q, current_user.id, subtopic_id=q.subtopic_id, ptype=str(q.ptype_id) if q.ptype_id else "auto",
+                                    text=text, options=opts if q.type in ("single", "multiple") else None, right=right,
+                                    value=opts[0] if q.type == "open" and opts else (q.answer or {}).get("value", ""),
+                                    steps=(q.data or {}).get("steps") or [], explanation=q.explanation or "")
+        return respond(errors={k: _(v) for k, v in errors.items()}, template="expert/queue.html", items=[], page=1, pages=1,
+                       total=0, found=0, f={}, lessons=None, **_ctx(),
+                       redirect_to=url_for("expert.queue"), message=_("Savol tasdiqlandi va savollar bankiga qo‘shildi"))
     data, answer = dict(q.data or {}), dict(q.answer or {})
     data.pop(ai_drafts.CHECK_KEY, None)                 # ikkinchi model tekshiruvi faqat navbat uchun
     errors = {}
@@ -227,7 +240,8 @@ def _init_from_form() -> dict:
             **{k: request.form.get(k, "") for k in ("html", "sheet", "scratch", "logo")}, "ui": request.form.getlist("ui"),
             "pairs": [list(p) for p in zip(g("left"), g("right_txt"))] or [["", ""]] * 3,
             "answer": field("answer"), "answer_alt": field("answer_alt"), "diagram": field("diagram"),
-            "image": field("image_keep"), "image_alt": field("image_alt"), "table": _table_rows(), "table_head": bool(field("table_head"))}
+            "image": field("image_keep"), "image_alt": field("image_alt"), "table": _table_rows(), "table_head": bool(field("table_head")),
+            "ptype": field("ptype")}
 
 
 def _raw(name: str, limit: int) -> str:
@@ -410,6 +424,14 @@ def editor():
         if q is None or q.status == "archived":
             abort(404)
         init = _init_from_question(q)
+    elif request.args.get("dars", type=int):            # dars sahifasidan «Savol qo'shish» (19.12): dars oldindan tanlangan
+        from ..models import Subtopic, Topic
+        sub = db.session.get(Subtopic, request.args.get("dars", type=int))
+        if sub is not None:
+            experts.require_section(experts.section_of_subtopic(sub.id))
+            topic = db.session.get(Topic, sub.topic_id)
+            init = {"topic": str(topic.section_id), "lesson": str(topic.id), "subtopic": str(sub.id),
+                    "ptype": request.args.get("tip", "")}
     return render_template("expert/editor.html", init=init, **_ctx())
 
 
@@ -424,12 +446,24 @@ def editor_save():
     if not errors:
         _keep_flow_data(payload, qid)
         try:
-            qb.save(payload, current_user.id, qid)
+            row = qb.save(payload, current_user.id, qid)
         except qb.FormError as e:
             errors = e.errors
+        else:
+            _set_tip(row, request.form.get("ptype", type=int))
+    back = field("qaytish")
     return respond(errors=errors, template="expert/editor.html", init=_init_from_form(), **_ctx(),
-                   redirect_to=url_for("expert.questions"),
+                   redirect_to=back if back.startswith("/ekspert/") and "//" not in back else url_for("expert.questions"),
                    message=_("Savol yangilandi") if qid else _("Savol saqlandi va savollar bankiga qo‘shildi"))
+
+
+def _set_tip(q, tid: int | None) -> None:
+    """Dars tipi sahifasidan qo'shilgan savol (21.12): shu tipga biriktiriladi."""
+    from ..models import ProblemType
+    pt = db.session.get(ProblemType, tid) if tid else None
+    if pt is not None and pt.subtopic_id == q.subtopic_id:
+        q.ptype_id = pt.id
+        db.session.commit()
 
 
 @bp.get("/savol/namuna.xlsx")
@@ -471,125 +505,8 @@ def question_delete(qid):
     """«O'chirish» — arxivlash: savol testlarga tushmaydi, o'tgan natijalar va versiyalar saqlanadi."""
     if _own_question(qid) is None or not qb.archive(qid, current_user.id):
         return respond(errors={"id": _("Savol topilmadi")}, template="expert/questions.html", items=[], found=0, pages=1,
-                       page=1, f={}, state=m.Q_STATE, queue_n=0, short=[], min_ratio=qb.MIN_RATIO, lessons=None, **_ctx())
+                       page=1, f={}, state=m.Q_STATE, queue_n=0, short=[], lessons=None, **_ctx())
     return respond(redirect_to=url_for("expert.questions"), message=_("Savol o‘chirildi"))
-
-
-# ---------- Mavzular va darslar ----------
-
-_BLOCKS = [("text", "note", _l("Matn")), ("code", "code", _l("Kod")), ("image", "image", _l("Rasm")), ("table", "table", _l("Jadval")),
-           ("mermaid", "graph", _l("Chizma")), ("formula", "sigma", _l("Formula")), ("video", "play", _l("Video")),
-           ("callout", "info", _l("Eslatma")), ("links", "link", _l("Havolalar")), ("quiz", "help", _l("Mashq"))]
-
-
-@bp.get("/mavzular")
-def topics():
-    cfg = {"tree": ce.tree(experts.my_areas()), "kinds": [(k, ic, str(label)) for k, ic, label in _BLOCKS],
-           "templates": [(t.name, t.title) for t in TEMPLATES.values()],
-           "urls": {"api": url_for("expert.topics_api"), "lesson": url_for("expert.lesson_get", tid=0),
-                    "ai": url_for("expert.lesson_ai", tid=0), "queue": url_for("expert.queue"),
-                    "image": url_for("expert.lesson_image"), "static": url_for("static", filename="")},
-           "t": {"savedTopic": _("Bo‘lim saqlandi"), "savedLesson": _("Mavzu qo‘shildi"), "deleted": _("O‘chirildi"),
-                 "saved": _("Mavzu saqlandi"), "unsaved": _("Saqlanmagan o‘zgarishlar yo‘qoladi. Davom etasizmi?"),
-                 "hasQuestions": _("Bu darsning savollari bor, o‘chirib bo‘lmaydi"),
-                 "confirmSub": _("Dars bloklari bilan o‘chirilsinmi?"),
-                 "tmSilent": _("ovozsiz"), "tmSay": _("Izoh"), "tmStage": _("Chizma bosqichi"),
-                 "tmExtra": _("{n} ta izoh hech qaysi bo‘lakka to‘g‘ri kelmaydi (matn qisqargan) — tekshirib, o‘chiring"),
-                 "tmNoVoice": _("Bu brauzerda o‘zbekcha ovoz yo‘q. Microsoft Edge’da tinglab ko‘ring"),
-                 "quizRight": _("To‘g‘ri javob"), "quizOption": _("Variant"),
-                 "aiReplace": _("Darsdagi bloklar AI qoralamasi bilan almashtirilsinmi? Saqlamaguningizcha hech narsa yozilmaydi"),
-                 "aiPlaced": _("Qoralama qo‘yildi: tekshirib, tahrirlang va saqlang"), "konspekt": _("Mavzu konspekti")}}
-    return render_template("expert/topics.html", panel="expert", cfg=cfg)
-
-
-def _json_errors(fn):
-    """Muharrir xatolari → {"ok": false, "error"} (422; boshqa ekspert orada saqlagan bo'lsa 409)."""
-    from functools import wraps
-
-    @wraps(fn)
-    def run(*a, **kw):
-        try:
-            return fn(*a, **kw)
-        except (ce.EditError, UploadError) as e:
-            db.session.rollback()
-            return jsonify(ok=False, error=str(e)), 409 if isinstance(e, ce.Conflict) else 422
-    return run
-
-
-def _section_of_topic(tid) -> int | None:
-    from ..models import Topic
-    t = db.session.get(Topic, tid) if isinstance(tid, int) else None
-    return t.section_id if t else None
-
-
-@bp.post("/mavzular/api")
-@_json_errors
-def topics_api():
-    """Daraxt amallari: section_save, section_delete, lesson_add, lesson_delete, move."""
-    d = request.get_json(silent=True)
-    d = d if isinstance(d, dict) else {}
-    op, item = d.get("op"), d.get("id")
-    item = item if isinstance(item, int) and not isinstance(item, bool) else None
-    uid, new_id = current_user.id, None
-    if op == "section_save":
-        if item is None and experts.my_areas() is not None:
-            abort(403)                                  # yangi mavzu — faqat hamma mavzuga huquqi bor ekspert
-        if item is not None:
-            experts.require_section(item)
-        new_id = ce.save_section(d.get("name"), uid, item).id
-    elif op == "section_delete" and item is not None:
-        experts.require_section(item)
-        ce.delete_section(item, uid)
-    elif op == "lesson_add":
-        sid = d.get("section_id") if isinstance(d.get("section_id"), int) else -1
-        experts.require_section(sid)
-        new_id = ce.add_lesson(sid, d.get("name"), uid).id
-    elif op == "lesson_delete" and item is not None:
-        experts.require_section(_section_of_topic(item))
-        ce.delete_lesson(item, uid)
-    elif op == "move" and item is not None:
-        experts.require_section(item if d.get("kind") == "section" else _section_of_topic(item))
-        ce.move(d.get("kind"), item, d.get("step"))
-    else:
-        raise ce.EditError(_("Amal noto‘g‘ri"))
-    return jsonify(ok=True, id=new_id, tree=ce.tree(experts.my_areas()))
-
-
-@bp.get("/mavzular/dars/<int:tid>")
-def lesson_get(tid):
-    experts.require_section(_section_of_topic(tid))
-    data = ce.lesson(tid)
-    return jsonify(ok=True, lesson=data) if data else (jsonify(ok=False, error=_("Mavzu topilmadi")), 404)
-
-
-@bp.get("/mavzular/dars/<int:tid>/ai")
-def lesson_ai(tid):
-    """AI qoralamalari: darslar, mavzu konspekti, AI savollari soni (AI xizmatidan, services/ai_drafts.py)."""
-    experts.require_section(_section_of_topic(tid))
-    try:
-        return jsonify(ok=True, **ai_drafts.for_topic(tid))
-    except LookupError:
-        return jsonify(ok=False, error=_("Bu mavzu katalogdan emas: AI qoralamasi yo‘q")), 404
-    except ai_drafts.Unavailable:
-        return jsonify(ok=False, error=_("AI xizmati ishlamayapti — qoralamalarni keyinroq ko‘ring")), 503
-
-
-@bp.post("/mavzular/dars/<int:tid>")
-@_json_errors
-def lesson_save(tid):
-    experts.require_section(_section_of_topic(tid))
-    d = request.get_json(silent=True)
-    data = ce.save_lesson(tid, d if isinstance(d, dict) else {}, current_user.id)
-    return jsonify(ok=True, lesson=data, tree=ce.tree(experts.my_areas()))
-
-
-@bp.post("/mavzular/rasm")
-@_json_errors
-def lesson_image():
-    src = save_image(request.files.get("image"))
-    if not src:
-        raise ce.EditError(_("Rasmni tanlang"))
-    return jsonify(ok=True, src=src)
 
 
 # ---------- E'tirozlar ----------
@@ -599,7 +516,10 @@ def _objections_ctx(qid=None):
     items = rv.queue(areas)
     qid = qid or request.args.get("id", type=int) or (items[0]["id"] if items else None)
     d = rv.detail(qid) if any(o["id"] == qid for o in items) else None
-    return {"items": items, "d": d, "state": m.Q_STATE, "panel": "expert"}
+    # 21.12: «Ko'rib chiqilgan» bo'limi (?bolim=yopilgan) — javob berilgan e'tirozlar tarixi
+    tab = "done" if request.args.get("bolim") == "yopilgan" else "open"
+    return {"items": items, "d": d, "state": m.Q_STATE, "panel": "expert", "tab": tab,
+            "done": rv.history(areas) if tab == "done" else [], "done_n": rv.history_count(areas)}
 
 
 @bp.get("/etirozlar")
@@ -633,58 +553,10 @@ def objection_pause(qid):
 
 # ---------------- Yechimlar ekspertizasi va yechish usullari (13e) ----------------
 
-@bp.get("/yechimlar")
-def solutions():
-    """Eski savollar: modellar mustaqil yechgan, hukm bo'yicha (kalit shubhali va kelishmaganlar birinchi)."""
-    status = request.args.get("holat") if request.args.get("holat") in ("kutmoqda", "tasdiqlandi", "rad") else "kutmoqda"
-    after = request.args.get("dan") or None
-    try:
-        data = sr.queue(status, after)
-    except sr.Unavailable:
-        data = None
-    return render_template("expert/solutions.html", res=data, status=status, after=after, letters=sr.LETTERS, **_ctx())
-
-
-@bp.post("/yechimlar/<int:qid>")
-def solution_decide(qid):
-    try:
-        out = sr.decide(qid, current_user.id, request.form)
-    except ValueError as e:
-        field_name = str(e)
-        msg = {"usul": _("Usul nomi va matnini yozing"), "kalit": _("Kalit noto‘g‘ri yoki savol darsga bog‘lanmagan")}.get(
-            field_name, _("Qarorni tanlang"))
-        return respond(errors={field_name: msg}, template="expert/solutions.html", res=None, status="kutmoqda",
-                       after=None, letters=sr.LETTERS, **_ctx())
-    except sr.Unavailable:
-        return respond(errors={"holat": _("AI xizmati ishlamayapti — keyinroq urinib ko‘ring")}, template="expert/solutions.html",
-                       res=None, status="kutmoqda", after=None, letters=sr.LETTERS, **_ctx())
-    msg = (_("Tasdiqlandi, usul darsga qo‘shildi") if out.get("usul_id") else
-           _("Tasdiqlandi") if out["holat"] == "tasdiqlandi" else _("Rad etildi"))
-    return respond(redirect_to=url_for("expert.solutions", dan=request.args.get("dan") or None), message=msg)
-
-
-@bp.get("/yechimlar/rasm/<digest>")
-def solution_image(digest):
-    got = sr.image(digest)
-    if got is None:
-        abort(404)
-    return Response(got[0], mimetype=got[1], headers={"Cache-Control": "private, max-age=86400"})
-
-
-@bp.post("/usullar/<int:mid>/ochirish")
-def method_delete(mid):
-    try:
-        ok = sr.delete_method(mid)
-    except sr.Unavailable:
-        return respond(errors={"usul": _("AI xizmati ishlamayapti — keyinroq urinib ko‘ring")}, template="expert/solutions.html",
-                       res=None, status="kutmoqda", after=None, letters=sr.LETTERS, **_ctx())
-    return respond(redirect_to=request.referrer or url_for("expert.solutions"),
-                   message=_("Usul o‘chirildi") if ok else _("Usul topilmadi"))
-
 
 # ---------------- Yangi attestatsiya savollari va masala turlari (09.12, services/att_intake.py) ----------------
 
-_NEED.update({"att_queue": "review", "att_decide": "review", "types": "topics", "type_edit": "topics",
+_NEED.update({"types": "topics", "type_edit": "topics",
               "type_save": "topics", "type_new": "topics", "type_ai": "topics", "lesson_new": "topics"})
 
 
@@ -697,59 +569,6 @@ def _result(errors: dict | None, url: str, message: str | None = None):
         flash(str(next(iter(errors.values()))))
         return redirect(request.referrer or url)
     return respond(errors=errors or None, redirect_to=url, message=message)
-
-
-def _att_card(q) -> dict:
-    from ..models import ProblemType, Subtopic, Topic
-    from ..services import att_intake as ai
-    sub = db.session.get(Subtopic, q.subtopic_id)
-    topic = db.session.get(Topic, sub.topic_id)
-    src = (q.data or {}).get(ai.SRC) or {}
-    lessons = db.session.scalars(select(Subtopic).where(Subtopic.topic_id == topic.id).order_by(Subtopic.position)).all()
-    types = db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == sub.id)
-                               .order_by(ProblemType.position, ProblemType.id)).all()
-    opts = (q.data or {}).get("options") or []
-    def show(a):
-        if not a:
-            return None
-        if a.get("keys") is not None:
-            return ", ".join("ABCDEFGH"[k] for k in a["keys"] if k < 8)
-        return a.get("value")
-    return {"q": q, "sub": sub, "topic": topic, "src": src, "lessons": lessons, "types": types, "opts": opts,
-            "right": (q.answer or {}).get("keys") or [], "value": (q.answer or {}).get("value", ""),
-            "ai": show(src.get("ai")), "media": media.render(q.data or {}), "steps": "\n".join((q.data or {}).get("steps") or [])}
-
-
-@bp.get("/attestatsiya")
-def att_queue():
-    from ..services import att_intake as ai
-    query = ai.queue_query(experts.my_areas())
-    total = db.session.scalar(select(func.count()).select_from(query.subquery()))
-    page = _page()
-    items = [_att_card(q) for q in db.session.scalars(query.offset((page - 1) * 5).limit(5))]
-    return render_template("expert/att_queue.html", items=items, total=total, page=page, pages=max(1, -(-total // 5)), **_ctx())
-
-
-@bp.post("/attestatsiya/<int:qid>")
-def att_decide(qid):
-    from ..services import att_intake as ai
-    q = _own_question(qid)
-    if q is None or q.source != "att" or q.status != "review":
-        return _result({"text": _("Savol topilmadi yoki allaqachon ko‘rib chiqilgan")}, url_for("expert.att_queue"))
-    if field("action") == "reject":
-        ai.reject(q, current_user.id)
-        return respond(redirect_to=url_for("expert.att_queue"), message=_("Savol rad etildi"))
-    sid = request.form.get("subtopic", type=int) or q.subtopic_id
-    from ..models import Subtopic
-    sub = db.session.get(Subtopic, sid)
-    if sub is None:
-        abort(404)
-    experts.require_section(experts.section_of_subtopic(sub.id))
-    errors = ai.approve(q, current_user.id, subtopic_id=sid, ptype=field("ptype") or "auto", text=field("text") or q.text,
-                        options=request.form.getlist("opt"), right=[int(r) for r in request.form.getlist("right") if r.isdigit()],
-                        value=field("value"), steps=[x.strip() for x in request.form.get("steps", "").splitlines() if x.strip()],
-                        explanation=field("why"))
-    return _result({k: _(v) for k, v in errors.items()}, url_for("expert.att_queue"), _("Savol bankka qo‘shildi"))
 
 
 def _type_rows(section_id: int | None, areas):
@@ -765,21 +584,39 @@ def _type_rows(section_id: int | None, areas):
         Question.ptype_id.is_not(None), Question.status == "approved").group_by(Question.ptype_id)).all())
     orphans = dict(db.session.execute(select(Question.subtopic_id, func.count()).where(
         Question.source == "att", Question.status == "approved", Question.ptype_id.is_(None)).group_by(Question.subtopic_id)).all())
+    review = dict(db.session.execute(select(Question.subtopic_id, func.count()).where(
+        Question.status == "review").group_by(Question.subtopic_id)).all())
+    load = dict(db.session.execute(select(Question.subtopic_id, func.count()).group_by(Question.subtopic_id)).all())
     topics = []
     for t in db.session.scalars(select(Topic).where(Topic.section_id == sec.id).order_by(Topic.position)):
         lessons = []
         for s in db.session.scalars(select(Subtopic).where(Subtopic.topic_id == t.id).order_by(Subtopic.position)):
             types = db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == s.id)
                                        .order_by(ProblemType.position, ProblemType.id)).all()
-            lessons.append({"s": s, "types": [(pt, counts.get(pt.id, 0)) for pt in types], "orphans": orphans.get(s.id, 0)})
+            lessons.append({"s": s, "types": [(pt, counts.get(pt.id, 0)) for pt in types], "orphans": orphans.get(s.id, 0),
+                            "review": review.get(s.id, 0), "load": load.get(s.id, 0),
+                            "konspekt": (s.code or "").endswith(".K")})
         topics.append({"t": t, "lessons": lessons})
     return secs, sec, topics
 
 
 @bp.get("/turlar")
+def types_old():
+    return redirect(url_for("expert.types", **request.args), 301)
+
+
+@bp.get("/mavzular")
 def types():
-    secs, sec, topics = _type_rows(request.args.get("bolim", type=int), experts.my_areas())
-    return render_template("expert/types.html", secs=secs, sec=sec, topics=topics, **_ctx())
+    from ..models import Topic
+    areas = experts.my_areas()
+    secs, sec, topics = _type_rows(request.args.get("bolim", type=int), areas)
+    # Ko'chirish uchun: ruxsatli bo'limlar mavzulari (bo'lim bo'yicha guruhlangan)
+    all_topics = [(s, db.session.scalars(select(Topic).where(Topic.section_id == s.id).order_by(Topic.position, Topic.id)).all())
+                  for s in secs]
+    # 19.12: bo'lim tanlanadi → mavzular; mavzu tanlanadi (?mavzu=) → shu mavzu darslari
+    cur = next((t for t in topics if t["t"].id == request.args.get("mavzu", type=int)), None)
+    return render_template("expert/types.html", secs=secs, sec=sec, topics=topics, all_topics=all_topics, cur=cur,
+                           can_sections=areas is None, **_ctx())
 
 
 def _own_type(tid: int):
@@ -872,8 +709,7 @@ def _block_from_form(prefix: str, kind: str, old: dict | None, errors: dict) -> 
 
 def _type_form(pt) -> dict:
     blocks = [_block_form(i, b) for i, b in enumerate(pt.theory or [])]
-    methods = "\n\n".join("\n".join([m.get("title", "")] + list(m.get("steps") or [])) for m in pt.methods or [])
-    return {"blocks": blocks, "methods": methods, "langs": ("js", "python", "sql", "html")}
+    return {"blocks": blocks, "langs": ("js", "python", "sql", "html")}
 
 
 @bp.get("/tur/<int:tid>")
@@ -921,28 +757,16 @@ def type_save(tid):
         errors["theory"] = _("Kamida bitta nazariya matni bo‘lsin")
     elif chars > fc.THEORY_CHARS + 300:
         errors["theory"] = _("Nazariya matni juda uzun (%(n)s belgi) — qisqartiring", n=chars)
-    methods = []
-    for chunk in field("methods").replace("\r", "").split("\n\n"):
-        lines = [x.strip() for x in chunk.split("\n") if x.strip()]
-        if len(lines) >= 2:
-            methods.append({"title": lines[0][:120], "steps": lines[1:8]})
-    if not methods:
-        errors["methods"] = _("Kamida bitta usul: birinchi qator — nomi, keyingilari — qadamlar")
     publish = field("draft") != "1"
     if publish and pt.is_draft:
         n = db.session.scalar(select(func.count()).where(Question.ptype_id == pt.id, Question.status == "approved"))
-        stepped = db.session.scalar(select(func.count()).where(
-            Question.ptype_id == pt.id, Question.status == "approved",
-            func.jsonb_array_length(func.coalesce(Question.data["steps"], func.cast("[]", Question.data.type))) >= 2))
         if n < fc.MIN_QUESTIONS:
             errors["draft"] = _("O‘quvchilarga ochish uchun turda kamida %(n)s ta tasdiqlangan savol bo‘lsin (hozir %(k)s)",
                                 n=fc.MIN_QUESTIONS, k=n)
-        elif (field("kind") or pt.kind) == "hisob" and not stepped:
-            errors["draft"] = _("«Hisob» turida kamida bitta savolda 2 va undan ko‘p yechim qadami bo‘lsin (savol muharririda)")
     if errors:
         return _result(errors, url_for("expert.type_edit", tid=pt.id))
     pt.title, pt.kind = title, field("kind") if field("kind") in ("hisob", "bilim") else pt.kind
-    pt.theory, pt.methods, pt.is_draft = theory, methods, not publish
+    pt.theory, pt.is_draft = theory, not publish                # 20.12: yechish usullari tahrirlanmaydi va ko'rsatilmaydi
     if pt.origin == "fayl":
         pt.locked = True
     db.session.add(AuditLog(actor_id=current_user.id, action="type_edit", entity="problem_types", entity_id=str(pt.id),
@@ -1022,25 +846,27 @@ def lesson_new():
         abort(404)
     experts.require_section(topic.section_id)
     if not title:
-        return _result({"title": _("Dars nomini kiriting")}, url_for("expert.types", bolim=topic.section_id))
+        return _result({"title": _("Dars nomini kiriting")}, _struct_back(topic.section_id, topic_id=topic.id))
     codes = db.session.scalars(select(Subtopic.code).where(Subtopic.topic_id == topic.id)).all()
     n = 1 + max([int(m.group(1)) for c in codes if c for m in [_re.search(r"\.E(\d+)$", c)] if m] or [0])
     pos = (db.session.scalar(select(func.max(Subtopic.position)).where(Subtopic.topic_id == topic.id)) or 0) + 1
     sub = Subtopic(topic_id=topic.id, title=title, code=f"{topic.code}.E{n}", position=pos, weight=1)
     db.session.add(sub)
     db.session.commit()
-    return respond(redirect_to=url_for("expert.types", bolim=topic.section_id), message=_("Yangi dars qo‘shildi: %(c)s", c=sub.code))
+    return respond(redirect_to=_struct_back(topic.section_id, topic_id=topic.id), message=_("Yangi dars qo‘shildi: %(c)s", c=sub.code))
 
 
 @bp.post("/nom")
 def rename():
     """Mavzu yoki dars nomi (09.12). Katalog qayta yuklansa ham ekspert nomi qoladi (spec_catalog: «title_edit» jurnali)."""
     from ..models import AuditLog, Subtopic, Topic
-    model = {"topic": Topic, "lesson": Subtopic}.get(field("kind"))
+    from ..models import Section
+    model = {"section": Section, "topic": Topic, "lesson": Subtopic}.get(field("kind"))
     obj = db.session.get(model, request.form.get("id", type=int) or 0) if model else None
     if obj is None:
         abort(404)
-    experts.require_section(obj.section_id if model is Topic else experts.section_of_subtopic(obj.id))
+    sec = obj.id if model is Section else obj.section_id if model is Topic else experts.section_of_subtopic(obj.id)
+    experts.require_section(sec)
     title = " ".join(field("title").split())[:200]
     if not title:
         return _result({"title": _("Nomni kiriting")}, url_for("expert.types"))
@@ -1048,8 +874,461 @@ def rename():
                             entity_id=obj.code or str(obj.id), data={"before": obj.title, "after": title}))
     obj.title = title
     db.session.commit()
-    sec = obj.section_id if model is Topic else experts.section_of_subtopic(obj.id)
-    return respond(redirect_to=url_for("expert.types", bolim=sec), message=_("Nom saqlandi"))
+    back = _struct_back(sec, topic_id=obj.id if model is Topic else obj.topic_id if model is Subtopic else None)
+    if field("qaytish").startswith("/ekspert/") and "//" not in field("qaytish"):
+        back = field("qaytish")
+    return respond(redirect_to=back, message=_("Nom saqlandi"))
 
 
 _NEED["rename"] = "topics"
+
+
+def _expert_code(existing, prefix: str) -> str:
+    """Ekspert yaratgan bo'lim/mavzu kodi: «<prefix>E<n>» (spec_catalog.EXPERT_RE — katalog qayta yuklansa qoladi)."""
+    import re as _re
+    n = 1 + max([int(m.group(1)) for c in existing if c for m in [_re.search(r"(?:^|\.)E(\d+)$", c)] if m] or [0])
+    return f"{prefix}E{n}"
+
+
+@bp.post("/bolimlar/yangi")
+def section_new():
+    """Yangi bo'lim (18.12). Attestatsiya testidagi kvotasi 0 — admin sozlaydi."""
+    from ..models import Course, Section
+    title = " ".join(field("title").split())[:200]
+    if not title:
+        return _result({"title": _("Bo‘lim nomini kiriting")}, url_for("expert.types"))
+    if experts.my_areas() is not None:
+        abort(403)
+    course = db.session.scalar(select(Course).order_by(Course.id).limit(1))
+    pos = (db.session.scalar(select(func.max(Section.position))) or 0) + 1
+    sec = Section(course_id=course.id, title=title, position=pos, code=_expert_code(db.session.scalars(select(Section.code)), ""))
+    db.session.add(sec)
+    db.session.commit()
+    return respond(redirect_to=url_for("expert.types", bolim=sec.id), message=_("Bo‘lim yaratildi"))
+
+
+@bp.post("/mavzular/yangi")
+def topic_new():
+    """Bo'lim ichida yangi mavzu (18.12): darhol nashr qilinadi, darslari ekspert qo'shadi."""
+    from ..models import Section, Topic
+    sec = db.session.get(Section, request.form.get("section", type=int) or 0)
+    if sec is None:
+        abort(404)
+    experts.require_section(sec.id)
+    title = " ".join(field("title").split())[:200]
+    if not title:
+        return _result({"title": _("Mavzu nomini kiriting")}, _struct_back(sec.id))
+    codes = db.session.scalars(select(Topic.code).where(Topic.code.like(f"{sec.code}.E%"))).all()
+    pos = (db.session.scalar(select(func.max(Topic.position)).where(Topic.section_id == sec.id)) or 0) + 1
+    t = Topic(section_id=sec.id, title=title, position=pos, is_published=True, code=_expert_code(codes, f"{sec.code}."))
+    db.session.add(t)
+    db.session.commit()
+    return respond(redirect_to=_struct_back(sec.id, topic_id=t.id), message=_("Mavzu yaratildi"))
+
+
+_NEED.update({"section_new": "topics", "topic_new": "topics"})
+
+
+# ---------------- Tuzilma (19.12): o'chirish, tartib, ko'chirish — services/structure ----------------
+
+STRUCT_ERRORS = {
+    "has_topics": _l("Bo‘limda mavzular bor — avval ularni o‘chiring yoki boshqa bo‘limga ko‘chiring"),
+    "has_lessons": _l("Mavzuda darslar bor — avval ularni o‘chiring yoki boshqa mavzuga ko‘chiring"),
+    "need_target": _l("Darsda savollar bor — ular ko‘chiriladigan darsni tanlang"),
+    "self_target": _l("Savollar o‘chirilayotgan darsning o‘ziga ko‘chirilmaydi"),
+    "konspekt": _l("Mavzu konspekti o‘z mavzusida qoladi"),
+}
+
+
+def _struct_obj():
+    """Formadagi kind/id → (obyekt, bo'limi). Bo'lim amallari faqat barcha bo'limlarga ruxsatli ekspertga."""
+    from ..models import Section, Subtopic, Topic
+    kind = field("kind")
+    model = {"section": Section, "topic": Topic, "lesson": Subtopic}.get(kind)
+    obj = db.session.get(model, request.form.get("id", type=int) or 0) if model else None
+    if obj is None:
+        abort(404)
+    if model is Section:
+        if experts.my_areas() is not None:
+            abort(403)
+        return obj, obj.id
+    sec = obj.section_id if model is Topic else experts.section_of_subtopic(obj.id)
+    experts.require_section(sec)
+    return obj, sec
+
+
+def _struct_back(sec_id, anchor: str | None = None, topic_id=None):
+    """«Mavzular va darslar»ga qaytish: tanlangan mavzu (formadagi «mavzu») saqlanadi."""
+    topic_id = topic_id or request.form.get("mavzu", type=int)
+    if not sec_id:
+        return url_for("expert.types")
+    return url_for("expert.types", bolim=sec_id, mavzu=topic_id or None, _anchor=anchor)
+
+
+@bp.post("/tuzilma/ochirish")
+def struct_delete():
+    from ..models import Section, Subtopic, Topic
+    from ..services import structure
+    obj, sec = _struct_obj()
+    topic_back = obj.topic_id if isinstance(obj, Subtopic) else None
+    try:
+        if isinstance(obj, Section):
+            structure.delete_section(obj, current_user.id)
+            sec = None
+            msg = _("Bo‘lim o‘chirildi")
+        elif isinstance(obj, Topic):
+            structure.delete_topic(obj, current_user.id)
+            msg = _("Mavzu o‘chirildi")
+        else:
+            target = db.session.get(Subtopic, request.form.get("target", type=int) or 0)
+            if target is not None:
+                experts.require_section(experts.section_of_subtopic(target.id))
+            moved = structure.delete_lesson(obj, current_user.id, target)
+            msg = (_("Dars o‘chirildi; %(q)s ta savol va %(t)s ta tur «%(d)s» darsiga ko‘chdi",
+                     q=moved["questions"], t=moved["types"], d=target.title) if moved["questions"] else _("Dars o‘chirildi"))
+    except structure.StructureError as e:
+        db.session.rollback()
+        return _result({"struct": str(STRUCT_ERRORS.get(str(e), e))}, _struct_back(sec))
+    db.session.commit()
+    if isinstance(obj, Topic):
+        return respond(redirect_to=url_for("expert.types", bolim=sec), message=msg)
+    return respond(redirect_to=_struct_back(sec, topic_id=topic_back), message=msg)
+
+
+@bp.post("/tuzilma/tartib")
+def struct_move():
+    from ..models import Subtopic
+    from ..services import structure
+    obj, sec = _struct_obj()
+    structure.move(obj, request.form.get("step", type=int) or 1, current_user.id)
+    db.session.commit()
+    anchor = f"t{obj.topic_id}" if isinstance(obj, Subtopic) else None
+    return respond(redirect_to=_struct_back(sec, anchor), message=_("Tartib saqlandi"))
+
+
+@bp.post("/tuzilma/kochirish")
+def struct_parent():
+    from ..models import Section, Subtopic, Topic
+    from ..services import structure
+    obj, sec = _struct_obj()
+    if isinstance(obj, Section):
+        abort(400)
+    if isinstance(obj, Topic):
+        new = db.session.get(Section, request.form.get("parent", type=int) or 0)
+        if new is None:
+            abort(404)
+        experts.require_section(new.id)
+        structure.reparent_topic(obj, new, current_user.id)
+        to, anchor, keep = new.id, f"t{obj.id}", obj.id
+    else:
+        new = db.session.get(Topic, request.form.get("parent", type=int) or 0)
+        if new is None:
+            abort(404)
+        experts.require_section(new.section_id)
+        try:
+            structure.reparent_lesson(obj, new, current_user.id)
+        except structure.StructureError as e:
+            db.session.rollback()
+            return _result({"struct": str(STRUCT_ERRORS.get(str(e), e))}, _struct_back(sec))
+        to, anchor, keep = new.section_id, f"t{new.id}", new.id
+        if field("qaytish") == "dars":
+            db.session.commit()
+            return respond(redirect_to=url_for("expert.lesson_page", sid=obj.id), message=_("Ko‘chirildi"))
+    db.session.commit()
+    return respond(redirect_to=_struct_back(to, anchor, topic_id=keep), message=_("Ko‘chirildi"))
+
+
+_NEED.update({"struct_delete": "topics", "struct_move": "topics", "struct_parent": "topics"})
+
+
+# ---------------- Ekspert dars sahifasi (18.12): namunaviy savol, javoblar, usullar va darsning barcha testlari ----------------
+
+def _q_view(q) -> dict:
+    d, a = q.data or {}, q.answer or {}
+    opts = d.get("options") or []
+    keys = a.get("keys") or []
+    return {"q": q, "options": [{"text": o, "right": i in keys} for i, o in enumerate(opts)], "value": a.get("value"),
+            "pairs": list(zip(d.get("left") or [], [(d.get("right") or [])[k] for k in a.get("pairs") or [] if k < len(d.get("right") or [])])),
+            "steps": d.get("steps") or ([q.explanation] if q.explanation else []), "media": media.render(d),
+            "ai": (d.get(ai_drafts.CHECK_KEY) or {}).get("verdict")}
+
+
+def _lesson_data(sid: int) -> dict:
+    from ..models import ProblemType, Question, Section, Subtopic, Topic
+    sub = db.session.get(Subtopic, sid)
+    if sub is None:
+        abort(404)
+    experts.require_section(experts.section_of_subtopic(sid))
+    topic = db.session.get(Topic, sub.topic_id)
+    sec = db.session.get(Section, topic.section_id)
+    types = db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == sid).order_by(ProblemType.position, ProblemType.id)).all()
+    rows = db.session.scalars(select(Question).where(Question.subtopic_id == sid, Question.status.in_(("approved", "review")))
+                              .order_by(Question.status.desc(), Question.id)).all()
+    att = next((q for q in rows if (q.sig or "").endswith(":att")), None)
+    return {"sub": sub, "topic": topic, "sec": sec, "types": types, "rows": rows, "att_q": att,
+            "att": _q_view(att) if att else None, "total": len(rows), "review": sum(q.status == "review" for q in rows)}
+
+
+@bp.get("/dars/<int:sid>")
+def lesson_page(sid):
+    """Ekspert dars sahifasi (20.12): dars turi, video, dars matni, qo'shimcha manbalar, attestatsiya savoli va darsning
+    savollariga havola. Masala turlari va yechish usullari bu sahifada ko'rsatilmaydi."""
+    d = _lesson_data(sid)
+    att = d.pop("att_q")
+    info = ((att.data or {}).get("att") or {}) if att else {}
+    d.pop("rows")
+    from ..services import content_editor as ce
+    from ..services import lesson_flow as lf
+    from ..services import video
+    test = {"kind": lf.kind_of(d["sub"]), "n": lf.TEST_N, "text_n": lf.TEXT_N, "text_pass": lf.TEXT_PASS}
+    # 20.12: darsni ko'chirish / o'chirish shu sahifada (Mavzular ro'yxatida faqat tartib)
+    from ..models import Question, Section, Subtopic, Topic
+    areas = experts.my_areas()
+    sec_rows = [s2 for s2 in db.session.scalars(select(Section).order_by(Section.position)) if areas is None or s2.id in areas]
+    move_to = [(s2, db.session.scalars(select(Topic).where(Topic.section_id == s2.id).order_by(Topic.position, Topic.id)).all())
+               for s2 in sec_rows]
+    sid_q = Question.subtopic_id == sid
+    manage = {"load": db.session.scalar(select(func.count()).where(sid_q)),
+              "orphans": db.session.scalar(select(func.count()).where(sid_q, Question.ptype_id.is_(None),
+                                                                      Question.status.in_(("approved", "review")))),
+              "konspekt": (d["sub"].code or "").endswith(".K"),
+              "siblings": db.session.scalars(select(Subtopic).where(Subtopic.topic_id == d["topic"].id, Subtopic.id != sid)
+                                             .order_by(Subtopic.position, Subtopic.id)).all(),
+              "move_to": move_to}
+    return render_template("expert/lesson_page.html", att_src=info.get("manba"), test=test, manage=manage,
+                           video_embed=video.embed(d["sub"].video_url), blocks=ce.lesson_blocks(sid), resources=lf.resources(sid),
+                           block_kinds=ce.LESSON_KINDS, **d, **_ctx())
+
+
+@bp.get("/dars/<int:sid>/savollar")
+def lesson_questions(sid):
+    """Darsning barcha savollari tiplar bo'yicha (21.12): har tipda tasdiqlangan savollarning darajalar soni."""
+    d = _lesson_data(sid)
+    rows, att = d.pop("rows"), d.pop("att_q")
+    groups = []
+    for pt in d["types"]:
+        qs = [q for q in rows if q.ptype_id == pt.id and q is not att]
+        levels = {d: sum(q.difficulty == d and q.status == "approved" for q in qs) for d in ("easy", "medium", "hard")}
+        groups.append({"pt": pt, "qs": [_q_view(q) for q in qs], "review": sum(q.status == "review" for q in qs), "levels": levels})
+    loose = [_q_view(q) for q in rows if q.ptype_id is None and q is not att]
+    return render_template("expert/lesson_questions.html", groups=groups, loose=loose, **d, **_ctx())
+
+
+@bp.post("/dars/savol/<int:qid>")
+def lesson_question(qid):
+    """Dars sahifasidagi savol: tasdiqlash (tip tanlangan bo'lsin), o'chirish (AI savoli rad etilsa o'quvchiga xabar),
+    tip va daraja tanlash (21.12; «Yangi tip» — darsga yangi tip qo'shiladi)."""
+    from ..models import ProblemType
+    from ..services import att_intake
+    q = _own_question(qid)
+    if q is None:
+        abort(404)
+    back = field("qaytish") if field("qaytish").startswith("/ekspert/") and "//" not in field("qaytish") \
+        else url_for("expert.lesson_questions", sid=q.subtopic_id)
+    action = field("action")
+    if action == "approve" and q.status == "review":
+        if q.ptype_id is None and not (q.sig or "").endswith(":att"):
+            return _result({"q": _("Avval savol tipini tanlang")}, back)
+        data = {k: v for k, v in (q.data or {}).items() if k != ai_drafts.CHECK_KEY}
+        try:
+            qb.save({**qb._snapshot(q), "data": data}, current_user.id, qid, status="approved")
+        except qb.FormError as e:
+            return _result({"q": next(iter(e.errors.values()))}, back)
+        return respond(redirect_to=f"{back}#q{q.id}", message=_("Savol tasdiqlandi"))
+    if action == "delete":
+        if q.status == "review" and q.source == "att" and not seen_ever(q.id):
+            att_intake.reject(q, current_user.id)
+        elif q.status == "review":
+            qb.reject(qid, current_user.id)
+        else:
+            qb.archive(qid, current_user.id)
+        return respond(redirect_to=back, message=_("Savol o‘chirildi"))
+    if action == "tip":
+        from ..services import flow_content as fc
+        if field("ptype") == "new":
+            pt = _new_tip(q.subtopic_id)
+        else:
+            tid = request.form.get("ptype", type=int)
+            pt = db.session.get(ProblemType, tid) if tid else None
+        if pt is not None and pt.subtopic_id == q.subtopic_id:
+            if (q.sig or "").endswith(":att"):        # attestatsiya savoli alohida: tipi data.att.tur da (0 dan)
+                order = [t.id for t in db.session.scalars(select(ProblemType).where(ProblemType.subtopic_id == q.subtopic_id)
+                                                          .order_by(ProblemType.position, ProblemType.id))]
+                d = dict(q.data or {})
+                d["att"] = {**(d.get("att") or {}), "tur": order.index(pt.id)}
+                q.data = d
+            else:
+                q.ptype_id = pt.id
+        if field("level") in qb.DIFF_TO_LEVEL:
+            q.difficulty = field("level")
+        if (q.sig or "").startswith("oqim:"):        # ekspert tanlovi qayta yuklashda fayldan bosib ketilmaydi
+            q.data = {**(q.data or {}), fc.EDITED: True}
+        db.session.commit()
+        return respond(redirect_to=f"{back}#q{q.id}", message=_("Savol tipi va darajasi saqlandi"))
+    abort(400)
+
+
+def _new_tip(sid: int):
+    """Darsga yangi tip (21.12): oxirgi o'rinda, nomi «<harf> tip» — tiplar sahifasida o'zgartiriladi."""
+    from ..models import ProblemType
+    from ..services.lesson_flow import tip_letter
+    n = db.session.scalar(select(func.count()).where(ProblemType.subtopic_id == sid))
+    last = db.session.scalar(select(func.max(ProblemType.position)).where(ProblemType.subtopic_id == sid))
+    pt = ProblemType(subtopic_id=sid, position=(last if last is not None else -1) + 1, title=_("%(l)s tip", l=tip_letter(n)),
+                     kind="bilim", origin="baza", theory=[], methods=[])
+    db.session.add(pt)
+    db.session.flush()
+    return pt
+
+
+_NEED.update({"lesson_page": "topics", "lesson_questions": "topics", "lesson_question": "review"})
+
+
+# ---------- Dars videosi va qo'shimcha manbalari (20.12) ----------
+
+@bp.post("/dars/<int:sid>/video")
+def lesson_video(sid):
+    """Dars yechimi video darsi: YouTube havolasi (bo'sh — olib tashlanadi). O'quvchi testdan o'tolmasa shu video ochiladi."""
+    from ..models import AuditLog, Subtopic
+    from ..services import video
+    sub = db.session.get(Subtopic, sid)
+    if sub is None:
+        abort(404)
+    experts.require_section(experts.section_of_subtopic(sid))
+    back = url_for("expert.lesson_page", sid=sid, _anchor="video")
+    raw = field("url").strip()
+    url = video.normalize(raw) if raw else None
+    if raw and url is None:
+        return _result({"url": _("YouTube havolasini kiriting (masalan, https://youtu.be/…)")}, back)
+    if url != sub.video_url:
+        db.session.add(AuditLog(actor_id=current_user.id, action="video_edit", entity="subtopics", entity_id=sub.code or str(sub.id),
+                                data={"before": sub.video_url, "after": url}))
+        sub.video_url = url
+        db.session.commit()
+    return respond(redirect_to=back, message=_("Video bog‘landi") if url else _("Video olib tashlandi"))
+
+
+def _resource_fields() -> tuple[dict, dict]:
+    title = " ".join(field("title").split())[:200]
+    url = field("url").strip()[:500]
+    note = " ".join(field("note").split())[:300] or None
+    errors = {}
+    if not title:
+        errors["title"] = _("Manba nomini kiriting")
+    if not (url.startswith("https://") or url.startswith("http://")) or " " in url or len(url) < 12:
+        errors["url"] = _("To‘liq havolani kiriting (https://…)")
+    return {"title": title, "url": url, "note": note}, errors
+
+
+@bp.post("/dars/<int:sid>/manba")
+def resource_new(sid):
+    """Dars uchun qo'shimcha manba (20.12, dars sahifasida): nomi, havolasi (maqola, PDF, sayt, video), izoh."""
+    from ..models import LessonResource, Subtopic
+    if db.session.get(Subtopic, sid) is None:
+        abort(404)
+    experts.require_section(experts.section_of_subtopic(sid))
+    back = url_for("expert.lesson_page", sid=sid, _anchor="manbalar")
+    data, errors = _resource_fields()
+    if errors:
+        return _result(errors, back)
+    last = db.session.scalar(select(func.max(LessonResource.position)).where(LessonResource.subtopic_id == sid))
+    db.session.add(LessonResource(subtopic_id=sid, position=(last or 0) + 1, author_id=current_user.id, **data))
+    db.session.commit()
+    return respond(redirect_to=back, message=_("Manba qo‘shildi"))
+
+
+@bp.post("/manba/<int:rid>")
+def resource_edit(rid):
+    """Manbani tahrirlash (action=save), o'chirish (delete) yoki tartibini o'zgartirish (up/down)."""
+    from ..models import LessonResource
+    r = db.session.get(LessonResource, rid)
+    if r is None:
+        abort(404)
+    experts.require_section(experts.section_of_subtopic(r.subtopic_id))
+    back = url_for("expert.lesson_page", sid=r.subtopic_id, _anchor="manbalar")
+    action = field("action")
+    if action == "delete":
+        db.session.delete(r)
+        db.session.commit()
+        return respond(redirect_to=back, message=_("Manba o‘chirildi"))
+    if action in ("up", "down"):
+        rows = db.session.scalars(select(LessonResource).where(LessonResource.subtopic_id == r.subtopic_id)
+                                  .order_by(LessonResource.position, LessonResource.id)).all()
+        i = rows.index(r)
+        j = i - 1 if action == "up" else i + 1
+        if 0 <= j < len(rows):
+            rows[i], rows[j] = rows[j], rows[i]
+            for k, x in enumerate(rows, 1):
+                x.position = k
+            db.session.commit()
+        return respond(redirect_to=back)
+    data, errors = _resource_fields()
+    if errors:
+        return _result(errors, back)
+    for k, v in data.items():
+        setattr(r, k, v)
+    db.session.commit()
+    return respond(redirect_to=back, message=_("Manba saqlandi"))
+
+
+_NEED.update({"lesson_video": "topics", "resource_new": "topics", "resource_edit": "topics"})
+
+
+def _block_fields() -> dict:
+    """Blok formasi → muharrir maydonlari. Rasm fayli tanlangan bo'lsa — yuklanadi (src)."""
+    f = {k: request.form.get(k, "") for k in ("title", "body", "code", "lang", "src", "alt", "caption", "tex", "izoh")}
+    f["head"] = request.form.get("head") == "1"
+    src = save_image(request.files.get("image"))
+    if src:
+        f["src"] = src
+    return f
+
+
+@bp.post("/dars/<int:sid>/blok")
+def lesson_block_new(sid):
+    """Dars matniga blok: matn, rasm, chizma (sxema), jadval, formula, kod yoki eslatma (20.12)."""
+    from ..models import Subtopic
+    from ..services import content_editor as ce
+    if db.session.get(Subtopic, sid) is None:
+        abort(404)
+    experts.require_section(experts.section_of_subtopic(sid))
+    back = url_for("expert.lesson_page", sid=sid, _anchor="matn")
+    try:
+        b = ce.save_block(sid, field("kind"), _block_fields(), current_user.id)
+    except (ce.EditError, UploadError) as e:
+        db.session.rollback()
+        return _result({"block": str(e)}, back)
+    db.session.commit()
+    return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"b{b.id}"), message=_("Blok qo‘shildi"))
+
+
+@bp.post("/blok/<int:bid>")
+def lesson_block_edit(bid):
+    """Blokni saqlash (action=save), o'chirish (delete) yoki tartibini o'zgartirish (up/down)."""
+    from ..models import ContentBlock
+    from ..services import content_editor as ce
+    b = db.session.get(ContentBlock, bid)
+    if b is None:
+        abort(404)
+    sid = b.subtopic_id
+    experts.require_section(experts.section_of_subtopic(sid))
+    back = url_for("expert.lesson_page", sid=sid, _anchor="matn")
+    action = field("action")
+    if action == "delete":
+        ce.delete_block(bid, current_user.id)
+        db.session.commit()
+        return respond(redirect_to=back, message=_("Blok o‘chirildi"))
+    if action in ("up", "down"):
+        ce.move_block(bid, -1 if action == "up" else 1)
+        db.session.commit()
+        return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"b{bid}"))
+    try:
+        ce.save_block(sid, b.kind, _block_fields(), current_user.id, block_id=bid)
+    except (ce.EditError, UploadError) as e:
+        db.session.rollback()
+        return _result({"block": str(e)}, back)
+    db.session.commit()
+    return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"b{bid}"), message=_("Blok saqlandi"))
+
+
+_NEED.update({"lesson_block_new": "topics", "lesson_block_edit": "topics"})

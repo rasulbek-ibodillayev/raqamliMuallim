@@ -203,7 +203,7 @@ def _lesson_url(a) -> str:
         return url_for("user.plan")
     lesson = catalog.lesson_view(a.topic_id)
     if not lesson or not lesson["parts"]:
-        return url_for("user.topic", topic_id=a.topic_id)
+        return url_for("user.lesson_topic", topic_id=a.topic_id)
     ids = [p["id"] for p in lesson["parts"]]
     anchor = None
     if a.subtopic_id in ids:
@@ -226,6 +226,8 @@ def retry_url(a) -> str | None:
         return None
     if a.kind == "exam":
         return url_for("test.exam")
+    if a.kind == "oqim":                                  # dars oqimi testi — o'sha darsga (material, keyin yangi test)
+        return url_for("user.lesson_flow", sid=a.subtopic_id) if a.subtopic_id else None
     args = {"turi": SLUG_OF[a.kind]}
     if a.kind == "lesson":
         args["dars"] = a.subtopic_id
@@ -263,6 +265,7 @@ def _render_exam(qs, state):
         out.append({"pos": q["pos"], "ref": q["ref"], "objected": q.get("objected", False), "topic": q["topic"],
                     "text": q["text"], "media": str(media.of(q)) + str(_match_lists(q.get("match"))), "table": q.get("table"),
                     "options": [str(media.option(o, q.get("view"))) for o in q["options"]],
+                    "keys": q.get("keys"),
                     "image": {**img, "src": url_for("static", filename=img["src"])} if img else None})
     return render_template("test/exam.html", questions=out, state=state)
 

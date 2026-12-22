@@ -25,6 +25,9 @@ class Question(Timestamps, db.Model):
         Index("ix_questions_pick", "subtopic_id", "difficulty", "status"),
         # Bir xil parametrli shablon savoli bitta; qisman indeks — oddiy savollar unda joy egallamaydi
         Index("uq_questions_sig", "sig", unique=True, postgresql_where=sql_text("sig IS NOT NULL")),
+        # AI tutor (20.12): o'quvchi savoli bankdagi savolga o'xshasa — tayyor javob (pg_trgm, services/ai_tutor.bank_answer)
+        Index("ix_questions_text_trgm", "text", postgresql_using="gin", postgresql_ops={"text": "gin_trgm_ops"},
+              postgresql_where=sql_text("status = 'approved'")),
     )
 
     id: Mapped[int] = qid_pk()

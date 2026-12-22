@@ -78,18 +78,18 @@ def test_yuklash_ishlash_navbat_va_bank(app, as_role, monkeypatch):
         q2 = next(q for q in qs if q.sig == "att:2")
         qid2, qid5 = q2.id, next(q.id for q in qs if q.sig == "att:5")
     expert = as_role("expert")
-    html = expert.get("/ekspert/attestatsiya").get_data(as_text=True)
-    assert "Kalit va AI javobi farqli" in html and "Butunlay yangi savol" in html
-    r = expert.post(f"/ekspert/attestatsiya/{qid2}", data={"action": "approve", "text": "7 · 8 = ?", "opt": ["54", "56", "58", "64"],
-                                                          "right": "1", "subtopic": str(sid), "ptype": "none",
-                                                          "steps": "7 · 8 ni hisoblang\n56"}, headers={"Accept": "application/json"})
-    assert r.status_code == 200 and r.get_json()["ok"]
-    r = expert.post(f"/ekspert/attestatsiya/{qid5}", data={"action": "reject"}, headers={"Accept": "application/json"})
-    assert r.get_json()["ok"]
+    # 19.12: attestatsiya savollari «Ekspert nazorati»da (alohida sahifa olib tashlandi)
+    html = "".join(expert.get(f"/ekspert/navbat?sahifa={n}").get_data(as_text=True) for n in range(1, 4))
+    assert "Fayldagi kalit AI javobi bilan farq qiladi" in html and "Attestatsiya savoli" in html
+    r = expert.post(f"/ekspert/navbat/{qid2}", data={"action": "approve", "text": "7 · 8 = ?", "opt": ["54", "56", "58", "64"],
+                                                    "right": "1"}, headers={"Accept": "application/json"})
+    assert r.status_code == 200 and r.get_json()["ok"], r.get_data(as_text=True)
+    r = expert.post(f"/ekspert/navbat/{qid5}", data={"action": "reject"}, headers={"Accept": "application/json"})
+    assert r.status_code == 200
     with app.app_context():
         q = db.session.get(Question, qid2)
-        assert (q.status, q.text, q.ptype_id, q.answer) == ("approved", "7 · 8 = ?", None, {"keys": [1]})
-        assert q.data["steps"] == ["7 · 8 ni hisoblang", "56"] and q.data[ai.SRC]["session"] == "2026-10"
+        assert (q.status, q.text, q.answer) == ("approved", "7 · 8 = ?", {"keys": [1]})
+        assert q.data[ai.SRC]["session"] == "2026-10"
         assert db.session.get(Question, qid5) is None
         s = ai.stats()
         assert s["approved"] == 1 and s["review"] == 1 and s["gaps"][0][1] == "T.01"
@@ -119,16 +119,19 @@ def test_tur_muharriri_qulf_va_qoralama(app, as_role):
     with app.app_context():
         _tid, (sid, _), doc = _setup()
         pt = lf.types_of(sid)[0]
-        ptid = pt.id
+        ptid, old_methods = pt.id, pt.methods
     expert = as_role("expert")
-    assert expert.get("/ekspert/turlar").status_code == 200
+    assert expert.get("/ekspert/mavzular").status_code == 200
+    assert "Yechish usullari" not in expert.get(f"/ekspert/tur/{ptid}").get_data(as_text=True)
+    assert expert.get("/ekspert/turlar").status_code == 301                 # eski manzil
     r = expert.post(f"/ekspert/tur/{ptid}", data={"title": "Ekspert nomi", "kind": "hisob", "t0_title": "Sarlavha",
                                                   "t0_body": "Ekspert matni", "methods": "1-usul\nqadam a\nqadam b\n\n2-usul\nqadam c"},
                     headers={"Accept": "application/json"})
     assert r.get_json()["ok"], r.get_json()
     with app.app_context():
         pt = db.session.get(ProblemType, ptid)
-        assert pt.locked and pt.title == "Ekspert nomi" and len(pt.methods) == 2 and pt.theory[0]["data"]["body"] == "Ekspert matni"
+        assert pt.locked and pt.title == "Ekspert nomi" and pt.theory[0]["data"]["body"] == "Ekspert matni"
+        assert pt.methods == old_methods                              # 20.12: usullar tahrirlanmaydi (formada yo'q)
         fc.load(doc)                                                  # qayta yuklash ekspert matnini bosib ketmaydi
         pt = db.session.get(ProblemType, ptid)
         assert pt.title == "Ekspert nomi" and pt.theory[0]["data"]["body"] == "Ekspert matni"
@@ -195,12 +198,13 @@ def test_ekspert_yangi_dars_va_ai_tur_qoralamasi(app, as_role, monkeypatch):
 
 
 def test_oqituvchi_natijasi_va_tahlil(app, client, as_role):
-    r = client.post("/app/attestatsiya-natija", data={"sana": "2026-11-20", "ball": "78", "otdi": "ha", "savollar": "Savol 1"},
-                    headers={"Accept": "application/json"})
-    assert r.get_json()["ok"]
-    assert client.post("/app/attestatsiya-natija", data={"sana": "2099-01-01", "ball": "120"},
-                       headers={"Accept": "application/json"}).status_code == 422
+    # 20.12: «Attestatsiya natijam» sahifasi olib tashlandi; ilgari yozilgan natijalar admin tahlilida qoladi
+    assert client.get("/app/attestatsiya-natija").status_code == 301
     with app.app_context():
+        from app.models import User
+        uid = db.session.scalar(select(User.id).where(User.phone == "+998901234567"))
+        ai.save_result(uid, date(2026, 11, 20), 78, True, "Savol 1")
+        db.session.commit()
         row = db.session.scalar(select(AttResult))
         assert (row.score, row.passed, row.exam_date, row.questions) == (78, True, date(2026, 11, 20), "Savol 1")
     admin = as_role("admin")
@@ -249,3 +253,129 @@ def test_tur_muharriri_barcha_bloklar_va_nomlar(app, as_role, monkeypatch):
         assert db.session.get(Subtopic, sid).title == "Ekspert dars nomi"
         assert db.session.get(Topic, topic_id).title == "Ekspert mavzu nomi"
         assert db.session.scalar(select(func.count()).where(AuditLog.action == "title_edit")) == 2
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_ekspert_tuzilma_va_dars_sahifasi(app, as_role):
+    """18.12: bo'lim, mavzu, dars yaratish va tahrirlash; dars sahifasi — namuna, javob, usul qo'shish, savollarni
+    tasdiqlash, o'chirish va turga ko'chirish."""
+    from app.models import Section, Topic
+    from app.services import spec_catalog
+    with app.app_context():
+        _tid, (sid, _), _doc = _setup()
+        pt = lf.types_of(sid)[0]
+        rq = Question(subtopic_id=sid, type="open", difficulty="medium", text="Yangi AI savoli", data={}, answer={"value": "5"},
+                      source="ai", status="review", sig="ai:999")
+        loose = Question(subtopic_id=sid, type="open", difficulty="medium", text="Turisiz savol", data={}, answer={"value": "7"},
+                         source="att", status="review", sig="att:999")
+        db.session.add_all([rq, loose])
+        db.session.commit()
+        ptid, rqid, lid = pt.id, rq.id, loose.id
+    e = as_role("expert")
+    r = e.post("/ekspert/bolimlar/yangi", data={"title": "Yangi bo‘lim"})
+    assert r.status_code == 302
+    with app.app_context():
+        sec = db.session.scalar(select(Section).where(Section.title == "Yangi bo‘lim"))
+        assert spec_catalog.expert_code(sec.code)
+        sec_id = sec.id
+    e.post("/ekspert/mavzular/yangi", data={"section": str(sec_id), "title": "Yangi mavzu"})
+    e.post("/ekspert/nom", data={"kind": "section", "id": str(sec_id), "title": "Bo‘lim 2"})
+    with app.app_context():
+        t = db.session.scalar(select(Topic).where(Topic.title == "Yangi mavzu"))
+        assert t.section_id == sec_id and t.is_published and spec_catalog.expert_code(t.code)
+        assert db.session.get(Section, sec_id).title == "Bo‘lim 2"
+    html = e.get(f"/ekspert/dars/{sid}").get_data(as_text=True)                # 20.12: usullar va «Tur qo'shish» yo'q
+    assert "Masala turlari" not in html and "Yechish usullari" not in html and "Tur qo‘shish" not in html
+    assert "Darsning barcha savollari" in html and f"/ekspert/dars/{sid}/savollar" in html
+    html = e.get(f"/ekspert/dars/{sid}/savollar").get_data(as_text=True)
+    assert "Yangi AI savoli" in html and "Turisiz savol" in html and "tasdiqlanmagan" in html
+    assert e.get(f"/ekspert/savol?dars={sid}").status_code == 200
+    assert e.post(f"/ekspert/tur/{ptid}/usul", data={"title": "Yangi usul", "steps": "a\nb"}).status_code == 404
+    e.post(f"/ekspert/dars/savol/{rqid}", data={"action": "approve"})        # 21.12: tipsiz savol tasdiqlanmaydi
+    with app.app_context():
+        assert db.session.get(Question, rqid).status == "review"
+    e.post(f"/ekspert/dars/savol/{rqid}", data={"action": "tip", "ptype": str(ptid), "level": "hard"})
+    e.post(f"/ekspert/dars/savol/{rqid}", data={"action": "approve"})
+    e.post(f"/ekspert/dars/savol/{lid}", data={"action": "tip", "ptype": "new", "level": "easy"})
+    with app.app_context():
+        q = db.session.get(Question, rqid)
+        assert q.status == "approved" and (q.ptype_id, q.difficulty) == (ptid, "hard")
+        new = db.session.get(ProblemType, db.session.get(Question, lid).ptype_id)
+        assert new.subtopic_id == sid and new.title == "C tip" and new.origin == "baza" and new.id != ptid
+    html = e.get(f"/ekspert/dars/{sid}/savollar").get_data(as_text=True)
+    assert "A tip:" in html and "C tip:" in html and "Turga ko‘chirish" not in html and "Qiyin: " in html
+    e.post(f"/ekspert/dars/savol/{lid}", data={"action": "delete"})
+    with app.app_context():
+        assert db.session.get(Question, lid) is None                         # tasdiqlanmagan attestatsiya savoli — o'chdi
+
+
+def test_ekspert_tuzilmani_ochiradi_tartiblaydi_va_kochiradi(app, as_role):
+    """19.12: savolli dars o'chirilsa savollari, turlari va urinishlari tanlangan darsga ko'chadi; darsli mavzu va mavzuli
+    bo'lim o'chmaydi; ↑/↓ tartib; dars boshqa mavzuga «o'tilgan» belgisi bilan ko'chadi."""
+    from app.models import Section, TestAttempt, Topic, UserTopicProgress
+    with app.app_context():
+        tid, (s1, s2), _doc = _setup()
+        uid = demo_user("user").id
+        db.session.add(TestAttempt(user_id=uid, kind="lesson", topic_id=tid, subtopic_id=s1, status="submitted"))
+        db.session.add(UserTopicProgress(user_id=uid, topic_id=tid, status="learn", flags=[f"dars:{s2}", f"mtq:{s2}"],
+                                         lesson_pct=0, fail_streak=0))
+        sec_id = db.session.get(Topic, tid).section_id
+        other = Topic(section_id=sec_id, title="Boshqa mavzu", code="T2", is_published=True, position=5)
+        db.session.add(other)
+        db.session.commit()
+        other_id, n_q = other.id, db.session.scalar(select(func.count()).select_from(Question).where(Question.subtopic_id == s1))
+    e = as_role("expert")
+    r = e.post("/ekspert/tuzilma/ochirish", data={"kind": "lesson", "id": str(s1)}, headers={"Accept": "application/json"})
+    assert r.status_code == 422                                               # savolli dars — ko'chadigan dars kerak
+    r = e.post("/ekspert/tuzilma/ochirish", data={"kind": "topic", "id": str(tid)}, headers={"Accept": "application/json"})
+    assert r.status_code == 422                                               # darsli mavzu o'chmaydi
+    r = e.post("/ekspert/tuzilma/ochirish", data={"kind": "section", "id": str(sec_id)}, headers={"Accept": "application/json"})
+    assert r.status_code == 422
+    r = e.post("/ekspert/tuzilma/ochirish", data={"kind": "lesson", "id": str(s1), "target": str(s2)})
+    assert r.status_code == 302
+    with app.app_context():
+        assert db.session.get(Subtopic, s1) is None
+        assert db.session.scalar(select(func.count()).select_from(Question).where(Question.subtopic_id == s2)) == 2 * n_q
+        assert len(lf.types_of(s2)) == 4 and {pt.origin for pt in lf.types_of(s2)[2:]} == {"baza"}
+        assert db.session.scalar(select(TestAttempt.subtopic_id).where(TestAttempt.user_id == uid)) == s2
+        assert db.session.scalar(select(AuditLog).where(AuditLog.action == "struct_delete", AuditLog.entity_id == "T.01"))
+        db.session.add(Subtopic(topic_id=tid, title="Uchinchi", code="T.03", position=7))
+        db.session.commit()
+        s3 = db.session.scalar(select(Subtopic.id).where(Subtopic.code == "T.03"))
+    e.post("/ekspert/tuzilma/tartib", data={"kind": "lesson", "id": str(s3), "step": "-1"})
+    with app.app_context():
+        assert list(db.session.scalars(select(Subtopic.code).where(Subtopic.topic_id == tid).order_by(Subtopic.position))) == ["T.03", "T.02"]
+    r = e.post("/ekspert/tuzilma/kochirish", data={"kind": "lesson", "id": str(s2), "parent": str(other_id), "qaytish": "dars"})
+    assert r.status_code == 302 and r.headers["Location"].endswith(f"/ekspert/dars/{s2}")      # 20.12: dars sahifasidan
+    with app.app_context():
+        assert db.session.get(Subtopic, s2).topic_id == other_id
+        assert db.session.get(UserTopicProgress, (uid, tid)).flags == []
+        assert db.session.get(UserTopicProgress, (uid, other_id)).flags == [f"dars:{s2}"]
+        assert db.session.scalar(select(TestAttempt.topic_id).where(TestAttempt.user_id == uid)) == other_id
+    e.post("/ekspert/tuzilma/ochirish", data={"kind": "lesson", "id": str(s3)})
+    r = e.post("/ekspert/tuzilma/ochirish", data={"kind": "topic", "id": str(tid)})
+    assert r.status_code == 302
+    with app.app_context():
+        assert db.session.get(Topic, tid) is None and db.session.get(Section, sec_id) is not None
+    # 20.12: ko'chirish va o'chirish dars sahifasida; Mavzular ro'yxatida faqat ↑↓ va «Darsni ochish»
+    html = e.get(f"/ekspert/mavzular?bolim={sec_id}&mavzu={other_id}").get_data(as_text=True)
+    assert "Darsni o‘chirish" not in html and "Darsni ochish" in html and "Yuqoriga" in html
+    html = e.get(f"/ekspert/dars/{s2}").get_data(as_text=True)
+    assert "Darsni tahrirlash" in html and "Darsni o‘chirish" in html and "Mavzuga ko‘chirish" in html and "Savollar ko‘chadigan dars" in html
+
+
+def test_namunaviy_savollar_fayli():
+    """18.12: app/content/namuna_2026.json — har savol to'g'ri shaklda, javob variantlar ichida, rasmlari bor."""
+    import json
+    from pathlib import Path
+
+    from app.services.content_import import check_question
+    root = Path(__file__).resolve().parent.parent
+    items = json.loads((root / "app" / "content" / "namuna_2026.json").read_text(encoding="utf-8"))
+    assert len(items) == 109 and len({x["id"] for x in items}) == 109
+    for it in items:
+        q = {"type": "single", "difficulty": it["difficulty"], "text": it["text"], "data": it["data"], "answer": it["answer"]}
+        assert not check_question(q), it["id"]
+        assert 0 <= it["answer"]["keys"][0] < len(it["data"]["options"]) and len(it["qadamlar"]) >= 1
+        if "image" in it["data"]:
+            assert (root / "app" / "static" / it["data"]["image"]["src"]).exists(), it["id"]

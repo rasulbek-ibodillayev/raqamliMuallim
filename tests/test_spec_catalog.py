@@ -99,6 +99,52 @@ def test_yuklash_va_eskilarini_almashtirish(app):
             _load_seed()
 
 
+def test_ekspert_tuzilmasi_katalog_qayta_yuklansa_saqlanadi(app):
+    """19.12: ekspert o'chirgan dars qayta yaratilmaydi (savollari tanlangan darsda qoladi), tartib va ko'chirilgan joy
+    bosib ketilmaydi; oqim fayli o'chirilgan darsni o'tkazib yuboradi."""
+    from app.services import flow_content as fc
+    from app.services import structure
+    runner = app.test_cli_runner()
+    try:
+        assert runner.invoke(args=["katalog-yuklash"]).exit_code == 0
+        with app.app_context():
+            code = {s.code: s for s in db.session.scalars(select(Subtopic).where(Subtopic.code.like("1.2.1a.%")))}
+            gone, keep = code["1.2.1a.02"], code["1.2.1a.03"]
+            db.session.add(Question(subtopic_id=gone.id, type="open", difficulty="easy", text="Ko‘chadigan savol",
+                                    data={}, answer={"value": "1"}, source="expert", status="approved"))
+            db.session.flush()
+            structure.delete_lesson(gone, None, keep)
+            structure.move(code["1.2.1a.05"], -1, None)                       # 05 → 04 dan oldin
+            t2 = db.session.scalar(select(Topic).where(Topic.code == "2.1"))
+            structure.reparent_lesson(code["1.2.1a.09"], t2, None)
+            sec2 = db.session.scalar(select(Section).where(Section.code == "2"))
+            structure.move(sec2, -1, None)                                     # II bo'lim bir pog'ona yuqoriga
+            db.session.commit()
+            sec_order = list(db.session.scalars(select(Section.id).order_by(Section.position, Section.id)))
+        out = runner.invoke(args=["katalog-yuklash"])
+        assert out.exit_code == 0, out.output
+        with app.app_context():
+            assert _count(Subtopic, Subtopic.code == "1.2.1a.02") == 0          # qayta yaratilmadi
+            keep_id = db.session.scalar(select(Subtopic.id).where(Subtopic.code == "1.2.1a.03"))
+            assert _count(Question, Question.text == "Ko‘chadigan savol", Question.subtopic_id == keep_id) == 1
+            t1 = db.session.scalar(select(Topic).where(Topic.code == "1.2.1a"))
+            order = list(db.session.scalars(select(Subtopic.code).where(Subtopic.topic_id == t1.id).order_by(Subtopic.position)))
+            assert order.index("1.2.1a.05") < order.index("1.2.1a.04") and "1.2.1a.09" not in order
+            assert db.session.scalar(select(Topic.code).join(Subtopic, Subtopic.topic_id == Topic.id)
+                                     .where(Subtopic.code == "1.2.1a.09")) == "2.1"
+            assert list(db.session.scalars(select(Section.id).order_by(Section.position, Section.id))) == sec_order
+            ids, skip = structure.lesson_ids()
+            assert ids["1.2.1a.02"] == keep_id and not skip                    # yuklovchilar ko'chgan darsga yozadi
+            doc = {"darslar": [{"kod": "1.2.1a.02", "turlar": []}]}
+            assert fc.validate(doc) == []                                      # oqim fayli o'chirilgan darsni o'tkazadi
+    finally:
+        with app.app_context():
+            from tests.conftest import _all_tables, _delete, _load_seed
+            db.session.remove()
+            _delete(_all_tables())
+            _load_seed()
+
+
 def test_kursi_yoq_bazada_xato(app, fresh_content):
     out = app.test_cli_runner().invoke(args=["katalog-yuklash"])
     assert out.exit_code != 0 and "Kurs yo'q" in out.output

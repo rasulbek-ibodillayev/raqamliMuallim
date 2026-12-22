@@ -472,42 +472,9 @@ def test_expert_sees_running_out_lessons(app, as_role):
     assert "1 ta darsda o‘qituvchilarga yangi savol tugayapti" in html and name in html and "7 ta o‘qituvchida kam qoldi" in html
 
 
-# ---------------- Admin ----------------
+# ---------------- Admin (21.12: «Fon vazifalari» sahifasi olib tashlandi) ----------------
 
-def test_admin_page_empty_and_worker_warning(app, as_role):
+def test_admin_worker_warning_without_page(app, as_role):
     c = as_role("admin")
-    html = c.get("/admin/vazifalar").text
-    assert "Fon jarayoni ishlamayapti" in html and "hali biror marta ishga tushmagan" in html
     assert "Fon jarayoni ishlamayapti" in c.get("/admin/").text
-
-
-def test_admin_runs_and_deletes(app, as_role):
-    c = as_role("admin")
-    with app.app_context():
-        jobs.ensure_schedule()
-        db.session.add(Job(kind="stock", error="ValueError: <b>x</b>"))
-        db.session.add(Job(kind="yoq", run_at=datetime.now(timezone.utc) + timedelta(days=1)))
-        db.session.commit()
-        cron = db.session.scalar(select(Job.id).where(Job.key == "cron:archive"))
-        dead = db.session.scalar(select(Job.id).where(Job.run_at.is_(None)))
-    html = c.get("/admin/vazifalar").text
-    assert "Eski testlarni siqish" in html and "&lt;b&gt;x" in html and "Navbatda 1 ta vazifa" in html
-    assert "1 ta fon vazifasi xato bilan" in c.get("/admin/").text
-    assert c.post("/admin/vazifalar", data={"id": cron, "action": "run"}).status_code == 302
-    assert c.post("/admin/vazifalar", data={"id": cron, "action": "delete"}).status_code == 400       # jadval o'chirilmaydi
-    for bad in ({"id": "0", "action": "run"}, {"id": "x", "action": "run"}, {"id": cron, "action": "boshqa"}):
-        assert c.post("/admin/vazifalar", data=bad).status_code == 400
-    assert c.post("/admin/vazifalar", data={"id": dead, "action": "delete"}).status_code == 302
-    with app.app_context():
-        assert db.session.get(Job, dead) is None and db.session.get(Job, cron).run_at <= datetime.now(timezone.utc)
-        assert {a for a in db.session.scalars(select(AuditLog.action).where(AuditLog.entity == "job"))} == {"run", "delete"}
-        assert jobs.run_due() == 1
-        assert db.session.get(Job, cron).result["n"] == 0
-    html = c.get("/admin/vazifalar").text
-    assert "Bugun," in html and "0 ta · 0." in html
-    assert "qo‘lda ishga tushirildi" in c.get("/admin/jurnal?tur=job").text
-
-
-@pytest.mark.parametrize("role", ["user", "expert"])
-def test_only_admin(as_role, role):
-    assert as_role(role).get("/admin/vazifalar").status_code == 403
+    assert c.get("/admin/vazifalar").status_code == 404 and c.get("/admin/jurnal").status_code == 404

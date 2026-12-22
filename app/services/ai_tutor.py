@@ -1,39 +1,23 @@
-"""«O'qituvchi rejimi»: o'quvchi «Tushunmadim» bosgan vizual blokni (jadval, rasm, chizma, formula, kod) AI boshqa usulda
-tushuntiradi (docs/talablar-va-yechimlar.md, 12-bo'lim, Tuzatish 01.12.4).
+"""AI tutor (docs/talablar-va-yechimlar.md, 12-bo'lim): o'quvchi savoliga AI xizmati javobi.
 
-- So'rov matni faqat bazadagi blokdan tuziladi (brauzer matn yubormaydi): prompt injection va limitni behuda sarflash yo'q.
-- Xabarlarda foydalanuvchiga oid hech narsa yo'q, shuning uchun AI xizmati keshi (ai_cache) bir blokning n-tushuntirishini
-  hamma o'quvchi uchun BIR MARTA yaratadi: keyingilar keshdan, AI limiti sarflanmaydi. Foydalanuvchi faqat HMAC xesh bilan
-  (AI xizmatining kunlik limiti uchun) uzatiladi.
-- AI xizmati: AI_SERVICE_URL + AI_SERVICE_KEY (ai_service/, 13d): `POST /v1/tushuntirish` (prompt xizmatda, versiyalangan),
-  `POST /v1/javob` ("oqim": true — imzoli token). Ulanmagan yoki band bo'lsa — Unavailable: sahifa AI tutor suhbatini
-  taklif qiladi.
-- AI tutor javobi oqim bilan: brauzer `AI_STREAM_PREFIX<token>` dan EventSource oladi. Serverda nginx shu yo'lni to'g'ridan-
-  to'g'ri AI xizmatining `/v1/oqim/` iga uzatadi (uzun oqim sayt worker'ini band qilmaydi); ishlab chiqishda esa
-  `/app/tutor/oqim/<token>` sayt ichidagi oddiy uzatgich (stream_proxy).
+- AI xizmati: AI_SERVICE_URL + AI_SERVICE_KEY (ai_service/, 13d): `POST /v1/javob` ("oqim": true — imzoli token).
+  Ulanmagan yoki band bo'lsa — Unavailable. Foydalanuvchi faqat HMAC xesh bilan (kunlik limit uchun) uzatiladi.
+- Javob oqim bilan: brauzer `AI_STREAM_PREFIX<token>` dan EventSource oladi. Serverda nginx shu yo'lni to'g'ridan-
+  to'g'ri AI xizmatining `/v1/oqim/` iga uzatadi; ishlab chiqishda `/app/tutor/oqim/<token>` — sayt ichidagi uzatgich
+  (stream_proxy). «O'qituvchi rejimi»dagi blok tushuntirish 20.12 da olib tashlandi.
 """
 import hashlib
 import hmac
 import json
-import re
 import urllib.error
 import urllib.request
 
 from flask import current_app
-from sqlalchemy import select
 
-from ..extensions import db
-from ..models import ContentBlock, Subtopic, Topic
 
-VISUAL = ("table", "image", "mermaid", "formula", "code")
-TRIES = 3                                # bitta blokka nechta turli tushuntirish
 TIMEOUT = 40
-MAX_BLOCK = 4000                         # prompt ichidagi blok matni, belgi
 MAX_QUESTION = 2000
 HISTORY = 6                              # AI tutorga yuboriladigan oldingi xabarlar (qurilmadagi suhbatdan)
-
-KIND_NAME = {"table": "jadval", "image": "rasm", "mermaid": "chizma (sxema)", "formula": "formula", "code": "kod namunasi"}
-SERVICE_KIND = {"table": "jadval", "image": "rasm", "mermaid": "chizma", "formula": "formula", "code": "kod"}
 
 
 class Unavailable(Exception):
@@ -42,92 +26,6 @@ class Unavailable(Exception):
     def __init__(self, reason: str):
         super().__init__(reason)
         self.reason = reason
-
-
-def block_for(block_id: int):
-    """(blok, kichik mavzu, mavzu) — faqat nashr qilingan darsning faol vizual bloki; aks holda None."""
-    row = db.session.execute(
-        select(ContentBlock, Subtopic, Topic).join(Subtopic, ContentBlock.subtopic_id == Subtopic.id)
-        .join(Topic, Subtopic.topic_id == Topic.id)
-        .where(ContentBlock.id == block_id, ContentBlock.is_active.is_(True), ContentBlock.kind.in_(VISUAL),
-               Topic.is_published.is_(True))).first()
-    return tuple(row) if row else None
-
-
-class FlowBlock:
-    """Dars oqimi nazariyasidagi blok (problem_types.theory[n]) — ContentBlock o'rnida «Tushunmadim» uchun."""
-
-    def __init__(self, kind: str, data: dict, context: str):
-        self.kind, self.data, self.context = kind, data or {}, context
-
-
-FLOW_REF = re.compile(r"^t(\d{1,9})-(\d{1,3})$")
-
-
-def flow_block_for(ref: str):
-    """«t<tur>-<n>» → (FlowBlock, kichik mavzu, mavzu) — nashr qilingan mavzuning vizual bloki; aks holda None."""
-    from ..models import ProblemType
-    m = FLOW_REF.match(ref or "")
-    if not m:
-        return None
-    row = db.session.execute(
-        select(ProblemType, Subtopic, Topic).join(Subtopic, ProblemType.subtopic_id == Subtopic.id)
-        .join(Topic, Subtopic.topic_id == Topic.id).where(ProblemType.id == int(m[1]), Topic.is_published.is_(True))).first()
-    if row is None:
-        return None
-    pt, sub, topic = row
-    theory, n = pt.theory or [], int(m[2])
-    if n >= len(theory) or theory[n].get("kind") not in VISUAL:
-        return None
-    prev = next((b for b in reversed(theory[:n]) if b.get("kind") in ("text", "callout")), None)
-    context = " ".join(((prev or {}).get("data", {}).get("body") or "").split())[:1200]
-    return FlowBlock(theory[n]["kind"], theory[n].get("data"), context), sub, topic
-
-
-def find_block(ref):
-    """Dars bloki (son) yoki dars oqimi bloki («t<tur>-<n>»)."""
-    return flow_block_for(ref) if isinstance(ref, str) and not ref.isdigit() else block_for(int(ref))
-
-
-def _svg_labels(svg: str) -> str:
-    return " · ".join(x.strip() for x in re.findall(r"<text[^>]*>([^<]{1,80})</text>", svg or "") if x.strip())[:800]
-
-
-def describe(b: ContentBlock) -> str:
-    """Blok mazmuni oddiy matn ko'rinishida (prompt uchun)."""
-    d = b.data or {}
-    lines = [f"Sarlavha: {d['title']}"] if d.get("title") else []
-    if b.kind == "table":
-        rows = ([d["head"]] if d.get("head") else []) + (d.get("rows") or [])
-        lines += [" | ".join(str(c) for c in r) for r in rows]
-    elif b.kind == "image":
-        lines += [f"Rasm tavsifi: {d.get('alt') or '—'}"] + ([f"Rasm osti yozuvi: {d['caption']}"] if d.get("caption") else [])
-    elif b.kind == "mermaid":
-        if d.get("alt"):
-            lines.append(f"Chizma tavsifi: {d['alt']}")
-        if d.get("code"):
-            lines.append(f"Chizma (Mermaid):\n{d['code']}")
-        elif d.get("svg"):
-            lines.append(f"Chizmadagi yozuvlar: {_svg_labels(d['svg'])}")
-    elif b.kind == "formula":
-        lines.append(f"Formula (TeX): {d.get('tex', '')}")
-    elif b.kind == "code":
-        lines.append(f"Til: {d.get('lang') or 'Python'}\n{d.get('code', '')}")
-    if isinstance(d.get("say"), list) and any(isinstance(x, str) and x.strip() for x in d["say"]):
-        lines.append("O'qituvchi izohlari: " + " ".join(x.strip() for x in d["say"] if isinstance(x, str) and x.strip()))
-    return "\n".join(lines)[:MAX_BLOCK]
-
-
-def _context(b: ContentBlock) -> str:
-    """Blokdan oldingi matn bloki (nima haqida gap ketayotgani) — qisqartirilgan."""
-    if isinstance(b, FlowBlock):
-        return b.context
-    prev = db.session.scalar(
-        select(ContentBlock).where(ContentBlock.subtopic_id == b.subtopic_id, ContentBlock.is_active.is_(True),
-                                   ContentBlock.kind.in_(("text", "callout")), ContentBlock.position <= b.position,
-                                   ContentBlock.id != b.id)
-        .order_by(ContentBlock.position.desc(), ContentBlock.id.desc()).limit(1))
-    return " ".join(((prev.data or {}).get("body") or "").split())[:1200] if prev else ""
 
 
 def _user_hash(user_id: int) -> str:
@@ -152,25 +50,6 @@ def _post(path: str, body: dict | None, timeout: float = TIMEOUT) -> dict:
         raise Unavailable("off") from None
 
 
-def explain_params(b: ContentBlock, sub: Subtopic, topic: Topic, n: int) -> dict:
-    """AI xizmatiga faqat bazadagi blok mazmuni boradi (foydalanuvchiga oid hech narsa yo'q — kesh hamma uchun bitta)."""
-    return {"tur": SERVICE_KIND[b.kind], "n": n, "mavzu": topic.title, "kichik_mavzu": sub.title, "blok": describe(b),
-            "kontekst": _context(b), "topic_id": topic.id}
-
-
-def explain(block_id: int | str, n: int, user_id: int) -> str:
-    """n-tushuntirish matni. LookupError — blok yo'q; Unavailable — AI xizmati ishlamayapti."""
-    found = find_block(block_id)
-    if found is None:
-        raise LookupError(block_id)
-    data = _post("/v1/tushuntirish", explain_params(*found, max(1, min(TRIES, n))) | {"user": _user_hash(user_id)})
-    text = data.get("text")
-    text = text.strip() if isinstance(text, str) else ""
-    if not text:
-        raise Unavailable("error")
-    return text
-
-
 def _history(raw) -> list[dict]:
     """Qurilmadagi suhbatdan oxirgi xabarlar (matn sifatida, qisqartirilgan). Noto'g'ri bandlar tashlab yuboriladi."""
     out = []
@@ -180,10 +59,62 @@ def _history(raw) -> list[dict]:
     return out
 
 
-def start_answer(question: str, history, topic: str | None, user_id: int) -> str:
-    """AI tutor savoli: AI xizmatida oqim so'rovi ochiladi, brauzer uchun oqim manzili qaytadi."""
+# --- RAG-first, 1-qadam: saytning savollar banki (20.12) ---------------------------------------------------------------
+# O'quvchi savoli bankdagi tasdiqlangan savolga matn bo'yicha o'xshasa — model chaqirilmaydi: to'g'ri javob, izoh va
+# yechim qadamlari bankdan. Chegara 20.12 da o'lchangan (pg_trgm similarity): aynan ko'chirilgan savol 1.0, so'zlari
+# o'zgargani 0.57, boshqa savolga noto'g'ri moslik ≤ 0.39.
+BANK_SIM = 0.5
+BANK_MIN_CHARS = 12
+
+
+def _right(q) -> str:
+    """To'g'ri javob matni (variant raqamlari aralashtirilgan bo'lishi mumkin — harf emas, variantning o'zi)."""
+    data, ans = q.data or {}, q.answer or {}
+    if q.type in ("single", "multiple"):
+        opts = data.get("options") or []
+        return "; ".join(str(opts[k]) for k in ans.get("keys", []) if isinstance(k, int) and 0 <= k < len(opts))
+    if q.type == "matching":
+        left, right = data.get("left") or [], data.get("right") or []
+        return "; ".join(f"{left[i]} — {right[r]}" for i, r in enumerate(ans.get("pairs", []))
+                         if i < len(left) and isinstance(r, int) and 0 <= r < len(right))
+    return str(ans.get("value", ""))
+
+
+def bank_answer(question: str) -> dict | None:
+    """Bankdagi eng o'xshash tasdiqlangan savol (similarity ≥ BANK_SIM) javobi — AI xizmati javobi kabi bloklarda:
+    {"bloklar", "manbalar", "tayyor": "bank"}; topilmasa None."""
+    from sqlalchemy import text as sql
+
+    from ..extensions import db
+    from ..models import Question, Subtopic
+    q = (question or "").strip()[:MAX_QUESTION]
+    if len(q) < BANK_MIN_CHARS:
+        return None
+    db.session.execute(sql("SELECT set_config('pg_trgm.similarity_threshold', :t, true)"), {"t": str(BANK_SIM)})
+    row = db.session.execute(sql("SELECT id FROM questions WHERE status = 'approved' AND text % :q "
+                                 "ORDER BY similarity(text, :q) DESC, id LIMIT 1"), {"q": q}).first()
+    if row is None:
+        return None
+    found = db.session.get(Question, row.id)
+    right = _right(found)
+    if not right:
+        return None
+    blocks = [{"t": "p", "text": f"**{found.text.strip()[:400]}**"}, {"t": "p", "text": f"To‘g‘ri javob: **{right}**"}]
+    steps = [s for s in ((found.data or {}).get("steps") or []) if isinstance(s, str) and s.strip()]
+    if steps:
+        blocks.append({"t": "list", "ordered": True, "items": steps})
+    elif found.explanation and found.explanation.strip() not in (f"Javob: {right}.", f"Javob: {right}"):
+        blocks.append({"t": "p", "text": found.explanation.strip()})
+    sub = db.session.get(Subtopic, found.subtopic_id)
+    return {"bloklar": blocks, "manbalar": [{"nom": f"savollar banki · {sub.title}" if sub else "savollar banki", "betlar": []}],
+            "tayyor": "bank"}
+
+
+def start_answer(question: str, history, topic: str | None, user_id: int, llm: bool = False) -> str:
+    """AI tutor savoli: AI xizmatida oqim so'rovi ochiladi, brauzer uchun oqim manzili qaytadi. AI xizmati avval darslikdan
+    tayyor javob qidiradi, topmasa LLM; llm=True («AI bilan batafsil») — to'g'ridan-to'g'ri LLM."""
     data = _post("/v1/javob", {"savol": question.strip()[:MAX_QUESTION], "tarix": _history(history),
-                                "mavzu": (topic or "")[:200], "user": _user_hash(user_id), "oqim": True})
+                                "mavzu": (topic or "")[:200], "user": _user_hash(user_id), "oqim": True, "llm": bool(llm)})
     token = data.get("token")
     if not isinstance(token, str) or not token:
         raise Unavailable("error")

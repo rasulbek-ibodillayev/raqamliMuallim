@@ -6,8 +6,9 @@
    "kod": "2.1.01",
    "turlar": [
     {
-     "nom": "Fon Neyman arxitekturasi",
+     "nom": "Fon Neyman tamoyillari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -75,50 +76,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Arifmetik va mantiqiy amallarni qaysi qurilma bajaradi?",
-       "data": {
-        "options": [
-         "arifmetik-mantiqiy qurilma (AMQ)",
-         "boshqaruv qurilmasi",
-         "operativ xotira",
-         "monitor"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Hisob — AMQ, boshqarish — BQ.",
-        "Javob: arifmetik-mantiqiy qurilma (AMQ)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Buyruqlarni xotiradan olib, bajarilishini boshqaradigan qurilma qaysi?",
-       "data": {
-        "options": [
-         "boshqaruv qurilmasi",
-         "arifmetik-mantiqiy qurilma",
-         "qattiq disk",
-         "skaner"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "BQ buyruqlar ketma-ketligini boshqaradi.",
-        "Javob: boshqaruv qurilmasi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Fon Neyman arxitekturasida buyruqlar qanday bajariladi?",
        "data": {
         "options": [
@@ -163,6 +120,128 @@
       {
        "type": "single",
        "difficulty": "easy",
+       "text": "Fon Neyman tamoyillari qaysi olim nomi bilan bog‘liq?",
+       "data": {
+        "options": [
+         "Jon fon Neyman",
+         "Klod Shennon",
+         "Charlz Bebbij",
+         "Alan Tyuring"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1945-yil, Jon fon Neyman.",
+        "Javob: Jon fon Neyman."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysilari fon Neyman tamoyillariga kiradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "dastur ma’lumotlar bilan birga xotirada saqlanadi",
+         "axborot ikkilik kodda ifodalanadi",
+         "buyruqlar ketma-ket bajariladi",
+         "har bir dastur alohida protsessorda ishlaydi",
+         "xotiraga faqat bir marta yoziladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Asosiy tamoyillar: ikkilik kodlash, dastur xotirada saqlanishi, buyruqlarning ketma-ket bajarilishi, xotira manzillanishi.",
+        "Har dastur uchun alohida protsessor va bir marta yoziladigan xotira — tamoyil emas."
+       ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Buyruqlar xotiradan birin-ketin olinib, odam aralashuvisiz bajarilishi fon Neymanning qaysi tamoyili?",
+       "qadamlar": [
+        "Bir jinslilik — dastur va ma’lumot bitta xotirada; manzillilik — xotira kataklari raqamlangan.",
+        "Buyruqlarning ketma-ket bajarilishi — dasturiy boshqaruv."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "dasturiy boshqaruv tamoyili",
+         "xotiraning bir jinsliligi tamoyili",
+         "manzillilik tamoyili",
+         "ikkilik kodlash tamoyili"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Fon Neyman sxemasidagi qurilmalar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Arifmetik va mantiqiy amallarni qaysi qurilma bajaradi?",
+       "data": {
+        "options": [
+         "arifmetik-mantiqiy qurilma (AMQ)",
+         "boshqaruv qurilmasi",
+         "operativ xotira",
+         "monitor"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hisob — AMQ, boshqarish — BQ.",
+        "Javob: arifmetik-mantiqiy qurilma (AMQ)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Buyruqlarni xotiradan olib, bajarilishini boshqaradigan qurilma qaysi?",
+       "data": {
+        "options": [
+         "boshqaruv qurilmasi",
+         "arifmetik-mantiqiy qurilma",
+         "qattiq disk",
+         "skaner"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "BQ buyruqlar ketma-ketligini boshqaradi.",
+        "Javob: boshqaruv qurilmasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "Sxemada ma’lumot qaysi qurilmadan protsessorga kirib keladi?",
        "data": {
         "options": [
@@ -206,29 +285,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Fon Neyman tamoyillari qaysi olim nomi bilan bog‘liq?",
-       "data": {
-        "options": [
-         "Jon fon Neyman",
-         "Klod Shennon",
-         "Charlz Bebbij",
-         "Alan Tyuring"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1945-yil, Jon fon Neyman.",
-        "Javob: Jon fon Neyman."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Protsessor va xotira orasida ma’lumot qaysi yo‘l orqali almashadi?",
        "data": {
         "options": [
@@ -272,7 +329,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Qaysi qurilma Fon Neyman sxemasidagi «xotira» blokiga mos?",
        "data": {
         "options": [
@@ -290,6 +347,37 @@
        "qadamlar": [
         "Dastur va ma’lumotlar — xotirada.",
         "Javob: operativ xotira."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "Fon Neyman arxitekturasidagi qurilmani vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "arifmetik-mantiqiy qurilma (AMQ)",
+         "boshqarish qurilmasi",
+         "xotira",
+         "kiritish-chiqarish qurilmalari"
+        ],
+        "right": [
+         "buyruqlarni o‘qib, qurilmalar ishini muvofiqlashtiradi",
+         "hisoblash va mantiqiy amallarni bajaradi",
+         "axborotni kiritadi va natijani chiqaradi",
+         "dastur va ma’lumotlarni saqlaydi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Fon Neyman sxemasi: AMQ, boshqarish qurilmasi, xotira, kiritish va chiqarish.",
+        "AMQ va boshqarish qurilmasi birgalikda protsessorni tashkil etadi."
        ]
       }
      ]
@@ -324,8 +412,9 @@
    "kod": "2.1.02",
    "turlar": [
     {
-     "nom": "Sistemali blok ichidagi qurilmalar",
+     "nom": "Sistemali blok tarkibi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -371,50 +460,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Kompyuterning barcha ichki qurilmalarini tutashtiruvchi asosiy plata qanday ataladi?",
-       "data": {
-        "options": [
-         "ona (tizim) plata",
-         "videokarta",
-         "tarmoq kartasi",
-         "ta’minot bloki"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Motherboard — ona plata.",
-        "Javob: ona (tizim) plata."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Qurilmalarni zarur kuchlanishdagi tok bilan ta’minlovchi qism qaysi?",
-       "data": {
-        "options": [
-         "ta’minot bloki",
-         "ona plata",
-         "protsessor",
-         "kesh-xotira"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Power supply — ta’minot bloki.",
-        "Javob: ta’minot bloki."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Qaysi qurilma sistemali blok ichida joylashmaydi?",
        "data": {
         "options": [
@@ -454,6 +499,128 @@
        "qadamlar": [
         "Periferiya qurilmalari tashqarida.",
         "Javob: protsessor, operativ xotira, videokarta."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Sistemali blok ichidagi qurilmalar to‘plamini toping: 1) ta’minot bloki 2) ona plata 3) klaviatura 4) qattiq disk 5) monitor",
+       "data": {
+        "options": [
+         "1, 2, 4",
+         "1, 2, 3",
+         "2, 4, 5",
+         "1, 3, 4, 5"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Klaviatura va monitor — tashqarida.",
+        "Javob: 1, 2, 4."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi qurilma periferiya qurilmasi hisoblanadi?",
+       "data": {
+        "options": [
+         "sichqoncha",
+         "ona plata",
+         "protsessor",
+         "ta’minot bloki"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Periferiya — blokdan tashqaridagi qurilmalar.",
+        "Javob: sichqoncha."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi qurilmalar odatda sistemali blok ichida joylashadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "protsessor",
+         "operativ xotira",
+         "qattiq disk",
+         "monitor",
+         "klaviatura"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sistemali blok ichida: ona plata, protsessor, operativ xotira, disklar, ta’minot bloki.",
+        "Monitor va klaviatura — tashqi (periferik) qurilmalar."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ichki qurilmalar vazifasi va joylashuvi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kompyuterning barcha ichki qurilmalarini tutashtiruvchi asosiy plata qanday ataladi?",
+       "data": {
+        "options": [
+         "ona (tizim) plata",
+         "videokarta",
+         "tarmoq kartasi",
+         "ta’minot bloki"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Motherboard — ona plata.",
+        "Javob: ona (tizim) plata."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qurilmalarni zarur kuchlanishdagi tok bilan ta’minlovchi qism qaysi?",
+       "data": {
+        "options": [
+         "ta’minot bloki",
+         "ona plata",
+         "protsessor",
+         "kesh-xotira"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Power supply — ta’minot bloki.",
+        "Javob: ta’minot bloki."
        ]
       },
       {
@@ -503,28 +670,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Sistemali blok ichidagi qurilmalar to‘plamini toping: 1) ta’minot bloki 2) ona plata 3) klaviatura 4) qattiq disk 5) monitor",
-       "data": {
-        "options": [
-         "1, 2, 4",
-         "1, 2, 3",
-         "2, 4, 5",
-         "1, 3, 4, 5"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Klaviatura va monitor — tashqarida.",
-        "Javob: 1, 2, 4."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Tovush kartasi qayerda joylashadi?",
        "data": {
         "options": [
@@ -568,29 +713,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi qurilma periferiya qurilmasi hisoblanadi?",
-       "data": {
-        "options": [
-         "sichqoncha",
-         "ona plata",
-         "protsessor",
-         "ta’minot bloki"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Periferiya — blokdan tashqaridagi qurilmalar.",
-        "Javob: sichqoncha."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Protsessor qaysi qismga o‘rnatiladi?",
        "data": {
         "options": [
@@ -609,6 +732,59 @@
         "Sokket — protsessor uyasi.",
         "Javob: ona plataga (sokketga)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Sistemali blok qismini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "ona (tizim) plata",
+         "ta’minot bloki",
+         "sovutgich (kuler)",
+         "videokarta"
+        ],
+        "right": [
+         "barcha ichki qurilmalarni tutashtiradi",
+         "protsessor va qurilmalarni sovutadi",
+         "qurilmalarni kerakli kuchlanish bilan ta’minlaydi",
+         "tasvirni hosil qilib monitorga uzatadi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har qismning asosiy ishini eslang.",
+        "Ona plata — bog‘lovchi; ta’minot bloki — tok; kuler — sovutish; videokarta — tasvir."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Kompyuter yoqilganda ventilyatorlar aylanadi, lekin tasvir chiqmaydi; monitor va kabel boshqa kompyuterda ishlaydi. Avval qaysi ichki qurilmalar tekshiriladi?",
+       "qadamlar": [
+        "Tasvirsiz ishga tushmaslikning odatiy sababi — operativ xotira yoki videokarta kontakti.",
+        "Disk nosoz bo‘lsa ham dastlabki ekran ko‘rinadi; klaviatura va karnay tashqi qurilma."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "qattiq disk va DVD-privod",
+         "operativ xotira va videokarta",
+         "klaviatura va sichqoncha",
+         "tovush kartasi va karnay"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -642,8 +818,9 @@
    "kod": "2.1.03",
    "turlar": [
     {
-     "nom": "Protsessor va uning xarakteristikalari",
+     "nom": "Protsessor xarakteristikalari va konfiguratsiya",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -710,51 +887,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Registr nimadan tashkil topgan?",
-       "data": {
-        "options": [
-         "triggerlardan",
-         "kondensatorlardan",
-         "magnit disklardan",
-         "lazer nurlaridan"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Trigger — 1 bitli xotira elementi.",
-        "Javob: triggerlardan."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Protsessor ichidagi eng tez xotira qaysi?",
-       "data": {
-        "options": [
-         "registrlar",
-         "qattiq disk",
-         "flesh xotira",
-         "DVD disk"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Tezlik: registr > kesh > RAM > disk.",
-        "Javob: registrlar."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "64 razryadli protsessor nimani bildiradi?",
        "data": {
         "options": [
@@ -772,28 +905,6 @@
        "qadamlar": [
         "Razryad — bir martada ishlanadigan bitlar.",
         "Javob: bir taktda 64 bitli ma’lumotni qayta ishlaydi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Kesh-xotira nima uchun kerak?",
-       "data": {
-        "options": [
-         "protsessor va operativ xotira orasida tez almashish uchun",
-         "fayllarni uzoq saqlash uchun",
-         "internetga ulanish uchun",
-         "chop etish uchun"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Kesh — tez bufer.",
-        "Javob: protsessor va operativ xotira orasida tez almashish uchun."
        ]
       },
       {
@@ -842,29 +953,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Trigger nechta bit axborotni saqlaydi?",
-       "data": {
-        "options": [
-         "bitta bitni",
-         "bir baytni",
-         "bir Kbaytni",
-         "hech nimani"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Trigger — ikki holatli element.",
-        "Javob: bitta bitni."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Kompyuter razryadini (32/64 bit) Windows da qaysi bandda ko‘rish mumkin?",
        "data": {
         "options": [
@@ -907,6 +996,159 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Protsessor xarakteristikasini ma’nosi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "takt chastotasi",
+         "razryadliligi",
+         "kesh xotira",
+         "yadrolar soni"
+        ],
+        "right": [
+         "parallel bajariladigan hisoblash bloklari soni",
+         "protsessor ichidagi tezkor oraliq xotira",
+         "bir sekunddagi taktlar soni (GHz)",
+         "bir vaqtda ishlov beriladigan bitlar soni"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har xarakteristika protsessor tezligiga qanday ta’sir qilishini eslang.",
+        "Chastota — taktlar, razryad — bitlar, kesh — tezkor xotira, yadro — parallel ishlash."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari protsessor xarakteristikalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "takt chastotasi",
+         "razryadliligi",
+         "kesh xotira hajmi",
+         "ekran diagonali",
+         "chop etish tezligi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Protsessor: chastota, razryad, kesh, yadrolar soni.",
+        "Diagonal — monitor, chop etish tezligi — printer xarakteristikasi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Protsessor tuzilishi: registr, trigger, kesh",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Registr nimadan tashkil topgan?",
+       "data": {
+        "options": [
+         "triggerlardan",
+         "kondensatorlardan",
+         "magnit disklardan",
+         "lazer nurlaridan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Trigger — 1 bitli xotira elementi.",
+        "Javob: triggerlardan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Protsessor ichidagi eng tez xotira qaysi?",
+       "data": {
+        "options": [
+         "registrlar",
+         "qattiq disk",
+         "flesh xotira",
+         "DVD disk"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tezlik: registr > kesh > RAM > disk.",
+        "Javob: registrlar."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kesh-xotira nima uchun kerak?",
+       "data": {
+        "options": [
+         "protsessor va operativ xotira orasida tez almashish uchun",
+         "fayllarni uzoq saqlash uchun",
+         "internetga ulanish uchun",
+         "chop etish uchun"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kesh — tez bufer.",
+        "Javob: protsessor va operativ xotira orasida tez almashish uchun."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Trigger nechta bit axborotni saqlaydi?",
+       "data": {
+        "options": [
+         "bitta bitni",
+         "bir baytni",
+         "bir Kbaytni",
+         "hech nimani"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Trigger — ikki holatli element.",
+        "Javob: bitta bitni."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Protsessorning ikki asosiy qismi qaysi?",
@@ -927,6 +1169,21 @@
         "AMQ + BQ = protsessor.",
         "Javob: arifmetik-mantiqiy qurilma va boshqaruv qurilmasi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bitta trigger 1 bit saqlaydi. 8 ta 64 razryadli registr qurish uchun nechta trigger kerak?",
+       "qadamlar": [
+        "Bitta registr — 64 ta trigger.",
+        "8 · 64 = 512."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "512"
+       }
       }
      ]
     }
@@ -960,8 +1217,9 @@
    "kod": "2.1.04",
    "turlar": [
     {
-     "nom": "Xotira turlari",
+     "nom": "Xotira turlari va xossalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1029,6 +1287,112 @@
       {
        "type": "single",
        "difficulty": "easy",
+       "text": "Operativ xotiraning boshqa nomi qaysi?",
+       "data": {
+        "options": [
+         "RAM (OZU)",
+         "ROM (PZU)",
+         "BIOS",
+         "HDD"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Random Access Memory — operativ xotira.",
+        "Javob: RAM (OZU)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Tezligi bo‘yicha xotiralar to‘g‘ri tartiblangan qatorni toping (tezdan sekinga).",
+       "data": {
+        "options": [
+         "registr, kesh, operativ xotira, qattiq disk",
+         "qattiq disk, kesh, registr, operativ xotira",
+         "operativ xotira, registr, qattiq disk, kesh",
+         "kesh, qattiq disk, registr, operativ xotira"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Protsessorga yaqin — tezroq.",
+        "Javob: registr, kesh, operativ xotira, qattiq disk."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "BIOS qaysi xotirada saqlanadi?",
+       "data": {
+        "options": [
+         "doimiy xotirada (ROM)",
+         "operativ xotirada",
+         "kesh-xotirada",
+         "registrda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "BIOS — o‘chganda ham saqlanishi kerak.",
+        "Javob: doimiy xotirada (ROM)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Xotira turini xossasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "operativ xotira (RAM)",
+         "doimiy xotira (ROM)",
+         "kesh xotira",
+         "qattiq disk"
+        ],
+        "right": [
+         "BIOS saqlanadi, faqat o‘qiladi",
+         "tok o‘chsa ma’lumot yo‘qoladi",
+         "fayllar uzoq muddat saqlanadi",
+         "protsessor va RAM orasidagi eng tezkor xotira"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Xotiralarni tezligi va saqlash muddati bo‘yicha ajrating.",
+        "RAM — vaqtinchalik, ROM — BIOS, kesh — eng tez, disk — fayllar."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Tashqi xotira qurilmalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
        "text": "Fayllar kompyuterning qayerida saqlanadi?",
        "data": {
         "options": [
@@ -1050,7 +1414,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "SSD ning HDD dan afzalligi qaysi?",
        "data": {
         "options": [
@@ -1072,7 +1436,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Standart DVD disk hajmi qancha?",
        "data": {
         "options": [
@@ -1116,7 +1480,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Flesh-diskni formatlashda fayl tizimi qaysi bandda tanlanadi?",
        "data": {
         "options": [
@@ -1134,50 +1498,6 @@
        "qadamlar": [
         "NTFS/FAT32 — fayl tizimi.",
         "Javob: «Файловая система»."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Operativ xotiraning boshqa nomi qaysi?",
-       "data": {
-        "options": [
-         "RAM (OZU)",
-         "ROM (PZU)",
-         "BIOS",
-         "HDD"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Random Access Memory — operativ xotira.",
-        "Javob: RAM (OZU)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Tezligi bo‘yicha xotiralar to‘g‘ri tartiblangan qatorni toping (tezdan sekinga).",
-       "data": {
-        "options": [
-         "registr, kesh, operativ xotira, qattiq disk",
-         "qattiq disk, kesh, registr, operativ xotira",
-         "operativ xotira, registr, qattiq disk, kesh",
-         "kesh, qattiq disk, registr, operativ xotira"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Protsessorga yaqin — tezroq.",
-        "Javob: registr, kesh, operativ xotira, qattiq disk."
        ]
       },
       {
@@ -1205,28 +1525,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "BIOS qaysi xotirada saqlanadi?",
-       "data": {
-        "options": [
-         "doimiy xotirada (ROM)",
-         "operativ xotirada",
-         "kesh-xotirada",
-         "registrda"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "BIOS — o‘chganda ham saqlanishi kerak.",
-        "Javob: doimiy xotirada (ROM)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Flesh-disk qaysi xotira turiga kiradi?",
        "data": {
         "options": [
@@ -1244,6 +1542,31 @@
        "qadamlar": [
         "Olinadigan uzoq muddatli xotira.",
         "Javob: tashqi xotira."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari tashqi (uzoq muddatli) xotira qurilmalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "qattiq disk (HDD)",
+         "SSD",
+         "flesh-disk",
+         "operativ xotira",
+         "protsessor registrlari"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Tashqi xotira tok o‘chganda ham ma’lumotni saqlaydi.",
+        "Operativ xotira va registrlar — ichki, vaqtinchalik."
        ]
       }
      ]
@@ -1278,8 +1601,9 @@
    "kod": "2.1.05",
    "turlar": [
     {
-     "nom": "Kiritish qurilmalari va klaviatura",
+     "nom": "Kiritish qurilmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1347,50 +1671,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Kursordan o‘ngdagi belgini qaysi tugma o‘chiradi?",
-       "data": {
-        "options": [
-         "Delete",
-         "Backspace",
-         "Tab",
-         "Esc"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Delete — o‘ng tomon.",
-        "Javob: Delete."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Faqat bosh harflarni yozish rejimini qaysi tugma yoqadi?",
-       "data": {
-        "options": [
-         "Caps Lock",
-         "Shift",
-         "Num Lock",
-         "Alt"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Caps Lock — doimiy, Shift — bosib turilganda.",
-        "Javob: Caps Lock."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Klaviaturalar kompyuterga ulanishiga ko‘ra qanday turlarga bo‘linadi?",
        "data": {
         "options": [
@@ -1430,50 +1710,6 @@
        "qadamlar": [
         "Printer — chiqarish qurilmasi.",
         "Javob: printer."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Enter tugmasining vazifasi qaysi?",
-       "data": {
-        "options": [
-         "buyruq yoki amalni tasdiqlash",
-         "belgini o‘chirish",
-         "bosh harf yozish",
-         "dasturni yopish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Enter — tasdiqlash, yangi qator.",
-        "Javob: buyruq yoki amalni tasdiqlash."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Tugmalar va vazifalarni moslang: 1) Shift 2) Backspace 3) Enter 4) Delete; a) chapdagi belgini o‘chirish b) tasdiqlash c) o‘ngdagi belgini o‘chirish e) bosh harf yoki raqam ustidagi belgi",
-       "data": {
-        "options": [
-         "1-e, 2-a, 3-b, 4-c",
-         "1-a, 2-e, 3-b, 4-c",
-         "1-e, 2-c, 3-b, 4-a",
-         "1-b, 2-a, 3-e, 4-c"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Backspace — chap, Delete — o‘ng.",
-        "Javob: 1-e, 2-a, 3-b, 4-c."
        ]
       },
       {
@@ -1521,8 +1757,152 @@
        ]
       },
       {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari kiritish qurilmalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "skaner",
+         "sichqoncha",
+         "mikrofon",
+         "printer",
+         "monitor"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Kiritish qurilmasi axborotni kompyuterga uzatadi.",
+        "Printer va monitor — chiqarish qurilmalari."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Faqat kiritish qurilmalari sanalgan qatorni toping.",
+       "qadamlar": [
+        "Plotter, proyektor va karnay — chiqarish qurilmalari.",
+        "Ular yo‘q qator: skaner, digitayzer, veb-kamera."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "skaner, plotter, mikrofon",
+         "skaner, digitayzer, veb-kamera",
+         "sichqoncha, proyektor, klaviatura",
+         "karnay, mikrofon, trekbol"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Klaviatura tugmalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
+       "text": "Kursordan o‘ngdagi belgini qaysi tugma o‘chiradi?",
+       "data": {
+        "options": [
+         "Delete",
+         "Backspace",
+         "Tab",
+         "Esc"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Delete — o‘ng tomon.",
+        "Javob: Delete."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Faqat bosh harflarni yozish rejimini qaysi tugma yoqadi?",
+       "data": {
+        "options": [
+         "Caps Lock",
+         "Shift",
+         "Num Lock",
+         "Alt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Caps Lock — doimiy, Shift — bosib turilganda.",
+        "Javob: Caps Lock."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Enter tugmasining vazifasi qaysi?",
+       "data": {
+        "options": [
+         "buyruq yoki amalni tasdiqlash",
+         "belgini o‘chirish",
+         "bosh harf yozish",
+         "dasturni yopish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Enter — tasdiqlash, yangi qator.",
+        "Javob: buyruq yoki amalni tasdiqlash."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Tugmalar va vazifalarni moslang: 1) Shift 2) Backspace 3) Enter 4) Delete; a) chapdagi belgini o‘chirish b) tasdiqlash c) o‘ngdagi belgini o‘chirish e) bosh harf yoki raqam ustidagi belgi",
+       "data": {
+        "options": [
+         "1-e, 2-a, 3-b, 4-c",
+         "1-a, 2-e, 3-b, 4-c",
+         "1-e, 2-c, 3-b, 4-a",
+         "1-b, 2-a, 3-e, 4-c"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Backspace — chap, Delete — o‘ng.",
+        "Javob: 1-e, 2-a, 3-b, 4-c."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "Tab tugmasi matnda nima qiladi?",
        "data": {
         "options": [
@@ -1563,6 +1943,37 @@
         "Escape — chiqish, bekor qilish.",
         "Javob: amalni bekor qilish."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Klaviatura tugmasini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Delete",
+         "Backspace",
+         "Caps Lock",
+         "Esc"
+        ],
+        "right": [
+         "joriy amalni bekor qiladi",
+         "kursordan chapdagi belgini o‘chiradi",
+         "kursordan o‘ngdagi belgini o‘chiradi",
+         "bosh harflar rejimini yoqadi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "O‘chirish tugmalarini yo‘nalishi bo‘yicha ajrating.",
+        "Delete — o‘ngdagi, Backspace — chapdagi; Caps Lock — bosh harf; Esc — bekor qilish."
+       ]
       }
      ]
     }
@@ -1596,8 +2007,9 @@
    "kod": "2.1.06",
    "turlar": [
     {
-     "nom": "Chiqarish qurilmalari",
+     "nom": "Printerlar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1664,29 +2076,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi qurilma faqat chiqarish qurilmasi?",
-       "data": {
-        "options": [
-         "proyektor",
-         "skaner",
-         "klaviatura",
-         "mikrofon"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Proyektor tasvirni ekranga chiqaradi.",
-        "Javob: proyektor."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Lazerli printer qaysi xususiyati bilan ajralib turadi?",
        "data": {
         "options": [
@@ -1708,7 +2098,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Printer chop etish sifati qaysi birlikda o‘lchanadi?",
        "data": {
         "options": [
@@ -1726,6 +2116,118 @@
        "qadamlar": [
         "dpi — dyuymdagi nuqtalar.",
         "Javob: dpi — dyuymdagi nuqtalar."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Siyoh tomchilarini purkab chop etuvchi printer qaysi?",
+       "data": {
+        "options": [
+         "purkagichli (siyohli) printer",
+         "lazerli printer",
+         "matritsali printer",
+         "plotter"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Inkjet — purkagichli.",
+        "Javob: purkagichli (siyohli) printer."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Matritsali printer qanday chop etadi?",
+       "data": {
+        "options": [
+         "ignalar lenta orqali qog‘ozga uriladi",
+         "siyoh purkaydi",
+         "lazer nuri va toner bilan",
+         "termo qog‘ozni qizdiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Matritsa — ignalar to‘plami.",
+        "Javob: ignalar lenta orqali qog‘ozga uriladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Printer tezligi qanday o‘lchanadi?",
+       "data": {
+        "options": [
+         "sahifa/daqiqa",
+         "dpi",
+         "GHz",
+         "Mbayt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tezlik — vaqt birligida sahifalar.",
+        "Javob: sahifa/daqiqa."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Lazerli printer kartriji 5% to‘ldirishda 3000 betga yetadi. Har bet 15% to‘ldirilsa, u taxminan necha betga yetadi?",
+       "qadamlar": [
+        "Toner sarfi 15 : 5 = 3 marta ortadi.",
+        "3000 : 3 = 1000 bet."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1000"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Boshqa chiqarish qurilmalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi qurilma faqat chiqarish qurilmasi?",
+       "data": {
+        "options": [
+         "proyektor",
+         "skaner",
+         "klaviatura",
+         "mikrofon"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Proyektor tasvirni ekranga chiqaradi.",
+        "Javob: proyektor."
        ]
       },
       {
@@ -1796,51 +2298,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Siyoh tomchilarini purkab chop etuvchi printer qaysi?",
-       "data": {
-        "options": [
-         "purkagichli (siyohli) printer",
-         "lazerli printer",
-         "matritsali printer",
-         "plotter"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Inkjet — purkagichli.",
-        "Javob: purkagichli (siyohli) printer."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Matritsali printer qanday chop etadi?",
-       "data": {
-        "options": [
-         "ignalar lenta orqali qog‘ozga uriladi",
-         "siyoh purkaydi",
-         "lazer nuri va toner bilan",
-         "termo qog‘ozni qizdiradi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Matritsa — ignalar to‘plami.",
-        "Javob: ignalar lenta orqali qog‘ozga uriladi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Qaysi qurilma ham chiqarish qurilmasi?",
        "data": {
         "options": [
@@ -1861,25 +2319,59 @@
        ]
       },
       {
-       "type": "single",
+       "type": "matching",
        "difficulty": "easy",
-       "text": "Printer tezligi qanday o‘lchanadi?",
+       "text": "Chiqarish qurilmasini u beradigan natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "monitor",
+         "printer",
+         "karnay (kolonka)",
+         "plotter"
+        ],
+        "right": [
+         "tasvir ekranda",
+         "matn va rasm qog‘ozda",
+         "katta formatdagi chizmalar",
+         "tovush"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har qurilma natijani qaysi ko‘rinishda berishini eslang.",
+        "Monitor — ekran, printer — qog‘oz, karnay — tovush, plotter — chizma."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysilari faqat chiqarish qurilmalari? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "sahifa/daqiqa",
-         "dpi",
-         "GHz",
-         "Mbayt"
+         "proyektor",
+         "printer",
+         "karnay",
+         "sensorli ekran",
+         "skaner"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Tezlik — vaqt birligida sahifalar.",
-        "Javob: sahifa/daqiqa."
+        "Faqat chiqarish — axborotni faqat foydalanuvchiga beradi.",
+        "Sensorli ekran — ham kiritish, ham chiqarish; skaner — kiritish."
        ]
       }
      ]
@@ -1914,8 +2406,9 @@
    "kod": "2.1.07",
    "turlar": [
     {
-     "nom": "Portlar va interfeyslar",
+     "nom": "Simli portlar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1960,7 +2453,7 @@
      "savollar": [
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Flesh-diskka ma’lumot ko‘chirish tezligini cheklovchi asosiy omil qaysi?",
        "data": {
         "options": [
@@ -2026,7 +2519,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "USB 3.0 ning USB 2.0 dan asosiy farqi nima?",
        "data": {
         "options": [
@@ -2048,7 +2541,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "VGA porti nima uchun ishlatiladi?",
        "data": {
         "options": [
@@ -2092,28 +2585,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Simsiz qurilmalarni yaqin masofada ulovchi interfeys qaysi?",
-       "data": {
-        "options": [
-         "Bluetooth",
-         "VGA",
-         "RJ-45",
-         "PS/2"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Bluetooth — qisqa masofali radio aloqa.",
-        "Javob: Bluetooth."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "PS/2 porti nima uchun ishlatilgan?",
        "data": {
@@ -2132,28 +2603,6 @@
        "qadamlar": [
         "PS/2 — eski klaviatura/sichqoncha porti.",
         "Javob: klaviatura va sichqoncha ulash uchun."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Wi-Fi qanday ulanish?",
-       "data": {
-        "options": [
-         "simsiz tarmoq ulanishi",
-         "simli video ulanish",
-         "audio kabel",
-         "USB kabel"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Wi-Fi — simsiz lokal tarmoq.",
-        "Javob: simsiz tarmoq ulanishi."
        ]
       },
       {
@@ -2180,7 +2629,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Telefon liniyasi (modem) qaysi uyaga ulanadi?",
        "data": {
         "options": [
@@ -2199,6 +2648,130 @@
         "RJ-11 — telefon, RJ-45 — tarmoq.",
         "Javob: RJ-11."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Port yoki interfeysni unga ulanadigan qurilma bilan moslashtiring.",
+       "data": {
+        "left": [
+         "RJ-45",
+         "HDMI",
+         "USB",
+         "3,5 mm audio"
+        ],
+        "right": [
+         "tarmoq kabeli (Ethernet)",
+         "quloqchin yoki karnay",
+         "flesh-disk, sichqoncha, klaviatura",
+         "monitor yoki televizor (tasvir va tovush)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Port shakli va vazifasini eslang.",
+        "RJ-45 — tarmoq; HDMI — raqamli tasvir va tovush; USB — universal; 3,5 mm — audio."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Simsiz interfeyslar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Simsiz qurilmalarni yaqin masofada ulovchi interfeys qaysi?",
+       "data": {
+        "options": [
+         "Bluetooth",
+         "VGA",
+         "RJ-45",
+         "PS/2"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bluetooth — qisqa masofali radio aloqa.",
+        "Javob: Bluetooth."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Wi-Fi qanday ulanish?",
+       "data": {
+        "options": [
+         "simsiz tarmoq ulanishi",
+         "simli video ulanish",
+         "audio kabel",
+         "USB kabel"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Wi-Fi — simsiz lokal tarmoq.",
+        "Javob: simsiz tarmoq ulanishi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari simsiz ulanish texnologiyalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Wi-Fi",
+         "Bluetooth",
+         "NFC",
+         "HDMI",
+         "RJ-45"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Simsiz texnologiyalar radio to‘lqinlardan foydalanadi.",
+        "HDMI va RJ-45 — kabel bilan ulanadi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Telefonni terminalga 2–3 sm yaqinlashtirib to‘lov qilinadi. Bu qaysi simsiz texnologiya? Qisqartmasini yozing.",
+       "qadamlar": [
+        "Bluetooth va Wi-Fi metrlab masofada ishlaydi.",
+        "Bir necha santimetrda ishlaydigani — NFC."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "NFC"
+       }
       }
      ]
     }
@@ -2232,8 +2805,9 @@
    "kod": "2.1.08",
    "turlar": [
     {
-     "nom": "Qurilmani tavsifidan aniqlash",
+     "nom": "Ichki qurilmani tavsifidan aniqlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2323,28 +2897,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "«Ma’lumotni uzoq muddat saqlaydi, o‘chganda ham yo‘qolmaydi» — bu nima?",
-       "data": {
-        "options": [
-         "qattiq disk",
-         "operativ xotira",
-         "kesh-xotira",
-         "registr"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Uzoq muddat — disk.",
-        "Javob: qattiq disk."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "«Qurilmalarni elektr energiyasi bilan ta’minlaydi va kuchlanishni moslashtiradi» — bu nima?",
        "data": {
         "options": [
@@ -2388,29 +2940,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "«Raqamli signalni telefon liniyasi uchun analog signalga va aksincha o‘giradi» — bu nima?",
-       "data": {
-        "options": [
-         "modem",
-         "router",
-         "skaner",
-         "printer"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Modulyator-demodulyator.",
-        "Javob: modem."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
+       "difficulty": "hard",
        "text": "Tavsiflardan qaysilari sistemali blok ichidagi qurilmalar: 1) uzoq saqlaydi 2) qurilmalarni bog‘laydi 3) matn kiritadi 4) tasvirni ishlaydi 5) natijani ko‘rsatadi 6) tok beradi",
        "data": {
         "options": [
@@ -2450,6 +2980,112 @@
        "qadamlar": [
         "Tovush — tovush kartasi.",
         "Javob: tovush kartasi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«Protsessor yonida joylashgan, tez-tez kerak bo‘ladigan ma’lumotlar uchun juda tez xotira» — bu nima?",
+       "data": {
+        "options": [
+         "kesh-xotira",
+         "qattiq disk",
+         "flesh-disk",
+         "DVD"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kesh — tez bufer.",
+        "Javob: kesh-xotira."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tavsifni qurilma bilan moslashtiring.",
+       "data": {
+        "left": [
+         "«Tasvirlarni qayta ishlaydi va monitorga uzatadi»",
+         "«Kompyuterni tarmoqqa ulaydi»",
+         "«Dastur buyruqlarini bajaradi va hisoblaydi»",
+         "«Ishlayotgan dastur va ma’lumotlarni vaqtincha saqlaydi»"
+        ],
+        "right": [
+         "protsessor",
+         "videokarta",
+         "operativ xotira",
+         "tarmoq kartasi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Tavsifdagi kalit so‘zni toping: tasvir, tarmoq, hisoblash, vaqtincha saqlash.",
+        "Har kalit so‘z bitta qurilmaga mos keladi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Tashqi va aloqa qurilmalarini aniqlash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Ma’lumotni uzoq muddat saqlaydi, o‘chganda ham yo‘qolmaydi» — bu nima?",
+       "data": {
+        "options": [
+         "qattiq disk",
+         "operativ xotira",
+         "kesh-xotira",
+         "registr"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Uzoq muddat — disk.",
+        "Javob: qattiq disk."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«Raqamli signalni telefon liniyasi uchun analog signalga va aksincha o‘giradi» — bu nima?",
+       "data": {
+        "options": [
+         "modem",
+         "router",
+         "skaner",
+         "printer"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Modulyator-demodulyator.",
+        "Javob: modem."
        ]
       },
       {
@@ -2497,25 +3133,28 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "«Protsessor yonida joylashgan, tez-tez kerak bo‘ladigan ma’lumotlar uchun juda tez xotira» — bu nima?",
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi qurilmalar ham kiritish, ham chiqarish vazifasini bajaradi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "kesh-xotira",
-         "qattiq disk",
-         "flesh-disk",
-         "DVD"
+         "sensorli ekran",
+         "modem",
+         "garnitura (quloqchin va mikrofon)",
+         "skaner",
+         "proyektor"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Kesh — tez bufer.",
-        "Javob: kesh-xotira."
+        "Ikkala yo‘nalishda axborot almashadigan qurilmalarni tanlang.",
+        "Skaner — faqat kiritish, proyektor — faqat chiqarish."
        ]
       }
      ]
@@ -2552,6 +3191,7 @@
     {
      "nom": "Parallel jarayonlar: eng kam vaqt",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2723,21 +3363,6 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "Jarayonlar faqat bittadan (ketma-ket) bajariladi: A — 4 ms (mustaqil); B — 3 ms (mustaqil); C — 2 ms (A tugagach); D — 5 ms (B, C tugagach). Hammasi necha ms da tugaydi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "14"
-       },
-       "qadamlar": [
-        "Ketma-ket bajarishda vaqtlar qo‘shiladi.",
-        "4 + 3 + 2 + 5 = 14."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "hard",
        "text": "Jarayonlar: A — 4 ms, B — 6 ms (ikkalasi mustaqil), C — 3 ms (A va B tugagach). A ning vaqti 2 ms ga oshsa, umumiy eng kam vaqt o‘zgaradimi? Yangi umumiy vaqtni yozing (ms).",
        "data": {
@@ -2750,22 +3375,6 @@
         "Oldin: max(4, 6) + 3 = 9.",
         "Keyin: max(6, 6) + 3 = 9 — o‘zgarmaydi.",
         "Javob: 9."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Jarayonlar parallel bajarilishi mumkin: A — 2 ms (mustaqil); B — 2 ms (A tugagach); C — 2 ms (B tugagach); D — 7 ms (mustaqil). Hammasi tugashi uchun eng kam qancha vaqt (ms) kerak?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "7"
-       },
-       "qadamlar": [
-        "Har jarayonning eng erta tugash vaqti = o‘z vaqti + oldingilarning eng kechi tugashi.",
-        "A: 2, B: 4, C: 6, D: 7.",
-        "Eng kattasi — 7 ms."
        ]
       },
       {
@@ -2801,8 +3410,104 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Jarayonlar parallel bajarilishi mumkin: A — 4 ms (mustaqil); B — 3 ms (mustaqil); C — 2 ms (A tugagach); D — 5 ms (B, C tugagach); E — 1 ms (B tugagach). Jarayonni u eng erta tugaydigan vaqt bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "right": [
+         "3 ms",
+         "6 ms",
+         "11 ms",
+         "4 ms"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Mustaqil jarayon 0 dan boshlanadi; bog‘liq jarayon kutayotganlarining eng kechi tugagach boshlanadi.",
+        "A = 4, B = 3; C = 4 + 2 = 6; D = max(3, 6) + 5 = 11."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Jarayonlar: A — 4 ms (mustaqil); B — 3 ms (mustaqil); C — 2 ms (A tugagach); D — 5 ms (B, C tugagach); E — 1 ms (B tugagach). Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "hammasi eng kamida 11 ms da tugaydi",
+         "D jarayoni 6-ms da boshlanadi",
+         "E jarayoni 3-ms da boshlanadi",
+         "C jarayoni 3-ms da boshlanadi",
+         "hammasi eng kamida 15 ms da tugaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har jarayonning boshlanish vaqti — kutayotgan jarayonlar tugash vaqtlarining eng kattasi.",
+        "C — A tugagach (4-ms), D — C tugagach (6-ms), E — B tugagach (3-ms); hammasi — 11 ms, yig‘indi (15) emas."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ketma-ket bajarish vaqti",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "easy",
+       "text": "Jarayonlar faqat bittadan (ketma-ket) bajariladi: A — 4 ms (mustaqil); B — 3 ms (mustaqil); C — 2 ms (A tugagach); D — 5 ms (B, C tugagach). Hammasi necha ms da tugaydi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "14"
+       },
+       "qadamlar": [
+        "Ketma-ket bajarishda vaqtlar qo‘shiladi.",
+        "4 + 3 + 2 + 5 = 14."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Jarayonlar parallel bajarilishi mumkin: A — 2 ms (mustaqil); B — 2 ms (A tugagach); C — 2 ms (B tugagach); D — 7 ms (mustaqil). Hammasi tugashi uchun eng kam qancha vaqt (ms) kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Har jarayonning eng erta tugash vaqti = o‘z vaqti + oldingilarning eng kechi tugashi.",
+        "A: 2, B: 4, C: 6, D: 7.",
+        "Eng kattasi — 7 ms."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
        "text": "Jarayonlar faqat bittadan (ketma-ket) bajariladi: A — 3 ms (mustaqil); B — 4 ms (A tugagach); C — 5 ms (mustaqil). Hammasi necha ms da tugaydi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -2814,6 +3519,21 @@
         "Ketma-ket bajarishda vaqtlar qo‘shiladi.",
         "3 + 4 + 5 = 12."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Jarayonlar faqat bittadan bajariladi: A — 4 ms; B — 6 ms (A tugagach); C — 3 ms; D — 5 ms (B va C tugagach). Bir jarayondan boshqasiga o‘tish 1 ms oladi. Hammasi necha ms da tugaydi?",
+       "qadamlar": [
+        "Bajarilish: 4 + 6 + 3 + 5 = 18 ms.",
+        "4 jarayon orasida 3 ta o‘tish: 18 + 3 = 21 ms."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "21"
+       }
       }
      ]
     }
@@ -2841,8 +3561,9 @@
    "kod": "2.1.10",
    "turlar": [
     {
-     "nom": "Kompyuter avlodlari va turlari",
+     "nom": "Kompyuter avlodlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2932,28 +3653,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Eng katta hisoblash quvvatiga ega kompyuter turi qaysi?",
-       "data": {
-        "options": [
-         "super kompyuter",
-         "mini kompyuter",
-         "netbuk",
-         "planshet"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Super kompyuter — eng tez.",
-        "Javob: super kompyuter."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Uchinchi avlod kompyuterlari qaysi elementlarda qurilgan?",
        "data": {
         "options": [
@@ -2971,6 +3670,137 @@
        "qadamlar": [
         "III — integral sxemalar.",
         "Javob: integral sxemalar."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Mikroprotsessor qaysi avlod kompyuterlarining asosi?",
+       "data": {
+        "options": [
+         "to‘rtinchi avlod",
+         "birinchi avlod",
+         "ikkinchi avlod",
+         "uchinchi avlod"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Mikroprotsessor — IV avlod.",
+        "Javob: to‘rtinchi avlod."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Birinchi elektron kompyuterlardan biri qaysi?",
+       "data": {
+        "options": [
+         "ENIAC",
+         "iPhone",
+         "Pentium",
+         "Windows"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "ENIAC — 1946-yil, lampali.",
+        "Javob: ENIAC."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Kompyuter avlodini element bazasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "I avlod",
+         "II avlod",
+         "III avlod",
+         "IV avlod"
+        ],
+        "right": [
+         "integral sxemalar",
+         "katta integral sxemalar (mikroprotsessorlar)",
+         "tranzistorlar",
+         "elektron lampalar"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Avlodlar element bazasi bilan farqlanadi.",
+        "Lampa → tranzistor → integral sxema → mikroprotsessor."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "To‘rtinchi avlod kompyuterlarining belgilarini belgilang (barcha to‘g‘ri javoblarni).",
+       "data": {
+        "options": [
+         "mikroprotsessorlar asosida",
+         "shaxsiy kompyuterlar paydo bo‘ldi",
+         "katta integral sxemalar ishlatildi",
+         "elektron lampalar asosida",
+         "perfokarta yagona kiritish vositasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "IV avlod — katta integral sxemalar, mikroprotsessor va shaxsiy kompyuterlar.",
+        "Lampalar — I avlod belgisi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Kompyuter turlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Eng katta hisoblash quvvatiga ega kompyuter turi qaysi?",
+       "data": {
+        "options": [
+         "super kompyuter",
+         "mini kompyuter",
+         "netbuk",
+         "planshet"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Super kompyuter — eng tez.",
+        "Javob: super kompyuter."
        ]
       },
       {
@@ -3019,7 +3849,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Meynfreym nima?",
        "data": {
         "options": [
@@ -3041,29 +3871,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Mikroprotsessor qaysi avlod kompyuterlarining asosi?",
-       "data": {
-        "options": [
-         "to‘rtinchi avlod",
-         "birinchi avlod",
-         "ikkinchi avlod",
-         "uchinchi avlod"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Mikroprotsessor — IV avlod.",
-        "Javob: to‘rtinchi avlod."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Netbuk noutbukdan nimasi bilan farq qiladi?",
        "data": {
         "options": [
@@ -3106,26 +3914,26 @@
        ]
       },
       {
+       "difficulty": "hard",
+       "text": "1) Ob-havo modelini hisoblaydigan, minglab protsessorli eng tez kompyuter. 2) Bankda minglab tranzaksiyalarni uzluksiz bajaradigan ishonchli katta kompyuter. Ular mos ravishda qaysi turga kiradi?",
+       "qadamlar": [
+        "Superkompyuter — eng katta hisoblash tezligi uchun.",
+        "Meynfreym — ko‘p foydalanuvchi va uzluksiz tranzaksiyalar uchun."
+       ],
        "type": "single",
-       "difficulty": "medium",
-       "text": "Birinchi elektron kompyuterlardan biri qaysi?",
        "data": {
         "options": [
-         "ENIAC",
-         "iPhone",
-         "Pentium",
-         "Windows"
+         "1 — meynfreym, 2 — superkompyuter",
+         "1 — ishchi stansiya, 2 — superkompyuter",
+         "1 — meynfreym, 2 — shaxsiy kompyuter",
+         "1 — superkompyuter, 2 — meynfreym"
         ]
        },
        "answer": {
         "keys": [
-         0
+         3
         ]
-       },
-       "qadamlar": [
-        "ENIAC — 1946-yil, lampali.",
-        "Javob: ENIAC."
-       ]
+       }
       }
      ]
     }

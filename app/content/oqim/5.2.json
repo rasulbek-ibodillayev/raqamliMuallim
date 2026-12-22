@@ -6,8 +6,9 @@
    "kod": "5.2.01",
    "turlar": [
     {
-     "nom": "Scratch muhiti",
+     "nom": "Sahna koordinatalari va o‘lchami",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -88,6 +89,92 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Yo‘nalish 180° bo‘lsa sprayt qayerga qaragan?",
+       "data": {
+        "options": [
+         "pastga",
+         "yuqoriga",
+         "o‘ngga",
+         "chapga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "0 — yuqori, 90 — o‘ng, 180 — past.",
+        "Javob: pastga."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Scratch sahnasining balandligi necha piksel?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "360"
+       },
+       "qadamlar": [
+        "y −180 dan 180 gacha: 360."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Scratch sahnasi haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "markazi x = 0, y = 0",
+         "x −240 dan 240 gacha",
+         "y −180 dan 180 gacha",
+         "markazi chap yuqori burchakda",
+         "y −240 dan 240 gacha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sahna 480 × 360, markazi (0, 0).",
+        "x: ±240, y: ±180."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sprayt sahnaning yuqori o‘ng burchagidan (240; 180) pastki chap burchagiga (−240; −180) o‘tdi. x va y o‘zgarishlari yig‘indisi nechaga teng?",
+       "qadamlar": [
+        "x: −240 − 240 = −480.",
+        "y: −180 − 180 = −360.",
+        "−480 + (−360) = −840."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "-840"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Scratch muhiti elementlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Sprayt nima?",
        "data": {
@@ -150,28 +237,6 @@
        "qadamlar": [
         "Control.",
         "Javob: Boshqaruv."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Yo‘nalish 180° bo‘lsa sprayt qayerga qaragan?",
-       "data": {
-        "options": [
-         "pastga",
-         "yuqoriga",
-         "o‘ngga",
-         "chapga"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "0 — yuqori, 90 — o‘ng, 180 — past.",
-        "Javob: pastga."
        ]
       },
       {
@@ -241,20 +306,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Scratch sahnasining balandligi necha piksel?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "360"
-       },
-       "qadamlar": [
-        "y −180 dan 180 gacha: 360."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Sahna orqa fonlari qanday ataladi?",
@@ -275,6 +326,62 @@
         "Backdrop.",
         "Javob: fonlar (backdrops)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Scratch muhiti qismini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "sahna",
+         "sprayt",
+         "bloklar palitrasi",
+         "skriptlar maydoni",
+         "kostyum"
+        ],
+        "right": [
+         "spraytlar harakatlanadigan maydon (480 × 360)",
+         "bloklar yig‘ilib dastur tuziladigan joy",
+         "spraytning tashqi ko‘rinishlaridan biri",
+         "buyruq bloklari turkumlarga ajratilgan joy",
+         "skript bilan boshqariladigan obyekt"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         4,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Scratch oynasining qismlarini eslang.",
+        "Sahna — natija ko‘rinadigan joy, skriptlar maydoni — dastur yoziladigan joy."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Scratch loyihasining .sb3 fayli aslida nima?",
+       "qadamlar": [
+        ".sb3 ni arxivator bilan ochish mumkin.",
+        "Ichida project.json (kod) hamda kostyum va tovush fayllari bor."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "faqat spraytlar rasmi saqlangan PNG fayl",
+         "Python tilidagi matnli dastur",
+         "mashina kodidagi .exe dastur",
+         "kod, rasm va tovushlar saqlangan ZIP arxiv"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -308,8 +415,9 @@
    "kod": "5.2.02",
    "turlar": [
     {
-     "nom": "Harakat va ko‘rinish bloklari",
+     "nom": "Skriptdan keyingi sprayt joyi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -525,6 +633,69 @@
       {
        "type": "single",
        "difficulty": "medium",
+       "text": "Sprayt boshida x = 0, y = 0, yo‘nalish 90° (o‘ngga). Skript bajarilgach sprayt qaysi nuqtada bo‘ladi?",
+       "data": {
+        "options": [
+         "x = 0, y = 0",
+         "x = 25, y = 0",
+         "x = 120, y = 0",
+         "x = 30, y = -30"
+        ],
+        "scratch": "voqea: bayroq bosilganda\nharakat: x: [0] y: [0] ga o‘t\nharakat: [90] yo‘nalishga buril\nboshqaruv: [4] marta takrorla\n  harakat: [30] qadam yur\n  harakat: o‘ngga [90] gradus buril"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Yo‘nalish: 90 — o‘ng, 180 — past, −90 (270) — chap, 0 — yuqori; har «qadam yur» shu yo‘nalishda. Harakatlarni ketma-ket qo‘shamiz.",
+        "Javob: x = 0, y = 0."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "Sprayt boshida x = 0, y = 0, yo‘nalish 90° (o‘ngga). Skriptni sprayt to‘xtagan nuqta bilan moslashtiring.",
+       "data": {
+        "left": [
+         "[40] qadam yur; o‘ngga [90]° buril; [30] qadam yur",
+         "x ni [20] ga o‘zgartir; y ni [-50] ga o‘zgartir",
+         "o‘ngga [180]° buril; [60] qadam yur",
+         "chapga [90]° buril; [25] qadam yur; x ni [10] ga o‘zgartir"
+        ],
+        "right": [
+         "x = 10, y = 25",
+         "x = 40, y = -30",
+         "x = -60, y = 0",
+         "x = 20, y = -50"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "90° — o‘ngga, 180° — pastga, 0° — yuqoriga, −90° — chapga.",
+        "Har qadamdan keyin yo‘nalish va koordinatani yangilang."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Harakat va ko‘rinish bloklari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "«x ni [10] ga o‘zgartir» bloki yo‘nalishga bog‘liqmi?",
        "data": {
         "options": [
@@ -567,25 +738,44 @@
        ]
       },
       {
-       "type": "single",
+       "type": "multiple",
        "difficulty": "medium",
-       "text": "Sprayt boshida x = 0, y = 0, yo‘nalish 90° (o‘ngga). Skript bajarilgach sprayt qaysi nuqtada bo‘ladi?",
+       "text": "Qaysi bloklar «Ko‘rinish» (Looks) turkumiga kiradi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "x = 0, y = 0",
-         "x = 25, y = 0"
-        ],
-        "scratch": "voqea: bayroq bosilganda\nharakat: x: [0] y: [0] ga o‘t\nharakat: [90] yo‘nalishga buril\nboshqaruv: [4] marta takrorla\n  harakat: [30] qadam yur\n  harakat: o‘ngga [90] gradus buril"
+         "[salom] de",
+         "keyingi kostyum",
+         "o‘lchamni [10] ga o‘zgartir",
+         "[10] qadam yur",
+         "[x] ni [1] ga o‘zgartir"
+        ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Yo‘nalish: 90 — o‘ng, 180 — past, −90 (270) — chap, 0 — yuqori; har «qadam yur» shu yo‘nalishda. Harakatlarni ketma-ket qo‘shamiz.",
-        "Javob: x = 0, y = 0."
+        "Ko‘rinish bloklari spraytning tashqi ko‘rinishini o‘zgartiradi.",
+        "Qadam yur — Harakat, o‘zgaruvchi — O‘zgaruvchilar turkumi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sprayt (0; 0) da, yo‘nalish 90. Bajarildi: [50] qadam yur; o‘ngga [90] buril; [30] qadam yur; y ni [10] ga o‘zgartir. Spraytning y koordinatasi nechaga teng?",
+       "qadamlar": [
+        "O‘ngga 90° burilgach sprayt pastga qaraydi: y = −30.",
+        "y ni 10 ga o‘zgartir: −30 + 10 = −20."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "-20"
+       }
       }
      ]
     }
@@ -620,8 +810,9 @@
    "kod": "5.2.03",
    "turlar": [
     {
-     "nom": "Hodisalar, sikl va shart",
+     "nom": "Skript natijasi (sikl va shart)",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -794,6 +985,47 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Skript tugagach sprayt qaysi sonni aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\no‘zgaruvchi: [a] ni [3] ga o‘rnat\nboshqaruv: [3] marta takrorla\n  o‘zgaruvchi: [a] ni (a) * (a) ga o‘rnat\nko‘rinish: (a) de"
+       },
+       "answer": {
+        "value": "6561"
+       },
+       "qadamlar": [
+        "3 → 9 → 81 → 6561.",
+        "a = 6561."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Skript tugagach sprayt qaysi sonni aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\no‘zgaruvchi: [t] ni [0] ga o‘rnat\nboshqaruv: <(t) > [20]> gacha takrorla\n  o‘zgaruvchi: [t] ni [6] ga o‘zgartir\nko‘rinish: (t) de"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "0 → 6 → 12 → 18 → 24.",
+        "24 > 20 — to‘xtaydi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Hodisa va boshqaruv bloklari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "«doimo» bloki ichidagi «agar» bloki qachon tekshiriladi?",
@@ -838,36 +1070,78 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Skript tugagach sprayt qaysi sonni aytadi?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Skript qaysi hodisa bloklari bilan boshlanishi mumkin? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
-        "hint": "Faqat sonni kiriting",
-        "scratch": "voqea: bayroq bosilganda\no‘zgaruvchi: [a] ni [3] ga o‘rnat\nboshqaruv: [3] marta takrorla\n  o‘zgaruvchi: [a] ni (a) * (a) ga o‘rnat\nko‘rinish: (a) de"
+        "options": [
+         "yashil bayroq bosilganda",
+         "[probel] tugmasi bosilganda",
+         "shu sprayt bosilganda",
+         "doimo",
+         "agar … bo‘lsa"
+        ]
        },
        "answer": {
-        "value": "6561"
+        "keys": [
+         0,
+         1,
+         2
+        ]
        },
        "qadamlar": [
-        "3 → 9 → 81 → 6561.",
-        "a = 6561."
+        "Hodisa bloklari tepasi yumaloq «shlyapa» shaklida.",
+        "doimo va agar — boshqaruv bloklari, skript boshi emas."
        ]
       },
       {
-       "type": "open",
+       "type": "matching",
        "difficulty": "medium",
-       "text": "Skript tugagach sprayt qaysi sonni aytadi?",
+       "text": "Blokni u tegishli turkum bilan moslashtiring.",
        "data": {
-        "hint": "Faqat sonni kiriting",
-        "scratch": "voqea: bayroq bosilganda\no‘zgaruvchi: [t] ni [0] ga o‘rnat\nboshqaruv: <(t) > [20]> gacha takrorla\n  o‘zgaruvchi: [t] ni [6] ga o‘zgartir\nko‘rinish: (t) de"
+        "left": [
+         "yashil bayroq bosilganda",
+         "doimo",
+         "[sichqoncha ko‘rsatkichi] ga tegdimi?",
+         "[10] qadam yur",
+         "[salom] de"
+        ],
+        "right": [
+         "Harakat",
+         "Hodisalar",
+         "Sezish",
+         "Ko‘rinish",
+         "Boshqaruv"
+        ]
        },
        "answer": {
-        "value": "24"
+        "pairs": [
+         1,
+         4,
+         2,
+         0,
+         3
+        ]
        },
        "qadamlar": [
-        "0 → 6 → 12 → 18 → 24.",
-        "24 > 20 — to‘xtaydi."
+        "Har blok rangini va vazifasini eslang.",
+        "Hodisa — skriptni ishga tushiradi; doimo va kut — boshqaruv."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Spraytda bayroq bosilganda ishga tushadigan ikki alohida skript bor: birinchisi 5 marta «x ni [10] ga o‘zgartir», ikkinchisi 5 marta «x ni [-4] ga o‘zgartir». Boshida x = 0. Oxirida x nechaga teng?",
+       "qadamlar": [
+        "Ikkala skript ham (parallel) to‘liq bajariladi.",
+        "5 · 10 − 5 · 4 = 30."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "30"
+       }
       }
      ]
     }
@@ -895,8 +1169,9 @@
    "kod": "5.2.04",
    "turlar": [
     {
-     "nom": "O‘zgaruvchilar va hisoblash",
+     "nom": "O‘zgaruvchili skript natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1121,6 +1396,77 @@
        "qadamlar": [
         "3 · 2⁴ = 48."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Skriptni bajarilgandan keyingi x qiymati bilan moslashtiring.",
+       "data": {
+        "left": [
+         "[x] ni [0] ga tenglashtir; [5] marta takrorla [[x] ni [3] ga o‘zgartir]",
+         "[x] ni [10] ga tenglashtir; [4] marta takrorla [[x] ni [-2] ga o‘zgartir]",
+         "[x] ni [1] ga tenglashtir; [3] marta takrorla [[x] ni [x] ga o‘zgartir]",
+         "[x] ni [0] ga tenglashtir; [x] ni [7] ga o‘zgartir; [x] ni [7] ga tenglashtir"
+        ],
+        "right": [
+         "15",
+         "8",
+         "7",
+         "2"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "«tenglashtir» — qiymat beradi, «o‘zgartir» — qo‘shadi.",
+        "Takrorlashda qo‘shish har aylanishda bajariladi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "«[x] ni [5] ga o‘zgartir» bloki haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "x ga 5 qo‘shadi",
+         "x = 2 bo‘lsa, natija 7",
+         "[x] ni [-5] ga o‘zgartir — 5 ni ayiradi",
+         "x ni 5 ga tenglashtiradi",
+         "x ni 5 ga ko‘paytiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "«o‘zgartir» — qo‘shish amali.",
+        "Manfiy son berilsa — ayirish."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "a = 1, b = 1. Skript 5 marta takrorlaydi: c ni a + b ga o‘rnat; a ni b ga o‘rnat; b ni c ga o‘rnat. Oxirida b nechaga teng?",
+       "qadamlar": [
+        "b ning qiymatlari: 2, 3, 5, 8, 13.",
+        "5-takrorlashdan keyin 13."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "13"
+       }
       }
      ]
     }
@@ -1147,8 +1493,9 @@
    "kod": "5.2.05",
    "turlar": [
     {
-     "nom": "Qalam bilan chizish",
+     "nom": "Chiziladigan shaklni aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1293,6 +1640,112 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«[6] marta takrorla [[40] qadam yur, o‘ngga [60] gradus buril]» qalam bilan nima chizadi?",
+       "data": {
+        "options": [
+         "muntazam oltiburchak",
+         "kvadrat",
+         "uchburchak",
+         "aylana"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "6 · 60 = 360.",
+        "Javob: muntazam oltiburchak."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Skriptda «yashir» bloki bo‘lsa, qalam chizig‘i ko‘rinadimi?",
+       "data": {
+        "options": [
+         "ha, faqat sprayt yashirinadi, chiziq qoladi",
+         "yo‘q, hech narsa ko‘rinmaydi",
+         "faqat sprayt ko‘rinadi",
+         "chiziq o‘chadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Hide — faqat sprayt.",
+        "Javob: ha, faqat sprayt yashirinadi, chiziq qoladi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Qalam bilan chizuvchi skriptni chiziladigan shakl bilan moslashtiring (qalam tushirilgan).",
+       "data": {
+        "left": [
+         "[4] marta takrorla [[60] qadam yur, o‘ngga [90]° buril]",
+         "[3] marta takrorla [[60] qadam yur, o‘ngga [120]° buril]",
+         "[6] marta takrorla [[40] qadam yur, o‘ngga [60]° buril]",
+         "[2] marta takrorla [[80] qadam yur, o‘ngga [90]° buril, [40] qadam yur, o‘ngga [90]° buril]"
+        ],
+        "right": [
+         "muntazam oltiburchak",
+         "muntazam uchburchak",
+         "to‘g‘ri to‘rtburchak",
+         "kvadrat"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Burilish burchagi 360 / tomonlar soni.",
+        "Ikki xil tomon navbatlashsa — to‘g‘ri to‘rtburchak."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qalam tushirilgan holda sprayt 5 marta takrorlaydi: [80] qadam yur, o‘ngga [144] buril. Qanday shakl chiziladi?",
+       "qadamlar": [
+        "Umumiy burilish 5 · 144 = 720° = 2 to‘liq aylanish — chiziq yopiladi.",
+        "Ikki marta aylanib yopilgan besh tomonli shakl — yulduz. Beshburchakda burilish 72° bo‘ladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "besh qirrali yulduz",
+         "muntazam beshburchak",
+         "muntazam o‘nburchak",
+         "ochiq siniq chiziq"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Chiziqlar uzunligi va qalam bloklari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "easy",
        "text": "Sprayt (0; 0) dan, yo‘nalish 90. Qalam bilan chizilgan chiziqlar uzunliklari yig‘indisi?",
@@ -1341,50 +1794,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "«[6] marta takrorla [[40] qadam yur, o‘ngga [60] gradus buril]» qalam bilan nima chizadi?",
-       "data": {
-        "options": [
-         "muntazam oltiburchak",
-         "kvadrat",
-         "uchburchak",
-         "aylana"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "6 · 60 = 360.",
-        "Javob: muntazam oltiburchak."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Skriptda «yashir» bloki bo‘lsa, qalam chizig‘i ko‘rinadimi?",
-       "data": {
-        "options": [
-         "ha, faqat sprayt yashirinadi, chiziq qoladi",
-         "yo‘q, hech narsa ko‘rinmaydi",
-         "faqat sprayt ko‘rinadi",
-         "chiziq o‘chadi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Hide — faqat sprayt.",
-        "Javob: ha, faqat sprayt yashirinadi, chiziq qoladi."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "medium",
        "text": "Sprayt (0; 0) dan, yo‘nalish 90. Qalam bilan chizilgan chiziqlar uzunliklari yig‘indisi?",
@@ -1399,6 +1808,46 @@
         "Faqat qalam tushirilgan holatdagi yo‘llarni qo‘shamiz.",
         "Jami: 220."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi bloklar «Qalam» kengaytmasiga tegishli? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "qalamni tushir",
+         "qalamni ko‘tar",
+         "hammasini o‘chir",
+         "[10] qadam yur",
+         "keyingi kostyum"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Qalam bloklari chizish bilan bog‘liq.",
+        "Qadam yur — Harakat, kostyum — Ko‘rinish."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "«uzunlik» = 10. Qalam tushirilgan holda 4 marta takrorlanadi: (uzunlik) qadam yur; o‘ngga [90] buril; uzunlikni [10] ga o‘zgartir. Chizilgan chiziqlar uzunliklari yig‘indisi?",
+       "qadamlar": [
+        "Tomonlar: 10, 20, 30, 40.",
+        "Yig‘indi 100."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100"
+       }
       }
      ]
     }
@@ -1433,8 +1882,9 @@
    "kod": "5.2.06",
    "turlar": [
     {
-     "nom": "O‘z bloklari va parametrlar",
+     "nom": "O‘z blokini chaqirish natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1558,28 +2008,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "O‘z bloklarini yaratishdan asosiy foyda?",
-       "data": {
-        "options": [
-         "bir xil kod qayta-qayta yozilmaydi, parametr bilan moslashadi",
-         "dastur sekinlashadi",
-         "sprayt yashirinadi",
-         "fon almashadi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Qayta ishlatish.",
-        "Javob: bir xil kod qayta-qayta yozilmaydi, parametr bilan moslashadi."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "medium",
        "text": "«kvadrat (a)» bloki [4] marta [(a) qadam yur, 90° buril]. Skriptda: [3] marta takrorla [kvadrat [20], o‘ngga [120] buril]. Jami necha qadam yuriladi?",
@@ -1609,28 +2037,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "O‘z bloklari qaysi bo‘limda yaratiladi?",
-       "data": {
-        "options": [
-         "Mening bloklarim",
-         "Harakat",
-         "Hodisalar",
-         "Ko‘rinish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "My Blocks.",
-        "Javob: Mening bloklarim."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "medium",
        "text": "«yulduz (a)»: [5] marta [(a) qadam yur, o‘ngga [144] buril]. «yulduz [50]» chizgan chiziqlar uzunligi?",
@@ -1657,6 +2063,152 @@
        "qadamlar": [
         "2¹⁰ = 1024."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "«hisob (n)» bloki: agar n > 1 bo‘lsa, [natija] ni (natija · n) ga o‘rnat va «hisob (n − 1)» ni chaqir. natija = 1 bo‘lganda «hisob [5]» chaqirildi. natija = ?",
+       "qadamlar": [
+        "Blok o‘zini chaqiradi: 5 · 4 · 3 · 2.",
+        "natija = 120 (5 faktorial)."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "120"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "O‘z bloklari tushunchasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "O‘z bloklarini yaratishdan asosiy foyda?",
+       "data": {
+        "options": [
+         "bir xil kod qayta-qayta yozilmaydi, parametr bilan moslashadi",
+         "dastur sekinlashadi",
+         "sprayt yashirinadi",
+         "fon almashadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Qayta ishlatish.",
+        "Javob: bir xil kod qayta-qayta yozilmaydi, parametr bilan moslashadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "O‘z bloklari qaysi bo‘limda yaratiladi?",
+       "data": {
+        "options": [
+         "Mening bloklarim",
+         "Harakat",
+         "Hodisalar",
+         "Ko‘rinish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "My Blocks.",
+        "Javob: Mening bloklarim."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Atamani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "o‘z bloki (My Block)",
+         "parametr",
+         "aniqlash (define) bloki",
+         "chaqirish"
+        ],
+        "right": [
+         "o‘z blokini skriptda ishlatish",
+         "o‘z bloki bajaradigan buyruqlar yoziladigan joy",
+         "o‘z blokiga beriladigan qiymat (masalan, tomon uzunligi)",
+         "foydalanuvchi yaratgan yangi buyruq"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "O‘z bloki — protseduraga o‘xshaydi.",
+        "Parametr — blokni har xil qiymat bilan ishlatish imkoni."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "O‘z bloklaridan foydalanishning foydasi nimada? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bir xil kod qayta yozilmaydi",
+         "parametr bilan har xil o‘lchamda ishlatish mumkin",
+         "skript qisqa va tushunarli bo‘ladi",
+         "dastur har doim tezroq ishlaydi",
+         "o‘zgaruvchilar kerak bo‘lmay qoladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "O‘z bloki — kodni qayta ishlatish vositasi.",
+        "Tezlik va o‘zgaruvchilarga bog‘liq emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "«kvadrat (tomon)» blokining «tomon» parametrini boshqa skriptda ishlatib bo‘ladimi?",
+       "qadamlar": [
+        "Parametr — lokal qiymat.",
+        "Boshqa skriptga kerak bo‘lsa, o‘zgaruvchi yaratib unga yozish kerak."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "yo‘q, parametr faqat shu blok ta’rifi ichida ishlaydi",
+         "ha, u barcha spraytlarga ko‘rinadi",
+         "ha, lekin faqat bayroq bosilganda",
+         "ha, u oddiy o‘zgaruvchi kabi saqlanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1682,8 +2234,9 @@
    "kod": "5.2.07",
    "turlar": [
     {
-     "nom": "Ichma-ich sikl va shaklni aniqlash",
+     "nom": "Ichma-ich sikl natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1783,50 +2336,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "[8] marta takrorla [[4] marta takrorla [[50] qadam yur, chapga [90] buril], o‘ngga [45] buril] qanday shakl?",
-       "data": {
-        "options": [
-         "8 ta kvadratdan iborat gul (aylana naqsh)",
-         "bitta katta sakkizburchak",
-         "4 ta uchburchak",
-         "to‘g‘ri chiziq"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Ichki — kvadrat; 8 · 45 = 360.",
-        "Javob: 8 ta kvadratdan iborat gul (aylana naqsh)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "[5] marta takrorla [[3] marta takrorla [[40] qadam, o‘ngga [120] buril], o‘ngga [72] buril] da nechta uchburchak?",
-       "data": {
-        "options": [
-         "5 ta",
-         "3 ta",
-         "15 ta",
-         "8 ta"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Tashqi — 5.",
-        "Javob: 5 ta."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "hard",
        "text": "Skript tugagach sprayt qaysi sonni aytadi?",
@@ -1853,20 +2362,6 @@
        },
        "qadamlar": [
         "10 · 4 · 15 = 600."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "[m] marta takrorla [[6] marta takrorla [[10] qadam, o‘ngga [60] buril], o‘ngga [20] buril] to‘liq gul hosil qilishi uchun m = ?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "18"
-       },
-       "qadamlar": [
-        "m · 20 = 360 → m = 18."
        ]
       },
       {
@@ -1915,6 +2410,144 @@
        ]
       }
      ]
+    },
+    {
+     "nom": "Naqshni aniqlash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "[8] marta takrorla [[4] marta takrorla [[50] qadam yur, chapga [90] buril], o‘ngga [45] buril] qanday shakl?",
+       "data": {
+        "options": [
+         "8 ta kvadratdan iborat gul (aylana naqsh)",
+         "bitta katta sakkizburchak",
+         "4 ta uchburchak",
+         "to‘g‘ri chiziq"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ichki — kvadrat; 8 · 45 = 360.",
+        "Javob: 8 ta kvadratdan iborat gul (aylana naqsh)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "[5] marta takrorla [[3] marta takrorla [[40] qadam, o‘ngga [120] buril], o‘ngga [72] buril] da nechta uchburchak?",
+       "data": {
+        "options": [
+         "5 ta",
+         "3 ta",
+         "15 ta",
+         "8 ta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tashqi — 5.",
+        "Javob: 5 ta."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "[m] marta takrorla [[6] marta takrorla [[10] qadam, o‘ngga [60] buril], o‘ngga [20] buril] to‘liq gul hosil qilishi uchun m = ?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "18"
+       },
+       "qadamlar": [
+        "m · 20 = 360 → m = 18."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Ichma-ich takrorlashni chiziladigan naqsh bilan moslashtiring.",
+       "data": {
+        "left": [
+         "[8] marta takrorla [[4] marta takrorla [[50] qadam yur, chapga [90] buril], o‘ngga [45] buril]",
+         "[6] marta takrorla [[3] marta takrorla [[50] qadam yur, o‘ngga [120] buril], o‘ngga [60] buril]",
+         "[12] marta takrorla [[4] marta takrorla [[30] qadam yur, o‘ngga [90] buril], o‘ngga [30] buril]",
+         "[3] marta takrorla [[4] marta takrorla [[40] qadam yur, o‘ngga [90] buril], [40] qadam yur]"
+        ],
+        "right": [
+         "6 ta uchburchakdan naqsh",
+         "12 ta kvadratdan gul",
+         "qatorda 3 ta kvadrat",
+         "8 ta kvadratdan gul"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ichki takrorlash — bitta shakl, tashqi — shakllar soni.",
+        "Tashqi burilish 360 / n — aylana bo‘ylab naqsh."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "[8] marta takrorla [[4] marta takrorla [[50] qadam yur, chapga [90] buril], o‘ngga [45] buril] haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "«50 qadam yur» 32 marta bajariladi",
+         "8 ta kvadrat chiziladi",
+         "kvadrat tomoni 50",
+         "«50 qadam yur» 12 marta bajariladi",
+         "kvadrat tomoni 45"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ichki 4 marta, tashqi 8 marta — 32.",
+        "45 — burilish burchagi, tomon emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Qalam tushirilgan holda [12] marta takrorla [[3] marta takrorla [[40] qadam yur, o‘ngga [120] buril], o‘ngga [30] buril]. Sprayt jami necha qadam yuradi?",
+       "qadamlar": [
+        "Bitta uchburchak: 3 · 40 = 120 qadam.",
+        "12 ta uchburchak: 12 · 120 = 1440."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1440"
+       }
+      }
+     ]
     }
    ],
    "attestatsiya": {
@@ -1939,8 +2572,9 @@
    "kod": "5.2.08",
    "turlar": [
     {
-     "nom": "Xabarlar va klonlar",
+     "nom": "Klonlar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2029,28 +2663,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "«xabar yuborish va kutish» oddiy «yuborish» dan nimasi bilan farq qiladi?",
-       "data": {
-        "options": [
-         "qabul qilgan skriptlar tugaguncha kutadi",
-         "xabarni ikki marta yuboradi",
-         "faqat bitta spraytga yuboradi",
-         "hech qanday farqi yo‘q"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Broadcast and wait.",
-        "Javob: qabul qilgan skriptlar tugaguncha kutadi."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Klonni o‘chirish bloki qaysi?",
        "data": {
@@ -2069,28 +2681,6 @@
        "qadamlar": [
         "Delete this clone.",
         "Javob: «bu nusxani o‘chir»."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Xabar kimga yetib boradi?",
-       "data": {
-        "options": [
-         "barcha spraytlar va sahnaga",
-         "faqat yuborgan spraytga",
-         "faqat sahnaga",
-         "hech kimga"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Broadcast — hammaga.",
-        "Javob: barcha spraytlar va sahnaga."
        ]
       },
       {
@@ -2153,28 +2743,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "«xabar1 ni qabul qilganda» bloki qaysi kategoriyada?",
-       "data": {
-        "options": [
-         "Hodisalar",
-         "Boshqaruv",
-         "Ko‘rinish",
-         "Sensorlar"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Events.",
-        "Javob: Hodisalar."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "hard",
        "text": "Bayroq bosilganda asl sprayt 2 ta klon yaratadi; har klon «men nusxa sifatida boshlanganda» da yana 1 ta klon yaratadi (yangi klonlar ham shunday qiladi, lekin jami 1 bosqich). Agar faqat ikkinchi avlodgacha (asl → klon → klon) bo‘lsa, jami nechta klon?",
@@ -2211,6 +2779,155 @@
         "300 ta klon chegarasi.",
         "Javob: ha, bir vaqtda 300 tagacha."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Klonlar haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "klon asl spraytning nusxasi",
+         "klon «klon sifatida boshlanganda» bloki bilan ishga tushadi",
+         "klonni o‘chirish mumkin",
+         "klon yangi sprayt sifatida ro‘yxatda paydo bo‘ladi",
+         "klon yashil bayroq bosilganda avtomatik yaratiladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Klon dastur ishlayotganda vaqtincha yaratiladi.",
+        "U spraytlar ro‘yxatida ko‘rinmaydi va o‘zi yaratilmaydi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Xabarlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "«xabar yuborish va kutish» oddiy «yuborish» dan nimasi bilan farq qiladi?",
+       "data": {
+        "options": [
+         "qabul qilgan skriptlar tugaguncha kutadi",
+         "xabarni ikki marta yuboradi",
+         "faqat bitta spraytga yuboradi",
+         "hech qanday farqi yo‘q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Broadcast and wait.",
+        "Javob: qabul qilgan skriptlar tugaguncha kutadi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Xabar kimga yetib boradi?",
+       "data": {
+        "options": [
+         "barcha spraytlar va sahnaga",
+         "faqat yuborgan spraytga",
+         "faqat sahnaga",
+         "hech kimga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Broadcast — hammaga.",
+        "Javob: barcha spraytlar va sahnaga."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«xabar1 ni qabul qilganda» bloki qaysi kategoriyada?",
+       "data": {
+        "options": [
+         "Hodisalar",
+         "Boshqaruv",
+         "Ko‘rinish",
+         "Sensorlar"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Events.",
+        "Javob: Hodisalar."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Blokni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "[xabar1] ni yubor",
+         "[xabar1] ni olganda",
+         "[o‘zim] nusxasini yarat",
+         "klon sifatida boshlanganda",
+         "bu klonni o‘chir"
+        ],
+        "right": [
+         "spraytning klonini yaratadi",
+         "klonni yo‘q qiladi",
+         "xabar kelganda skriptni boshlaydi",
+         "barcha spraytlarga xabar jo‘natadi",
+         "har yangi klon uchun skript"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         0,
+         4,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Xabarlar — spraytlar o‘rtasida aloqa, klonlar — nusxalar.",
+        "Har blok nomi vazifasini aytadi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "1-sprayt «start» xabarini «yuborish va kutish» bloki bilan yuboradi, keyin «Tayyor» deydi. Xabarni olgan ikki sprayt mos ravishda 2 va 5 sekund kutib tugaydi. «Tayyor» necha sekunddan keyin aytiladi?",
+       "qadamlar": [
+        "Qabul qilgan skriptlar parallel ishlaydi.",
+        "Hammasi tugashi kutiladi: max(2, 5) = 5."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
       }
      ]
     }
@@ -2237,6 +2954,370 @@
     "qadamlar": [
      "Broadcast.",
      "Javob: «[xabar] yuborish»."
+    ]
+   }
+  },
+  {
+   "kod": "5.2.09",
+   "turlar": [
+    {
+     "nom": "Ro‘yxatli skript natijasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ro‘yxat bloklari",
+        "body": "«qo‘sh» — elementni oxiriga qo‘yadi; «[2] - elementini o‘chir» — keyingilari bittaga suriladi; «[1] - o‘ringa kirit» — boshiga qo‘yadi; «elementi» — qiymatini beradi, «uzunligi» — nechta element. Scratchda birinchi element raqami — 1 (Pythonda 0!). Bayroq bosilganda ro‘yxat o‘zi tozalanmaydi: avval «hammasini o‘chir» kerak."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Scratch ro‘yxatida birinchi element raqami nechchi?",
+        "options": [
+         "1",
+         "0",
+         "−1",
+         "istalgan"
+        ],
+        "answer": 0,
+        "why": [
+         "Scratchda sanoq 1 dan boshlanadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Ro‘yxatni har qadamdan keyin yozib boring.",
+        "O‘chirishdan keyin raqamlar surilishini unutmang.",
+        "Sanoqni 1 dan boshlang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Sprayt nechani aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\nro‘yxat: [r] ning hammasini o‘chir\nro‘yxat: [4] ni [r] ga qo‘sh\nro‘yxat: [7] ni [r] ga qo‘sh\nro‘yxat: [9] ni [r] ga qo‘sh\nko‘rinish: (r ning 2 - elementi) de"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Ro‘yxat: 4, 7, 9.",
+        "2-element — 7.",
+        "Javob: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Sprayt nechani aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\nro‘yxat: [r] ning hammasini o‘chir\nboshqaruv: [3] marta takrorla\n  ro‘yxat: [olma] ni [r] ga qo‘sh\nro‘yxat: [r] ning [1] - elementini o‘chir\nko‘rinish: (r uzunligi) de"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "3 ta element qo‘shildi, bittasi o‘chirildi.",
+        "Uzunligi 2.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Sprayt nechani aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\nro‘yxat: [r] ning hammasini o‘chir\nro‘yxat: [10] ni [r] ga qo‘sh\nro‘yxat: [20] ni [r] ga qo‘sh\nro‘yxat: [30] ni [r] ga qo‘sh\nro‘yxat: [r] ning [1] - elementini o‘chir\nko‘rinish: (r ning 2 - elementi) de"
+       },
+       "answer": {
+        "value": "30"
+       },
+       "qadamlar": [
+        "Ro‘yxat 10, 20, 30; 1-element o‘chsa → 20, 30.",
+        "2-element — 30.",
+        "Javob: 30."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Sprayt nechani aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\nro‘yxat: [r] ning hammasini o‘chir\no‘zgaruvchi: [i] ni [1] ga o‘rnat\nboshqaruv: [4] marta takrorla\n  ro‘yxat: (i) * [2] ni [r] ga qo‘sh\n  o‘zgaruvchi: [i] ni [1] ga o‘zgartir\nko‘rinish: (r ning 4 - elementi) de"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "i = 1, 2, 3, 4 → ro‘yxatga 2, 4, 6, 8 yoziladi.",
+        "4-element — 8.",
+        "Javob: 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Sprayt nechani aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\nro‘yxat: [r] ning hammasini o‘chir\nro‘yxat: [3] ni [r] ga qo‘sh\nro‘yxat: [5] ni [r] ga qo‘sh\nro‘yxat: [6] ni [r] ga qo‘sh\no‘zgaruvchi: [s] ni [0] ga o‘rnat\no‘zgaruvchi: [i] ni [1] ga o‘rnat\nboshqaruv: (r uzunligi) marta takrorla\n  o‘zgaruvchi: [s] ni (r ning i - elementi) ga o‘zgartir\n  o‘zgaruvchi: [i] ni [1] ga o‘zgartir\nko‘rinish: (s) de"
+       },
+       "answer": {
+        "value": "14"
+       },
+       "qadamlar": [
+        "Ro‘yxat: 3, 5, 6. Sikl har elementni s ga qo‘shadi.",
+        "3 + 5 + 6 = 14.",
+        "Javob: 14."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Sprayt nechani aytadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "scratch": "voqea: bayroq bosilganda\nro‘yxat: [r] ning hammasini o‘chir\no‘zgaruvchi: [i] ni [1] ga o‘rnat\nboshqaruv: [3] marta takrorla\n  ro‘yxat: (i) ni [r] ning [1] - o‘rniga kirit\n  o‘zgaruvchi: [i] ni [1] ga o‘zgartir\nko‘rinish: (r ning 3 - elementi) de"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "Har element boshiga kiritiladi: 1; 2, 1; 3, 2, 1.",
+        "3-element — 1.",
+        "Javob: 1."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ovoz va animatsiya bloklari",
+     "tur": "bilim",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Ovoz va kostyum",
+        "body": "«ovozni ijro et» — boshlaydi va kutmay davom etadi; «ovozni oxirigacha ijro et» — tugashini kutadi; «barcha ovozlarni to‘xtat»; «ovoz balandligini … ga o‘zgartir» (0–100%). Animatsiya: takror ichida «keyingi kostyum» + «0,2 soniya kut». Kutish bo‘lmasa kostyumlar juda tez almashadi. Kostyum — spraytning ko‘rinishi, fon — sahnaniki. Oxirgi kostyumdan keyin birinchisi keladi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Yurish animatsiyasi uchun qaysi ikki blok takrorlanadi?",
+        "options": [
+         "keyingi kostyum va kut",
+         "de va ovozni ijro et",
+         "yashirin va ko‘rin",
+         "fonni almashtir va to‘xta"
+        ],
+        "answer": 0,
+        "why": [
+         "Kostyum almashadi, kutish tezlikni belgilaydi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "«oxirigacha» so‘zi bormi — skript kutadi.",
+        "Kostyum raqami: oxirgisidan keyin 1 ga qaytadi.",
+        "Sprayt ko‘rinishi — kostyum, sahna — fon."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Spraytning tashqi ko‘rinishi Scratchda nima deyiladi?",
+       "data": {
+        "options": [
+         "kostyum",
+         "fon",
+         "sahna",
+         "skript"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har spraytning bir nechta kostyumi bo‘lishi mumkin.",
+        "Javob: kostyum."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Sahnaning orqa ko‘rinishi nima deyiladi?",
+       "data": {
+        "hint": "Bir so‘z bilan yozing"
+       },
+       "answer": {
+        "value": "fon"
+       },
+       "qadamlar": [
+        "Fon (backdrop) sahnaga tegishli.",
+        "Javob: fon."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Keyingi blok ovoz tugagandan keyin bajarilishi uchun qaysi blok kerak?",
+       "data": {
+        "options": [
+         "ovozni oxirigacha ijro et",
+         "ovozni ijro et",
+         "barcha ovozlarni to‘xtat",
+         "ovoz effektlarini tozala"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Oddiy «ijro et» tugashini kutmaydi.",
+        "Javob: ovozni oxirigacha ijro et."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Spraytning 3 ta kostyumi bor, hozir 1-kostyum. «Keyingi kostyum» bloki 4 marta bajarilsa, nechanchi kostyum bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "1 → 2 → 3 → 1 → 2.",
+        "Oxirgisidan keyin birinchisi.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Blokni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "keyingi kostyum",
+         "ovozni ijro et",
+         "ovozni oxirigacha ijro et",
+         "0,2 soniya kut"
+        ],
+        "right": [
+         "tovushni boshlaydi, kutmaydi",
+         "tovush tugashini kutadi",
+         "animatsiya tezligini belgilaydi",
+         "ko‘rinishni almashtiradi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "«Oxirigacha» — kutadigan blok."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Skript: «10 marta takrorla: keyingi kostyum, 0,2 soniya kut». Animatsiya jami necha soniya davom etadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "10 · 0,2 = 2 soniya.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Yurish animatsiyasida kostyumlar ko‘z ilg‘amas darajada tez almashyapti. Nima qilish kerak?",
+       "data": {
+        "options": [
+         "sikl ichiga «kut» blokini qo‘shish",
+         "«keyingi kostyum»ni o‘chirish",
+         "«doim» o‘rniga «10 marta» qo‘yish",
+         "ovoz balandligini kamaytirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tezlikni kutish vaqti boshqaradi.",
+        "Javob: sikl ichiga «kut» blokini qo‘shish."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Sprayt nechani aytadi?",
+    "data": {
+     "hint": "Faqat sonni kiriting",
+     "scratch": "voqea: bayroq bosilganda\nro‘yxat: [sonlar] ning hammasini o‘chir\nboshqaruv: [3] marta takrorla\n  ro‘yxat: [5] ni [sonlar] ga qo‘sh\nko‘rinish: (sonlar uzunligi) de"
+    },
+    "answer": {
+     "value": "3"
+    },
+    "qadamlar": [
+     "Bo‘sh ro‘yxatga 3 marta element qo‘shildi.",
+     "Uzunligi 3.",
+     "Javob: 3."
     ]
    }
   }

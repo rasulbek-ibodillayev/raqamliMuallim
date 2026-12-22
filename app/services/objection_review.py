@@ -49,6 +49,38 @@ def queue(areas: set[int] | None = None) -> list[dict]:
             for i, text, d, topic, n, u, t in db.session.execute(q)]
 
 
+HISTORY_LIMIT = 100
+
+
+def history(areas: set[int] | None = None, limit: int = HISTORY_LIMIT) -> list[dict]:
+    """21.12: javob berilgan e'tirozlar (eng yangisi birinchi) — «Ko'rib chiqilgan» bo'limi: savol, sabab, kim yuborgan,
+    qaror (qabul / rad), xulosa, kim va qachon, natija o'zgarishi. Ekspert faqat o'z bo'limlaridagisini ko'radi."""
+    from sqlalchemy.orm import aliased
+    who, exp = aliased(User), aliased(User)
+    q = (select(Objection, Question.text, Topic.title, who.first_name, who.last_name, exp.first_name, exp.last_name)
+         .join(Question, Question.id == Objection.question_id).join(Subtopic, Subtopic.id == Question.subtopic_id)
+         .join(Topic, Topic.id == Subtopic.topic_id).join(who, who.id == Objection.user_id)
+         .outerjoin(exp, exp.id == Objection.expert_id)
+         .where(Objection.status != "review").order_by(Objection.decided_at.desc().nulls_last(), Objection.id.desc()).limit(limit))
+    if areas is not None:
+        q = q.where(Topic.section_id.in_(areas))
+    out = []
+    for o, text, topic, f1, l1, f2, l2 in db.session.execute(q):
+        change = (round(o.score_before), round(o.score_after)) if o.score_before is not None and o.score_after is not None else None
+        out.append({"id": o.id, "qid": o.question_id, "q": text, "topic": topic, "reason": o.reason, "note": o.text,
+                    "who": f"{f1} {l1}", "accepted": o.status == "accepted", "verdict": o.verdict or "",
+                    "expert": f"{f2} {l2}" if f2 else "—", "when": when(o.decided_at) or "—", "change": change,
+                    "lesson": o.attempt_id is None})
+    return out
+
+
+def history_count(areas: set[int] | None = None) -> int:
+    q = (select(func.count()).select_from(Objection).join(Question, Question.id == Objection.question_id)
+         .join(Subtopic, Subtopic.id == Question.subtopic_id).join(Topic, Topic.id == Subtopic.topic_id)
+         .where(Objection.status != "review"))
+    return db.session.scalar(q.where(Topic.section_id.in_(areas)) if areas is not None else q)
+
+
 def _answers(q: Question) -> Counter:
     """Shu variantli versiyalarga berilgan javoblar: {variant indeksi yoki matn: soni}."""
     same = [v for v, s in versions.all_of(q.id).items() if (s.get("data") or {}).get("options") == (q.data or {}).get("options")]
@@ -76,6 +108,11 @@ def detail(question_id: int) -> dict | None:
     got = _answers(q) if q.type in ("single", "multiple", "open") else Counter()
     d = q.data or {}
     typed: Counter = Counter()
+    if q.type == "open" and d.get("variants"):      # attestatsiyada variantli berilgan: tartib raqami → matni
+        for v, n in list(got.items()):
+            if isinstance(v, int) and 0 <= v < len(d["variants"]):
+                del got[v]
+                got[d["variants"][v]] += n
     if q.type == "single":               # o'quv testida yozilgan javob (typed_answer): mos variantga, qolgani — alohida
         by_text = {scoring.norm_text(o): i for i, o in enumerate(d.get("options", [])) if isinstance(o, str)}
         for v, n in list(got.items()):

@@ -6,8 +6,9 @@
    "kod": "3.1.1.01",
    "turlar": [
     {
-     "nom": "«Faqat bittasi rost» masalalari",
+     "nom": "Ballar taqsimotini topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -135,6 +136,130 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ali, Vali va Soli imtihonda 3, 4, 5 dan har xil ball olishdi. Mulohazalardan faqat bittasi yolg‘on: «Ali 3 ball olmagan»; «Vali 3 ball olgan»; «Soli 5 ball olmagan». Soli 3 ball olmagani ma’lum. Har kim necha ball olgan?",
+       "data": {
+        "options": [
+         "Ali – 4, Vali – 3, Soli – 5",
+         "Ali – 3, Vali – 4, Soli – 5",
+         "Ali – 3, Vali – 5, Soli – 4",
+         "Ali – 4, Vali – 5, Soli – 3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Barcha 6 taqsimotni tekshiramiz: shartga faqat Ali – 4, Vali – 3, Soli – 5 mos keladi.",
+        "Javob: Ali – 4, Vali – 3, Soli – 5."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ali, Vali va Soli imtihonda 3, 4, 5 dan har xil ball olishdi. Mulohazalardan faqat bittasi yolg‘on: «Ali 4 ball olgan»; «Vali 4 ball olgan»; «Soli 3 ball olmagan». Ali 3 ball olmagani ma’lum. Har kim necha ball olgan?",
+       "data": {
+        "options": [
+         "Ali – 4, Vali – 3, Soli – 5",
+         "Ali – 3, Vali – 4, Soli – 5",
+         "Ali – 3, Vali – 5, Soli – 4",
+         "Ali – 4, Vali – 5, Soli – 3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Barcha 6 taqsimotni tekshiramiz: shartga faqat Ali – 4, Vali – 3, Soli – 5 mos keladi.",
+        "Javob: Ali – 4, Vali – 3, Soli – 5."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Ali, Vali va Soli imtihonda 3, 4, 5 dan har xil ball olishdi. Shartni ballar taqsimoti bilan moslashtiring.",
+       "data": {
+        "left": [
+         "faqat bittasi rost: «Ali 3 ball olmagan»; «Vali 3 ball olgan»; «Soli 4 ball olmagan»",
+         "hammasi yolg‘on: «Ali 3 ball olmagan»; «Vali 3 ball olgan»; «Soli 4 ball olmagan»",
+         "faqat bittasi rost: «Ali 3 ball olmagan»; «Vali 4 ball olmagan»; «Soli 4 ball olgan»",
+         "faqat bittasi rost: «Ali 3 ball olmagan»; «Vali 4 ball olgan»; «Soli 4 ball olmagan»"
+        ],
+        "right": [
+         "Ali – 5, Vali – 3, Soli – 4",
+         "Ali – 5, Vali – 4, Soli – 3",
+         "Ali – 3, Vali – 5, Soli – 4",
+         "Ali – 3, Vali – 4, Soli – 5"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har bir taqsimotda (3! = 6 ta) mulohazalardan nechtasi rost ekanini sanang.",
+        "Shartga mos keladigan yagona taqsimotni tanlang."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Ali 5, Vali 3, Soli 4 ball oldi. Qaysi mulohazalar rost? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "«Ali 5 ball olgan»",
+         "«Vali 4 ball olmagan»",
+         "«Soli 5 ball olgan»",
+         "«Ali 3 ball olmagan»",
+         "«Soli 4 ball olmagan»"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har mulohazani haqiqiy ballar bilan solishtiring.",
+        "«olmagan» — inkor: ball boshqa bo‘lsa, rost."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Ali va Vali imtihonda 4 va 5 ball olishdi (ballari har xil). «Ali 5 ball olgan» mulohazasi yolg‘on. Vali necha ball olgan?",
+       "qadamlar": [
+        "Ali 5 ball olmagan, demak 4 ball.",
+        "Valiga 5 ball qoladi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Xalilning bahosi va mulohaza qiymati",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "medium",
        "text": "Xalilning bahosi haqida: Ali: «3 dan past baho olmadi»; Vali: «4 dan past baho oldi»; Soli: «5 dan past baho oldi». Mulohazalardan faqat bittasi yolg‘on. Xalil qanday baho olgan?",
@@ -180,28 +305,6 @@
         "Har bir mumkin bahoni (2, 3, 4, 5) sinaymiz va rost mulohazalarni sanaymiz.",
         "2 → 2 ta rost; 3 → 3 ta rost; 4 → 1 ta rost; 5 → 0 ta rost.",
         "Shartga mos: 4."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Ali, Vali va Soli imtihonda 3, 4, 5 dan har xil ball olishdi. Mulohazalardan faqat bittasi yolg‘on: «Ali 3 ball olmagan»; «Vali 3 ball olgan»; «Soli 5 ball olmagan». Soli 3 ball olmagani ma’lum. Har kim necha ball olgan?",
-       "data": {
-        "options": [
-         "Ali – 4, Vali – 3, Soli – 5",
-         "Ali – 3, Vali – 4, Soli – 5",
-         "Ali – 3, Vali – 5, Soli – 4",
-         "Ali – 4, Vali – 5, Soli – 3"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Barcha 6 taqsimotni tekshiramiz: shartga faqat Ali – 4, Vali – 3, Soli – 5 mos keladi.",
-        "Javob: Ali – 4, Vali – 3, Soli – 5."
        ]
       },
       {
@@ -263,28 +366,6 @@
         "Mulohaza, lekin noto‘g‘ri — yolg‘on.",
         "Javob: yolg‘on."
        ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Ali, Vali va Soli imtihonda 3, 4, 5 dan har xil ball olishdi. Mulohazalardan faqat bittasi yolg‘on: «Ali 4 ball olgan»; «Vali 4 ball olgan»; «Soli 3 ball olmagan». Ali 3 ball olmagani ma’lum. Har kim necha ball olgan?",
-       "data": {
-        "options": [
-         "Ali – 4, Vali – 3, Soli – 5",
-         "Ali – 3, Vali – 4, Soli – 5",
-         "Ali – 3, Vali – 5, Soli – 4",
-         "Ali – 4, Vali – 5, Soli – 3"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Barcha 6 taqsimotni tekshiramiz: shartga faqat Ali – 4, Vali – 3, Soli – 5 mos keladi.",
-        "Javob: Ali – 4, Vali – 3, Soli – 5."
-       ]
       }
      ]
     }
@@ -318,8 +399,9 @@
    "kod": "3.1.1.02",
    "turlar": [
     {
-     "nom": "Inkor, kon’yunksiya, diz’yunksiya",
+     "nom": "Rostlik jadvali ustuni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -416,7 +498,7 @@
      "savollar": [
       {
        "type": "open",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "A ∨ B ifodasining rostlik jadvali ustunini yozing (AB = 00, 01, 10, 11 tartibida, 0 va 1 lar ketma-ket).",
        "data": {
         "hint": "Masalan, 0110"
@@ -474,6 +556,64 @@
         "Ustun: 1011."
        ]
       },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "¬A ∨ ¬B ifodasining rostlik jadvali ustunini yozing (AB = 00, 01, 10, 11 tartibida, 0 va 1 lar ketma-ket).",
+       "data": {
+        "hint": "Masalan, 0110"
+       },
+       "answer": {
+        "value": "1110"
+       },
+       "qadamlar": [
+        "Har qator uchun hisoblaymiz: 00 → 1; 01 → 1; 10 → 1; 11 → 0.",
+        "Ustun: 1110."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "A, B, C o‘zgaruvchilarning 8 ta to‘plamidan nechtasida ifoda rost? Ifodani son bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A ∧ B ∧ C",
+         "A ∧ B",
+         "A",
+         "A ∨ B",
+         "A ∨ B ∨ C"
+        ],
+        "right": [
+         "1",
+         "4",
+         "2",
+         "7",
+         "6"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1,
+         4,
+         3
+        ]
+       },
+       "qadamlar": [
+        "∧ — hammasi 1 bo‘lganda, ∨ — kamida bittasi 1 bo‘lganda rost.",
+        "A ∧ B ∧ C — 1; A ∧ B — 2; A — 4; A ∨ B — 6; A ∨ B ∨ C — 7."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Berilgan qiymatlarda ifoda",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -541,6 +681,57 @@
        ]
       },
       {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "A = 1, B = 0, C = 1. Qaysi ifodalar rost? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "¬A ∨ B",
+         "A ∧ ¬B",
+         "A ∧ C",
+         "¬(A ∨ C)",
+         "B ∨ ¬C",
+         "¬B ∧ (A ∨ B)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1,
+         2,
+         5
+        ]
+       },
+       "qadamlar": [
+        "Avval inkorni, keyin ∧, so‘ng ∨ ni hisoblang.",
+        "Qiymatlarni qo‘yib, har ifodani alohida hisoblang."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "A = 1, B = 0, C = 1, D = 0. Ifodalardan nechtasi rost? 1) ¬(A ∧ D) ∧ (B ∨ C)  2) (A ∨ B) ∧ ¬C  3) ¬B ∧ ¬D ∧ A  4) ¬(A ∨ D) ∨ B",
+       "qadamlar": [
+        "1) 1 ∧ 1 = 1; 2) 1 ∧ 0 = 0.",
+        "3) 1 ∧ 1 ∧ 1 = 1; 4) 0 ∨ 0 = 0.",
+        "Rostlari 2 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Amallar nomlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Mantiqiy ko‘paytirish va mantiqiy inkor amallarining boshqa nomlari qaysi?",
@@ -585,21 +776,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "¬A ∨ ¬B ifodasining rostlik jadvali ustunini yozing (AB = 00, 01, 10, 11 tartibida, 0 va 1 lar ketma-ket).",
-       "data": {
-        "hint": "Masalan, 0110"
-       },
-       "answer": {
-        "value": "1110"
-       },
-       "qadamlar": [
-        "Har qator uchun hisoblaymiz: 00 → 1; 01 → 1; 10 → 1; 11 → 0.",
-        "Ustun: 1110."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "medium",
        "text": "Python da &, |, ~, ^ belgilari qanday amallar?",
@@ -620,6 +796,28 @@
         "and/or/not — mantiqiy, & | ~ ^ — bitli.",
         "Javob: bitli amallar."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Mantiq algebrasida A + B, A · B va Ā yozuvlari mos ravishda qaysi amallar?",
+       "qadamlar": [
+        "«+» — mantiqiy qo‘shish (YOKI), «·» — mantiqiy ko‘paytirish (VA).",
+        "Ustidagi chiziq — inkor (inversiya)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "kon’yunksiya, diz’yunksiya, inversiya",
+         "implikatsiya, kon’yunksiya, ekvivalensiya",
+         "diz’yunksiya, kon’yunksiya, inversiya",
+         "diz’yunksiya, implikatsiya, inversiya"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -646,8 +844,9 @@
    "kod": "3.1.1.03",
    "turlar": [
     {
-     "nom": "Implikatsiya, ekvivalentlik, XOR",
+     "nom": "Implikatsiya va ekvivalentlik jadvali",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -833,6 +1032,30 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "A → (B → A) ifodasining rostlik jadvali ustunini yozing (AB = 00, 01, 10, 11 tartibida, 0 va 1 lar ketma-ket).",
+       "data": {
+        "hint": "Masalan, 0110"
+       },
+       "answer": {
+        "value": "1111"
+       },
+       "qadamlar": [
+        "Har qator uchun hisoblaymiz: 00 → 1; 01 → 1; 10 → 1; 11 → 1.",
+        "Ustun: 1111."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Berilgan qiymatlarda ifoda",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "A = 1, B = 1 bo‘lsa, A → ¬B ifodaning qiymati qanday?",
@@ -876,6 +1099,72 @@
         "Javob: yolg‘on (0)."
        ]
       },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "A = 0, B = 1. Qaysi ifodalar rost? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A → B",
+         "B → A",
+         "A ↔ B",
+         "A ⊕ B",
+         "¬A → ¬B",
+         "(A ↔ B) ∨ B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         3,
+         5
+        ]
+       },
+       "qadamlar": [
+        "A → B faqat A = 1, B = 0 da yolg‘on.",
+        "↔ — qiymatlar teng bo‘lsa rost, ⊕ — har xil bo‘lsa rost."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "A = 1, B = 0 bo‘lsa, A → B ifodaning qiymatini yozing (0 yoki 1).",
+       "qadamlar": [
+        "Implikatsiya faqat 1 → 0 holatda yolg‘on.",
+        "Shu holat berilgan: 0."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0"
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "A = 0, B = 1, C = 0 bo‘lsa, ((A → B) ↔ (B → C)) ⊕ (C → A) ifodaning qiymatini yozing (0 yoki 1).",
+       "qadamlar": [
+        "A → B = 1, B → C = 0, ular teng emas: 0.",
+        "C → A = 0 → 0 = 1.",
+        "0 ⊕ 1 = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Amallar xossalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "medium",
@@ -921,19 +1210,50 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "A → (B → A) ifodasining rostlik jadvali ustunini yozing (AB = 00, 01, 10, 11 tartibida, 0 va 1 lar ketma-ket).",
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Mantiqiy amalni u rost bo‘ladigan holat bilan moslashtiring.",
        "data": {
-        "hint": "Masalan, 0110"
+        "left": [
+         "implikatsiya A → B",
+         "ekvivalentlik A ↔ B",
+         "istisno qiluvchi YOKI A ⊕ B",
+         "kon’yunksiya A ∧ B"
+        ],
+        "right": [
+         "A va B bir xil bo‘lganda",
+         "A va B har xil bo‘lganda",
+         "faqat A = 1 va B = 1 bo‘lganda",
+         "A = 1, B = 0 dan boshqa barcha hollarda"
+        ]
        },
        "answer": {
-        "value": "1111"
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
        },
        "qadamlar": [
-        "Har qator uchun hisoblaymiz: 00 → 1; 01 → 1; 10 → 1; 11 → 1.",
-        "Ustun: 1111."
+        "Har amalning rostlik jadvalini eslang.",
+        "→ faqat 1 → 0 da yolg‘on; ↔ — tenglik; ⊕ — farq; ∧ — ikkalasi 1."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "(A ⊕ B) ⊕ B ifodasi qaysi o‘zgaruvchiga teng? Bitta harf yozing.",
+       "qadamlar": [
+        "B ⊕ B = 0.",
+        "A ⊕ 0 = A."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "A"
+       }
       }
      ]
     }
@@ -960,8 +1280,9 @@
    "kod": "3.1.1.04",
    "turlar": [
     {
-     "nom": "Amallar ustuvorligi va ifoda qiymati",
+     "nom": "Shartlardan ifodalarni baholash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1079,6 +1400,83 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "A = yolg‘on, B = rost. Qaysi ifodalar bir xil qiymatga ega? 1) (B ∧ ¬B) ∧ A 2) ¬(A ∨ B ∧ A) 3) (¬A ∧ B) ∨ (A ∧ B)",
+       "data": {
+        "options": [
+         "2, 3",
+         "1, 2",
+         "1, 2, 3",
+         "1, 3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1) 0; 2) B ∧ A = 0, A ∨ 0 = 0, ¬0 = 1; 3) 1 ∨ 0 = 1 — 2 va 3 teng (1).",
+        "Javob: 2, 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Agar a ∧ b ∧ c = 1 bo‘lsa, ifodalarning to‘g‘ri yoki noto‘g‘riligini aniqlang: 1) a → ¬b = 0; 2) ¬a ∨ ¬c = 1.",
+       "data": {
+        "options": [
+         "1 – to‘g‘ri; 2 – noto‘g‘ri",
+         "1 – to‘g‘ri; 2 – to‘g‘ri",
+         "1 – noto‘g‘ri; 2 – to‘g‘ri",
+         "1 – noto‘g‘ri; 2 – noto‘g‘ri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shartdan: a = 1, b = 1, c = 1. Har ifodani hisoblaymiz: 1) 0, 2) 0.",
+        "Javob: 1 – to‘g‘ri; 2 – noto‘g‘ri."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "a ∧ b = 1 va ¬a ∨ c = 0 ekani ma’lum. Qaysi ifodalar rost? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "¬(a ∧ b) ∨ c",
+         "(a ∧ c) ∨ b",
+         "a → c",
+         "b ↔ ¬c",
+         "¬a ∨ ¬b"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "a ∧ b = 1 dan a = 1, b = 1; ¬a ∨ c = 0 dan c = 0.",
+        "Topilgan qiymatlarni har ifodaga qo‘yib hisoblang."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ifoda qiymati va amallar ustuvorligi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "medium",
        "text": "A = rost, B = yolg‘on, C = rost, D = yolg‘on. (A ∧ B ∨ C ∧ D) ∧ (A ∨ B) qiymatini 0 yoki 1 bilan yozing.",
@@ -1106,28 +1504,6 @@
        "qadamlar": [
         "B ∧ ¬B = 0 (har doim).",
         "0 ∧ A = 0."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "hard",
-       "text": "A = yolg‘on, B = rost. Qaysi ifodalar bir xil qiymatga ega? 1) (B ∧ ¬B) ∧ A 2) ¬(A ∨ B ∧ A) 3) (¬A ∧ B) ∨ (A ∧ B)",
-       "data": {
-        "options": [
-         "2, 3",
-         "1, 2",
-         "1, 2, 3",
-         "1, 3"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1) 0; 2) B ∧ A = 0, A ∨ 0 = 0, ¬0 = 1; 3) 1 ∨ 0 = 1 — 2 va 3 teng (1).",
-        "Javob: 2, 3."
        ]
       },
       {
@@ -1198,25 +1574,37 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Agar a ∧ b ∧ c = 1 bo‘lsa, ifodalarning to‘g‘ri yoki noto‘g‘riligini aniqlang: 1) a → ¬b = 0; 2) ¬a ∨ ¬c = 1.",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Mantiqiy amalni bajarilish tartibi (ustuvorligi) bilan moslashtiring.",
        "data": {
-        "options": [
-         "1 – to‘g‘ri; 2 – noto‘g‘ri",
-         "1 – to‘g‘ri; 2 – to‘g‘ri",
-         "1 – noto‘g‘ri; 2 – to‘g‘ri",
-         "1 – noto‘g‘ri; 2 – noto‘g‘ri"
+        "left": [
+         "¬ (inkor)",
+         "∧ (kon’yunksiya)",
+         "∨ (diz’yunksiya)",
+         "→ (implikatsiya)",
+         "↔ (ekvivalentlik)"
+        ],
+        "right": [
+         "4-o‘rin",
+         "3-o‘rin",
+         "5-o‘rin",
+         "1-o‘rin",
+         "2-o‘rin"
         ]
        },
        "answer": {
-        "keys": [
-         0
+        "pairs": [
+         3,
+         4,
+         1,
+         0,
+         2
         ]
        },
        "qadamlar": [
-        "Shartdan: a = 1, b = 1, c = 1. Har ifodani hisoblaymiz: 1) 0, 2) 0.",
-        "Javob: 1 – to‘g‘ri; 2 – noto‘g‘ri."
+        "Qavs bo‘lmasa, amallar ustuvorlik bo‘yicha bajariladi.",
+        "¬, ∧, ∨, →, ↔ — shu tartibda."
        ]
       }
      ]
@@ -1251,8 +1639,9 @@
    "kod": "3.1.1.05",
    "turlar": [
     {
-     "nom": "Sonli shartli mantiqiy ifodalar",
+     "nom": "Eng katta yoki eng kichik X",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1337,6 +1726,94 @@
       },
       {
        "type": "open",
+       "difficulty": "easy",
+       "text": "(X · X < 50) ∧ ¬(X < 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
+        "Rost bo‘ladigan X lar: 0 … 7",
+        "Eng katta: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "¬(X ≥ 25) ∧ (X mod 5 = 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "20"
+       },
+       "qadamlar": [
+        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
+        "Rost bo‘ladigan X lar: -100 … 20",
+        "Eng katta: 20."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "(X · X > 30) ∧ (X < 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "-6"
+       },
+       "qadamlar": [
+        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
+        "Rost bo‘ladigan X lar: -100 … -6",
+        "Eng katta: -6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "(X + 3 > 2 · X) ∧ (X > 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
+        "Rost: [1, 2].",
+        "Eng katta: 2."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "¬((X < 15) → (X · X < 50)) ∧ (X mod 2 = 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
+       "qadamlar": [
+        "Implikatsiya inkori: X < 15 va X · X ≥ 50.",
+        "X juft bo‘lishi kerak: 15 dan kichik eng katta juft son 14, 196 ≥ 50."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "14"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Rost bo‘ladigan X lar soni",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
        "difficulty": "medium",
        "text": "(X > 10) ∨ ¬(X > 3) mulohaza X ning [0; 20] oraliqdagi nechta butun qiymatida rost?",
        "data": {
@@ -1365,22 +1842,6 @@
         "Har shartni alohida yechamiz va kesishmasini olamiz.",
         "Mos X lar: [2, 3, 4, 5, 6, 7, 8].",
         "Jami: 7."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "(X · X < 50) ∧ ¬(X < 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "7"
-       },
-       "qadamlar": [
-        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
-        "Rost bo‘ladigan X lar: 0 … 7",
-        "Eng katta: 7."
        ]
       },
       {
@@ -1417,22 +1878,6 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
-       "text": "¬(X ≥ 25) ∧ (X mod 5 = 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "20"
-       },
-       "qadamlar": [
-        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
-        "Rost bo‘ladigan X lar: -100 … 20",
-        "Eng katta: 20."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "hard",
        "text": "((X < 5) → (X < 3)) ∧ (X ≥ 0) mulohaza X ning [0; 10] oraliqdagi nechta butun qiymatida rost?",
        "data": {
@@ -1448,36 +1893,75 @@
        ]
       },
       {
-       "type": "open",
+       "type": "matching",
        "difficulty": "medium",
-       "text": "(X · X > 30) ∧ (X < 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
+       "text": "X butun son, 1 ≤ X ≤ 10. Ifodani u rost bo‘ladigan X lar soni bilan moslashtiring.",
        "data": {
-        "hint": "Faqat sonni kiriting"
+        "left": [
+         "(X > 3) ∧ (X < 7)",
+         "(X < 3) ∨ (X > 8)",
+         "¬(X > 2)",
+         "(X > 1) ∧ ¬(X > 9)"
+        ],
+        "right": [
+         "3",
+         "8",
+         "4",
+         "2"
+        ]
        },
        "answer": {
-        "value": "-6"
+        "pairs": [
+         0,
+         2,
+         3,
+         1
+        ]
        },
        "qadamlar": [
-        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
-        "Rost bo‘ladigan X lar: -100 … -6",
-        "Eng katta: -6."
+        "Har ifoda uchun 1 dan 10 gacha X larni tekshiring.",
+        "¬(X > 2) — bu X ≤ 2 degani."
        ]
       },
       {
-       "type": "open",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "(X > 2) ∧ ¬(X > 5) ifoda qaysi X larda rost? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "¬(X > 5) — bu X ≤ 5.",
+        "Demak, 2 < X ≤ 5: X = 3, 4, 5."
+       ]
+      },
+      {
        "difficulty": "easy",
-       "text": "(X + 3 > 2 · X) ∧ (X > 0) mulohaza rost bo‘ladigan X ning eng katta butun qiymatini toping.",
+       "text": "(X > 3) ∧ (X < 8) mulohaza X ning nechta butun qiymatida rost?",
+       "qadamlar": [
+        "X = 4, 5, 6, 7.",
+        "4 ta qiymat."
+       ],
+       "type": "open",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "2"
-       },
-       "qadamlar": [
-        "Har bir shartni alohida yechib, umumiy oraliqni topamiz.",
-        "Rost: [1, 2].",
-        "Eng katta: 2."
-       ]
+        "value": "4"
+       }
       }
      ]
     }
@@ -1505,8 +1989,9 @@
    "kod": "3.1.1.06",
    "turlar": [
     {
-     "nom": "Mantiq qonunlari",
+     "nom": "Teng kuchli ifodani topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1579,11 +2064,12 @@
        ]
       },
       {
-       "type": "single",
+       "type": "open",
        "difficulty": "medium",
-       "text": "Quyidagi ifodalardan qaysi biri A ∨ A ∧ B ga teng kuchli?",
+       "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: A ∨ A ∧ B. Javobni bitta belgi bilan yozing.",
        "data": {
-        "options": [
+        "hint": "Bitta harf yoki raqam",
+        "variants": [
          "A",
          "B",
          "A ∧ B",
@@ -1591,9 +2077,7 @@
         ]
        },
        "answer": {
-        "keys": [
-         0
-        ]
+        "value": "A"
        },
        "qadamlar": [
         "Rostlik jadvallarini solishtiramiz: A ∨ A ∧ B → 0011; A → 0011, B → 0101, A ∧ B → 0001, A ∨ B → 0111.",
@@ -1645,11 +2129,12 @@
        ]
       },
       {
-       "type": "single",
+       "type": "open",
        "difficulty": "medium",
-       "text": "Quyidagi ifodalardan qaysi biri A ∧ (A ∨ B) ga teng kuchli?",
+       "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: A ∧ (A ∨ B). Javobni bitta belgi bilan yozing.",
        "data": {
-        "options": [
+        "hint": "Bitta harf yoki raqam",
+        "variants": [
          "A",
          "A ∨ B",
          "A ∧ B",
@@ -1657,9 +2142,7 @@
         ]
        },
        "answer": {
-        "keys": [
-         0
-        ]
+        "value": "A"
        },
        "qadamlar": [
         "Rostlik jadvallarini solishtiramiz: A ∧ (A ∨ B) → 0011; A → 0011, A ∨ B → 0111, A ∧ B → 0001, B → 0101.",
@@ -1686,34 +2169,6 @@
        "qadamlar": [
         "Rostlik jadvallarini solishtiramiz: ¬¬A ∧ B → 0001; A ∧ B → 0001, ¬A ∧ B → 0100, A ∨ B → 0111, ¬A ∨ ¬B → 1110.",
         "Javob: A ∧ B."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "A ∨ ¬A ifodasi A ning har qanday qiymatida nimaga teng (0 yoki 1)?",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "1"
-       },
-       "qadamlar": [
-        "Uchinchisi istisno qonuni: A ∨ ¬A = 1."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "A ∧ ¬A ifodasi har doim nimaga teng (0 yoki 1)?",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "0"
-       },
-       "qadamlar": [
-        "Qarama-qarshilik qonuni: A ∧ ¬A = 0."
        ]
       },
       {
@@ -1759,6 +2214,43 @@
         "Rostlik jadvallarini solishtiramiz: ¬(A → B) → 0010; A ∧ ¬B → 0010, ¬A ∨ B → 1101, ¬A ∧ ¬B → 1000, A ∨ B → 0111.",
         "Javob: A ∧ ¬B."
        ]
+      }
+     ]
+    },
+    {
+     "nom": "Mantiq qonunlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A ∨ ¬A ifodasi A ning har qanday qiymatida nimaga teng (0 yoki 1)?",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "Uchinchisi istisno qonuni: A ∨ ¬A = 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A ∧ ¬A ifodasi har doim nimaga teng (0 yoki 1)?",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "Qarama-qarshilik qonuni: A ∧ ¬A = 0."
+       ]
       },
       {
        "type": "single",
@@ -1780,6 +2272,62 @@
        "qadamlar": [
         "Inkor ichkariga kirganda ∧ ↔ ∨ almashadi.",
         "Javob: ¬(A ∧ B) = ¬A ∨ ¬B."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Mantiq qonunini formulasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "de Morgan qonuni",
+         "yutilish qonuni",
+         "ikki karra inkor",
+         "taqsimot (distributiv) qonuni"
+        ],
+        "right": [
+         "¬¬A = A",
+         "A ∧ (B ∨ C) = A ∧ B ∨ A ∧ C",
+         "A ∨ A ∧ B = A",
+         "¬(A ∧ B) = ¬A ∨ ¬B"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har qonunning mohiyatini eslang.",
+        "de Morgan — inkorni qavs ichiga kiritish; yutilish — A ∨ A ∧ B = A."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi tengliklar har qanday A, B da to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "¬(A ∨ B) = ¬A ∧ ¬B",
+         "A → B = ¬A ∨ B",
+         "A ∧ ¬A = 0",
+         "¬(A ∧ B) = ¬A ∧ ¬B",
+         "A → B = B → A"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Rostlik jadvalining 4 ta qatorida ikki tomonni solishtiring.",
+        "¬(A ∧ B) = ¬A ∨ ¬B bo‘ladi, ¬A ∧ ¬B emas; → amali o‘rin almashtirmaydi."
        ]
       }
      ]
@@ -1814,8 +2362,9 @@
    "kod": "3.1.1.07",
    "turlar": [
     {
-     "nom": "Ifodalarni soddalashtirish",
+     "nom": "Ifodani soddalashtirish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1868,11 +2417,12 @@
      ],
      "savollar": [
       {
-       "type": "single",
+       "type": "open",
        "difficulty": "hard",
-       "text": "Quyidagi ifodalardan qaysi biri (A ∨ B) ∧ (A ∨ ¬B) ga teng kuchli?",
+       "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: (A ∨ B) ∧ (A ∨ ¬B). Javobni bitta belgi bilan yozing.",
        "data": {
-        "options": [
+        "hint": "Bitta harf yoki raqam",
+        "variants": [
          "A",
          "B",
          "1",
@@ -1880,9 +2430,7 @@
         ]
        },
        "answer": {
-        "keys": [
-         0
-        ]
+        "value": "A"
        },
        "qadamlar": [
         "Rostlik jadvallarini solishtiramiz: (A ∨ B) ∧ (A ∨ ¬B) → 0011; A → 0011, B → 0101, 1 → 1111, A ∧ B → 0001.",
@@ -1890,11 +2438,12 @@
        ]
       },
       {
-       "type": "single",
+       "type": "open",
        "difficulty": "medium",
-       "text": "Quyidagi ifodalardan qaysi biri A ∧ B ∨ A ∧ ¬B ga teng kuchli?",
+       "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: A ∧ B ∨ A ∧ ¬B. Javobni bitta belgi bilan yozing.",
        "data": {
-        "options": [
+        "hint": "Bitta harf yoki raqam",
+        "variants": [
          "A",
          "B",
          "0",
@@ -1902,9 +2451,7 @@
         ]
        },
        "answer": {
-        "keys": [
-         0
-        ]
+        "value": "A"
        },
        "qadamlar": [
         "Rostlik jadvallarini solishtiramiz: A ∧ B ∨ A ∧ ¬B → 0011; A → 0011, B → 0101, 0 → 0000, A ∨ B → 0111.",
@@ -1978,11 +2525,12 @@
        ]
       },
       {
-       "type": "single",
+       "type": "open",
        "difficulty": "medium",
-       "text": "Quyidagi ifodalardan qaysi biri ¬A → A ga teng kuchli?",
+       "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: ¬A → A. Javobni bitta belgi bilan yozing.",
        "data": {
-        "options": [
+        "hint": "Bitta harf yoki raqam",
+        "variants": [
          "A",
          "¬A",
          "1",
@@ -1990,9 +2538,7 @@
         ]
        },
        "answer": {
-        "keys": [
-         0
-        ]
+        "value": "A"
        },
        "qadamlar": [
         "Rostlik jadvallarini solishtiramiz: ¬A → A → 0011; A → 0011, ¬A → 1100, 1 → 1111, 0 → 0000.",
@@ -2000,11 +2546,12 @@
        ]
       },
       {
-       "type": "single",
+       "type": "open",
        "difficulty": "medium",
-       "text": "Quyidagi ifodalardan qaysi biri (A ∧ B) → A ga teng kuchli?",
+       "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: (A ∧ B) → A. Javobni bitta belgi bilan yozing.",
        "data": {
-        "options": [
+        "hint": "Bitta harf yoki raqam",
+        "variants": [
          "1",
          "A",
          "B",
@@ -2012,9 +2559,7 @@
         ]
        },
        "answer": {
-        "keys": [
-         0
-        ]
+        "value": "1"
        },
        "qadamlar": [
         "Rostlik jadvallarini solishtiramiz: (A ∧ B) → A → 1111; 1 → 1111, A → 0011, B → 0101, 0 → 0000.",
@@ -2108,6 +2653,65 @@
         "Rostlik jadvallarini solishtiramiz: A ⊕ 1 → 10; ¬A → 10, A → 01, 1 → 11, 0 → 00.",
         "Javob: ¬A."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Ifodani uning soddalashtirilgan ko‘rinishi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "(A ∨ B) ∧ (A ∨ ¬B)",
+         "¬(¬A ∨ ¬B)",
+         "A ∨ ¬A ∧ B",
+         "A ∧ ¬A ∨ B",
+         "¬(A → B)"
+        ],
+        "right": [
+         "A",
+         "A ∧ ¬B",
+         "A ∧ B",
+         "A ∨ B",
+         "B"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         3,
+         4,
+         1
+        ]
+       },
+       "qadamlar": [
+        "De Morgan, yutilish va A ∧ ¬A = 0 qonunlaridan foydalaning.",
+        "Natijani rostlik jadvali bilan tekshiring."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi ifodalar A ga teng kuchli? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A ∧ B ∨ A ∧ ¬B",
+         "A ∨ A ∧ B",
+         "A ∧ (A ∨ B)",
+         "A ∨ B",
+         "A ∧ ¬B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har ifodani A = 0 va A = 1 holatlarda, B ning ikki qiymatida tekshiring.",
+        "A ∨ B va A ∧ ¬B — A ga teng emas."
+       ]
       }
      ]
     }
@@ -2115,11 +2719,12 @@
    "attestatsiya": {
     "manba": "Attestatsiyaga o‘xshash savol",
     "tur": 0,
-    "type": "single",
+    "type": "open",
     "difficulty": "medium",
-    "text": "Quyidagi ifodalardan qaysi biri A ∨ A ∧ ¬B ga teng kuchli?",
+    "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: A ∨ A ∧ ¬B. Javobni bitta belgi bilan yozing.",
     "data": {
-     "options": [
+     "hint": "Bitta harf yoki raqam",
+     "variants": [
       "A",
       "¬B",
       "A ∧ ¬B",
@@ -2127,9 +2732,7 @@
      ]
     },
     "answer": {
-     "keys": [
-      0
-     ]
+     "value": "A"
     },
     "qadamlar": [
      "Rostlik jadvallarini solishtiramiz: A ∨ A ∧ ¬B → 0011; A → 0011, ¬B → 1010, A ∧ ¬B → 0010, A ∨ ¬B → 1011.",
@@ -2141,8 +2744,9 @@
    "kod": "3.1.1.08",
    "turlar": [
     {
-     "nom": "Eyler–Venn diagrammalari va so‘rovlar",
+     "nom": "Qidiruv so‘rovlari va to‘plamlar",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2407,6 +3011,62 @@
         "1130 = 820 + 610 − 300.",
         "Javob: 1130."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Qidiruv tizimida: «Futbol» — 300 ta, «Shaxmat» — 200 ta, «Futbol & Shaxmat» — 50 ta sahifa. So‘rovni topiladigan sahifalar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Futbol | Shaxmat",
+         "Futbol & Shaxmat",
+         "Futbol & ¬Shaxmat",
+         "Shaxmat & ¬Futbol"
+        ],
+        "right": [
+         "250",
+         "150",
+         "50",
+         "450"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Eyler–Venn diagrammasini chizing: kesishma — 50.",
+        "| — birlashma: 300 + 200 − 50; faqat Futbol: 300 − 50."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Ma’lumotlar o‘sha: «Futbol» — 300, «Shaxmat» — 200, ikkalasi — 50. Qaysi so‘rovlar kamida 200 ta sahifa topadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Futbol | Shaxmat",
+         "Futbol & Shaxmat",
+         "Futbol & ¬Shaxmat",
+         "Shaxmat & ¬Futbol",
+         "Shaxmat"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         2,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Har so‘rov uchun sonni hisoblang.",
+        "Futbol | Shaxmat — 450, Futbol & ¬Shaxmat — 250, Shaxmat — 200."
+       ]
       }
      ]
     }
@@ -2434,8 +3094,9 @@
    "kod": "3.1.1.09",
    "turlar": [
     {
-     "nom": "Parametrli mantiqiy masalalar",
+     "nom": "Ifodani rost qiluvchi X",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2553,6 +3214,116 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«X 6 ga karrali» mulohazasi qaysi X da rost?",
+       "data": {
+        "options": [
+         "X = 18",
+         "X = 16",
+         "X = 20",
+         "X = 9"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "18 = 6 · 3.",
+        "Javob: X = 18."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "¬((X 5 ga karrali) → (X 3 ga karrali)) ifoda rost bo‘lishi uchun X quyidagilardan qaysi biri bo‘lishi mumkin?",
+       "data": {
+        "options": [
+         "25",
+         "15",
+         "30",
+         "9"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "¬(P → Q) = P ∧ ¬Q: X 5 ga karrali va 3 ga karrali emas.",
+        "Javob: 25."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "X natural son. Ifodani u rost bo‘ladigan eng kichik X bilan moslashtiring.",
+       "data": {
+        "left": [
+         "(X 3 ga karrali) ∧ (X > 13)",
+         "(X 5 ga karrali) ∧ ¬(X < 20)",
+         "¬(X juft) ∧ (X > 6)",
+         "(X 4 ga karrali) ∧ (X 6 ga karrali)"
+        ],
+        "right": [
+         "12",
+         "15",
+         "20",
+         "7"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "X = 1, 2, 3, … qiymatlarini ketma-ket tekshiring.",
+        "Ikkala shart bir vaqtda bajarilishi kerak."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "¬((X 6 ga karrali) → (X 4 ga karrali)) ifoda rost bo‘lishi uchun X qaysi bo‘lishi mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "6",
+         "12",
+         "18",
+         "24",
+         "30",
+         "9"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         2,
+         4
+        ]
+       },
+       "qadamlar": [
+        "¬(P → Q) = P ∧ ¬Q: X 6 ga karrali, lekin 4 ga karrali emas.",
+        "6, 18, 30 mos; 12 va 24 — 4 ga ham karrali; 9 — 6 ga karrali emas."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "A parametrini topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "hard",
        "text": "(X < A) ∨ (X > 15) ∨ (X < 5) ifoda istalgan natural X uchun rost bo‘ladigan A ning eng kichik natural qiymatini toping.",
@@ -2629,50 +3400,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "«X 6 ga karrali» mulohazasi qaysi X da rost?",
-       "data": {
-        "options": [
-         "X = 18",
-         "X = 16",
-         "X = 20",
-         "X = 9"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "18 = 6 · 3.",
-        "Javob: X = 18."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "¬((X 5 ga karrali) → (X 3 ga karrali)) ifoda rost bo‘lishi uchun X quyidagilardan qaysi biri bo‘lishi mumkin?",
-       "data": {
-        "options": [
-         "25",
-         "15",
-         "30",
-         "9"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "¬(P → Q) = P ∧ ¬Q: X 5 ga karrali va 3 ga karrali emas.",
-        "Javob: 25."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "(X > 5) → (X > A) ifoda barcha X uchun rost bo‘lishi uchun A haqida nima deyish mumkin?",
        "data": {
@@ -2692,6 +3419,21 @@
         "X > 5 bo‘lgan har X uchun X > A bo‘lishi kerak: X = 6 da 6 > A → A ≤ 5.",
         "Javob: A ≤ 5."
        ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "(X < A) ∨ (X ≥ 10) ifoda istalgan natural X uchun rost bo‘ladigan A ning eng kichik natural qiymatini toping.",
+       "qadamlar": [
+        "10 dan kichik barcha X lar uchun X < A bajarilishi kerak.",
+        "Eng kattasi X = 9, demak A ≥ 10."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       }
       }
      ]
     }
@@ -2718,6 +3460,382 @@
     "qadamlar": [
      "¬(P → Q) = P ∧ ¬Q: X 3 ga karrali va 7 ga karrali emas.",
      "Javob: 12."
+    ]
+   }
+  },
+  {
+   "kod": "3.1.1.10",
+   "turlar": [
+    {
+     "nom": "Nechta mulohaza rost: ballar va o‘rinlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Farazni tekshirish",
+        "body": "Shart «faqat bittasi rost» yoki «faqat bittasi yolg‘on» desa, har bir ehtimolni jadvalga yozib tekshiramiz. n kishi va n xil qiymat bo‘lsa, n! ta joylashuv bor (3 kishi — 6 ta). Har joylashuvda rost mulohazalarni sanaymiz va shartga mos kelganini qoldiramiz.\n\nTez yo‘l: avval eng «kuchli» mulohazadan boshlang («Soli 4 ball olgan» — bitta qiymatni aniq belgilaydi)."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "3 kishi 3 xil ball olgan. Nechta joylashuvni tekshirish yetarli?",
+        "options": [
+         "6 ta",
+         "3 ta",
+         "9 ta",
+         "27 ta"
+        ],
+        "answer": 0,
+        "why": [
+         "3! = 3 · 2 · 1 = 6.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Hamma ehtimolni (odatda 6 ta) ustunlarga yozing.",
+        "Har ustunda rost mulohazalarni sanang.",
+        "Shartdagi songa teng ustunni tanlang va qo‘shimcha shartni tekshiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Ali, Vali va Soli 3, 4 va 5 ball olishgan (har xil). «Ali 5 ball olgan» — rost, «Vali 3 ball olmagan» — rost. Soli necha ball olgan?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Ali — 5. Qolganlari 3 va 4; Vali 3 olmagan → Vali 4.",
+        "Soliga 3 qoladi.",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Uch do‘st poygada 1-, 2- va 3-o‘rinni egalladi. Aziz birinchi emas, Bek uchinchi emas va birinchi emas. Aziz nechanchi o‘rinda?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Bek na 1, na 3 → Bek 2-o‘rinda.",
+        "Aziz birinchi emas → 3-o‘rin.",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ali, Vali va Soli 3 xil ball olishdi: 3, 4 yoki 5. Mulohazalardan faqat bittasi rost: «Ali 5 ball olmagan», «Vali 4 ball olmagan», «Soli 4 ball olgan». Soli necha ball olgan?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "«Soli 4 olgan» rost bo‘lsa, «Vali 4 olmagan» ham rost — ikkita rost, ziddiyat. Demak Soli 4 olmagan.",
+        "«Vali 4 olmagan» rost bo‘lsa, 4 ni Ali olgan va «Ali 5 olmagan» ham rost — ziddiyat. Demak Vali 4, Ali 5 olmagan → Ali 3, Soli 5.",
+        "Javob: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ali, Vali va Soli 3 xil ball olishdi: 3, 4 yoki 5. Mulohazalardan faqat bittasi rost: «Ali 3 ball olgan», «Vali 5 ball olgan», «Soli 4 ball olmagan». Soli 3 ball olmagani ma’lum. Ali necha ball olgan?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Soli 3 olmagan → 4 yoki 5. Soli 4 bo‘lsa: qolganlar 3 va 5 — ikkala mulohaza birga rost yoki birga yolg‘on, bitta chiqmaydi.",
+        "Soli 5 → «4 olmagan» rost, qolganlari yolg‘on: Ali 3 emas → Ali 4, Vali 3.",
+        "Javob: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Ali, Vali va Soli 3 xil ball olishdi: 3, 4 yoki 5. Mulohazalardan faqat bittasi yolg‘on: «Ali 3 ball olmagan», «Vali 3 ball olgan», «Soli 4 ball olgan». Soli necha ball olgan?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Vali 3 bo‘lmasa, qolgan ikkisi rost bo‘lishi kerak: Ali 3 emas, Soli 4 — unda 3 ball hech kimga qolmaydi. Demak Vali 3.",
+        "Vali 3 bo‘lgani uchun «Ali 3 olmagan» ham rost → yolg‘oni «Soli 4 olgan»: Soli 5, Ali 4.",
+        "Javob: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "To‘rt o‘quvchi (A, B, C, D) 1–4-o‘rinlarni oldi. A: «Men 1-man». B: «Men 1- yoki 2-man». C: «Men 4-man». D: «Men 1-man». Faqat bittasi yolg‘on gapirgan. B nechanchi o‘rinda?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "A va D bir vaqtda birinchi bo‘lolmaydi — bittasi aynan shu yolg‘onchi. Demak B va C rost gapirgan.",
+        "1-o‘rin A yoki D da, B ga 2-o‘rin qoladi.",
+        "Javob: 2."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Yarmi rost gaplar va moslik jadvali",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Jadval usuli",
+        "body": "«Gapining yarmi rost» — ikki tasdiqdan aynan bittasi rost (XOR). Bitta tasdiqni rost deb olamiz, undan zanjir bo‘ylab qolganlarini chiqaramiz; ziddiyat chiqsa — faraz noto‘g‘ri.\n\nKim — nima (kasb, rang, shahar) masalasida jadval tuzing: mos bo‘lsa «+», bo‘lmasa «−». Bitta «+» qo‘yilsa, o‘sha qator va ustunning qolgan kataklari «−»."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "«Ismi Otabek, ko‘zi moviy» gapining yarmi rost. Ismi Otabek bo‘lsa, ko‘zi haqida nima deyish mumkin?",
+        "options": [
+         "ko‘zi moviy emas",
+         "ko‘zi moviy",
+         "aniqlab bo‘lmaydi",
+         "ko‘zi qora"
+        ],
+        "answer": 0,
+        "why": [
+         "Ikki tasdiqdan aynan bittasi rost: ism rost — ko‘z rangi yolg‘on.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Bitta tasdiqni rost deb faraz qiling.",
+        "Har kishining ikkinchi tasdig‘ini teskarisiga aylantirib boring.",
+        "Ziddiyat chiqmagan faraz — javob."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Uch opa-singilning gullari: atirgul, lola, nargis. Nodira lola ekmagan, Madina lola ham, nargis ham ekmagan. Lolani kim ekkan? (Uchinchisi — Zuhra)",
+       "data": {
+        "options": [
+         "Zuhra ekkan",
+         "Nodira ekkan",
+         "Madina ekkan",
+         "aniqlab bo‘lmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Madinaga faqat atirgul qoladi.",
+        "Nodira lola ekmagan → nargis; lola — Zuhrada.",
+        "Javob: Zuhra ekkan."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Aziz, Botir va Doston — shifokor, o‘qituvchi, dasturchi. Aziz shifokor emas va o‘qituvchi emas. Botir shifokor emas. Dostonning kasbi nima?",
+       "data": {
+        "options": [
+         "shifokor",
+         "dasturchi",
+         "o‘qituvchi",
+         "aniqlab bo‘lmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Aziz — dasturchi. Botirga o‘qituvchi qoladi.",
+        "Doston — shifokor.",
+        "Javob: shifokor."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Mashina haqida: 1-guvoh: «Oq Nexia edi». 2-guvoh: «Qora Cobalt edi». 3-guvoh: «Cobalt edi, rangi kulrang». Har birining gapidan faqat yarmi rost. Qanday mashina?",
+       "data": {
+        "options": [
+         "oq Cobalt",
+         "oq Nexia",
+         "qora Nexia",
+         "qora Cobalt"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Cobalt bo‘lsa: 2-guvohda rang yolg‘on (qora emas), 3-guvohda kulrang yolg‘on → oq.",
+        "1-guvoh: oq — rost, Nexia — yolg‘on. Mos.",
+        "Javob: oq Cobalt."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Turnirda 3 jamoa qatnashdi. Uch taxmin: «Paxtakor 1-, Nasaf 2-o‘rin»; «Navbahor 1-, Nasaf 3-o‘rin»; «Navbahor 2-, Nasaf 1-o‘rin». Har taxminning aynan yarmi rost chiqdi. Nasaf nechanchi o‘rinda?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Paxtakor 1 deb faraz qilamiz: Nasaf 2 emas → Nasaf 3, Navbahor 2.",
+        "2-taxmin: Navbahor 1 — yolg‘on, Nasaf 3 — rost. 3-taxmin: Navbahor 2 — rost, Nasaf 1 — yolg‘on. Hammasi mos.",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Uch quti: birida oltin bor. 1-qutida: «Oltin shu yerda». 2-qutida: «Oltin bu yerda emas». 3-qutida: «Oltin 1-qutida emas». Yozuvlardan faqat bittasi rost. Oltin nechanchi qutida?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "1- va 3-yozuv bir-birining inkori: aynan bittasi rost.",
+        "Demak 2-yozuv yolg‘on: oltin 2-qutida.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Bir kishi: «Men yoki sherigim yolg‘onchimiz», dedi. Rostgo‘y doim rost, yolg‘onchi doim yolg‘on gapiradi. Ular kim?",
+       "data": {
+        "options": [
+         "gapirgan rostgo‘y, sherigi yolg‘onchi",
+         "ikkalasi ham rostgo‘y",
+         "ikkalasi ham yolg‘onchi",
+         "gapirgan yolg‘onchi, sherigi rostgo‘y"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Gapirgan yolg‘onchi bo‘lsa, gapi rost bo‘lib qoladi — ziddiyat. Demak u rostgo‘y.",
+        "Gapi rost va o‘zi yolg‘onchi emas → sherigi yolg‘onchi.",
+        "Javob: gapirgan rostgo‘y, sherigi yolg‘onchi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Shart iborasini rost mulohazalar soni bilan moslashtiring (3 ta mulohaza berilgan).",
+       "data": {
+        "left": [
+         "faqat bittasi rost",
+         "faqat bittasi yolg‘on",
+         "hammasi yolg‘on",
+         "birortasi ham yolg‘on emas"
+        ],
+        "right": [
+         "2 ta",
+         "0 ta",
+         "3 ta",
+         "1 ta"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "3 ta mulohazadan bittasi yolg‘on bo‘lsa, 2 tasi rost."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya savoli",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "Abbos, Xurshid va Zilola yangi o‘quvchi haqida gapirishdi. Abbos: «Ismi Otabek, ko‘zlari moviy». Xurshid: «Ismi Oybek, ko‘zlari qora». Zilola: «Ismi butunlay boshqacha, ko‘zlari qora emas». Har birining gapidan faqat yarmi rost. To‘g‘ri ta’rifni toping.",
+    "data": {
+     "options": [
+      "Ismi Oybek, ko‘zlari moviy",
+      "Ismi Otabek, ko‘zlari qora",
+      "Ismi boshqacha, ko‘zlari qora",
+      "Ismi boshqacha, ko‘zlari moviy"
+     ]
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "Ismi Otabek deb faraz qilsak: Xurshidning ismi yolg‘on, demak ko‘zi qora; lekin Zilolaning ikkala gapi ham yolg‘on chiqadi — ziddiyat.",
+     "Ismi Oybek bo‘lsa: ko‘zi qora emas (Xurshid), moviy (Abbos), Zilolada ham bittasi rost — hammasi mos.",
+     "Javob: Ismi Oybek, ko‘zlari moviy."
     ]
    }
   }

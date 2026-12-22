@@ -71,8 +71,8 @@
         <fieldset class="ex-options">
           <legend class="sr-only">{{ _("Javobni tanlang") }}</legend>
           <template x-for="(o, i) in q().options" :key="cur + '-' + i">
-            <label class="ex-opt" :class="ans[cur] === i && 'is-checked'">
-              <input type="radio" :name="'q' + cur" :value="i" :checked="ans[cur] === i" @change="pick(i)">
+            <label class="ex-opt" :class="ans[cur] === val(i) && 'is-checked'">
+              <input type="radio" :name="'q' + cur" :value="i" :checked="ans[cur] === val(i)" @change="pick(val(i))">
               <span x-html="o"></span>
             </label>
           </template>
@@ -197,6 +197,8 @@ function exam() {
       });
     },
     q: function () { return this.qs[this.cur]; },
+    /* Variantlar aralash ko'rsatiladi: saqlanadigan qiymat — asl indeks (keys); moslashtirishda keys yo'q */
+    val: function (i) { var k = this.q().keys; return k ? k[i] : i; },
     pick: function (i) {
       this.ans[this.cur] = i;
       if (this.s) this.s.answer(this.cur, i, Date.now() - this.shownAt);
@@ -252,7 +254,7 @@ function exam() {
       if (/textarea|select/i.test(e.target.tagName) || (e.target.tagName === "INPUT" && e.target.type !== "radio")) return;
       if (e.key === "ArrowRight") this.go(this.cur + 1);
       else if (e.key === "ArrowLeft") this.go(this.cur - 1);
-      else if (/^[1-4]$/.test(e.key) && this.q().options[+e.key - 1]) this.pick(+e.key - 1);
+      else if (/^[1-4]$/.test(e.key) && this.q().options[+e.key - 1]) this.pick(this.val(+e.key - 1));
     }
   };
 }

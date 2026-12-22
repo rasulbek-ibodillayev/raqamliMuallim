@@ -2,17 +2,16 @@
 from datetime import date, datetime, timedelta, timezone
 
 from flask_babel import gettext as _
-from flask_babel import lazy_gettext as _l
 from sqlalchemy import Date, cast, func, select
 
 from ..extensions import db
-from ..models import (AuditLog, Certificate, DailyStat, ExpertProfile, Job, Objection, Question, QuestionStat, Subtopic, TestAttempt,
+from ..models import (Certificate, DailyStat, ExpertProfile, Objection, Question, QuestionStat, Subtopic, TestAttempt,
                       Topic, User, UserTopicProgress)
 from . import admin_users as au
 from . import experts as ex
 from . import jobs
 from .test_builder import MASTERED
-from .timefmt import TASHKENT, moment, now, when
+from .timefmt import now, when
 
 PERIODS = {"7": 7, "30": 30, "90": 90}
 SLOW_HOURS = 72             # e'tirozga javob me'yori: 3 ish kuni
@@ -135,11 +134,13 @@ def _inactive() -> list[tuple]:
 def _attention(total: int) -> list[dict]:
     out = []
     if not jobs.worker_alive():
-        out.append({"url": "admin.jobs", "icon": "alert", "cls": "t-red", "title": _("Fon jarayoni ishlamayapti"),
+        # 21.12: «Fon vazifalari» sahifasi olib tashlandi — ogohlantirish havolasiz
+        out.append({"url": None, "icon": "alert", "cls": "t-red", "title": _("Fon jarayoni ishlamayapti"),
                     "sub": _("Tozalash, arxiv va xabarlar navbatda turibdi")})
-    if n := jobs.failed():
-        out.append({"url": "admin.jobs", "icon": "refresh", "cls": "t-red", "title": _("%(n)s ta fon vazifasi xato bilan to‘xtadi", n=n),
-                    "sub": _("Sababini ko‘rib, qayta ishga tushiring")})
+    from . import plan
+    if plan.exam_day(now().date()) is None:            # 21.12: umumiy sana (Sozlamalar)
+        out.append({"url": "admin.settings", "icon": "calendar", "cls": "t-yellow", "title": _("Attestatsiya sanasi kiritilmagan"),
+                    "sub": _("O‘quv rejalar standart sur’atda tuzilmoqda")})
     late = db.session.scalar(select(func.count()).select_from(Objection).where(
         Objection.status == "review", Objection.created_at < datetime.now(timezone.utc) - timedelta(hours=SLOW_HOURS)))
     if late:
@@ -191,72 +192,3 @@ def expert_summary() -> dict:
             "approved": db.session.scalar(select(func.count()).select_from(Question).where(
                 Question.status == "approved", Question.source != "template",
                 func.coalesce(Question.reviewed_at, Question.created_at) >= month))}
-
-
-# ---------------- Fon vazifalari ----------------
-
-def _job_result(r: dict | None) -> str:
-    if not r:
-        return ""
-    parts = [_("%(n)s ta", n=r["n"])] if "n" in r else []
-    if r.get("kb"):
-        parts.append(f"{r['kb']} KB")
-    if "ms" in r:
-        parts.append(_("%(n)s soniya", n=f"{r['ms'] / 1000:.1f}"))
-    return " · ".join(parts)
-
-
-def job_rows() -> dict:
-    """Jadvaldagi vazifalar, to'xtab qolganlari va navbatdagilar soni."""
-    tasks = jobs.load_tasks()
-    rows = list(db.session.scalars(select(Job).where(Job.key.like("cron:%") | Job.run_at.is_(None)).order_by(Job.id)))
-    view = lambda j: {"id": j.id, "label": tasks[j.kind].label if j.kind in tasks else j.kind, "done": when(j.done_at) or "—",   # noqa: E731
-                      "next": moment(j.run_at), "error": j.error, "result": _job_result(j.result), "dead": j.run_at is None}
-    cron = [view(j) for j in rows if j.key and j.key.startswith("cron:") and j.run_at is not None]
-    dead = [view(j) for j in rows if j.run_at is None]
-    waiting = db.session.scalar(select(func.count()).select_from(Job).where(
-        Job.run_at.is_not(None), func.coalesce(Job.key, "").not_like("cron:%")))
-    return {"cron": cron, "dead": dead, "waiting": waiting, "alive": jobs.worker_alive()}
-
-
-# ---------------- Jurnal ----------------
-
-JOURNAL_PAGE = 50
-ENTITIES = {"question": _l("Savol"), "user": _l("Foydalanuvchi"), "expert": _l("Ekspert"), "invite": _l("Taklifnoma"),
-            "setting": _l("Sozlama"), "job": _l("Fon vazifasi"), "section": _l("Mavzu"), "topic": _l("Dars")}
-ACTIONS = {"create": _l("yaratildi"), "update": _l("o‘zgartirildi"), "delete": _l("o‘chirildi"), "archive": _l("arxivlandi"),
-           "reject": _l("rad etildi"), "pause": _l("to‘xtatildi"), "resume": _l("qaytarildi"), "block": _l("bloklandi"),
-           "unblock": _l("blokdan chiqarildi"), "exam_date": _l("attestatsiya sanasi"), "reset_link": _l("parol havolasi berildi"),
-           "reset_used": _l("parol havola orqali yangilandi"), "password_reset": _l("parol tiklandi"), "delete_self": _l("o‘zi o‘chirdi"), "delete_inactive": _l("6 oy kirilmagani uchun o‘chirildi"), "run": _l("qo‘lda ishga tushirildi"), "perms": _l("huquqlari o‘zgardi"), "send": _l("tayyorlandi"), "export": _l("CSV yuklab olindi"),
-           "resend": _l("qayta yuborildi"), "cancel": _l("bekor qilindi"), "import_excel": _l("Excel’dan yuklandi"),
-           "objection_key": _l("e’tiroz: javob o‘zgardi"), "objection_drop": _l("e’tiroz: hisobdan chiqarildi"),
-           "objection_fix": _l("e’tiroz: matn tuzatiladi"), "objection_reject": _l("e’tiroz: rad etildi")}
-
-
-def journal(entity: str, page: int) -> dict:
-    q = select(AuditLog, User.first_name, User.last_name, User.role).outerjoin(User, User.id == AuditLog.actor_id)
-    n = select(func.count()).select_from(AuditLog)
-    if entity in ENTITIES:
-        q, n = q.where(AuditLog.entity == entity), n.where(AuditLog.entity == entity)
-    total = db.session.scalar(n)
-    pages = max(1, -(-total // JOURNAL_PAGE))
-    page = min(max(1, page), pages)
-    rows = db.session.execute(q.order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).offset((page - 1) * JOURNAL_PAGE).limit(JOURNAL_PAGE))
-    return {"total": total, "page": page, "pages": pages, "rows": [
-        {"when": x.created_at.astimezone(TASHKENT).strftime("%d.%m.%Y %H:%M"), "who": f"{first} {last}" if first else "—", "role": role,
-         "entity": ENTITIES.get(x.entity, x.entity), "id": x.entity_id, "action": ACTIONS.get(x.action, x.action), "note": _note(x)}
-        for x, first, last, role in rows]}
-
-
-def _note(x: AuditLog) -> str:
-    d = x.data or {}
-    if x.entity == "setting":
-        return ", ".join(f"{k}: {a} → {b}" for k, (a, b) in d.items())
-    if x.action == "exam_date":
-        return f"{d.get('old') or '—'} → {d.get('new') or '—'}"
-    if "changed" in d and isinstance(d["changed"], list):
-        return ", ".join(d["changed"])
-    for k in ("title", "verdict", "count"):
-        if d.get(k):
-            return str(d[k])[:120]
-    return ""

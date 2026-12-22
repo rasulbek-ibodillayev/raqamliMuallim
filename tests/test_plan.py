@@ -10,6 +10,7 @@ from app.models import Subtopic, TestAttempt, Topic, User, UserTopicProgress
 from app.services import attempts as at
 from app.services import catalog
 from app.services import plan as pl
+from app.services import settings as conf
 from app.services import test_builder as tb
 from app.services.content_import import load
 from app.services.timefmt import now
@@ -259,11 +260,11 @@ def test_dates_follow_exam_date(ctx):
     p = plan()
     assert [t["start"] for t in p.topics[:3]] == [today + timedelta(days=d) for d in (0, 2, 4)]
     assert p.summary["exam"] is None and p.summary["per_day"] == "2 kunda 1 mavzu"
-    u.exam_date = today + timedelta(days=3 + 70)                   # 70 kun / 7 mavzu = 10 kunda bitta
+    conf.set_exam_date(today + timedelta(days=3 + 70), u.id)                   # 70 kun / 7 mavzu = 10 kunda bitta
     db.session.commit()
     p = plan()
     assert p.topics[1]["start"] == today + timedelta(days=10) and p.summary["days_left"] == 73
-    u.exam_date = today + timedelta(days=1)                                      # ulgurmaydi: kuniga 7 ta
+    conf.set_exam_date(today + timedelta(days=1), u.id)                                      # ulgurmaydi: kuniga 7 ta
     db.session.commit()
     assert plan().summary["per_day"] == "≈ 7 mavzu"
 
@@ -276,7 +277,7 @@ def test_readiness_states(ctx):
         run("topic", topic_id=topic(i))                                           # 14 kunda 2 mavzu → qolgan 5 taga 35 kun
     assert pl.readiness(u, plan())["state"] == "free"
     for days, state, margin in ((40, "ok", 5), (35, "risk", 0), (30, "late", -5)):
-        u.exam_date = today + timedelta(days=days)
+        conf.set_exam_date(today + timedelta(days=days), u.id)
         db.session.commit()
         r = pl.readiness(u, plan())
         assert (r["state"], r["margin_days"]) == (state, margin)
@@ -297,7 +298,7 @@ def test_home_for_new_user_then_plan(ctx, as_role):
     run("lesson", subtopic_id=sub("T1a"))
     html = c.get("/app/").get_data(as_text=True)
     assert "3 qadamda" not in html and "Darsni davom ettirish" in html and "«T1» mavzusi bo‘yicha reja" in html
-    assert f'href="/app/dars/{topic(1)}#k{sub("T1b")}"' in html
+    assert f'href="/app/oqim/{sub("T1b")}"' in html                               # oqimli dars — to'g'ridan darsga (20.12)
     assert "Attestatsiya sanasi hali belgilanmagan" in html
 
 
@@ -306,7 +307,7 @@ def test_plan_page(ctx, as_role):
     html = as_role("user").get("/app/reja").get_data(as_text=True)
     assert "T7" in html and "Oraliq sinov testi: 1–3 mavzular" in html and "1 / 2" in html
     rid = db.session.scalar(select(TestAttempt.id))
-    assert f"/app/natijalar/{rid}" in html and f"/app/dars/{topic(1)}#k{sub('T1b')}" in html
+    assert f"/app/natijalar/{rid}" in html and f"/app/oqim/{sub('T1b')}" in html
     assert "turi=dars" not in html                                                # dars testi dars oxiridan boshlanadi
     assert "90000" not in html                                                    # namunaviy natija havolalari yo'q
 
@@ -317,7 +318,7 @@ def test_plan_keeps_test_button_when_lesson_has_no_blocks(app, as_role):
             {"title": "T1", "subtopics": [{"title": "T1a", "questions": [_q("a")]}]}]}]}, status="approved")
         sid = sub("T1a")
     html = as_role("user").get("/app/reja").get_data(as_text=True)
-    assert f"/test/savol?turi=dars&amp;dars={sid}" in html and "Darsni ochish" not in html
+    assert f"/app/oqim/{sid}" in html and "turi=dars" not in html          # bloksiz dars ham oqim orqali (matnli dars testi, 20.12)
 
 
 def test_empty_plan(app, as_role):
@@ -347,7 +348,7 @@ def test_errors_page(ctx, as_role):
     html = c.get("/app/xatolar").get_data(as_text=True)
     assert "Xato qilingan savollar · 4" in html and "2 marta xato" in html and a.id
     # Savol bosilganda — shu savol tegishli darsga, kichik mavzu joyiga (Tuzatish 02.12)
-    assert html.count(f'href="/app/dars/{topic(1)}#k{sub("T1a")}"') == 4 and f"/app/natijalar/{a.id}" not in html
+    assert html.count(f'href="/app/oqim/{sub("T1a")}"') == 4 and f"/app/natijalar/{a.id}" not in html
 
 
 def test_lesson_without_questions_does_not_block(app, as_role):

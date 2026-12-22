@@ -8,7 +8,7 @@
    - PAGES: faqat o'qituvchi sahifalari (/app/, /test/) — oflayn ochish uchun. Eng ko'pi PAGE_LIMIT ta,
      eskisi o'chiriladi. Ekspert/admin panellari, kirish sahifalari va /api/ javoblari keshlanmaydi
      (shaxsiy yoki tez o'zgaradigan ma'lumot). Chiqishda (/chiqish) server Clear-Site-Data bilan hammasini tozalaydi. */
-var VERSION = "rm-v39";
+var VERSION = "rm-v56";
 var STATIC = VERSION + "-static", PAGES = VERSION + "-pages", PACK = "rm-pack", PAGE_LIMIT = 50;
 var CORE = [
   "/static/css/app.css",
@@ -17,9 +17,7 @@ var CORE = [
   "/static/js/learner.js",
   "/static/js/player.js",
   "/static/js/lesson.js",
-  "/static/js/tm-script.js",
   "/static/js/practice.js",
-  "/static/js/teacher.js",
   "/static/js/test.js",
   "/static/js/calc.js",
   "/static/js/offline.js",

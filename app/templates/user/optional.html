@@ -1,5 +1,7 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Ixtiyoriy test") }}{% endblock %}
+{# 21.12: ichki sahifa — yuqori panelda orqaga qaytish #}
+{% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('user.tests') }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("Testlar") }}</span>{% endblock %}
 {% block content %}
 {% call page_head(_("Ixtiyoriy test"), _("O‘zlashtirgan mavzularingizdan. O‘quv rejangizga ta’sir qilmaydi.")) %}{% endcall %}
 {% if not topics %}

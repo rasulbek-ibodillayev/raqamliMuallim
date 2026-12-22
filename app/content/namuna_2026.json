@@ -1,0 +1,2959 @@
+[
+ {
+  "id": "a01",
+  "dars": "6.2.1.07",
+  "text": "MS Excel. A1 = −4, B1 = 5, B2 = 6. =ЕСЛИ(И(A1+B2<A2*B1; A1*A2<0); A1*B2−15+A2; A1*B1+5−A2) formula natijasi −30 bo‘lishi uchun A2 katakka qaysi qiymat kiritilishi kerak?",
+  "data": {
+   "options": [
+    "7",
+    "5",
+    "8",
+    "9"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Shart rost bo‘lsa: A1*B2 − 15 + A2 = −24 − 15 + A2 = −30 → A2 = 9.",
+   "Tekshirish: 2 < 9·5 va −4·9 < 0 — shart rost.",
+   "Yolg‘on tarmoq: −20 + 5 − A2 = −30 → A2 = 15 (variantlarda yo‘q)."
+  ],
+  "explanation": "Shart rost bo‘lsa: A1*B2 − 15 + A2 = −24 − 15 + A2 = −30 → A2 = 9. Tekshirish: 2 < 9·5 va −4·9 < 0 — shart rost. Yolg‘on tarmoq: −20 + 5 − A2 = −30 → A2 = 15 (variantlarda yo‘q).",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a02",
+  "dars": "5.3.1b.05",
+  "text": "Python. Dastur natijasini toping.",
+  "data": {
+   "options": [
+    "63 12",
+    "76 13",
+    "75 13",
+    "66 14"
+   ],
+   "format": "kod",
+   "code": "s = 0\nk = 2\nfor i in range(1, 13):\n    if i % k == 0:\n        s += i\n        k += 1\n    elif i % 2 == 1:\n        s -= k\n    else:\n        s += 1\nprint(s, k)",
+   "lang": "python"
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Har aylanishda i % k, i % 2 ni tekshiring va s, k ni jadvalga yozing.",
+   "k faqat i % k == 0 bo‘lganda oshadi.",
+   "Oxirgi qiymatlarni chiqaring."
+  ],
+  "explanation": "Har aylanishda i % k, i % 2 ni tekshiring va s, k ni jadvalga yozing. k faqat i % k == 0 bo‘lganda oshadi. Oxirgi qiymatlarni chiqaring.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a03",
+  "dars": "3.1.1.06",
+  "text": "p∧(q∨r) va (p∧q)∨(p∧r) ifodalari orasidagi munosabat qanday (distributivlik qonuni)?",
+  "data": {
+   "options": [
+    "Hech qachon teng emas",
+    "Faqat p = 1 bo‘lganda teng",
+    "Faqat q = r bo‘lganda teng",
+    "Har doim teng kuchli"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Distributivlik qonuni: p∧(q∨r) = (p∧q)∨(p∧r).",
+   "Qonun barcha qiymatlarda bajariladi — ifodalar teng kuchli."
+  ],
+  "explanation": "Distributivlik qonuni: p∧(q∨r) = (p∧q)∨(p∧r). Qonun barcha qiymatlarda bajariladi — ifodalar teng kuchli.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a04",
+  "dars": "4.2.3.02",
+  "text": "Robot belgilangan nuqtadan bayroqcha turgan katakkacha harakatni amalga oshirishi uchun to‘g‘ri algoritm yozilgan qatorni belgilang (qora chiziqlar — devor, robot devorga tekkanda keyingi amalni bajaradi).",
+  "data": {
+   "options": [
+    "repeat until: if path ahead → move forward, else → turn left",
+    "repeat until: if path ahead → move forward, else → if path to the right → turn right",
+    "repeat: if path to the left → turn left, else → move forward",
+    "repeat: if path to the left → turn left, else → if path to the right → turn right"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a04.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Robot yo‘lagi oxirigacha to‘g‘ri yuradi, devorga yetganda chapga buriladi.",
+   "Burilishlar faqat chapga: o‘ng tomonga burish kerak emas.",
+   "1-algoritm robotni bayroqqacha olib boradi."
+  ],
+  "explanation": "Robot yo‘lagi oxirigacha to‘g‘ri yuradi, devorga yetganda chapga buriladi. Burilishlar faqat chapga: o‘ng tomonga burish kerak emas. 1-algoritm robotni bayroqqacha olib boradi.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a05",
+  "dars": "10.2.05",
+  "text": "Rasmda brauzer oynasidagi veb-sahifa ko‘rinishi va uning HTML kodi berilgan. HTML ga mos CSS kodni toping.",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a05.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "Sarlavha foni och binafsha (#e6e6ff), matn to‘q ko‘k (#000066), shrift Georgia.",
+   "Rasm o‘ngda (float: right), 95×140.",
+   "4-variantdagi barcha xossalar mos."
+  ],
+  "explanation": "Sarlavha foni och binafsha (#e6e6ff), matn to‘q ko‘k (#000066), shrift Georgia. Rasm o‘ngda (float: right), 95×140. 4-variantdagi barcha xossalar mos.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a06",
+  "dars": "6.2.1.03",
+  "text": "MS Excel. D4 katakchasida =XABX1+B2 formula bor. Jadvaldagi ma’lumotlardan foydalanib D4 dagi natijani toping.",
+  "data": {
+   "options": [
+    "#ССЫЛКА! (#REF!)",
+    "#ЧИСЛО! (#NUM!)",
+    "#ИМЯ? (#NAME?)",
+    "#ЗНАЧ! (#VALUE!)"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a06.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Excel ustun nomi ko‘pi bilan 3 harf (XFD gacha): XABX — katak manzili emas.",
+   "Tanilmagan nom — #ИМЯ? (#NAME?)."
+  ],
+  "explanation": "Excel ustun nomi ko‘pi bilan 3 harf (XFD gacha): XABX — katak manzili emas. Tanilmagan nom — #ИМЯ? (#NAME?).",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a07",
+  "dars": "10.1.03",
+  "text": "<ol start=\"2\" type=\"a\"> ichida <b><i>…</i></b> va <li> teglari berilgan. Fragmentning brauzerdagi ko‘rinishi qaysi?",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a07.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "<li> bo‘lmagan qatorlar (qalin/kursiv) raqamlanmaydi.",
+   "type=\"a\" — kichik harflar, start=\"2\" — «b» dan boshlanadi.",
+   "Bandlar: b, c, keyin d, e."
+  ],
+  "explanation": "<li> bo‘lmagan qatorlar (qalin/kursiv) raqamlanmaydi. type=\"a\" — kichik harflar, start=\"2\" — «b» dan boshlanadi. Bandlar: b, c, keyin d, e.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a08",
+  "dars": "1.2.2.06",
+  "text": "RGB tizimida har bir rang kanali 8 bit bilan kodlansa, bitta piksel necha bit (bayt) bilan ifodalanadi va necha xil rang hosil qilish mumkin?",
+  "data": {
+   "options": [
+    "32 bit, 4 bayt, 4 294 967 296 rang",
+    "16 bit, 2 bayt, 65 536 rang",
+    "24 bit, 3 bayt, 16 777 216 rang",
+    "24 bit, 4 bayt, 16 777 216 rang"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "3 kanal × 8 bit = 24 bit = 3 bayt.",
+   "Ranglar soni 2²⁴ = 16 777 216."
+  ],
+  "explanation": "3 kanal × 8 bit = 24 bit = 3 bayt. Ranglar soni 2²⁴ = 16 777 216.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a09",
+  "dars": "3.1.1.03",
+  "text": "F = (A→B)∧(B→C)∧A. F = 1 bo‘lishi uchun A, B, C qiymatlari qanday bo‘lishi kerak?",
+  "data": {
+   "options": [
+    "1, 0, 1",
+    "0, 1, 1",
+    "1, 1, 1",
+    "1, 1, 0"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "A = 1 bo‘lishi shart.",
+   "A→B rost → B = 1; B→C rost → C = 1."
+  ],
+  "explanation": "A = 1 bo‘lishi shart. A→B rost → B = 1; B→C rost → C = 1.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a10",
+  "dars": "1.2.1a.09",
+  "text": "101101₂ ni sakkizlik va o‘n oltilik sanoq sistemasiga o‘tkazing: 101101₂ = ?₈ = ?₁₆",
+  "data": {
+   "options": [
+    "45₈ = 2B₁₆",
+    "55₈ = 2D₁₆",
+    "65₈ = 2D₁₆",
+    "50₈ = 5B₁₆"
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Triadalar: 101|101 → 5 5 → 55₈.",
+   "Tetradalar: 0010|1101 → 2 D → 2D₁₆."
+  ],
+  "explanation": "Triadalar: 101|101 → 5 5 → 55₈. Tetradalar: 0010|1101 → 2 D → 2D₁₆.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a11",
+  "dars": "1.1.02",
+  "text": "Qaysi ta’rif «axborot» tushunchasini «ma’lumot» va «bilim»dan aniq farqlab beradi?",
+  "data": {
+   "options": [
+    "Axborot — ma’lum bir manbadan qabul qiluvchi uchun mazmun kasb etadigan ma’lumotlar to‘plami",
+    "Axborot — inson ongida shakllangan, tizimlashtirilgan nazariy qarashlar majmui",
+    "Axborot — har qanday belgilar ketma-ketligi, tushunarliligi va foydaliligi muhim emas",
+    "Axborot — kompyuter xotirasidagi har qanday raqamli fayllar majmui"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Ma’lumot — qayd etilgan belgilar; bilim — tizimlashtirilgan tushunchalar.",
+   "Axborot — qabul qiluvchi uchun mazmunga ega bo‘lgan ma’lumot."
+  ],
+  "explanation": "Ma’lumot — qayd etilgan belgilar; bilim — tizimlashtirilgan tushunchalar. Axborot — qabul qiluvchi uchun mazmunga ega bo‘lgan ma’lumot.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a12",
+  "dars": "5.3.2.06",
+  "text": "JavaScript. Dastur natijasini aniqlang.",
+  "data": {
+   "options": [
+    "****a@gmail.com",
+    "***********.com",
+    "*****@gmail.com",
+    "a***a@gmail.com"
+   ],
+   "format": "kod",
+   "code": "let email = \"aziza@gmail.com\";\nlet at = email.indexOf(\"@\");\nlet name = email.substring(0, at);\nlet domen = email.substring(at);\nlet first = name.charAt(0);\nlet last = name.charAt(name.length - 1);\nlet covert = \"*\".repeat(name.length - 2);\nlet Nname = first.concat(covert, last);\nlet result = Nname.concat(domen);\nconsole.log(result);",
+   "lang": "javascript"
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "name = \"aziza\", domen = \"@gmail.com\".",
+   "first = \"a\", last = \"a\", covert = \"***\" (5 − 2 ta).",
+   "Natija: a***a@gmail.com."
+  ],
+  "explanation": "name = \"aziza\", domen = \"@gmail.com\". first = \"a\", last = \"a\", covert = \"***\" (5 − 2 ta). Natija: a***a@gmail.com.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a13",
+  "dars": "4.2.3.05",
+  "text": "Toshbaqa grafikasi asosida yaratilgan dastur natijasi rasmda (boshlang‘ich holat qizil strelka). Dasturga mos kodni toping.",
+  "data": {
+   "options": [
+    "REPEAT 4 [REPEAT 5 [FORWARD 50 LEFT 90] FORWARD 50 RIGHT 90]",
+    "REPEAT 5 [REPEAT 4 [FORWARD 50 LEFT 90] FORWARD 50 RIGHT 45]",
+    "REPEAT 4 [REPEAT 4 [FORWARD 50 LEFT 90] FORWARD 50 RIGHT 90]",
+    "REPEAT 3 [REPEAT 4 [FORWARD 50 LEFT 90] FORWARD 50 RIGHT 95]"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a13.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "Ichki REPEAT 4 [FD 50 LT 90] — kvadrat.",
+   "FD 50 RT 90 — keyingi kvadrat boshiga o‘tish; 4 marta — xoch shakli."
+  ],
+  "explanation": "Ichki REPEAT 4 [FD 50 LT 90] — kvadrat. FD 50 RT 90 — keyingi kvadrat boshiga o‘tish; 4 marta — xoch shakli.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a14",
+  "dars": "9.1.1.04",
+  "text": "A) Kompyuterlar router orqali bog‘langan: router xabarni IP manzilga qarab kerakli tarmoqqa yo‘naltiradi. B) Kompyuterlar hub orqali bog‘langan: hub xabarni faqat B kompyuter ulangan portga uzatadi. Mulohazalar qiymatini toping.",
+  "data": {
+   "options": [
+    "A — rost, B — yolg‘on",
+    "A — yolg‘on, B — yolg‘on",
+    "A — rost, B — rost",
+    "A — yolg‘on, B — rost"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Router marshrutlaydi — A rost.",
+   "Hub xabarni barcha portlarga tarqatadi — B yolg‘on."
+  ],
+  "explanation": "Router marshrutlaydi — A rost. Hub xabarni barcha portlarga tarqatadi — B yolg‘on.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a15",
+  "dars": "9.1.1.07",
+  "text": "Internet orqali 15 MB hajmdagi fayl 2 Mbit/s tezlikda uzatilmoqda. Faylni to‘liq yuklab olish uchun qancha vaqt ketadi?",
+  "data": {
+   "options": [
+    "60 soniya",
+    "30 soniya",
+    "7,5 soniya",
+    "15 soniya"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "15 MB = 15 · 8 = 120 Mbit.",
+   "t = 120 : 2 = 60 s."
+  ],
+  "explanation": "15 MB = 15 · 8 = 120 Mbit. t = 120 : 2 = 60 s.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a16",
+  "dars": "8.3.05",
+  "text": "Photoshop dasturida rasm a ga tahrirlash amallari qo‘llanilgandan so‘ng rasm b holatga keldi. Qanday uskunalar va amallar qo‘llanilgan?",
+  "data": {
+   "options": [
+    "Stamp tool — rang; Layer style → Frame — ramka; Ctrl+C — tasvir nusxasi",
+    "Paint Bucket tool — rang; Layer style → Stroke — ramka; Alt + Move tool — tasvir nusxasi",
+    "Fill tool — rang; Layer style → Line — ramka; Alt + Selection — tasvir nusxasi",
+    "Color Picker tool — rang; Layer style → Shadow — ramka; Alt + Crop — tasvir nusxasi"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a16.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Fon rangi — Paint Bucket (bo‘yoq chelagi).",
+   "Ramka — Layer Style → Stroke.",
+   "Alt bosib Move asbobi bilan sudrash — nusxa."
+  ],
+  "explanation": "Fon rangi — Paint Bucket (bo‘yoq chelagi). Ramka — Layer Style → Stroke. Alt bosib Move asbobi bilan sudrash — nusxa.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a17",
+  "dars": "6.1.07",
+  "text": "MS Word. Rasm va matn rasmdagidek joylashishi uchun Wrap Text buyrug‘ining qaysi parametri qo‘llanilgan (rasm uchun)?",
+  "data": {
+   "options": [
+    "Tight",
+    "In Front of Text",
+    "Behind Text",
+    "Top and Bottom"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a17.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Matn rasm ustida ko‘rinmoqda.",
+   "Rasm matn ortida — Behind Text."
+  ],
+  "explanation": "Matn rasm ustida ko‘rinmoqda. Rasm matn ortida — Behind Text.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a18",
+  "dars": "10.1.06",
+  "text": "Berilgan HTML jadval fragmentining (rowspan bilan) brauzerdagi ko‘rinishi qaysi javobda to‘g‘ri?",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a18.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "<th> — qalin va markazda.",
+   "248 ikki qatorni, Rowling ikki qatorni birlashtiradi.",
+   "3-variant mos."
+  ],
+  "explanation": "<th> — qalin va markazda. 248 ikki qatorni, Rowling ikki qatorni birlashtiradi. 3-variant mos.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a19",
+  "dars": "1.2.1a.09",
+  "text": "Mulohazalardan faqat bittasi yolg‘on: 1) 10000₂ = 16₁₀; 2) 20₈ = 16₁₀; 3) 10₁₆ = 10₁₀; 4) 1111₂ = F₁₆. Qaysi mulohaza yolg‘on?",
+  "data": {
+   "options": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "10000₂ = 16, 20₈ = 16, 1111₂ = 15 = F₁₆.",
+   "10₁₆ = 16 ≠ 10 — 3-mulohaza yolg‘on."
+  ],
+  "explanation": "10000₂ = 16, 20₈ = 16, 1111₂ = 15 = F₁₆. 10₁₆ = 16 ≠ 10 — 3-mulohaza yolg‘on.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a20",
+  "dars": "3.1.3.02",
+  "text": "Sxemada A, B, C kirishlariga A = 1, B = 0, C = 1 berilgan. Sxemaning Y chiqish qiymatini aniqlang (Y = (A∧B) ∨ (B∧C) ∨ (A∧C)).",
+  "data": {
+   "options": [
+    "Y = 1",
+    "Y aniqlanmagan, chunki B = 0",
+    "Y = 0",
+    "−1"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a20.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "A∧B = 0, B∧C = 0, A∧C = 1.",
+   "OR: 0 ∨ 0 ∨ 1 = 1."
+  ],
+  "explanation": "A∧B = 0, B∧C = 0, A∧C = 1. OR: 0 ∨ 0 ∨ 1 = 1.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a21",
+  "dars": "11.1.01",
+  "text": "«Maktab tarmog‘ida o‘quvchilarning zararli va keraksiz saytlarga kirishini cheklash, faqat ruxsat etilgan saytlarni ochishga imkon beruvchi hamda shubhali internet ulanishlarini bloklaydigan himoya tizimi o‘rnatildi.» Vaziyat qaysi atamaga mos?",
+  "data": {
+   "options": [
+    "VPN",
+    "Antivirus",
+    "Fayervol",
+    "Proksi-server"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Tarmoq ulanishlarini qoidalar bo‘yicha ruxsat etish va bloklash — fayervol (tarmoqlararo ekran)."
+  ],
+  "explanation": "Tarmoq ulanishlarini qoidalar bo‘yicha ruxsat etish va bloklash — fayervol (tarmoqlararo ekran).",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a22",
+  "dars": "6.3.03",
+  "text": "PowerPoint dasturida «Запись экрана» funksiyasi bilan ishlash ketma-ketligini ko‘rsating.",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a22.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Вставка → Запись экрана.",
+   "Выбрать область — yoziladigan sohani tanlash, Звук — ovoz.",
+   "Записать."
+  ],
+  "explanation": "Вставка → Запись экрана. Выбрать область — yoziladigan sohani tanlash, Звук — ovoz. Записать.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a23",
+  "dars": "9.2.2.01",
+  "text": "Brauzerda https://maktab.uz sayti ochildi, keyin foydalanuvchi havola orqali http://maktab-uz.info sahifasiga o‘tib shaxsiy ma’lumotlarni jo‘natdi. Qaysi mulohaza yolg‘on?",
+  "data": {
+   "options": [
+    "http orqali yuborilgan ma’lumotlar HTTPS dagidek shifrlangan ulanish orqali uzatilmaydi.",
+    "Ikkinchi manzil birinchi saytning rasmiy sahifasi ekanini faqat nomi o‘xshashligi asosida aniq aytish mumkin.",
+    "HTTPS mavjudligi ham saytning mutlaqo ishonchli ekanini kafolatlamaydi; u asosan ulanishning himoyalanganligini ta’minlaydi.",
+    "Birinchi manzildagi https protokoli ma’lumotlarni shifrlangan kanal orqali uzatishni ta’minlaydi."
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Nomi o‘xshash domen — fishingning odatiy belgisi.",
+   "Domen nomi o‘xshashligi rasmiylikni isbotlamaydi — 2-mulohaza yolg‘on."
+  ],
+  "explanation": "Nomi o‘xshash domen — fishingning odatiy belgisi. Domen nomi o‘xshashligi rasmiylikni isbotlamaydi — 2-mulohaza yolg‘on.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a24",
+  "dars": "12.0.09",
+  "text": "Qaysi vaziyat tushunchalarning to‘g‘ri qo‘llanilganini ko‘rsatadi?",
+  "data": {
+   "options": [
+    "SMM — dasturlash muhiti; CMS — videokonferensiya platformasi",
+    "CMS — ijtimoiy tarmoqlarda auditoriya bilan ishlash; SMM — sayt tarkibini boshqarish",
+    "MOOC — faqat bitta tashkilot xodimlari uchun yopiq kurs; LMS — qidiruv tizimi",
+    "LMS — o‘quv jarayonini boshqarish; CMS — web-kontentni boshqarish"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "LMS — Learning Management System, CMS — Content Management System."
+  ],
+  "explanation": "LMS — Learning Management System, CMS — Content Management System.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a25",
+  "dars": "2.1.03",
+  "text": "Kompyuterning quyidagi qurilmalaridan qaysi biri markaziy protsessor (CPU) tarkibiga kirmaydi?",
+  "data": {
+   "options": [
+    "Registrlar",
+    "Arifmetik-mantiqiy qurilma",
+    "Boshqarish qurilmasi",
+    "Operativ xotira"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "CPU tarkibi: ALU, boshqarish qurilmasi, registrlar (kesh).",
+   "Operativ xotira — alohida qurilma."
+  ],
+  "explanation": "CPU tarkibi: ALU, boshqarish qurilmasi, registrlar (kesh). Operativ xotira — alohida qurilma.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a26",
+  "dars": "4.2.2.05",
+  "text": "Blok-sxema asosida A = 16, B = 36 kiritilganda algoritm qanday qiymat chiqaradi (A ≠ B bo‘lguncha kattasidan kichigi ayiriladi)?",
+  "data": {
+   "options": [
+    "144",
+    "4",
+    "20",
+    "8"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a26.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "16, 36 → 16, 20 → 16, 4 → 12, 4 → 8, 4 → 4, 4.",
+   "Bu EKUB algoritmi: EKUB(16, 36) = 4."
+  ],
+  "explanation": "16, 36 → 16, 20 → 16, 4 → 12, 4 → 8, 4 → 4, 4. Bu EKUB algoritmi: EKUB(16, 36) = 4.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a27",
+  "dars": "5.2.07",
+  "text": "Scratch dasturi (rasmda) natijasini toping: repeat 6 [repeat 2 [move 80, turn 90], repeat 2 [move 40, turn 90], turn 60].",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a27.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "Bir aylanish: 80, 80, 40, 40 — yopilmagan to‘rtburchak; oxirgi nuqta boshidan siljigan.",
+   "turn 60 × 6 = 360° — 6 ta bo‘lak doira bo‘ylab joylashadi."
+  ],
+  "explanation": "Bir aylanish: 80, 80, 40, 40 — yopilmagan to‘rtburchak; oxirgi nuqta boshidan siljigan. turn 60 × 6 = 360° — 6 ta bo‘lak doira bo‘ylab joylashadi.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a28",
+  "dars": "10.2.04",
+  "text": ".box{color:red} .box p{color:blue} .box span{color:green} .box p+span{color:orange}. HTML: <div class=\"box\"><p>A</p><span>B</span></div>. A va B qanday rangda ko‘rinadi?",
+  "data": {
+   "options": [
+    "A — qizil, B — yashil",
+    "A — ko‘k, B — yashil",
+    "A — ko‘k, B — olovrang",
+    "A — qizil, B — olovrang"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "A: .box p — ko‘k.",
+   "B: .box p+span (1 sinf + 2 teg) .box span dan kuchliroq — olovrang."
+  ],
+  "explanation": "A: .box p — ko‘k. B: .box p+span (1 sinf + 2 teg) .box span dan kuchliroq — olovrang.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a29",
+  "dars": "5.2.04",
+  "text": "Scratch. Dastur ishga tushirilib 875 kiritilgach, ans o‘zgaruvchisi qiymati nechiga teng bo‘ladi (y mod 10 = 0 bo‘lguncha: ans += y mod 10, y = floor(y/10))?",
+  "data": {
+   "options": [
+    "785",
+    "20",
+    "15",
+    "5"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a29.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "y = 875: ans = 5, y = 87.",
+   "ans = 12, y = 8; ans = 20, y = 0 — to‘xtaydi."
+  ],
+  "explanation": "y = 875: ans = 5, y = 87. ans = 12, y = 8; ans = 20, y = 0 — to‘xtaydi.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a30",
+  "dars": "4.2.1.05",
+  "text": "Algoritm nimani hisoblaydi? S := 0; FOR i := 1 TO n DO IF n MOD i = 0 THEN S := S + 1; OUTPUT S",
+  "data": {
+   "options": [
+    "n gacha bo‘lgan juft sonlar sonini",
+    "n sonining raqamlari yig‘indisini",
+    "n sonining bo‘luvchilari sonini",
+    "n sonining faktorialini"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "n MOD i = 0 — i son n ning bo‘luvchisi.",
+   "S har bo‘luvchida 1 ga oshadi — bo‘luvchilar soni."
+  ],
+  "explanation": "n MOD i = 0 — i son n ning bo‘luvchisi. S har bo‘luvchida 1 ga oshadi — bo‘luvchilar soni.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a31",
+  "dars": "5.3.2.04",
+  "text": "JavaScript. Dastur natijasini aniqlang.",
+  "data": {
+   "options": [
+    "[6, 3, 2, 1, 4, 5]",
+    "[1, 2, 30, 8, 10, 30]",
+    "[1, 4, 30, 8, 5, 60]",
+    "[2, 4, 6, 1, 3, 5]"
+   ],
+   "format": "kod",
+   "code": "let arr = [1, 2, 3, 4, 5, 6];\nlet natija = [];\nfor (let i = 0; i < arr.length; i++) {\n  let son = arr[i];\n  let qiymat;\n  switch (true) {\n    case son % 3 === 0:\n      qiymat = son * 10;\n      break;\n    case son % 2 === 0:\n      qiymat = son * 2;\n      break;\n    default:\n      qiymat = son;\n  }\n  natija[i] = qiymat;\n}\nconsole.log(natija);",
+   "lang": "javascript"
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "switch(true): birinchi rost case bajariladi.",
+   "3 ga karrali — ×10, juft — ×2, qolgani o‘zi."
+  ],
+  "explanation": "switch(true): birinchi rost case bajariladi. 3 ga karrali — ×10, juft — ×2, qolgani o‘zi.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a32",
+  "dars": "7.1.07",
+  "text": "Access. «teachers» jadvali (rasmda). SELECT TOP 3 * FROM teachers WHERE fullName LIKE \"*a*a*\" AND category <> \"assistant\"; Natija haqida qaysi fikr noto‘g‘ri?",
+  "data": {
+   "options": [
+    "Natijada «second category» bo‘lgan ustoz chiqmaydi",
+    "Natijada faqat ayol o‘qituvchilar haqida ma’lumot hosil bo‘ladi",
+    "Natijada «assistant» bo‘lgan ustoz chiqmaydi",
+    "Natijada faqat erkak o‘qituvchilar haqida ma’lumot hosil bo‘ladi"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a32.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Shartga mos birinchi 3 yozuv: G‘ulomova, Badalova, Kasimova.",
+   "Uchalasi ham ayol — «faqat erkak» fikri noto‘g‘ri."
+  ],
+  "explanation": "Shartga mos birinchi 3 yozuv: G‘ulomova, Badalova, Kasimova. Uchalasi ham ayol — «faqat erkak» fikri noto‘g‘ri.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a33",
+  "dars": "6.1.06",
+  "text": "Word dasturida rasm 1 dagi jadval rasm 2 ko‘rinishiga keldi. Qanday o‘zgartirishlar qo‘llanilgan?",
+  "data": {
+   "options": [
+    "1-qator ajratilib Ctrl+B va Ctrl+E; so‘zlar Ctrl bosib 2 marta bosilib ajratilgan va «Заливка» bilan rang berilgan",
+    "1-qator ajratilib Ctrl+B va Ctrl+J; so‘zlar Shift bosib ajratilgan va «Заливка» bilan rang berilgan",
+    "1-qator ajratilib Ctrl+A va Ctrl+E; so‘zlar Alt bosib o‘ng tugma bilan ajratilgan va «Выделение цветом» bilan rang berilgan",
+    "1-qator ajratilib Ctrl+G va Ctrl+E; so‘zlar Ctrl bosib ajratilgan va «Выделение цветом» bilan rang berilgan"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a33.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Sarlavha qalin (Ctrl+B) va markazda (Ctrl+E).",
+   "Bir nechta so‘zni ajratish — Ctrl bosib turib.",
+   "Katak foni — Заливка."
+  ],
+  "explanation": "Sarlavha qalin (Ctrl+B) va markazda (Ctrl+E). Bir nechta so‘zni ajratish — Ctrl bosib turib. Katak foni — Заливка.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a34",
+  "dars": "2.2.1.01",
+  "text": "Antivirus, MS Excel, drayverlar dasturi, brauzer, Photoshop — qaysilari tizimli, qaysilari amaliy dastur?",
+  "data": {
+   "options": [
+    "Barchasi amaliy dasturlar",
+    "Tizimli: MS Excel, Photoshop; Amaliy: Antivirus, drayverlar",
+    "Brauzer va Antivirus faqat tizimli, qolganlari amaliy emas",
+    "Tizimli: Antivirus, drayverlar; Amaliy: MS Excel, Brauzer, Photoshop"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Drayver va antivirus (xizmatchi dastur) — tizimli.",
+   "Excel, brauzer, Photoshop — amaliy."
+  ],
+  "explanation": "Drayver va antivirus (xizmatchi dastur) — tizimli. Excel, brauzer, Photoshop — amaliy.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "a35",
+  "dars": "7.1.07",
+  "text": "Access. «Book» jadvaliga rasmda berilgan so‘rov (BookSubject <> \"Novel\", BookStatus = \"Available\", Author Not Like \"*e*\") yozildi. Ekranga qaysi ma’lumotlar chiqadi?",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/a35.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "Novel emas va Available: His Dark Materials, LOTR, Harry Potter, Pride and Prejudice.",
+   "Muallifda «e» bo‘lmaganlar: Philip Pullman, Rowling."
+  ],
+  "explanation": "Novel emas va Available: His Dark Materials, LOTR, Harry Potter, Pride and Prejudice. Muallifda «e» bo‘lmaganlar: Philip Pullman, Rowling.",
+  "manba": "Demo 2026 kuz"
+ },
+ {
+  "id": "b01",
+  "dars": "5.2.01",
+  "text": "Scratch dasturida rasmda ko‘rsatilgan bo‘lim (tugma)ning vazifasi nima?",
+  "data": {
+   "options": [
+    "sahna uchun fon tanlash",
+    "spraytni olib tashlash",
+    "spraytni tanlash",
+    "sahna uchun o‘rnatilgan fonni olib tashlash"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b01.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Pastki o‘ngdagi tugma — «Choose a Backdrop» (fon tanlash)."
+  ],
+  "explanation": "Pastki o‘ngdagi tugma — «Choose a Backdrop» (fon tanlash).",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b02",
+  "dars": "6.2.1.04",
+  "text": "MS Excel. A1:A5 ga 1, 2, 3, 4, 5 va B1 ga =$A$1+A2 kiritilgan. B1 dagi formula B5 gacha avtoto‘ldirilsa, B5 qiymati?",
+  "data": {
+   "options": [
+    "6",
+    "7",
+    "1",
+    "5"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "$A$1 — mutlaq (o‘zgarmaydi), A2 — nisbiy: B5 da A6 bo‘ladi.",
+   "B5 = A1 + A6 = 1 + 0 = 1."
+  ],
+  "explanation": "$A$1 — mutlaq (o‘zgarmaydi), A2 — nisbiy: B5 da A6 bo‘ladi. B5 = A1 + A6 = 1 + 0 = 1.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b03",
+  "dars": "6.1.03",
+  "text": "MS Word da matn qismining rangi, shrift o‘lchami, turi kabi formatini ko‘chirish uchun qaysi buyruq qo‘llaniladi?",
+  "data": {
+   "options": [
+    "Цвет выделения текста",
+    "Формат по образцу",
+    "Цвет текста",
+    "Копировать"
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Formatni boshqa matnga o‘tkazish — «Формат по образцу» (cho‘tka)."
+  ],
+  "explanation": "Formatni boshqa matnga o‘tkazish — «Формат по образцу» (cho‘tka).",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b04",
+  "dars": "2.2.1.02",
+  "text": "Operatsion tizimlar va ma’lumotlarni moslang: 1) Android 2) Windows 3) MS DOS 4) iOS. a) 1980-yillarda Microsoft disk OT, CLI; b) Apple Macintosh uchun grafik OT; c) Apple mobil OT (2007-yildan); d) Microsoft shaxsiy kompyuterlar uchun ko‘p masalali GUI OT; e) Linux asosidagi ochiq kodli mobil OT.",
+  "data": {
+   "options": [
+    "1 – b, 2 – c, 3 – a, 4 – e",
+    "1 – a, 2 – d, 3 – e, 4 – c",
+    "1 – e, 2 – d, 3 – a, 4 – c",
+    "1 – c, 2 – a, 3 – d, 4 – b"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Android — Linux asosida (e); Windows — d; MS DOS — a; iOS — c."
+  ],
+  "explanation": "Android — Linux asosida (e); Windows — d; MS DOS — a; iOS — c.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b05",
+  "dars": "3.1.1.04",
+  "text": "A = YOLG‘ON, B = ROST. Qaysi ifodalar bir xil qiymatga ega? 1) (B ∧ ¬B) ∧ A; 2) ¬(A ∨ B ∧ A); 3) (¬A ∧ B) ∨ (A ∧ B)",
+  "data": {
+   "options": [
+    "1, 2",
+    "1, 3",
+    "1, 2, 3",
+    "2, 3"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "1) 0 ∧ 0 = 0.",
+   "2) B∧A = 0, A ∨ 0 = 0, inkor — 1.",
+   "3) 1 ∨ 0 = 1 — 2 va 3 teng."
+  ],
+  "explanation": "1) 0 ∧ 0 = 0. 2) B∧A = 0, A ∨ 0 = 0, inkor — 1. 3) 1 ∨ 0 = 1 — 2 va 3 teng.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b06",
+  "dars": "10.2.03",
+  "text": "CSS fragmentini ta’riflang: img{opacity:0.5;} img:hover{opacity:1;}",
+  "data": {
+   "options": [
+    "50% shaffoflikdagi rasm ustiga sichqoncha kelganda to‘liq ko‘rinadi (shaffofligi yo‘qoladi)",
+    "rasm 0.5 sekundda shaffofligini 100% dan 50% gacha kamaytiradi",
+    "rasm 0.5 sekundda shaffofligini 50% dan 100% gacha oshiradi",
+    "100% ko‘rinadigan rasm ustiga sichqoncha kelganda 50% gacha xiralashadi"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "opacity: 0.5 — yarim shaffof.",
+   ":hover — kursor ustida bo‘lganda opacity: 1."
+  ],
+  "explanation": "opacity: 0.5 — yarim shaffof. :hover — kursor ustida bo‘lganda opacity: 1.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b07",
+  "dars": "1.2.2.02",
+  "text": "Darslik 150 betdan iborat, har betda 32 satr, har satrda 64 belgi. Darslikning axborot hajmini toping (Kbayt).",
+  "data": {
+   "options": [
+    "360",
+    "270",
+    "330",
+    "300"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "K = 150 · 32 · 64 = 307 200 belgi = 307 200 bayt.",
+   "307 200 : 1024 = 300 Kbayt."
+  ],
+  "explanation": "K = 150 · 32 · 64 = 307 200 belgi = 307 200 bayt. 307 200 : 1024 = 300 Kbayt.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b08",
+  "dars": "3.1.1.02",
+  "text": "A = «Olma foydali», B = «Olma shirin». Qaysi ifoda «Olma ham foydali, ham shirin» natijasini beradi?",
+  "data": {
+   "options": [
+    "A ∧ ¬B",
+    "A ∧ B",
+    "A ∨ B",
+    "¬A ∨ B"
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "«Ham … ham …» — kon’yunksiya (∧)."
+  ],
+  "explanation": "«Ham … ham …» — kon’yunksiya (∧).",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b09",
+  "dars": "3.1.1.01",
+  "text": "Qaysilari mulohaza bo‘la oladi? 1. Telefonni zaryadga ulang. 2. Suv 100°C da qaynaydi. 3. Har bir to‘g‘ri burchakli uchburchakning katetlari teng bo‘ladi.",
+  "data": {
+   "options": [
+    "1, 2, 3",
+    "faqat 3",
+    "1, 3",
+    "2, 3"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Mulohaza — rost yoki yolg‘on bo‘la oladigan darak gap.",
+   "1 — buyruq; 2 rost, 3 yolg‘on mulohaza."
+  ],
+  "explanation": "Mulohaza — rost yoki yolg‘on bo‘la oladigan darak gap. 1 — buyruq; 2 rost, 3 yolg‘on mulohaza.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b10",
+  "dars": "5.2.07",
+  "text": "Scratch: repeat 3 [repeat 5 [move 100, turn 144], turn 120]. Mushukcha qanday shaklni chizadi?",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b10.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "repeat 5 [move 100, turn 144] — besh qirrali yulduz.",
+   "turn 120 × 3 — uchta yulduz."
+  ],
+  "explanation": "repeat 5 [move 100, turn 144] — besh qirrali yulduz. turn 120 × 3 — uchta yulduz.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b11",
+  "dars": "6.1.09",
+  "text": "MS Word: 1) abzasni belgilash uchun so‘z ustida 2 marta bosish; 2) Backspace kursordan o‘ngdagi belgini o‘chiradi; 3) ikki tomon bo‘yicha tekislash Ctrl+K; 4) Delete kursordan chapdagi belgini o‘chiradi. To‘g‘ri/noto‘g‘ri?",
+  "data": {
+   "options": [
+    "1 – to‘g‘ri, 2 – to‘g‘ri, 3 – to‘g‘ri, 4 – to‘g‘ri",
+    "1 – to‘g‘ri, 2 – noto‘g‘ri, 3 – to‘g‘ri, 4 – noto‘g‘ri",
+    "1 – noto‘g‘ri, 2 – noto‘g‘ri, 3 – noto‘g‘ri, 4 – noto‘g‘ri",
+    "1 – noto‘g‘ri, 2 – to‘g‘ri, 3 – noto‘g‘ri, 4 – to‘g‘ri"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "2 marta bosish — so‘z, abzas — 3 marta.",
+   "Backspace — chapdagi, Delete — o‘ngdagi belgi.",
+   "Ikki tomonga tekislash — Ctrl+J."
+  ],
+  "explanation": "2 marta bosish — so‘z, abzas — 3 marta. Backspace — chapdagi, Delete — o‘ngdagi belgi. Ikki tomonga tekislash — Ctrl+J.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b12",
+  "dars": "1.2.1b.01",
+  "text": "Sonlarni kamayish tartibida joylashtiring: 1) 10011100₂ 2) 222₈ 3) 148₁₀ 4) 9F₁₆",
+  "data": {
+   "options": [
+    "2, 4, 1, 3",
+    "2, 1, 3, 4",
+    "3, 2, 4, 1",
+    "4, 1, 3, 2"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "10011100₂ = 156, 222₈ = 146, 9F₁₆ = 159.",
+   "159 > 156 > 148 > 146 → 4, 1, 3, 2."
+  ],
+  "explanation": "10011100₂ = 156, 222₈ = 146, 9F₁₆ = 159. 159 > 156 > 148 > 146 → 4, 1, 3, 2.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b13",
+  "dars": "9.1.2.03",
+  "text": "A kompyuterning IP manzili 192.168.10.45/24. U bilan bir tarmoqdagi B kompyuterning tarmoq maskasini toping.",
+  "data": {
+   "options": [
+    "255.255.255.224",
+    "255.255.0.0",
+    "255.255.255.128",
+    "255.255.255.0"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "/24 — 24 ta bir: 255.255.255.0.",
+   "Bir tarmoqdagi kompyuterlarning maskasi bir xil."
+  ],
+  "explanation": "/24 — 24 ta bir: 255.255.255.0. Bir tarmoqdagi kompyuterlarning maskasi bir xil.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b14",
+  "dars": "5.3.1a.06",
+  "text": "Python. x qanday bo‘lganda dastur natijasi 12 bo‘ladi?",
+  "data": {
+   "options": [
+    "5",
+    "−1",
+    "2",
+    "−3"
+   ],
+   "format": "kod",
+   "code": "x = int(input(\"x=\"))\na = 7\nb = 8\nif b <= 10:\n    if a > 0:\n        x = x + 6\n    if a >= 5:\n        x = x + 5\n    if a < 10:\n        x = x + 4\nelif b >= 5:\n    x = x + 3\nprint(x)",
+   "lang": "python"
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "b ≤ 10: uchala if ham bajariladi: x + 6 + 5 + 4 = x + 15.",
+   "x + 15 = 12 → x = −3."
+  ],
+  "explanation": "b ≤ 10: uchala if ham bajariladi: x + 6 + 5 + 4 = x + 15. x + 15 = 12 → x = −3.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b15",
+  "dars": "10.1.03",
+  "text": "HTML. Tartiblanmagan ro‘yxat hosil qilish uchun qaysi teg ishlatiladi?",
+  "data": {
+   "options": [
+    "<list>",
+    "<dl>",
+    "<ul>",
+    "<ol>"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "<ul> — unordered list (belgili), <ol> — tartiblangan."
+  ],
+  "explanation": "<ul> — unordered list (belgili), <ol> — tartiblangan.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b16",
+  "dars": "10.1.09",
+  "text": "Rasmdagi ko‘rinish qaysi HTML kod bilan hosil bo‘ladi?",
+  "data": {
+   "options": [
+    "<p style=\"font-size:24px; text-align:justify\">About London</p><p style=\"font-size:20px\">London is the capital of <a href=\"england.html\">England.</a></p>",
+    "<p style=\"font-size:20px; text-align:justify\">About London</p><p style=\"font-size:24px\">London is the capital of <a src=\"england.html\">England.</a></p>",
+    "<p style=\"font-size:20px; text-align:left\">About London</p><p style=\"font-size:20px\">London is the capital of <a href=\"england.html\">England.</a></p>",
+    "<p style=\"font-size:24px; text-align:right\">About London</p><p style=\"font-size:24px\">London is the capital of <a src=\"england.html\">England.</a></p>"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b16.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Sarlavha matni kattaroq (24px), chapda.",
+   "Havola — href (src emas)."
+  ],
+  "explanation": "Sarlavha matni kattaroq (24px), chapda. Havola — href (src emas).",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b17",
+  "dars": "9.2.2.02",
+  "text": "Firibgarlar telefon qo‘ng‘iroqlari orqali shaxsiy ma’lumotlarni olishga urinishadi. Bu qanday ataladi?",
+  "data": {
+   "options": [
+    "Farming (pharming)",
+    "Smishing (SMiShing)",
+    "Vishing (vishing)",
+    "Rutkit (rootkit)"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Voice + phishing = vishing; SMS orqali — smishing."
+  ],
+  "explanation": "Voice + phishing = vishing; SMS orqali — smishing.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b18",
+  "dars": "2.2.2.03",
+  "text": "Fayl C:\\Program Files\\PostgreSQL\\school.sql. Moslang: 1) C: 2) Program Files 3) PostgreSQL 4) school.sql; a) joriy katalog b) diskning bosh katalogi c) fayl nomi d) bosh katalog osti e) faylning xususiy nomi",
+  "data": {
+   "options": [
+    "1–b, 2–a, 3–d, 4–e",
+    "1–b, 2–d, 3–e, 4–c",
+    "1–b, 2–d, 3–a, 4–c",
+    "1–a, 2–b, 3–d, 4–e"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "C: — bosh katalog; Program Files — uning osti.",
+   "PostgreSQL — fayl turgan joriy katalog; school.sql — fayl nomi."
+  ],
+  "explanation": "C: — bosh katalog; Program Files — uning osti. PostgreSQL — fayl turgan joriy katalog; school.sql — fayl nomi.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b19",
+  "dars": "8.1.02",
+  "text": "1) JPEG, PNG, TIFF — grafik formatlar. 2) RGB da (255, 255, 255) — oq rang. 3) Barcha GIF fayllar animatsion. 4) HSB (HSV) — rang to‘yinganligi va qiymatini anglatib, nomi uch komponent bosh harflaridan olingan. To‘g‘ri/noto‘g‘ri?",
+  "data": {
+   "options": [
+    "1 – to‘g‘ri, 2 – to‘g‘ri, 3 – noto‘g‘ri, 4 – noto‘g‘ri",
+    "1 – noto‘g‘ri, 2 – to‘g‘ri, 3 – to‘g‘ri, 4 – noto‘g‘ri",
+    "1 – to‘g‘ri, 2 – to‘g‘ri, 3 – noto‘g‘ri, 4 – to‘g‘ri",
+    "1 – noto‘g‘ri, 2 – noto‘g‘ri, 3 – to‘g‘ri, 4 – noto‘g‘ri"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "GIF statik ham bo‘ladi — 3 noto‘g‘ri.",
+   "HSB: Hue, Saturation, Brightness — 4 to‘g‘ri."
+  ],
+  "explanation": "GIF statik ham bo‘ladi — 3 noto‘g‘ri. HSB: Hue, Saturation, Brightness — 4 to‘g‘ri.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b20",
+  "dars": "5.3.2.05",
+  "text": "JavaScript. n = 5 kiritilganda dastur qanday natija chiqaradi? (if ichida i = 3 — tenglashtirish!)",
+  "data": {
+   "options": [
+    "13",
+    "6",
+    "10",
+    "14"
+   ],
+   "format": "kod",
+   "code": "var n = 5;\nvar s = 1;\nfor (var i = 1; i < n; i++, n--) {\n  s = s + n;\n  if (i = 3) {\n    continue;\n  }\n  s = s + i;\n}\nconsole.log(s);",
+   "lang": "javascript"
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "i = 1: s = 1 + 5 = 6; if (i = 3) — i ga 3 beriladi, qiymat rost → continue.",
+   "i++ → 4, n-- → 4: 4 < 4 yolg‘on — sikl tugaydi; s = 6."
+  ],
+  "explanation": "i = 1: s = 1 + 5 = 6; if (i = 3) — i ga 3 beriladi, qiymat rost → continue. i++ → 4, n-- → 4: 4 < 4 yolg‘on — sikl tugaydi; s = 6.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b21",
+  "dars": "7.1.07",
+  "text": "«teachers» jadvali (rasmda). SELECT * FROM teachers WHERE NOT salary > 6600000 LIMIT 3; Natijada full_name qiymatlari qanday?",
+  "data": {
+   "options": [
+    "Akbarov Botir / Rahimov Farhod / Jamilov Valijon",
+    "Akbarov Botir / Rahimov Farhod / Qurbonova Kamola",
+    "Ashurov Umid / Usmonova Xadicha / Rasulov Begzod",
+    "Ashurov Umid / Usmonova Xadicha / Qurbonova Kamola"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b21.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "NOT salary > 6600000 — maosh ≤ 6 600 000.",
+   "Tartib bo‘yicha birinchi 3 tasi: Akbarov (6,2 mln), Rahimov (5,2 mln), Qurbonova (6,6 mln)."
+  ],
+  "explanation": "NOT salary > 6600000 — maosh ≤ 6 600 000. Tartib bo‘yicha birinchi 3 tasi: Akbarov (6,2 mln), Rahimov (5,2 mln), Qurbonova (6,6 mln).",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b22",
+  "dars": "5.3.1b.05",
+  "text": "Python. Dastur natijasini aniqlang.",
+  "data": {
+   "options": [
+    "0 1 1 2 3 4",
+    "1 1 2 3 0 4",
+    "2 1 1 0 3 4",
+    "0 4 1 3 1 2"
+   ],
+   "format": "kod",
+   "code": "a = [2, 1, 3, 4, 0, 1]\nx = 0\ny = len(a) - 1\nfor i in range(len(a)):\n    if i % 2 < 1:\n        print(a[x], end=' ')\n        x += 1\n    else:\n        print(a[y], end=' ')\n        y -= 1",
+   "lang": "python"
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Juft i — a[x] (boshidan), toq i — a[y] (oxiridan).",
+   "2, 1, 1, 0, 3, 4."
+  ],
+  "explanation": "Juft i — a[x] (boshidan), toq i — a[y] (oxiridan). 2, 1, 1, 0, 3, 4.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b23",
+  "dars": "1.2.1b.02",
+  "text": "Javlon 6 lik sanoq sistemasida eng katta uch xonali va eng kichik uch xonali sonlarni qo‘shdi. Yig‘indi o‘nlikda nechaga teng?",
+  "data": {
+   "options": [
+    "254",
+    "248",
+    "251",
+    "260"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "555₆ = 5·36 + 5·6 + 5 = 215.",
+   "100₆ = 36; 215 + 36 = 251."
+  ],
+  "explanation": "555₆ = 5·36 + 5·6 + 5 = 215. 100₆ = 36; 215 + 36 = 251.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b24",
+  "dars": "8.2.05",
+  "text": "Paint.NET uskunalari va vazifalarini moslang (rasmda): 1) to‘rtburchak belgi 2) lasso belgi 3) doira belgi 4) qirqish belgi; a) oval belgilash b) belgilangan sohani qirqib olish c) to‘g‘ri to‘rtburchak belgilash d) lasso e) sehrli tayoqcha",
+  "data": {
+   "options": [
+    "1 – e, 2 – b, 3 – a, 4 – d",
+    "1 – d, 2 – e, 3 – b, 4 – c",
+    "1 – c, 2 – d, 3 – a, 4 – b",
+    "1 – c, 2 – e, 3 – d, 4 – a"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b24.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Rectangle Select — c, Lasso — d, Ellipse Select — a, Crop to Selection — b."
+  ],
+  "explanation": "Rectangle Select — c, Lasso — d, Ellipse Select — a, Crop to Selection — b.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b25",
+  "dars": "6.2.1.14",
+  "text": "MS Excel. A1:A6 va B2:B6 bloklaridagi sonlardan eng kichigining chapdan 2-raqamini aniqlaydigan formula?",
+  "data": {
+   "options": [
+    "=ЛЕВСИМВ(МИН(A1:B6); 2)",
+    "=ЛЕВСИМВ(МИН(A1:A6; B2:B6); 2)",
+    "=ПСТР(МИН(A1:B6); 2; 1)",
+    "=ПСТР(МИН(A1:A6; B2:B6); 2; 1)"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Ikki blok — МИН(A1:A6; B2:B6).",
+   "2-belgining o‘zi — ПСТР(…; 2; 1) (ЛЕВСИМВ 2 ta belgini oladi)."
+  ],
+  "explanation": "Ikki blok — МИН(A1:A6; B2:B6). 2-belgining o‘zi — ПСТР(…; 2; 1) (ЛЕВСИМВ 2 ta belgini oladi).",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b26",
+  "dars": "4.2.2.04",
+  "text": "Blok-sxemaga qarab qaysi ifoda hisoblanayotganini toping (P = 1, i = 2; i ≤ 10 bo‘lguncha P = P·i, i = i + 2).",
+  "data": {
+   "options": [
+    "[2; 10] oraliqdagi juft sonlar ko‘paytmasini chop etadi",
+    "[2; 10] oraliqdagi natural sonlar ko‘paytmasini chop etadi",
+    "[1; 10) oraliqdagi natural sonlar ko‘paytmasini chop etadi",
+    "[2; 10] oraliqdagi juft sonlar yig‘indisini chop etadi"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b26.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "i: 2, 4, 6, 8, 10 — juft sonlar.",
+   "P = P · i — ko‘paytma."
+  ],
+  "explanation": "i: 2, 4, 6, 8, 10 — juft sonlar. P = P · i — ko‘paytma.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b27",
+  "dars": "12.0.01",
+  "text": "1) Telegram sinxron ishlay olmaydi, bir vaqtda faqat bitta qurilmada ishlatish mumkin. 2) SMM mutaxassisi — ijtimoiy media marketingni yurituvchi shaxs. 3) Maqsadli loyiha uchun yaratilgan sahifa, videorolik yoki tasvir brend deb ataladi. Faqat «Rost» mulohazalar?",
+  "data": {
+   "options": [
+    "2 va 3",
+    "faqat 2",
+    "faqat 3",
+    "1 va 3"
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Telegram ko‘p qurilmada sinxron — 1 yolg‘on.",
+   "Brend — mahsulot/kompaniya obro‘si va belgisi — 3 yolg‘on."
+  ],
+  "explanation": "Telegram ko‘p qurilmada sinxron — 1 yolg‘on. Brend — mahsulot/kompaniya obro‘si va belgisi — 3 yolg‘on.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b28",
+  "dars": "4.2.1.02",
+  "text": "Laylo ikki butun son ko‘paytmasini hisoblash algoritmini tuzdi, biroq u hech qaysi sonlar jufti uchun to‘g‘ri natija bermayapti. Algoritmning qaysi xossasi bajarilmayapti?",
+  "data": {
+   "options": [
+    "natijaviylik",
+    "ommaviylik",
+    "diskretlilik",
+    "aniqlilik"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Natijaviylik — algoritm to‘g‘ri natijaga olib kelishi."
+  ],
+  "explanation": "Natijaviylik — algoritm to‘g‘ri natijaga olib kelishi.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b29",
+  "dars": "2.1.05",
+  "text": "… – kompyuter hujjatdagi belgilarni harflar, raqamlar, belgilar va so‘zlar deb aniqlashi va tushunishiga imkon beruvchi qurilma.",
+  "data": {
+   "options": [
+    "Magnitli siyoh belgisini o‘qish qurilmasi",
+    "Belgini optik o‘quvchi qurilma (OMR)",
+    "Shtrixkod rider",
+    "Belgini optik aniqlash qurilmasi (OCR)"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "OCR — Optical Character Recognition (matnni tanish).",
+   "OMR — belgilarni (test varaqlari) o‘qish."
+  ],
+  "explanation": "OCR — Optical Character Recognition (matnni tanish). OMR — belgilarni (test varaqlari) o‘qish.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b30",
+  "dars": "10.1.06",
+  "text": "<table><tr><td>7</td><td>8</td><td>6</td><td rowspan=\"2\">16</td></tr><tr><td colspan=\"2\">18</td><td>9</td></tr></table>. Birlashtirilmagan kataklardagi sonlar yig‘indisini barcha kataklar soniga ko‘paytiring.",
+  "data": {
+   "options": [
+    "204",
+    "156",
+    "170",
+    "180"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Kataklar: 4 + 2 = 6 ta.",
+   "Birlashtirilmaganlar: 7 + 8 + 6 + 9 = 30.",
+   "30 · 6 = 180."
+  ],
+  "explanation": "Kataklar: 4 + 2 = 6 ta. Birlashtirilmaganlar: 7 + 8 + 6 + 9 = 30. 30 · 6 = 180.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b31",
+  "dars": "1.2.2.02",
+  "text": "Matnli faylda 2048 belgi bor, UTF-16 kodlashda saqlanadi. Fayl hajmi necha Kbayt?",
+  "data": {
+   "options": [
+    "5 Kbayt",
+    "2 Kbayt",
+    "4 Kbayt",
+    "3 Kbayt"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "UTF-16 — 2 bayt/belgi: 2048 · 2 = 4096 bayt.",
+   "4096 : 1024 = 4 Kbayt."
+  ],
+  "explanation": "UTF-16 — 2 bayt/belgi: 2048 · 2 = 4096 bayt. 4096 : 1024 = 4 Kbayt.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b32",
+  "dars": "5.3.2.03",
+  "text": "JavaScript. Dastur natijasini toping.",
+  "data": {
+   "options": [
+    "14",
+    "12",
+    "10",
+    "16"
+   ],
+   "format": "kod",
+   "code": "let a = 8;\nlet b = 3;\nlet c = 2;\nlet natija = (a + b * c) - (a % b);\nconsole.log(natija);",
+   "lang": "javascript"
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "a + b · c = 8 + 6 = 14.",
+   "a % b = 8 % 3 = 2; 14 − 2 = 12."
+  ],
+  "explanation": "a + b · c = 8 + 6 = 14. a % b = 8 % 3 = 2; 14 − 2 = 12.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b33",
+  "dars": "6.3.04",
+  "text": "7 slaydli taqdimotda 1-slaydga «Split» o‘tish effekti qo‘llandi. Vazifa: effektni barcha slaydlarga qo‘llash va har 2 soniyada slaydlar avtomatik almashishi. Timing bo‘limi qanday sozlanib Apply To All tanlanadi?",
+  "data": {
+   "options": [
+    "After ahamiyatsiz; Duration: 02.00; On Mouse Click tanlangan",
+    "After tanlangan, vaqti 00:02.00; On Mouse Click tanlanmagan",
+    "After va Duration ahamiyatsiz; faqat On Mouse Click tanlanmagan",
+    "After tanlanmagan; Duration: 02.00; On Mouse Click tanlangan"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b33.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Avtomatik almashish — After: 00:02.00.",
+   "Duration — effekt davomiyligi, almashish vaqti emas.",
+   "Faqat avtomatik bo‘lsin — On Mouse Click o‘chiriladi."
+  ],
+  "explanation": "Avtomatik almashish — After: 00:02.00. Duration — effekt davomiyligi, almashish vaqti emas. Faqat avtomatik bo‘lsin — On Mouse Click o‘chiriladi.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b34",
+  "dars": "5.2.03",
+  "text": "Sprayt x = 0, y = 0, yo‘nalish 90. Skript: agar x ≠ 30 bo‘lsa: change x by 0, change y by 20, move 10. Skript bir marta va yana 3 marta ishga tushirilsa, x va y nechaga teng bo‘ladi?",
+  "data": {
+   "options": [
+    "x = 30, y = 80",
+    "x = 0, y = 80",
+    "x = 30, y = 60",
+    "x = 0, y = 20"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b34.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Har ishga tushirish: y + 20, x + 10.",
+   "3-ishdan keyin x = 30 — 4-ishda shart yolg‘on: x = 30, y = 60."
+  ],
+  "explanation": "Har ishga tushirish: y + 20, x + 10. 3-ishdan keyin x = 30 — 4-ishda shart yolg‘on: x = 30, y = 60.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b35",
+  "dars": "11.1.01",
+  "text": "Masofadan foydalanilayotgan kompyuterga tashqi resurslar (masalan, internet) dan foydalanib xavfsiz va shifrlangan ulanishni ta’minlaydigan texnologiya?",
+  "data": {
+   "options": [
+    "DNS (Domain Name System)",
+    "HTTPS (HyperText Transfer Protocol Secure)",
+    "IPTV (Internet Protocol Television)",
+    "VPN (Virtual Private Network)"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "VPN — ommaviy tarmoq ustida shifrlangan virtual xususiy kanal."
+  ],
+  "explanation": "VPN — ommaviy tarmoq ustida shifrlangan virtual xususiy kanal.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b36",
+  "dars": "1.1.02",
+  "text": "Qaysi qatorda axborot berilgan?",
+  "data": {
+   "options": [
+    "Agar internet bo‘lsa, ma’lumot topish oson bo‘ladi.",
+    "Monitor ekrani ko‘k rangda yondi.",
+    "Yangi kompyuter olsam yaxshi bo‘lardi.",
+    "Kompyuter juda tez ishlashi kerak."
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Axborot — voqelik haqidagi aniq xabar.",
+   "Faqat 2-qator sodir bo‘lgan fakt haqida xabar beradi."
+  ],
+  "explanation": "Axborot — voqelik haqidagi aniq xabar. Faqat 2-qator sodir bo‘lgan fakt haqida xabar beradi.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b37",
+  "dars": "4.2.3.03",
+  "text": "Toshbaqa grafikasi natijasi rasmda (zinapoya, boshlang‘ich holat — qizil strelka). Dasturga mos kodni toping.",
+  "data": {
+   "options": [
+    "REPEAT 20 [FORWARD 10 LEFT 90]",
+    "REPEAT 20 [RIGHT 90 BACKWARD 10 LEFT 90 BACKWARD 10]",
+    "REPEAT 20 [FORWARD 10 RIGHT 90 FORWARD 10 LEFT 90]",
+    "REPEAT 20 [FORWARD 10 RIGHT 90]"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b37.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Bir pog‘ona: yuqoriga 10, o‘ngga burilib 10, yana yuqoriga qaytish.",
+   "FD 10 RT 90 FD 10 LT 90 — 20 marta."
+  ],
+  "explanation": "Bir pog‘ona: yuqoriga 10, o‘ngga burilib 10, yana yuqoriga qaytish. FD 10 RT 90 FD 10 LT 90 — 20 marta.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b38",
+  "dars": "6.3.04",
+  "text": "Animatsiya turlariga mos javoblarni tanlang (rasmda): 1) yashil 2) sariq 3) qizil effektlar 4) chiziqlar; a) выход b) пути перемещения c) вход d) выделение",
+  "data": {
+   "options": [
+    "1-c; 2-b; 3-a; 4-d",
+    "1-a; 2-b; 3-c; 4-d",
+    "1-a; 2-d; 3-b; 4-c",
+    "1-c; 2-d; 3-a; 4-b"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/b38.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Yashil — kirish, sariq — ajratish, qizil — chiqish, chiziqlar — harakat yo‘llari."
+  ],
+  "explanation": "Yashil — kirish, sariq — ajratish, qizil — chiqish, chiziqlar — harakat yo‘llari.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b39",
+  "dars": "7.1.02",
+  "text": "Ma’lumotlar bazasining qaysi turida ma’lumotlar qator va ustunlar kesishmasidan hosil bo‘lgan kataklarda saqlanadi?",
+  "data": {
+   "options": [
+    "obyektga yo‘naltirilgan",
+    "relyatsion",
+    "ierarxik",
+    "tarmoqli"
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Relyatsion model — jadvallar (qator va ustunlar)."
+  ],
+  "explanation": "Relyatsion model — jadvallar (qator va ustunlar).",
+  "manba": "Demo test"
+ },
+ {
+  "id": "b40",
+  "dars": "10.1.07",
+  "text": "Onlayn shakldagi Parol maydoni 8–16 belgidan iborat bo‘lishi va kamida 1 raqam va 1 harf bo‘lishi kerak. Qanday validatsiya turi mos?",
+  "data": {
+   "options": [
+    "Uzunlik tekshiruvi + Muvofiqlik tekshiruvi",
+    "Mavjudlik tekshiruvi + Tekshiruv raqami",
+    "Tur tekshiruvi + Qidiruv tekshiruvi",
+    "Diapazon tekshiruvi + Qidirishni aniqlashtirish"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "8–16 belgi — uzunlik tekshiruvi.",
+   "Raqam va harf bo‘lishi — format (muvofiqlik) tekshiruvi."
+  ],
+  "explanation": "8–16 belgi — uzunlik tekshiruvi. Raqam va harf bo‘lishi — format (muvofiqlik) tekshiruvi.",
+  "manba": "Demo test"
+ },
+ {
+  "id": "c01",
+  "dars": "1.1.01",
+  "text": "… – kompyuter va kommunikatsion texnologiyalar yordamida axborotni katta tezlikda izlash, to‘plash, saqlash, qayta ishlash va uzatish usullarini o‘rgatuvchi fan.",
+  "data": {
+   "options": [
+    "Kibernetika",
+    "Kriptografiya",
+    "Axborot texnologiyalari",
+    "Informatika"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Axborotni kompyuter yordamida qayta ishlash usullarini o‘rganuvchi fan — informatika."
+  ],
+  "explanation": "Axborotni kompyuter yordamida qayta ishlash usullarini o‘rganuvchi fan — informatika.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c02",
+  "dars": "1.2.2.02",
+  "text": "Kitob 200 betdan iborat, har betda 64 satr, har satrda 72 belgi. O‘quvchi 512 bayt/daqiqa tezlik bilan o‘qisa, butun kitobni o‘qishga qancha vaqt sarflaydi?",
+  "data": {
+   "options": [
+    "30 soat",
+    "28 soat 30 daqiqa",
+    "33 soat",
+    "31 soat 30 daqiqa"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "200 · 64 · 72 = 921 600 bayt.",
+   "921 600 : 512 = 1800 daqiqa = 30 soat."
+  ],
+  "explanation": "200 · 64 · 72 = 921 600 bayt. 921 600 : 512 = 1800 daqiqa = 30 soat.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c03",
+  "dars": "1.2.1a.04",
+  "text": "(1011; 10010] oraliqdagi barcha toq sonlar yig‘indisini hisoblang (sonlar 2 lik sanoq sistemasida).",
+  "data": {
+   "options": [
+    "110011",
+    "101111",
+    "101001",
+    "101101"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "(11; 18] oraliq: toqlari 13, 15, 17.",
+   "13 + 15 + 17 = 45 = 101101₂."
+  ],
+  "explanation": "(11; 18] oraliq: toqlari 13, 15, 17. 13 + 15 + 17 = 45 = 101101₂.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c04",
+  "dars": "1.2.1a.09",
+  "text": "Uch sonning o‘rta arifmetigini 10 lik sanoq sistemasida toping: 1) 256₈ 2) 10101001₂ 3) B3₁₆",
+  "data": {
+   "options": [
+    "174",
+    "169",
+    "171",
+    "177"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "256₈ = 174, 10101001₂ = 169, B3₁₆ = 179.",
+   "(174 + 169 + 179) : 3 = 174."
+  ],
+  "explanation": "256₈ = 174, 10101001₂ = 169, B3₁₆ = 179. (174 + 169 + 179) : 3 = 174. (Asl faylda 2-son 11101001₂ (233) yozilgan — bunda javob variantlarda yo‘q; 10101001₂ ga tuzatildi.)",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c05",
+  "dars": "1.2.3.06",
+  "text": "Dengiz mayog‘idagi 4 ta lampaning har biri 3 xil rangda yonadi. Mayoq ko‘pi bilan necha xil xabar yetkaza oladi?",
+  "data": {
+   "options": [
+    "100 xil",
+    "43 xil",
+    "81 xil",
+    "64 xil"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Har lampa — 3 holat, 4 lampa: 3⁴ = 81."
+  ],
+  "explanation": "Har lampa — 3 holat, 4 lampa: 3⁴ = 81.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c06",
+  "dars": "2.1.04",
+  "text": "A) Bir qatlamli DVD ning sig‘imi odatda 4,7 GB. B) SSD disklar HDD ga qaraganda tezroq va kamroq quvvat talab qiladi. Mulohazalar qiymati?",
+  "data": {
+   "options": [
+    "A – rost, B – rost",
+    "A – yolg‘on, B – yolg‘on",
+    "A – yolg‘on, B – rost",
+    "A – rost, B – yolg‘on"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "DVD-5 — 4,7 GB.",
+   "SSD — harakatlanuvchi qismsiz: tez va tejamkor."
+  ],
+  "explanation": "DVD-5 — 4,7 GB. SSD — harakatlanuvchi qismsiz: tez va tejamkor.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c07",
+  "dars": "2.2.2.05",
+  "text": "*o??.d?? maskasiga mos keladigan fayl nomini toping.",
+  "data": {
+   "options": [
+    "world.doc",
+    "around.dxt",
+    "loady.dot",
+    "password.doc"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Nom «o» va undan keyin aynan 2 belgi bilan tugashi kerak, kengaytma «d» + 2 belgi.",
+   "password: …o + «rd» — mos."
+  ],
+  "explanation": "Nom «o» va undan keyin aynan 2 belgi bilan tugashi kerak, kengaytma «d» + 2 belgi. password: …o + «rd» — mos.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c08",
+  "dars": "3.1.1.07",
+  "text": "¬(A ∨ B) ∨ ¬C ga teng kuchli mulohazani toping.",
+  "data": {
+   "options": [
+    "(A ∧ B) ∨ C",
+    "(¬A ∧ ¬B) ∨ ¬C",
+    "A ∨ B ∧ C",
+    "¬A ∨ ¬B ∧ ¬C"
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "De Morgan: ¬(A ∨ B) = ¬A ∧ ¬B."
+  ],
+  "explanation": "De Morgan: ¬(A ∨ B) = ¬A ∧ ¬B.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c09",
+  "dars": "3.1.2.04",
+  "text": "x mulohaza uchun rostlik jadvali berilgan (¬A, ¬B, ¬C, x): (0,1,0,0), (1,1,0,0), (0,1,1,0). Qaysi ifoda mos keladi?",
+  "data": {
+   "options": [
+    "¬A ∧ (B ∨ ¬C)",
+    "¬A → B ∨ ¬C",
+    "¬A ∧ ¬B → C",
+    "A ↔ ¬B ∧ C"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Qatorlarda A, B, C ni tiklang: (1,0,1), (0,0,1), (1,0,0).",
+   "Har variantni uchala qatorda hisoblang — faqat 1-variant hammasida 0."
+  ],
+  "explanation": "Qatorlarda A, B, C ni tiklang: (1,0,1), (0,0,1), (1,0,0). Har variantni uchala qatorda hisoblang — faqat 1-variant hammasida 0. (Asl savolda 1-variant qavssiz yozilgan (¬A ∩ B ∪ ¬C) — ustuvorlik bo‘yicha qavs qo‘yildi.)",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c10",
+  "dars": "3.1.1.09",
+  "text": "Doris Keyning qizlari Judi, Ayris va Linda — qo‘shiqchilik, balet va kinoda. Ular Parij, Rim va Chikagoda yashaydi. 1) Judi Parijda yashamaydi, Linda Rimda emas; 2) Parijdagi ayol kinoda tushmaydi; 3) Rimdagi ayol qo‘shiqchi; 4) Linda baletga qiziqmaydi. Ayris qayerda yashaydi va kasbi nima?",
+  "data": {
+   "options": [
+    "Parijda, balet raqqosasi",
+    "Rimda, qo‘shiqchi",
+    "Chikagoda, kino aktrisasi",
+    "Parijda, qo‘shiqchi"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "Parij — kino emas, qo‘shiqchi Rimda → Parij — balet.",
+   "Linda baletda emas, Rimda emas → Chikago; Judi → Rim.",
+   "Ayris — Parij, balet."
+  ],
+  "explanation": "Parij — kino emas, qo‘shiqchi Rimda → Parij — balet. Linda baletda emas, Rimda emas → Chikago; Judi → Rim. Ayris — Parij, balet.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c11",
+  "dars": "3.1.3.02",
+  "text": "Mantiqiy sxemaning qiymati A va B ning nechta holatida «Rost» bo‘ladi? (Y = ¬(A∧B) ∧ (¬A ∨ A∧B) ∧ ¬(A∨B))",
+  "data": {
+   "options": [
+    "2 ta",
+    "1 ta",
+    "3 ta",
+    "4 ta"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c11.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "¬(A ∨ B) = 1 faqat A = B = 0 da.",
+   "Shu holatda qolgan ikki qism ham 1 — jami 1 holat."
+  ],
+  "explanation": "¬(A ∨ B) = 1 faqat A = B = 0 da. Shu holatda qolgan ikki qism ham 1 — jami 1 holat.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c12",
+  "dars": "4.1.2.04",
+  "text": "Rasmda shaharlarni bog‘lovchi yo‘nalishli yo‘llar. A dan K ga E shahridan o‘tmasdan nechta turli yo‘l bor?",
+  "data": {
+   "options": [
+    "42",
+    "36",
+    "33",
+    "30"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c12.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "Har shaharga kiruvchi yo‘llar sonini yozing (E chiqarilgan): B=1, C=1, D=3, F=5, G=6, H=11.",
+   "K = H orqali 3 yo‘l (I, J, to‘g‘ri): 11 · 3 = 33."
+  ],
+  "explanation": "Har shaharga kiruvchi yo‘llar sonini yozing (E chiqarilgan): B=1, C=1, D=3, F=5, G=6, H=11. K = H orqali 3 yo‘l (I, J, to‘g‘ri): 11 · 3 = 33.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c13",
+  "dars": "4.1.1.01",
+  "text": "… – haqiqatda mavjud bo‘lgan, kuzatuv jarayoni va subyekt e’tibori qaratilgan narsa, jarayon, hodisa.",
+  "data": {
+   "options": [
+    "Model",
+    "Algoritm",
+    "Obyekt",
+    "Mantiq"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "O‘rganilayotgan narsa yoki hodisa — obyekt; uning soddalashtirilgan o‘rinbosari — model."
+  ],
+  "explanation": "O‘rganilayotgan narsa yoki hodisa — obyekt; uning soddalashtirilgan o‘rinbosari — model.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c14",
+  "dars": "4.2.2.05",
+  "text": "n qanday bo‘lganda blok-sxema (a = 0, b = 1; b < n bo‘lguncha c = a + b, a = b, b = c; so‘ng b == n ?) «YES» chiqaradi?",
+  "data": {
+   "options": [
+    "34",
+    "43",
+    "22",
+    "14"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c14.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "b ketma-ketligi Fibonachchi: 1, 1, 2, 3, 5, 8, 13, 21, 34 …",
+   "n Fibonachchi soni bo‘lsa — YES: 34."
+  ],
+  "explanation": "b ketma-ketligi Fibonachchi: 1, 1, 2, 3, 5, 8, 13, 21, 34 … n Fibonachchi soni bo‘lsa — YES: 34.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c15",
+  "dars": "5.2.02",
+  "text": "Scratch: repeat 3 [move 25], turn 90, move 50. Yo‘nalish 90, x = 50, y = 0. turn 90 bloki «when clicked» dan keyinga ko‘chirildi. Dastur ishlagach koordinatalarning musbat ayirmasi?",
+  "data": {
+   "options": [
+    "50",
+    "25",
+    "125",
+    "175"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c15.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Avval turn 90: yo‘nalish pastga (180).",
+   "3 · 25 + 50 = 125 pastga: x = 50, y = −125.",
+   "50 − (−125) = 175."
+  ],
+  "explanation": "Avval turn 90: yo‘nalish pastga (180). 3 · 25 + 50 = 125 pastga: x = 50, y = −125. 50 − (−125) = 175.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c16",
+  "dars": "5.3.1b.06",
+  "text": "Python. n ga ketma-ket 5, 15 va 25 kiritildi. Har biri uchun dastur natijasini toping.",
+  "data": {
+   "options": [
+    "Y, Y, N",
+    "N, Y, Y",
+    "Y, N, N",
+    "N, N, N"
+   ],
+   "format": "kod",
+   "code": "from math import sqrt\nn = int(input(\"n=\"))\nchk = False\nq = int(sqrt(n))\nfor i in range(2, q+1):\n    if (n % i == 0):\n        chk = True\n        break\nif (chk == False):\n    print(\"Y\")\nelse:\n    print(\"N\")",
+   "lang": "python"
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Dastur √n gacha bo‘luvchi qidiradi: topilmasa — Y (tub son).",
+   "5 — tub (Y), 15 = 3·5 (N), 25 = 5·5 (N)."
+  ],
+  "explanation": "Dastur √n gacha bo‘luvchi qidiradi: topilmasa — Y (tub son). 5 — tub (Y), 15 = 3·5 (N), 25 = 5·5 (N).",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c17",
+  "dars": "5.3.1a.06",
+  "text": "Python. x = 0 bo‘lganda dastur natijasi qanday bo‘ladi?",
+  "data": {
+   "options": [
+    "8",
+    "4",
+    "5",
+    "7"
+   ],
+   "format": "kod",
+   "code": "x = int(input(\"x=\"))\na = 7\nb = 8\nif a <= 10:\n    if b <= 0:\n        x = x + 6\n    elif a >= 5:\n        x = x + 5\n    else:\n        x = x + 4\nelif a >= 5:\n    x = x + 3\nprint(x)",
+   "lang": "python"
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "a ≤ 10: b ≤ 0 yolg‘on, a ≥ 5 rost → x + 5.",
+   "Natija 5."
+  ],
+  "explanation": "a ≤ 10: b ≤ 0 yolg‘on, a ≥ 5 rost → x + 5. Natija 5.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c18",
+  "dars": "5.3.2.06",
+  "text": "JavaScript. n = 5 kiritilganda dastur qanday natija chiqaradi?",
+  "data": {
+   "options": [
+    "6",
+    "14",
+    "10",
+    "13"
+   ],
+   "format": "kod",
+   "code": "var n = 5;\nvar s = 1;\nfor (var i = 1; i < n; i++, n--) {\n  s = s + n;\n  if (i == 3) {\n    continue;\n  }\n  s = s + i;\n}\nconsole.log(s);",
+   "lang": "javascript"
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "i=1, n=5: s = 6, keyin s = 7.",
+   "i=2, n=4: s = 11, keyin s = 13.",
+   "i=3, n=3: 3 < 3 yolg‘on — s = 13."
+  ],
+  "explanation": "i=1, n=5: s = 6, keyin s = 7. i=2, n=4: s = 11, keyin s = 13. i=3, n=3: 3 < 3 yolg‘on — s = 13.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c19",
+  "dars": "5.3.2.07",
+  "text": "JavaScript. Dastur bajarilgach qanday natija chiqadi?",
+  "data": {
+   "options": [
+    "130",
+    "125",
+    "133",
+    "138"
+   ],
+   "format": "kod",
+   "code": "function my_fun(n, m = 5) {\n  var a = 0;\n  if (m > n) {\n    a = 3 * m + n;\n  } else {\n    a = 2 * n + m;\n  }\n  return a;\n}\nvar x = my_fun(8, 6);\nvar y = my_fun(5);\nvar z = 4 * x + 3 * y;\nconsole.log(z);",
+   "lang": "javascript"
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "my_fun(8, 6): 6 > 8 yolg‘on → 2·8 + 6 = 22.",
+   "my_fun(5): m = 5 (standart), 5 > 5 yolg‘on → 15.",
+   "4·22 + 3·15 = 133."
+  ],
+  "explanation": "my_fun(8, 6): 6 > 8 yolg‘on → 2·8 + 6 = 22. my_fun(5): m = 5 (standart), 5 > 5 yolg‘on → 15. 4·22 + 3·15 = 133.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c20",
+  "dars": "6.1.02",
+  "text": "Farhod «locomotive» so‘zini Word da yozdi, natija «Locomotive». U qanday harakat qilgan?",
+  "data": {
+   "options": [
+    "1-harfda Alt bosib turdi, qolganlarida CapsLock yoqilgan",
+    "1-harfdan boshqa harflarda Shift bosib turdi",
+    "1-harfda Shift bosib turdi, keyin Shift qo‘yib yuborib qolgan harflarni yozdi",
+    "1-harfda Shift bosib turdi, qolganlarida CapsLock yoqilgan"
+   ]
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Faqat birinchi harf katta — u Shift bilan yozilgan.",
+   "CapsLock yoqilsa qolgan harflar ham katta bo‘lardi."
+  ],
+  "explanation": "Faqat birinchi harf katta — u Shift bilan yozilgan. CapsLock yoqilsa qolgan harflar ham katta bo‘lardi.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c21",
+  "dars": "6.2.1.14",
+  "text": "C1: =СЦЕПИТЬ(ПСТР(A1;4;6); ЛЕВСИМВ(ПРАВСИМВ(B1;4);2)). A1 = «Serquyosh», B1 = «Respublika». Natija?",
+  "data": {
+   "options": [
+    "yoshlik",
+    "erkalik",
+    "uyli",
+    "quyoshli"
+   ]
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "ПСТР(«Serquyosh»; 4; 6) = «quyosh».",
+   "ПРАВСИМВ(«Respublika»; 4) = «lika», ЛЕВСИМВ(…; 2) = «li».",
+   "Natija: quyoshli."
+  ],
+  "explanation": "ПСТР(«Serquyosh»; 4; 6) = «quyosh». ПРАВСИМВ(«Respublika»; 4) = «lika», ЛЕВСИМВ(…; 2) = «li». Natija: quyoshli.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c22",
+  "dars": "6.2.1.07",
+  "text": "C2: =ЕСЛИ(B2<=150000; B2−10%*B2; ЕСЛИ(B2<=200000; B2−20%*B2; B2−30%*B2)) C6 gacha nusxalandi. Narxlar: 160 000, 155 000, 140 000, 210 000, 200 000. Eng kam va eng ko‘p to‘lov farqi?",
+  "data": {
+   "options": [
+    "27000 so‘m",
+    "31000 so‘m",
+    "25000 so‘m",
+    "36000 so‘m"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c22.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "To‘lovlar: 128 000, 124 000, 126 000, 147 000, 160 000.",
+   "160 000 − 124 000 = 36 000."
+  ],
+  "explanation": "To‘lovlar: 128 000, 124 000, 126 000, 147 000, 160 000. 160 000 − 124 000 = 36 000.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c23",
+  "dars": "6.2.2.03",
+  "text": "Ustunli diagrammada fermer xo‘jaliklarida ekilgan bug‘doy (Navruz 180, Istiqlol 85, Hamkor 85). Qaysi doiraviy diagrammada bug‘doy ulushi to‘g‘ri?",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c23.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Jami 350: 180 : 350 ≈ 52 %, 85 : 350 ≈ 24 %.",
+   "52 %, 24 %, 24 % — 2-variant."
+  ],
+  "explanation": "Jami 350: 180 : 350 ≈ 52 %, 85 : 350 ≈ 24 %. 52 %, 24 %, 24 % — 2-variant.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c24",
+  "dars": "6.3.06",
+  "text": "7 slaydli taqdimot; Farhod 3-slaydda: Shift+F5 → PageDown 3 marta → Home → PageUp 2 marta. Qaysi slaydlarni ko‘rgan?",
+  "data": {
+   "options": [
+    "1, 3, 4, 5 va 6-slaydlar",
+    "3, 4, 5, 6 va 7-slaydlar",
+    "barcha slaydlar",
+    "1, 2, 3 va 4-slaydlar"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Shift+F5 — joriy (3) slayddan: 3.",
+   "PageDown ×3: 4, 5, 6; Home: 1; PageUp — 1 dan oldinga o‘tmaydi."
+  ],
+  "explanation": "Shift+F5 — joriy (3) slayddan: 3. PageDown ×3: 4, 5, 6; Home: 1; PageUp — 1 dan oldinga o‘tmaydi.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c25",
+  "dars": "7.1.07",
+  "text": "«students» jadvaliga rasmdagi so‘rov (Like \"*M*M*\" YOKI gender <> \"F\" va address Not In (\"Tashkent\", \"Fergana\")) bajarildi. Natijada bahor va yoz oylarida tug‘ilganlar soni?",
+  "data": {
+   "options": [
+    "3 ta",
+    "4 ta",
+    "1 ta",
+    "2 ta"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c25.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "1-shart: Musayeva, Islomova, Hakimov; 2-shart: Rustamov, Mardonov, Hakimov, Akmalov.",
+   "Bahor-yoz: Musayeva (avg), Islomova (iyun), Hakimov (iyul), Rustamov (mart) — 4."
+  ],
+  "explanation": "1-shart: Musayeva, Islomova, Hakimov; 2-shart: Rustamov, Mardonov, Hakimov, Akmalov. Bahor-yoz: Musayeva (avg), Islomova (iyun), Hakimov (iyul), Rustamov (mart) — 4.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c26",
+  "dars": "7.1.08",
+  "text": "«market» jadvali (rasmda). SELECT product_name, price, region FROM market WHERE NOT region='Uzbekistan' AND unit>35 ORDER BY price DESC; Natijani toping.",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c26.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "NOT faqat region shartiga: O‘zbekiston emas va unit > 35.",
+   "Pineapple 42000, Lemon 29000, Carrot 8000 (narx kamayishi bo‘yicha)."
+  ],
+  "explanation": "NOT faqat region shartiga: O‘zbekiston emas va unit > 35. Pineapple 42000, Lemon 29000, Carrot 8000 (narx kamayishi bo‘yicha).",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c27",
+  "dars": "7.1.09",
+  "text": "Musobaqa: students, teachers va group jadvallari bog‘langan (rasmda). So‘rovdan (student_id In (1; 4), category <> 'oliy') keyin o‘quvchilarni qaysi ustoz olib borgani chiqadi?",
+  "data": {
+   "options": [
+    "Bahodirov Nodir va Kilichov Bobur",
+    "faqat Kilichov Bobur",
+    "faqat Zayniyev Ibrohim",
+    "Inoyatov Ilhom va Zayniyev Ibrohim"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c27.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "1 va 4-o‘quvchilar — 1-guruh (Alpha).",
+   "Alpha ustozi — 4 (Kilichov Bobur, birinchi toifa)."
+  ],
+  "explanation": "1 va 4-o‘quvchilar — 1-guruh (Alpha). Alpha ustozi — 4 (Kilichov Bobur, birinchi toifa).",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c28",
+  "dars": "8.2.02",
+  "text": "Farhod to‘g‘ri to‘rtburchak (Rectangle) tanladi; chiziqlari ko‘k, ichi qizil bo‘lgan kvadrat chizildi. Qanday chizgan?",
+  "data": {
+   "options": [
+    "Color1 — ko‘k, Color2 — qizil; Alt bosib turgan",
+    "Color1 — qizil, Color2 — ko‘k; Shift bosib turgan",
+    "Color1 — qizil, Color2 — ko‘k; Alt bosib turgan",
+    "Color1 — ko‘k, Color2 — qizil; Shift bosib turgan"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c28.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Chegara — asosiy rang (Color1), to‘ldirish — ikkinchi rang (Color2).",
+   "Kvadrat — Shift bosib chiziladi."
+  ],
+  "explanation": "Chegara — asosiy rang (Color1), to‘ldirish — ikkinchi rang (Color2). Kvadrat — Shift bosib chiziladi.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c29",
+  "dars": "9.2.2.03",
+  "text": "Eng xavfsiz parol(lar): 1) 12345678 2) P@ssw0rd 3) H#pt8?_9 4) qwerty",
+  "data": {
+   "options": [
+    "faqat 3",
+    "1 va 4",
+    "1 va 3",
+    "faqat 2"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "P@ssw0rd — mashhur so‘zning o‘zgartirilgani (lug‘atda bor).",
+   "H#pt8?_9 — tasodifiy, turli belgilar."
+  ],
+  "explanation": "P@ssw0rd — mashhur so‘zning o‘zgartirilgani (lug‘atda bor). H#pt8?_9 — tasodifiy, turli belgilar.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c30",
+  "dars": "9.1.2.04",
+  "text": "A: 192.0.2.100/24, B: 192.0.2.50/24. 1) bitta tarmoqda; 2) tarmoqda 256 ta IP manzil; 3) A ning bitli ko‘rinishi …00000010.00110010; 4) B ning tarmoq manzili 192.0.2.0; 5) to‘g‘ridan ulanish uchun router kerak. Faqat rost mulohazalar?",
+  "data": {
+   "options": [
+    "1, 2, 4",
+    "2, 3, 4",
+    "2, 4, 5",
+    "1, 3, 5"
+   ]
+  },
+  "answer": {
+   "keys": [
+    0
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "/24 — birinchi 3 oktet bir xil: bitta tarmoq, 2⁸ = 256 manzil, tarmoq manzili 192.0.2.0.",
+   "00110010 = 50 — bu B; bir tarmoqda router kerak emas."
+  ],
+  "explanation": "/24 — birinchi 3 oktet bir xil: bitta tarmoq, 2⁸ = 256 manzil, tarmoq manzili 192.0.2.0. 00110010 = 50 — bu B; bir tarmoqda router kerak emas.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c31",
+  "dars": "10.1.09",
+  "text": "<p style=\"font-size:20px;\">About London</p><p style=\"font-size:24px; text-align:center\">London is the capital of <a href=\"england.html\">England.</a></p> — ko‘rinishini toping.",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c31.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    3
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "1-abzas — 20px, chapda.",
+   "2-abzas — 24px, markazda, havola bilan."
+  ],
+  "explanation": "1-abzas — 20px, chapda. 2-abzas — 24px, markazda, havola bilan.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c32",
+  "dars": "10.1.06",
+  "text": "Jadval (width 350px): 1-qator: 25 (69px), 27 (20%, rowspan 2), 36, 41 (73px), 37 (rowspan 2); 2-qator: 32, 44 (colspan 2). Uzunligi teng kataklar soni a, birlashtirilgan kataklar soni b. a + b?",
+  "data": {
+   "options": [
+    "8",
+    "6",
+    "7",
+    "5"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c32.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "20% = 70px; qolgan 350 − 69 − 70 − 73 = 138 → 36 va 37 ustunlari 69px dan.",
+   "69px kataklar: 25, 36, 37, 32 → a = 4.",
+   "Birlashtirilgan: 27, 37, 44 → b = 3; a + b = 7."
+  ],
+  "explanation": "20% = 70px; qolgan 350 − 69 − 70 − 73 = 138 → 36 va 37 ustunlari 69px dan. 69px kataklar: 25, 36, 37, 32 → a = 4. Birlashtirilgan: 27, 37, 44 → b = 3; a + b = 7.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c33",
+  "dars": "10.2.07",
+  "text": "Natija rasmda: sarlavha yonida kichik kitob rasmi, abzas chapida katta rasm. HTML: <h1><img class=\"n2 p1\" …>…</h1><p><img class=\"n1 p2\" …>…</p>. Mos CSS?",
+  "data": {
+   "options": [
+    "1-variant",
+    "2-variant",
+    "3-variant",
+    "4-variant"
+   ],
+   "format": "rasm",
+   "image": {
+    "src": "img/namuna/c33.png",
+    "alt": "Savol rasmi"
+   }
+  },
+  "answer": {
+   "keys": [
+    2
+   ]
+  },
+  "difficulty": "hard",
+  "qadamlar": [
+   "n1 — katta rasm (95×140), n2 — kichik (30×40).",
+   "p1 — sarlavha yonida o‘ngga (float: right, margin-right: 300px), p2 — chapda (float: left).",
+   "3-variant."
+  ],
+  "explanation": "n1 — katta rasm (95×140), n2 — kichik (30×40). p1 — sarlavha yonida o‘ngga (float: right, margin-right: 300px), p2 — chapda (float: left). 3-variant.",
+  "manba": "Ikkinchi darajali"
+ },
+ {
+  "id": "c34",
+  "dars": "9.2.2.01",
+  "text": "Brauzer adres satrida sariq rang paydo bo‘ldi. Sababi?",
+  "data": {
+   "options": [
+    "Sayt sertifikati normal tekshiruvdan o‘tgan va to‘liq xavfsiz",
+    "Sayt sertifikati yoki uni bergan markazning haqiqiyligini tekshirish imkonsiz",
+    "Sayt sertifikati eskirgan, haqiqiy emas yoki xato",
+    "Sayt faqat mobil qurilmalarda ishlaydi"
+   ]
+  },
+  "answer": {
+   "keys": [
+    1
+   ]
+  },
+  "difficulty": "medium",
+  "qadamlar": [
+   "Yashil — ishonchli, qizil — xato/eskirgan sertifikat.",
+   "Sariq — sertifikatni tekshirib bo‘lmaydi (ogohlantirish)."
+  ],
+  "explanation": "Yashil — ishonchli, qizil — xato/eskirgan sertifikat. Sariq — sertifikatni tekshirib bo‘lmaydi (ogohlantirish).",
+  "manba": "Ikkinchi darajali"
+ }
+]

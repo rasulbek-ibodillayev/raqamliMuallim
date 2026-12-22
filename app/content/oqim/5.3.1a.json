@@ -6,8 +6,9 @@
    "kod": "5.3.1a.01",
    "turlar": [
     {
-     "nom": "Python bilan tanishuv: print, input, o‘zgaruvchilar",
+     "nom": "print natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -185,52 +186,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Klaviaturadan butun son o‘qishning to‘g‘ri usuli qaysi?",
-       "data": {
-        "options": [
-         "n = int(input())",
-         "n = input(int)",
-         "n = int.input()",
-         "input(n)"
-        ],
-        "code": "n = ?",
-        "lang": "python"
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "input() — satr, int() — songa.",
-        "Javob: n = int(input())."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Python da qaysi biri o‘zgaruvchi nomi bo‘la olmaydi?",
-       "data": {
-        "options": [
-         "«my-var» nomi",
-         "«_son» nomi",
-         "«son2» nomi",
-         "«Son» nomi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "«-» belgisi nomda bo‘lmaydi.",
-        "Javob: «my-var» nomi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Dastur natijasini aniqlang.",
        "data": {
         "options": [
@@ -294,6 +249,120 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Python kodini u chiqaradigan natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "print(1, 2, 3)",
+         "print(1, 2, 3, sep='-')",
+         "print('1' + '2' + '3')",
+         "print(1, 2, 3, sep=', ')",
+         "print('1' * 3)"
+        ],
+        "right": [
+         "1 2 3",
+         "1, 2, 3",
+         "111",
+         "123",
+         "1-2-3"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         4,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "print qiymatlarni sukut bo‘yicha probel bilan ajratadi; sep — ajratuvchi.",
+        "Satrlarni + birlashtiradi, * takrorlaydi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi kodlar ekranga 10 chiqaradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "print(5 * 2)",
+         "print('1' + '0')",
+         "print(int('5') + 5)",
+         "print('5' * 2)",
+         "print(5 + 5.0)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har kodni bajaring: tur muhim.",
+        "'5' * 2 — '55'; 5 + 5.0 — 10.0."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "input, o‘zgaruvchi nomlari va xizmatchi belgilar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Klaviaturadan butun son o‘qishning to‘g‘ri usuli qaysi?",
+       "data": {
+        "options": [
+         "n = int(input())",
+         "n = input(int)",
+         "n = int.input()",
+         "input(n)"
+        ],
+        "code": "n = ?",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "input() — satr, int() — songa.",
+        "Javob: n = int(input())."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Python da qaysi biri o‘zgaruvchi nomi bo‘la olmaydi?",
+       "data": {
+        "options": [
+         "«my-var» nomi",
+         "«_son» nomi",
+         "«son2» nomi",
+         "«Son» nomi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«-» belgisi nomda bo‘lmaydi.",
+        "Javob: «my-var» nomi."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Python satrida yangi qatorga o‘tish uchun qaysi xizmatchi belgi yoziladi?",
@@ -314,6 +383,23 @@
         "\\n — new line, \\t — tab.",
         "Javob: teskari chiziq va n (\\n)."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "split() satrlar ro‘yxatini beradi: a = '3', b = '5'.",
+        "Satrlar qo‘shilganda ulanadi: 35."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "a, b = '3 5'.split()\nprint(a + b)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "35"
+       }
       }
      ]
     }
@@ -349,8 +435,9 @@
    "kod": "5.3.1a.02",
    "turlar": [
     {
-     "nom": "Ma’lumot turlari va amallar",
+     "nom": "Ifoda natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -587,6 +674,32 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "x = 10\ny = 3\nprint(x ** y)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "1000"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 1000."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ma’lumot turlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "Dastur natijasini aniqlang.",
@@ -659,23 +772,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Dastur natijasini aniqlang.",
-       "data": {
-        "hint": "Natijani kiriting",
-        "code": "x = 10\ny = 3\nprint(x ** y)",
-        "lang": "python"
-       },
-       "answer": {
-        "value": "1000"
-       },
-       "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 1000."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Python da ma’lumot turini aniqlovchi funksiya qaysi?",
@@ -718,6 +814,65 @@
         "Binary types.",
         "Javob: binar turlar."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Turlarni o‘zgartiruvchi kodni natijasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "print(type(3 + 4.0).__name__)",
+         "print(int(7.9))",
+         "print(round(7.5))",
+         "print(float(7))",
+         "print(str(7) * 2)"
+        ],
+        "right": [
+         "float",
+         "8",
+         "7.0",
+         "7",
+         "77"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         1,
+         2,
+         4
+        ]
+       },
+       "qadamlar": [
+        "int() kasr qismni tashlaydi, round(7.5) — 8.",
+        "float(7) — 7.0, str(7) * 2 — '77'."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi kodlar True chiqaradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "print(type(5) == int)",
+         "print(isinstance(5.0, float))",
+         "print(bool('0'))",
+         "print(bool(0))",
+         "print(type('5') == int)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Bo‘sh bo‘lmagan satr — True, 0 — False.",
+        "'5' — str, int emas."
+       ]
       }
      ]
     }
@@ -746,8 +901,9 @@
    "kod": "5.3.1a.03",
    "turlar": [
     {
-     "nom": "if operatori",
+     "nom": "if natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1028,6 +1184,81 @@
         "Tarmoqlanish — if.",
         "Javob: if (shart operatori)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Dasturga kiritilgan x ni ekranga chiqadigan natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "x = 4",
+         "x = 8",
+         "x = 7",
+         "x = 3"
+        ],
+        "right": [
+         "toq | katta",
+         "juft | katta",
+         "juft",
+         "toq"
+        ],
+        "code": "x = int(input())\nif x % 2 == 0:\n    print('juft')\nelse:\n    print('toq')\nif x > 5:\n    print('katta')",
+        "lang": "python"
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Ikkala if alohida tekshiriladi: biri juft/toq, ikkinchisi x > 5.",
+        "8 — «juft» va «katta», 3 — faqat «toq»."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi kodlar «ha» chiqaradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "print('ha' if not 0 else 'yo‘q')",
+         "print('ha' if 5 else 'yo‘q')",
+         "print('ha' if '' == '' else 'yo‘q')",
+         "print('ha' if [] else 'yo‘q')",
+         "print('ha' if 0 else 'yo‘q')"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "0, '' va [] — yolg‘on (False) qiymatlar.",
+        "not 0 — True."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "15 % 3 = 0 → x = 20; 20 juft → x = 10.",
+        "10 > 10 — yolg‘on, x o‘zgarmaydi: 10."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "x = 15\nif x % 3 == 0:\n    x += 5\nif x % 2 == 0:\n    x //= 2\nif x > 10:\n    x = 0\nprint(x)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "10"
+       }
       }
      ]
     }
@@ -1063,8 +1294,9 @@
    "kod": "5.3.1a.04",
    "turlar": [
     {
-     "nom": "if–else va mantiqiy amallar",
+     "nom": "if–else natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1186,54 +1418,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Ruh (ladya) bir yurishda (x1, y1) dan (x2, y2) ga o‘ta oladimi — qaysi shart?",
-       "data": {
-        "options": [
-         "x1 == x2 or y1 == y2",
-         "abs(x2 - x1) == abs(y2 - y1)",
-         "x1 == x2 and y1 == y2",
-         "abs(x1 - x2) <= 1 and abs(y1 - y2) <= 1"
-        ],
-        "code": "x1, y1, x2, y2 = map(int, input().split())\nres = ???\nprint(res)",
-        "lang": "python"
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Ruh — bir qator yoki bir ustun bo‘ylab.",
-        "Javob: x1 == x2 or y1 == y2."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Fil bir yurishda o‘ta oladimi — qaysi shart?",
-       "data": {
-        "options": [
-         "abs(x1 - x2) == abs(y1 - y2)",
-         "x1 == x2 or y1 == y2",
-         "abs(x1 - x2) <= 1",
-         "x1 + y1 == x2 + y2"
-        ],
-        "code": "res = ???",
-        "lang": "python"
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Diagonal: farqlar teng.",
-        "Javob: abs(x1 - x2) == abs(y1 - y2)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "hard",
        "text": "Dastur natijasini aniqlang.",
        "data": {
@@ -1278,30 +1462,6 @@
        "qadamlar": [
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: True."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Dastur qanday masalani yechadi?",
-       "data": {
-        "options": [
-         "a sonida 3 raqami bor yoki yo‘qligini tekshiradi",
-         "a ning raqamlari soni 3 ekanini",
-         "a 3 ga bo‘linishini",
-         "a ning oxirgi raqami 3 ekanini"
-        ],
-        "code": "a = int(input('n='))\nb = False\nwhile a > 0:\n    if a % 10 == 3:\n        b = True\n        break\n    a = a // 10\nif b:\n    print('Yes')\nelse:\n    print('No')",
-        "lang": "python"
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Raqamlar birma-bir tekshiriladi, 3 topilsa b = True.",
-        "Javob: a sonida 3 raqami bor yoki yo‘qligini tekshiradi."
        ]
       },
       {
@@ -1368,6 +1528,190 @@
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: 3."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Mantiqiy amalli kodni natijasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "print(5 > 3 and 3 > 1)",
+         "print(5 > 3 and 3 > 4)",
+         "print(0 or 7)",
+         "print(3 and 0)",
+         "print('' or 'x')"
+        ],
+        "right": [
+         "True",
+         "0",
+         "7",
+         "False",
+         "x"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         2,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "and — birinchi yolg‘on qiymatni (yoki oxirgisini), or — birinchi rost qiymatni qaytaradi.",
+        "0 or 7 → 7; 3 and 0 → 0; '' or 'x' → x."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi kodlar «toq» chiqaradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "print('toq' if 7 % 2 else 'juft')",
+         "print('juft' if 7 % 2 == 0 else 'toq')",
+         "print('toq' if 9 % 2 == 1 else 'juft')",
+         "print('toq' if 7 % 2 == 0 else 'juft')",
+         "print('toq' if 7 // 2 == 1 else 'juft')"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "7 % 2 = 1 (rost), 7 // 2 = 3.",
+        "Shart va tarmoqlarni diqqat bilan tekshiring."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Shartni tanlash va vazifani aniqlash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ruh (ladya) bir yurishda (x1, y1) dan (x2, y2) ga o‘ta oladimi — qaysi shart?",
+       "data": {
+        "options": [
+         "x1 == x2 or y1 == y2",
+         "abs(x2 - x1) == abs(y2 - y1)",
+         "x1 == x2 and y1 == y2",
+         "abs(x1 - x2) <= 1 and abs(y1 - y2) <= 1"
+        ],
+        "code": "x1, y1, x2, y2 = map(int, input().split())\nres = ???\nprint(res)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ruh — bir qator yoki bir ustun bo‘ylab.",
+        "Javob: x1 == x2 or y1 == y2."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Fil bir yurishda o‘ta oladimi — qaysi shart?",
+       "data": {
+        "options": [
+         "abs(x1 - x2) == abs(y1 - y2)",
+         "x1 == x2 or y1 == y2",
+         "abs(x1 - x2) <= 1",
+         "x1 + y1 == x2 + y2"
+        ],
+        "code": "res = ???",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Diagonal: farqlar teng.",
+        "Javob: abs(x1 - x2) == abs(y1 - y2)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur qanday masalani yechadi?",
+       "data": {
+        "options": [
+         "a sonida 3 raqami bor yoki yo‘qligini tekshiradi",
+         "a ning raqamlari soni 3 ekanini",
+         "a 3 ga bo‘linishini",
+         "a ning oxirgi raqami 3 ekanini"
+        ],
+        "code": "a = int(input('n='))\nb = False\nwhile a > 0:\n    if a % 10 == 3:\n        b = True\n        break\n    a = a // 10\nif b:\n    print('Yes')\nelse:\n    print('No')",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Raqamlar birma-bir tekshiriladi, 3 topilsa b = True.",
+        "Javob: a sonida 3 raqami bor yoki yo‘qligini tekshiradi."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "n sonining juftligini tekshiruvchi shart qaysi?",
+       "qadamlar": [
+        "Juft son 2 ga qoldiqsiz bo‘linadi.",
+        "Qoldiq amali — %: n % 2 == 0."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "n // 2 == 0",
+         "n % 2 == 0",
+         "n % 2 == 1",
+         "n / 2 == 0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "y yil kabisa yili ekanini to‘g‘ri tekshiruvchi shart qaysi?",
+       "qadamlar": [
+        "Kabisa: 4 ga bo‘linadi, lekin 100 ga bo‘linmaydi; yoki 400 ga bo‘linadi.",
+        "and amali or dan oldin bajariladi, qavs shart emas."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "y % 4 == 0 and y % 100 != 0 or y % 400 == 0",
+         "y % 4 == 0 and y % 100 == 0",
+         "y % 4 == 0 or y % 100 != 0",
+         "y % 400 == 0 and y % 4 != 0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1403,8 +1747,9 @@
    "kod": "5.3.1a.05",
    "turlar": [
     {
-     "nom": "elif zanjiri",
+     "nom": "elif natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1673,6 +2018,66 @@
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: uch."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Dasturga kiritilgan ballni natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "b = 90",
+         "b = 75",
+         "b = 60",
+         "b = 40"
+        ],
+        "right": [
+         "qoniqarli",
+         "qoniqarsiz",
+         "yaxshi",
+         "a’lo"
+        ],
+        "code": "b = int(input())\nif b >= 86:\n    print('a’lo')\nelif b >= 71:\n    print('yaxshi')\nelif b >= 56:\n    print('qoniqarli')\nelse:\n    print('qoniqarsiz')",
+        "lang": "python"
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "elif zanjirida birinchi rost shart bajariladi, qolganlari tekshirilmaydi.",
+        "90 — a’lo, 75 — yaxshi, 60 — qoniqarli."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Dasturga qaysi x kiritilsa, «B» chiqadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "x = 15",
+         "x = 11",
+         "x = 20",
+         "x = 10",
+         "x = 25"
+        ],
+        "code": "x = int(input())\nif x > 20:\n    print('A')\nelif x > 10:\n    print('B')\nelse:\n    print('C')",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "B uchun 10 < x ≤ 20.",
+        "x = 10 — C, x = 25 — A."
+       ]
       }
      ]
     }
@@ -1708,8 +2113,9 @@
    "kod": "5.3.1a.06",
    "turlar": [
     {
-     "nom": "Ichma-ich shartlar va natijani aniqlash",
+     "nom": "Ichma-ich shart natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1977,6 +2383,66 @@
        "qadamlar": [
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: 105."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Dasturga kiritilgan a va b ni natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "a = 3, b = 2",
+         "a = -1, b = 5",
+         "a = -2, b = -2",
+         "a = 4, b = -1"
+        ],
+        "right": [
+         "II",
+         "IV",
+         "III",
+         "I"
+        ],
+        "code": "a = int(input())\nb = int(input())\nif a > 0:\n    if b > 0:\n        print('I')\n    else:\n        print('IV')\nelse:\n    if b > 0:\n        print('II')\n    else:\n        print('III')",
+        "lang": "python"
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Avval tashqi shartni (a > 0), keyin ichkisini (b > 0) tekshiring.",
+        "Dastur nuqta qaysi koordinata choragida ekanini aniqlaydi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Dasturga qaysi a, b kiritilsa, «II» yoki «III» chiqadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "a = -1, b = 5",
+         "a = 0, b = 3",
+         "a = -2, b = -2",
+         "a = 4, b = -1",
+         "a = 1, b = 1"
+        ],
+        "code": "a = int(input())\nb = int(input())\nif a > 0:\n    if b > 0:\n        print('I')\n    else:\n        print('IV')\nelse:\n    if b > 0:\n        print('II')\n    else:\n        print('III')",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "a > 0 bo‘lmasa (a = 0 ham), else tarmog‘i bajariladi.",
+        "Demak a ≤ 0 bo‘lsa — II yoki III."
        ]
       }
      ]

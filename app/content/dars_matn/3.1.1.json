@@ -1,0 +1,576 @@
+{
+ "mavzu": "3.1.1",
+ "darslar": [
+  {
+   "kod": "3.1.1.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Mulohaza",
+      "body": "**Mulohaza** — rost yoki yolg‘onligi haqida aniq aytish mumkin bo‘lgan darak gap. «Toshkent — O‘zbekiston poytaxti» — rost mulohaza; «5 < 2» — yolg‘on mulohaza. «Soat necha?» yoki «x > 3» (x noma’lum) — mulohaza emas.\n\nMantiqda rost **1** (ROST, True), yolg‘on **0** (YOLG‘ON, False) bilan belgilanadi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "«Faqat bittasi rost» masalalari",
+      "body": "Bunday masalalarda **barcha mumkin bo‘lgan holatlarni** jadvalga yozib, har birida nechta mulohaza rost ekanini sanash eng ishonchli yo‘l.\n\n**Misol.** Olim, Bek va Jasur 1-, 2-, 3-o‘rinlarni egallashdi. Mulohazalardan faqat bittasi rost: «Olim — 1-o‘rin», «Bek 1-o‘rin emas», «Jasur — 3-o‘rin». Jasur 1-o‘rin olmagani ma’lum."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Holatlarni tekshirish",
+      "head": [
+       "Olim",
+       "Bek",
+       "Jasur",
+       "Rostlar soni"
+      ],
+      "rows": [
+       [
+        "1",
+        "2",
+        "3",
+        "3"
+       ],
+       [
+        "1",
+        "3",
+        "2",
+        "2"
+       ],
+       [
+        "2",
+        "1",
+        "3",
+        "1 ✓"
+       ],
+       [
+        "2",
+        "3",
+        "1",
+        "Jasur 1-o‘rin — shartga zid"
+       ],
+       [
+        "3",
+        "1",
+        "2",
+        "0"
+       ],
+       [
+        "3",
+        "2",
+        "1",
+        "Jasur 1-o‘rin — shartga zid"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Javob",
+      "body": "Faqat bitta holat qoladi: **Olim — 2, Bek — 1, Jasur — 3**.\n\nTezroq usul: har bir mulohazani navbat bilan «rost» deb faraz qiling, qolganlarini «yolg‘on» deb oling va ziddiyat chiqmasligini tekshiring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qo‘shimcha shartni («… olmagani ma’lum») unutmang — usiz bir nechta javob chiqishi mumkin. «Hammasi yolg‘on» masalasida har bir mulohazaning **inkorini** rost deb oling."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Asosiy mantiqiy amallar",
+      "body": "- **Inkor (EMAS, ¬A)** — qiymatni teskarisiga o‘zgartiradi: ¬1 = 0, ¬0 = 1.\n- **Kon’yunksiya (VA, A ∧ B, mantiqiy ko‘paytirish)** — faqat **ikkalasi ham 1** bo‘lsa 1.\n- **Diz’yunksiya (YOKI, A ∨ B, mantiqiy qo‘shish)** — **kamida bittasi 1** bo‘lsa 1.\n\nDasturlashda: not, and, or (Python); !, &&, || (JavaScript)."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Rostlik jadvali",
+      "head": [
+       "A",
+       "B",
+       "¬A",
+       "A ∧ B",
+       "A ∨ B"
+      ],
+      "rows": [
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Jadval ustunini yozish",
+      "body": "Attestatsiyada natija ustuni AB = 00, 01, 10, 11 tartibida ketma-ket yoziladi: A ∧ B → **0001**, A ∨ B → **0111**.\n\n**Misol.** ¬A ∧ B: avval ¬A ustuni 1100, keyin B (0101) bilan VA: 1·0, 1·1, 0·0, 0·1 → **0100**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qatorlar tartibi **00, 01, 10, 11** (ikkilik sanoq kabi). Boshqa tartibda yozilsa, javob boshqacha ko‘rinadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Implikatsiya, ekvivalentlik, XOR",
+      "body": "- **Implikatsiya (A → B, «agar A bo‘lsa, B»)** — faqat **A = 1, B = 0** bo‘lganda 0, qolgan hollarda 1. «Rostdan yolg‘on kelib chiqmaydi».\n- **Ekvivalentlik (A ↔ B, A ≡ B)** — qiymatlar **teng** bo‘lsa 1.\n- **XOR (A ⊕ B, istisno YOKI)** — qiymatlar **har xil** bo‘lsa 1; ekvivalentlikning inkori."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Rostlik jadvali",
+      "head": [
+       "A",
+       "B",
+       "A → B",
+       "A ↔ B",
+       "A ⊕ B"
+      ],
+      "rows": [
+       [
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Implikatsiyani almashtirish",
+      "body": "Foydali formula: **A → B = ¬A ∨ B**.\n\n**Misol.** A → ¬B: faqat A = 1 va ¬B = 0 (ya’ni B = 1) bo‘lsa 0. Ustun: 00 → 1, 01 → 1, 10 → 1, 11 → 0 → **1110**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Implikatsiya **yolg‘on asosda doim rost**: A = 0 bo‘lsa, B qanday bo‘lishidan qat’i nazar A → B = 1. A → B va B → A bir xil emas."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Amallar ustuvorligi",
+      "body": "Qavs bo‘lmasa, amallar quyidagi tartibda bajariladi:\n\n1. **¬** (inkor)\n2. **∧** (VA)\n3. **∨** (YOKI), ⊕\n4. **→** (implikatsiya)\n5. **↔** (ekvivalentlik)\n\nMasalan, A ∨ B ∧ C = A ∨ (B ∧ C); ¬A ∧ B = (¬A) ∧ B."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Berilgan shartlardan qiymat topish",
+      "body": "**Misol.** a ∧ b = 1 va ¬a ∨ c = 0 bo‘lsa:\n1. a ∧ b = 1 → **a = 1, b = 1**.\n2. ¬a ∨ c = 0 → ikkalasi ham 0 → ¬a = 0 (mos) va **c = 0**.\n\nEndi ifodalarni hisoblaymiz:\n- ¬(a ∧ b) ∨ c = ¬1 ∨ 0 = 0 → «= 1» degan da’vo **noto‘g‘ri**.\n- (a ∧ c) ∧ (b ∨ c) = 0 ∧ 1 = 0 → «= 0» **to‘g‘ri**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, b, c = True, True, False\nprint(\"not (a and b) or c =\", not (a and b) or c)\nprint(\"(a and c) and (b or c) =\", (a and c) and (b or c))\nprint(\"(b or not c) and (not a or c) =\", (b or not c) and (not a or c))\n",
+      "title": "Ifoda qiymatini hisoblash",
+      "izoh": "Qiymatlarni o‘zgartiring. Python’da ham not > and > or ustuvorligi amal qiladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Avval berilgan shartlardan **har bir o‘zgaruvchining qiymatini** toping, so‘ng ifodalarni hisoblang. «VA = 1» — hammasi 1; «YOKI = 0» — hammasi 0."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sonli shartlar",
+      "body": "Mulohaza ichida taqqoslashlar bo‘lishi mumkin: (X > 3) ∧ (X < 10). Avval har bir taqqoslashni alohida yeching, keyin mantiqiy amalni qo‘llang:\n- **∧** — ikkala shart **bir vaqtda** bajarilishi kerak (oraliqlar kesishmasi);\n- **∨** — kamida bittasi (oraliqlar birlashmasi);\n- **¬(X < 6)** — bu X ≥ 6."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol: eng katta qiymat",
+      "body": "(X · (X + 1) < 42) ∧ (X · X < 50) rost bo‘ladigan eng katta butun X?\n\n1. X · (X + 1) < 42: X = 5 → 30 ✓, X = 6 → 42 < 42 ✗. Demak X ≤ 5.\n2. X · X < 50: X ≤ 7.\n3. Ikkalasi bir vaqtda: X ≤ 5 → javob **5**.\n\nEng katta qiymatni topishda chegaradagi sonni **albatta tekshiring**: qat’iy tengsizlikda (<) chegara kirmaydi."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "for x in range(10, -1, -1):\n    if x * (x + 1) < 42 and x * x < 50:\n        print(\"eng katta X =\", x)\n        break\n",
+      "title": "Tanlab tekshirish",
+      "izoh": "Shartlarni o‘zgartiring yoki eng kichik X ni toping."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**¬(X < 6)** = X ≥ 6 (X > 6 emas!). Inkor qat’iy tengsizlikni noqat’iyga aylantiradi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.06",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Mantiq qonunlari",
+      "head": [
+       "Qonun",
+       "Formula"
+      ],
+      "rows": [
+       [
+        "Ikki karra inkor",
+        "¬¬A = A"
+       ],
+       [
+        "De Morgan",
+        "¬(A ∧ B) = ¬A ∨ ¬B;  ¬(A ∨ B) = ¬A ∧ ¬B"
+       ],
+       [
+        "O‘rin almashtirish",
+        "A ∧ B = B ∧ A;  A ∨ B = B ∨ A"
+       ],
+       [
+        "Taqsimot",
+        "A ∧ (B ∨ C) = A ∧ B ∨ A ∧ C;  A ∨ B ∧ C = (A ∨ B) ∧ (A ∨ C)"
+       ],
+       [
+        "Idempotentlik",
+        "A ∧ A = A;  A ∨ A = A"
+       ],
+       [
+        "Uchinchisi istisno",
+        "A ∨ ¬A = 1;  A ∧ ¬A = 0"
+       ],
+       [
+        "Yutilish",
+        "A ∨ A ∧ B = A;  A ∧ (A ∨ B) = A"
+       ],
+       [
+        "Implikatsiya",
+        "A → B = ¬A ∨ B"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "De Morgan qonuni — misol",
+      "body": "Inkorni qavs ichiga kiritganda: har bir o‘zgaruvchi inkor qilinadi va **∧ ↔ ∨ almashadi**.\n\n¬(A ∨ ¬B) = ¬A ∧ ¬¬B = **¬A ∧ B**.\n\n¬(A ∧ B) = **¬A ∨ ¬B**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Inkorni qavsga kiritganda amal belgisini almashtirishni unutmang: ¬(A ∧ B) ≠ ¬A ∧ ¬B. Ikki inkor bir-birini yo‘qotadi: ¬¬B = B."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Soddalashtirish usullari",
+      "body": "Ifodani soddalashtirish — qonunlar yordamida unga teng kuchli, qisqaroq ifodani topish. Ko‘p ishlatiladigan qadamlar:\n\n1. Implikatsiyani almashtirish: A → B = ¬A ∨ B.\n2. Inkorni De Morgan bilan qavs ichiga kiritish.\n3. Umumiy ko‘paytuvchini qavsdan chiqarish.\n4. A ∨ ¬A = 1, A ∧ ¬A = 0, A ∧ 1 = A, A ∨ 0 = A."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misollar",
+      "body": "**A ∨ A ∧ ¬B** = A ∧ (1 ∨ ¬B) = A ∧ 1 = **A** (yutilish qonuni).\n\n**A ∧ B ∨ A ∧ ¬B** = A ∧ (B ∨ ¬B) = A ∧ 1 = **A**.\n\n**(A ∨ B) ∧ (A ∨ ¬B)** = A ∨ (B ∧ ¬B) = A ∨ 0 = **A**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "from itertools import product\nf = lambda A, B: (A or B) and (A or not B)\ng = lambda A, B: A\nprint(\"teng kuchli:\", all(f(A, B) == g(A, B) for A, B in product([0, 1], repeat=2)))\n",
+      "title": "Teng kuchlilikni tekshirish",
+      "izoh": "f va g ga boshqa ifodalar yozing."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Shubha bo‘lsa, ikkala ifoda uchun **rostlik jadvalini** tuzib solishtiring: barcha qatorlarda natija bir xil bo‘lsa — teng kuchli."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Eyler–Venn diagrammalari",
+      "body": "To‘plamlar orasidagi munosabatni doiralar bilan tasvirlash. Mantiq bilan bog‘lanishi:\n- **A ∧ B (VA, &)** — doiralar **kesishmasi**;\n- **A ∨ B (YOKI, |)** — doiralar **birlashmasi**;\n- **¬A** — A doirasidan tashqari soha.\n\nQidiruv tizimlarida so‘rovlar xuddi shunday ishlaydi: «Informatika & Matematika» — ikkala so‘z bor sahifalar."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Ikki to‘plam",
+      "code": "flowchart LR\n  A[\"Faqat A<br/>(A & ¬B)\"] --- AB[\"A & B<br/>kesishma\"] --- B[\"Faqat B<br/>(¬A & B)\"]\n",
+      "alt": "Ikki to‘plam: faqat A, kesishma A va B, faqat B; birlashma — uchala qism",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 552px; background-color: white;\" viewBox=\"4 4 552 78.5999984741211\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M164,43.29999923706055L204,43.29999923706055\" id=\"my-svg-L_A_AB_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 40 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_A_AB_0\" data-points=\"W3sieCI6MTY0LCJ5Ijo0My4yOTk5OTkyMzcwNjA1NX0seyJ4IjoyMDQsInkiOjQzLjI5OTk5OTIzNzA2MDU1fV0=\" data-look=\"neo\"/><path d=\"M356,43.29999923706055L396,43.29999923706055\" id=\"my-svg-L_AB_B_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 40 0; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_AB_B_0\" data-points=\"W3sieCI6MzU2LCJ5Ijo0My4yOTk5OTkyMzcwNjA1NX0seyJ4IjozOTYsInkiOjQzLjI5OTk5OTIzNzA2MDU1fV0=\" data-look=\"neo\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-A-0\" data-look=\"neo\" transform=\"translate(88, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Faqat</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> A</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">(A</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> &amp;</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ¬B)</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-AB-1\" data-look=\"neo\" transform=\"translate(280, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">A</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> &amp;</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> B</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">kesishma</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-B-2\" data-look=\"neo\" transform=\"translate(472, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Faqat</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> B</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">(¬A</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> &amp;</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> B)</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Asosiy formula",
+      "body": "**|A ∨ B| = |A| + |B| − |A ∧ B|**\n\nKesishma ikki marta sanalgani uchun bir marta ayiriladi.\n\n**Misol.** «Informatika» — 560, «Matematika» — 420, «Informatika & Matematika» — 180. «Informatika | Matematika» = 560 + 420 − 180 = **800**.\n\n**Teskari masala.** Futbol 450, Shaxmat 380, Futbol | Shaxmat 710 → Futbol & Shaxmat = 450 + 380 − 710 = **120**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**&** — kamroq natija (kesishma), **|** — ko‘proq (birlashma). Uch so‘zli so‘rovlarda diagramma chizib, har bir sohani alohida hisoblang."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.09",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Parametrli masalalar",
+      "body": "Ifodada X ga bog‘liq mulohazalar bo‘ladi (masalan, «X 3 ga karrali»). Ifodani avval **soddalashtiring**, so‘ng X ga qo‘yiladigan shartni aniqlang.\n\nAsosiy almashtirish: **¬(P → Q) = P ∧ ¬Q**, chunki implikatsiya faqat P = 1, Q = 0 da yolg‘on."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "¬((X 6 ga karrali) → (X 4 ga karrali)) rost bo‘lishi uchun:\nX **6 ga karrali** VA X **4 ga karrali emas**.\n\nVariantlar: 12 (4 ga karrali ✗), 18 (6 ga karrali, 4 ga emas ✓), 24 (✗), 9 (6 ga emas ✗). Javob: **18**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "for x in [9, 12, 18, 24, 30]:\n    p, q = x % 6 == 0, x % 4 == 0\n    print(x, \"→\", not ((not p) or q))      # ¬(P → Q)\n",
+      "title": "Variantlarni tekshirish",
+      "izoh": "Shartlarni o‘zgartiring (masalan, 3 va 7 ga karrali)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**¬(P → Q)** — bu «P rost, Q yolg‘on». Ko‘pincha xato qilib «Q → P» yoki «¬P → ¬Q» deb o‘qiladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.1.10",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Mantiqiy boshqotirma nima",
+      "body": "Bunday savollarda formula emas, **mulohazalarning rost yoki yolg‘onligi** beriladi. Vazifa — hamma shartni bir vaqtda qanoatlantiradigan yagona holatni topish. Attestatsiyada uch xil ko‘rinishda uchraydi:\n\n- **«faqat bittasi rost»** (yoki yolg‘on): ballar, o‘rinlar;\n- **«gapining yarmi rost»**: ikki tasdiqdan aynan bittasi rost;\n- **moslik**: kim — qaysi kasb, rang, shahar."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol: faqat bittasi rost",
+      "body": "Ali, Vali va Soli 3, 4, 5 ball olishgan (har xil). «Ali 5 olmagan», «Vali 4 olmagan», «Soli 4 olgan» mulohazalaridan faqat bittasi rost. Oltita ehtimolni jadvalda tekshiramiz."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Oltita ehtimol",
+      "head": [
+       "Ali",
+       "Vali",
+       "Soli",
+       "Ali ≠ 5",
+       "Vali ≠ 4",
+       "Soli = 4",
+       "Rostlari"
+      ],
+      "rows": [
+       [
+        "3",
+        "4",
+        "5",
+        "rost",
+        "yolg‘on",
+        "yolg‘on",
+        "1 — mos"
+       ],
+       [
+        "3",
+        "5",
+        "4",
+        "rost",
+        "rost",
+        "rost",
+        "3"
+       ],
+       [
+        "4",
+        "3",
+        "5",
+        "rost",
+        "rost",
+        "yolg‘on",
+        "2"
+       ],
+       [
+        "4",
+        "5",
+        "3",
+        "rost",
+        "rost",
+        "yolg‘on",
+        "2"
+       ],
+       [
+        "5",
+        "3",
+        "4",
+        "yolg‘on",
+        "rost",
+        "rost",
+        "2"
+       ],
+       [
+        "5",
+        "4",
+        "3",
+        "yolg‘on",
+        "yolg‘on",
+        "yolg‘on",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Yarmi rost gaplar",
+      "body": "«Ismi Otabek, ko‘zlari moviy» gapining yarmi rost — demak, yo ismi Otabek va ko‘zi moviy **emas**, yo ismi boshqa va ko‘zi **moviy**.\n\n1. Birinchi kishining birinchi tasdig‘ini rost deb faraz qiling.\n2. Zanjir bo‘ylab qolgan tasdiqlarni toping.\n3. Ziddiyat chiqsa — farazni almashtiring."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Hamma holatni dastur bilan tekshirish",
+      "code": "from itertools import permutations\n\nfor ali, vali, soli in permutations((3, 4, 5)):\n    rost = (ali != 5) + (vali != 4) + (soli == 4)\n    if rost == 1:\n        print(ali, vali, soli)\n\n# Natija:\n# 3 4 5\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**«Faqat bittasi yolg‘on»** — qolganlari rost degani. Ikki mulohaza bir-birining inkori bo‘lsa, ulardan **aynan bittasi** rost — shundan boshlash yechimni qisqartiradi."
+     }
+    }
+   ]
+  }
+ ]
+}

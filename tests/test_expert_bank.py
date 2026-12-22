@@ -38,16 +38,15 @@ def expert(as_role):
     return as_role("expert")
 
 
-def test_bank_lists_database_questions_with_filters(app, expert):
-    html = "".join(expert.get(f"/ekspert/?sahifa={n}").get_data(as_text=True) for n in (1, 2))
-    assert "DNS serverning asosiy vazifasi qaysi?" in html
-    assert "3A₁₆ sonini" in html                                  # AI savoli ham bankda (tekshiruvda)
-    html = expert.get("/ekspert/?turi=moslash").get_data(as_text=True)
-    assert "Atamalarni ta’riflari bilan moslashtiring." in html and "DNS serverning" not in html
-    html = expert.get("/ekspert/?holat=review").get_data(as_text=True)
-    assert "3A₁₆ sonini" in html and "DNS serverning" not in html
-    assert "Savol topilmadi" in expert.get("/ekspert/?q=yo%27q+savol").get_data(as_text=True)
-    assert "darsda savollar yetarli emas" in html          # namunada har darajada 4×weight yo'q
+def test_bank_page_cards_and_expert_control(app, expert):
+    """19.12: «Savollar banki»da jadval, filtrlar, eksport/import tugmalari yo'q — «Ekspert nazorati» va «Savol yaratish»;
+    «Ekspert nazorati» (avval «Tekshiruv navbati») — har qanday manbadagi tasdiqlanmagan savollar."""
+    html = expert.get("/ekspert/").get_data(as_text=True)
+    assert "Ekspert nazorati" in html and "Savol yaratish" in html and "Tekshiruv navbati" not in html
+    assert "DNS serverning" not in html and "Excel import" not in html and "eksport.xlsx" not in html
+    assert "darsda savollar yetarli emas" in html          # namunada ayrim darajalarda savol yo'q
+    html = "".join(expert.get(f"/ekspert/navbat?sahifa={n}").get_data(as_text=True) for n in range(1, 6))
+    assert "3A₁₆ sonini" in html and "DNS serverning" not in html        # faqat tasdiqlanmaganlar
 
 
 def test_create_question_saves_version_and_audit(app, expert):
@@ -135,8 +134,7 @@ def test_edit_bumps_version_and_keeps_history(app, expert):
 def test_delete_archives_and_hides_from_tests(app, expert, client):
     q = _q(app, "DNS serverning asosiy vazifasi qaysi?")
     assert expert.post(f"/ekspert/savollar/{q.id}/ochirish", headers=JSON).json["ok"]
-    assert "DNS serverning" not in expert.get("/ekspert/").get_data(as_text=True)
-    assert "DNS serverning" in expert.get("/ekspert/?holat=archived").get_data(as_text=True)
+    assert "DNS serverning" not in expert.get(f"/ekspert/dars/{q.subtopic_id}/savollar").get_data(as_text=True)
     with app.app_context():
         assert db.session.get(Question, q.id).status == "archived"
         uid = db.session.scalar(select(User.id).where(User.role == "user"))
@@ -243,3 +241,31 @@ def test_excel_import_all_or_nothing(app, expert):
     r = expert.post("/ekspert/savol/excel", data={"file": (io.BytesIO(b"emas"), "s.xlsx")}, headers=JSON,
                     content_type="multipart/form-data")
     assert r.status_code == 422 and ".xlsx" in r.json["errors"]["file"]
+
+
+def test_ekspert_nazorati_har_qanday_manba_va_tur(app, expert):
+    """19.12: «Ekspert nazorati»da namunaviy/import savollar ham — ochiq savol javobi, ko'p javobli variantlari ko'rinadi;
+    rad etilgani bazadan o'chadi, tasdiqlangani bankka o'tadi."""
+    sid = int(_ids(app)["subtopic"])
+    with app.app_context():
+        op = Question(subtopic_id=sid, type="open", difficulty="easy", text="Ochiq namunaviy savol?", data={},
+                      answer={"value": "42"}, source="import", status="review")
+        mu = Question(subtopic_id=sid, type="multiple", difficulty="easy", text="Ko‘p javobli namunaviy savol?",
+                      data={"options": ["bir", "ikki", "uch"]}, answer={"keys": [0, 2]}, source="import", status="review")
+        db.session.add_all([op, mu])
+        db.session.commit()
+        op_id, mu_id = op.id, mu.id
+    html = "".join(expert.get(f"/ekspert/navbat?sahifa={n}").get_data(as_text=True) for n in range(1, 8))
+    assert "Ochiq namunaviy savol?" in html and "42" in html and "Ko‘p javobli namunaviy savol?" in html
+    assert "Ekspert nazorati" in html
+    r = expert.post(f"/ekspert/navbat/{op_id}", data={"action": "reject"}, headers=JSON)
+    assert r.status_code == 200, r.get_data(as_text=True)
+    r = expert.post(f"/ekspert/navbat/{mu_id}", headers=JSON,
+                    data={"action": "approve", "text": "Ko‘p javobli namunaviy savol?", "opt": ["bir", "ikki", "uch"], "right": ["0", "1"]})
+    assert r.json["ok"], r.json
+    with app.app_context():
+        assert db.session.get(Question, op_id) is None                         # rad etildi — o'chdi
+        q = db.session.get(Question, mu_id)
+        assert q.status == "approved" and q.answer["keys"] == [0, 1]
+        db.session.delete(q)
+        db.session.commit()

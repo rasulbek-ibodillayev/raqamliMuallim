@@ -1,0 +1,585 @@
+{
+ "mavzu": "10.2",
+ "darslar": [
+  {
+   "kod": "10.2.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "CSS",
+      "body": "**CSS (Cascading Style Sheets)** — kaskadli uslublar jadvali: HTML elementlarining **ko‘rinishini** (rang, shrift, o‘lcham, joylashuv) belgilaydi. HTML — tuzilma, CSS — bezak.\n\nCSS qoidasi: **selektor { xossa: qiymat; xossa: qiymat; }**"
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "CSS ni ulashning uch usuli",
+      "code": "<!-- 1. Tashqi fayl (eng yaxshi usul) — head ichida -->\n<link rel=\"stylesheet\" href=\"style.css\">\n\n<!-- 2. Ichki uslub — head ichida -->\n<style>\n  p { color: navy; font-size: 18px; }\n</style>\n\n<!-- 3. Inline — tegning o‘zida -->\n<p style=\"color: blue\">Matn</p>\n",
+      "lang": "html"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Tashqi fayl — **<link rel=\"stylesheet\" href=\"…\">** (script yoki style src emas). Qoidada xossa va qiymat **ikki nuqta** bilan, xossalar **nuqtali vergul** bilan ajratiladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.02",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Asosiy selektorlar",
+      "head": [
+       "Selektor",
+       "Nimani tanlaydi",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "teg",
+        "shu tegli barcha elementlar",
+        "p, h1"
+       ],
+       [
+        ".sinf",
+        "class=\"sinf\" bo‘lgan elementlar",
+        ".title"
+       ],
+       [
+        "#id",
+        "id=\"id\" bo‘lgan bitta element",
+        "#menu"
+       ],
+       [
+        "*",
+        "barcha elementlar (universal)",
+        "*"
+       ],
+       [
+        "A, B",
+        "A va B (guruhlash)",
+        "h1, h2"
+       ],
+       [
+        "teg.sinf",
+        "shu sinfli shu teg",
+        "p.muhim"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Misol",
+      "code": "<style>\n  p { color: gray; }\n  .qizil { color: red; }\n  #bosh { color: green; }\n</style>\n<p>1-abzas</p>\n<p class=\"qizil\">2-abzas</p>\n<p class=\"qizil\" id=\"bosh\">3-abzas</p>\n",
+      "lang": "html"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Natija",
+      "body": "1-abzas — kulrang; 2-abzas — qizil (sinf teg selektoridan kuchli); 3-abzas — yashil (id sinfdan kuchli).\n\nBir elementda bir nechta sinf bo‘lishi mumkin: class=\"qizil katta\". id esa sahifada **yagona** bo‘ladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Sinf — **nuqta** (.title), id — **panjara** (#menu), hamma — **yulduzcha** (*)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.03",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Murakkab selektorlar",
+      "head": [
+       "Selektor",
+       "Nimani tanlaydi"
+      ],
+      "rows": [
+       [
+        "A B (probel)",
+        "A ichidagi barcha B lar (har qanday chuqurlikda)"
+       ],
+       [
+        "A > B",
+        "A ning bevosita farzandi bo‘lgan B lar"
+       ],
+       [
+        "A + B",
+        "A dan darhol keyin keladigan qo‘shni B"
+       ],
+       [
+        "A ~ B",
+        "A dan keyin keladigan barcha qo‘shni B lar"
+       ],
+       [
+        "a:hover",
+        "sichqoncha ustiga kelgan holat"
+       ],
+       [
+        "li:first-child",
+        "birinchi farzand bo‘lgan li"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "CSS: .k i {color: blue} .k b + i {color: red} .k i + b {color: green}\nHTML: <div class=\"k\"><b>A</b><i>B</i><b>C</b></div>\n\n- A — b, oldida i yo‘q → .k i + b mos emas → rangi meros (standart qora);\n- B — i, .k i (ko‘k) va .k b + i (qizil) mos; ikkinchisi aniqroq (2 teg + sinf) → **qizil**;\n- C — b, oldida i bor → .k i + b → **yashil**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**+** — faqat **darhol keyingi** qo‘shni; zanjir (span + h1 + p) chapdan o‘ngga ketma-ket tekshiriladi. Probel — har qanday avlod, **>** — faqat bevosita farzand."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kaskad va ustuvorlik",
+      "body": "Bir elementga bir nechta qoida mos kelsa, **aniqligi (specificity)** yuqorirog‘i yutadi:\n1. inline uslub (style=\"…\") — eng kuchli;\n2. **#id**;\n3. **.sinf**, :hover, [atribut];\n4. **teg**;\n5. * — eng kuchsiz.\n\nAniqlik teng bo‘lsa — **keyinroq** yozilgan qoida yutadi. **!important** barcha qoidalardan ustun."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Meros",
+      "body": "Ba’zi xossalar (color, font-…) ota elementdan farzandlarga **meros** o‘tadi. Lekin farzandning **o‘ziga** qo‘yilgan har qanday qoida (hatto * {…}) merosdan ustun.\n\n**Misol.** * {color: gray} div {color: red} .q {color: blue}. HTML: <div class=\"q\"><em>Matn</em></div>.\nem ga to‘g‘ridan-to‘g‘ri * qoidasi mos → **kulrang** (div ning ko‘k rangi meros bo‘lib o‘tmaydi, chunki em ning o‘z qoidasi bor)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Avval **elementning o‘ziga** qaysi qoidalar mos kelishini toping (* ham!). Faqat birorta qoida mos kelmasagina meros olinadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.05",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Matn va shrift xossalari",
+      "head": [
+       "Xossa",
+       "Vazifa",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "color",
+        "matn rangi",
+        "color: #ff0000"
+       ],
+       [
+        "background-color",
+        "fon rangi",
+        "background-color: yellow"
+       ],
+       [
+        "font-size",
+        "shrift o‘lchami",
+        "font-size: 16px"
+       ],
+       [
+        "font-family",
+        "shrift nomi",
+        "font-family: Arial"
+       ],
+       [
+        "font-weight",
+        "qalinlik",
+        "font-weight: bold"
+       ],
+       [
+        "font-style",
+        "og‘ma",
+        "font-style: italic"
+       ],
+       [
+        "text-align",
+        "tekislash",
+        "text-align: center"
+       ],
+       [
+        "text-decoration",
+        "tagchiziq, ustchiziq",
+        "text-decoration: underline"
+       ],
+       [
+        "text-transform",
+        "registr",
+        "text-transform: uppercase"
+       ],
+       [
+        "line-height",
+        "qatorlar oralig‘i",
+        "line-height: 1.5"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ranglar",
+      "body": "Rang nomi (red), 16 lik kod (#ff0000, qisqasi #f00), rgb(255, 0, 0), rgba(…, 0.5) — shaffoflik bilan."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Og‘ma — **font-style: italic**; qalin — **font-weight: bold**; markazga — **text-align: center**. Fon — background-color (color emas)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Box model",
+      "body": "Har bir element — to‘rtburchak «quti»: ichdan tashqariga **content** (mazmun) → **padding** (ichki chekinish) → **border** (chegara) → **margin** (tashqi chekinish).\n\n- **content-box** (standart): to‘liq kenglik = width + 2 · padding + 2 · border.\n- **box-sizing: border-box**: to‘liq kenglik = **width** (padding va border ichiga kiradi)."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Misol: width: 250px; padding: 15px; border: 3px",
+      "head": [
+       "box-sizing",
+       "To‘liq kenglik",
+       "Mazmun kengligi"
+      ],
+      "rows": [
+       [
+        "content-box",
+        "250 + 30 + 6 = 286px",
+        "250px"
+       ],
+       [
+        "border-box",
+        "250px",
+        "250 − 30 − 6 = 214px"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Margin «yutilishi»",
+      "body": "Ketma-ket kelgan blokli elementlarning **vertikal** marginlari qo‘shilmaydi — **kattasi** olinadi (margin collapse).\nMasalan, h2 {margin-bottom: 20px} va p {margin-top: 30px} → orasidagi masofa **30px** (50 emas).\n\nQisqa yozuvlar: margin: 10px — 4 tomonga; margin: 10px 20px — yuqori-past, chap-o‘ng; margin: 1px 2px 3px 4px — soat mili bo‘yicha (yuqori, o‘ng, past, chap)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "padding va border **ikki tomondan** qo‘shiladi (× 2). Ikki p orasidagi masofa — margin ning **o‘zi**, ikki baravari emas."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.07",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "display",
+      "head": [
+       "Qiymat",
+       "Xususiyati"
+      ],
+      "rows": [
+       [
+        "block",
+        "yangi qatordan, butun kenglikni egallaydi (div, p, h1)"
+       ],
+       [
+        "inline",
+        "qator ichida, width/height ishlamaydi (span, a, b)"
+       ],
+       [
+        "inline-block",
+        "qator ichida, lekin o‘lcham beriladi"
+       ],
+       [
+        "none",
+        "element ko‘rinmaydi va joy egallamaydi"
+       ],
+       [
+        "flex",
+        "farzandlarni qator yoki ustun bo‘ylab joylashtirish"
+       ],
+       [
+        "grid",
+        "to‘r (jadval) bo‘yicha joylashtirish"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "position",
+      "head": [
+       "Qiymat",
+       "Xususiyati"
+      ],
+      "rows": [
+       [
+        "static",
+        "standart oqim"
+       ],
+       [
+        "relative",
+        "o‘z o‘rniga nisbatan siljish (top, left)"
+       ],
+       [
+        "absolute",
+        "eng yaqin joylashtirilgan ota elementga nisbatan"
+       ],
+       [
+        "fixed",
+        "ekranga nisbatan — aylantirilganda joyida turadi"
+       ],
+       [
+        "sticky",
+        "aylantirilganda ma’lum joyga yetgach yopishib qoladi"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "float",
+      "body": "**float: left** — element chapga suriladi, matn uni **o‘ngdan** aylanib oqadi (rasm yonidagi matn). float: right — aksincha. clear: both — oqishni to‘xtatadi.\n\nvisibility: hidden — element ko‘rinmaydi, lekin **joyi saqlanadi** (display: none dan farqi)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Aylantirilganda ham joyida — **fixed**. Rasm chapda, matn o‘ngda — **float: left**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Moslashuvchan (adaptiv) dizayn",
+      "body": "Sahifa telefon, planshet va kompyuterda qulay ko‘rinishi kerak:\n1. **viewport** meta tegi — telefonda to‘g‘ri masshtab.\n2. **@media** so‘rovlari — ekran kengligiga qarab turli uslublar.\n3. Nisbiy birliklar: %, em, rem, vw, vh; rasm uchun **max-width: 100%**.\n4. flex va grid — elementlar avtomatik qatorga tushadi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Media so‘rov",
+      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n  .ustun { width: 33%; float: left; }\n  @media (max-width: 599px) {\n    .ustun { width: 100%; }\n  }\n  img { max-width: 100%; height: auto; }\n</style>\n",
+      "lang": "html"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Tushuntirish",
+      "body": "Ekran **600px dan kichik** bo‘lsa (max-width: 599px), ustunlar butun kenglikni egallaydi — ustma-ust tushadi. min-width — «dan katta» shart uchun."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«X px dan **kichik**» — **max-width: (X − 1)px**; «X px va undan katta» — min-width: Xpx. Rasm chiqib ketmasligi — **max-width: 100%**."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.09",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ro‘yxatni bezash",
+      "body": "**list-style-type** — belgi turi, **list-style-position** — belgi matn ichidami yoki tashqarisidami, **list-style: none** — belgisiz (menyularda ishlatiladi)."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "list-style-type qiymatlari",
+      "head": [
+       "Qiymat",
+       "Belgi"
+      ],
+      "rows": [
+       [
+        "disc",
+        "●"
+       ],
+       [
+        "circle",
+        "○"
+       ],
+       [
+        "square",
+        "■"
+       ],
+       [
+        "decimal",
+        "1, 2, 3"
+       ],
+       [
+        "lower-alpha",
+        "a, b, c"
+       ],
+       [
+        "upper-roman",
+        "I, II, III"
+       ],
+       [
+        "none",
+        "yo‘q"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Jadval",
+      "body": "Oddiy jadvalda har katakning o‘z chegarasi bor — chiziq **qo‘sh** ko‘rinadi. **border-collapse: collapse** ularni birlashtiradi, **padding** matnni chegaradan uzoqlashtiradi, **tr:nth-child(even)** juft qatorlarni bo‘yaydi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Forma va rasm",
+      "body": "- **input:focus** — tanlangan maydon, **button:hover** — sichqoncha ustida;\n- **max-width: 100%; height: auto** — rasm ekranga sig‘adi, nisbati buzilmaydi;\n- **border-radius: 50%** — doira shakl;\n- **object-fit: cover** — ramkani to‘ldiradi, ortig‘ini kesadi."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "html",
+      "code": "<style>\n  input { padding: 8px; border: 1px solid #aaa; border-radius: 6px; }\n  input:focus { border-color: #2457d6; outline: none; }\n  button { padding: 8px 16px; border: 0; border-radius: 6px; background: #2457d6; color: #fff; }\n  button:hover { background: #163a94; }\n</style>\n<form>\n  <input placeholder=\"Ismingiz\">\n  <button type=\"button\">Yuborish</button>\n</form>\n",
+      "title": "Sinab ko‘ring"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**lower-alpha** — a, b, c; **upper-alpha** — A, B, C; **lower-roman** — i, ii, iii. Rasmga ikkala o‘lchamni ham qat’iy bersangiz, nisbati buzilishi mumkin — **height: auto** yozing."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "10.2.10",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Nega avval maket",
+      "body": "Tayyor kodni o‘zgartirishdan ko‘ra **chizmani** o‘zgartirish oson. Shuning uchun sayt avval qog‘ozda yoki Figma’da loyihalanadi, kelishiladi va shundan keyin sahifalanadi."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Sayt yaratish bosqichlari",
+      "code": "flowchart TD\n  A[\"Maqsad va talablar\"] --> B[\"Sayt xaritasi\"]\n  B --> W[\"Wireframe: rangsiz karkas\"]\n  W --> M[\"Maket: rang, shrift, rasm\"]\n  M --> P[\"Prototip: bosiladi\"]\n  P --> K[\"HTML, CSS, JS\"]\n  K --> T[\"Test va joylash\"]\n",
+      "alt": "Sayt yaratish bosqichlari ketma-ketligi",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 168px; background-color: white;\" viewBox=\"4 4 168 641.3999633789062\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M88,74.5999984741211L88,110.5999984741211\" id=\"my-svg-L_A_B_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_A_B_0\" data-points=\"W3sieCI6ODgsInkiOjc0LjU5OTk5ODQ3NDEyMTF9LHsieCI6ODgsInkiOjExNC41OTk5OTg0NzQxMjExfV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M88,159.5999984741211L88,195.5999984741211\" id=\"my-svg-L_B_W_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_B_W_0\" data-points=\"W3sieCI6ODgsInkiOjE1OS41OTk5OTg0NzQxMjExfSx7IngiOjg4LCJ5IjoxOTkuNTk5OTk4NDc0MTIxMX1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M88,262.1999969482422L88,298.1999969482422\" id=\"my-svg-L_W_M_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_W_M_0\" data-points=\"W3sieCI6ODgsInkiOjI2Mi4xOTk5OTY5NDgyNDIyfSx7IngiOjg4LCJ5IjozMDIuMTk5OTk2OTQ4MjQyMn1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M88,364.7999954223633L88,400.7999954223633\" id=\"my-svg-L_M_P_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_M_P_0\" data-points=\"W3sieCI6ODgsInkiOjM2NC43OTk5OTU0MjIzNjMzfSx7IngiOjg4LCJ5Ijo0MDQuNzk5OTk1NDIyMzYzM31d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M88,467.3999938964844L88,503.3999938964844\" id=\"my-svg-L_P_K_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_P_K_0\" data-points=\"W3sieCI6ODgsInkiOjQ2Ny4zOTk5OTM4OTY0ODQ0fSx7IngiOjg4LCJ5Ijo1MDcuMzk5OTkzODk2NDg0NH1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M88,552.3999938964844L88,588.3999938964844\" id=\"my-svg-L_K_T_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_K_T_0\" data-points=\"W3sieCI6ODgsInkiOjU1Mi4zOTk5OTM4OTY0ODQ0fSx7IngiOjg4LCJ5Ijo1OTIuMzk5OTkzODk2NDg0NH1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-A-0\" data-look=\"neo\" transform=\"translate(88, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Maqsad</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> va</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">talablar</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-B-1\" data-look=\"neo\" transform=\"translate(88, 137.0999984741211)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Sayt</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> xaritasi</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-W-3\" data-look=\"neo\" transform=\"translate(88, 230.89999771118164)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Wireframe:</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">rangsiz</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> karkas</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-M-5\" data-look=\"neo\" transform=\"translate(88, 333.49999618530273)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Maket:</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> rang,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">shrift,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> rasm</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-P-7\" data-look=\"neo\" transform=\"translate(88, 436.0999946594238)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Prototip:</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">bosiladi</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-K-9\" data-look=\"neo\" transform=\"translate(88, 529.8999938964844)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">HTML,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> CSS,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> JS</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-T-11\" data-look=\"neo\" transform=\"translate(88, 614.8999938964844)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Test</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> va</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> joylash</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Uch xil chizma",
+      "head": [
+       "",
+       "Wireframe",
+       "Maket",
+       "Prototip"
+      ],
+      "rows": [
+       [
+        "rang, rasm",
+        "yo‘q",
+        "bor",
+        "bor"
+       ],
+       [
+        "bosiladimi",
+        "yo‘q",
+        "yo‘q",
+        "ha"
+       ],
+       [
+        "nima uchun",
+        "bloklar joyi",
+        "ko‘rinish",
+        "o‘tishlarni sinash"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "html",
+      "code": "<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: sans-serif; }\n  header, footer { background: #2457d6; color: #fff; padding: 10px; }\n  .sahifa { display: flex; }\n  main { flex: 3; padding: 10px; }\n  aside { flex: 1; background: #eef3ff; padding: 10px; }\n</style>\n<header>Logotip</header>\n<div class=\"sahifa\">\n  <main>Asosiy mazmun</main>\n  <aside>Yon panel</aside>\n</div>\n<footer>Aloqa</footer>\n",
+      "title": "Sinab ko‘ring",
+      "izoh": "Prototipning eng sodda ko‘rinishi: header, main, aside, footer."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**Maket** — statik rasm, **prototip** — bosiladigan model. Domen (manzil) va xosting (server joyi) faqat oxirgi bosqichda kerak bo‘ladi."
+     }
+    }
+   ]
+  }
+ ]
+}

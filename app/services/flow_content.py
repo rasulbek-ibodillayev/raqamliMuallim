@@ -37,7 +37,7 @@ DIR = Path(__file__).resolve().parent.parent / "content" / "oqim"
 THEORY_KINDS = ("text", "callout", "table", "quiz", "mermaid", "sandbox")   # quiz — «Aqliy hujum» (practice.js); mermaid — oldindan
 # chizilgan SVG bilan sxema (09.12, server ishda chizmaydi); sandbox — kod muhiti (JS, HTML, Python, SQL; static/js/sandbox.js)
 SANDBOX_LANGS = ("js", "html", "python", "sql")
-MIN_QUESTIONS = 4                       # kirish + yarim + to'liq + dars testi (takrorlanmasin)
+MIN_QUESTIONS = 3                       # tip: Oson, O'rta, Qiyin — dars testida har darajadan bittadan (21.12)
 KINDS = ("hisob", "bilim")
 THEORY_CHARS = 900
 EDITED = "tahrir"                       # data kaliti: ekspert panelda tahrirlangan oqim savoli (09.12)                      # turning nazariya matni (text, callout) — ortiqcha ma'lumot chalg'itmasin
@@ -53,11 +53,18 @@ def read(topic_code: str) -> dict:
     return json.loads((DIR / f"{topic_code}.json").read_text(encoding="utf-8"))
 
 
+def _live(doc: dict) -> list[dict]:
+    """Fayl darslari, ekspert panelda o'chirganlari (19.12, services/structure) — o'tkazib yuboriladi."""
+    from .structure import deleted_codes
+    gone = deleted_codes("subtopics")
+    return [l for l in doc["darslar"] if not isinstance(l, dict) or l.get("kod") not in gone]
+
+
 def validate(doc: dict) -> list[str]:
     errs = []
     if not isinstance(doc, dict) or not isinstance(doc.get("darslar"), list):
         return ["darslar ro'yxati yo'q"]
-    for lesson in doc["darslar"]:
+    for lesson in _live(doc):
         code = lesson.get("kod")
         if not db.session.scalar(select(Subtopic.id).where(Subtopic.code == code)):
             errs.append(f"{code}: bunday dars katalogda yo'q")
@@ -79,7 +86,7 @@ def validate(doc: dict) -> list[str]:
                         if b.get("kind") in ("text", "callout") for k in ("title", "body"))
             if chars > THEORY_CHARS:
                 errs.append(f"{where}: nazariya matni {chars} belgi — {THEORY_CHARS} dan oshmasin")
-            if not t.get("nazariya") or any(b.get("kind") not in THEORY_KINDS for b in t["nazariya"]):
+            if any(b.get("kind") not in THEORY_KINDS for b in t.get("nazariya") or []):   # 21.12: yangi tipda nazariya bo'lmasligi mumkin
                 errs.append(f"{where}: nazariya — {', '.join(THEORY_KINDS)} bloklari")
             for k, b in enumerate(t.get("nazariya") or []):
                 d = b.get("data") or {}
@@ -91,7 +98,7 @@ def validate(doc: dict) -> list[str]:
                     errs.append(f"{where}: nazariya {k + 1}-blok — sxema: title va oldindan chizilgan svg")
                 if b.get("kind") == "sandbox" and (d.get("lang") not in SANDBOX_LANGS or not str(d.get("code") or "").strip()):
                     errs.append(f"{where}: nazariya {k + 1}-blok — kod muhiti: lang ({', '.join(SANDBOX_LANGS)}) va code")
-            if not t.get("usullar") or any(not m.get("nom") or not m.get("qadamlar") for m in t["usullar"]):
+            if any(not m.get("nom") or not m.get("qadamlar") for m in t.get("usullar") or []):
                 errs.append(f"{where}: usullar — nom va qadamlar")
             qs = t.get("savollar") or []
             if len(qs) < MIN_QUESTIONS and not t.get("generator"):
@@ -122,7 +129,7 @@ def load(doc: dict, actor_id: int | None = None) -> dict:
     if errs:
         raise FlowError(errs)
     rep = {"turlar": 0, "savollar": 0, "yangilandi": 0, "arxivlandi": 0}
-    for lesson in doc["darslar"]:
+    for lesson in _live(doc):
         code = lesson["kod"]
         sub = db.session.scalar(select(Subtopic).where(Subtopic.code == code))
         # Faqat fayl turlari: ekspert/AI bazada yaratgani (origin=baza) fayldan mustaqil, qayta yuklash unga tegmaydi (09.12)
@@ -134,9 +141,9 @@ def load(doc: dict, actor_id: int | None = None) -> dict:
         for i, t in enumerate(turlar):
             pt = old.get(i) or ProblemType(subtopic_id=sub.id, position=i)
             if not pt.locked:                 # ekspert tahrirlagan tur matni fayldan bosib ketilmaydi (09.12)
-                pt.title, pt.theory, pt.generator = t["nom"].strip(), t["nazariya"], t.get("generator")
+                pt.title, pt.theory, pt.generator = t["nom"].strip(), t.get("nazariya") or [], t.get("generator")
                 pt.kind = t.get("tur", "hisob")
-                pt.methods = [{"title": m["nom"], "steps": m["qadamlar"]} for m in t["usullar"]]
+                pt.methods = [{"title": m["nom"], "steps": m["qadamlar"]} for m in t.get("usullar") or []]
             db.session.add(pt)
             db.session.flush()
             rep["turlar"] += 1
@@ -158,8 +165,9 @@ def load(doc: dict, actor_id: int | None = None) -> dict:
             if q.sig not in sigs:
                 q.status, q.ptype_id = "archived", None
                 rep["arxivlandi"] += 1
-        # Turlar tarkibi o'zgarsa (nomlar yoki soni) — eski oqim holati yangi turlarga mos emas: dars boshidan
-        if was and was != [None if (i in old and old[i].locked) else t["nom"].strip() for i, t in enumerate(turlar)]:
+        # Tur (tip) o'chsa — eski holat unga tayanishi mumkin: dars boshidan. Tip qo'shilsa yoki nomi o'zgarsa
+        # progress saqlanadi: dars testi savol id lari bilan ishlaydi (21.12)
+        if len(turlar) < len(was):
             db.session.execute(update(LessonState).where(LessonState.subtopic_id == sub.id)
                                .values(type_pos=0, stage=0, done=False, data={}))
     db.session.commit()
@@ -171,7 +179,8 @@ def _save(sub_id: int, q: dict, sig: str, ptype_id: int | None, extra: dict, act
     if have is not None and (have.data or {}).get(EDITED):   # ekspert tahrirlagan — fayl matni bosib ketmaydi (09.12)
         if have.status == "archived":
             have.status = "approved"
-        have.ptype_id = ptype_id
+        if have.ptype_id is None:            # 21.12: ekspert tanlagan tip saqlanadi
+            have.ptype_id = ptype_id
         return
     payload = {"subtopic_id": sub_id, "type": q["type"], "difficulty": q["difficulty"], "text": q["text"],
                "data": {**(q.get("data") or {}), "steps": q["qadamlar"], **extra}, "answer": q["answer"],

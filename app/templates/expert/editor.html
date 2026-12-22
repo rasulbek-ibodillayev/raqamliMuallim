@@ -60,6 +60,8 @@
       @input.debounce.500ms="look()" @change.debounce.300ms="look()" x-effect="fmt; view; $nextTick(() => look())">
   {% include "partials/form_open.html" %}
   {% if i.id %}<input type="hidden" name="id" value="{{ i.id }}">{% endif %}
+  {% if i.ptype %}<input type="hidden" name="ptype" value="{{ i.ptype }}">{% endif %}{# 21.12: dars tipidan «Savol qo‘shish» #}
+  {% set back = request.args.get("qaytish") or request.form.get("qaytish") or "" %}{% if back.startswith("/ekspert/") %}<input type="hidden" name="qaytish" value="{{ back }}">{% endif %}
   <div class="grid u-cols-4a70e u-ai-start">
     <div class="stack stack-lg">
       {# ---- 1. Joylashuv va parametrlar ---- #}
@@ -205,11 +207,6 @@
         {{ field_error("opt", errors) }}{{ field_error("pairs", errors) }}{{ field_error("answer", errors) }}
 
         <div class="field"><label class="label" for="e-why">{{ _("Izoh (xato qilganda ko‘rsatiladi)") }}</label><textarea class="textarea u-minh-80" id="e-why" name="why">{{ i.why or '' }}</textarea></div>
-        {# 09.12: dars oqimidagi «yarim yechilgan masala» shu qadamlardan; har qator — bitta qadam #}
-        <div class="field"><label class="label" for="e-steps">{{ _("Yechim qadamlari (har qatorda bittadan)") }}</label><textarea class="textarea u-minh-80" id="e-steps" name="steps" placeholder="{{ _('1-qadam
-2-qadam
-Javob') }}">{{ i.steps or '' }}</textarea>
-          <p class="xs muted">{{ _("Darsda yarim yechilgan masala va yechim shu qadamlar bilan ko‘rsatiladi. Kamida 2 ta qadam tavsiya etiladi.") }}</p></div>
       </div>
     </div>
 

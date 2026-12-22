@@ -1,14 +1,14 @@
 """Admin paneli: faqat adminga tegishli bo'limlar.
 
 - Statistika — sayt ko'rsatkichlari va CSV hisobot (services/admin_stats.py);
-- Foydalanuvchilar — o'qituvchilar ro'yxati, to'liq kartasi, attestatsiya sanasi, bloklash, parol havolasi, o'chirish
+- Foydalanuvchilar — o'qituvchilar ro'yxati, to'liq kartasi, bloklash, parol havolasi, o'chirish
   (services/admin_users.py);
 - Ekspertlar — taklif qilish (app/invites.py), huquq va mavzularini berish, to'xtatish;
-- Sozlamalar — test va reja sonlari (services/settings.py);
-- Jurnal — barcha amallar (audit_log).
-- Fon vazifalari — jadval, natija, to'xtab qolganlari (services/jobs.py).
+- Sozlamalar — umumiy attestatsiya sanasi (21.12: barcha o'qituvchilar uchun bitta), test va reja sonlari (services/settings.py);
 Kontent (mavzular, darslar, savollar) — ekspert vazifasi: app/views/expert.py.
 """
+from datetime import date
+
 from flask import Blueprint, Response, abort, redirect, render_template, request, session, url_for
 from flask_babel import gettext as _
 from flask_login import current_user
@@ -16,14 +16,13 @@ from flask_login import current_user
 from .. import invites
 from .. import mock as m
 from ..extensions import db
-from ..models import ExpertInvite, Job, User
+from ..models import ExpertInvite, User
 from . import account
 from ..forms import (REGIONS, check_date, check_email, check_name, check_phone, field, fmt_phone, norm_phone, required, respond,
                      validate)
 from ..services import admin_stats as st
 from ..services import admin_users as au
 from ..services import experts as ex
-from ..services import jobs as jq
 from ..services import settings as conf
 from ..services.timefmt import when
 
@@ -120,43 +119,6 @@ def user_status(uid):
         return respond(redirect_to=url_for("admin.users"),
                        message=_("Akkaunt o‘chirildi, %(n)s ta sertifikati saqlandi", n=kept) if kept else _("Akkaunt o‘chirildi"))
     abort(400)
-
-
-@bp.post("/foydalanuvchilar/sana")
-def set_exam_date():
-    """Attestatsiya sanasini admin kiritadi (o'qituvchi o'zgartira olmaydi)."""
-    from datetime import date
-    uid = field("user")
-    u = au.teacher(int(uid)) if uid.isdigit() else None
-    errors = validate({"user": (uid, required), "date": (field("date"), check_date)})
-    if not errors and u is None:
-        errors = {"user": _("Foydalanuvchi topilmadi")}
-    if not errors:
-        au.set_exam_date(u, date.fromisoformat(field("date")), current_user.id, bool(field("notify")))
-        db.session.commit()
-    back = request.referrer if request.referrer and request.referrer.startswith(request.host_url) else None
-    return respond(errors=errors, template="admin/users.html", **(_users_ctx() if errors else {}), redirect_to=back or url_for("admin.users"),
-                   message=u and _("%(name)s uchun attestatsiya sanasi saqlandi", name=u.full_name))
-
-
-@bp.get("/foydalanuvchilar/sanalar-namuna.xlsx")
-def dates_sample():
-    return _download(au.dates_sample(), "sanalar-namuna.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-
-
-@bp.post("/foydalanuvchilar/sanalar")
-def dates_import():
-    """Attestatsiya sanalarini Excel'dan: bitta qatorda xato bo'lsa ham hech narsa yozilmaydi."""
-    f, n = request.files.get("file"), 0
-    if not f or not f.filename:
-        errors = {"file": _("Excel faylni tanlang")}
-    elif not f.filename.lower().endswith(".xlsx"):
-        errors = {"file": _("Fayl .xlsx formatida bo‘lsin")}
-    else:
-        n, errs = au.import_dates(f.read(), current_user.id, bool(field("notify")))
-        errors = {"file": "; ".join(errs)} if errs else {}
-    return respond(errors=errors, template="admin/users.html", **(_users_ctx(dates_open=True) if errors else {}),
-                   redirect_to=url_for("admin.users"), message=_("%(n)s ta foydalanuvchining sanasi saqlandi", n=n))
 
 
 # ---------------- Ekspertlar ----------------
@@ -259,56 +221,9 @@ def expert_update(eid):
 # ---------------- Sozlamalar ----------------
 
 def _settings_ctx(**extra):
-    from ..services import tts
-    n, size = tts.stats()
-    return {"items": [(k, i, conf.get(k)) for k, i in conf.ITEMS.items()], "groups": {k: i.group for k, i in conf.ITEMS.items()},
-            "panel": "admin", "voice": {"key": tts.configured(), "on": tts.enabled(), "n": n, "mb": round(size / tts.MB, 1)}, **extra}
-
-
-# ---------------- Dars ovozlari (09.12) ----------------
-# Sahifa har mavzuning tur nazariyalarini pleyer belgilashi bilan chizadi; teacher.js (data-tm-collect) ularni pleyer kabi
-# bo'laklaydi, matnlar serverga yuboriladi va fon vazifasi «tts_pre» Azure'da bir marta yaratadi (services/tts.py).
-
-@bp.get("/ovozlar")
-def voices():
-    from sqlalchemy import func, select
-
-    from ..models import ProblemType, Section, Subtopic, Topic
-    from ..services import tts
-    topics = db.session.execute(
-        select(Topic.id, Topic.code, Topic.title).join(Section, Section.id == Topic.section_id)
-        .where(Topic.is_published.is_(True), select(ProblemType.id).join(Subtopic).where(Subtopic.topic_id == Topic.id).exists())
-        .order_by(Section.position, Topic.position)).all()
-    n, size = tts.stats()
-    pending = db.session.scalar(select(func.count()).select_from(Job).where(Job.kind == "tts_pre", Job.done_at.is_(None))) or 0
-    return render_template("admin/voices.html", panel="admin", topics=[{"id": t.id, "code": t.code, "title": t.title} for t in topics],
-                           voice={"key": tts.configured(), "on": tts.enabled(), "n": n, "mb": round(size / tts.MB, 1),
-                                  "limit": conf.get("tts_storage_mb"), "pending": pending})
-
-
-@bp.get("/ovozlar/mavzu/<int:tid>")
-def voices_topic(tid):
-    """Mavzu turlari nazariyasi — dars oqimidagi belgilash bilan (lesson_flow.html, 1-bosqich)."""
-    from sqlalchemy import select
-
-    from ..models import ProblemType, Subtopic
-    types = db.session.scalars(select(ProblemType).join(Subtopic).where(Subtopic.topic_id == tid)
-                               .order_by(Subtopic.position, ProblemType.position, ProblemType.id)).all()
-    return render_template("admin/voices_topic.html", types=types)
-
-
-@bp.post("/ovozlar/mavzu/<int:tid>")
-def voices_queue(tid):
-    from flask import jsonify
-
-    from ..services import tts
-    body = request.get_json(silent=True) or {}
-    texts = body.get("texts")
-    if not isinstance(texts, list):
-        return jsonify(ok=False), 400
-    n = tts.queue_topic(tid, texts)
-    db.session.commit()
-    return jsonify(ok=True, n=n, chars=sum(len(tts.norm(t)) for t in texts if isinstance(t, str)))
+    groups = {k: i.group for k, i in conf.ITEMS.items()} | {"exam_date": "exam"}
+    return {"items": [(k, i, conf.get(k)) for k, i in conf.ITEMS.items()], "groups": groups, "exam_date": conf.exam_date(),
+            "teachers": au.counts()["active"], "panel": "admin", **extra}
 
 
 @bp.route("/sozlamalar", methods=["GET", "POST"])
@@ -316,6 +231,9 @@ def settings():
     if request.method == "GET":
         return render_template("admin/settings.html", **_settings_ctx())
     values, errors = {}, {}
+    raw = field("exam_date")                     # bo'sh — sana olib tashlanadi; o'tgan sana saqlanmaydi
+    if raw and (e := check_date(raw)):
+        errors["exam_date"] = e
     for key, item in conf.ITEMS.items():
         v = field(key)
         if v.isdigit() and item.low <= int(v) <= item.high:
@@ -326,40 +244,17 @@ def settings():
         changed = conf.save(values, current_user.id)
         if changed:
             au.log(current_user.id, "update", "setting", "tests", changed)
+        old = conf.exam_date()
+        day = date.fromisoformat(raw) if raw else None
+        if conf.set_exam_date(day, current_user.id):
+            au.log(current_user.id, "exam_date", "setting", conf.EXAM_KEY,
+                   {"old": str(old) if old else None, "new": str(day) if day else None})
+            if day and field("notify"):          # barcha faol o'qituvchilarga — fon vazifasi (tasks.exam_date_notify)
+                from ..services import jobs
+                jobs.add("exam_date_all", {"day": day.isoformat()}, key=f"exam_date_all:{day.isoformat()}")
         db.session.commit()
     return respond(errors=errors, template="admin/settings.html", **(_settings_ctx() if errors else {}),
                    redirect_to=url_for("admin.settings"), message=_("Sozlamalar saqlandi"))
-
-
-# ---------------- Jurnal ----------------
-
-@bp.get("/jurnal")
-def journal():
-    entity = request.args.get("tur", "")
-    return render_template("admin/journal.html", j=st.journal(entity, _page()), entity=entity, entities=st.ENTITIES, panel="admin")
-
-
-@bp.route("/vazifalar", methods=["GET", "POST"])
-def jobs():
-    """Fon vazifalari: oxirgi va keyingi vaqti, natijasi; qo'lda ishga tushirish yoki to'xtab qolganini o'chirish."""
-    if request.method == "GET":
-        return render_template("admin/jobs.html", j=st.job_rows(), panel="admin")
-    action, jid = field("action"), field("id")
-    job = db.session.get(Job, int(jid)) if jid.isdigit() and len(jid) < 19 else None
-    if job is None or action not in ("run", "delete") or (action == "delete" and job.run_at is not None):
-        abort(400)
-    au.log(current_user.id, action, "job", job.kind)
-    if action == "run":
-        jq.run_now(job)
-    else:
-        db.session.delete(job)
-    db.session.commit()
-    return respond(redirect_to=url_for("admin.jobs"), message=_("Vazifa navbatga qo‘yildi") if action == "run" else _("Vazifa o‘chirildi"))
-
-
-@bp.get("/jurnal/")
-def journal_slash():
-    return redirect(url_for("admin.journal"), 301)
 
 
 # ---------------- Yangi attestatsiya savollari (09.12, services/att_intake.py) ----------------

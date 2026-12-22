@@ -54,7 +54,7 @@ def test_bolim_kvotasi_va_dolzarblik(app):
 
         def freq(n_):
             many = Counter()
-            for _ in range(600):
+            for _ in range(4000):
                 for s, n in tb.by_relevance(n_, {s: 1000 for s in subs["x"]}, rng).items():
                     many[s] += n
             return many

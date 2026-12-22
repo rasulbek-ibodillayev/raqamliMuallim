@@ -1,0 +1,269 @@
+{
+ "mavzu": "3.1.2",
+ "darslar": [
+  {
+   "kod": "3.1.2.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Rostlik jadvali",
+      "body": "**Rostlik jadvali** — mantiqiy ifodaning o‘zgaruvchilar qiymatlarining **barcha** mumkin bo‘lgan to‘plamlarida qanday qiymat olishini ko‘rsatuvchi jadval.\n\nn ta o‘zgaruvchi bo‘lsa, jadvalda **2ⁿ** ta qator bo‘ladi: 2 o‘zgaruvchi — 4 qator, 3 — 8, 4 — 16."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Tuzish tartibi",
+      "body": "1. Qatorlar sonini toping: 2ⁿ.\n2. O‘zgaruvchilar qiymatlarini ikkilik sanoq tartibida yozing: 000, 001, 010, …, 111.\n3. Amallar ustuvorligiga qarab **oraliq ustunlar** qo‘shing (avval ¬, keyin ∧, keyin ∨, →).\n4. Oxirgi ustun — ifodaning qiymati."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Namuna: (A ∨ B) ∧ ¬A",
+      "head": [
+       "A",
+       "B",
+       "A ∨ B",
+       "¬A",
+       "Natija"
+      ],
+      "rows": [
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sonli shart bilan",
+      "body": "(X > 1) ∧ (X < 3) rost bo‘lishi uchun ikkala qism ham rost bo‘lishi kerak: 1 < X < 3 → butun son **X = 2**. Bu ham rostlik jadvalining bir qatori: (X > 1) = 1, (X < 3) = 1."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Qatorlar soni o‘zgaruvchilar soniga bog‘liq, ifodaning uzunligiga emas: 4 o‘zgaruvchi → **16** qator."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.2.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Murakkab ifoda: jadval bo‘lagi",
+      "body": "Ko‘p o‘zgaruvchili (masalan, 6 ta) ifoda uchun to‘liq jadval 64 qator bo‘ladi, shuning uchun attestatsiyada faqat **bir necha qator** beriladi va qaysi ifoda shu qatorlarga mos kelishi so‘raladi.\n\nUsul: har bir variantni berilgan qatorlarga **qo‘yib** tekshiring. Bitta qatorda mos kelmasa — variant tashlanadi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Tez tekshirish",
+      "body": "- **∧ bilan bog‘langan qavslar** (… ) ∧ ( … ) ∧ ( … ): natija 0 bo‘lishi uchun bitta qavs 0 bo‘lishi yetarli. Natijasi 0 bo‘lgan qatorni toping va har bir variantda biror qavs 0 bo‘ladimi — qarang.\n- **∨ bilan bog‘langan qavslar**: natija 1 bo‘lishi uchun bitta qavs 1 bo‘lishi yetarli. Natijasi 1 bo‘lgan qatordan boshlang.\n\n**Misol.** Qator A=1 B=1 C=0 D=0 E=0 F=0, X = 0. (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F): C ∨ F = 0 → natija 0 ✓. Variant (A ∧ B) ∨ (C ∧ F) esa bu qatorda 1 beradi → tashlanadi."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "qatorlar = [((1,1,0,0,0,0), 0), ((1,0,1,0,1,0), 1), ((0,1,0,1,1,1), 1), ((0,0,1,1,0,1), 0)]\nf = lambda A, B, C, D, E, F: (A or D) and (B or E) and (C or F)\nfor q, x in qatorlar:\n    print(q, \"kutilgan\", x, \"→\", int(bool(f(*q))))\n",
+      "title": "Variantni qatorlarda tekshirish",
+      "izoh": "f ga boshqa variant yozib, qaysi qatorda mos kelmasligini toping."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Variant **barcha** berilgan qatorlarda mos kelishi kerak. Avval eng «qulay» qatorni tekshiring — u ko‘p variantni birdaniga tashlab yuboradi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.2.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Teng kuchli ifodalar",
+      "body": "Ikki ifoda **teng kuchli** (≡), agar o‘zgaruvchilarning **barcha** qiymatlarida ularning natijasi bir xil bo‘lsa. Tekshirishning ikki yo‘li:\n1. Ikkala ifoda uchun rostlik jadvalini tuzib, natija ustunlarini solishtirish.\n2. Mantiq qonunlari bilan birini ikkinchisiga aylantirish."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misollar",
+      "body": "**¬(A ∧ ¬B)** = ¬A ∨ B = **A → B**.\n\n**A ∨ (B ∧ C)** = **(A ∨ B) ∧ (A ∨ C)** (taqsimot qonuni).\n\n**¬A ∨ ¬B** = **¬(A ∧ B)** (De Morgan)."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Tekshiruv: ¬(A ∧ ¬B) va A → B",
+      "head": [
+       "A",
+       "B",
+       "¬(A ∧ ¬B)",
+       "A → B"
+      ],
+      "rows": [
+       [
+        "0",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Ikki ifoda bitta qatorda farq qilsa ham **teng kuchli emas**. Implikatsiyani doim ¬A ∨ B ga almashtirib solishtiring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.2.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Jadval bo‘lagidan ifodani aniqlash",
+      "body": "Bu masala oldingi darsning teskarisi: qatorlar va X qiymatlari berilgan, variantlardan qaysi biri X ni ifodalashini topish kerak.\n\n**∨ bilan bog‘langan juftliklar** (A ∧ B) ∨ (C ∧ D) ∨ (E ∧ F) uchun:\n- X = 1 bo‘lgan qatorda kamida bitta juftlik ikkalasi 1 bo‘lishi kerak;\n- X = 0 bo‘lgan qatorda **hech bir** juftlik to‘liq 1 bo‘lmasligi kerak."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "Qator A=0 B=1 C=0 D=1 E=0 F=1, X = 0. (A ∧ B) = 0, (C ∧ D) = 0, (E ∧ F) = 0 → natija 0 ✓.\nQator A=1 B=1 C=1 D=0 E=0 F=0, X = 1. (A ∧ B) = 1 → natija 1 ✓.\n\nAgar variantda (A ∨ B) ∧ … kabi tuzilma bo‘lsa, birinchi qatordayoq A ∨ B = 1 bo‘lib, tekshirish davom etadi — shunday qilib har bir variant qatorma-qator tekshiriladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Natijasi **0** bo‘lgan qatorlar ko‘pincha noto‘g‘ri variantlarni tezroq tashlaydi: ∨ li ifoda 0 bo‘lishi uchun **hamma** qismi 0 bo‘lishi kerak."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.2.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Rost qatorlar sonini sanash",
+      "body": "Ifoda nechta qatorda 1 bo‘lishini topish uchun to‘liq jadval tuzish yoki **mantiqiy mulohaza** bilan sanash mumkin.\n\n**Misol.** ¬A ∨ B ∧ C (3 o‘zgaruvchi, 8 qator):\n- A = 0 bo‘lsa, ¬A = 1 → B, C qanday bo‘lmasin 1: **4** qator.\n- A = 1 bo‘lsa, B ∧ C = 1 bo‘lishi kerak: **1** qator.\n- Jami: **5**.\n\n**Misol.** A ∨ B ∨ C — faqat hammasi 0 bo‘lgan qatorda 0: 8 − 1 = **7**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "from itertools import product\nf = lambda A, B, C: (not A) or (B and C)\nrost = [q for q in product([0, 1], repeat=3) if f(*q)]\nprint(len(rost), \"ta qator:\", rost)\n",
+      "title": "Rost qatorlarni sanash",
+      "izoh": "f ni o‘zgartiring: A and not B or not C."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Ko‘pincha **0 qatorlarni** sanash osonroq: natija = 2ⁿ − (yolg‘on qatorlar). ∨ ifoda faqat hamma qismi 0 bo‘lganda 0."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "3.1.2.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ustunlarni o‘zgaruvchilarga moslash",
+      "body": "Jadval bo‘lagida ustunlar sarlavhasiz (aralash tartibda) berilsa, har bir mumkin bo‘lgan moslikni tekshirish kerak. 3 o‘zgaruvchi uchun 3! = 6 ta moslik bor.\n\nTezlashtirish: ifodaning tuzilishidan foydalaning. Masalan, F = (x ∧ ¬y) ∨ ¬z da **F = 0** bo‘lishi uchun z = 1 va (x ∧ ¬y) = 0 bo‘lishi shart. F = 0 bo‘lgan qatorlarda qaysi ustun doim 1 — o‘sha **z**."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kichik misol",
+      "body": "F(x, y) = x ∧ ¬y. Qatorlar: «1 0 → F = 0», «0 1 → F = 1».\n- 1-ustun = x, 2-ustun = y bo‘lsa: (x = 1, y = 0) → F = 1, lekin jadvalda 0 ✗.\n- 1-ustun = y, 2-ustun = x: (y = 1, x = 0) → 0 ✓; (y = 0, x = 1) → 1 ✓.\n\nJavob: **yx**."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "from itertools import permutations\nF = lambda x, y, z: (x or y) and not z\nqatorlar = [((1, 0, 0), 1), ((0, 1, 1), 0), ((0, 0, 0), 0), ((1, 1, 0), 0)]\nfor nomlar in permutations(\"xyz\"):\n    if all(int(bool(F(**dict(zip(nomlar, q))))) == f for q, f in qatorlar):\n        print(\"\".join(nomlar))\n",
+      "title": "Barcha mosliklarni tekshirish",
+      "izoh": "F va qatorlarni o‘zgartirib, nechta tartib mos kelishini kuzating."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Jadvalda **bitta** o‘zgaruvchi aniqlansa, qolgan ikkitasi uchun faqat 2 ta variant qoladi — har birini barcha qatorlarda tekshiring."
+     }
+    }
+   ]
+  }
+ ]
+}

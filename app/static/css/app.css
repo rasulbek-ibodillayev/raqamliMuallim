@@ -414,6 +414,8 @@ svg.faint, .ico.faint, .faint > .ico { color: var(--faint); }
 }
 .chip:hover { border-color: var(--border-strong); color: var(--text); }
 .chip.active, .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+/* Tanlangan chipdagi son (masalan «Hammasi 2»): to'q fonda kulrang ko'rinmaydi — matn rangida, biroz xiraroq */
+.chip.active .muted, .chip[aria-pressed="true"] .muted { color: inherit; opacity: .75; }
 .chip .ico { width: 15px; height: 15px; }
 
 /* Nishonlar (badge) */
@@ -1211,6 +1213,8 @@ body.rest-open { overflow: hidden; }
 .q-review .card-foot { padding: 10px 16px; border-top: 1px solid var(--border); gap: 8px; }
 .pager { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; padding-top: 8px; }
 .pager .btn-sm { min-width: 36px; padding: 0 10px; }
+.pager-gap { min-width: 20px; text-align: center; }
+.pager-jump { width: 76px; height: 32px; padding: 0 8px; }
 .seg-wrap { flex-wrap: wrap; height: auto; }
 .opt-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; cursor: pointer; color: var(--faint); flex: none; }
 .opt-mark.on { color: var(--green); }
@@ -1723,3 +1727,68 @@ svg .tm-in { animation: tm-fade .4s ease both; }
 .practice-modal .practice { border: 0; padding: 0; background: none; }
 .practice-modal .practice-next { align-self: flex-start; }
 body.practice-open { overflow: hidden; }
+/* Ekspert dars sahifasi (18.12): tasdiqlanmagan savol */
+.q-pending { border-color: var(--amber-300, #fcd34d); background: color-mix(in srgb, #fef3c7 35%, var(--surface)); }
+
+/* Ekspert «Mavzular va darslar» (19.12): tanlangan mavzu va savol rasmlari */
+.card-selected { border-color: var(--primary-line); box-shadow: 0 0 0 1px var(--primary-line); }
+.q-image { max-width: 100%; max-height: 420px; border-radius: 8px; border: 1px solid var(--line, #e5e7eb); }
+/* «Mavzular»: chapda bo'limlar (tor), o'ngda mavzular; qatorda nom siqilmaydi, tugmalar o'ngda */
+@media (min-width: 900px) { .split-nav { grid-template-columns: 230px minmax(0, 1fr); align-items: start; } }
+.topic-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.topic-row > :first-child { flex: 1 1 auto; min-width: 0; }
+.topic-row > .ord { flex: none; }
+/* Dars videosi (20.12): 16:9 javob beruvchi kadr */
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.fl-progress { width: 100%; height: 6px; accent-color: var(--primary); }
+/* Dars testi vaqti (20.12): oxirgi daqiqada qizil; pastda «Testni to'xtatish» / «Testdan chiqish» */
+.fl-timer { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-2, #f1f5f9); }
+.fl-timer.is-low { color: #b91c1c; background: #fee2e2; }
+/* Test tugmalari (21.12): ekran ostiga yopishgan footer; sahifa pastida unga joy qoldiriladi */
+.fl-test-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: center; gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface, #fff); border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, .06); }
+.fl-test-foot form { margin: 0; }
+.fl-wrap:has(.fl-test-foot) { padding-bottom: 88px; }
+/* Dars testida moslashtirish (21.12): chap band — matn (uzun bo'lishi mumkin), yonida tanlov */
+.fl-match { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.fl-answers { padding: 10px 14px; border-radius: var(--r); background: var(--surface-2); font-size: .9375rem; }
+.fl-match .term { height: auto; min-height: 48px; padding: 8px 14px; place-items: center start; font-family: inherit; font-weight: 500; }
+@media (max-width: 640px) { .fl-match { grid-template-columns: 1fr; } .fl-match .term { min-height: 0; border: 0; background: none; padding: 6px 0 0; font-weight: 600; } }
+.fl-res summary { cursor: pointer; list-style: none; }
+.fl-res summary::-webkit-details-marker { display: none; }
+.mono { font-family: var(--mono); }
+/* 20.12: ekspert «Mavzular» — mavzu qatori ochiladigan ro'yxat (havola emas) */
+.topic-toggle { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 0;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.topic-toggle-text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; flex: 1; min-width: 0; }
+.topic-toggle .chev { flex: none; transition: transform .2s; color: var(--muted); }
+.topic-toggle:hover .strong { color: var(--primary); }
+.topic-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.topic-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .topic-toggle .chev { transition: none; } }
+
+/* =========================================================
+   Telefon uchun moslashuv (20.12): sayt asosan telefondan ishlatiladi.
+   - ichma-ich flex qatorlar (forma ichida tanlov + tugma) ekrandan chiqmasin;
+   - uzun so'zlar (email, havola) qatorni kengaytirmasin;
+   - kartalar ichidagi karta kenglikni yemasin (dars, kod muhiti);
+   - savoldagi uzun kod qatori telefonda o'raladi (yon tomonga surish shart emas).
+   ========================================================= */
+.input, .select, .textarea { max-width: 100%; }
+.row > form, .row > .select, .row > .input { min-width: 0; max-width: 100%; }
+.chip, .badge { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.prose-wrap, .review-q, .fl-text { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  form.row { flex-wrap: wrap; }
+  .row > .select.w-auto { flex: 1 1 140px; }
+  .focus-body { padding-left: 12px; padding-right: 12px; }
+  .card-pad .card-pad { padding: 14px; }
+  .prose-wrap.card-pad { padding: 16px; }
+  .fl-wrap .code pre, .review-q .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ans { padding: 8px 10px; }
+  .ans-tag { white-space: normal; }
+  .seg.seg-wrap { display: flex; align-self: stretch; }
+  .seg.seg-wrap > button { flex: 1 1 auto; justify-content: center; padding: 6px 10px; }
+}

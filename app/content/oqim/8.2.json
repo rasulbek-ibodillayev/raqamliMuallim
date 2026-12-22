@@ -6,8 +6,9 @@
    "kod": "8.2.01",
    "turlar": [
     {
-     "nom": "Paint va Paint.NET oynasi",
+     "nom": "Oyna tezkor tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -116,6 +117,84 @@
         "Javob: F6 tugmasi."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Paint.NET da asboblar oynasi tugmasi?",
+       "data": {
+        "options": [
+         "F5 tugmasi",
+         "F8 tugmasi",
+         "F1 tugmasi",
+         "F12 tugmasi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Tools — F5.",
+        "Javob: F5 tugmasi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Paint.NET da qaysi oynalarni ko‘rsatish/yashirish mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Инструменты",
+         "Палитра",
+         "Слои",
+         "Формулы",
+         "Слайды"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Paint.NET oynalari: asboblar, jurnal, qatlamlar, palitra.",
+        "Formulalar va slaydlar — boshqa dasturlarda."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Paint.NET da «Asboblar» va «Ranglar» oynalari mos ravishda qaysi tugmalar bilan ochiladi?",
+       "qadamlar": [
+        "F5 — asboblar, F6 — jurnal, F7 — qatlamlar, F8 — ranglar.",
+        "F5 va F8."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "F5 va F8",
+         "F6 va F7",
+         "F8 va F5",
+         "F7 va F8"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Paint asboblari va menyulari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -250,28 +329,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Paint.NET da asboblar oynasi tugmasi?",
-       "data": {
-        "options": [
-         "F5 tugmasi",
-         "F8 tugmasi",
-         "F1 tugmasi",
-         "F12 tugmasi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Tools — F5.",
-        "Javob: F5 tugmasi."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Paint da tasvirni 90° burish qayerda?",
        "data": {
@@ -291,6 +348,59 @@
         "Rotate.",
         "Javob: Главная → Изображение → Повернуть."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Paint.NET oynasi elementini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "asboblar paneli",
+         "palitra",
+         "qatlamlar oynasi",
+         "jurnal (История)"
+        ],
+        "right": [
+         "asosiy va qo‘shimcha rangni tanlash",
+         "chizish va tanlash asboblari",
+         "rasm qatlamlarini boshqarish",
+         "bajarilgan amallar ro‘yxati"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har oyna nima bilan ishlashini eslang.",
+        "Jurnal — amallarni orqaga qaytarish uchun."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Rasm Paint da ochilib, bir necha marta JPEG formatida qayta saqlandi. Nima bo‘ladi?",
+       "qadamlar": [
+        "JPEG yo‘qotishli siqadi.",
+        "Har qayta saqlashda yo‘qotish takrorlanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "har safar hajm ikki marta ortadi",
+         "har safar sifat biroz pasayadi",
+         "hech narsa o‘zgarmaydi",
+         "rasm vektorga aylanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -324,8 +434,9 @@
    "kod": "8.2.02",
    "turlar": [
     {
-     "nom": "Shakllar, rang va cho‘tka (Paint.NET asboblari)",
+     "nom": "Chizish va bo‘yash asboblari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -609,6 +720,65 @@
         "Tolerance.",
         "Javob: rangga o‘xshashlik chegarasi."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Asbobni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "to‘ldirish (chelak)",
+         "gradient",
+         "pipetka",
+         "o‘chirg‘ich",
+         "cho‘tka"
+        ],
+        "right": [
+         "bir rangdan boshqasiga silliq o‘tish",
+         "erkin chiziq chizadi",
+         "yopiq sohani rang bilan to‘ldiradi",
+         "rasmdagi rangni tanlab oladi",
+         "rasmning bir qismini o‘chiradi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         3,
+         4,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har asbob nomi vazifasini aytadi.",
+        "Pipetka — rangni olish, gradient — rang o‘tishi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Mukammal doira yoki kvadrat chizish uchun nima qilinadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "ellips asbobini tanlash (doira uchun)",
+         "to‘rtburchak asbobini tanlash (kvadrat uchun)",
+         "chizayotganda Shift tugmasini bosib turish",
+         "Ctrl+Z bosish",
+         "pipetkani tanlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Shift tomonlar nisbatini teng saqlaydi.",
+        "Ctrl+Z — bekor qilish, pipetka — rang olish."
+       ]
       }
      ]
     }
@@ -642,8 +812,9 @@
    "kod": "8.2.03",
    "turlar": [
     {
-     "nom": "Tanlash va o‘zgartirish",
+     "nom": "Tahrir natijasini aniqlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -733,50 +904,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Paint.NET da tasvir o‘lchamini o‘zgartirish tugmalari?",
-       "data": {
-        "options": [
-         "Ctrl+R",
-         "Ctrl+Shift+R",
-         "Ctrl+E",
-         "Ctrl+I"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Resize.",
-        "Javob: Ctrl+R."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Belgilangan soha bo‘yicha qirqish?",
-       "data": {
-        "options": [
-         "Ctrl+Shift+X",
-         "Ctrl+X",
-         "Ctrl+Shift+C",
-         "Ctrl+Q"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Crop to selection.",
-        "Javob: Ctrl+Shift+X."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
        "text": "Kanvas o‘lchamini o‘zgartirsa tasvirga nima bo‘ladi?",
        "data": {
         "options": [
@@ -816,6 +943,149 @@
        "qadamlar": [
         "Flip.",
         "Javob: aks ettirish (gorizontal)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Rasmni 180° burish natijasi?",
+       "data": {
+        "options": [
+         "rasm teskari (ostin-ustun va chap-o‘ng) bo‘ladi",
+         "faqat chap-o‘ng almashadi",
+         "o‘zgarmaydi",
+         "rang o‘zgaradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Rotate 180.",
+        "Javob: rasm teskari (ostin-ustun va chap-o‘ng) bo‘ladi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Foizda o‘lchamni 50% qilsa eni 800 bo‘lgan rasm eni?",
+       "data": {
+        "options": [
+         "400 piksel",
+         "800 piksel",
+         "1600 piksel",
+         "50 piksel"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "50%.",
+        "Javob: 400 piksel."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tahrirlash amalini natijasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "tomonlar nisbatini saqlab o‘lchamni o‘zgartirish",
+         "gorizontal aks ettirish",
+         "90° ga burish",
+         "kesish (обрезка)"
+        ],
+        "right": [
+         "rasm yon tomonga aylanadi",
+         "chap va o‘ng tomon almashadi",
+         "rasm bir xil nisbatda kichrayadi",
+         "tanlangan sohadan tashqarisi olib tashlanadi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har amal rasmga qanday ta’sir qilishini tasavvur qiling.",
+        "Aks ettirish — ko‘zgudagidek."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "300 × 200 pikselli rasm 90° ga burildi, keyin faqat gorizontal bo‘yicha 50% ga kichraytirildi. Yangi kengligi necha piksel?",
+       "qadamlar": [
+        "Burilgach: 200 × 300.",
+        "Kenglik 200 · 0,5 = 100."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "100"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Tanlash va tezkor tugmalar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Paint.NET da tasvir o‘lchamini o‘zgartirish tugmalari?",
+       "data": {
+        "options": [
+         "Ctrl+R",
+         "Ctrl+Shift+R",
+         "Ctrl+E",
+         "Ctrl+I"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Resize.",
+        "Javob: Ctrl+R."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Belgilangan soha bo‘yicha qirqish?",
+       "data": {
+        "options": [
+         "Ctrl+Shift+X",
+         "Ctrl+X",
+         "Ctrl+Shift+C",
+         "Ctrl+Q"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Crop to selection.",
+        "Javob: Ctrl+Shift+X."
        ]
       },
       {
@@ -885,47 +1155,28 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Rasmni 180° burish natijasi?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Tanlash asboblari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "rasm teskari (ostin-ustun va chap-o‘ng) bo‘ladi",
-         "faqat chap-o‘ng almashadi",
-         "o‘zgarmaydi",
-         "rang o‘zgaradi"
+         "to‘rtburchak bilan tanlash",
+         "lasso (erkin tanlash)",
+         "sehrli tayoqcha (rang bo‘yicha)",
+         "cho‘tka",
+         "matn"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Rotate 180.",
-        "Javob: rasm teskari (ostin-ustun va chap-o‘ng) bo‘ladi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Foizda o‘lchamni 50% qilsa eni 800 bo‘lgan rasm eni?",
-       "data": {
-        "options": [
-         "400 piksel",
-         "800 piksel",
-         "1600 piksel",
-         "50 piksel"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "50%.",
-        "Javob: 400 piksel."
+        "Tanlash asboblari sohani belgilaydi.",
+        "Cho‘tka va matn — chizish asboblari."
        ]
       }
      ]
@@ -960,8 +1211,9 @@
    "kod": "8.2.04",
    "turlar": [
     {
-     "nom": "Matn, qatlamlar va effektlar (Paint.NET)",
+     "nom": "Effekt va rang tuzatish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1116,50 +1368,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Yangi qatlam qo‘shish (Paint.NET)?",
-       "data": {
-        "options": [
-         "Ctrl+Shift+N",
-         "Ctrl+N",
-         "Ctrl+L",
-         "Ctrl+Shift+L"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Add layer.",
-        "Javob: Ctrl+Shift+N."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Qatlam shaffofligi qayerda sozlanadi?",
-       "data": {
-        "options": [
-         "qatlam xususiyatlarida (Свойства слоя)",
-         "Эффекты → Шум",
-         "Изображение → Размер",
-         "Вид → Масштаб"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Opacity.",
-        "Javob: qatlam xususiyatlarida (Свойства слоя)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Eski fotosurat (jigarrang) effekti?",
        "data": {
@@ -1225,6 +1433,90 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Natijani Paint.NET effekti bilan moslashtiring.",
+       "data": {
+        "left": [
+         "rasm bo‘rtma (relyef) ko‘rinishiga keldi",
+         "rasm xiralashdi",
+         "rasm qora-oq bo‘ldi",
+         "ranglar teskarisiga o‘zgardi"
+        ],
+        "right": [
+         "Коррекция → Инверсия цветов",
+         "Эффекты → Размытие",
+         "Эффекты → Стилизация → Барельеф",
+         "Коррекция → Черно-белое"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Effekt nomi natijani tavsiflaydi.",
+        "Барельеф — bo‘rtma, Размытие — xiralash."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Qatlamlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Yangi qatlam qo‘shish (Paint.NET)?",
+       "data": {
+        "options": [
+         "Ctrl+Shift+N",
+         "Ctrl+N",
+         "Ctrl+L",
+         "Ctrl+Shift+L"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Add layer.",
+        "Javob: Ctrl+Shift+N."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Qatlam shaffofligi qayerda sozlanadi?",
+       "data": {
+        "options": [
+         "qatlam xususiyatlarida (Свойства слоя)",
+         "Эффекты → Шум",
+         "Изображение → Размер",
+         "Вид → Масштаб"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Opacity.",
+        "Javob: qatlam xususiyatlarida (Свойства слоя)."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "Qatlamlarni bitta qilish?",
@@ -1245,6 +1537,75 @@
         "Merge down.",
         "Javob: qatlamlarni birlashtirish (Объединить слой с нижним)."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qatlamlar bilan ishlashning afzalliklari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "rasm qismlarini alohida tahrirlash",
+         "qatlam shaffofligini o‘zgartirish",
+         "qatlamni yashirish va qayta ko‘rsatish",
+         "fayl hajmi har doim kamayadi",
+         "qatlamlar faqat .jpg da saqlanadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Qatlam — rasmning alohida «varag‘i».",
+        "Qatlamlarni saqlash uchun .pdn kabi formatlar kerak, jpg ularni birlashtiradi."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Paint.NET da qatlamni o‘chirmasdan vaqtincha yashirish uchun nima qilinadi?",
+       "qadamlar": [
+        "Belgi qatlamning ko‘rinishini boshqaradi.",
+        "Qatlam o‘chmaydi, faqat ko‘rinmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "qatlam Delete bilan o‘chiriladi",
+         "rasm JPG qilib saqlanadi",
+         "qatlam yonidagi belgi (galochka) olib tashlanadi",
+         "butun rasm teskari buriladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Paint.NET da ustki qatlamning shaffofligi (Непрозрачность) 0 qilindi va u pastki qatlam bilan birlashtirildi. Natija qanday?",
+       "qadamlar": [
+        "0 — qatlam butunlay ko‘rinmaydi.",
+        "Birlashtirishda ko‘rinmas qatlam pastkisiga ta’sir qilmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "pastki qatlam o‘zgarmay qoladi",
+         "rasm butunlay oq bo‘ladi",
+         "ustki qatlam pastkisini yopadi",
+         "ikki qatlam teng aralashadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -1280,6 +1641,7 @@
     {
      "nom": "Asbob vazifasini aniqlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1616,6 +1978,84 @@
         "Eraser.",
         "Javob: o‘chirg‘ich."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Asbob tavsifini asbob nomi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "yopiq sohani tanlangan rang bilan to‘ldiradi",
+         "bir xil rangli sohani tanlaydi",
+         "rasmning bir qismini boshqa joyga nusxalaydi",
+         "rasmga yozuv qo‘shadi"
+        ],
+        "right": [
+         "to‘ldirish (chelak)",
+         "matn (T)",
+         "klonlash shtampi",
+         "sehrli tayoqcha"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         2,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Tavsifdagi kalit so‘zga qarang.",
+        "Shtamp — nusxalash, tayoqcha — rang bo‘yicha tanlash."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi asboblar rasmga rang qo‘shadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "cho‘tka",
+         "qalam",
+         "to‘ldirish",
+         "lupa (masshtab)",
+         "to‘rtburchak bilan tanlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Chizish asboblari rang qo‘yadi.",
+        "Lupa va tanlash rasmni o‘zgartirmaydi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Rasmdagi aniq rangni olib, yopiq sohani shu rangga bo‘yash uchun asboblar qaysi tartibda ishlatiladi?",
+       "qadamlar": [
+        "Pipetka — rang namunasini olish.",
+        "To‘ldirish (заливка) — yopiq sohani bo‘yash."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "to‘ldirish, keyin pipetka",
+         "pipetka, keyin to‘ldirish",
+         "lupa, keyin o‘chirg‘ich",
+         "o‘chirg‘ich, keyin cho‘tka"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }

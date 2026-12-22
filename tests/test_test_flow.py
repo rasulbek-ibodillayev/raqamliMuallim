@@ -257,8 +257,7 @@ def test_lesson_result_partial_credit_and_progress(app, client):
     assert "Dars testi: if operatori" in client.get("/app/natijalar").get_data(as_text=True)
     detail = client.get(f"/app/natijalar/{rid}").get_data(as_text=True)
     assert "Qisman: 67%" in detail
-    assert "Darsga o‘tish" in detail and f"/app/dars/{tid}#k{sid}" in detail       # xato savoldan o'z darsiga (06.12)
-    assert "89%" in client.get(f"/app/dars/{tid}").get_data(as_text=True)
+    assert "Darsga o‘tish" in detail and f"/app/oqim/{sid}" in detail               # xato savoldan o'z darsiga (oqim, 20.12)
 
 
 def test_error_is_resolved_and_best_lesson_result_kept(app):
@@ -289,11 +288,9 @@ def test_lesson_result_button_and_link_from_lesson(app, client, good, button):
         u, rid = a.client_uuid, a.id
     foot = client.get(f"/test/urinish/{u}/natija").get_data(as_text=True).split('class="focus-foot"', 1)[1]
     other = "Keyingi dars" if not good else "Darsni qayta o‘zlashtirish"
-    back = f"/app/dars/{tid}?qayta={rid}#k{sid}" if not good else f"/app/dars/{tid}#k{sid}"   # yiqilgan — qayta o'zlashtirish
+    back = f"/app/oqim/{sid}" if not good else f"/app/dars/{tid}#k{sid}"   # yiqilgan — darsning o'ziga (oqim, 20.12)
     assert button in foot and other not in foot and back in foot
-    html = client.get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert f'href="/app/natijalar/{rid}"' in html and (('<a class="lesson-test is-done' in html) is good)
-    assert "data-tm-new" not in html and "tm-veil" not in html   # boshlangan dars — rejim qayta so'ralmaydi
+    assert f"/app/natijalar/{rid}" in client.get("/app/natijalar").get_data(as_text=True)
 
 
 def test_exit_button_returns_to_lesson(app, client):
@@ -322,28 +319,6 @@ def test_exit_button_returns_to_lesson(app, client):
         ou = opt.client_uuid
     html = client.get(f"/test/urinish/{ou}").get_data(as_text=True)
     assert 'test-exit" href="/app/testlar"' in html
-
-
-def test_relearn_asks_lesson_mode_again(app, client):
-    """Tuzatish 02.12: mavzu «qayta o'zlashtirish»ga qaytsa — darsda rejim yana so'raladi (har qaytishda yangi belgi)."""
-    with app.app_context():
-        sid, tid = _sub("if operatori"), _topic()
-        lesson, _ = tb.get_or_start(_uid(), "lesson", subtopic_id=sid)
-        _answer(lesson, lambda s: True)
-        at.finish(lesson)
-        lid = lesson.id
-    html = client.get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert "data-tm-new" not in html and "data-tm-round" not in html                # boshlangan dars — so'ralmaydi
-    with app.app_context():
-        topic, _ = tb.get_or_start(_uid(), "topic", topic_id=tid)
-        at.finish(topic)                                                             # javobsiz — yiqildi
-        assert db.session.get(UserTopicProgress, (_uid(), tid)).status == "relearn"
-        first = topic.id
-    html = client.get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert "data-tm-new" in html and f'data-tm-round="r{first}"' in html and "tm-veil" in html
-    # «Darsni qayta o'zlashtirish» havolasidan (?qayta=<natija>) — shu natija uchun rejim so'raladi
-    html = client.get(f"/app/dars/{tid}?qayta={lid}").get_data(as_text=True)
-    assert f'data-tm-round="q{lid}"' in html and "data-tm-new" in html
 
 
 def test_failed_topic_result_button(app, client):

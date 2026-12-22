@@ -37,6 +37,7 @@ def _sign_in(user: User):
     user.last_seen_at = _now()
     db.session.commit()
     session.pop("motto", None)   # bosh sahifadagi motivatsion so'z har kirishda yangilanadi
+    session["notice_6m"] = True  # 6 oylik qoida eslatmasi — faqat ro'yxatdan o'tish/kirishdan keyingi birinchi bosh sahifada (20.12)
 
 
 def _taken(login: str) -> bool:

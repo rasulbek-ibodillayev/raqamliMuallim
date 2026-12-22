@@ -13,16 +13,15 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from flask import has_request_context, request
-from sqlalchemy import case, func, select, true, update
+from sqlalchemy import and_, case, func, select, true, update
 
 from ..extensions import db
-from ..models import AuditLog, Question, QuestionStat, QuestionVersion, Section, Subtopic, Topic
+from ..models import AuditLog, ProblemType, Question, QuestionStat, QuestionVersion, Section, Subtopic, Topic
 from . import media, notify, recalc, seen
 from .content_import import check_question
 
 PAGE = 20
 QUEUE_PAGE = 5
-MIN_RATIO = 4   # har kichik mavzu va daraja bo'yicha testdagidan kamida 4 baravar ko'p tasdiqlangan savol
 
 # Formadagi qiymatlar ↔ bazadagi qiymatlar
 KIND_TO_TYPE = {"yopiq": "single", "kop": "multiple", "moslash": "matching", "ochiq": "open"}
@@ -110,13 +109,16 @@ def list_questions(f: Filters, page: int = 1, *, source: str | None = None, stat
     if source:
         base = base.where(Question.source == source)
     total = db.session.scalar(select(func.count()).select_from(base.subquery()))
-    size = QUEUE_PAGE if source == "ai" else PAGE
+    queue = source == "ai" or status == "review"         # «Ekspert nazorati» (19.12): har qanday manbadagi tasdiqlanmagan
+    size = QUEUE_PAGE if queue else PAGE
     pages = max(1, -(-total // size))
     page = min(max(1, page), pages)
     order = [Question.updated_at.desc(), Question.id.desc()]
-    if source == "ai":                                  # AI savollari: ikkinchi model kelishmaganlari birinchi
+    if queue:                                           # ikkinchi model yoki fayl kaliti AI bilan kelishmaganlari birinchi
         verdict = Question.data["ai_check"]["verdict"].astext
-        order.insert(0, case((verdict == "muammoli", 0), (verdict == "tekshirilmadi", 1), else_=2))
+        att = Question.data["att_src"]
+        order.insert(0, case((verdict == "muammoli", 0), (att["agree"].astext == "false", 0), (att["key_src"].astext == "ai", 1),
+                             (verdict == "tekshirilmadi", 1), else_=2))
     rows = db.session.execute(base.order_by(*order).offset((page - 1) * size).limit(size)).all()
     return [_row(*r) for r in rows], total, pages, page
 
@@ -125,7 +127,10 @@ def _row(q: Question, sub: str, top: str, sec: str, answered: int | None, correc
     pct = round(100 * correct / answered) if answered else None
     # Daraja shubhali: yetarli javob bo'yicha oson savolni kam, qiyinini juda ko'p odam topyapti
     doubt = (answered or 0) >= 20 and ((q.difficulty == "easy" and pct < 50) or (q.difficulty == "hard" and pct > 90))
+    d = q.data or {}
     return {"id": q.id, "text": q.text, "section": sec, "topic": top, "subtopic": sub, "status": q.status,
+            "image": (d.get("image") or {}).get("src") if isinstance(d.get("image"), dict) else None,
+            "att": d.get("att_src") if isinstance(d.get("att_src"), dict) else None, "steps": d.get("steps") or [],
             "level": DIFF_TO_LEVEL[q.difficulty], "kind": TYPE_TO_KIND[q.type], "pct": pct, "doubt": doubt,
             "source": q.source, "created": q.created_at, "media": media.render(q.data), "ai_check": _ai_check(q), "view": (q.data or {}).get("option_view"), **_options(q)}
 
@@ -153,20 +158,37 @@ def _options(q: Question) -> dict:
 
 
 def shortage(areas: set[int] | None = None) -> list[dict]:
-    """Tasdiqlangan savollari yetarli bo'lmagan kichik mavzular: har bir daraja bo'yicha < MIN_RATIO × weight."""
-    approved = select(Question.subtopic_id, Question.difficulty, func.count().label("n")) \
-        .where(Question.status == "approved").group_by(Question.subtopic_id, Question.difficulty).subquery()
+    """Savoli yetishmayotgan darslar (22.12): dars testi har tipdan (A, B, C) Oson, O'rta va Qiyin savol oladi, shuning uchun
+    har tipning har darajasi tekshiriladi. missing — tasdiqlangan savoli yo'q darajalar soni (testga savol yetmaydi);
+    single — bittadan savoli borlari (qayta testda o'sha savol takrorlanadi); waiting — shulardan nechtasiga navbatda
+    qoralama bor. Generatorli tiplar hisobga olinmaydi: ularda savol shablondan tuziladi. Tipi yo'q dars (masalan, ekspert
+    endi yaratgan) — darsning o'zi bitta guruh."""
+    counts: dict[tuple, dict] = {}
+    for sid, pt, lv, status, n in db.session.execute(
+            select(Question.subtopic_id, Question.ptype_id, Question.difficulty, Question.status, func.count())
+            .where(Question.status.in_(("approved", "review")))
+            .group_by(Question.subtopic_id, Question.ptype_id, Question.difficulty, Question.status)):
+        for key in (("dars", sid), ("tip", pt)):
+            c = counts.setdefault((key, lv), {})
+            c[status] = c.get(status, 0) + n
     rows = db.session.execute(
-        select(Subtopic.id, Subtopic.title, Topic.title, Subtopic.weight,
-               func.coalesce(func.min(approved.c.n), 0), func.count(approved.c.difficulty))
+        select(Subtopic.id, Subtopic.title, Subtopic.weight, Topic.title, ProblemType.id, ProblemType.generator)
         .join(Topic, Subtopic.topic_id == Topic.id)
-        .outerjoin(approved, approved.c.subtopic_id == Subtopic.id)
-        .where(Subtopic.weight > 0, Topic.is_published.is_(True),
-               Topic.section_id.in_(areas) if areas is not None else true())
-        .group_by(Subtopic.id, Subtopic.title, Topic.title, Subtopic.weight)).all()
-    need = len(LEVEL_TO_DIFF)
-    return [{"id": sid, "name": name, "topic": topic, "need": MIN_RATIO * w}
-            for sid, name, topic, w, least, levels in rows if levels < need or least < MIN_RATIO * w]
+        .outerjoin(ProblemType, and_(ProblemType.subtopic_id == Subtopic.id, ProblemType.is_draft.is_(False)))
+        .where(Topic.is_published.is_(True), Topic.section_id.in_(areas) if areas is not None else true())
+        .order_by(Topic.position, Subtopic.position, Subtopic.id)).all()
+    out: dict[int, dict] = {}
+    for sid, name, weight, topic, pt, generator in rows:
+        if generator or (pt is None and not weight):
+            continue
+        for lv in LEVEL_TO_DIFF.values():
+            c = counts.get((("tip", pt) if pt is not None else ("dars", sid), lv), {})
+            n = c.get("approved", 0)
+            if n < 2:
+                d = out.setdefault(sid, {"id": sid, "name": name, "topic": topic, "missing": 0, "single": 0, "waiting": 0})
+                d["single" if n else "missing"] += 1
+                d["waiting"] += bool(c.get("review"))
+    return list(out.values())
 
 
 # ---------------- Saqlash ----------------
@@ -204,6 +226,10 @@ def save(payload: dict, actor_id: int, question_id: int | None = None, status: s
         notes = (q.answer or {}).get("notes")
         if notes and "notes" not in fields["answer"] and (q.data or {}).get("options") == (fields["data"] or {}).get("options"):
             fields["answer"] = {**fields["answer"], "notes": notes}
+        # Attestatsiya testi uchun saqlangan variantlar ham (typed_answer.closed)
+        variants = (q.data or {}).get("variants")
+        if variants and q.type == fields["type"] == "open":
+            fields["data"] = {"variants": variants, **(fields["data"] or {})}
         for k, v in fields.items():
             setattr(q, k, v)
         if _snapshot(q) == before and q.status == status:
@@ -237,10 +263,11 @@ def archive(question_id: int, actor_id: int) -> bool:
 
 
 def reject(question_id: int, actor_id: int) -> bool:
-    """AI savolini rad etish: hech kimga berilmagan bo'lsa o'chiriladi; berilgan bo'lsa arxivlanadi, natijalardan
-    chiqariladi va savol berilgan foydalanuvchilarga bildirishnoma boradi (eski va yangi foiz bilan)."""
+    """Tasdiqlanmagan savolni rad etish (AI, namunaviy, import — 19.12 dan har qanday manba): hech kimga berilmagan
+    bo'lsa o'chiriladi; berilgan bo'lsa arxivlanadi, natijalardan chiqariladi va savol berilgan foydalanuvchilarga
+    bildirishnoma boradi (eski va yangi foiz bilan)."""
     q = db.session.get(Question, question_id)
-    if q is None or q.source != "ai" or q.status != "review":
+    if q is None or q.status != "review":
         return False
     used = seen.ever_given(q.id)
     audit(actor_id, "reject", q.id, {"before": _snapshot(q)})

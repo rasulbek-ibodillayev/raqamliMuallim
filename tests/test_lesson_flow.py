@@ -1,21 +1,22 @@
-"""Dars oqimi masala turlari bo'yicha (dars rejasi 06.12): kirish → nazariya → usul → yarim yechilgan → to'liq masala;
-dars testi har turdan bittadan, < 70% — dars qaytadan; mavzu testida xato qilingan darslargina qayta."""
+"""Dars oqimi (20.12): matnli dars — o'qish → test (≥ 90%); video dars — video → test (hammasi to'g'ri), xato bo'lsa
+video qayta va yangi test; mavzu testi har darsdan bittadan, xato qilingan darslargina qayta."""
 import pytest
 from sqlalchemy import func, select
 from werkzeug.datastructures import MultiDict
 
 from app.cli import demo_user
 from app.extensions import db
-from app.models import Course, LessonState, ProblemType, Question, Section, Subtopic, Topic, UserTopicProgress
+from app.models import Course, ErrorItem, LessonState, ProblemType, Question, Section, Subtopic, Topic, UserTopicProgress
 from app.services import attempts as at
+from app.services import content_editor as ce
 from app.services import flow_content as fc
 from app.services import lesson_flow as lf
 from app.services import progress
 from app.services import test_builder as tb
 
 
-def _q(text, value, steps=2, qtype="open"):
-    q = {"type": qtype, "difficulty": "easy", "text": text, "qadamlar": [f"{text} — {k + 1}-qadam" for k in range(steps)]}
+def _q(text, value, steps=2, qtype="open", level="easy"):
+    q = {"type": qtype, "difficulty": level, "text": text, "qadamlar": [f"{text} — {k + 1}-qadam" for k in range(steps)]}
     if qtype == "open":
         q["answer"] = {"value": value}
     else:
@@ -26,7 +27,8 @@ def _q(text, value, steps=2, qtype="open"):
 def _type(name, n=5):
     return {"nom": name, "nazariya": [{"kind": "text", "data": {"title": f"{name} nazariyasi", "body": "Matn"}}],
             "usullar": [{"nom": "Birinchi usul", "qadamlar": ["a", "b"]}, {"nom": "Ikkinchi usul", "qadamlar": ["c"]}],
-            "savollar": [_q(f"{name}-{i}", f"j{i}", qtype="open" if i % 2 == 0 else "single") for i in range(n)]}
+            "savollar": [_q(f"{name}-{i}", f"j{i}", qtype="open" if i % 2 == 0 else "single", level=lf.LEVELS[i % 3])
+                         for i in range(n)]}
 
 
 def _setup(codes=("T.01", "T.02")):
@@ -46,13 +48,16 @@ def _setup(codes=("T.01", "T.02")):
     db.session.commit()
     doc = {"darslar": [{"kod": code, "turlar": [_type(f"{code}a"), _type(f"{code}b")]} for code in codes]}
     assert fc.load(doc) == {"turlar": 2 * len(codes), "savollar": 10 * len(codes), "yangilandi": 0, "arxivlandi": 0}
+    ce.types_to_blocks()                                       # 20.12: turlar nazariyasi — «Dars matni» bloklari
+    db.session.commit()
     return t.id, [db.session.scalar(select(Subtopic.id).where(Subtopic.code == c)) for c in codes], doc
 
 
 def _answer(uid, sid, right=True, dk=False):
-    lf.screen(uid, sid)                          # sahifa ochiladi — savol shu yerda tanlanadi
-    st = lf.state(uid, sid)
-    q = db.session.get(Question, st.data["q"])
+    """Joriy test savoliga javob (sahifa ochilganda savol tanlanadi)."""
+    v = lf.screen(uid, sid)
+    assert v["stage"] == "test", v["stage"]
+    q = db.session.get(Question, v["question"]["id"])
     if dk:
         form = MultiDict({"action": "javob", "dk": "1"})
     elif q.type == "single":
@@ -63,77 +68,107 @@ def _answer(uid, sid, right=True, dk=False):
     return q
 
 
-def _go(uid, sid):
-    lf.act(uid, sid, MultiDict({"action": "davom"}))
+def _test(uid, sid, right=True, wrong_at=()):
+    """Materialdan testga o'tib, butun testni ishlash: wrong_at — shu tartibdagi (0 dan) savollarga xato javob."""
+    if lf.screen(uid, sid)["stage"] == "material":
+        lf.act(uid, sid, MultiDict({"action": "test"}))
+    wrong_at = {wrong_at} if isinstance(wrong_at, int) else set(wrong_at)
+    qs = []
+    while lf.screen(uid, sid)["stage"] == "test":
+        qs.append(_answer(uid, sid, right=right and len(qs) not in wrong_at))
+    return qs
+
+
 
 
 @pytest.mark.usefixtures("fresh_content")
-def test_oqim_bosqichlari(app, as_role):
-    as_role("user")
-    with app.app_context():
-        uid = demo_user("user").id
-        _tid, (sid, _sid2), _doc = _setup()
-        v = lf.screen(uid, sid)
-        assert v["stage"] == 0 and v["question"]["type"] == "open"          # kirish — ochiq savol afzal
-        _answer(uid, sid, right=True)                                      # 1-tur: bilgan — o'tkazib yuboriladi
-        v = lf.screen(uid, sid)
-        assert v["fb"]["ok"] and v["fb"]["reveal"]
-        _go(uid, sid)
-        v = lf.screen(uid, sid)
-        assert v["pos"] == 1 and v["stage"] == 0 and v["known"] == [0]
-        entry = _answer(uid, sid, dk=True)                                 # 2-tur: «Bilmayman» — o'rgatiladi
-        v = lf.screen(uid, sid)
-        assert v["fb"]["dk"] and not v["fb"]["reveal"]                    # yechim 2-bosqichda ko'rsatiladi
-        _go(uid, sid)
-        assert lf.screen(uid, sid)["theory"][0]["data"]["title"].endswith("nazariyasi")
-        _go(uid, sid)
-        v = lf.screen(uid, sid)
-        assert len(v["methods"]) == 2 and v["entry"]["question"]["id"] == entry.id and v["entry"]["steps"]
-        _go(uid, sid)
-        v = lf.screen(uid, sid)
-        assert v["stage"] == 3 and len(v["question"]["steps"]) == 1       # yarim yechilgan: 2 qadamdan 1 tasi
-        half = _answer(uid, sid, right=False)                              # xato — yechim va yangi yarim masala
-        assert lf.screen(uid, sid)["fb"]["reveal"]
-        _go(uid, sid)
-        v = lf.screen(uid, sid)
-        assert v["stage"] == 3 and v["question"]["id"] not in (half.id, entry.id)
-        _answer(uid, sid, right=True)
-        _go(uid, sid)
-        assert lf.screen(uid, sid)["stage"] == 4
-        _answer(uid, sid, right=False)                                     # to'liq masalada xato — nazariyaga
-        _go(uid, sid)
-        assert lf.screen(uid, sid)["stage"] == 1
-        _go(uid, sid), _go(uid, sid)
-        _answer(uid, sid, right=True), _go(uid, sid)                       # yarim — to'g'ri
-        _answer(uid, sid, right=True), _go(uid, sid)                       # to'liq — to'g'ri
-        assert lf.screen(uid, sid)["done"]
-        shown = [q.id for q in db.session.scalars(select(Question).where(Question.ptype_id.is_not(None)))]
-        assert len(set(shown)) == len(shown)
-
-
-@pytest.mark.usefixtures("fresh_content")
-def test_dars_va_mavzu_testi_turlar_boyicha(app, as_role):
+def test_matnli_dars_oqish_va_90_foiz(app, as_role):
+    """20.12: matnli dars — material (bloklar, tur nazariyasi, usullar) → «O'qib tugatdim» → test (21.12: har tipdan
+    Oson, O'rta, Qiyin); ≥ 90% — dars o'tilgan; kam bo'lsa darsni qayta o'qish, so'ng yana test."""
     as_role("user")
     with app.app_context():
         uid = demo_user("user").id
         tid, (sid, sid2), _doc = _setup()
-        with pytest.raises(tb.Unavailable):                                 # turlar tugamaguncha test yo'q
-            tb.build(uid, "lesson", subtopic_id=sid)
-        st = lf.state(uid, sid)
-        st.done = True
-        db.session.commit()
-        spec = tb.build(uid, "lesson", subtopic_id=sid)
-        types = {db.session.get(Question, p.question_id).ptype_id for p in spec.parts[0]}
-        assert len(spec.parts[0]) == 3 and len(types) == 2                 # har turdan bittadan + kamida 3 (08.12)
-        a = at.create(uid, spec)
-        at.save_answers(a, [{"pos": p, "v": None, "dk": 1, "at": 1} for p in at.active_positions(a)])
-        at.finish(a)                                                       # < 70% — dars qaytadan
-        st = db.session.get(LessonState, (uid, sid))
-        assert (st.done, st.type_pos, st.stage) == (False, 0, 0)
+        v = lf.screen(uid, sid)
+        assert v["kind"] == "matn" and v["stage"] == "material" and v["video"] is None and v["ready"]
+        texts = [b["data"] for b in v["material"]["blocks"] if b["kind"] == "text"]
+        assert [(d["title"], d["body"]) for d in texts] == [("T.01a", "T.01a nazariyasi: Matn"), ("T.01b", "T.01b nazariyasi: Matn")]
+        lf.act(uid, sid, MultiDict({"action": "javob", "v": "x"}))      # materialda javob — e'tiborsiz
+        assert lf.screen(uid, sid)["stage"] == "material"
+        first = _test(uid, sid, wrong_at=(0,))                            # 5 / 6 = 83% — o'tmadi
+        # 21.12: A tipdan Oson, O'rta, Qiyin, so'ng B tipdan
+        assert [q.difficulty for q in first] == list(lf.LEVELS) * 2
+        assert [q.ptype_id for q in first] == [first[0].ptype_id] * 3 + [first[3].ptype_id] * 3 != [first[0].ptype_id] * 6
+        v = lf.screen(uid, sid)
+        assert v["stage"] == "result" and not v["passed"] and v["pct"] == 83 and v["test_kind"] == "matn"
+        bad = next(r for r in v["results"] if not r["ok"])                 # 20.12: xato javob tahlili
+        if bad.get("options"):
+            assert sum(o["right"] for o in bad["options"]) >= 1 and all("letter" in o for o in bad["options"])
+        # 20.12: yakunlangan dars testi «Natijalarim»da, xato javoblari «Xatolar analitikasi»da
+        att = at.finished(uid, kind="oqim")
+        assert len(att) == 1 and att[0].subtopic_id == sid and int(att[0].score_pct) == 83 and att[0].total == 6
+        assert sum(1 for r in at.review(att[0]) if r["score"] < 100) == 1
+        assert {e.question_id for e in db.session.scalars(select(ErrorItem).where(ErrorItem.user_id == uid))} == {first[0].id}
+        assert db.session.get(LessonState, (uid, sid)).data["rid"] == att[0].id
+        assert lf.screen(uid, sid)["stage"] == "result"                   # natija yozuvi dars holatiga ta'sir qilmaydi
+        from app.models import User
+        from app.services import plan as pl
+        assert pl.build(db.session.get(User, uid)).has_results           # bosh sahifada «Birinchi darsni o'qing» chiqmaydi
+        lf.act(uid, sid, MultiDict({"action": "test"}))                   # natijadan to'g'ridan-to'g'ri testga — yo'q
+        assert lf.screen(uid, sid)["stage"] == "result"
+        lf.act(uid, sid, MultiDict({"action": "material"}))
+        v = lf.screen(uid, sid)
+        assert v["stage"] == "material" and v["round"] == 1
+        assert lf.screen(uid, sid)["stage"] == "material"
+        lf.act(uid, sid, MultiDict({"action": "test"}))
+        assert lf.screen(uid, sid)["retry"]
+        second = _test(uid, sid)                      # 20.12: faqat xato savol o'rniga shu tip va darajadagisi — 1 / 1
+        assert len(second) == 1 and (second[0].ptype_id, second[0].difficulty) == (first[0].ptype_id, "easy")
+        v = lf.screen(uid, sid)
+        assert v["passed"] and v["pct"] == 100 and v["done"] and v["next"] == sid2 and v["next_flow"]
+        assert sid in progress.skipped(db.session.get(UserTopicProgress, (uid, tid)))
+        assert lf.passed_pcts(uid)[sid] == 100                            # o'quv rejada foiz ko'rinadi
 
-        # Mavzu testi: ikki darsning har turidan bittadan; xato qilingan dars — qayta
+
+@pytest.mark.usefixtures("fresh_content")
+def test_video_dars_video_test_va_yangi_test(app, as_role):
+    """20.12: video darsi — video (va matn) → test (21.12: har tipdan uch daraja); hammasi to'g'ri — keyingi dars;
+    aks holda videoni qayta ko'rish va YANGI test (savollar takrorlanmaydi)."""
+    as_role("user")
+    with app.app_context():
+        uid = demo_user("user").id
+        tid, (sid, sid2), _doc = _setup()
+        db.session.get(Subtopic, sid).video_url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        db.session.commit()
+        v = lf.screen(uid, sid, "http://localhost/")
+        assert v["kind"] == "video" and v["stage"] == "material" and v["material"]["blocks"]
+        assert v["video"].startswith("https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?") and "origin=http://localhost" in v["video"]
+        first = _test(uid, sid, wrong_at=1)
+        assert len({q.id for q in first}) == 6 and len({q.ptype_id for q in first}) == 2
+        assert [q.difficulty for q in first] == list(lf.LEVELS) * 2
+        v = lf.screen(uid, sid)
+        assert v["stage"] == "result" and not v["passed"] and [r["ok"] for r in v["results"]] == [True, False] + [True] * 4
+        lf.act(uid, sid, MultiDict({"action": "material"}))
+        assert lf.screen(uid, sid)["stage"] == "material"
+        second = _test(uid, sid)
+        # 20.12: keyingi urinish — faqat xato savol o'rniga shu turdagi YANGI savol
+        assert len(second) == 1 and second[0].ptype_id == first[1].ptype_id and second[0].id not in {q.id for q in first}
+        v = lf.screen(uid, sid)
+        assert v["passed"] and v["done"] and v["next"] == sid2
+        lf.act(uid, sid, MultiDict({"action": "javob", "v": "x"}))       # o'tilgan darsda javob — e'tiborsiz
+        assert lf.screen(uid, sid)["passed"]
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_mavzu_testi_har_darsdan_bittadan(app, as_role):
+    """18.12: mavzu testi — har darsdan bitta savol; < 70% — faqat xato qilingan darslar qayta o'tiladi va keyingi
+    mavzu testi faqat shu darslardan; ≥ 70% — belgilar olinadi."""
+    as_role("user")
+    with app.app_context():
+        uid = demo_user("user").id
+        tid, (sid, sid2), _doc = _setup()
         spec = tb.build(uid, "topic", topic_id=tid)
-        assert len(spec.parts[0]) == 4
+        assert sorted(db.session.get(Question, p.question_id).subtopic_id for p in spec.parts[0]) == sorted([sid, sid2])
         a = at.create(uid, spec)
         snaps = at._snapshots(a)
         ans = []
@@ -146,7 +181,18 @@ def test_dars_va_mavzu_testi_turlar_boyicha(app, as_role):
         at.finish(a)
         assert a.score_pct < 70
         row = db.session.get(UserTopicProgress, (uid, tid))
-        assert progress.redo(row) == {sid}
+        assert progress.redo(row) == {sid} and progress.retest(row) == {sid}
+        assert not lf.state(uid, sid).done                                  # xato dars qaytadan
+        spec = tb.build(uid, "topic", topic_id=tid)
+        assert [db.session.get(Question, p.question_id).subtopic_id for p in spec.parts[0]] == [sid]   # faqat xato dars
+        a = at.create(uid, spec)
+        snaps = at._snapshots(a)
+        ans = [{"pos": p, "v": (snaps[p][0]["answer"]["keys"][0] if snaps[p][0]["type"] == "single" else snaps[p][0]["answer"]["value"]),
+                "dk": 0, "at": 1} for p in at.active_positions(a)]
+        at.save_answers(a, ans)
+        at.finish(a)
+        row = db.session.get(UserTopicProgress, (uid, tid))
+        assert a.score_pct == 100 and progress.retest(row) == set()
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -176,54 +222,39 @@ def test_yuklash_qayta_va_sahifalar(app, as_role):
         bad = {"darslar": [{"kod": "T.01", "turlar": [_type("x")]}]}
         bad["darslar"][0]["turlar"][0]["savollar"][0]["answer"] = {"value": "kompyuter"}   # 06.12: uzun matn — yopiq bo'lsin
         assert any("3 belgidan uzun" in e for e in fc.validate(bad))
-    html = c.get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert "Masala turlari bo‘yicha dars" in html and f"/app/oqim/{sid}" in html
+    html = c.get(f"/app/dars/{tid}").get_data(as_text=True)               # 20.12: mavzu — darslar ro'yxati
+    assert f"/app/oqim/{sid}" in html and "O‘qituvchi rejimi" not in html and "Davom etmoqda" in html
+    html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)               # matnli dars: avval material
+    assert "T.01a nazariyasi" in html and "O‘qib tugatdim — testni boshlash" in html and "Yechish usuli" not in html
+    c.post(f"/app/oqim/{sid}", data={"action": "test"})
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
-    assert "Kirish savoli" in html and "Bilmayman" in html
-    r = c.post(f"/app/oqim/{sid}", data={"action": "javob", "dk": "1"})
-    assert r.status_code == 302
-    assert "Hechqisi yo‘q" in c.get(f"/app/oqim/{sid}").get_data(as_text=True)
-    c.post(f"/app/oqim/{sid}", data={"action": "davom"})                  # nazariya — o'qituvchi rejimi va «Aqliy hujum»
+    assert "Dars testi" in html and "1 / 3 savol" in html and "Bilmayman" in html and "90%" in html   # 21.12: bitta tip — 3 daraja
+    for _ in range(3):
+        assert c.post(f"/app/oqim/{sid}", data={"action": "javob", "dk": "1"}).status_code == 302
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
-    assert "data-teacher" in html and "data-tm-choose" in html and 'data-tm-id="t' in html and "O‘qituvchi rejimi" in html
+    assert "0 / 3 to‘g‘ri (0%)." in html and "Darsni qayta o‘qish" in html
+    # 20.12: natija — xato / to'g'ri / umumiy bo'limlari, barcha variantlar, to'g'ri javob yashil
+    assert "Xato javoblar" in html and "To‘g‘ri javoblar" in html and "Umumiy" in html
+    assert "ans ans-right" in html and "To‘g‘ri javob" in html and "rf: 'bad'" in html
+    c.post(f"/app/oqim/{sid}", data={"action": "material"})
     with app.app_context():
-        from app.services import ai_tutor
-        pt = lf.types_of(sid)[0]
-        pt.theory = pt.theory + [{"kind": "table", "data": {"head": ["a"], "rows": [["b"]]}}]
+        db.session.get(Subtopic, sid).video_url = "https://youtu.be/dQw4w9WgXcQ"     # endi video dars
         db.session.commit()
-        found = ai_tutor.find_block(f"t{pt.id}-{len(pt.theory) - 1}")
-        assert found and found[0].kind == "table" and found[1].id == sid
-        assert ai_tutor.find_block(f"t{pt.id}-0") is None                  # matn bloki — «Tushunmadim» faqat vizual blokda
+    r = c.get(f"/app/oqim/{sid}")
+    html = r.get_data(as_text=True)
+    assert "youtube-nocookie.com/embed/dQw4w9WgXcQ" in html and "js/lesson-video.js" in html and "data-video-done" in html
+    assert "Videoni qayta ko‘ring" in html and "frame-src 'self' https://www.youtube-nocookie.com" in r.headers["Content-Security-Policy"]
+    c.post(f"/app/oqim/{sid}", data={"action": "test"})
+    html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
+    # reset (1) → 2-urinish → 3-urinish; 20.12: faqat oldingi 3 ta xato savol (yoki shu turdagilar)
+    assert "3-urinish" in html and "1 / 3 savol" in html and "Faqat oldingi urinishda xato" in html
+    with app.app_context():
         bad = {"darslar": [{"kod": "T.01", "turlar": [_type("x")]}]}
         bad["darslar"][0]["turlar"][0]["nazariya"].append({"kind": "quiz", "data": {"type": "choice", "question": "?", "options": ["a"], "answer": 0}})
         assert any("aqliy hujum" in e for e in fc.validate(bad))
     assert c.get("/app/oqim/999999").status_code == 404
 
 
-@pytest.mark.usefixtures("fresh_content")
-def test_bilim_turi_qisqa_oqim(app, as_role):
-    """Bilim turi: kirish → eslatma (nazariya, usul va kirish savoli yechimi bitta sahifada) → 2 ta to'g'ri javob."""
-    as_role("user")
-    with app.app_context():
-        uid = demo_user("user").id
-        _tid, (sid, _s2), doc = _setup()
-        for t in doc["darslar"][0]["turlar"]:
-            t["tur"] = "bilim"
-        fc.load(doc)
-        _answer(uid, sid, dk=True)
-        _go(uid, sid)
-        v = lf.screen(uid, sid)
-        assert v["stage"] == 1 and v["type"]["kind"] == "bilim" and v["theory"] and v["methods"] and v["entry"]["steps"]
-        _go(uid, sid)                                                      # eslatmadan — to'g'ridan mashqqa
-        assert lf.screen(uid, sid)["stage"] == 4
-        _answer(uid, sid, right=False), _go(uid, sid)                      # xato — 4 da qoladi
-        v = lf.screen(uid, sid)
-        assert (v["stage"], v["ok_n"], v["need"]) == (4, 0, 2)
-        _answer(uid, sid, right=True), _go(uid, sid)
-        assert lf.screen(uid, sid)["ok_n"] == 1
-        _answer(uid, sid, right=True)
-        v = lf.screen(uid, sid)
-        assert v["pos"] == 1 and v["fb"]["ok"] and not v["fb"]["known"]   # 2 ta to'g'ri — keyingi tur
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -238,12 +269,12 @@ def test_qisqa_javob_oqimda_ochiq(app, as_role):
         q.answer = {"keys": [0]}
         db.session.commit()
         st = lf.state(uid, sid)
-        st.data = {"q": q.id}
+        st.stage, st.data = lf.TEST, {"round": 1, "qs": [q.id], "ans": [], "kind": "matn"}
         db.session.commit()
         v = lf.screen(uid, sid)
         assert v["question"]["type"] == "open" and "options" not in v["question"]
         lf.act(uid, sid, MultiDict({"action": "javob", "v": "16"}))
-        assert lf.screen(uid, sid)["fb"]["ok"]
+        assert lf.screen(uid, sid)["results"][0]["ok"]
         bad = {"darslar": [{"kod": "T.01", "turlar": [_type("x")]}]}
         s0 = bad["darslar"][0]["turlar"][0]["savollar"][1]
         s0["data"], s0["answer"] = {"options": ["16", "8", "32", "4"]}, {"keys": [0]}
@@ -254,8 +285,8 @@ def test_qisqa_javob_oqimda_ochiq(app, as_role):
 
 @pytest.mark.usefixtures("fresh_content")
 def test_dars_attestatsiya_savolidan_boshlanadi(app, as_role):
-    """08.12: dars boshida attestatsiya savoli. To'g'ri — dars o'tilgan, keyingisi ochiladi; xato — turlar nazariyadan,
-    savol o'z turining usul bosqichida yechimi bilan; dars qaytadan o'tilsa qayta so'ralmaydi."""
+    """Video darsining birinchi testida birinchi savol — attestatsiya savoli; keyingi testlarda va «Takrorlash»da qayta
+    so'ralmaydi."""
     as_role("user")
     with app.app_context():
         uid = demo_user("user").id
@@ -264,39 +295,19 @@ def test_dars_attestatsiya_savolidan_boshlanadi(app, as_role):
             lesson["attestatsiya"] = {"manba": "Attestatsiya, 2026", "tur": 1, **_q(f"Att-{k}", "42", steps=2)}
         rep = fc.load(doc)
         assert rep["savollar"] == 2
+        db.session.get(Subtopic, sid).video_url = "https://youtu.be/dQw4w9WgXcQ"
+        db.session.commit()
         att = lf.attestation(sid)
         assert att.ptype_id is None and att.data["att"] == {"manba": "Attestatsiya, 2026", "tur": 1}
-
-        # 1-dars: to'g'ri — dars o'tilgan
-        v = lf.screen(uid, sid)
-        assert v["att"]["manba"] == "Attestatsiya, 2026" and v["question"]["id"] == att.id
-        _answer(uid, sid, right=True)
-        v = lf.screen(uid, sid)
-        assert v["done"] and v["skipped"] and v["next"] == sid2 and v["next_flow"] and v["fb"]["known"]
+        qs = _test(uid, sid, wrong_at=0)
+        assert qs[0].id == att.id
+        lf.act(uid, sid, MultiDict({"action": "material"}))
+        assert att.id not in [q.id for q in _test(uid, sid)]
+        assert lf.screen(uid, sid)["passed"]
+        lf.restart(uid, sid)
+        assert lf.screen(uid, sid)["stage"] == "material"
+        assert att.id not in [q.id for q in _test(uid, sid)]
         assert sid in progress.skipped(db.session.get(UserTopicProgress, (uid, tid)))
-
-        # 2-dars: xato — 1-tur nazariyadan (kirish savolisiz), attestatsiya savoli 2-turning usulida
-        att2 = lf.attestation(sid2)
-        _answer(uid, sid2, right=False)
-        v = lf.screen(uid, sid2)
-        assert not v["fb"]["reveal"]
-        _go(uid, sid2)
-        v = lf.screen(uid, sid2)
-        assert (v["pos"], v["stage"]) == (0, 1) and "att" not in v
-        _go(uid, sid2)
-        assert "entry" not in lf.screen(uid, sid2)                         # savol 2-turga tegishli — 1-turda yo'q
-        _go(uid, sid2)
-        assert lf.screen(uid, sid2)["stage"] == 3
-        _answer(uid, sid2, right=True), _go(uid, sid2)
-        _answer(uid, sid2, right=True), _go(uid, sid2)
-        v = lf.screen(uid, sid2)
-        assert (v["pos"], v["stage"]) == (1, 1)                            # 2-tur ham nazariyadan
-        _go(uid, sid2)
-        assert lf.screen(uid, sid2)["entry"]["question"]["id"] == att2.id  # attestatsiya savoli o'z turida
-        lf.reset(uid, sid2)
-        db.session.commit()
-        v = lf.screen(uid, sid2)
-        assert (v["pos"], v["stage"]) == (0, 1) and "att" not in v         # qayta — savolsiz, nazariyadan
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -310,8 +321,8 @@ def test_dars_testi_kamida_3_va_takrorlash(app, as_role):
         doc["darslar"][0]["attestatsiya"] = {"manba": "Attestatsiya, 2026", "tur": 1, **_q("Att-0", "42", steps=2)}
         fc.load(doc)
         types = lf.types_of(sid)
-        _answer(uid, sid, right=True)                                      # attestatsiya savoli — dars o'tilgan
-        assert lf.progress(uid, [sid])[sid]["skipped"]
+        _test(uid, sid)                                                    # dars testi to'g'ri — dars o'tilgan
+        assert lf.progress(uid, [sid])[sid]["done"]
         spec = tb.build(uid, "lesson", subtopic_id=sid)
         got = [db.session.get(Question, p.question_id).ptype_id for p in spec.parts[0]]
         assert len(got) == 3 and got.count(types[1].id) == 2               # 2 tur + attestatsiya turidan qo'shimcha
@@ -324,11 +335,11 @@ def test_dars_testi_kamida_3_va_takrorlash(app, as_role):
             assert _lesson_url(a) == f"/app/oqim/{sid}"                   # yiqildi — shu dars oqimiga
         lf.restart(uid, sid)
         assert db.session.scalar(select(func.count()).select_from(at.TestAttempt)
-                                 .where(at.TestAttempt.user_id == uid, at.TestAttempt.subtopic_id == sid)) == 0
+                                 .where(at.TestAttempt.user_id == uid, at.TestAttempt.subtopic_id == sid,
+                                        at.TestAttempt.kind == "lesson")) == 0   # dars oqimi testlari natijalarda qoladi
         assert sid not in progress.skipped(db.session.get(UserTopicProgress, (uid, tid)))
-        v = lf.screen(uid, sid)
-        assert (v["pos"], v["stage"], v["done"]) == (0, 1, False) and "att" not in v
         st = lf.state(uid, sid)
+        assert st.stage == lf.MATERIAL and not st.done and st.data == {"round": 1}
         st.done = True
         db.session.commit()
         again = {p.question_id for p in tb.build(uid, "lesson", subtopic_id=sid).parts[0]}
@@ -375,7 +386,7 @@ def test_1_1_kontenti_tekshiriladi(app):
     for d in doc["darslar"]:
         assert d["attestatsiya"]["manba"]                                 # 08.12: har dars attestatsiya savolidan
         for t in d["turlar"]:
-            assert len(t["savollar"]) >= 6 and t["tur"] in fc.KINDS
+            assert len(t["savollar"]) >= fc.MIN_QUESTIONS and t["tur"] in fc.KINDS   # 21.12: tip — kamida 3
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -401,17 +412,6 @@ def test_dars_testida_generator_savoli_ikki_marta_chiqmaydi(app, as_role):
             db.session.commit()
 
 
-@pytest.mark.usefixtures("fresh_content")
-def test_server_ovozi_dars_oqimi_matnini_taniydi(app):
-    """09.12: dars oqimida kontent content_blocks da emas — server ovozi (tts.corpus) tur nazariyasi, usullar va oqim
-    savollari matnini ham tanishi kerak, aks holda o'qituvchi rejimida Azure ovozi hech qachon yaratilmasdi."""
-    from app.services import tts
-    with app.app_context():
-        tid, _sids, _doc = _setup()
-        words = tts.corpus(tid)
-        assert {"nazariyasi", "birinchi", "ikkinchi", "usul"} <= words                  # tur nazariyasi va usullar nomi
-        assert tts._words("T.01a nazariyasi. Shu savolning yechimi. Javob: B") <= words  # eslatma sarlavhalari va harflar
-        assert not tts._words("Bugun ob-havo juda yaxshi") <= words
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -452,3 +452,76 @@ def test_tur_savoli_tugasa_ai_zahirasi_va_yangi_savol_sorovi(app, as_role, monke
         row = db.session.scalar(select(Question).where(Question.sig == "ai:77"))
         assert (row.ptype_id, row.status, row.source, row.data["ai_check"]["verdict"]) == (pt_a.id, "review", "ai", "tayyor")
         assert "ai_tur_savol" in jobs.load_tasks()
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_tur_nazariyasi_dars_matniga(app, as_role):
+    """20.12: types_to_blocks — har tur bir marta; tur nomi sarlavha, eski sarlavha matn boshida; mashq va qoralama
+    o'tmaydi; mavjud bloklar oxiriga; ekspert dars sahifasida tahrirlanadi."""
+    from app.models import ContentBlock, ProblemType
+    with app.app_context():
+        tid, (sid, sid2), doc = _setup()
+        rows = db.session.scalars(select(ContentBlock).where(ContentBlock.subtopic_id == sid).order_by(ContentBlock.position)).all()
+        assert [(b.kind, b.position, b.data["tur"]) for b in rows] == [("text", 0, rows[0].data["tur"]), ("text", 1, rows[1].data["tur"])]
+        assert ce.types_to_blocks() == {"darslar": 0, "turlar": 0, "bloklar": 0}            # qayta — hech narsa
+        doc["darslar"][0]["turlar"].append({**_type("T.01c"), "nazariya": [
+            {"kind": "table", "data": {"head": ["a"], "rows": [["1"]]}},
+            {"kind": "text", "data": {"title": "", "body": "Faqat matn"}},
+            {"kind": "quiz", "data": {"type": "choice", "question": "?", "options": ["a", "b"], "answer": 0}},
+            {"kind": "sandbox", "data": {"lang": "python", "code": "print(1)", "title": "Sinab ko'ring"}}]})
+        fc.load(doc)
+        pt = db.session.scalar(select(ProblemType).where(ProblemType.title == "T.01c"))
+        r = ce.types_to_blocks([sid])
+        db.session.commit()
+        assert r == {"darslar": 1, "turlar": 1, "bloklar": 3}
+        new = db.session.scalars(select(ContentBlock).where(ContentBlock.subtopic_id == sid, ContentBlock.position > 1)
+                                 .order_by(ContentBlock.position)).all()
+        assert [b.kind for b in new] == ["table", "text", "sandbox"] and all(b.data["tur"] == pt.id for b in new)
+        assert (new[1].data["title"], new[1].data["body"]) == ("T.01c", "Faqat matn")
+        draft = ProblemType(subtopic_id=sid2, title="Qoralama", kind="bilim", is_draft=True,
+                            theory=[{"kind": "text", "data": {"title": "x", "body": "y"}}], methods=[])
+        db.session.add(draft)
+        db.session.commit()
+        assert ce.types_to_blocks()["turlar"] == 0
+        sandbox_id = new[2].id
+    e = as_role("expert")
+    html = e.get(f"/ekspert/dars/{sid}").get_data(as_text=True)
+    assert "Kod muhiti" in html and "print(1)" in html and "js/sandbox.js" in html
+    r = e.post(f"/ekspert/blok/{sandbox_id}", data={"action": "save", "title": "Sinab ko'ring", "lang": "php", "code": "x"},
+               headers={"Accept": "application/json"})
+    assert r.status_code == 422
+    assert e.post(f"/ekspert/blok/{sandbox_id}", data={"action": "save", "title": "S", "lang": "sql", "code": "SELECT 1;",
+                                                       "izoh": "Bajaring"}, headers={"Accept": "application/json"}).json["ok"]
+    with app.app_context():
+        b = db.session.get(ContentBlock, sandbox_id)
+        assert b.data["lang"] == "sql" and b.data["code"] == "SELECT 1;" and b.data["izoh"] == "Bajaring" and b.data["tur"] == pt.id
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_yopiq_dars_manzil_orqali_ochilmaydi(app, as_role):
+    """22.12: ro'yxatdagi «Oldingi dars o'tilgach ochiladi» manzilni qo'lda yozganda ham amal qiladi (GET va POST);
+    boshlangan va o'tilgan darslar ochiq qoladi."""
+    with app.app_context():
+        tid, (s1, s2, s3), _ = _setup(("T.01", "T.02", "T.03"))
+        uid = demo_user("user").id
+    c = as_role("user")
+
+    def opened(sid):
+        return c.get(f"/app/oqim/{sid}").status_code == 200
+
+    def started(sid):
+        with app.app_context():
+            return db.session.get(LessonState, (uid, sid)) is not None
+
+    r = c.get(f"/app/oqim/{s2}")
+    assert r.status_code == 302 and r.location == f"/app/dars/{tid}#k{s2}"
+    assert "Bu dars hali yopiq" in c.get(f"/app/dars/{tid}").get_data(as_text=True)
+    for action in ("test", "qayta", "javob"):
+        assert c.post(f"/app/oqim/{s2}", data={"action": action}).location == f"/app/dars/{tid}#k{s2}"
+    assert not started(s2)                                                  # yopiq dars holati yaratilmaydi
+    assert opened(s1)
+    with app.app_context():
+        _test(uid, s1)
+    assert opened(s2) and not opened(s3)                                    # birinchisi o'tildi — faqat keyingisi ochildi
+    c.post(f"/app/oqim/{s1}", data={"action": "qayta"})                     # oldingisi takrorlansa ham boshlangani ochiq
+    assert opened(s1) and opened(s2) and not opened(s3)

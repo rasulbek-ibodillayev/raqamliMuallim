@@ -4,7 +4,7 @@
    bermaydi, shuning uchun havola. «Yechimli masala» (example) darsda ko'rsatilmaydi (Tuzatish 24.11).
    Mashq (quiz): savol matni serverda, interaktiv qismi practice.js da (data-practice); javob qurilmada tekshiriladi va
    saqlanmaydi. O'qituvchi rejimi mashqqa yetganda to'xtab, javobni kutadi (teacher.js). #}
-{% macro paragraphs(text) %}{% for p in (text or "").split("\n\n") if p.strip() %}<p>{{ p }}</p>{% endfor %}{% endmacro %}
+{% macro paragraphs(text) %}{{ text|rich_text }}{% endmacro %}
 
 {% macro render_block(b, part_name="") %}
 {% set d = b.data %}

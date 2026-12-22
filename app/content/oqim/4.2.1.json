@@ -6,8 +6,9 @@
    "kod": "4.2.1.01",
    "turlar": [
     {
-     "nom": "Algoritm va ijrochi",
+     "nom": "Algoritm va dastur tushunchasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -53,72 +54,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Ijrochining buyruqlar tizimi (IBT) nima?",
-       "data": {
-        "options": [
-         "ijrochi bajara oladigan buyruqlar to‘plami",
-         "ijrochining rangi",
-         "dastur nomi",
-         "kompyuter turi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "IBT — command set.",
-        "Javob: ijrochi bajara oladigan buyruqlar to‘plami."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi biri ijrochi bo‘la oladi?",
-       "data": {
-        "options": [
-         "robot",
-         "blok-sxema",
-         "algoritm",
-         "jadval"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Ijrochi — bajaruvchi.",
-        "Javob: robot."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Kompyuter qanday ijrochi?",
-       "data": {
-        "options": [
-         "formal ijrochi",
-         "noformal ijrochi",
-         "ijrochi emas",
-         "faqat inson boshqaradigan"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Buyruqni aynan bajaradi.",
-        "Javob: formal ijrochi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Algoritm nima?",
        "data": {
         "options": [
@@ -136,50 +71,6 @@
        "qadamlar": [
         "Ta’rif.",
         "Javob: maqsadga erishish uchun aniq ko‘rsatmalar ketma-ketligi."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Ijrochiga IBT da yo‘q buyruq berilsa nima bo‘ladi?",
-       "data": {
-        "options": [
-         "ijrochi uni bajara olmaydi (xato)",
-         "o‘zi o‘ylab bajaradi",
-         "buyruqni o‘zgartiradi",
-         "keyingisini o‘tkazib yuboradi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Faqat IBT dagi buyruqlar.",
-        "Javob: ijrochi uni bajara olmaydi (xato)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Ijrochi ishlaydigan sharoit qanday ataladi?",
-       "data": {
-        "options": [
-         "muhit",
-         "dastur",
-         "algoritm",
-         "natija"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Muhit — maydon, jadval va h.k.",
-        "Javob: muhit."
        ]
       },
       {
@@ -228,28 +119,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Formal ijro nimani bildiradi?",
-       "data": {
-        "options": [
-         "buyruqlarni mazmunini tushunmasdan aynan bajarish",
-         "buyruqlarni o‘zgartirib bajarish",
-         "bajarmaslik",
-         "faqat bittasini bajarish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Formal — mexanik bajarish.",
-        "Javob: buyruqlarni mazmunini tushunmasdan aynan bajarish."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Al-Xorazmiy qaysi sohada mashhur?",
        "data": {
@@ -291,6 +160,240 @@
         "Maqsad — natija.",
         "Javob: qo‘yilgan maqsad — masala yechimi uchun."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "algoritm",
+         "ijrochi",
+         "ijrochining buyruqlar tizimi (IBT)",
+         "dastur"
+        ],
+        "right": [
+         "ijrochi bajara oladigan buyruqlar to‘plami",
+         "algoritmni bajaruvchi (inson, robot, kompyuter)",
+         "maqsadga olib boruvchi aniq ko‘rsatmalar ketma-ketligi",
+         "kompyuter tushunadigan tilda yozilgan algoritm"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har atamaning mohiyatini ajrating.",
+        "Algoritm — ko‘rsatmalar, ijrochi — bajaruvchi, IBT — buyruqlar to‘plami."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Algoritm va dastur farqini to‘g‘ri ifodalagan javobni toping.",
+       "qadamlar": [
+        "Bitta algoritmni turli tillarda dastur qilib yozish mumkin.",
+        "Demak algoritm — tartib, dastur — uning bir tildagi ifodasi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "algoritm — yechish tartibi, dastur — uning dasturlash tilidagi yozuvi",
+         "algoritm — tayyor .exe fayl, dastur — uning matni",
+         "algoritm faqat blok-sxema bo‘ladi, dastur esa jadval",
+         "farqi yo‘q, ikkalasi bir tushuncha"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Ijrochi va uning buyruqlar tizimi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ijrochining buyruqlar tizimi (IBT) nima?",
+       "data": {
+        "options": [
+         "ijrochi bajara oladigan buyruqlar to‘plami",
+         "ijrochining rangi",
+         "dastur nomi",
+         "kompyuter turi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "IBT — command set.",
+        "Javob: ijrochi bajara oladigan buyruqlar to‘plami."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi biri ijrochi bo‘la oladi?",
+       "data": {
+        "options": [
+         "robot",
+         "blok-sxema",
+         "algoritm",
+         "jadval"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ijrochi — bajaruvchi.",
+        "Javob: robot."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kompyuter qanday ijrochi?",
+       "data": {
+        "options": [
+         "formal ijrochi",
+         "noformal ijrochi",
+         "ijrochi emas",
+         "faqat inson boshqaradigan"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Buyruqni aynan bajaradi.",
+        "Javob: formal ijrochi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ijrochiga IBT da yo‘q buyruq berilsa nima bo‘ladi?",
+       "data": {
+        "options": [
+         "ijrochi uni bajara olmaydi (xato)",
+         "o‘zi o‘ylab bajaradi",
+         "buyruqni o‘zgartiradi",
+         "keyingisini o‘tkazib yuboradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Faqat IBT dagi buyruqlar.",
+        "Javob: ijrochi uni bajara olmaydi (xato)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ijrochi ishlaydigan sharoit qanday ataladi?",
+       "data": {
+        "options": [
+         "muhit",
+         "dastur",
+         "algoritm",
+         "natija"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Muhit — maydon, jadval va h.k.",
+        "Javob: muhit."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Formal ijro nimani bildiradi?",
+       "data": {
+        "options": [
+         "buyruqlarni mazmunini tushunmasdan aynan bajarish",
+         "buyruqlarni o‘zgartirib bajarish",
+         "bajarmaslik",
+         "faqat bittasini bajarish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Formal — mexanik bajarish.",
+        "Javob: buyruqlarni mazmunini tushunmasdan aynan bajarish."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari ijrochi bo‘la oladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "robot",
+         "kompyuter",
+         "inson",
+         "blok-sxema",
+         "algoritm"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ijrochi — buyruqlarni bajaradigan obyekt.",
+        "Blok-sxema va algoritm — bajariladigan narsa, ijrochi emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Ijrochi buyruqlari: 1 — 3 ni qo‘sh, 2 — 2 ga ko‘paytir. Boshlang‘ich son 1. 4, 5, 8, 9, 10 sonlaridan qaysi birini hosil qilib bo‘lmaydi?",
+       "qadamlar": [
+        "1 soni 3 ga bo‘linmaydi; 3 qo‘shish va 2 ga ko‘paytirish 3 ga karrali son bermaydi.",
+        "9 — 3 ga karrali, uni hosil qilib bo‘lmaydi."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "9"
+       }
       }
      ]
     }
@@ -324,8 +427,9 @@
    "kod": "4.2.1.02",
    "turlar": [
     {
-     "nom": "Algoritm xossalari",
+     "nom": "Xossani tavsifidan aniqlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -459,6 +563,118 @@
       {
        "type": "single",
        "difficulty": "easy",
+       "text": "Diskretlik xossasi nimani anglatadi?",
+       "data": {
+        "options": [
+         "algoritm chekli sondagi oddiy ko‘rsatmalardan iborat",
+         "algoritm har doim tez ishlaydi",
+         "algoritm yagona",
+         "algoritm faqat kompyuterda bajariladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Alohida qadamlar.",
+        "Javob: algoritm chekli sondagi oddiy ko‘rsatmalardan iborat."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Algoritm xossasini tavsifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "diskretlik",
+         "tushunarlilik",
+         "aniqlik (determinanlik)",
+         "natijaviylik",
+         "ommaviylik"
+        ],
+        "right": [
+         "har qadam bir xil talqin qilinadi",
+         "algoritm alohida qadamlardan iborat",
+         "har buyruq ijrochining IBT sida bor",
+         "bir turdagi masalalar sinfi uchun yaroqli",
+         "chekli qadamdan keyin natija olinadi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         0,
+         4,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har xossa nomidan uning ma’nosini chiqaring.",
+        "Diskret — bo‘laklar; natijaviylik — natija; ommaviylik — ko‘p masala."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari algoritm xossalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "diskretlik",
+         "natijaviylik",
+         "ommaviylik",
+         "tezkorlik",
+         "chiroylilik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Algoritmning beshta asosiy xossasini eslang.",
+        "Tezkorlik va chiroylilik — xossa emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "1) Har buyruq faqat bitta ma’noga ega. 2) Algoritm bitta tenglama uchun emas, ax + b = c ko‘rinishidagi barcha tenglamalar uchun yaroqli. Bu qaysi xossalar?",
+       "qadamlar": [
+        "Bir ma’nolilik — aniqlik.",
+        "Bir turdagi barcha masalalarga yaroqlilik — ommaviylik."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "diskretlik va natijaviylik",
+         "tushunarlilik va diskretlik",
+         "aniqlik va ommaviylik",
+         "natijaviylik va aniqlik"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Buzilgan xossani topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
        "text": "Bitta masalaning nechta algoritmi bo‘lishi mumkin?",
        "data": {
         "options": [
@@ -587,28 +803,6 @@
         "Buyruq IBT da yo‘q.",
         "Javob: tushunarlilik."
        ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Diskretlik xossasi nimani anglatadi?",
-       "data": {
-        "options": [
-         "algoritm chekli sondagi oddiy ko‘rsatmalardan iborat",
-         "algoritm har doim tez ishlaydi",
-         "algoritm yagona",
-         "algoritm faqat kompyuterda bajariladi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Alohida qadamlar.",
-        "Javob: algoritm chekli sondagi oddiy ko‘rsatmalardan iborat."
-       ]
       }
      ]
     }
@@ -642,8 +836,9 @@
    "kod": "4.2.1.03",
    "turlar": [
     {
-     "nom": "Algoritmni tasvirlash usullari",
+     "nom": "Blok-sxema shakllari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -799,6 +994,109 @@
       {
        "type": "single",
        "difficulty": "easy",
+       "text": "Natijani ekranga chiqarish blok-sxemada qaysi shaklda?",
+       "data": {
+        "options": [
+         "parallelogramm",
+         "oval",
+         "romb",
+         "oltiburchak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Chiqarish — parallelogramm.",
+        "Javob: parallelogramm."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Blok-sxemada bloklar qanday ulanadi?",
+       "data": {
+        "options": [
+         "strelkali chiziqlar bilan",
+         "ranglar bilan",
+         "raqamlar bilan",
+         "ulanmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Yo‘nalish — strelka.",
+        "Javob: strelkali chiziqlar bilan."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Blok-sxema shaklini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "oval",
+         "parallelogramm",
+         "to‘g‘ri to‘rtburchak",
+         "romb",
+         "oltiburchak"
+        ],
+        "right": [
+         "ma’lumot kiritish yoki chiqarish",
+         "boshlanish va tugash",
+         "shart tekshirish",
+         "parametrli takrorlash (sikl)",
+         "hisoblash (amal bajarish)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         4,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har shakl blok-sxemada nima uchun ishlatilishini eslang.",
+        "Romb — shart, parallelogramm — kiritish/chiqarish."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Son kiritilib, uning juft yoki toqligiga qarab «juft» yoki «toq» so‘zi alohida bloklarda chiqariladi. Boshlash va tugash bilan blok-sxemada nechta blok bo‘ladi?",
+       "qadamlar": [
+        "Boshlash, kiritish, shart — 3 ta blok.",
+        "Ikki tarmoqda 2 ta chiqarish bloki va tugash.",
+        "Jami 6 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Algoritmni tasvirlash usullari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
        "text": "Algoritmni grafik tasvirlash usuli qaysi?",
        "data": {
         "options": [
@@ -864,28 +1162,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Natijani ekranga chiqarish blok-sxemada qaysi shaklda?",
-       "data": {
-        "options": [
-         "parallelogramm",
-         "oval",
-         "romb",
-         "oltiburchak"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Chiqarish — parallelogramm.",
-        "Javob: parallelogramm."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Algoritmni tasvirlash usullari to‘g‘ri sanalgan qator?",
        "data": {
@@ -907,26 +1183,51 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Blok-sxemada bloklar qanday ulanadi?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Algoritmni qaysi usullarda tasvirlash mumkin? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "strelkali chiziqlar bilan",
-         "ranglar bilan",
-         "raqamlar bilan",
-         "ulanmaydi"
+         "so‘zli (tabiiy tilda)",
+         "blok-sxema",
+         "dasturlash tilida",
+         "faqat rasm bilan",
+         "faqat formulalar bilan"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Yo‘nalish — strelka.",
-        "Javob: strelkali chiziqlar bilan."
+        "Algoritmni tasvirlashning asosiy uch usulini eslang.",
+        "So‘z, blok-sxema, dastur."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Algoritm to‘rt usulda yozilgan: so‘zlar, formula, blok-sxema va Python matni. Kompyuter qaysi birini to‘g‘ridan-to‘g‘ri ishga tushira oladi?",
+       "qadamlar": [
+        "Kompyuter faqat dasturlash tilidagi formal yozuvni bajaradi.",
+        "Python matnini interpretator bajaradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "blok-sxemani — rasm sifatida",
+         "Python matnini — interpretator orqali",
+         "so‘zli yozuvni — tarjimonsiz",
+         "to‘rttasini ham bir xilda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -960,8 +1261,9 @@
    "kod": "4.2.1.04",
    "turlar": [
     {
-     "nom": "Algoritm turlari",
+     "nom": "Algoritm turini aniqlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1116,28 +1418,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Takrorlanishlar soni oldindan ma’lum bo‘lgan sikl qanday ataladi?",
-       "data": {
-        "options": [
-         "parametrli (sanoqli) sikl",
-         "shartli sikl",
-         "cheksiz sikl",
-         "tarmoqlanish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "for — parametrli.",
-        "Javob: parametrli (sanoqli) sikl."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Mulohaza: «Shartsiz, ketma-ket bajariladigan jarayon takrorlanuvchi algoritmga misol». To‘g‘rimi?",
        "data": {
@@ -1156,6 +1436,112 @@
        "qadamlar": [
         "Takror yo‘q — chiziqli.",
         "Javob: noto‘g‘ri — bu chiziqli algoritm."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sonning juft yoki toqligini aniqlash algoritmi qaysi turga kiradi?",
+       "data": {
+        "options": [
+         "tarmoqlanuvchi",
+         "chiziqli",
+         "takrorlanuvchi",
+         "parametrli sikl"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shartga qarab javob.",
+        "Javob: tarmoqlanuvchi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Algoritmni turi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "to‘g‘ri to‘rtburchak yuzini hisoblash",
+         "kvadrat tenglamani diskriminant ishorasiga qarab yechish",
+         "1 dan 100 gacha sonlar yig‘indisi"
+        ],
+        "right": [
+         "tarmoqlanuvchi",
+         "chiziqli",
+         "takrorlanuvchi (siklik)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Shart bor-yo‘qligi va takror bor-yo‘qligiga qarang.",
+        "Shartsiz — chiziqli; shart — tarmoqlanuvchi; takror — siklik."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi masalalar takrorlanuvchi algoritm bilan yechiladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "n! ni hisoblash",
+         "massiv elementlari yig‘indisi",
+         "sonning raqamlari yig‘indisi",
+         "uchburchak perimetri",
+         "ikki sonni almashtirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Bir xil amal ko‘p marta bajariladimi — shunga qarang.",
+        "Perimetr va almashtirish — chiziqli."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Sikl turlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Takrorlanishlar soni oldindan ma’lum bo‘lgan sikl qanday ataladi?",
+       "data": {
+        "options": [
+         "parametrli (sanoqli) sikl",
+         "shartli sikl",
+         "cheksiz sikl",
+         "tarmoqlanish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "for — parametrli.",
+        "Javob: parametrli (sanoqli) sikl."
        ]
       },
       {
@@ -1225,26 +1611,48 @@
        ]
       },
       {
+       "difficulty": "medium",
+       "text": "Tanasi shartdan qat’i nazar kamida bir marta bajariladigan sikl qaysi?",
+       "qadamlar": [
+        "Shart tanadan keyin tekshirilsa, tana avval bajarilib bo‘ladi.",
+        "Qolganlarida tana biror marta ham bajarilmasligi mumkin."
+       ],
        "type": "single",
-       "difficulty": "easy",
-       "text": "Sonning juft yoki toqligini aniqlash algoritmi qaysi turga kiradi?",
        "data": {
         "options": [
-         "tarmoqlanuvchi",
-         "chiziqli",
-         "takrorlanuvchi",
-         "parametrli sikl"
+         "sharti oldin tekshiriladigan sikl",
+         "parametrli sikl",
+         "sharti keyin tekshiriladigan sikl",
+         "ichma-ich sikl"
         ]
        },
        "answer": {
         "keys": [
-         0
+         2
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "i = 10. Ikki sikl «i < 10 ekan, takrorla» sharti bilan ishlaydi: birinchisida shart oldin, ikkinchisida keyin tekshiriladi. Ularning tanasi necha martadan bajariladi?",
+       "qadamlar": [
+        "Shart 10 < 10 — yolg‘on.",
+        "Oldin tekshirilsa tana bajarilmaydi, keyin tekshirilsa bir marta bajarilib bo‘ladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "1 va 1 marta",
+         "0 va 1 marta",
+         "0 va 0 marta",
+         "1 va 0 marta"
         ]
        },
-       "qadamlar": [
-        "Shartga qarab javob.",
-        "Javob: tarmoqlanuvchi."
-       ]
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -1278,8 +1686,9 @@
    "kod": "4.2.1.05",
    "turlar": [
     {
-     "nom": "Sonni o‘zgartiruvchi ijrochi",
+     "nom": "Dastur natijasini topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1407,6 +1816,89 @@
       },
       {
        "type": "open",
+       "difficulty": "hard",
+       "text": "Ijrochi buyruqlari: 1 — 3 ayir, 2 — kvadratga ko‘tar. 7 sonidan boshlab 1122 dasturi bajarildi. Natija?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "1: 7 → 4; 1: 4 → 1; 2: 1 → 1; 2: 1 → 1.",
+        "Natija: 1."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Ijrochi buyruqlari: 1 — 1 qo‘sh, 2 — 2 ga ko‘paytir. 3 sonidan boshlab dastur bajarildi. Dasturni natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "1212",
+         "2121",
+         "2211",
+         "1122",
+         "2112"
+        ],
+        "right": [
+         "14",
+         "18",
+         "20",
+         "15",
+         "16"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         2,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Buyruqlarni chapdan o‘ngga birma-bir bajaring.",
+        "Masalan, 1212: 3 → 4 → 8 → 9 → 18."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Ijrochi buyruqlari: 1 — 1 qo‘sh, 2 — 2 ga ko‘paytir. 2 sonidan boshlab qaysi dasturlar 10 ni beradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "212",
+         "1112",
+         "2211",
+         "1211",
+         "122"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har dasturni 2 dan boshlab bajaring.",
+        "212 → 10; 1112 → 10; 2211 → 10; 1211 → 8; 122 → 12."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Eng qisqa dasturni topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
        "difficulty": "medium",
        "text": "Ijrochi buyruqlari: 1 — 1 qo‘sh, 2 — 2 ga ko‘paytir. 3 ni 25 ga aylantiradigan eng qisqa dasturdagi buyruqlar soni?",
        "data": {
@@ -1481,19 +1973,19 @@
        ]
       },
       {
+       "difficulty": "easy",
+       "text": "Ijrochi buyruqlari: 1 — 1 ni qo‘sh, 2 — 2 ga ko‘paytir. 1 ni 4 ga aylantiradigan eng qisqa dasturda nechta buyruq bor?",
+       "qadamlar": [
+        "1 → 2 → 4.",
+        "2 ta buyruq (masalan, 22)."
+       ],
        "type": "open",
-       "difficulty": "hard",
-       "text": "Ijrochi buyruqlari: 1 — 3 ayir, 2 — kvadratga ko‘tar. 7 sonidan boshlab 1122 dasturi bajarildi. Natija?",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "1"
-       },
-       "qadamlar": [
-        "1: 7 → 4; 1: 4 → 1; 2: 1 → 1; 2: 1 → 1.",
-        "Natija: 1."
-       ]
+        "value": "2"
+       }
       }
      ]
     }
@@ -1520,8 +2012,9 @@
    "kod": "4.2.1.06",
    "turlar": [
     {
-     "nom": "Qidiruv va saralash algoritmlari",
+     "nom": "Ikkilik qidiruv",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1634,6 +2127,108 @@
       {
        "type": "open",
        "difficulty": "medium",
+       "text": "2000 ta tartiblangan elementda ikkilik qidiruv ko‘pi bilan nechta taqqoslash bajaradi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "2¹⁰ = 1024 < 2001 ≤ 2048 = 2¹¹.",
+        "Javob: 11."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Ikkilik qidiruvni qanday massivda qo‘llash mumkin?",
+       "data": {
+        "options": [
+         "tartiblangan massivda",
+         "istalgan massivda",
+         "faqat juft uzunlikdagi",
+         "faqat manfiy sonlardan iborat"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Yarimlash tartibga tayanadi.",
+        "Javob: tartiblangan massivda."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tartiblangan massiv: 2, 5, 8, 12, 16, 23, 38, 56, 72, 91. Ikkilik qidiruv (o‘rta element: (chap + o‘ng) // 2). Izlanayotgan sonni taqqoslashlar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "16",
+         "5",
+         "23",
+         "91"
+        ],
+        "right": [
+         "3",
+         "1",
+         "2",
+         "4"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har qadamda o‘rta elementni tanlab, yarmini tashlang.",
+        "Birinchi o‘rta — 16 (indeks 4)."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi tasdiqlar ikkilik qidiruv haqida to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "faqat tartiblangan massivda ishlaydi",
+         "har qadamda izlash oralig‘i ikki baravar qisqaradi",
+         "1024 elementli massivda ko‘pi bilan 11 ta taqqoslash kerak",
+         "massivni tartiblash shart emas",
+         "har doim chiziqli qidiruvdan sekin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ikkilik qidiruv oraliqni teng ikkiga bo‘ladi.",
+        "2¹⁰ = 1024, shuning uchun ≈ 10–11 qadam."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Pufakcha saralash va ketma-ket qidiruv",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
        "text": "Pufakcha usuli bilan o‘sish tartibida saralashda 5, 1, 4, 2, 8 massivida nechta o‘rin almashtirish bajariladi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -1705,43 +2300,6 @@
         "Hamma element tekshiriladi.",
         "50 ta."
        ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "2000 ta tartiblangan elementda ikkilik qidiruv ko‘pi bilan nechta taqqoslash bajaradi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "11"
-       },
-       "qadamlar": [
-        "2¹⁰ = 1024 < 2001 ≤ 2048 = 2¹¹.",
-        "Javob: 11."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Ikkilik qidiruvni qanday massivda qo‘llash mumkin?",
-       "data": {
-        "options": [
-         "tartiblangan massivda",
-         "istalgan massivda",
-         "faqat juft uzunlikdagi",
-         "faqat manfiy sonlardan iborat"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Yarimlash tartibga tayanadi.",
-        "Javob: tartiblangan massivda."
-       ]
       }
      ]
     }
@@ -1768,8 +2326,9 @@
    "kod": "4.2.1.07",
    "turlar": [
     {
-     "nom": "Hisoblovchi ijrochi: dasturlar soni",
+     "nom": "Dasturlar sonini topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2011,6 +2570,61 @@
         "N(x) — x dan 22 gacha dasturlar soni; N(22) = 1, N(x) = buyruqlar natijalari bo‘yicha N lar yig‘indisi.",
         "Oxiridan boshlab hisoblaymiz: N(5) = 6."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Ijrochi buyruqlari: 1 — 1 qo‘sh, 2 — 2 ga ko‘paytir. Boshlang‘ich va oxirgi sonni ularni bog‘lovchi turli dasturlar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "2 → 6",
+         "2 → 8",
+         "3 → 10",
+         "1 → 9"
+        ],
+        "right": [
+         "5",
+         "4",
+         "10",
+         "3"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "N(x) = N(x − 1) + N(x / 2) (x juft bo‘lsa) — oxiridan boshlab hisoblang.",
+        "Boshlang‘ich sondan katta sonlar uchun yig‘ib boring."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Ijrochi buyruqlari: 1 — 1 qo‘sh, 2 — 2 ga ko‘paytir. 2 ni 8 ga aylantiradigan dasturlarni belgilang. Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "22",
+         "1111112",
+         "1121",
+         "112",
+         "212"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har dasturni 2 dan boshlab bajaring.",
+        "22 → 8; 1111112 → 16; 1121 → 9; 112 → 8; 212 → 10."
+       ]
       }
      ]
     }
@@ -2030,6 +2644,349 @@
     "qadamlar": [
      "N(x) — x dan 10 gacha dasturlar soni; N(10) = 1, N(x) = buyruqlar natijalari bo‘yicha N lar yig‘indisi.",
      "Oxiridan boshlab hisoblaymiz: N(2) = 7."
+    ]
+   }
+  },
+  {
+   "kod": "4.2.1.08",
+   "turlar": [
+    {
+     "nom": "Eng kam vaqtni topish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Vaqtni tejash",
+        "body": "Ko‘prik: ikkita eng tezi fonarni tashiydi, ikkita eng sekini birga o‘tadi. t1 ≤ t2 ≤ t3 ≤ t4 uchun ikki usuldan kichigi:\n\n- t2 + t1 + t4 + t2 + t2;\n- t4 + t1 + t3 + t1 + t2.\n\nParallel ish: bir vaqtda bajariladigan amallar uchun eng uzuni, ketma-ketlari uchun yig‘indi olinadi. m ta joyga n ta tomon: ⌈n / m⌉ marta."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Ovqat 20 daqiqa pishadi, shu vaqtda 5 daqiqada salat tayyorlanadi. Jami necha daqiqa?",
+        "options": [
+         "20",
+         "25",
+         "15",
+         "5"
+        ],
+        "answer": 0,
+        "why": [
+         "Ishlar parallel — eng uzuni olinadi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Qaysi ishlar parallel, qaysilari ketma-ket ekanini ajrating.",
+        "Parallel — eng kattasi, ketma-ket — yig‘indi.",
+        "Ko‘prikda ikkala usulni hisoblab, kichigini oling."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Choy 7 daqiqada qaynaydi, shu paytda 4 daqiqada buterbrod tayyorlanadi, keyin 10 daqiqa nonushta qilinadi. Eng kamida necha daqiqa kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17"
+       },
+       "qadamlar": [
+        "7 va 4 parallel → 7.",
+        "7 + 10 = 17.",
+        "Javob: 17."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Uch kishi ko‘prikdan 1, 2 va 5 daqiqada o‘tadi. Fonar bitta, bir vaqtda ikki kishi o‘ta oladi. Eng kam vaqt necha daqiqa?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "1 va 2 (2), 1 qaytadi (1), 1 va 5 (5).",
+        "2 + 1 + 5 = 8.",
+        "Javob: 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Tovaga bir vaqtda 2 ta non sig‘adi, har tomoni 1 daqiqada qizaradi. 3 ta nonning ikkala tomonini qizartirish uchun eng kamida necha daqiqa kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Jami 3 · 2 = 6 tomon, bir daqiqada 2 ta tomon.",
+        "6 : 2 = 3 daqiqa (1A 2A, 1B 3A, 2B 3B).",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "To‘rt kishi ko‘prikdan 1, 2, 5 va 10 daqiqada o‘tadi (fonar bitta, ko‘prik ikki kishilik). Eng kam vaqt necha daqiqa?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17"
+       },
+       "qadamlar": [
+        "1-usul: 2 + 1 + 10 + 2 + 2 = 17.",
+        "2-usul: 10 + 1 + 5 + 1 + 2 = 19. Kichigi 17.",
+        "Javob: 17."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A ish 3 soat, B ish 4 soat davom etadi, C ish 2 soat bo‘lib, A va B tugagandan keyin boshlanadi. A va B parallel bajarilsa, loyiha necha soatda tugaydi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "max(3, 4) = 4.",
+        "4 + 2 = 6 soat.",
+        "Javob: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "To‘rt kishi ko‘prikdan 1, 4, 5 va 6 daqiqada o‘tadi (fonar bitta, ko‘prik ikki kishilik). Eng kam vaqt necha daqiqa?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "17"
+       },
+       "qadamlar": [
+        "1-usul: 4 + 1 + 6 + 4 + 4 = 19.",
+        "2-usul: 6 + 1 + 5 + 1 + 4 = 17. Kichigi 17.",
+        "Javob: 17."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "9 ta tangadan biri soxta va yengil. Pallali tarozida uni kafolatli topish uchun eng kamida necha marta tortish kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Har tortish 3 xil natija beradi: 3ᵏ ≥ 9.",
+        "3² = 9 → 2 marta (3/3/3, keyin 1/1/1).",
+        "Javob: 2."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Yosh, miqdor va aqliy tenglamalar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Farq o‘zgarmaydi",
+        "body": "Yosh masalasida ikki kishi yoshining ayirmasi hech qachon o‘zgarmaydi. «Ota + bola = S1, ota + bobo = S2» bo‘lsa, bobo − bola = S2 − S1; bola n yoshga to‘lganda bobo n + (S2 − S1) yoshda.\n\nBoshlar va oyoqlar: hammasi ikki oyoqli desak, ortiqcha oyoqlar : 2 — to‘rt oyoqlilar soni."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Otasi o‘g‘lidan 26 yosh katta. 10 yildan keyin necha yosh katta bo‘ladi?",
+        "options": [
+         "26",
+         "36",
+         "16",
+         "52"
+        ],
+        "answer": 0,
+        "why": [
+         "Yoshlar ayirmasi o‘zgarmaydi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Noma’lumni belgilang va shartlarni tenglama qilib yozing.",
+        "Tenglamalarni bir-biridan ayiring — umumiy noma’lum qisqaradi.",
+        "Javobni shartga qo‘yib tekshiring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Aka 14, uka 9 yoshda. Uka 20 yoshga to‘lganda aka necha yoshda bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "25"
+       },
+       "qadamlar": [
+        "Farq 14 − 9 = 5.",
+        "20 + 5 = 25.",
+        "Javob: 25."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Hovlida tovuq va qo‘ylar bor: 10 bosh, 28 oyoq. Qo‘ylar nechta?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Hammasi tovuq bo‘lsa 20 oyoq; ortiqcha 8.",
+        "8 : 2 = 4 ta qo‘y.",
+        "Javob: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ota va bola yoshlari yig‘indisi 38, ota va bobo yoshlari yig‘indisi 81. Bola 10 yoshga to‘lganda bobo necha yoshda bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "53"
+       },
+       "qadamlar": [
+        "(ota + bobo) − (ota + bola) = bobo − bola = 81 − 38 = 43.",
+        "10 + 43 = 53.",
+        "Javob: 53."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Ona 34, qizi 10 yoshda. Necha yildan keyin ona qizidan 3 marta katta bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "34 + x = 3(10 + x) → 34 + x = 30 + 3x.",
+        "x = 2.",
+        "Javob: 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Shilliqqurt 10 metrli ustunga kunduzi 3 m ko‘tariladi, kechasi 2 m tushadi. U nechanchi kuni tepaga yetadi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Har sutkada +1 m; 7 sutkadan keyin 7 m.",
+        "8-kuni 7 + 3 = 10 m.",
+        "Javob: 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Uch o‘g‘il yoshlarining ko‘paytmasi 36. Yoshlar yig‘indisi aytilganda ham javobni topib bo‘lmadi. «Kichigi yolg‘iz» (eng kichigi bitta) degan ma’lumot yetarli bo‘ldi. Katta o‘g‘il necha yoshda?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Yig‘indi bilan ham aniqlanmagan — ikki variantning yig‘indisi bir xil: 1, 6, 6 va 2, 2, 9 (13).",
+        "Eng kichigi bitta bo‘lgani 1, 6, 6 → kattasi 6.",
+        "Javob: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Ikki xil quti bor: 5 kg va 8 kg. Jami 12 quti, og‘irligi 75 kg. 8 kg li qutilar nechta?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "Hammasi 5 kg: 60 kg, ortiqcha 15.",
+        "15 : 3 = 5 ta.",
+        "Javob: 5."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya savoli",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "hard",
+    "text": "To‘rt kishi tunda ko‘prikdan o‘tishi kerak: Ali 1, Vali 2, Hasan 3, Husan 4 daqiqada o‘tadi. Bitta fonar bor, ko‘prik ikki kishini ko‘taradi, juftlik sekinrog‘ining tezligida yuradi. Eng kamida necha daqiqada o‘tishadi?",
+    "data": {
+     "hint": "Faqat sonni kiriting"
+    },
+    "answer": {
+     "value": "11"
+    },
+    "qadamlar": [
+     "1 va 2 o‘tadi (2), 1 qaytadi (1), 3 va 4 o‘tadi (4), 2 qaytadi (2), 1 va 2 o‘tadi (2).",
+     "2 + 1 + 4 + 2 + 2 = 11 daqiqa.",
+     "Javob: 11."
     ]
    }
   }

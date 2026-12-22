@@ -1,12 +1,13 @@
 {% extends "layouts/panel.html" %}
-{% block title %}{{ _("Tekshiruv navbati") }}{% endblock %}
+{% block title %}{{ _("Ekspert nazorati") }}{% endblock %}
 {% block heading %}<span class="row row-sm"><a class="ml-n10 icon-btn" href="{{ url_for('expert.questions') }}" aria-label="{{ _('Orqaga') }}">{{ icon("arrow-left") }}</a>{{ _("Savollar banki") }}</span>{% endblock %}
 {% block content %}
 {#
-  AI har bir mavzu va dars bo'yicha tuzgan savollar. «Yangi savol» tugmasi yo'q — bu yerda faqat tekshiruv:
-  ekspert savol va javoblarni tahrirlab tasdiqlaydi (savollar bankiga qo'shiladi) yoki rad etadi (o'chiriladi).
+  «Ekspert nazorati» (19.12, avval «Tekshiruv navbati»): har qanday manbadagi tasdiqlanmagan savollar — AI tuzgan,
+  attestatsiya fayllaridan, namunaviy va import. Har turdagi savolning matni, barcha variantlari va to'g'ri javobi ko'rinadi;
+  ekspert tahrirlab tasdiqlaydi (savollar bankiga qo'shiladi) yoki rad etadi (bazadan o'chiriladi).
 #}
-{% call page_head(_("Tekshiruv navbati"), total|string ~ " " ~ _("ta AI savoli tekshiruvni kutmoqda. Tasdiqlangani bankka qo‘shiladi, rad etilgani o‘chiriladi. Ikkinchi model bilan kelishmaganlari birinchi.")) %}
+{% call page_head(_("Ekspert nazorati"), total|string ~ " " ~ _("ta savol ekspert xulosasini kutmoqda. Tasdiqlangani savollar bankiga qo‘shiladi, rad etilgani bazadan o‘chiriladi. Javobi shubhali savollar birinchi.")) %}
   {% if can is not defined or "review" in can %}
   <form action="{{ url_for('expert.queue_ai_import') }}" method="post">{{ csrf() }}
     <button class="btn btn-outline" type="submit">{{ icon("sparkle", "ico-sm") }}{{ _("Yangi AI savollarini olish") }}</button></form>
@@ -30,25 +31,36 @@
            x-data="{ edit: false, opts: {{ q.options|tojson|forceescape }}, right: {{ q.right|tojson|forceescape }}, text: {{ q.text|tojson|forceescape }} }">
     <form action="{{ url_for('expert.queue_decide', qid=q.id) }}" method="post" novalidate
           x-data="rmForm({}, function (j) { gone.push({{ q.id }}); rmToast(j.message); return false; })" x-init="initForm()"
-          @submit.prevent="if ($event.submitter.value !== 'reject' || confirm({{ _('Savol rad etilib, o‘chirilsinmi?')|tojson|forceescape }})) submit($event)">
+          @submit.prevent="if ($event.submitter.value !== 'reject' || confirm({{ _('Savol rad etilib, bazadan o‘chirilsinmi?')|tojson|forceescape }})) submit($event)">
       {{ csrf() }}<input type="hidden" name="type" value="{{ q.kind }}">
       <div class="card-head">
         {# Savol qaysi mavzu va qaysi darsga tegishli — aniq ko'rsatiladi #}
         <div class="stack q-where">
           <div class="row row-sm wrap small">
-            <span class="ai-mark u-w-20 u-h-20 u-r-6"><svg class="ico u-w-12 u-h-12"><use href="#i-sparkle"/></svg></span>
+            {% if q.source == "ai" %}<span class="ai-mark u-w-20 u-h-20 u-r-6"><svg class="ico u-w-12 u-h-12"><use href="#i-sparkle"/></svg></span>{% endif %}
             <span class="pk pk-topic">{{ icon("book", "ico-sm") }}{{ _("Bo‘lim") }}</span><b>{{ q.section }}</b>
             <span class="pk pk-lesson">{{ icon("note", "ico-sm") }}{{ _("Mavzu") }}</span><b>{{ q.topic }}</b> <span class="muted">· {{ _("Dars") }}: {{ q.subtopic }}</span>
           </div>
-          <span class="xs muted">{{ _("AI yaratgan") }} · <span class="num">{{ q.created.strftime("%d.%m.%Y") }}</span> · {{ _(q.level) }} · {{ kinds[q.kind] }}</span>
+          <span class="xs muted">{{ {"ai": _("AI yaratgan"), "att": _("Attestatsiya savoli"), "import": _("Namunaviy / import"), "expert": _("Ekspert yozgan"), "template": _("Shablon")}.get(q.source, q.source) }} · <span class="num">{{ q.created.strftime("%d.%m.%Y") }}</span> · {{ _(q.level) }} · {{ kinds[q.kind] }}</span>
         </div>
+        <div class="row row-sm">
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('expert.editor', id=q.id, qaytish=url_for('expert.queue')) }}">{{ _("To‘liq tahrir") }}</a>
         <button class="btn btn-ghost btn-sm" type="button" @click="edit = !edit" :aria-pressed="edit">{{ icon("edit", "ico-sm") }}<span x-text="edit ? {{ _('Ko‘rish')|tojson|forceescape }} : {{ _('Tahrirlash')|tojson|forceescape }}">{{ _("Tahrirlash") }}</span></button>
+        </div>
       </div>
       <div class="card-pad stack stack-sm">
         <p class="strong" x-show="!edit" x-text="text">{{ q.text }}</p>
         <textarea class="textarea" name="text" x-show="edit" x-cloak x-model="text" aria-label="{{ _('Savol matni') }}" aria-describedby="q{{ q.id }}-text-err"></textarea>
         {{ field_error("text", {}, "q" ~ q.id ~ "-") }}
         {{ q.media }}
+        {% if q.image %}<img class="q-image" src="{{ url_for('static', filename=q.image) }}" alt="" loading="lazy">{% endif %}
+        {% if q.att %}
+        <p class="row row-sm wrap small">
+          {% if q.att.agree is sameas false %}<span class="badge badge-red">{{ icon("alert", "ico-sm") }}{{ _("Fayldagi kalit AI javobi bilan farq qiladi") }}</span>
+          {% elif q.att.key_src == "ai" %}<span class="badge">{{ _("Faylda kalit yo‘q — javob AI yechimidan") }}</span>{% endif %}
+          {% if q.att.session %}<span class="muted">{{ _("Sessiya") }}: {{ q.att.session }}</span>{% endif %}
+        </p>
+        {% endif %}
         {% if q.ai_check %}{% set c = q.ai_check %}
         {# Ikkinchi model (boshqa oila) savolni kalitni ko'rmasdan yechgan: javobi kalitga mos kelmasa — «muammoli» #}
         <p class="row row-sm wrap small">
@@ -58,6 +70,9 @@
           {% if c.answer and c.verdict != "tayyor" %}<span class="muted">{{ _("Uning javobi:") }} <b>{{ c.answer }}</b>{% if c.model %} · {{ c.model }}{% endif %}</span>{% endif %}
         </p>
         {% endif %}
+        {% if q.kind == "ochiq" %}<p class="xs muted">{{ _("Ochiq savol — to‘g‘ri javob:") }}</p>
+        {% elif q.kind == "moslash" %}<p class="xs muted">{{ _("Moslashtirish — to‘g‘ri juftliklar (o‘zgartirish: «To‘liq tahrir»):") }}</p>
+        {% elif q.kind == "kop" %}<p class="xs muted">{{ _("Bir nechta to‘g‘ri javobli savol") }}</p>{% endif %}
         <ul class="list-reset ans-list">
           <template x-for="(o, i) in opts" :key="i">
             <li class="ans" :class="right.includes(i) && 'ans-right'">
@@ -87,16 +102,27 @@
     </form>
   </article>
   {% else %}
-  <div class="card empty"><span class="empty-ico">{{ icon("check", "ico-lg") }}</span><h2>{{ _("Navbat bo‘sh") }}</h2><p class="muted">{{ _("Barcha AI savollari ko‘rib chiqildi.") }}</p></div>
+  <div class="card empty"><span class="empty-ico">{{ icon("check", "ico-lg") }}</span><h2>{{ _("Hammasi ko‘rib chiqildi") }}</h2><p class="muted">{{ _("Ekspert xulosasini kutayotgan savol yo‘q.") }}</p></div>
   {% endfor %}
 
   {% if pages > 1 %}
   <nav class="pager" aria-label="{{ _('Sahifalar') }}">
     <a class="btn btn-outline btn-sm {{ 'disabled' if page == 1 }}" href="{{ url_for('expert.queue', sahifa=page - 1, **f) }}" aria-label="{{ _('Oldingi sahifa') }}">{{ icon("arrow-left", "ico-sm") }}</a>
+    {# Ixcham (21.12): birinchi, oxirgi va joriy ± 2 sahifa; orasi «…» #}
+    {% set ns = namespace(gap=false) %}
     {% for p in range(1, pages + 1) %}
+    {% if p == 1 or p == pages or (p - page)|abs <= 2 %}{% set ns.gap = false %}
     <a class="btn btn-sm {{ 'btn-primary' if p == page else 'btn-ghost' }}" href="{{ url_for('expert.queue', sahifa=p, **f) }}" {{ 'aria-current=page' if p == page }}>{{ p }}</a>
+    {% elif not ns.gap %}{% set ns.gap = true %}<span class="muted pager-gap" aria-hidden="true">…</span>{% endif %}
     {% endfor %}
     <a class="btn btn-outline btn-sm {{ 'disabled' if page == pages }}" href="{{ url_for('expert.queue', sahifa=page + 1, **f) }}" aria-label="{{ _('Keyingi sahifa') }}">{{ icon("arrow-right", "ico-sm") }}</a>
+    {% if pages > 7 %}
+    <form class="row row-sm" method="get" action="{{ url_for('expert.queue') }}">
+      {% for k, v in f.items() %}{% if v not in (none, "") %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
+      <input class="input input-sm num pager-jump" type="number" name="sahifa" min="1" max="{{ pages }}" value="{{ page }}" aria-label="{{ _('Sahifa raqami') }}">
+      <button class="btn btn-outline btn-sm" type="submit">{{ _("O‘tish") }}</button>
+    </form>
+    {% endif %}
     <span class="xs muted">{{ (page - 1) * 5 + 1 }}–{{ [page * 5, found]|min }} / {{ found }}</span>
   </nav>
   {% endif %}

@@ -37,6 +37,7 @@ from . import attempts as at
 from . import generator, seen
 from . import settings as conf
 from .scoring import PASS_MIN
+from .typed_answer import of_types
 
 STAGED = {"diagnostic", "interim", "weekly", "optional", "monthly", "final"}
 # Ixtiyoriy testlar faqat o'zlashtirilgan mavzulardan: bunday mavzu bo'lmaguncha ochilmaydi
@@ -241,7 +242,7 @@ def _available(user_id: int, *, difficulty=None, types=None) -> dict[int, int]:
     Nashr qilingan mavzular, weight > 0 va tasdiqlangan (yoki AI zahirasida) savoli bor kichik mavzular; hech narsa
     qolmagani kirmaydi."""
     fits = [c for c in (Question.difficulty == difficulty if difficulty else None,
-                        Question.type.in_(types) if types else None) if c is not None]
+                        of_types(types) if types else None) if c is not None]
     new = func.count(Question.id).filter(seen.is_new(user_id), *(fits or [true()]))
     q = (select(Subtopic.id, Subtopic.generators, new)
          .join(Question, Question.subtopic_id == Subtopic.id).join(Topic, Topic.id == Subtopic.topic_id)
@@ -362,6 +363,23 @@ def _staged(user_id, subtopics: set[int] | None, *, n: int | None) -> tuple[list
     return parts, levels
 
 
+def one_per_lesson(user_id: int, sids: list[int]) -> list[at.Picked]:
+    """Mavzu testi (18.12): har darsdan bitta savol — darsning tasodifiy turidan (yangi savol bo'lmasa boshqa turidan)."""
+    out: list[at.Picked] = []
+    for sid in sids:
+        got = _by_type(user_id, [sid])
+        if got:
+            out.append(random.choice(got))
+            continue
+        # 20.12: masala turi yo'q dars — darsning o'z tasdiqlangan savolidan (yangisi, bo'lmasa eng eskisi)
+        from . import lesson_flow as lf
+        have = {p.question_id for p in out}
+        q = lf._pick_own(user_id, sid, have)
+        if q is not None:
+            out.append(at.Picked(q.id, q.version, q.subtopic_id, q.type, q.time_limit_s or at.DEFAULT_SECONDS))
+    return out
+
+
 def _by_type(user_id: int, sids: list[int], at_least: int = 0) -> list[at.Picked]:
     """Dars oqimi (masala turlari) darslari uchun: har turdan bitta yangi savol — bankdan, bo'lmasa turning generatori.
     at_least (dars testi, 08.12): savollar kamida shuncha — qo'shimchasi avval dars attestatsiya savoli turidan
@@ -471,7 +489,7 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
         if sub is None or not sub.topic.is_published:
             raise Unavailable(_("Dars topilmadi") if subtopic_id else all_done)
         from . import lesson_flow as lf
-        if lf.with_flow([sub.id]):
+        if lf.typed([sub.id]):
             # Dars oqimi: test turlar o'zlashtirilgach (dars rejasi 06.12), har turdan bittadan savol
             st = lf.state(user_id, sub.id, create=False)
             if st is None or not st.done:
@@ -489,12 +507,18 @@ def build(user_id: int, kind: str, *, topic_id: int | None = None, subtopic_id: 
         from .catalog import lessons_by_topic
         lessons = len(lessons_by_topic(tid).get(tid, []))
         from . import lesson_flow as lf
-        flow = lf.with_flow(mine)                    # dars oqimi darslari: har turdan bittadan savol (06.12)
-        typed = _by_type(user_id, sorted(flow)) if flow else []
-        avail = {s: c for s, c in avail.items() if s not in flow}
+        flow = lf.typed(mine)                    # dars oqimi darslari: har darsdan bittadan savol (18.12)
+        from . import progress as pr
+        again = pr.retest(db.session.get(UserTopicProgress, (user_id, tid)))
+        retesting = bool(again & flow)
+        if retesting:                                # oldingi mavzu testida xato qilingan darslar — faqat ular
+            flow = again & flow
+        typed = one_per_lesson(user_id, sorted(flow)) if flow else []
+        avail = {} if retesting else {s: c for s, c in avail.items() if s not in flow}
+        all_flow = lf.typed(mine)
         weak = [s for s in weak_subtopics(user_id, tid) if s in avail]
         order = weak + [s for s in avail if s not in weak]
-        plan = allocate(2 * (lessons - len(flow) if lessons else len(avail)), order, avail) if avail else {}
+        plan = allocate(2 * (lessons - len(all_flow) if lessons else len(avail)), order, avail) if avail else {}
         rest = at.pick_questions(user_id, {s: plan[s] for s in avail if s in plan}) if plan else []
         spec = Spec(kind, [typed + rest], topic_id=tid)
     elif kind in ("daily", "errors"):

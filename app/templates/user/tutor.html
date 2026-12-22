@@ -52,6 +52,8 @@
           <div class="body">
             <div x-html="m.html"></div>
             <div class="msg-tools u-mt-8">
+              {# RAG-first (20.12): bazadan javob — model chaqirilmagan; «AI bilan batafsil» shu savolni LLM'ga yuboradi #}
+              <button class="btn btn-outline btn-sm" type="button" x-show="m.deep" x-cloak :disabled="busy" @click="deeper(m)">{{ icon("sparkle", "ico-sm") }}{{ _("AI bilan batafsil") }}</button>
               <button class="icon-btn" type="button" aria-label="{{ _('Nusxa olish') }}" @click="navigator.clipboard && navigator.clipboard.writeText($el.closest('.body').innerText); rmToast({{ _('Nusxalandi')|tojson|forceescape }})">{{ icon("copy", "ico-sm") }}</button>
               <button class="icon-btn" type="button" aria-label="{{ _('Foydali') }}">{{ icon("thumb", "ico-sm") }}</button>
             </div>

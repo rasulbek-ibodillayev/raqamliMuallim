@@ -27,7 +27,7 @@ def lesson_links(rows) -> dict:
                                                                           ContentBlock.is_active.is_(True)).distinct()))
     return {sid: url_for("user.lesson_flow", sid=sid) if sid in flow
             else url_for("user.lesson_topic", topic_id=tid, _anchor=f"k{sid}") if sid in blocks
-            else url_for("user.topic", topic_id=tid) for sid, tid in tids.items()}
+            else url_for("user.lesson_topic", topic_id=tid) for sid, tid in tids.items()}
 
 
 def _recommended():
@@ -37,7 +37,7 @@ def _recommended():
     rows = catalog.recommended_lessons(current_user.id)
     for r in rows:
         r["url"] = (url_for("user.lesson_topic", topic_id=r["topic_id"], qayta=r["rid"], _anchor=f"k{r['sid']}") if r["has_lesson"]
-                    else url_for("user.topic", topic_id=r["topic_id"]))
+                    else url_for("user.lesson_topic", topic_id=r["topic_id"]))
     return rows
 
 
@@ -114,8 +114,9 @@ def home():
     # Diagnostika taklifi (qabul qilish yoki rad etish) — namunadan ham oldin: yangi o'qituvchi uni albatta ko'rsin
     if current_user.starting:
         return diagnostic()
+    notice_6m = session.pop("notice_6m", False)
     if _sample("holat", "yangi", "qadam", "dam", "pwa"):
-        return render_template("user/home.html", motto=motto, recommended=_recommended(), **_sample_home())
+        return render_template("user/home.html", motto=motto, recommended=_recommended(), notice_6m=notice_6m, **_sample_home())
     p = _my_plan()
     nx = pl.next_step(p)
     nx["url"] = _item_url(nx)
@@ -126,7 +127,7 @@ def home():
     steps, done_steps = _onboarding(p) if new_user else ([], 0)
     return render_template("user/home.html", motto=motto, r=pl.readiness(current_user, p), rstate=m.READINESS_STATE, nx=nx,
                            today=today, today_sub=p.current["name"] if p.current else None, onboarding=steps,
-                           done_steps=done_steps, new_user=new_user, recommended=_recommended())
+                           done_steps=done_steps, new_user=new_user, recommended=_recommended(), notice_6m=notice_6m)
 
 
 def _onboarding(p):
@@ -251,21 +252,46 @@ def knowledge():
 
 @bp.get("/bilim/<int:topic_id>")
 def topic(topic_id):
-    """Mavzu: kichik mavzular va foydalanuvchining ular bo'yicha natijasi (bazadan)."""
-    from flask import abort
-    from flask_login import current_user
+    """«Mavzu natijasi» sahifasi olib tashlandi (20.12): holat va foizlar «O'quv reja»da, darslar — mavzuning darslar
+    ro'yxatida. Eski havolalar (qidiruv, test natijasi, xatolar) shu ro'yxatga yo'naltiriladi."""
+    from flask import redirect
+    return redirect(url_for("user.lesson_topic", topic_id=topic_id), 301)
 
+
+def _lesson_states(user_id: int, topic_id: int):
+    """(darslar, {dars: done | wait | current | locked}, boshlangan darslar): birinchi o'tilmagan dars — joriy, undan
+    keyingilari yopiq; wait — testi hali tayyor emas. Mavzu sahifasi ham, darsga kirish ham shu qoidadan foydalanadi."""
+    from sqlalchemy import func, select
+
+    from ..extensions import db
+    from ..models import Subtopic, UserTopicProgress
     from ..services import catalog
-    t = catalog.topic_view(topic_id, current_user.id)
-    if t is None:
-        abort(404)
-    return render_template("user/topic.html", t=t, status=m.STATUS, pass_pct=catalog.PASS_PCT)
+    from ..services import lesson_flow as lf
+    from ..services.progress import redo, skipped
+    subs = db.session.scalars(select(Subtopic).where(Subtopic.topic_id == topic_id, func.coalesce(Subtopic.code, "").not_like("%.K"))
+                              .order_by(Subtopic.position, Subtopic.id)).all()
+    prow = db.session.get(UserTopicProgress, (user_id, topic_id))
+    scores = catalog.lesson_scores(user_id, topic_id)
+    started = lf.progress(user_id, [x.id for x in subs])
+    done_ids = (skipped(prow) | {sid for sid, pct in scores.items() if pct is not None and pct >= m.PASS_MIN}
+                | {sid for sid, st in started.items() if st["done"]}) - redo(prow)
+    ready = lf.with_flow([x.id for x in subs])
+    states, cur = {}, None
+    for x in subs:
+        if x.id in done_ids:
+            states[x.id] = "done"
+        elif x.id not in ready:
+            states[x.id] = "wait"
+        else:
+            states[x.id] = "locked" if cur else "current"
+            cur = cur or x.id
+    return subs, states, set(started)
 
 
 @bp.route("/oqim/<int:sid>", methods=["GET", "POST"])
 def lesson_flow(sid):
-    """Dars oqimi masala turlari bo'yicha (services/lesson_flow.py): kirish savoli → nazariya → usul → yarim yechilgan →
-    to'liq masala; turlar tugagach dars testi. POST — javob yoki «Davom etish», keyin shu sahifaga qaytadi."""
+    """Dars oqimi (services/lesson_flow.py, 20.12): test → xato bo'lsa dars videosi → yangi test, to'g'ri javobgacha.
+    POST — javob, «Video darsni ko'rish», «Yangi test» yoki «Takrorlash», keyin shu sahifaga qaytadi."""
     from flask import abort, redirect
     from flask_login import current_user
 
@@ -274,156 +300,57 @@ def lesson_flow(sid):
     from ..services import lesson_flow as lf
     sub = db.session.get(Subtopic, sid)
     topic = db.session.get(Topic, sub.topic_id) if sub else None
-    if sub is None or not topic.is_published or not lf.types_of(sid):
+    if sub is None or not topic.is_published:
         abort(404)
+    states, started = _lesson_states(current_user.id, topic.id)[1:]
+    if states.get(sid) == "locked" and sid not in started:    # 22.12: yopiq dars manzil orqali ham ochilmaydi
+        from flask import flash
+        flash(_("Bu dars hali yopiq: oldingi dars o‘tilgach ochiladi"))
+        return redirect(url_for("user.lesson_topic", topic_id=topic.id, _anchor=f"k{sid}"))
     if request.method == "POST":
         if request.form.get("action") == "qayta":          # «Takrorlash»: dars boshidan, oldingi natijalarsiz
             lf.restart(current_user.id, sid)
         else:
             lf.act(current_user.id, sid, request.form)
+        if request.form.get("action") == "chiqish":        # «Testdan chiqish»: vaqt to'xtadi, test «Testlar»da kutadi
+            from flask import flash
+            flash(_("Test to‘xtatildi. Uni «Testlar» bo‘limidan yoki dars sahifasidan davom ettirishingiz mumkin"))
+            return redirect(url_for("user.lesson_topic", topic_id=topic.id, _anchor=f"k{sid}"))
         return redirect(url_for("user.lesson_flow", sid=sid))
-    return render_template("user/lesson_flow.html", v=lf.screen(current_user.id, sid), sub=sub, topic=topic, tts_on=_tts_on())
+    return render_template("user/lesson_flow.html", v=lf.screen(current_user.id, sid, request.host_url), sub=sub, topic=topic,
+                           resources=lf.resources(sid))
 
 
 @bp.get("/dars/<int:topic_id>")
 def lesson_topic(topic_id):
-    """Mavzu darsi: kichik mavzular va ularning bloklari bazadan (content_blocks)."""
+    """Mavzu (20.12): darslar ro'yxati — o'tilgan, joriy (test → video → yangi test) va yopiq; ekspert qo'shgan qo'shimcha
+    manbalar; hamma dars o'tilgach — mavzu testi. Joriy darsdan keyingilari u o'tilmaguncha yopiq."""
     from flask import abort
-
-    from ..services import catalog
     from flask_login import current_user
-    lesson = catalog.lesson_view(topic_id)
-    if lesson is None or not lesson["parts"]:
-        abort(404)
-    # Har dars testining eng yaxshi natijasi: joriy dars testi ≥ 70% bo'lmaguncha keyingi darslar ko'rsatilmaydi
-    scores = catalog.lesson_scores(current_user.id, topic_id)
-    pcts = [scores.get(p["id"]) for p in lesson["parts"]]
-    # Savoli yo'q dars testsiz: u keyingi darslarni to'smaydi
-    testable = {x["id"]: x["testable"] for x in catalog.lessons_by_topic(topic_id).get(topic_id, [])}
-    # Diagnostikada to'g'ri javob berilgan dars (progress.skipped) o'tilgan hisoblanadi — keyingilarini to'smaydi
+
     from ..extensions import db
-    from ..models import UserTopicProgress
-    from ..services.progress import redo, skipped
-    prow = db.session.get(UserTopicProgress, (current_user.id, topic_id))
-    known = skipped(prow)
-    again = redo(prow)                        # mavzu testida xato qilingan darslar — qayta o'zlashtiriladi
-    pcts = [None if p["id"] in again else pct for p, pct in zip(lesson["parts"], pcts)]
-    gate = [pct if testable.get(p["id"]) and p["id"] not in known else 100 for p, pct in zip(lesson["parts"], pcts)]
-    # Oflayn paket (static/js/offline.js yuklaydi): hamma dars sahifada, keyingisi qurilmada dars testi yakunlangach ochiladi
-    pack = None
-    if request.headers.get("X-RM-Pack") == "1":
-        from ..services import offline
-        pack = {sid: url_for("test.attempt", attempt_uuid=u) for sid, u in offline.page_tests(current_user.id, topic_id).items()}
-    # Ekspert tasdiqlagan yechish usullari (13e) — AI xizmatidan, keshlangan; xizmat ishlamasa blok chiqmaydi
-    from ..services import solution_review
-    ways = solution_review.methods([p["code"] for p in lesson["parts"] if p.get("code")])
-    from ..services import lesson_flow as lf
-    flows = lf.progress(current_user.id, [p["id"] for p in lesson["parts"] if p.get("flow")])
-    return render_template("user/lesson_topic.html", lesson=lesson, pcts=pcts, testable=testable, pack=pack, ways=ways, known=known,
-                           flows=flows,
-                           open_n=len(gate) if pack is not None else open_lessons(gate), gate=gate, pass_min=m.PASS_MIN,
-                           rids=catalog.lesson_result_ids(current_user.id, topic_id),
-                           all_passed=all(p is not None and p >= m.PASS_MIN for p in gate), tts_on=_tts_on(),
-                           relearn=_relearn_round(topic_id))
-
-
-def _relearn_round(topic_id: int) -> str | None:
-    """Rejim qayta so'raladigan holat belgisi: «Qayta o'zlashtirish» havolasidan kelgan (?qayta=<natija>) yoki mavzu
-    «qayta o'zlashtirish»da (sababchi test). Har belgi uchun bir marta so'raladi (teacher.js)."""
-    from flask_login import current_user
-
+    from ..models import Section, Topic, UserTopicProgress
     from ..services import catalog
-    q = request.args.get("qayta", type=int)
-    return f"q{q}" if q and 0 < q < 2 ** 31 else catalog.relearn_token(current_user.id, topic_id)
-
-
-def _tts_on() -> bool:
-    from ..services import tts
-    return tts.enabled()
-
-
-@bp.post("/dars/tushuntir")
-def lesson_explain():
-    """«O'qituvchi rejimi»: «Tushunmadim» — vizual blokni AI boshqa usulda tushuntiradi (services/ai_tutor.py).
-    Kirish: {"block": id, "n": 1..3}. Javob: {ok, text} yoki {ok: false, error, tutor}."""
-    from flask import jsonify
-    from flask_login import current_user
-
-    from ..services import ai_tutor, limits
-    body = request.get_json(silent=True) or {}
-    try:                                   # dars bloki — son; dars oqimi nazariyasi bloki — «t<tur>-<n>»
-        raw = body.get("block")
-        block_id = raw if isinstance(raw, str) and ai_tutor.FLOW_REF.match(raw) else int(raw)
-        n = int(body.get("n") or 1)
-    except (TypeError, ValueError):
-        return jsonify(ok=False, error=_("So‘rov noto‘g‘ri")), 400
-    found = ai_tutor.find_block(block_id)
-    if found is None:
-        return jsonify(ok=False, error=_("Blok topilmadi")), 404
-    tutor = url_for("user.tutor", mavzu=found[2].title, q=_("«%(t)s» darsidagi %(k)sni boshqacha tushuntiring",
-                                                             t=found[1].title, k=ai_tutor.KIND_NAME[found[0].kind].split(" (")[0]))
-    r = limits.take(("explain", current_user.id))
-    if r.blocked:
-        return jsonify(ok=False, error=_("Bir soatda juda ko‘p so‘raldi. %(t)s keyin urinib ko‘ring",
-                                         t=limits.wait_text(r.wait)), tutor=tutor), 429
-    try:
-        text = ai_tutor.explain(block_id, max(1, min(ai_tutor.TRIES, n)), current_user.id)
-    except ai_tutor.Unavailable as e:
-        limits.refund(("explain", current_user.id))
-        msg = {"off": _("AI tutor hozir ulanmagan"), "busy": _("AI tutor hozir band")}.get(e.reason, _("AI tutor javob bera olmadi"))
-        return jsonify(ok=False, error=msg + ". " + _("AI tutor sahifasida so‘rab ko‘ring"), tutor=tutor), 503
-    return jsonify(ok=True, text=text, last=n >= ai_tutor.TRIES, tutor=tutor)
-
-
-@bp.post("/ovoz")
-def lesson_voice():
-    """Server ovozi (services/tts.py): {"topic", "text", "fmt": webm|mp3, "block"?} → {ok, url}. Qurilmada o'zbekcha ovoz
-    bo'lmaganda pleyer har bo'lak uchun so'raydi; ovoz bir marta yaratiladi, keyin keshdan."""
-    from flask import jsonify
-    from flask_login import current_user
-
-    from ..services import limits, tts
-    body = request.get_json(silent=True) or {}
-    try:
-        topic_id = int(body.get("topic"))
-        block_id = int(body["block"]) if body.get("block") not in (None, "") else None
-    except (TypeError, ValueError):
-        return jsonify(ok=False, error="bad"), 400
-    text, fmt = body.get("text"), body.get("fmt") if body.get("fmt") in tts.FORMATS else "webm"
-    if not isinstance(text, str):
-        return jsonify(ok=False, error="bad"), 400
-    h = tts.text_hash(text, fmt)
-    asset = tts.by_hash(h)
-    if asset is None or not tts.file_path(asset).is_file():          # yangi yaratiladi — limit sanaladi
-        r = limits.take(("tts", current_user.id))
-        if r.blocked:
-            return jsonify(ok=False, error="limit"), 429
-    try:
-        asset, _new = tts.get(topic_id, text, fmt, block_id)
-    except tts.Rejected:
-        return jsonify(ok=False, error="text"), 403
-    except tts.Unavailable as e:
-        limits.refund(("tts", current_user.id))
-        return jsonify(ok=False, error=e.reason), 503
-    return jsonify(ok=True, url=url_for("user.lesson_voice_file", name=f"{asset.text_hash}.{asset.path.rsplit('.', 1)[-1]}"))
-
-
-@bp.get("/ovoz/<name>")
-def lesson_voice_file(name):
-    """Ovoz fayli: nomi — mazmun xeshi, o'zgarmaydi (brauzer bir yil keshlaydi)."""
-    from flask import abort, send_file
-
-    from ..services import tts
-    h, _sep, ext = name.partition(".")
-    asset = tts.by_hash(h)
-    if asset is None or ext not in tts.FORMATS or not asset.path.endswith("." + ext):
+    from ..services import lesson_flow as lf
+    from ..services.progress import skipped
+    topic = db.session.get(Topic, topic_id)
+    if topic is None or not topic.is_published:
         abort(404)
-    path = tts.file_path(asset)
-    if not path.is_file():
+    subs, states, started = _lesson_states(current_user.id, topic_id)
+    if not subs:
         abort(404)
-    resp = send_file(path, mimetype=tts.FORMATS[ext][1], max_age=365 * 86400, conditional=True)
-    resp.headers["Cache-Control"] = "private, max-age=31536000, immutable"
-    return resp
+    scores = catalog.lesson_scores(current_user.id, topic_id)
+    known, flow_pct = skipped(db.session.get(UserTopicProgress, (current_user.id, topic_id))), lf.passed_pcts(current_user.id)
+    lessons = []
+    for x in subs:
+        state = states[x.id]
+        # o'zlashtirish foizi (20.12): dars oqimi testidan; diagnostikada to'g'ri javob — 100%; eski dars testi — eng yaxshisi
+        pct = flow_pct.get(x.id, scores.get(x.id, 100 if x.id in known else None)) if state == "done" else None
+        lessons.append({"id": x.id, "code": x.code, "title": x.title, "state": state, "video": bool(x.video_url),
+                        "started": x.id in started, "pct": pct})
+    section = db.session.get(Section, topic.section_id)
+    return render_template("user/lesson_topic.html", topic=topic, section=section, lessons=lessons,
+                           all_done="current" not in states.values() and "done" in states.values())
 
 
 @bp.get("/reja")
@@ -529,7 +456,9 @@ def tutor_solution(ref):
 
 @bp.post("/tutor/savol")
 def tutor_ask():
-    """AI tutor savoli: {q, tarix?} → {ok, stream} (brauzer EventSource ochadi) yoki {ok: false, error}."""
+    """AI tutor savoli: {q, tarix?, llm?} → {ok, answer} (savollar bankidan tayyor javob), {ok, stream} (brauzer EventSource
+    ochadi: AI xizmati avval darslikdan, topmasa LLM) yoki {ok: false, error}. RAG-first (20.12): suhbat boshidagi savol
+    avval bankdan qidiriladi; suhbat davomi va «AI bilan batafsil» (llm: true) — to'g'ridan-to'g'ri AI xizmatiga."""
     from flask import jsonify
     from flask_login import current_user
 
@@ -538,12 +467,17 @@ def tutor_ask():
     q = body.get("q")
     if not isinstance(q, str) or not q.strip() or len(q) > ai_tutor.MAX_QUESTION:
         return jsonify(ok=False, error=_("Savol bo‘sh yoki juda uzun")), 400
+    llm = body.get("llm") is True
+    if not llm and not ai_tutor._history(body.get("tarix")):
+        found = ai_tutor.bank_answer(q)
+        if found is not None:                        # bazadan: model chaqirilmaydi, limitlar kamaymaydi
+            return jsonify(ok=True, answer=found)
     r = limits.take(("tutor", current_user.id))
     if r.blocked:
         return jsonify(ok=False, error=_("Bir soatda juda ko‘p so‘raldi. %(t)s keyin urinib ko‘ring",
                                          t=limits.wait_text(r.wait))), 429
     try:
-        stream = ai_tutor.start_answer(q, body.get("tarix"), _current_topic_name(), current_user.id)
+        stream = ai_tutor.start_answer(q, body.get("tarix"), _current_topic_name(), current_user.id, llm=llm)
     except ai_tutor.Unavailable as e:
         limits.refund(("tutor", current_user.id))
         msg = {"off": _("AI tutor hozir ulanmagan"), "busy": _("AI tutor hozir band, birozdan keyin urinib ko‘ring")}
@@ -563,68 +497,13 @@ def tutor_stream(token):
     return Response(lines, mimetype="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
-# Kod muhiti (09.12): JavaScript, HTML/CSS, Python, SQL — darsdan tashqari mashq qilish uchun (partials/blocks.html «sandbox»)
-SANDBOX_SAMPLES = (
-    ("js", "JavaScript", """let sonlar = [3, 7, 2, 9];
-let yig = 0;
-for (let x of sonlar) {
-    yig += x;
-}
-console.log("Yig‘indi:", yig);
-console.log("Eng kattasi:", Math.max(...sonlar));"""),
-    ("python", "Python", """sonlar = [3, 7, 2, 9]
-print("Yig‘indi:", sum(sonlar))
-for i, x in enumerate(sonlar, 1):
-    print(i, x * x)"""),
-    ("html", "HTML / CSS", """<h2 style="color: #2563eb">Salom, dunyo!</h2>
-<p>Bu <b>HTML</b> sahifa.</p>
-<ol>
-  <li>Birinchi</li>
-  <li>Ikkinchi</li>
-</ol>"""),
-    ("sql", "SQL", """CREATE TABLE oquvchi (id INTEGER PRIMARY KEY, ism TEXT, sinf INTEGER, ball INTEGER);
-INSERT INTO oquvchi (ism, sinf, ball) VALUES
-  ('Ali', 9, 85), ('Vali', 10, 92), ('Gulnora', 9, 78), ('Sardor', 11, 95);
-SELECT ism, ball FROM oquvchi WHERE sinf >= 10 ORDER BY ball DESC;"""),
-)
-
-
-@bp.route("/attestatsiya-natija", methods=["GET", "POST"])
-def att_result():
-    """Haqiqiy attestatsiya natijasi (09.12): sayt bashoratini tekshirish va esida qolgan savollar (admin tahlili)."""
-    from datetime import date
-
-    from flask_login import current_user
-    from sqlalchemy import select
-
-    from ..extensions import db
-    from ..models import AttResult
-    from ..services import att_intake as ai
-    mine = db.session.scalars(select(AttResult).where(AttResult.user_id == current_user.id).order_by(AttResult.created_at.desc())).all()
-    if request.method == "GET":
-        return render_template("user/att_result.html", mine=mine, site=ai.site_pct(current_user.id), today=date.today().isoformat())
-    errors = {}
-    try:
-        exam_date = date.fromisoformat(field("sana"))
-        if exam_date > date.today() or exam_date.year < 2018:
-            raise ValueError
-    except ValueError:
-        errors["sana"] = _("Attestatsiya sanasini kiriting")
-    score = field("ball")
-    if not (score.isdigit() and 0 <= int(score) <= 100):
-        errors["ball"] = _("Ballni foizda kiriting (0–100)")
-    if errors:
-        return respond(errors=errors, template="user/att_result.html", mine=mine, site=ai.site_pct(current_user.id),
-                       today=date.today().isoformat())
-    passed = {"ha": True, "yoq": False}.get(field("otdi"))
-    ai.save_result(current_user.id, exam_date, int(score), passed, request.form.get("savollar", ""))
-    return respond(redirect_to=url_for("user.att_result"), message=_("Rahmat! Natijangiz saqlandi — sayt shu asosida yaxshilanadi."))
-
-
 @bp.get("/muhit")
-def sandbox():
-    blocks = [{"kind": "sandbox", "data": {"lang": k, "title": t, "code": c}} for k, t, c in SANDBOX_SAMPLES]
-    return render_template("user/sandbox.html", blocks=blocks)
+@bp.get("/attestatsiya-natija")
+def removed_pages():
+    """«Kod muhiti» va «Attestatsiya natijam» bo'limlari olib tashlandi (20.12): eski havolalar bosh sahifaga.
+    Darsdagi «Kod muhiti» bloki (partials/blocks.html, /muhit/ishga) ishlayveradi."""
+    from flask import redirect
+    return redirect(url_for("user.home"), 301)
 
 
 @bp.get("/tutor")
@@ -661,6 +540,17 @@ def _tests_ctx(**extra):
         unfinished.append({"key": str(a.client_uuid), "type": a.kind, "name": names[a.id], "url": attempt_url(a),
                            "note": _("%(d)s / %(t)s savol · javoblar saqlangan", d=done, t=a.total),
                            "pct": round(100 * done / a.total) if a.total else 0})
+    # Yakunlanmagan dars testlari (dars oqimi, 20.12): «Davom ettirish» vaqtni qayta yoqib, o'sha savolni ochadi
+    from ..services import lesson_flow as lf
+    for t in lf.unfinished(current_user.id):
+        note = _("%(d)s / %(t)s savol", d=t["i"], t=t["n"])
+        if t["left"] is not None:
+            note += " · " + _("qolgan vaqt %(m)s", m=f"{t['left'] // 60}:{t['left'] % 60:02d}")
+        if t["paused"]:
+            note += " · " + _("to‘xtatilgan")
+        unfinished.append({"key": f"oqim-{t['sid']}", "type": "oqim", "name": f"{t['title']} · {t['topic']}",
+                           "url": url_for("user.lesson_flow", sid=t["sid"]), "resume": t["paused"], "note": note,
+                           "pct": round(100 * t["i"] / t["n"]) if t["n"] else 0})
     # /ekranlar namunasi: yakunlanmagan majburiy (oylik) test
     if is_dev() and request.args.get("oylik"):
         unfinished.insert(0, {**m.UNFINISHED_MONTHLY, "url": url_for("test.question", turi="oylik")})
@@ -802,7 +692,7 @@ def errors():
     items, total = catalog.error_items(current_user.id)
     links = lesson_links(items)                       # savol tegishli darsga (dars oqimi, dars joyi); darsi yo'q — mavzuga
     for e in items:
-        e["url"] = links.get(e["sid"]) or url_for("user.topic", topic_id=e["topic_id"])
+        e["url"] = links.get(e["sid"]) or url_for("user.lesson_topic", topic_id=e["topic_id"])
     return render_template("user/errors.html", recommended=_recommended(), items=items, total=total)
 
 

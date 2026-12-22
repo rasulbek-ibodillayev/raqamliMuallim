@@ -6,8 +6,9 @@
    "kod": "4.1.2.01",
    "turlar": [
     {
-     "nom": "Graf: uchlar, qirralar, darajalar",
+     "nom": "Uch darajalari, qirralar va graf turlari",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -72,50 +73,6 @@
        "qadamlar": [
         "Yig‘indi: 14.",
         "14 : 2 = 7."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "6 ta uchli to‘liq grafda nechta qirra bor?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "15"
-       },
-       "qadamlar": [
-        "n(n − 1) / 2 = 6 · 5 / 2.",
-        "= 15."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Turnirda 8 ta jamoa, har biri boshqasi bilan bir martadan o‘ynaydi. Jami nechta o‘yin bo‘ladi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "28"
-       },
-       "qadamlar": [
-        "To‘liq graf: 8 · 7 / 2.",
-        "= 28."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "10 kishi uchrashganda har biri boshqasi bilan bir marta qo‘l berib ko‘rishdi. Jami nechta qo‘l berish bo‘ldi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "45"
-       },
-       "qadamlar": [
-        "10 · 9 / 2 = 45."
        ]
       },
       {
@@ -215,6 +172,129 @@
       },
       {
        "type": "open",
+       "difficulty": "easy",
+       "text": "Qirralari: 1–2, 1–3, 1–4, 2–3, 3–4, 4–5. Darajasi eng katta uchning darajasi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "1: 3, 2: 2, 3: 3, 4: 3, 5: 1.",
+        "Eng kattasi — 3."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Yo‘nalishsiz graf qirralari: A–B, A–C, A–D, B–C, C–D, D–E. Uchni uning darajasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A",
+         "B",
+         "E"
+        ],
+        "right": [
+         "1",
+         "3",
+         "2"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Uch darajasi — unga tutashgan qirralar soni.",
+        "Har uch nomi qirralar ro‘yxatida necha marta uchraganini sanang."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi darajalar ketma-ketligi bilan oddiy graf qurish mumkin bo‘lishi uchun darajalar yig‘indisi juft? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "3, 3, 2, 2",
+         "3, 3, 3, 2",
+         "1, 1, 1, 1",
+         "2, 2, 2",
+         "3, 1, 1",
+         "4, 3, 2, 1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         2,
+         3,
+         5
+        ]
+       },
+       "qadamlar": [
+        "Darajalar yig‘indisi qirralar sonining 2 baravariga teng — u doim juft.",
+        "Yig‘indisi toq bo‘lganlarini chiqarib tashlang."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "To‘liq graf va turnir masalalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "6 ta uchli to‘liq grafda nechta qirra bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "n(n − 1) / 2 = 6 · 5 / 2.",
+        "= 15."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Turnirda 8 ta jamoa, har biri boshqasi bilan bir martadan o‘ynaydi. Jami nechta o‘yin bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "28"
+       },
+       "qadamlar": [
+        "To‘liq graf: 8 · 7 / 2.",
+        "= 28."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "10 kishi uchrashganda har biri boshqasi bilan bir marta qo‘l berib ko‘rishdi. Jami nechta qo‘l berish bo‘ldi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "45"
+       },
+       "qadamlar": [
+        "10 · 9 / 2 = 45."
+       ]
+      },
+      {
+       "type": "open",
        "difficulty": "hard",
        "text": "To‘liq grafda 21 ta qirra bor. Uchlar soni nechta?",
        "data": {
@@ -229,19 +309,19 @@
        ]
       },
       {
-       "type": "open",
        "difficulty": "easy",
-       "text": "Qirralari: 1–2, 1–3, 1–4, 2–3, 3–4, 4–5. Darajasi eng katta uchning darajasi?",
+       "text": "3 ta jamoa bir-biri bilan bir martadan o‘ynaydi. Nechta o‘yin bo‘ladi?",
+       "qadamlar": [
+        "n(n − 1) / 2 = 3 · 2 / 2.",
+        "3 ta o‘yin."
+       ],
+       "type": "open",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
         "value": "3"
-       },
-       "qadamlar": [
-        "1: 3, 2: 2, 3: 3, 4: 3, 5: 1.",
-        "Eng kattasi — 3."
-       ]
+       }
       }
      ]
     }
@@ -268,8 +348,9 @@
    "kod": "4.1.2.02",
    "turlar": [
     {
-     "nom": "Graf va jadval (qo‘shnilik matritsasi)",
+     "nom": "Uchdan chiquvchi yo‘llar soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -367,34 +448,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Jadval: A–B: 4; A–C: 2; B–C: 1; B–D: 5; C–D: 8; C–E: 10; D–E: 2. Barcha yo‘llar uzunliklari yig‘indisi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "32"
-       },
-       "qadamlar": [
-        "4 + 2 + 1 + 5 + 8 + 10 + 2 = 32."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Jadval: A–B: 2; B–C: 2; C–D: 2; A–D: 7; B–D: 5; A–E: 1; E–D: 9. Barcha yo‘llar uzunliklari yig‘indisi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "28"
-       },
-       "qadamlar": [
-        "2 + 2 + 2 + 7 + 5 + 1 + 9 = 28."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Jadvalda A qatorida 3 ta katak to‘ldirilgan. Bu nimani bildiradi?",
@@ -440,21 +493,6 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
-       "text": "5 uchli yo‘nalishsiz graf jadvalida 12 ta katak to‘ldirilgan (diagonal bo‘sh). Grafda nechta qirra bor?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "6"
-       },
-       "qadamlar": [
-        "Har qirra jadvalda ikki marta (A–B va B–A).",
-        "12 : 2 = 6."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "easy",
        "text": "Jadval (qo‘shnilik): P–Q: 3; P–R: 4; Q–R: 5; R–S: 6; S–T: 2; R–T: 1. R uchidan nechta yo‘l chiqadi (darajasi)?",
        "data": {
@@ -466,6 +504,102 @@
        "qadamlar": [
         "R qatnashgan juftliklar: P, Q, S, T.",
         "Daraja: 4."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Yo‘nalishsiz graf qirralari: A–B, A–C, A–D, B–C, C–D, D–E. Qo‘shnilik jadvalida uch qatorini to‘ldirilgan kataklar soni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A qatori",
+         "B qatori",
+         "E qatori"
+        ],
+        "right": [
+         "2 ta katak",
+         "1 ta katak",
+         "3 ta katak"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Qo‘shnilik jadvalida qatordagi to‘ldirilgan kataklar soni — uch darajasi.",
+        "A — 3, B — 2, E — 1."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "5 uchli yo‘nalishsiz grafning qo‘shnilik jadvalida 18 ta katak to‘ldirilgan. Graf to‘liq bo‘lishi uchun nechta qirra yetishmaydi?",
+       "qadamlar": [
+        "Har qirra jadvalda 2 marta yoziladi: 18 : 2 = 9 qirra.",
+        "To‘liq grafda 5 · 4 / 2 = 10 qirra.",
+        "10 − 9 = 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "1"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Jadval bo‘yicha qirralar va yo‘llar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Jadval: A–B: 4; A–C: 2; B–C: 1; B–D: 5; C–D: 8; C–E: 10; D–E: 2. Barcha yo‘llar uzunliklari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "32"
+       },
+       "qadamlar": [
+        "4 + 2 + 1 + 5 + 8 + 10 + 2 = 32."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Jadval: A–B: 2; B–C: 2; C–D: 2; A–D: 7; B–D: 5; A–E: 1; E–D: 9. Barcha yo‘llar uzunliklari yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "28"
+       },
+       "qadamlar": [
+        "2 + 2 + 2 + 7 + 5 + 1 + 9 = 28."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "5 uchli yo‘nalishsiz graf jadvalida 12 ta katak to‘ldirilgan (diagonal bo‘sh). Grafda nechta qirra bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Har qirra jadvalda ikki marta (A–B va B–A).",
+        "12 : 2 = 6."
        ]
       },
       {
@@ -492,7 +626,7 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Jadval: K–L: 12; L–M: 7; K–M: 15; M–N: 9. Barcha yo‘llar uzunliklari yig‘indisi?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -502,6 +636,31 @@
        },
        "qadamlar": [
         "12 + 7 + 15 + 9 = 43."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Graf qirralari: A–B, A–C, A–D, B–C, C–D, D–E. Qo‘shnilik jadvalining qaysi kataklari to‘ldirilgan? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A qatori, D ustuni",
+         "C qatori, B ustuni",
+         "E qatori, D ustuni",
+         "B qatori, D ustuni",
+         "A qatori, E ustuni"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Katak to‘ldirilgan — uchlar qirra bilan tutashgan.",
+        "Yo‘nalishsiz grafda jadval simmetrik: A–D bo‘lsa, D–A ham."
        ]
       }
      ]
@@ -529,8 +688,9 @@
    "kod": "4.1.2.03",
    "turlar": [
     {
-     "nom": "Eng qisqa yo‘l",
+     "nom": "Eng qisqa yo‘l uzunligi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -727,6 +887,78 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Vaznli jadval (yo‘llar uzunligi, km): A–B: 1; B–C: 1; C–D: 1; D–E: 1; A–E: 5; A–C: 3. A dan E ga eng qisqa yo‘l uzunligi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "A dan boshlab har uchgacha eng qisqa masofani yozib boramiz (Deykstra).",
+        "A: 0, B: 1, C: 2, D: 3, E: 4.",
+        "Javob: 4 km."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Vaznli graf (yo‘llar uzunligi): A–B = 4, A–C = 1, C–B = 2, B–D = 5, C–D = 8, D–E = 3, C–E = 12. A dan har bir uchgacha eng qisqa yo‘l uzunligini moslashtiring.",
+       "data": {
+        "left": [
+         "B",
+         "C",
+         "D",
+         "E"
+        ],
+        "right": [
+         "11",
+         "8",
+         "1",
+         "3"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "A dan boshlab eng yaqin uchlarni ketma-ket aniqlang (Deykstra usuli).",
+        "C = 1, B = 1 + 2 = 3 (to‘g‘ridan 4 emas), D = 3 + 5 = 8, E = 8 + 3 = 11."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Vaznli graf: A–B = 4, A–C = 1, C–B = 2, B–D = 5, C–D = 8, D–E = 3, C–E = 12. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A dan B gacha eng qisqa yo‘l C orqali o‘tadi",
+         "A dan D gacha eng qisqa yo‘l 8 ga teng",
+         "A dan E gacha to‘g‘ridan-to‘g‘ri qirra yo‘q",
+         "A dan E gacha eng qisqa yo‘l C–E qirrasi orqali o‘tadi",
+         "A dan B gacha eng qisqa yo‘l 4 ga teng"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har yo‘nalish uzunligini hisoblab, eng kichigini tanlang.",
+        "Oraliq uchlar orqali yo‘l to‘g‘ri qirradan qisqa bo‘lishi mumkin."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Eng qisqa yo‘l har doim to‘g‘ridan-to‘g‘ri qirra bo‘ladimi?",
@@ -746,22 +978,6 @@
        "qadamlar": [
         "Uchburchak tengsizligi bajarilmasligi mumkin.",
         "Javob: yo‘q, oraliq uchlar orqali qisqaroq bo‘lishi mumkin."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Vaznli jadval (yo‘llar uzunligi, km): A–B: 1; B–C: 1; C–D: 1; D–E: 1; A–E: 5; A–C: 3. A dan E ga eng qisqa yo‘l uzunligi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "A dan boshlab har uchgacha eng qisqa masofani yozib boramiz (Deykstra).",
-        "A: 0, B: 1, C: 2, D: 3, E: 4.",
-        "Javob: 4 km."
        ]
       }
      ]
@@ -792,6 +1008,7 @@
     {
      "nom": "Yo‘nalishli grafdagi yo‘llar soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -923,51 +1140,6 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
-       "text": "Shaharlar orasidagi bir tomonlama yo‘llar: A→B, A→C, B→C, B→D, C→D, C→E, D→E, D→F, E→F. A dan F ga, D orqali o‘tadigan nechta turli yo‘l bor?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "6"
-       },
-       "qadamlar": [
-        "Har shaharga kelish yo‘llari soni = unga strelka bilan kiruvchi shaharlar sonlari yig‘indisi.",
-        "A dan boshlab tartib bilan hisoblaymiz; F uchun natija: 6."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Shaharlar orasidagi bir tomonlama yo‘llar: A→B, A→C, B→C, B→D, C→D, C→E, D→E, D→F, E→F. A dan F ga, C ni chetlab o‘tadigan nechta turli yo‘l bor?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "2"
-       },
-       "qadamlar": [
-        "Har shaharga kelish yo‘llari soni = unga strelka bilan kiruvchi shaharlar sonlari yig‘indisi.",
-        "A dan boshlab tartib bilan hisoblaymiz; F uchun natija: 2."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Shaharlar orasidagi bir tomonlama yo‘llar: A→B, A→C, A→D, B→E, C→E, C→F, D→F, E→G, F→G, B→G. A dan G ga, C orqali o‘tadigan nechta turli yo‘l bor?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "2"
-       },
-       "qadamlar": [
-        "Har shaharga kelish yo‘llari soni = unga strelka bilan kiruvchi shaharlar sonlari yig‘indisi.",
-        "A dan boshlab tartib bilan hisoblaymiz; G uchun natija: 2."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "easy",
        "text": "Shaharlar orasidagi bir tomonlama yo‘llar: 1→2, 1→3, 2→3, 2→4, 3→4, 3→5, 4→5. 1 dan 4 ga nechta turli yo‘l bor?",
        "data": {
@@ -1027,6 +1199,107 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Yo‘nalishli graf: A→B, A→C, B→C, B→D, C→D, C→E, D→E, D→F, E→F. A dan har bir uchgacha bo‘lgan turli yo‘llar sonini moslashtiring.",
+       "data": {
+        "left": [
+         "C",
+         "D",
+         "E",
+         "F"
+        ],
+        "right": [
+         "3",
+         "5",
+         "8",
+         "2"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Uchga kiruvchi yo‘llar soni — undan oldingi uchlar yo‘llari yig‘indisi.",
+        "A = 1, B = 1, C = A + B = 2, D = B + C, …"
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bir tomonlama yo‘llar: A→B, A→C, A→D, D→C, C→B, C→F, D→F, B→E, C→E, F→E, E→G, F→G. A dan G ga nechta turli yo‘l bor?",
+       "qadamlar": [
+        "D = 1, C = A + D = 2, B = A + C = 3, F = C + D = 3.",
+        "E = B + C + F = 3 + 2 + 3 = 8.",
+        "G = E + F = 8 + 3 = 11."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "11"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Shartli yo‘llar soni",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Shaharlar orasidagi bir tomonlama yo‘llar: A→B, A→C, B→C, B→D, C→D, C→E, D→E, D→F, E→F. A dan F ga, D orqali o‘tadigan nechta turli yo‘l bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "Har shaharga kelish yo‘llari soni = unga strelka bilan kiruvchi shaharlar sonlari yig‘indisi.",
+        "A dan boshlab tartib bilan hisoblaymiz; F uchun natija: 6."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Shaharlar orasidagi bir tomonlama yo‘llar: A→B, A→C, B→C, B→D, C→D, C→E, D→E, D→F, E→F. A dan F ga, C ni chetlab o‘tadigan nechta turli yo‘l bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Har shaharga kelish yo‘llari soni = unga strelka bilan kiruvchi shaharlar sonlari yig‘indisi.",
+        "A dan boshlab tartib bilan hisoblaymiz; F uchun natija: 2."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Shaharlar orasidagi bir tomonlama yo‘llar: A→B, A→C, A→D, B→E, C→E, C→F, D→F, E→G, F→G, B→G. A dan G ga, C orqali o‘tadigan nechta turli yo‘l bor?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       },
+       "qadamlar": [
+        "Har shaharga kelish yo‘llari soni = unga strelka bilan kiruvchi shaharlar sonlari yig‘indisi.",
+        "A dan boshlab tartib bilan hisoblaymiz; G uchun natija: 2."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "«X orqali o‘tadigan» yo‘llar soni qanday topiladi?",
@@ -1047,6 +1320,46 @@
         "Ko‘paytirish qoidasi.",
         "Javob: (boshdan X gacha) × (X dan oxirgacha)."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Yo‘nalishli graf: A→B, A→C, B→C, B→D, C→D, C→E, D→E, D→F, E→F. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A dan F gacha 8 ta yo‘l bor",
+         "D orqali o‘tadigan A→F yo‘llari soni 6",
+         "B dan F gacha 5 ta yo‘l bor",
+         "A dan F gacha 9 ta yo‘l bor",
+         "F dan A ga yo‘l bor"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Yo‘llar sonini uchma-uch yig‘ib boring.",
+        "X orqali yo‘llar = (A→X) × (X→F)."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "Bir tomonlama yo‘llar: A→B, B→C, B→D, C→E, D→E, A→E. A dan E ga, B orqali o‘tadigan nechta yo‘l bor?",
+       "qadamlar": [
+        "A–B–C–E va A–B–D–E.",
+        "A→E to‘g‘ri yo‘li B dan o‘tmaydi. Javob 2."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "2"
+       }
       }
      ]
     }
@@ -1073,8 +1386,9 @@
    "kod": "4.1.2.05",
    "turlar": [
     {
-     "nom": "Daraxtlar va ierarxik tuzilmalar",
+     "nom": "Daraxt uchlari va sathlari",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1171,20 +1485,6 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "Ildizdan 3 ta papka, har birida 4 tadan papka, ularning har birida 2 tadan fayl. Jami nechta fayl?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "24"
-       },
-       "qadamlar": [
-        "3 · 4 · 2 = 24."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "medium",
        "text": "Shajarada har bir kishining 2 tadan farzandi. Ajdoddan boshlab 4-avlodda (ajdod — 1-avlod) nechta kishi?",
        "data": {
@@ -1195,6 +1495,102 @@
        },
        "qadamlar": [
         "2^(4−1) = 8."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Ikkilik daraxtda 7 ta barg bor va har ichki uchda aynan 2 farzand. Ichki uchlar soni?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "To‘liq ikkilik daraxtda ichki uchlar = barglar − 1.",
+        "7 − 1 = 6."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Daraxt (ota → farzandlar): 1 → 2, 3, 4; 2 → 5, 6; 4 → 7; 6 → 8, 9. Ildiz — 1. Uchni uning darajasi (ildizdan masofa) bilan moslashtiring.",
+       "data": {
+        "left": [
+         "1",
+         "3",
+         "6",
+         "9"
+        ],
+        "right": [
+         "0",
+         "2",
+         "3",
+         "1"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ildizdan uchgacha nechta qirra o‘tishini sanang.",
+        "1 — 0; 3 — 1; 6 — 2; 9 — 3."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Daraxt: 1 → 2, 3, 4; 2 → 5, 6; 4 → 7; 6 → 8, 9. Qaysi uchlar barglar (farzandi yo‘q)? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "3",
+         "5",
+         "7",
+         "9",
+         "2",
+         "6"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Barg — farzandi yo‘q uch.",
+        "Barglar: 3, 5, 7, 8, 9."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ierarxik tuzilmalar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Ildizdan 3 ta papka, har birida 4 tadan papka, ularning har birida 2 tadan fayl. Jami nechta fayl?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "3 · 4 · 2 = 24."
        ]
       },
       {
@@ -1279,21 +1675,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Ikkilik daraxtda 7 ta barg bor va har ichki uchda aynan 2 farzand. Ichki uchlar soni?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "6"
-       },
-       "qadamlar": [
-        "To‘liq ikkilik daraxtda ichki uchlar = barglar − 1.",
-        "7 − 1 = 6."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Daraxtning eng yuqori uchi qanday ataladi?",
@@ -1314,6 +1695,21 @@
         "Root — ildiz.",
         "Javob: ildiz."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Ikkilik daraxtda har bir ichki tugunning aniq 2 ta bolasi bor, barglar soni 8 ta. Ichki tugunlar (ildiz bilan) nechta?",
+       "qadamlar": [
+        "Bunday daraxtda ichki tugunlar barglardan bitta kam.",
+        "8 − 1 = 7."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "7"
+       }
       }
      ]
     }
@@ -1340,8 +1736,9 @@
    "kod": "4.1.2.06",
    "turlar": [
     {
-     "nom": "O‘yin nazariyasi: yutuq strategiyasi",
+     "nom": "Tosh qo‘shish o‘yinlari",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1514,50 +1911,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Pozitsiyadan barcha yurishlar raqibga yutuqli pozitsiya bersa, bu pozitsiya qanday?",
-       "data": {
-        "options": [
-         "yutqazishli",
-         "yutuqli",
-         "durang",
-         "boshlang‘ich"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Raqib har doim yutadi.",
-        "Javob: yutqazishli."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Pozitsiyadan kamida bitta yurish raqibni yutqazishli pozitsiyaga olib borsa?",
-       "data": {
-        "options": [
-         "yutuqli",
-         "yutqazishli",
-         "durang",
-         "aniqlab bo‘lmaydi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Shu yurish — yutuq strategiyasi.",
-        "Javob: yutuqli."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "hard",
        "text": "Ikki o‘yinchi navbat bilan yuradi: uyumga 1 ta tosh qo‘shish yoki toshlar sonini 2 marta oshirish mumkin. Uyumdagi toshlar 40 taga yetgan yoki oshgan zahoti o‘yin tugaydi, oxirgi yurgan yutadi. Uyumda S ta tosh (1 ≤ S < 40). Ikkinchi o‘yinchi yutadigan eng katta S?",
@@ -1603,6 +1956,132 @@
         "16 ga bir yurishda yetkaza oladigan pozitsiyalar — yutuqli.",
         "Faqat yutuqli pozitsiyalarga olib boradigan pozitsiya — yutqazishli.",
         "Pastga qarab tekshirib, javobni topamiz: 5."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "O‘yinchi uyumga 1 ta tosh qo‘shishi yoki toshlar sonini 2 marta oshirishi mumkin. Uyumda 10 ta yoki undan ko‘p tosh bo‘lsa, u yutadi. Birinchi yurishda yutish mumkin bo‘lgan eng kichik boshlang‘ich S ni toping.",
+       "qadamlar": [
+        "2 · S ≥ 10.",
+        "S ≥ 5, eng kichigi 5."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Tosh olish o‘yini va pozitsiyalar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Pozitsiyadan barcha yurishlar raqibga yutuqli pozitsiya bersa, bu pozitsiya qanday?",
+       "data": {
+        "options": [
+         "yutqazishli",
+         "yutuqli",
+         "durang",
+         "boshlang‘ich"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Raqib har doim yutadi.",
+        "Javob: yutqazishli."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Pozitsiyadan kamida bitta yurish raqibni yutqazishli pozitsiyaga olib borsa?",
+       "data": {
+        "options": [
+         "yutuqli",
+         "yutqazishli",
+         "durang",
+         "aniqlab bo‘lmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shu yurish — yutuq strategiyasi.",
+        "Javob: yutuqli."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Uyumda n ta tosh. O‘yinchilar navbat bilan 1, 2 yoki 3 ta tosh oladi; oxirgi toshni olgan yutadi. Uyumdagi toshlar sonini birinchi o‘yinchining to‘g‘ri yurishi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "n = 5",
+         "n = 6",
+         "n = 7",
+         "n = 8"
+        ],
+        "right": [
+         "yutuq yo‘q (har qanday yurish yutqazadi)",
+         "3 ta tosh olish",
+         "1 ta tosh olish",
+         "2 ta tosh olish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "4 ga karrali pozitsiya — yutqazishli.",
+        "Raqibga 4 ga karrali sonni qoldiring: n − k = 4."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Uyumda n ta tosh. O‘yinchilar navbat bilan 1, 2 yoki 3 ta tosh oladi; oxirgi toshni olgan yutadi. Qaysi n da birinchi o‘yinchi to‘g‘ri o‘ynasa yutadi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "9",
+         "10",
+         "12",
+         "15",
+         "16",
+         "11"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         3,
+         5
+        ]
+       },
+       "qadamlar": [
+        "n 4 ga karrali bo‘lsa — yutqazishli, aks holda — yutuqli.",
+        "12 va 16 — yutqazishli."
        ]
       }
      ]

@@ -6,8 +6,9 @@
    "kod": "9.2.1.01",
    "turlar": [
     {
-     "nom": "Internet va uning xizmatlari",
+     "nom": "Elektron pochta",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -60,28 +61,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "WWW qanday xizmat?",
-       "data": {
-        "options": [
-         "gipermatnli hujjatlarni (veb-sahifalarni) ko‘rish xizmati",
-         "elektron pochta",
-         "fayl arxivlash",
-         "IP-telefoniya"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "World Wide Web.",
-        "Javob: gipermatnli hujjatlarni (veb-sahifalarni) ko‘rish xizmati."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -146,28 +125,6 @@
        "qadamlar": [
         "login@domen.",
         "Javob: ali.valiyev@mail.uz."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Fayl almashish protokoli?",
-       "data": {
-        "options": [
-         "FTP protokoli",
-         "SMTP protokoli",
-         "DNS protokoli",
-         "POP3 protokoli"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "FTP.",
-        "Javob: FTP protokoli."
        ]
       },
       {
@@ -239,6 +196,121 @@
       {
        "type": "single",
        "difficulty": "easy",
+       "text": "Keraksiz ommaviy reklama xatlari qanday ataladi?",
+       "data": {
+        "options": [
+         "spam",
+         "vishing",
+         "attachment",
+         "forum"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Spam.",
+        "Javob: spam."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Elektron pochta manzili haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "@ belgisi foydalanuvchi nomi va domenni ajratadi",
+         "manzilda probel bo‘lmaydi",
+         "domen qismi pochta serverini bildiradi",
+         "manzil http:// bilan boshlanadi",
+         "bitta manzilda ikkita @ bo‘ladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Manzil: nom@domen.",
+        "http:// — veb-sahifa manzili uchun."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Xat «Kimga» maydonidagi 3 kishiga, CC dagi 2 kishiga va BCC dagi 4 kishiga yuborildi. CC dagi qabul qiluvchi jami nechta qabul qiluvchi manzilini ko‘radi (o‘zi bilan)?",
+       "qadamlar": [
+        "BCC manzillari boshqalarga ko‘rinmaydi.",
+        "3 + 2 = 5."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Internet xizmatlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "WWW qanday xizmat?",
+       "data": {
+        "options": [
+         "gipermatnli hujjatlarni (veb-sahifalarni) ko‘rish xizmati",
+         "elektron pochta",
+         "fayl arxivlash",
+         "IP-telefoniya"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "World Wide Web.",
+        "Javob: gipermatnli hujjatlarni (veb-sahifalarni) ko‘rish xizmati."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Fayl almashish protokoli?",
+       "data": {
+        "options": [
+         "FTP protokoli",
+         "SMTP protokoli",
+         "DNS protokoli",
+         "POP3 protokoli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "FTP.",
+        "Javob: FTP protokoli."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
        "text": "IP-telefoniyaga misol?",
        "data": {
         "options": [
@@ -281,26 +353,82 @@
        ]
       },
       {
-       "type": "single",
+       "type": "matching",
        "difficulty": "easy",
-       "text": "Keraksiz ommaviy reklama xatlari qanday ataladi?",
+       "text": "Internet xizmatini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "WWW",
+         "e-mail",
+         "FTP",
+         "messenjer",
+         "bulutli saqlash"
+        ],
+        "right": [
+         "veb-sahifalarni ko‘rish",
+         "fayllarni internetdagi serverda saqlash",
+         "elektron xat almashish",
+         "tezkor xabar almashish",
+         "fayllarni uzatish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         4,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Har xizmat nomidan vazifasini chiqaring.",
+        "WWW — gipermatn, FTP — fayllar."
+       ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Uzoqdagi kompyuterga tarmoq orqali kirib, unda buyruq bajarish xizmati qaysi?",
+       "qadamlar": [
+        "Pochta — xat, FTP — fayl, DNS — nomlar uchun.",
+        "Uzoqdan boshqarish — SSH yoki Telnet."
+       ],
+       "type": "single",
        "data": {
         "options": [
-         "spam",
-         "vishing",
-         "attachment",
-         "forum"
+         "elektron pochta (SMTP)",
+         "masofaviy kirish (SSH, Telnet)",
+         "fayl almashish (FTP)",
+         "domen nomlari (DNS)"
         ]
        },
        "answer": {
         "keys": [
-         0
+         1
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Google Docs kabi brauzerda ishlaydigan tayyor dastur bulut xizmatining qaysi modeliga kiradi?",
+       "qadamlar": [
+        "IaaS — virtual server ijarasi, PaaS — dasturchi uchun muhit.",
+        "Tayyor dasturdan foydalanish — SaaS."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "IaaS — infratuzilma xizmat sifatida",
+         "PaaS — platforma xizmat sifatida",
+         "LAN — lokal tarmoq xizmati",
+         "SaaS — dastur xizmat sifatida"
         ]
        },
-       "qadamlar": [
-        "Spam.",
-        "Javob: spam."
-       ]
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -334,8 +462,9 @@
    "kod": "9.2.1.07",
    "turlar": [
     {
-     "nom": "Internet tarixi va domen zonalari",
+     "nom": "Domen zonalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -381,28 +510,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Google asoschilari?",
-       "data": {
-        "options": [
-         "Sergey Brin va Larri Peyj",
-         "Bill Geyts va Pol Allen",
-         "Stiv Jobs va Stiv Voznyak",
-         "Tim Berners-Li"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1998.",
-        "Javob: Sergey Brin va Larri Peyj."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Ta’lim muassasalari domeni?",
        "data": {
         "options": [
@@ -442,50 +549,6 @@
        "qadamlar": [
         "ccTLD.",
         "Javob: .uz domeni."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "1976-yilda yaratilgan lokal tarmoq texnologiyasi?",
-       "data": {
-        "options": [
-         "Ethernet",
-         "ARPANET",
-         "Wi-Fi",
-         "Bluetooth"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Xerox PARC.",
-        "Javob: Ethernet."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Birinchi veb-sayt manzili?",
-       "data": {
-        "options": [
-         "info.cern.ch",
-         "google.com",
-         "yahoo.com",
-         "microsoft.com"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1991.",
-        "Javob: info.cern.ch."
        ]
       },
       {
@@ -557,28 +620,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Birinchi veb-brauzer qachon va kim tomonidan yaratilgan?",
-       "data": {
-        "options": [
-         "1990-yil, Tim Berners-Li (CERN)",
-         "1995-yil, Bill Geyts",
-         "1983-yil, Vint Serf",
-         "2004-yil, Mark Sukerberg"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "WorldWideWeb.",
-        "Javob: 1990-yil, Tim Berners-Li (CERN)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Tijorat tashkilotlari domeni?",
        "data": {
         "options": [
@@ -596,6 +637,184 @@
        "qadamlar": [
         "Commercial.",
         "Javob: .com domeni."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Domen zonasini u bildiradigan narsa bilan moslashtiring.",
+       "data": {
+        "left": [
+         ".uz",
+         ".edu",
+         ".gov",
+         ".org",
+         ".com"
+        ],
+        "right": [
+         "notijorat tashkilotlar",
+         "ta’lim muassasalari",
+         "O‘zbekiston",
+         "AQSh davlat tashkilotlari",
+         "tijorat tashkilotlari"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         3,
+         0,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Ikki harfli zonalar — davlatlar.",
+        "edu — education, gov — government."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari davlat (milliy) domen zonalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         ".uz",
+         ".ru",
+         ".kz",
+         ".com",
+         ".net"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Milliy zonalar — ikki harfli.",
+        ".com va .net — umumiy zonalar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "www.edu.uz manzilida yuqori (birinchi) darajali va ikkinchi darajali domenlar mos ravishda qaysi?",
+       "qadamlar": [
+        "Domen darajalari o‘ngdan chapga sanaladi.",
+        "uz — birinchi, edu — ikkinchi daraja."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "edu va uz",
+         "www va edu",
+         "www va uz",
+         "uz va edu"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Internet tarixi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Google asoschilari?",
+       "data": {
+        "options": [
+         "Sergey Brin va Larri Peyj",
+         "Bill Geyts va Pol Allen",
+         "Stiv Jobs va Stiv Voznyak",
+         "Tim Berners-Li"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1998.",
+        "Javob: Sergey Brin va Larri Peyj."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "1976-yilda yaratilgan lokal tarmoq texnologiyasi?",
+       "data": {
+        "options": [
+         "Ethernet",
+         "ARPANET",
+         "Wi-Fi",
+         "Bluetooth"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Xerox PARC.",
+        "Javob: Ethernet."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Birinchi veb-sayt manzili?",
+       "data": {
+        "options": [
+         "info.cern.ch",
+         "google.com",
+         "yahoo.com",
+         "microsoft.com"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1991.",
+        "Javob: info.cern.ch."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Birinchi veb-brauzer qachon va kim tomonidan yaratilgan?",
+       "data": {
+        "options": [
+         "1990-yil, Tim Berners-Li (CERN)",
+         "1995-yil, Bill Geyts",
+         "1983-yil, Vint Serf",
+         "2004-yil, Mark Sukerberg"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "WorldWideWeb.",
+        "Javob: 1990-yil, Tim Berners-Li (CERN)."
        ]
       },
       {
@@ -619,6 +838,28 @@
         "1969.",
         "Javob: ARPANET."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Xizmatlar paydo bo‘lish tartibida to‘g‘ri joylashgan qator qaysi?",
+       "qadamlar": [
+        "Google — 1998, Facebook — 2004.",
+        "YouTube — 2005, Telegram — 2013."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Facebook, Google, Telegram, YouTube",
+         "Google, Facebook, YouTube, Telegram",
+         "YouTube, Facebook, Google, Telegram",
+         "Telegram, Google, YouTube, Facebook"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -652,8 +893,9 @@
    "kod": "9.2.1.02",
    "turlar": [
     {
-     "nom": "URL tuzilishi",
+     "nom": "URL ni bo‘laklardan tuzish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -751,50 +993,6 @@
      "savollar": [
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "https://edu.uz/files/test.pdf manzilida protokol qaysi?",
-       "data": {
-        "options": [
-         "https",
-         "edu.uz",
-         "files",
-         "test.pdf"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Boshidagi qism.",
-        "Javob: https."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "http://kun.uz/news/2026/sport.html da fayl nomi?",
-       "data": {
-        "options": [
-         "sport.html",
-         "kun.uz",
-         "news",
-         "2026"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Oxirgi qism.",
-        "Javob: sport.html."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Fayl manzili bo‘laklari: A: «://»; B: «ftp»; C: «.uz/»; D: «edu»; E: «doc.txt». Qaysi tartib to‘g‘ri URL ni beradi?",
        "data": {
@@ -857,6 +1055,99 @@
        "qadamlar": [
         "Protokol :// server / papka / fayl: http://wiki.org/index.htm.",
         "Javob: ADEBC."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi URL manzillar to‘g‘ri yozilgan? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "https://www.edu.uz/index.html",
+         "http://site.uz/rasm/1.png",
+         "ftp://files.uz/doc.zip",
+         "https:/www.edu.uz",
+         "www,edu,uz"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "To‘g‘ri yozuv: protokol://domen/yo‘l.",
+        "Ikki «/» va nuqtalar shart."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "URL bo‘laklari: A: «.uz»; B: «https://»; C: «maktab». To‘g‘ri tartibni harflar bilan yozing.",
+       "qadamlar": [
+        "Avval protokol: https://, keyin nom va domen.",
+        "https://maktab.uz — BCA."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Javobni yozing"
+       },
+       "answer": {
+        "value": "BCA"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "URL qismlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "https://edu.uz/files/test.pdf manzilida protokol qaysi?",
+       "data": {
+        "options": [
+         "https",
+         "edu.uz",
+         "files",
+         "test.pdf"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Boshidagi qism.",
+        "Javob: https."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "http://kun.uz/news/2026/sport.html da fayl nomi?",
+       "data": {
+        "options": [
+         "sport.html",
+         "kun.uz",
+         "news",
+         "2026"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Oxirgi qism.",
+        "Javob: sport.html."
        ]
       },
       {
@@ -983,6 +1274,59 @@
         "https:// — 2 ta, keyin 2 ta.",
         "Jami 4."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "https://edu.uz/files/test.pdf manzilini qismlarga ajrating. Qismni qiymati bilan moslashtiring.",
+       "data": {
+        "left": [
+         "protokol",
+         "domen (server nomi)",
+         "fayl yo‘li",
+         "fayl nomi"
+        ],
+        "right": [
+         "/files/test.pdf",
+         "edu.uz",
+         "test.pdf",
+         "https"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         1,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "URL: protokol://domen/yo‘l/fayl.",
+        "Protokol — «://» dan oldin, domen — birinchi «/» gacha."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "https://site.uz/a/b.html?x=1#top manzilining qaysi qismi serverga yuborilmaydi?",
+       "qadamlar": [
+        "«#» dan keyingi qismni faqat brauzer ishlatadi.",
+        "U sahifani kerakli joygacha aylantiradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "?x=1 — so‘rov parametri",
+         "/a/b.html — fayl yo‘li",
+         "#top — sahifa ichidagi joy",
+         "site.uz — domen nomi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -1016,8 +1360,9 @@
    "kod": "9.2.1.03",
    "turlar": [
     {
-     "nom": "Brauzerlar va tezkor tugmalar",
+     "nom": "Brauzer tezkor tugmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1060,28 +1405,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Brauzerlar to‘g‘ri ko‘rsatilgan qator?",
-       "data": {
-        "options": [
-         "Opera, Google Chrome, Edge",
-         "Word, Excel, Opera",
-         "Windows, Linux, Chrome",
-         "Google, Yandex, Bing"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Brauzerlar.",
-        "Javob: Opera, Google Chrome, Edge."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -1281,6 +1604,86 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Brauzer tezkor tugmasini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Ctrl+T",
+         "Ctrl+W",
+         "Ctrl+Shift+T",
+         "F5",
+         "Ctrl+D"
+        ],
+        "right": [
+         "joriy varaqni yopish",
+         "sahifani xatcho‘pga qo‘shish",
+         "yangi varaq",
+         "yopilgan varaqni qayta ochish",
+         "sahifani yangilash"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         3,
+         4,
+         1
+        ]
+       },
+       "qadamlar": [
+        "T — tab, W — yopish, D — bookmark.",
+        "F5 — yangilash."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Brauzerda 3 ta vkladka ochiq. Ketma-ket Ctrl+T, Ctrl+W, Ctrl+W, Ctrl+Shift+T bosildi. Endi nechta vkladka ochiq?",
+       "qadamlar": [
+        "Ctrl+T: 4; Ctrl+W ikki marta: 2.",
+        "Ctrl+Shift+T yopilganini tiklaydi: 3."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Brauzerlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Brauzerlar to‘g‘ri ko‘rsatilgan qator?",
+       "data": {
+        "options": [
+         "Opera, Google Chrome, Edge",
+         "Word, Excel, Opera",
+         "Windows, Linux, Chrome",
+         "Google, Yandex, Bing"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Brauzerlar.",
+        "Javob: Opera, Google Chrome, Edge."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "Qaysi biri brauzer emas?",
@@ -1301,6 +1704,53 @@
         "Google — qidiruv tizimi.",
         "Javob: Google (qidiruv tizimi)."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari brauzerlar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Google Chrome",
+         "Mozilla Firefox",
+         "Microsoft Edge",
+         "Google",
+         "Yandex qidiruv tizimi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Brauzer — veb-sahifalarni ko‘rsatuvchi dastur.",
+        "Google va Yandex qidiruvi — qidiruv tizimlari (sayt)."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Brauzerning inkognito rejimi haqida qaysi hukm to‘g‘ri?",
+       "qadamlar": [
+        "Inkognito faqat shu kompyuterdagi izlarni (tarix, cookie) saqlamaydi.",
+        "Provayder va saytlar ulanishni ko‘radi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "foydalanuvchini Internetda butunlay yashiradi",
+         "viruslardan to‘liq himoya qiladi",
+         "saytlar IP-manzilni ko‘ra olmaydi",
+         "tarix kompyuterda saqlanmaydi, lekin provayder ko‘ra oladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -1334,8 +1784,9 @@
    "kod": "9.2.1.04",
    "turlar": [
     {
-     "nom": "Qidiruv so‘rovlari tili",
+     "nom": "Qidiruv operatorlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1378,28 +1829,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi so‘rov eng kam sahifa topadi?",
-       "data": {
-        "options": [
-         "Toshkent & metro & 2026",
-         "Toshkent | metro",
-         "Toshkent",
-         "Toshkent | metro | 2026"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Ko‘p & — kam natija.",
-        "Javob: Toshkent & metro & 2026."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "easy",
@@ -1490,28 +1919,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "So‘rovlarni natijalar soni o‘sishi bo‘yicha tartiblang: 1) A | B 2) A & B 3) A",
-       "data": {
-        "options": [
-         "2, 3, 1",
-         "1, 3, 2",
-         "3, 2, 1",
-         "2, 1, 3"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "& < A < |.",
-        "Javob: 2, 3, 1."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Qaysi biri qidiruv tizimi?",
        "data": {
@@ -1556,28 +1963,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "So‘rovlarni natijalar soni kamayishi bo‘yicha: 1) A & B & C 2) A | B 3) A & B",
-       "data": {
-        "options": [
-         "2, 3, 1",
-         "1, 3, 2",
-         "3, 2, 1",
-         "2, 1, 3"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "| > & > & &.",
-        "Javob: 2, 3, 1."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Google da \"informatika fani\" so‘rovi?",
        "data": {
@@ -1596,6 +1981,137 @@
        "qadamlar": [
         "Phrase.",
         "Javob: aynan shu iborani topadi."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Qidiruv so‘rovi operatorini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "\"…\" (qo‘shtirnoq)",
+         "& (VA)",
+         "| (YOKI)",
+         "− (minus)",
+         "site:"
+        ],
+        "right": [
+         "kamida bitta so‘z bo‘lgan sahifalar",
+         "ikkala so‘z ham bo‘lgan sahifalar",
+         "aynan shu iborani qidiradi",
+         "faqat ko‘rsatilgan saytda qidiradi",
+         "so‘zni natijadan chiqarib tashlaydi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         4,
+         3
+        ]
+       },
+       "qadamlar": [
+        "& — kesishma, | — birlashma.",
+        "Qo‘shtirnoq — aniq ibora."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "edu.uz saytlaridagi, ichida aynan «attestatsiya 2026» iborasi bor PDF fayllarni topadigan so‘rov qaysi?",
+       "qadamlar": [
+        "Qo‘shtirnoq — aynan ibora, site: — sayt, filetype: — fayl turi.",
+        "Uch shart ham to‘g‘ri yozilgani birinchisi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "attestatsiya OR 2026 edu.uz pdf",
+         "-attestatsiya -2026 site:pdf filetype:edu.uz",
+         "\"edu.uz\" filetype:attestatsiya site:2026",
+         "\"attestatsiya 2026\" site:edu.uz filetype:pdf"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "So‘rovlarni natija soni bo‘yicha solishtirish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi so‘rov eng kam sahifa topadi?",
+       "data": {
+        "options": [
+         "Toshkent & metro & 2026",
+         "Toshkent | metro",
+         "Toshkent",
+         "Toshkent | metro | 2026"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Ko‘p & — kam natija.",
+        "Javob: Toshkent & metro & 2026."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "So‘rovlarni natijalar soni o‘sishi bo‘yicha tartiblang: 1) A | B 2) A & B 3) A",
+       "data": {
+        "options": [
+         "2, 3, 1",
+         "1, 3, 2",
+         "3, 2, 1",
+         "2, 1, 3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "& < A < |.",
+        "Javob: 2, 3, 1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "So‘rovlarni natijalar soni kamayishi bo‘yicha: 1) A & B & C 2) A | B 3) A & B",
+       "data": {
+        "options": [
+         "2, 3, 1",
+         "1, 3, 2",
+         "3, 2, 1",
+         "2, 1, 3"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "| > & > & &.",
+        "Javob: 2, 3, 1."
        ]
       },
       {
@@ -1619,6 +2135,46 @@
         "Intersection.",
         "Javob: kamayadi yoki o‘zgarmaydi."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi so‘rovlar «Toshkent metro» so‘roviga qaraganda kamroq yoki teng natija beradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Toshkent & metro & 2026",
+         "\"Toshkent metro\"",
+         "Toshkent & metro & −avtobus",
+         "Toshkent | metro",
+         "metro"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Qo‘shimcha shart (&, aniq ibora, minus) natijani kamaytiradi.",
+        "| va bitta so‘z — ko‘paytiradi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "So‘rovlarni natijalar soni o‘sishi tartibida joylashtirib, raqamlarini yozing: 1) A & B  2) A | B | C  3) A | B  4) A & B & C",
+       "qadamlar": [
+        "«&» ko‘paygan sari natija kamayadi: 4, keyin 1.",
+        "«|» ko‘paygan sari ortadi: 3, keyin 2."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "4132"
+       }
       }
      ]
     }
@@ -1652,8 +2208,9 @@
    "kod": "9.2.1.05",
    "turlar": [
     {
-     "nom": "Qidiruv natijalari soni",
+     "nom": "Qidiruv natijalari sonini hisoblash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1874,6 +2431,62 @@
         "Kesishma ≤ har biri.",
         "Javob: yo‘q, hech qachon."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Qidiruv tizimida «A» — 400 ta, «B» — 300 ta, «A & B» — 120 ta sahifa. So‘rovni natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A | B",
+         "A & B",
+         "A & ¬B",
+         "B & ¬A"
+        ],
+        "right": [
+         "120",
+         "180",
+         "580",
+         "280"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Birlashma = A + B − kesishma.",
+        "Faqat A: 400 − 120 = 280."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "«A» — 400, «B» — 300, «A & B» — 120. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "«A | B» — 580 ta",
+         "«A & B» natijasi «A» dan katta bo‘la olmaydi",
+         "«B & ¬A» — 180 ta",
+         "«A | B» — 700 ta",
+         "«A & B» natijasi «A | B» dan katta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Kesishma har doim har bir to‘plamdan kichik yoki teng.",
+        "Birlashmada kesishma ikki marta sanalmaydi."
+       ]
       }
      ]
     }
@@ -1900,8 +2513,9 @@
    "kod": "9.2.1.06",
    "turlar": [
     {
-     "nom": "Onlayn hamkorlik va bulutli xizmatlar",
+     "nom": "Onlayn xizmat vazifasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1988,6 +2602,181 @@
         "Javob: Zoom."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi biri bulutli saqlash xizmati?",
+       "data": {
+        "options": [
+         "Dropbox",
+         "Paint",
+         "Notepad",
+         "Calculator"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Cloud storage.",
+        "Javob: Dropbox."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Interaktiv viktorina platformasi?",
+       "data": {
+        "options": [
+         "Kahoot",
+         "Dropbox",
+         "OneDrive",
+         "Gmail"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Quiz.",
+        "Javob: Kahoot."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Microsoft ning bulutli saqlash xizmati?",
+       "data": {
+        "options": [
+         "OneDrive",
+         "Google Drive",
+         "iCloud",
+         "MEGA"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "OneDrive.",
+        "Javob: OneDrive."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi xizmat videodars yozib, ulashishga qulay?",
+       "data": {
+        "options": [
+         "YouTube",
+         "Excel",
+         "Notepad",
+         "WinRAR"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Video hosting.",
+        "Javob: YouTube."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "easy",
+       "text": "Onlayn xizmatni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Google Forms",
+         "Google Docs",
+         "Google Drive",
+         "Zoom",
+         "Google Sheets"
+        ],
+        "right": [
+         "so‘rovnoma va test yaratish",
+         "onlayn elektron jadval",
+         "hujjatni birgalikda tahrirlash",
+         "fayllarni bulutda saqlash",
+         "video konferensiya"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         3,
+         4,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Xizmat nomi vazifasini aytadi.",
+        "Forms — so‘rovnoma, Drive — saqlash."
+       ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Bir necha kishi bitta matnli hujjatni brauzerda bir vaqtda tahrirlashi uchun qaysi xizmat mos?",
+       "qadamlar": [
+        "Forms — so‘rovnoma, Earth — xarita.",
+        "Birgalikda matn tahrirlash — Google Docs."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Google Docs",
+         "Google Forms",
+         "Google Earth",
+         "Google Translate"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "So‘rovnoma javoblarini avtomatik jadvalga yig‘ib, ulardan diagramma qurish uchun qaysi juftlik ishlatiladi?",
+       "qadamlar": [
+        "Forms javoblarni jadvalga yozadi.",
+        "Diagramma — Sheets da."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Google Docs va Google Meet",
+         "Google Forms va Google Sheets",
+         "Google Slides va Gmail",
+         "Google Drive va Google Maps"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Bulut va hamkorlik imkoniyatlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -2079,72 +2868,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Qaysi biri bulutli saqlash xizmati?",
-       "data": {
-        "options": [
-         "Dropbox",
-         "Paint",
-         "Notepad",
-         "Calculator"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Cloud storage.",
-        "Javob: Dropbox."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Interaktiv viktorina platformasi?",
-       "data": {
-        "options": [
-         "Kahoot",
-         "Dropbox",
-         "OneDrive",
-         "Gmail"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Quiz.",
-        "Javob: Kahoot."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Microsoft ning bulutli saqlash xizmati?",
-       "data": {
-        "options": [
-         "OneDrive",
-         "Google Drive",
-         "iCloud",
-         "MEGA"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "OneDrive.",
-        "Javob: OneDrive."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Onlayn hamkorlikda izoh qoldirish nima uchun kerak?",
        "data": {
         "options": [
@@ -2165,26 +2888,51 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi xizmat videodars yozib, ulashishga qulay?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Bulutli xizmatlarning afzalliklari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "YouTube",
-         "Excel",
-         "Notepad",
-         "WinRAR"
+         "fayllarga istalgan qurilmadan kirish",
+         "hujjatni bir vaqtda bir necha kishi tahrirlashi",
+         "kompyuter buzilsa ham fayllar saqlanadi",
+         "internetsiz ham har doim ishlaydi",
+         "hech qanday parol talab qilinmaydi"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Video hosting.",
-        "Javob: YouTube."
+        "Bulut — internetdagi serverlar.",
+        "Internet va hisob (parol) kerak."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sizga hujjat havolasi «faqat ko‘rish» huquqi bilan berilgan, lekin uni o‘zgartirib ishlatmoqchisiz. To‘g‘ri yo‘l qaysi?",
+       "qadamlar": [
+        "Huquqni faqat hujjat egasi o‘zgartiradi.",
+        "«Fayl → Nusxa yaratish» asl hujjatga tegmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "sahifani yangilab, tahrirlashni kutish",
+         "o‘zingizga nusxa olish yoki egasidan ruxsat so‘rash",
+         "boshqa brauzerda ochish",
+         "havola oxiridagi harfni o‘zgartirish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }

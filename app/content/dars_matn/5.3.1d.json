@@ -1,0 +1,416 @@
+{
+ "mavzu": "5.3.1d",
+ "darslar": [
+  {
+   "kod": "5.3.1d.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Funksiya",
+      "body": "**Funksiya** — nomlangan, qayta ishlatiladigan kod bo‘lagi. **def** bilan e’lon qilinadi, **return** bilan natija qaytaradi:\n\ndef yuz(a, b):\n    return a * b\n\n- a, b — **parametrlar**; chaqirishda beriladigan qiymatlar — **argumentlar**.\n- return bo‘lmasa, funksiya **None** qaytaradi.\n- return bajarilgach funksiya darhol tugaydi.\n- **lambda** — bir qatorli funksiya: kv = lambda x: x * x."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Funksiyalar",
+      "code": "def tekshir(n):\n    if n % 3 == 0:\n        return True\n    return False\n\nnatijalar = [tekshir(x) for x in [4, 9, 12, 7]]\nprint(natijalar.count(True))\nkv = lambda x: x * x\nprint(kv(5) + kv(2))\ndef salom():\n    print(\"salom\")\nprint(salom())\n\n# Natija:\n# 2\n# 29\n# salom\n# None\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "print(f()) funksiya return qilmasa **None** chiqaradi. return dan keyingi qatorlar bajarilmaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1d.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Lokal va global o‘zgaruvchilar",
+      "body": "- **Lokal** o‘zgaruvchi — funksiya ichida yaratilgan; faqat shu funksiya ichida ko‘rinadi.\n- **Global** o‘zgaruvchi — funksiyadan tashqarida yaratilgan; funksiya ichida **o‘qish** mumkin.\n- Funksiya ichida global o‘zgaruvchini **o‘zgartirish** uchun **global** kalit so‘zi kerak. Aks holda funksiya ichidagi qiymat berish yangi lokal o‘zgaruvchi yaratadi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "global va lokal",
+      "code": "x = 10\ndef f():\n    x = 5\n    return x\ndef g():\n    global x\n    x = x + 1\nprint(f(), x)\ng()\ng()\nprint(x)\n\n# Natija:\n# 5 10\n# 12\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "global siz funksiya ichidagi x = 5 tashqaridagi x ni **o‘zgartirmaydi**. global bilan esa har chaqiruv tashqi qiymatni o‘zgartiradi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1d.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Rekursiya",
+      "body": "**Rekursiya** — funksiyaning o‘zini o‘zi chaqirishi. Ikki qismi bo‘lishi shart:\n1. **Bazaviy shart** — rekursiyani to‘xtatadi (masalan, n <= 1 bo‘lsa 1 qaytar).\n2. **Rekursiv qadam** — masalani kichikroq masalaga keltiradi.\n\nBazaviy shart bo‘lmasa, funksiya cheksiz chaqiriladi va **RecursionError** (stek to‘lishi) yuz beradi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Faktorial va Fibonachchi",
+      "code": "def fakt(n):\n    if n <= 1:\n        return 1\n    return n * fakt(n - 1)\n\ndef fib(n):\n    if n <= 2:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nprint(fakt(5), fib(10))\n\n# Natija:\n# 120 55\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Fibonachchida bazaviy qiymatlar qanday berilganiga qarang: f(1) = f(2) = 1 yoki f(0) = 0, f(1) = 1 — natija bir pog‘onaga siljiydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1d.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Rekursiv funksiyani hisoblash: jadval usuli",
+      "body": "Rekursiv funksiya qiymatini topishda chaqiruvlar daraxtini chizish shart emas. **Pastdan yuqoriga** jadval to‘ldiring: bazaviy qiymatlardan boshlab, har bir keyingi n uchun formulani qo‘llang.\n\n**Misol.** f(n) = f(n − 1) + 2 · f(n − 2), f(1) = 1, f(2) = 2:"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Jadval",
+      "head": [
+       "n",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "rows": [
+       [
+        "f(n)",
+        "1",
+        "2",
+        "2 + 2 = 4",
+        "4 + 4 = 8",
+        "8 + 8 = 16",
+        "16 + 16 = 32"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Tekshirish",
+      "code": "def f(n):\n    if n == 1:\n        return 1\n    if n == 2:\n        return 2\n    return f(n - 1) + 2 * f(n - 2)\nprint([f(n) for n in range(1, 7)])\n\n# Natija:\n# [1, 2, 4, 8, 16, 32]\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Juft va toq n uchun har xil formula bo‘lsa (if n % 2 == 0 …), jadvalni ehtiyotkorlik bilan to‘ldiring — har bir n uchun qaysi tarmoq ishlashini alohida aniqlang."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1d.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Modullar",
+      "body": "**Modul** — tayyor funksiyalar to‘plami. Ulanish usullari:\n- import math → math.sqrt(16)\n- from math import sqrt, pi → sqrt(16)\n- import random as r → r.randint(1, 6)"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "math moduli",
+      "head": [
+       "Funksiya",
+       "Vazifa",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "sqrt(x)",
+        "kvadrat ildiz",
+        "sqrt(25) = 5.0"
+       ],
+       [
+        "ceil(x)",
+        "yuqoriga (kattaroq butun songa) yaxlitlash",
+        "ceil(2.1) = 3"
+       ],
+       [
+        "floor(x)",
+        "pastga (kichikroq butun songa) yaxlitlash",
+        "floor(2.9) = 2"
+       ],
+       [
+        "degrees(x)",
+        "radiandan gradusga",
+        "degrees(pi) = 180.0"
+       ],
+       [
+        "radians(x)",
+        "gradusdan radianga",
+        "radians(180) = 3.14…"
+       ],
+       [
+        "gcd(a, b)",
+        "EKUB",
+        "gcd(12, 18) = 6"
+       ],
+       [
+        "factorial(n)",
+        "n!",
+        "factorial(5) = 120"
+       ],
+       [
+        "pi",
+        "π soni",
+        "3.141592…"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "math misollari",
+      "code": "import math\nprint(math.ceil(-2.5), math.floor(-2.5), int(-2.5))\nprint(math.gcd(24, 36), math.factorial(4), int(math.sqrt(50)))\n\n# Natija:\n# -2 -3 -2\n# 12 24 7\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Manfiy sonlarda: **ceil(−2.5) = −2**, **floor(−2.5) = −3**. random.randint(a, b) — **b ham kiradi**, randrange(a, b) — kirmaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1d.06",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Faylni ochish rejimlari",
+      "head": [
+       "Rejim",
+       "Vazifa"
+      ],
+      "rows": [
+       [
+        "'r'",
+        "o‘qish (fayl bo‘lishi shart)"
+       ],
+       [
+        "'w'",
+        "yozish: fayl yangidan yaratiladi, eski matn o‘chadi"
+       ],
+       [
+        "'a'",
+        "oxiriga qo‘shish: mavjud matn saqlanadi"
+       ],
+       [
+        "'r+'",
+        "o‘qish va yozish"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Fayl bilan ishlash",
+      "body": "with open('fayl.txt', 'r', encoding='utf-8') as f:\n    matn = f.read()\n\n- **read()** — butun faylni bitta satr sifatida;\n- **readline()** — bitta qator; **readlines()** — qatorlar ro‘yxati;\n- **write(s)** — satr yozish (yangi qator uchun '\\n' qo‘shish kerak).\n\n**with** bloki tugaganda fayl avtomatik yopiladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**'w'** eski matnni **o‘chiradi**, **'a'** esa oxiriga qo‘shadi. write() satr qabul qiladi: f.write(5) xato beradi, f.write(str(5)) to‘g‘ri."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1d.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Istisno nima",
+      "body": "Dastur ishlayotganda yuz bergan xato **istisno** (exception) deyiladi. Tutilmasa, dastur to‘xtaydi. **try–except** uni ushlab, dasturni davom ettiradi: foydalanuvchi son o‘rniga matn kiritsa, dastur «yiqilmaydi», qayta so‘raydi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "To‘rtta blok",
+      "code": "def bol(a, b):\n    try:\n        natija = a / b\n    except ZeroDivisionError:\n        print('nolga bo‘linmaydi')\n    else:\n        print('natija:', natija)\n    finally:\n        print('tugadi')\n\nbol(6, 3)\nbol(6, 0)\n\n# Natija:\n# natija: 2.0\n# tugadi\n# nolga bo‘linmaydi\n# tugadi\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Bloklar",
+      "head": [
+       "Blok",
+       "Qachon bajariladi"
+      ],
+      "rows": [
+       [
+        "try",
+        "har doim, xato chiqqan qatorgacha"
+       ],
+       [
+        "except",
+        "mos xato chiqqanda"
+       ],
+       [
+        "else",
+        "xato chiqmasa"
+       ],
+       [
+        "finally",
+        "har doim, return bo‘lsa ham"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Xato turlari",
+      "head": [
+       "Xato",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "ZeroDivisionError",
+        "5 / 0"
+       ],
+       [
+        "ValueError",
+        "int('abc')"
+       ],
+       [
+        "TypeError",
+        "'5' + 3"
+       ],
+       [
+        "IndexError",
+        "[1, 2][5]"
+       ],
+       [
+        "KeyError",
+        "{'a': 1}['b']"
+       ],
+       [
+        "NameError",
+        "e’lon qilinmagan o‘zgaruvchi"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "matn = 'o‘n besh'   # 15 ga almashtirib ko‘ring\ntry:\n    print(int(matn) * 2)\nexcept ValueError as xato:\n    print('Son kiriting!', xato)\n",
+      "title": "Sinab ko‘ring"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**finally** ichida return bo‘lsa, u try dagi return ni **almashtiradi**. except lar yuqoridan pastga tekshiriladi: avval aniq xato, oxirida umumiy Exception yoziladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.1d.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Nega sinf kerak",
+      "body": "Ma’lumot va u bilan ishlaydigan funksiyalar **bitta joyda** tursa, dastur tushunarli bo‘ladi. **Sinf** — andoza (masalan, «Talaba»), **obyekt** — shu andozadan yaratilgan aniq nusxa (Ali, 80 ball)."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Sinf va obyektlar",
+      "code": "flowchart TD\n  S[\"class Talaba: ism, ball, qosh()\"] --> A[\"Ali, 80\"]\n  S --> B[\"Lola, 95\"]\n  S --> D[\"Doston, 70\"]\n",
+      "alt": "Bitta sinfdan uchta obyekt yaratilgan",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 552px; background-color: white;\" viewBox=\"4 4 552 163.60000610351562\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M247,74.5999984741211L247,87.52893066225562Q247,94.5999984741211 239.92893218813452,94.5999984741211L95.07106781186548,94.5999984741211Q88,94.5999984741211 88,101.67106628598657L88,110.5999984741211\" id=\"my-svg-L_S_A_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 185.67166137695312 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S_A_0\" data-points=\"W3sieCI6MjQ3LCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjI0NywieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo4OCwieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo4OCwieSI6MTE0LjU5OTk5ODQ3NDEyMTF9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M280,74.5999984741211L280,110.5999984741211\" id=\"my-svg-L_S_B_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S_B_0\" data-points=\"W3sieCI6MjgwLCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjI4MCwieSI6MTE0LjU5OTk5ODQ3NDEyMTF9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M313,74.5999984741211L313,87.52893066225562Q313,94.5999984741211 320.0710678118655,94.5999984741211L464.9289321881345,94.5999984741211Q472,94.5999984741211 472,101.67106628598657L472,110.5999984741211\" id=\"my-svg-L_S_D_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 185.67172241210938 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S_D_0\" data-points=\"W3sieCI6MzEzLCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjMxMywieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo0NzIsInkiOjk0LjU5OTk5ODQ3NDEyMTF9LHsieCI6NDcyLCJ5IjoxMTQuNTk5OTk4NDc0MTIxMX1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-S-0\" data-look=\"neo\" transform=\"translate(280, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">class</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> Talaba:</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ism,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">ball,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> qosh()</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-A-1\" data-look=\"neo\" transform=\"translate(88, 137.0999984741211)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Ali,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 80</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-B-3\" data-look=\"neo\" transform=\"translate(280, 137.0999984741211)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Lola,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 95</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-D-5\" data-look=\"neo\" transform=\"translate(472, 137.0999984741211)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Doston,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 70</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Birinchi sinf",
+      "code": "class Talaba:\n    def __init__(self, ism, ball):\n        self.ism = ism\n        self.ball = ball\n\n    def qosh(self, n):\n        self.ball += n\n\na = Talaba('Ali', 80)\nb = Talaba('Lola', 95)\na.qosh(5)\nprint(a.ism, a.ball)\nprint(b.ism, b.ball)\n\n# Natija:\n# Ali 85\n# Lola 95\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Qismlari",
+      "body": "- **__init__** — obyekt yaratilganda ishlaydi, atributlarga boshlang‘ich qiymat beradi;\n- **self** — obyektning o‘zi, chaqiruvda yozilmaydi;\n- **self.ball** — atribut, **qosh** — metod."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Vorislik va polimorfizm",
+      "code": "class Shakl:\n    def yuza(self):\n        return 0\n\nclass Kvadrat(Shakl):\n    def __init__(self, a):\n        self.a = a\n    def yuza(self):\n        return self.a ** 2\n\nfor s in (Shakl(), Kvadrat(4)):\n    print(s.yuza())\n\n# Natija:\n# 0\n# 16\n",
+      "lang": "python"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**b = a** obyektdan nusxa olmaydi — ikkala nom bitta obyektni ko‘rsatadi. Metodni **self siz** e’lon qilsa, chaqirganda TypeError chiqadi."
+     }
+    }
+   ]
+  }
+ ]
+}

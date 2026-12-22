@@ -172,7 +172,8 @@ def clean_params(kind: str, body: dict) -> dict:
                 raise BadParams("tarix")
             hist.append({"role": h["role"], "text": _text(h.get("text"), MAX_HISTORY_TEXT, "tarix")})
         return {"savol": _text(body.get("savol"), MAX_QUESTION, "savol"), "tarix": hist,
-                "mavzu": _text(body.get("mavzu"), 200, "mavzu", required=False)}
+                "mavzu": _text(body.get("mavzu"), 200, "mavzu", required=False),
+                "llm": body.get("llm") is True}               # «AI bilan batafsil»: tayyor javob qidirilmaydi
     if kind == "tushuntirish":
         if body.get("tur") not in EXPLAIN_TYPES:
             raise BadParams("tur")
@@ -207,6 +208,77 @@ def _sources(chunks: list[dict]) -> list[dict]:
         if c["bet"] and c["bet"] not in pages:
             pages.append(c["bet"])
     return [{"nom": " ".join(k.replace("_", " ").split()), "betlar": sorted(v)} for k, v in seen.items()]
+
+
+# --- RAG-first: modelsiz tayyor javob (20.12) --------------------------------------------------------------------------
+# Darslik/spetsifikatsiya parchasi javob sifatida beriladi, agar ma'nosi yaqin (kosinus) VA savolning asosiy so'zlari
+# parchada bo'lsa. Chegara 20.12 da o'lchangan: mavzudagi savollar 0.61–0.73, mavzudan tashqari 0.44–0.52; faqat
+# kosinusga tayanilsa «Excel SUMM» savoliga SQL parchasi chiqardi — so'z qamrovi shuni to'sadi.
+READY_COS = 0.68
+READY_COVER = 0.8
+READY_CHARS = 700
+_ASK_WORDS = {"nima", "nimani", "nimaga", "nimada", "qanday", "qanaqa", "necha", "nechta", "qaysi", "qayer", "qachon",
+              "qiladi", "qilinad", "bajara", "boladi", "yozila", "deyila", "atalad", "haqida", "tushun", "aytib",
+              "berasi", "bering", "farqi", "nimaning", "uchun", "kerak", "mumkin", "degani", "bilan"}
+
+
+_COUNT = re.compile(r"\b(necha|nechta|nechanchi|hisobla\w*|toping|aniqlang)\b|\d", re.I)
+
+
+def _want(question: str) -> set[str]:
+    from .lesson_link import stems
+    return {s for s in stems(question) if s not in _ASK_WORDS}
+
+
+def _window(text: str, want: set[str]) -> str:
+    """Parchadan savol so'zlari eng ko'p uchragan gap va uning atrofi (READY_CHARS gacha)."""
+    from .lesson_link import stems
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
+    if not sents:
+        return text[:READY_CHARS]
+    best = max(range(len(sents)), key=lambda i: (len(want & stems(sents[i])), -i))
+    lo = hi = best
+    out = sents[best]
+    while True:
+        grown = False
+        if hi + 1 < len(sents) and len(out) + len(sents[hi + 1]) + 1 <= READY_CHARS:
+            hi += 1
+            out = out + " " + sents[hi]
+            grown = True
+        if lo > 0 and len(out) + len(sents[lo - 1]) + 1 <= READY_CHARS:
+            lo -= 1
+            out = sents[lo] + " " + out
+            grown = True
+        if not grown:
+            break
+    return out[:READY_CHARS]
+
+
+def ready(conn, cfg: Config, params: dict) -> dict | None:
+    """Modelsiz javob yoki None (LLM kerak). Suhbat davomi (tarix bor) va «AI bilan batafsil» (llm) — doim LLM."""
+    if params.get("tarix") or params.get("llm"):
+        return None
+    if _COUNT.search(params["savol"]):              # sonli javob kerak — darslik parchasi javob bo'lmaydi
+        return None
+    want = _want(params["savol"])
+    if not want:
+        return None
+    from .baseline import knowledge_folders
+    from .lesson_link import stems
+    try:
+        hits = search.search(conn, cfg, params["savol"][:1000], limit=RAG_K, folders=knowledge_folders())["results"]
+    except Exception:
+        log.exception("RAG-first qidiruvi")
+        return None
+    for h in hits:
+        if (h.get("cos") or 0) < READY_COS:
+            continue
+        if len(want & stems(h["text"])) < READY_COVER * len(want):
+            continue
+        chunk = {"nom": h["title"], "bet": h["page_from"], "text": h["text"]}
+        return {"bloklar": [{"t": "p", "text": _window(h["text"], want)}], "manbalar": _sources([chunk]),
+                "kesh": False, "tayyor": "darslik"}
+    return None
 
 
 def build(conn, cfg: Config, kind: str, params: dict, user_hash: str | None) -> tuple[router.Request, list[dict]]:
@@ -250,7 +322,10 @@ def build(conn, cfg: Config, kind: str, params: dict, user_hash: str | None) -> 
 
 
 def answer(conn, cfg: Config, kind: str, params: dict, user_hash: str | None) -> dict:
-    """Oqimsiz javob: {text, bloklar, manbalar, kesh}. Router xatolari chaqiruvchiga."""
+    """Oqimsiz javob: {text, bloklar, manbalar, kesh, tayyor?}. Router xatolari chaqiruvchiga."""
+    found = ready(conn, cfg, params) if kind == "javob" else None
+    if found is not None:
+        return {"text": found["bloklar"][0]["text"], **found}
     req, chunks = build(conn, cfg, kind, params, user_hash)
     out = router.complete(conn, cfg, req)
     return {"text": out["text"], "bloklar": blocks(out["text"]), "manbalar": _sources(chunks), "kesh": out["cached"]}
@@ -293,6 +368,10 @@ def sse(conn, cfg: Config, row: dict):
     # Sarlavhalar darhol ketsin (nginx va brauzer ulanishni tirik deb biladi): model javobi 10–40 s kechikishi mumkin
     yield ": ulandi\n\n"
     try:
+        found = ready(conn, cfg, row["params"]) if row["kind"] == "javob" else None
+        if found is not None:                           # RAG-first: model chaqirilmaydi, kunlik limit kamaymaydi
+            yield _event("bloklar", found)
+            return
         req, chunks = build(conn, cfg, row["kind"], row["params"], row["user_hash"])
         for kind, value in router.stream(conn, cfg, req):
             if kind == "delta":

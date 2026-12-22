@@ -1,0 +1,447 @@
+{
+ "mavzu": "5.3.2",
+ "darslar": [
+  {
+   "kod": "5.3.2.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "JavaScript",
+      "body": "**JavaScript (JS)** — veb-sahifalarni interaktiv qiluvchi dasturlash tili: tugmalar, formalar, animatsiyalar. 1995-yilda Brendan Eyx yaratgan. Brauzerda ishlaydi, Node.js yordamida serverda ham.\n\nHTML sahifaga ulash: **<script>** tegi ichida yoki <script src=\"app.js\"></script>."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Natijani chiqarish",
+      "head": [
+       "Buyruq",
+       "Qayerga"
+      ],
+      "rows": [
+       [
+        "console.log(x)",
+        "brauzer konsoliga (F12 → Console)"
+       ],
+       [
+        "alert('Salom')",
+        "xabar oynasi"
+       ],
+       [
+        "document.write('…')",
+        "sahifaning o‘ziga"
+       ],
+       [
+        "prompt('Ismingiz?')",
+        "foydalanuvchidan qiymat so‘rash"
+       ],
+       [
+        "confirm('Rozimisiz?')",
+        "OK/Cancel oynasi, true/false qaytaradi"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Konsolga chiqarish — **console.log()**, xabar oynasi — **alert()**. JavaScript va Java — butunlay boshqa tillar."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "O‘zgaruvchilar va turlar",
+      "body": "- **let** — o‘zgaruvchi (qiymatini o‘zgartirish mumkin);\n- **const** — o‘zgarmas;\n- **var** — eski usul.\n\nTurlar: number (butun va kasr bitta tur), string, boolean, undefined, null, object.\n\nMuhim: **+** satr bilan ishlatilsa, **ulaydi**; boshqa arifmetik amallar (−, *, /) satrni songa aylantiradi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Turlarning aralashishi",
+      "code": "console.log(\"5\" + 3, \"5\" - 3, \"5\" * \"2\");\nconsole.log(1 + 2 + \"3\", \"1\" + 2 + 3);\nconsole.log(typeof 4.5, typeof \"4\", Number(\"7\") + 1);\n\n// Natija:\n// 53 2 10\n// 33 123\n// number string 8\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Ifoda **chapdan o‘ngga** hisoblanadi: 1 + 2 + \"3\" = \"33\" (avval 3, keyin satr), \"1\" + 2 + 3 = \"123\"."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.03",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Operatorlar",
+      "head": [
+       "Operator",
+       "Ma’nosi",
+       "Misol"
+      ],
+      "rows": [
+       [
+        "%",
+        "qoldiq",
+        "17 % 5 = 2"
+       ],
+       [
+        "**",
+        "daraja",
+        "2 ** 4 = 16"
+       ],
+       [
+        "++ / --",
+        "1 ga oshirish / kamaytirish",
+        "x++"
+       ],
+       [
+        "+=, -=, *=",
+        "qisqa yozuv",
+        "x += 3"
+       ],
+       [
+        "== va ===",
+        "teng (tur aylantiriladi) / qat’iy teng",
+        "5 == '5' true; 5 === '5' false"
+       ],
+       [
+        "&&, ||, !",
+        "VA, YOKI, EMAS",
+        "true && false = false"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Butun bo‘lish",
+      "body": "JS da butun bo‘lish operatori yo‘q: 7 / 2 = 3.5. Butun qism uchun **Math.floor(7 / 2)** = 3 yoki **Math.trunc**. Manfiy sonlarda: Math.floor(−3.5) = −4, Math.trunc(−3.5) = −3.\n\n**x++** (postfiks) — avval eski qiymat ishlatiladi, keyin oshadi; **++x** (prefiks) — avval oshadi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Operatorlar",
+      "code": "let x = 5;\nlet y = x++ + ++x;\nconsole.log(x, y);\nconsole.log(-17 % 5, Math.floor(-17 / 5), 5 == \"5\", 5 === \"5\");\n\n// Natija:\n// 7 12\n// -2 -4 true false\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "JS da manfiy sonning qoldig‘i **manfiy**: −17 % 5 = −2 (Python’da 3). x++ + ++x: 5 + 7 = 12."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "if/else va switch",
+      "body": "**if (shart) { … } else if (…) { … } else { … }** — shart qavs ichida, blok figurali qavslarda.\n\n**switch** qiymatni case lar bilan **qat’iy** (===) solishtiradi. **break** bo‘lmasa, keyingi case lar ham bajariladi («tushib ketish»)."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "break siz switch",
+      "code": "let k = 2, s = \"\";\nswitch (k) {\n  case 1: s += \"a\";\n  case 2: s += \"b\";\n  case 3: s += \"c\"; break;\n  case 4: s += \"d\";\n}\nconsole.log(s);\n\n// Natija:\n// bc\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Tushuntirish",
+      "body": "k = 2 → case 2 dan boshlanadi: «b» qo‘shiladi; break yo‘q — case 3 ham bajariladi: «c»; keyin break. Natija: **bc**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "switch da break bo‘lmasa, mos case dan **keyingi barcha** case lar break uchraguncha bajariladi. default ham shu qoidaga bo‘ysunadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sikllar",
+      "body": "- **for (let i = 0; i < n; i++) { … }** — boshlang‘ich qiymat; shart; qadam.\n- **while (shart) { … }** — shart rost ekan.\n- **do { … } while (shart)** — tana **kamida bir marta** bajariladi.\n- for (const x of massiv) — massiv elementlari bo‘yicha."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "for va do-while",
+      "code": "let s = \"\";\nfor (let i = 7; i > 0; i -= 3) s += i + \";\";\nconsole.log(s);\nlet n = 10, k = 0;\ndo { k++; n -= 4; } while (n > 0);\nconsole.log(k, n);\n\n// Natija:\n// 7;4;1;\n// 3 -2\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Son satrga qo‘shilganda ulanadi: i + \";\" → \"7;\". do-while shart yolg‘on bo‘lsa ham **bir marta** bajariladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Dastur natijasini kuzatish",
+      "body": "Murakkab dasturlarda har bir o‘zgaruvchi uchun ustun ochib, **kuzatish jadvali** tuzing. Har bir siklning har aylanishini alohida qatorga yozing.\n\nEslatma: let bilan e’lon qilingan o‘zgaruvchi faqat o‘z blokida ({ } ichida) ko‘rinadi."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Kuzatish uchun misol",
+      "code": "let a = 3, b = 10, c = 0;\nwhile (a < b) {\n  a += 2;\n  b -= 1;\n  c++;\n}\nconsole.log(a, b, c);\n\n// Natija:\n// 9 7 3\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Kuzatish jadvali",
+      "head": [
+       "Aylanish",
+       "a",
+       "b",
+       "c",
+       "a < b?"
+      ],
+      "rows": [
+       [
+        "boshida",
+        "3",
+        "10",
+        "0",
+        "ha"
+       ],
+       [
+        "1",
+        "5",
+        "9",
+        "1",
+        "ha"
+       ],
+       [
+        "2",
+        "7",
+        "8",
+        "2",
+        "ha"
+       ],
+       [
+        "3",
+        "9",
+        "7",
+        "3",
+        "yo‘q"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Shart har aylanish **oldidan** tekshiriladi. Oxirgi qatordagi qiymatlar — dastur natijasi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Massivlar",
+      "body": "Massiv — [ ] ichidagi elementlar. **length** — elementlar soni. Metodlar: push (oxiriga qo‘shish), pop (oxiridan olish), shift/unshift (boshidan), indexOf (indeks; topilmasa −1), includes, slice, join, map, filter, reduce.\n\n**Funksiya**: function f(a, b) { return a + b; } yoki strelkali: const f = (a, b) => a + b;"
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Massiv va funksiya",
+      "code": "const a = [4, 7, 1, 9];\na.push(5);\nconsole.log(a.length, a.indexOf(9), a.indexOf(3));\nconst kv = a.filter(x => x % 2).map(x => x * x);\nconsole.log(kv.join(\",\"), a.reduce((s, x) => s + x, 0));\n\n// Natija:\n// 5 3 -1\n// 49,1,81,25 26\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**length** — xossa, qavssiz (a.length). Topilmagan element indeksi **−1**. filter(x => x % 2) — toq sonlarni qoldiradi (qoldiq 1 — rost)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "DOM",
+      "body": "**DOM (Document Object Model)** — sahifa elementlarining **obyektlar daraxti**. JS orqali elementni topib, uning matni, uslubi va atributlarini o‘zgartirish mumkin.\n\n- document.getElementById('id') — id bo‘yicha;\n- document.querySelector('.klass') — CSS selektor bo‘yicha;\n- el.textContent = 'Salom' — matnni o‘zgartirish; el.innerHTML — HTML bilan;\n- el.style.color = 'red' — uslub."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Hodisalar",
+      "head": [
+       "Hodisa",
+       "Qachon"
+      ],
+      "rows": [
+       [
+        "onclick",
+        "bosilganda"
+       ],
+       [
+        "oninput / onchange",
+        "maydon qiymati o‘zgarganda"
+       ],
+       [
+        "onmouseover",
+        "sichqoncha ustiga kelganda"
+       ],
+       [
+        "onload",
+        "sahifa yuklanganda"
+       ],
+       [
+        "onsubmit",
+        "forma yuborilganda"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Tugma bosilganda",
+      "code": "flowchart LR\n  U[\"Foydalanuvchi tugmani bosadi\"] --> H[\"onclick hodisasi\"] --> F[\"JS funksiyasi\"] --> D[\"DOM o‘zgaradi:<br/>matn, rang, element\"]\n",
+      "alt": "Hodisa jarayoni: foydalanuvchi bosadi, onclick hodisasi JS funksiyasini chaqiradi, funksiya DOM ni o‘zgartiradi",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 744px; background-color: white;\" viewBox=\"4 4 744 96.19999694824219\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M164,52.099998474121094L200,52.099998474121094\" id=\"my-svg-L_U_H_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_U_H_0\" data-points=\"W3sieCI6MTY0LCJ5Ijo1Mi4wOTk5OTg0NzQxMjEwOTR9LHsieCI6MjA0LCJ5Ijo1Mi4wOTk5OTg0NzQxMjEwOTR9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M356,52.099998474121094L392,52.099998474121094\" id=\"my-svg-L_H_F_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_H_F_0\" data-points=\"W3sieCI6MzU2LCJ5Ijo1Mi4wOTk5OTg0NzQxMjEwOTR9LHsieCI6Mzk2LCJ5Ijo1Mi4wOTk5OTg0NzQxMjEwOTR9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M548,52.099998474121094L584,52.099998474121094\" id=\"my-svg-L_F_D_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_F_D_0\" data-points=\"W3sieCI6NTQ4LCJ5Ijo1Mi4wOTk5OTg0NzQxMjEwOTR9LHsieCI6NTg4LCJ5Ijo1Mi4wOTk5OTg0NzQxMjEwOTR9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-U-0\" data-look=\"neo\" transform=\"translate(88, 52.099998474121094)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Foydalanuvchi</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">tugmani</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> bosadi</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-H-1\" data-look=\"neo\" transform=\"translate(280, 52.099998474121094)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">onclick</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> hodisasi</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-F-2\" data-look=\"neo\" transform=\"translate(472, 52.099998474121094)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">JS</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> funksiyasi</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-D-3\" data-look=\"neo\" transform=\"translate(664, 52.099998474121094)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-40.099998474121094\" width=\"152\" height=\"80.19999694824219\"/><g class=\"label\" style=\"\" transform=\"translate(0, -28.099998474121094)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">DOM</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> o‘zgaradi:</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">matn,</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> rang,</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"2.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">element</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "id bo‘yicha topish — get**Element**ById (birlikda, «s» siz). Matnni o‘zgartirish: **.textContent** yoki .innerHTML, = belgisi bilan."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "5.3.2.09",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Rekursiya",
+      "body": "**Rekursiv funksiya** — o‘zini o‘zi chaqiradigan funksiya. Ikki qismi shart:\n\n1. **bazaviy shart** — qachon to‘xtashi;\n2. **rekursiv qadam** — masalani kichraytirib, o‘zini chaqirish."
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Faktorial",
+      "code": "function fakt(n) {\n  if (n <= 1) return 1;        // bazaviy shart\n  return n * fakt(n - 1);      // rekursiv qadam\n}\nconsole.log(fakt(5));\n\n// Natija:\n// 120\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "fakt(4) qanday hisoblanadi",
+      "head": [
+       "Chaqiruv",
+       "Ifoda",
+       "Qiymat"
+      ],
+      "rows": [
+       [
+        "fakt(4)",
+        "4 · fakt(3)",
+        "24"
+       ],
+       [
+        "fakt(3)",
+        "3 · fakt(2)",
+        "6"
+       ],
+       [
+        "fakt(2)",
+        "2 · fakt(1)",
+        "2"
+       ],
+       [
+        "fakt(1)",
+        "baza",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "code",
+     "data": {
+      "title": "Sonning raqamlari yig‘indisi",
+      "code": "function yig(n) {\n  if (n < 10) return n;\n  return n % 10 + yig(Math.floor(n / 10));\n}\nconsole.log(yig(2026));\n\n// Natija:\n// 10\n",
+      "lang": "js"
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "js",
+      "code": "function sana(n) {\n  if (n === 0) { console.log('Start!'); return; }\n  console.log(n);\n  sana(n - 1);\n}\nsana(3);\n",
+      "title": "Sinab ko‘ring"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "JavaScriptda n / 10 — **haqiqiy** son: Math.floor bo‘lmasa, raqamlar masalasi xato ishlaydi. Shart **n === 0** bo‘lib, qadam 2 bo‘lsa, toq sonda funksiya to‘xtamaydi."
+     }
+    }
+   ]
+  }
+ ]
+}

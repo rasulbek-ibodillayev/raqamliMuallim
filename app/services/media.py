@@ -30,7 +30,7 @@ OPTION_VIEWS = ("code", "logo", "ui")
 CODE_MAX, HTML_MAX, SCRATCH_LINES, LOGO_STEPS, SHEET_ROWS, SHEET_COLS = 5000, 3000, 60, 3000, 20, 12
 
 CATEGORIES = {"voqea": "ev", "harakat": "mo", "ko‘rinish": "lo", "ovoz": "so", "boshqaruv": "co", "sensor": "se", "amal": "op",
-              "o‘zgaruvchi": "va", "qalam": "pe", "blok": "my"}
+              "o‘zgaruvchi": "va", "ro‘yxat": "va", "qalam": "pe", "blok": "my"}
 _APOS = str.maketrans({"'": "‘", "ʻ": "‘", "’": "‘", "`": "‘"})
 
 

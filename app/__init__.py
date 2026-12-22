@@ -32,9 +32,6 @@ def _base(config: dict | None) -> Flask:
         app.config[k] = os.environ.get(k)
     # AI tutor oqimi: serverda nginx shu yo'lni AI xizmatining /v1/oqim/ iga uzatadi (16-bosqich)
     app.config["AI_STREAM_PREFIX"] = os.environ.get("AI_STREAM_PREFIX") or "/app/tutor/oqim/"
-    # Server ovozi (services/tts.py, Azure uz-UZ); kalit yoki hudud bo'sh bo'lsa — ulanmagan
-    for k in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "TTS_VOICE"):
-        app.config[k] = os.environ.get(k)
     from . import security
     security.configure(app, config or {})
     app.config.update(config or {})
@@ -169,7 +166,7 @@ def create_app(config: dict | None = None) -> Flask:
             ("user.profile", "Profil va sozlamalar", "user"), ("user.optional", "Ixtiyoriy test", "settings"),
             ("user.diagnostic", "Diagnostika", "target")]]
         from .services.catalog import topic_titles
-        items += [{"g": top, "t": t["name"], "s": t["section"], "u": url_for("user.topic", topic_id=t["id"]), "i": "book"}
+        items += [{"g": top, "t": t["name"], "s": t["section"], "u": url_for("user.lesson_topic", topic_id=t["id"]), "i": "book"}
                   for t in topic_titles()]
         return items
 
@@ -177,6 +174,9 @@ def create_app(config: dict | None = None) -> Flask:
 
     from .services import highlight, media
     app.jinja_env.globals.update(media_html=media.of, option_html=media.option, option_text=media.option_text, hl=highlight.highlight, hl_lang=highlight.norm_lang)
+    from .services.attempts import LEVELS
+    from .services.lesson_flow import tip_letter
+    app.jinja_env.globals.update(tip_letter=tip_letter, level_name=lambda d: str(LEVELS.get(d, d)))   # 21.12: A, B … va Oson/O'rta/Qiyin
 
     @app.template_filter("b64")
     def b64(value: str) -> str:
@@ -191,6 +191,34 @@ def create_app(config: dict | None = None) -> Flask:
         head = (value or "")[:1000]
         m = re.search(r"max-width:\s*([\d.]+)px", head) or re.search(r'viewBox="[-\d.]+\s+[-\d.]+\s+([\d.]+)', head)
         return int(float(m.group(1))) if m else 0
+
+    @app.template_filter("rich_text")
+    def rich_text(value):
+        """Dars matni bloki (20.12): xatboshilar bo'sh qator bilan; «- » bilan boshlangan qatorlar — ro'yxat, «1. » — raqamli
+        ro'yxat; **qalin** (yulduzcha ichida chetida bo'sh joy yo'q — Python'dagi ** amali tegilmaydi). Avval ekranlanadi."""
+        import re
+
+        from markupsafe import Markup, escape
+
+        def inline(s):
+            return re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<b>\1</b>", str(escape(s)))
+        out = []
+        for p in (value or "").replace("\r", "").split("\n\n"):
+            lines = [x.strip() for x in p.split("\n") if x.strip()]
+            if not lines:
+                continue
+            if all(x.startswith("- ") for x in lines):
+                out.append("<ul>" + "".join(f"<li>{inline(x[2:])}</li>" for x in lines) + "</ul>")
+            elif all(re.match(r"\d+\. ", x) for x in lines):
+                out.append("<ol>" + "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', x))}</li>" for x in lines) + "</ol>")
+            else:
+                head = [x for x in lines if not x.startswith("- ")]
+                items = [x for x in lines if x.startswith("- ")]
+                if items and lines[:len(head)] == head:     # «Sarlavha:» qatori va undan keyin ro'yxat
+                    out.append(f"<p>{inline(' '.join(head))}</p><ul>" + "".join(f"<li>{inline(x[2:])}</li>" for x in items) + "</ul>")
+                else:
+                    out.append(f"<p>{inline(' '.join(lines))}</p>")
+        return Markup("".join(out))
 
     @app.template_filter("md_inline")
     def md_inline(value):

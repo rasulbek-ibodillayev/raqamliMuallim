@@ -32,6 +32,15 @@ def _schema():
     yield
 
 
+@pytest.fixture(autouse=True)
+def _no_vector_cache():
+    """search._embed keshi testlar orasida o'tmasin (har test o'z soxta embedding'ini beradi)."""
+    from ai_service import search
+    search._VEC.clear()
+    yield
+    search._VEC.clear()
+
+
 @pytest.fixture()
 def conn():
     with _connect() as c:

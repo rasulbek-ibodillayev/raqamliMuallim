@@ -10,7 +10,7 @@ from app.cli import demo_user
 from app.extensions import db
 from app.models import (AuditLog, Certificate, CertificateLayout, DailyStat, ErrorItem, ExpertInvite, ExpertProfile, Notification, Question, QuestionStat,
                         Setting, Subtopic, TestAttempt, User)
-from app.services import activity, admin_stats, notify, xlsx
+from app.services import activity, admin_stats, notify
 from app.services import admin_users as au
 from app.services import attempts as at
 from app.services import plan as pl
@@ -42,7 +42,7 @@ def test_users_list_filters_and_pages(app, as_role):
     with app.app_context():
         today = now().date()
         demo_user("user")
-        _user(1, first_name="Zulfiya", last_name="Oripova", region="Buxoro viloyati", exam_date=today + timedelta(days=5))
+        _user(1, first_name="Zulfiya", last_name="Oripova", region="Buxoro viloyati")
         _user(2, email="sardor@maktab.uz", is_active=False)
         for n in range(3, 33):
             _user(n)
@@ -53,7 +53,7 @@ def test_users_list_filters_and_pages(app, as_role):
     assert "26–33 / 33" in c.get("/admin/foydalanuvchilar?sahifa=2").get_data(as_text=True)
     assert c.get("/admin/foydalanuvchilar?sahifa=abc").status_code == 200
     for query, n in (("q=zulfiya", 1), ("q=Oripova+Zul", 1), ("q=0000+0002", 1), ("q=SARDOR@", 1), ("q=%25", 0), ("viloyat=Buxoro+viloyati", 1),
-                     ("sana=oy", 1), ("sana=yoq", 32), ("holat=blok", 1), ("q=yoqodam", 0)):
+                     ("holat=blok", 1), ("q=yoqodam", 0)):
         page = c.get("/admin/foydalanuvchilar?" + query).get_data(as_text=True)
         assert (f"/ {n}</span>" in page) if n else ("Foydalanuvchi topilmadi" in page), query
 
@@ -173,54 +173,59 @@ def test_reset_link_expires_and_is_bound_to_user(app, monkeypatch):
         assert invites.read_reset(t) is None
 
 
-# ---------------- Attestatsiya sanasi ----------------
+# ---------------- Attestatsiya sanasi (21.12: barcha o'qituvchilar uchun bitta, Sozlamalar) ----------------
 
-def test_exam_date_saved_logged_and_notified(app, as_role):
+def test_exam_date_shared_logged_and_notified(app, as_role):
+    from app.services import jobs
     with app.app_context():
         uid = demo_user("user").id
-        eid = demo_user("expert").id
-    c, day = as_role("admin"), (now().date() + timedelta(days=40))
-    assert c.post("/admin/foydalanuvchilar/sana", data={"user": uid, "date": day.isoformat(), "notify": "1"}, headers=JSON).json["ok"]
+        _user(2, is_active=False)
+    c, day = as_role("admin"), now().date() + timedelta(days=40)
+    page = c.get("/admin/sozlamalar").get_data(as_text=True)
+    assert 'name="exam_date"' in page and "Kiritilmagan" in page
+    assert "Attestatsiya sanasi kiritilmagan" in c.get("/admin/").get_data(as_text=True)
+    assert c.post("/admin/sozlamalar", data=_all(exam_date=day.isoformat(), notify="1"), headers=JSON).json["ok"]
     with app.app_context():
-        assert db.session.get(User, uid).exam_date == day
+        assert conf.exam_date() == day and db.session.get(Setting, "exam_date").value == day.isoformat()
         assert _log("exam_date")[0].data == {"old": None, "new": str(day)}
+        assert jobs.run_due() >= 1                                       # fon vazifasi: faqat faol o'qituvchilarga
+        assert list(db.session.scalars(select(Notification.user_id))) == [uid]
+    assert "Attestatsiya sanasi kiritilmagan" not in c.get("/admin/").get_data(as_text=True)
     home = as_role("user").get("/app/").get_data(as_text=True)
-    assert "Attestatsiya sanasi belgilandi" in home and str(day.year) in home
-    for bad in ({"user": eid, "date": day.isoformat()}, {"user": "x", "date": day.isoformat()}, {"user": uid, "date": "2000-01-01"}):
-        assert c.post("/admin/foydalanuvchilar/sana", data=bad, headers=JSON).status_code == 422
-
-
-def _xlsx(rows):
-    return xlsx.write([au.DATES_HEAD, *rows])
-
-
-def test_exam_dates_from_excel(app):
+    assert "Attestatsiya sanasi belgilandi" in home and "40 kun qoldi" in home
+    # Xabarsiz o'zgartirish; o'tgan sana — xato; bo'sh — olib tashlanadi
+    later = day + timedelta(days=5)
+    assert c.post("/admin/sozlamalar", data=_all(exam_date=later.isoformat()), headers=JSON).json["ok"]
+    r = c.post("/admin/sozlamalar", data=_all(exam_date="2000-01-01"), headers=JSON)
+    assert r.status_code == 422 and set(r.json["errors"]) == {"exam_date"}
     with app.app_context():
-        u1, u2, aid = _user(1), _user(2, email="b@maktab.uz"), demo_user("admin").id
-        d1, d2 = now().date() + timedelta(days=30), now().date() + timedelta(days=31)
-        serial = str((d2 - date(1899, 12, 30)).days)
-        assert au.import_dates(_xlsx([["90 000 00 01", d1.strftime("%d.%m.%Y")], ["B@maktab.uz", serial], ["", ""]]), aid) == (2, [])
-        assert (u1.exam_date, u2.exam_date) == (d1, d2)
-        assert len(_log("exam_date")) == 2 and db.session.scalar(select(func.count()).select_from(Notification)) == 2
-        # Xato bo'lsa hech narsa yozilmaydi
-        n, errs = au.import_dates(_xlsx([["900000001", d2.isoformat()], ["yoq@maktab.uz", d2.isoformat()], ["b@maktab.uz", "kecha"],
-                                         ["b@maktab.uz", "01.01.2020"], ["998900000001", d2.isoformat()]]), aid)
-        assert n == 0 and len(errs) == 4 and errs[0].startswith("3-qator") and u1.exam_date == d1
-        assert au.import_dates(_xlsx([]), aid)[1] and au.import_dates(b"x", aid)[1]
+        assert conf.exam_date() == later and jobs.run_due() == 0
+    assert c.post("/admin/sozlamalar", data=_all(exam_date=""), headers=JSON).json["ok"]
+    with app.app_context():
+        assert conf.exam_date() is None and db.session.get(Setting, "exam_date") is None
 
 
-def test_dates_upload_form(app, as_role):
-    import io
+def test_past_exam_date_ignored_by_plan(app):
+    with app.app_context():
+        u = demo_user("user")
+        db.session.add(Setting(key="exam_date", value=(now().date() - timedelta(days=1)).isoformat()))
+        db.session.add(Setting(key="pace_days", value=4))
+        db.session.commit()
+        assert conf.exam_date() is not None and pl.exam_day(now().date()) is None and pl.pace(u, 5, now().date()) == 4.0
+        db.session.add(Setting(key="buzuq", value=1))
+        db.session.get(Setting, "exam_date").value = "kecha"
+        db.session.commit()
+        from flask import g
+        g.pop("exam_day", None)
+        assert conf.exam_date() is None
+
+
+def test_old_per_user_date_pages_removed(as_role):
     c = as_role("admin")
-    sample = c.get("/admin/foydalanuvchilar/sanalar-namuna.xlsx")
-    assert xlsx.read_rows(sample.data)[0] == au.DATES_HEAD
-    with app.app_context():
-        demo_user("user")
-        _user(2, email="ism@maktab.uz")
-    r = c.post("/admin/foydalanuvchilar/sanalar", data={"file": (io.BytesIO(sample.data), "a.xlsx")}, headers=JSON)
-    assert r.status_code == 200 and "2 ta" in r.json["message"]
-    for f in ({}, {"file": (io.BytesIO(b"x"), "a.csv")}, {"file": (io.BytesIO(b"x"), "a.xlsx")}):
-        assert c.post("/admin/foydalanuvchilar/sanalar", data=f, headers=JSON).status_code == 422
+    assert c.post("/admin/foydalanuvchilar/sana", data={}).status_code in (404, 405)
+    assert c.get("/admin/foydalanuvchilar/sanalar-namuna.xlsx").status_code == 404
+    html = c.get("/admin/foydalanuvchilar").get_data(as_text=True)
+    assert "Excel’dan yuklash" not in html and 'name="sana"' not in html
 
 
 def test_csv_export_is_safe(app, as_role):
@@ -320,7 +325,6 @@ def test_settings_change_new_tests(app, as_role):
         assert _log("update")[0].data == {"daily_n": [5, 7], "exam_n": [35, 12], "exam_minutes": [120, 45]}
         db.session.rollback()
     assert "12 ta savol · 45 daqiqa" in as_role("user").get("/app/testlar").get_data(as_text=True)
-    assert "daily_n: 5 → 7" in c.get("/admin/jurnal?tur=setting").get_data(as_text=True)
     c.post("/admin/sozlamalar", data=_all(), headers=JSON)
     with app.app_context():
         assert db.session.scalar(select(func.count()).select_from(Setting)) == 0                  # standart qiymat saqlanmaydi
@@ -346,7 +350,7 @@ def test_plan_uses_settings(app):
         u = demo_user("user")
         conf.save({"pace_days": 4, "reserve_days": 10}, u.id)
         assert pl.pace(u, 5, now().date()) == 4.0
-        u.exam_date = now().date() + timedelta(days=60)
+        conf.set_exam_date(now().date() + timedelta(days=60), u.id)
         assert pl.pace(u, 5, now().date()) == 10.0
         db.session.rollback()
 
@@ -425,20 +429,3 @@ def test_statistics_without_data(app, as_role):
         s = admin_stats.overview(7)
         assert s["hard"] == [] and s["devices"] == [] and s["regions"] == []
     assert as_role("admin").get("/admin/").status_code == 200
-
-
-# ---------------- Jurnal ----------------
-
-def test_journal_pages_and_filter(app, as_role):
-    with app.app_context():
-        aid = demo_user("admin").id
-        db.session.add_all([AuditLog(actor_id=aid, action="block", entity="user", entity_id=str(n), data={}) for n in range(60)])
-        db.session.add(AuditLog(actor_id=None, action="yangi_amal", entity="boshqa", entity_id="<b>", data={"title": "<script>"}))
-        db.session.commit()
-    c = as_role("admin")
-    html = c.get("/admin/jurnal").get_data(as_text=True)
-    assert "1 / 2" in html and "yangi_amal" in html and "<script>1" not in html and "&lt;script&gt;" in html
-    assert "bloklandi" in c.get("/admin/jurnal?sahifa=2").get_data(as_text=True)
-    assert "Hali yozuv yo‘q" in c.get("/admin/jurnal?tur=setting").get_data(as_text=True)
-    for role in ("user", "expert"):
-        assert as_role(role).get("/admin/jurnal").status_code == 403

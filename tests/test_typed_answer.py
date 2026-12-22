@@ -111,3 +111,56 @@ def test_typed_answer_objection_and_key_fix(app):
         assert [(x["text"], x["pct"]) for x in d["options"]][0] == ("5", 100) and d["given"] == []
         rv.decide(qid, demo_user("expert").id, "key", "Kalit xato edi", [0])
         assert next(r for r in at.review(a) if r["q"] == "2 + 3?")["score"] == 100
+
+
+# ---------------- Bankdagi savolni ochiqqa o'tkazish (22.12) ----------------
+
+@pytest.mark.parametrize("s,ok", [
+    (snap("Kompyuter tizimida ro‘yxatdan o‘tganda parol 25 belgi. Necha bayt?", ["145", "175", "195", "155"], 2), True),   # «ro'yxatdan» emas
+    (snap("Javobni ro‘yxatdan tanlang", ["145", "175", "195", "155"], 2), False),
+    (snap("2C2₁₆ < b < 1011000100₂. b ni toping", ["1011000110₂", "707₁₀", "1302₈", "2C5₁₆"], 1), False),                # asoslar har xil
+    (snap("Ayirmani toping", ["100010₂", "100000₂", "110010₂", "011110₂"]), True),
+])
+def test_rule_registration_and_bases(s, ok):
+    assert ta.applies(s) is ok
+
+
+def test_to_open_keeps_variants_and_closed_restores():
+    s = snap("5 + 5?", ["12", "10", "8", "6"], 1, code="x", lang="python")
+    o = ta.to_open(s)
+    assert o["type"] == "open" and o["answer"] == {"value": "10"} and o["data"]["variants"] == ["12", "10", "8", "6"]
+    assert "options" not in o["data"] and o["data"]["hint"] == "Faqat sonni kiriting" and o["data"]["code"] == "x"
+    c = ta.closed(o)
+    assert (c["type"], c["data"]["options"], c["answer"]) == ("single", ["12", "10", "8", "6"], {"keys": [1]})
+    assert "variants" not in c["data"] and "hint" not in c["data"]
+    uzun = snap("Bu nima?", ["klaviatura", "monitor", "printer", "skaner"])
+    assert ta.to_open(uzun) is uzun                                          # uzun matnli javob — yopiq qoladi
+    assert ta.closed({"type": "open", "data": {}, "answer": {"value": "5"}})["type"] == "open"      # variantsiz
+    bad = {**o, "answer": {"value": "11"}}
+    assert ta.closed(bad) is bad                                             # javobi variantlar orasida yo'q
+
+
+def test_bank_open_question_is_closed_in_exam(app):
+    """Bankda ochiq (variantlari saqlangan) savol: darsda yoziladi, attestatsiyada variantlari bilan tushadi va baholanadi."""
+    from app.models import Question
+    with app.app_context():
+        sid, uid = _content(), demo_user("user").id
+        q = db.session.scalar(select(Question).where(Question.text == "2 + 3 nechaga teng?"))
+        o = ta.to_open({"type": "single", "text": q.text, "data": q.data, "answer": q.answer})
+        from app.services import question_bank as qb
+        qb.save(dict(subtopic_id=sid, type="open", difficulty="easy", text=q.text, data=o["data"], answer=o["answer"], explanation="2 + 3 = 5",
+                     time_limit_s=q.time_limit_s), demo_user("expert").id, q.id, "approved")
+        assert db.session.scalar(select(Question.id).where(ta.of_types(["single"]), Question.id == q.id)) == q.id
+        assert db.session.scalar(select(Question.id).where(ta.of_types(["matching"]), Question.id == q.id)) is None
+        lesson, _ = tb.get_or_start(uid, "lesson", subtopic_id=sid)
+        assert next(x for x in at.play_view(lesson) if x["text"] == q.text)["kind"] == "ochiq"
+        exam = at._insert(uid, "exam", [[at.Picked(q.id, q.version, sid)]])
+        v = at.play_view(exam)[0]
+        assert v["kind"] == "yopiq" and [v["keys"][i] for i in range(4)] == [["5", "6", "7", "8"].index(x) for x in v["options"]]
+        at.save_answers(exam, [{"pos": v["pos"], "v": 0, "at": 1}])
+        at.finish(exam)
+        assert exam.score_pct == 100
+        # Ekspert ochiq savolni tahrirlasa, variantlari yo'qolmaydi
+        qb.save(dict(subtopic_id=sid, type="open", difficulty="easy", text="2 + 3?", data={"hint": "son"}, answer={"value": "5"}, explanation="5",
+                     time_limit_s=q.time_limit_s), demo_user("expert").id, q.id, "approved")
+        assert db.session.get(Question, q.id).data.get("variants") == ["5", "6", "7", "8"]

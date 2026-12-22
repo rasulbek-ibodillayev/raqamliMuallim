@@ -43,63 +43,6 @@ def ai(monkeypatch):
     return fake
 
 
-def test_navbat_sahifasi(app, as_role, ai):
-    with app.app_context():
-        sub = db.session.scalar(select(Subtopic).order_by(Subtopic.id))
-        sub.code, code = "X.01", sub.code
-        db.session.commit()
-    try:
-        c = as_role("expert")
-        html = c.get("/ekspert/yechimlar").get_data(as_text=True)
-        assert "Kalit shubhali" in html and "8 + 2 + 1 = 11" in html and "/ekspert/yechimlar/rasm/" + "a" * 64 in html
-        assert 'class="is-key"' in html and "Manbadagi kalit:" in html and "kalitdan farq" in html
-        assert "Yechimni shu darsning yechish usuli qilish" in html and "1. x" in html       # A yechimi matn ko'rinishida
-        assert 'href="/ekspert/yechimlar"' in html                                           # yon menyuda
-        r = c.post("/ekspert/yechimlar/5", data={"holat": "tasdiqlandi", "kalit": ["1"], "usul": "1", "usul_nom": "Usul",
-                                                 "usul_matn": "Matn", "izoh": " B "}, follow_redirects=False)
-        assert r.status_code == 302
-        path, body = ai.calls[-1]
-        assert path == "/v1/yechimlar/5" and body["kalit"] == {"keys": [1]} and body["usul"] == {"nom": "Usul", "matn": "Matn"}
-        assert body["izoh"] == "B" and isinstance(body["ekspert"], int)
-        assert c.post("/ekspert/yechimlar/5", data={"holat": "tasdiqlandi", "usul": "1", "usul_nom": ""}).status_code == 422
-        assert c.post("/ekspert/yechimlar/5", data={"holat": "rad"}).status_code == 302 and "kalit" not in ai.calls[-1][1]
-        assert c.get("/ekspert/yechimlar/rasm/xyz").status_code == 404
-    finally:
-        with app.app_context():
-            s = db.session.scalar(select(Subtopic).where(Subtopic.code == "X.01"))
-            s.code = code
-            db.session.commit()
-
-
-def test_ai_ishlamasa(app, as_role, monkeypatch):
-    def down(*_a, **_k):
-        raise sr.Unavailable("off")
-    monkeypatch.setattr(sr, "_post", down)
-    sr._methods_cache.clear()
-    html = as_role("expert").get("/ekspert/yechimlar").get_data(as_text=True)
-    assert "AI xizmati ishlamayapti" in html
-    assert sr.methods(["A.01"]) == {}
-
-
-def test_darsda_yechish_usullari(app, as_role, ai):
-    with app.app_context():
-        sub = db.session.scalar(select(Subtopic).join(Topic).where(Topic.is_published.is_(True))
-                                .where(select(ContentBlock.id).where(ContentBlock.subtopic_id == Subtopic.id).exists()).order_by(Subtopic.id))
-        sub.code, code, tid = "X.01", sub.code, sub.topic_id
-        db.session.commit()
-    try:
-        html = as_role("user").get(f"/app/dars/{tid}").get_data(as_text=True)
-        assert "Yechish usullari" in html and "Razryad vaznlari" in html and "/ekspert/usullar/3/ochirish" not in html
-        n = len([c for c in ai.calls if c[0].startswith("/v1/usullar")])
-        as_role("user").get(f"/app/dars/{tid}")
-        assert len([c for c in ai.calls if c[0].startswith("/v1/usullar")]) == n             # kesh
-    finally:
-        with app.app_context():
-            s = db.session.scalar(select(Subtopic).where(Subtopic.code == "X.01"))
-            s.code = code
-            db.session.commit()
-
-
 def test_ai_matni_xavfsiz_qalin_va_kod(app):
     f = app.jinja_env.filters["md_inline"]
     assert str(f("**romb** va `x<1` <script>")) == "<b>romb</b> va <code>x&lt;1</code> &lt;script&gt;"

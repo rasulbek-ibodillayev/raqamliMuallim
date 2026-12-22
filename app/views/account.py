@@ -32,7 +32,8 @@ def with_user(base: dict) -> dict:
     u = current_user
     if not u.is_authenticated:
         return base
-    exam = u.exam_date
+    from ..services.plan import exam_day
+    exam = exam_day(now().date())                        # 21.12: umumiy sana (Sozlamalar)
     return {**base, "exam_date": f"{day_month(exam)} {exam.year}" if exam else None,
             "days_left": max(0, (exam - now().date()).days) if exam else None, "first": u.first_name, "last": u.last_name,
             "initials": (u.first_name[:1] + u.last_name[:1]).upper(),

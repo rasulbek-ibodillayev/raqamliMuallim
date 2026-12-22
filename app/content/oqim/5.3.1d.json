@@ -6,8 +6,9 @@
    "kod": "5.3.1d.01",
    "turlar": [
     {
-     "nom": "Funksiyalar: def, return, lambda",
+     "nom": "Funksiya natijasini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -237,6 +238,32 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "def f(n):\n    s = 0\n    while n:\n        s += n % 10\n        n //= 10\n    return s\n\nprint(f(f(9876)))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 3."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "def, return va lambda",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Python da def kalit so‘zi nima qiladi?",
@@ -261,21 +288,80 @@
        ]
       },
       {
-       "type": "open",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Funksiyali kodni natijasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "f = lambda a, b=2: a * b; print(f(4))",
+         "f = lambda a, b=2: a * b; print(f(4, 3))",
+         "f = lambda *a: sum(a); print(f(1, 2, 3, 4))",
+         "f = lambda s: s[::-1]; print(f('abc'))",
+         "f = lambda x: x % 3 == 0; print(f(9))"
+        ],
+        "right": [
+         "12",
+         "8",
+         "True",
+         "cba",
+         "10"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         4,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sukut bo‘yicha qiymat argument berilmasa ishlatiladi.",
+        "*a — ixtiyoriy sondagi argumentlar korteji."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "return haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "return funksiya ishini tugatadi",
+         "return siz funksiya None qaytaradi",
+         "return bir nechta qiymatni kortej qilib qaytarishi mumkin",
+         "return dan keyingi qatorlar ham bajariladi",
+         "funksiyada faqat bitta return bo‘lishi mumkin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "return — funksiyadan chiqish va qiymat qaytarish.",
+        "Bir nechta return bo‘lishi mumkin, lekin birinchisi ishlaydi."
+       ]
+      },
+      {
        "difficulty": "hard",
        "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "Standart qiymatdagi ro‘yxat bir marta yaratiladi va chaqiruvlar orasida saqlanadi.",
+        "Uchinchi chaqiruvda unda 3 ta element: 3."
+       ],
+       "type": "open",
        "data": {
-        "hint": "Natijani kiriting",
-        "code": "def f(n):\n    s = 0\n    while n:\n        s += n % 10\n        n //= 10\n    return s\n\nprint(f(f(9876)))",
+        "hint": "Faqat sonni kiriting",
+        "code": "def f(x, a=[]):\n    a.append(x)\n    return len(a)\n\nf(1)\nf(2)\nprint(f(3))",
         "lang": "python"
        },
        "answer": {
         "value": "3"
-       },
-       "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 3."
-       ]
+       }
       }
      ]
     }
@@ -305,8 +391,9 @@
    "kod": "5.3.1d.02",
    "turlar": [
     {
-     "nom": "Lokal va global o‘zgaruvchilar",
+     "nom": "Lokal va global o‘zgaruvchilar natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -472,30 +559,6 @@
       },
       {
        "type": "single",
-       "difficulty": "hard",
-       "text": "Dastur qanday xato beradi?",
-       "data": {
-        "options": [
-         "UnboundLocalError (lokal x qiymat berilmasdan ishlatilgan)",
-         "NameError",
-         "xato yo‘q, 6 chiqadi",
-         "SyntaxError"
-        ],
-        "code": "x = 5\ndef f():\n    x += 1\n    return x\nprint(f())",
-        "lang": "python"
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "x += 1 — funksiyada x ni lokal qiladi, lekin u hali yo‘q.",
-        "Javob: UnboundLocalError (lokal x qiymat berilmasdan ishlatilgan)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Dastur natijasini aniqlang.",
        "data": {
@@ -536,6 +599,83 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "t = 0\ndef f(k):\n    global t\n    t += k\n    return t\nprint(f(2) + f(3))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 7."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Dastur natijasi haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "birinchi qatorda «5 10» chiqadi",
+         "f() global x ni o‘zgartirmaydi",
+         "oxirgi qatorda 7 chiqadi",
+         "birinchi qatorda «5 5» chiqadi",
+         "oxirgi qatorda 10 chiqadi"
+        ],
+        "code": "x = 10\ndef f():\n    x = 5\n    return x\ndef g():\n    global x\n    x = 7\nprint(f(), x)\ng()\nprint(x)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "f ichidagi x — lokal, global x = 10 qoladi.",
+        "g() global x ni 7 ga o‘zgartiradi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ko‘rinish sohasi qoidalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur qanday xato beradi?",
+       "data": {
+        "options": [
+         "UnboundLocalError (lokal x qiymat berilmasdan ishlatilgan)",
+         "NameError",
+         "xato yo‘q, 6 chiqadi",
+         "SyntaxError"
+        ],
+        "code": "x = 5\ndef f():\n    x += 1\n    return x\nprint(f())",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "x += 1 — funksiyada x ni lokal qiladi, lekin u hali yo‘q.",
+        "Javob: UnboundLocalError (lokal x qiymat berilmasdan ishlatilgan)."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Funksiya ichida tashqi o‘zgaruvchini o‘zgartirish uchun qaysi kalit so‘z?",
@@ -558,20 +698,34 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "Dastur natijasini aniqlang.",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Atamani ta’rifi bilan moslashtiring.",
        "data": {
-        "hint": "Natijani kiriting",
-        "code": "t = 0\ndef f(k):\n    global t\n    t += k\n    return t\nprint(f(2) + f(3))",
-        "lang": "python"
+        "left": [
+         "lokal o‘zgaruvchi",
+         "global o‘zgaruvchi",
+         "global kalit so‘zi",
+         "UnboundLocalError"
+        ],
+        "right": [
+         "lokal o‘zgaruvchi qiymat berilmasdan ishlatilgan",
+         "funksiya ichida global o‘zgaruvchini o‘zgartirishga ruxsat beradi",
+         "dastur darajasida yaratilib, hamma joyda o‘qiladi",
+         "funksiya ichida yaratilib, faqat shu yerda ko‘rinadi"
+        ]
        },
        "answer": {
-        "value": "7"
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
        },
        "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 7."
+        "Ko‘rinish sohasi (scope) — o‘zgaruvchi qayerda mavjud.",
+        "Funksiyada qiymat berilgan nom lokal hisoblanadi."
        ]
       }
      ]
@@ -601,8 +755,9 @@
    "kod": "5.3.1d.03",
    "turlar": [
     {
-     "nom": "Rekursiya",
+     "nom": "Rekursiv funksiya natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -881,6 +1036,64 @@
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: 10."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Rekursiv funksiyaga berilgan n ni natija bilan moslashtiring.",
+       "data": {
+        "left": [
+         "n = 1",
+         "n = 3",
+         "n = 4",
+         "n = 5"
+        ],
+        "right": [
+         "24",
+         "1",
+         "6",
+         "120"
+        ],
+        "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\nprint(f(int(input())))",
+        "lang": "python"
+       },
+       "answer": {
+        "pairs": [
+         1,
+         2,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "f(n) = n · f(n − 1), f(1) = 1 — bu faktorial.",
+        "4! = 24, 5! = 120."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Rekursiv funksiya to‘g‘ri ishlashi uchun nima kerak? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "to‘xtash (baza) sharti",
+         "har chaqiriqda masala kichrayishi",
+         "funksiya o‘zini chaqirishi",
+         "global o‘zgaruvchi",
+         "while sikli"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Baza sharti bo‘lmasa — RecursionError.",
+        "Global o‘zgaruvchi va sikl shart emas."
+       ]
       }
      ]
     }
@@ -909,8 +1122,9 @@
    "kod": "5.3.1d.04",
    "turlar": [
     {
-     "nom": "Rekursiv funksiya qiymati (jadval usuli)",
+     "nom": "Rekursiv funksiya qiymati",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1158,6 +1372,66 @@
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: 12."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "F(n) = n (n ≤ 2), F(n) = F(n − 1) + 2·F(n − 2) (n > 2). n ni F(n) bilan moslashtiring.",
+       "data": {
+        "left": [
+         "F(3)",
+         "F(4)",
+         "F(5)",
+         "F(6)"
+        ],
+        "right": [
+         "16",
+         "32",
+         "4",
+         "8"
+        ],
+        "code": "def F(n):\n    if n <= 2:\n        return n\n    return F(n - 1) + 2 * F(n - 2)\nprint(F(int(input())))",
+        "lang": "python"
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Jadval tuzing: F(1) = 1, F(2) = 2, so‘ng ketma-ket hisoblang.",
+        "F(3) = 2 + 2 = 4, F(4) = 4 + 4 = 8, …"
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Funksiya haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "F(7) = 64",
+         "F(2) = 2",
+         "n > 2 da har F(n) juft son",
+         "F(5) = 10",
+         "F(1) = 0"
+        ],
+        "code": "def F(n):\n    if n <= 2:\n        return n\n    return F(n - 1) + 2 * F(n - 2)\nprint(F(int(input())))",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "F(n) = 2ⁿ⁻¹ (n ≥ 1) ekani ko‘rinadi.",
+        "F(5) = 16."
+       ]
       }
      ]
     }
@@ -1186,8 +1460,9 @@
    "kod": "5.3.1d.05",
    "turlar": [
     {
-     "nom": "Modullar: math, random va boshqalar",
+     "nom": "math moduli natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1370,6 +1645,83 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "import math\nprint(math.gcd(48, 180) + 17 % 5)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "14"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 14."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Modul funksiyali kodni natijasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "import math; print(math.ceil(4.2))",
+         "import math; print(math.floor(4.8))",
+         "import math; print(math.sqrt(49))",
+         "import math; print(math.factorial(5))",
+         "import math; print(math.gcd(12, 18))"
+        ],
+        "right": [
+         "5",
+         "120",
+         "4",
+         "7.0",
+         "6"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         3,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "ceil — yuqoriga, floor — pastga yaxlitlash; sqrt — float qaytaradi.",
+        "factorial(5) = 120, gcd — EKUB."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "qadamlar": [
+        "ceil(−2.5) = −2, floor(7.9) = 7, sqrt(50) ≈ 7,07 → 7.",
+        "−2 + 7 + 7 = 12."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "import math\nprint(math.ceil(-2.5) + math.floor(7.9) + int(math.sqrt(50)))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "12"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "random va boshqa modullar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "[0.0; 1.0) oraliqdagi tasodifiy son qaysi funksiya bilan olinadi?",
@@ -1458,23 +1810,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Dastur natijasini aniqlang.",
-       "data": {
-        "hint": "Natijani kiriting",
-        "code": "import math\nprint(math.gcd(48, 180) + 17 % 5)",
-        "lang": "python"
-       },
-       "answer": {
-        "value": "14"
-       },
-       "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 14."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "«mod» (Python da %) qanday amal?",
@@ -1495,6 +1830,46 @@
         "17 % 5 = 2.",
         "Javob: bo‘lishdan qolgan qoldiq."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "random.randint(1, 6) qaysi qiymatlarni qaytarishi mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "1",
+         "6",
+         "3",
+         "0",
+         "7"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "randint(a, b) — a dan b gacha (ikkalasi ham kiradi) butun son.",
+        "0 va 7 — oraliqdan tashqarida."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "random.randrange(0, 100, 10) nechta turli qiymat qaytarishi mumkin?",
+       "qadamlar": [
+        "Mumkin qiymatlar: 0, 10, …, 90 (100 kirmaydi).",
+        "10 ta."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "10"
+       }
       }
      ]
     }
@@ -1528,8 +1903,9 @@
    "kod": "5.3.1d.06",
    "turlar": [
     {
-     "nom": "Fayllar bilan ishlash",
+     "nom": "Faylli dastur natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1643,6 +2019,76 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "import os, tempfile\np = os.path.join(tempfile.gettempdir(), 'oqim_t4.txt')\nwith open(p, 'w') as f:\n    f.write('bir ikki uch\\nto‘rt')\nwith open(p, encoding='utf-8', errors='ignore') as f:\n    print(len(f.read().split()))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "import os, tempfile\np = os.path.join(tempfile.gettempdir(), 'oqim_t5.txt')\nwith open(p, 'w') as f:\n    f.write('5\\n7\\n')\nwith open(p) as f:\n    a = int(f.readline())\n    b = int(f.readline())\nprint(a * b)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "35"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 35."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Dastur haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "natija ['salom', 'dunyo']",
+         "'a' rejimi eski mazmunni saqlaydi",
+         "faylda 2 ta qator bor",
+         "natija ['dunyo']",
+         "'a' rejimi faylni tozalaydi"
+        ],
+        "code": "f = open('a.txt', 'w')\nf.write('salom\\n')\nf.close()\nf = open('a.txt', 'a')\nf.write('dunyo\\n')\nf.close()\nprint(open('a.txt').read().split())",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "'w' — yangidan yozadi, 'a' — oxiriga qo‘shadi.",
+        "Faylda «salom» va «dunyo» qatorlari."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Fayl rejimlari va metodlari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "open('a.txt', 'w') faylda avval matn bo‘lsa nima bo‘ladi?",
@@ -1731,23 +2177,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Dastur natijasini aniqlang.",
-       "data": {
-        "hint": "Natijani kiriting",
-        "code": "import os, tempfile\np = os.path.join(tempfile.gettempdir(), 'oqim_t4.txt')\nwith open(p, 'w') as f:\n    f.write('bir ikki uch\\nto‘rt')\nwith open(p, encoding='utf-8', errors='ignore') as f:\n    print(len(f.read().split()))",
-        "lang": "python"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 4."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "medium",
        "text": "f.write('a') dan keyin yangi qatorga o‘tish uchun nima qo‘shish kerak?",
@@ -1792,21 +2221,57 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Dastur natijasini aniqlang.",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "open() rejimini vazifasi bilan moslashtiring.",
        "data": {
-        "hint": "Natijani kiriting",
-        "code": "import os, tempfile\np = os.path.join(tempfile.gettempdir(), 'oqim_t5.txt')\nwith open(p, 'w') as f:\n    f.write('5\\n7\\n')\nwith open(p) as f:\n    a = int(f.readline())\n    b = int(f.readline())\nprint(a * b)",
-        "lang": "python"
+        "left": [
+         "'r'",
+         "'w'",
+         "'a'",
+         "'x'"
+        ],
+        "right": [
+         "faqat o‘qish (fayl bo‘lishi shart)",
+         "yozish (eski mazmun o‘chadi)",
+         "faqat yangi fayl yaratish (bor bo‘lsa — xato)",
+         "oxiriga qo‘shish"
+        ]
        },
        "answer": {
-        "value": "35"
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
        },
        "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 35."
+        "r — read, w — write, a — append, x — exclusive.",
+        "'w' faylni tozalab yozadi."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "a.txt fayli 'w' rejimida ochilib «bir» yozildi va yopildi; yana 'w' rejimida «ikki» yozildi; so‘ng 'a' rejimida «uch» yozildi. Faylda nima bor?",
+       "qadamlar": [
+        "'w' har safar faylni tozalaydi — «ikki» qoladi.",
+        "'a' oxiriga qo‘shadi: ikkiuch."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "birikkiuch",
+         "ikkiuch",
+         "uch",
+         "biruch"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -1833,6 +2298,878 @@
     "qadamlar": [
      "a — append.",
      "Javob: faylni oxiriga yozish uchun ochadi (mavjud matn saqlanadi)."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.1d.07",
+   "turlar": [
+    {
+     "nom": "try–except natijasini aniqlash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Bloklar tartibi",
+        "body": "try — xato chiqishi mumkin bo‘lgan kod. Xato chiqqan qatordan keyingi qatorlar bajarilmaydi, mos except ga o‘tiladi. else — xato bo‘lmasa, finally — har doim bajariladi (return dan oldin ham). Bir nechta except bo‘lsa, yuqoridan birinchi mos kelgani ishlaydi. Mos except topilmasa, finally dan keyin dastur xato bilan to‘xtaydi."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "javoblar = ['12', 'o‘n', '0']\nfor t in javoblar:\n    try:\n        n = int(t)\n        print(60 // n)\n    except ValueError:\n        print(t, '— son emas')\n    except ZeroDivisionError:\n        print('nolga bo‘lish mumkin emas')\n",
+        "title": "Sinab ko‘ring"
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Xato chiqmasa, qaysi blok bajarilmaydi?",
+        "options": [
+         "except",
+         "finally",
+         "else",
+         "try"
+        ],
+        "answer": 0,
+        "why": [
+         "except faqat mos xato chiqqanda ishlaydi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "try ichida xato qaysi qatorda chiqishini toping — undan keyingisi bajarilmaydi.",
+        "Xato turiga mos birinchi except ni toping.",
+        "Oxirida finally ni unutmang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Javobni yozing",
+        "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print('x')",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "x"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajaramiz.",
+        "10 / 0 — ZeroDivisionError, except bajariladi.",
+        "Javob: x."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "try:\n    print(int('7'))\nexcept ValueError:\n    print(0)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajaramiz.",
+        "int('7') xatosiz, except o‘tkazib yuboriladi.",
+        "Javob: 7."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "bosh xato",
+         "bosh son xato",
+         "bosh",
+         "son xato"
+        ],
+        "code": "try:\n    print('bosh', end=' ')\n    n = int('ikki')\n    print('son', end=' ')\nexcept ValueError:\n    print('xato')",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "«bosh» chiqadi, int('ikki') da ValueError.",
+        "«son» qatori bajarilmaydi, except «xato» ni chiqaradi.",
+        "Javob: bosh xato."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "a = [1, 2, 3]\ns = 0\ntry:\n    s = a[5]\nexcept IndexError:\n    s = 10\nfinally:\n    s += 3\nprint(s)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "13"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajaramiz.",
+        "a[5] — IndexError: s = 10; finally: s = 13.",
+        "Javob: 13."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "s = 0\nfor t in ['4', 'x', '2']:\n    try:\n        s += int(t)\n    except ValueError:\n        pass\nprint(s)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "6"
+       },
+       "qadamlar": [
+        "'4' va '2' songa aylanadi, 'x' tashlab ketiladi.",
+        "4 + 2 = 6.",
+        "Javob: 6."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "1 3 4",
+         "1 2 4",
+         "1 2 3 4",
+         "1 4"
+        ],
+        "code": "try:\n    print(1, end=' ')\nexcept Exception:\n    print(2, end=' ')\nelse:\n    print(3, end=' ')\nfinally:\n    print(4)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Xato yo‘q: try (1), else (3), finally (4).",
+        "except bajarilmaydi.",
+        "Javob: 1 3 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "k = 0\n\ndef bol(a, b):\n    global k\n    try:\n        return a // b\n    except ZeroDivisionError:\n        return 0\n    finally:\n        k += 1\n\nprint(bol(6, 2) + bol(1, 0))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "bol(6, 2) = 3 qaytadi: finally faqat k ni oshiradi.",
+        "bol(1, 0) da except 0 qaytaradi: natija 3 + 0 = 3.",
+        "Javob: 3."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Xato turini aniqlash",
+     "tur": "bilim",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Eng ko‘p uchraydigan xatolar",
+        "body": "ZeroDivisionError — nolga bo‘lish; ValueError — turi to‘g‘ri, qiymati yaramaydi: int('abc'); TypeError — turlar mos emas: '5' + 3; IndexError — ro‘yxatda bunday indeks yo‘q; KeyError — lug‘atda kalit yo‘q; NameError — e’lon qilinmagan nom; FileNotFoundError — fayl topilmadi; AttributeError — obyektda bunday metod yo‘q. SyntaxError dastur boshlanmasdan chiqadi, uni shu kodning try bloki tuta olmaydi. raise — xatoni o‘zimiz chiqarish."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "int('12a') qaysi xatoni beradi?",
+        "options": [
+         "ValueError",
+         "TypeError",
+         "NameError",
+         "SyntaxError"
+        ],
+        "answer": 0,
+        "why": [
+         "Satr berish mumkin, lekin qiymati songa aylanmaydi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Amalni toping: bo‘lish, indeks, kalit, tur o‘zgartirish.",
+        "Tur noto‘g‘ri — TypeError, qiymat noto‘g‘ri — ValueError.",
+        "Ro‘yxat — IndexError, lug‘at — KeyError."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Python: 5 / 0 ifodasi qaysi xatoni beradi?",
+       "data": {
+        "options": [
+         "ZeroDivisionError",
+         "ValueError",
+         "TypeError",
+         "SyntaxError"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Nolga bo‘lish.",
+        "Javob: ZeroDivisionError."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Python: xato chiqsa ham, chiqmasa ham bajariladigan blok qaysi?",
+       "data": {
+        "options": [
+         "finally",
+         "except",
+         "else",
+         "raise"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "finally — yakuniy blok.",
+        "Javob: finally."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Python: '5' + 3 ifodasi qaysi xatoni beradi?",
+       "data": {
+        "options": [
+         "TypeError",
+         "ValueError",
+         "NameError",
+         "KeyError"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Satr va son turi mos emas.",
+        "Javob: TypeError."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "d = {'a': 1}; d['b'] qaysi xatoni beradi?",
+       "data": {
+        "options": [
+         "KeyError",
+         "IndexError",
+         "NameError",
+         "ValueError"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Lug‘atda bunday kalit yo‘q.",
+        "Javob: KeyError."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Kodni u beradigan xato bilan moslashtiring.",
+       "data": {
+        "left": [
+         "[1, 2][2]",
+         "int('a')",
+         "len(5)",
+         "print(y) — y yo‘q"
+        ],
+        "right": [
+         "ValueError",
+         "TypeError",
+         "NameError",
+         "IndexError"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Indeks, qiymat, tur va nom xatolari."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Funksiyada yosh manfiy bo‘lsa, xatoni dasturchining o‘zi chiqarishi uchun qaysi qator to‘g‘ri?",
+       "data": {
+        "options": [
+         "raise ValueError('yosh manfiy')",
+         "except ValueError('yosh manfiy')",
+         "try ValueError('yosh manfiy')",
+         "return ValueError"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "raise istisnoni yuzaga keltiradi, except esa tutadi.",
+        "Javob: raise ValueError('yosh manfiy')."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "try–except haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bitta try ga bir nechta except yozish mumkin",
+         "except Exception ko‘p xatolarni tutadi",
+         "else bloki xato bo‘lmaganda ishlaydi",
+         "finally faqat xato chiqqanda ishlaydi",
+         "try blokini except va finally siz yozish mumkin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "finally har doim ishlaydi; try dan keyin except yoki finally shart."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya savoli",
+    "tur": 0,
+    "type": "single",
+    "difficulty": "hard",
+    "text": "Dastur natijasini aniqlang.",
+    "data": {
+     "options": [
+      "False",
+      "True",
+      "True, False",
+      "False, True"
+     ],
+     "code": "def func():\n    try:\n        return True\n    finally:\n        return False\n\nprint(func())",
+     "lang": "python"
+    },
+    "answer": {
+     "keys": [
+      0
+     ]
+    },
+    "qadamlar": [
+     "return True bajarilishidan oldin finally bloki ishlaydi.",
+     "finally ichidagi return natijani almashtiradi — False.",
+     "Javob: False."
+    ]
+   }
+  },
+  {
+   "kod": "5.3.1d.08",
+   "turlar": [
+    {
+     "nom": "Sinfli dastur natijasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Sinf qanday ishlaydi",
+        "body": "class Nom: — andoza, Nom(…) — obyekt yaratish. __init__ obyekt yaratilganda avtomatik ishlaydi. self — metod chaqirilgan obyektning o‘zi, chaqiruvda yozilmaydi: t.qosh(5). self.x — har obyektning o‘z atributi, sinf ichida to‘g‘ridan yozilgan x — hammasi uchun umumiy. b = a yangi obyekt yaratmaydi: ikkalasi bitta obyekt."
+       }
+      },
+      {
+       "kind": "sandbox",
+       "data": {
+        "lang": "python",
+        "code": "class Hisob:\n    def __init__(self, egasi, summa=0):\n        self.egasi = egasi\n        self.summa = summa\n\n    def qosh(self, n):\n        self.summa += n\n\nh = Hisob('Ali', 100)\nh.qosh(50)\nprint(h.egasi, h.summa)\n",
+        "title": "Sinab ko‘ring"
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "a = Quti(); b = a; b.n = 5. a.n nechaga teng?",
+        "options": [
+         "5",
+         "0",
+         "xato",
+         "None"
+        ],
+        "answer": 0,
+        "why": [
+         "a va b — bitta obyektga ikki nom.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Har obyekt uchun atributlar jadvalini chizing.",
+        "Metod chaqirilganda self qaysi obyekt ekanini yozing.",
+        "Vorisda metod qayta yozilgan bo‘lsa — vorisniki ishlaydi."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "class Talaba:\n    def __init__(self, ism, ball):\n        self.ism = ism\n        self.ball = ball\n\nt = Talaba('Lola', 85)\nprint(t.ball)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "85"
+       },
+       "qadamlar": [
+        "__init__ ball atributini 85 qiladi.",
+        "t.ball — 85.",
+        "Javob: 85."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "class Tortburchak:\n    def __init__(self, a, b):\n        self.a, self.b = a, b\n    def yuza(self):\n        return self.a * self.b\n\nprint(Tortburchak(3, 4).yuza())",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "a = 3, b = 4.",
+        "yuza: 3 · 4 = 12.",
+        "Javob: 12."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "class Sanagich:\n    def __init__(self):\n        self.n = 0\n    def bos(self):\n        self.n += 1\n\ns = Sanagich()\nfor _ in range(3):\n    s.bos()\nprint(s.n)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Har bosishda s.n bittaga oshadi.",
+        "Uch marta chaqirildi — 3.",
+        "Javob: 3."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "500 0",
+         "500 500",
+         "0 500",
+         "0 0"
+        ],
+        "code": "class Quti:\n    def __init__(self):\n        self.n = 0\n\na = Quti()\nb = Quti()\na.n = 500\nprint(a.n, b.n)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "a va b — ikki alohida obyekt.",
+        "Faqat a.n o‘zgaradi.",
+        "Javob: 500 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "class Quti:\n    def __init__(self, n):\n        self.n = n\n\na = Quti(2)\nb = a\nb.n = 7\nprint(a.n)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "b = a — bitta obyekt.",
+        "b.n = 7 a.n ni ham o‘zgartiradi.",
+        "Javob: 7."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "options": [
+         "Vov Miyov",
+         "ovoz ovoz",
+         "Vov ovoz",
+         "Miyov Vov"
+        ],
+        "code": "class Hayvon:\n    def ovoz(self):\n        return 'ovoz'\n\nclass It(Hayvon):\n    def ovoz(self):\n        return 'Vov'\n\nclass Mushuk(Hayvon):\n    def ovoz(self):\n        return 'Miyov'\n\nprint(*[h.ovoz() for h in (It(), Mushuk())])",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har voris o‘z ovoz() metodini qayta yozgan.",
+        "Ro‘yxat tartibida: Vov, Miyov.",
+        "Javob: Vov Miyov."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "class Tovar:\n    def __init__(self, narx):\n        self.narx = narx\n\nclass Kitob(Tovar):\n    def __init__(self, narx, qoshimcha):\n        super().__init__(narx)\n        self.qoshimcha = qoshimcha\n    def jami(self):\n        return self.narx + self.qoshimcha\n\nprint(Kitob(20, 5).jami())",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "25"
+       },
+       "qadamlar": [
+        "super().__init__(20) narx = 20 qiladi.",
+        "narx + qoshimcha = 20 + 5 = 25.",
+        "Javob: 25."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "OOP tushunchalari",
+     "tur": "bilim",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Asosiy atamalar",
+        "body": "Sinf (class) — andoza; obyekt — sinf nusxasi. Atribut — obyekt ma’lumoti, metod — sinf ichidagi funksiya. Inkapsulyatsiya — ma’lumot va metodni birlashtirib, ichki qismini yashirish (Pythonda _nom, __nom). Vorislik — tayyor sinf asosida yangisini yaratish: class It(Hayvon). Polimorfizm — bir xil nomli metod har sinfda o‘zicha ishlashi. Abstraksiya — faqat muhim xossalarni ajratish."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "«Avtomobil» — sinf bo‘lsa, «raqami 01A123 bo‘lgan Cobalt» nima?",
+        "options": [
+         "obyekt",
+         "metod",
+         "voris sinf",
+         "atribut"
+        ],
+        "answer": 0,
+        "why": [
+         "Aniq nusxa — obyekt.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Andozami yoki aniq nusxami — sinf va obyektni ajrating.",
+        "«Meros» — vorislik, «yashirish» — inkapsulyatsiya, «bir nom, har xil ish» — polimorfizm."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Pythonda sinf qaysi kalit so‘z bilan e’lon qilinadi?",
+       "data": {
+        "options": [
+         "class",
+         "def",
+         "object",
+         "struct"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "class Nom: …",
+        "Javob: class."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Sinf asosida yaratilgan aniq nusxa nima deyiladi?",
+       "data": {
+        "options": [
+         "obyekt",
+         "metod",
+         "modul",
+         "paket"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Obyekt — sinf nusxasi (instance).",
+        "Javob: obyekt."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Obyekt yaratilganda avtomatik chaqiriladigan metod qaysi?",
+       "data": {
+        "options": [
+         "__init__",
+         "__str__",
+         "self",
+         "start"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "__init__ — boshlang‘ich qiymat beruvchi metod.",
+        "Javob: __init__."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Metod ichidagi self nimani bildiradi?",
+       "data": {
+        "options": [
+         "metod chaqirilgan obyektning o‘zini",
+         "sinf nomini",
+         "ota sinfni",
+         "metod natijasini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "self — joriy obyekt.",
+        "Javob: metod chaqirilgan obyektning o‘zini."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "OOP tamoyilini ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Inkapsulyatsiya",
+         "Vorislik",
+         "Polimorfizm",
+         "Abstraksiya"
+        ],
+        "right": [
+         "tayyor sinf asosida yangisini yaratish",
+         "bir nomli metod har sinfda o‘zicha ishlashi",
+         "faqat muhim xossalarni ajratish",
+         "ichki ma’lumotni yashirish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "To‘rt tamoyil: inkapsulyatsiya, vorislik, polimorfizm, abstraksiya."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "class Ota: … va class Bola(Ota): pass berilgan. Bola() obyektida Ota metodini chaqirsa nima bo‘ladi?",
+       "data": {
+        "options": [
+         "metod ishlaydi — meros olingan",
+         "AttributeError chiqadi",
+         "None qaytadi",
+         "metod nomi o‘zgaradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Voris sinf ota sinf metod va atributlarini oladi.",
+        "Javob: metod ishlaydi — meros olingan."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Sinf va obyektlar haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bitta sinfdan ko‘p obyekt yaratish mumkin",
+         "har obyektning o‘z atribut qiymatlari bo‘ladi",
+         "voris sinf ota sinf metodini qayta yozishi mumkin",
+         "self ni metod chaqirganda albatta yozish kerak",
+         "obyekt sinfdan oldin yaratiladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "self avtomatik uzatiladi: t.qosh(5)."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiyaga o‘xshash savol",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Dastur natijasini yozing.",
+    "data": {
+     "hint": "Faqat sonni kiriting",
+     "code": "class Talaba:\n    def __init__(self, ism, ball):\n        self.ism = ism\n        self.ball = ball\n    def qosh(self, n):\n        self.ball += n\n\nt = Talaba('Ali', 80)\nt.qosh(10)\nprint(t.ball)",
+     "lang": "python"
+    },
+    "answer": {
+     "value": "90"
+    },
+    "qadamlar": [
+     "Obyekt ball = 80 bilan yaratiladi.",
+     "qosh(10) metodi o‘sha obyekt atributini 90 qiladi.",
+     "Javob: 90."
     ]
    }
   }

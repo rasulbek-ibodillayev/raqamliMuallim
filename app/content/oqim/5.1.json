@@ -6,8 +6,9 @@
    "kod": "5.1.01",
    "turlar": [
     {
-     "nom": "Dasturlash tillari",
+     "nom": "Dasturlash tillari va mualliflar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -117,25 +118,37 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi biri past darajali til?",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Dasturlash tilini u ko‘proq ishlatiladigan soha bilan moslashtiring.",
        "data": {
-        "options": [
-         "assembler",
+        "left": [
          "Python",
-         "Java",
-         "Pascal"
+         "JavaScript",
+         "SQL",
+         "Assembler",
+         "Scratch"
+        ],
+        "right": [
+         "veb-sahifalarni jonlantirish (brauzerda)",
+         "ma’lumotlar tahlili va sun’iy intellekt",
+         "ma’lumotlar bazasiga so‘rovlar",
+         "mashina buyruqlariga yaqin past darajali dasturlash",
+         "bolalarga bloklar bilan dasturlashni o‘rgatish"
         ]
        },
        "answer": {
-        "keys": [
-         0
+        "pairs": [
+         1,
+         0,
+         2,
+         3,
+         4
         ]
        },
        "qadamlar": [
-        "Protsessor buyruqlariga yaqin.",
-        "Javob: assembler."
+        "Har til qaysi vazifalar uchun yaratilganini eslang.",
+        "SQL — bazalar, JavaScript — brauzer, Assembler — past daraja."
        ]
       },
       {
@@ -185,6 +198,81 @@
       {
        "type": "single",
        "difficulty": "medium",
+       "text": "Java tilining asosiy afzalligi qaysi?",
+       "data": {
+        "options": [
+         "bir marta yozilgan dastur turli platformalarda ishlaydi",
+         "faqat Windows da ishlaydi",
+         "faqat veb-sahifa uchun",
+         "kompilyatsiya qilinmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "JVM — «write once, run anywhere».",
+        "Javob: bir marta yozilgan dastur turli platformalarda ishlaydi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Moslang: 1) G. van Rossum 2) B. Eich 3) D. Ritchi; a) C  b) Python  c) JavaScript.",
+       "qadamlar": [
+        "Python — Gvido van Rossum, JavaScript — Brendan Eich, C — Dennis Ritchi.",
+        "1-b, 2-c, 3-a."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "1-c, 2-b, 3-a",
+         "1-a, 2-c, 3-b",
+         "1-b, 2-a, 3-c",
+         "1-b, 2-c, 3-a"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Til darajalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Qaysi biri past darajali til?",
+       "data": {
+        "options": [
+         "assembler",
+         "Python",
+         "Java",
+         "Pascal"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Protsessor buyruqlariga yaqin.",
+        "Javob: assembler."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "HTML qanday til?",
        "data": {
         "options": [
@@ -224,28 +312,6 @@
        "qadamlar": [
         "Odam tiliga yaqin.",
         "Javob: Python."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Java tilining asosiy afzalligi qaysi?",
-       "data": {
-        "options": [
-         "bir marta yozilgan dastur turli platformalarda ishlaydi",
-         "faqat Windows da ishlaydi",
-         "faqat veb-sahifa uchun",
-         "kompilyatsiya qilinmaydi"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "JVM — «write once, run anywhere».",
-        "Javob: bir marta yozilgan dastur turli platformalarda ishlaydi."
        ]
       },
       {
@@ -291,6 +357,53 @@
         "Ta’rif.",
         "Javob: algoritmni kompyuter tushunadigan ko‘rinishda yozish uchun sun’iy til."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari yuqori darajali dasturlash tillari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Python",
+         "Java",
+         "Pascal",
+         "mashina kodi",
+         "Assembler"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Yuqori darajali til inson tiliga yaqin.",
+        "Mashina kodi va Assembler — past darajali."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dasturda «MOV AX, 5» kabi buyruqlar bevosita protsessor registrlari bilan ishlaydi. Bu qanday til?",
+       "qadamlar": [
+        "Registrlar bilan ishlash aniq protsessorga bog‘liq.",
+        "Mashina buyruqlarining so‘zli yozuvi — assembler, past darajali til."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "yuqori darajali — protsedurali",
+         "past darajali — assembler",
+         "gipermatnni belgilash tili",
+         "ma’lumotlar bazasi so‘rov tili"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -317,8 +430,9 @@
    "kod": "5.1.02",
    "turlar": [
     {
-     "nom": "Kompilyator va interpretator",
+     "nom": "Kompilyator va interpretator farqi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -451,28 +565,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Translyator nima?",
-       "data": {
-        "options": [
-         "dastur matnini mashina kodiga o‘giruvchi dastur",
-         "kompyuter qurilmasi",
-         "fayl turi",
-         "matn muharriri"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Kompilyator yoki interpretator.",
-        "Javob: dastur matnini mashina kodiga o‘giruvchi dastur."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Interpretator xatoga duch kelsa nima bo‘ladi?",
        "data": {
@@ -561,6 +653,84 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Kompilyatsiyadan keyin dastur matni o‘zgartirilsa nima qilish kerak?",
+       "data": {
+        "options": [
+         "qayta kompilyatsiya qilish",
+         "hech narsa",
+         "kompyuterni qayta yoqish",
+         "faylni arxivlash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Yangi .exe kerak.",
+        "Javob: qayta kompilyatsiya qilish."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Interpretator haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "dasturni satrma-satr bajaradi",
+         "Python odatda interpretator bilan ishlaydi",
+         "xato satrga yetganda dastur to‘xtaydi",
+         "alohida .exe fayl yaratadi",
+         "dasturni faqat bir marta tarjima qilib saqlab qo‘yadi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Interpretator kodni o‘qish bilan birga bajaradi.",
+        ".exe yaratish — kompilyatorning ishi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Translyator tushunchasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Translyator nima?",
+       "data": {
+        "options": [
+         "dastur matnini mashina kodiga o‘giruvchi dastur",
+         "kompyuter qurilmasi",
+         "fayl turi",
+         "matn muharriri"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Kompilyator yoki interpretator.",
+        "Javob: dastur matnini mashina kodiga o‘giruvchi dastur."
+       ]
+      },
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Qaysi biri translyator emas?",
        "data": {
@@ -582,26 +752,54 @@
        ]
       },
       {
-       "type": "single",
+       "type": "matching",
        "difficulty": "medium",
-       "text": "Kompilyatsiyadan keyin dastur matni o‘zgartirilsa nima qilish kerak?",
+       "text": "Tarjimon turini tavsifi bilan moslashtiring.",
        "data": {
-        "options": [
-         "qayta kompilyatsiya qilish",
-         "hech narsa",
-         "kompyuterni qayta yoqish",
-         "faylni arxivlash"
+        "left": [
+         "kompilyator",
+         "interpretator",
+         "assembler (tarjimon)"
+        ],
+        "right": [
+         "assembler tilidagi buyruqlarni mashina kodiga o‘giradi",
+         "butun dasturni oldindan mashina kodiga o‘girib, bajariladigan fayl yaratadi",
+         "dasturni satrma-satr o‘qib, darhol bajaradi"
         ]
        },
        "answer": {
-        "keys": [
+        "pairs": [
+         1,
+         2,
          0
         ]
        },
        "qadamlar": [
-        "Yangi .exe kerak.",
-        "Javob: qayta kompilyatsiya qilish."
+        "Tarjima qachon va qanday bo‘lakda bajarilishiga qarang.",
+        "Kompilyator — hammasini oldindan, interpretator — satrma-satr."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "10-qatorida sintaktik xato bor dasturni kompilyator va qatorma-qator bajaruvchi sof interpretator qayta ishlaydi. Nima bo‘ladi?",
+       "qadamlar": [
+        "Kompilyator butun matnni oldindan tarjima qiladi — xato bo‘lsa, dastur hosil bo‘lmaydi.",
+        "Qatorma-qator interpretator xatoli qatorga yetguncha bajaradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ikkalasi ham 9 qatorni bajarib to‘xtaydi",
+         "kompilyator 9 qatorni bajaradi, interpretator hech narsa qilmaydi",
+         "kompilyator dasturni tayyorlamaydi, interpretator 9 qatorni bajarib to‘xtaydi",
+         "ikkalasi ham xatoni e’tiborsiz qoldiradi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -635,8 +833,9 @@
    "kod": "5.1.03",
    "turlar": [
     {
-     "nom": "O‘zgaruvchi, tur va qiymat berish",
+     "nom": "Qiymat berish natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -802,52 +1001,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "print(type(7 / 2)) qaysi turni chiqaradi?",
-       "data": {
-        "options": [
-         "float (haqiqiy son)",
-         "int (butun son)",
-         "str (satr)",
-         "bool (mantiqiy)"
-        ],
-        "code": "print(type(7 / 2))",
-        "lang": "python"
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "/ amali doim float beradi.",
-        "Javob: float (haqiqiy son)."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Python da to‘g‘ri o‘zgaruvchi nomi qaysi?",
-       "data": {
-        "options": [
-         "son_1",
-         "1son",
-         "for",
-         "son-1"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Raqam bilan boshlanmaydi, kalit so‘z va «-» mumkin emas.",
-        "Javob: son_1."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "hard",
        "text": "Dastur natijasini aniqlang.",
        "data": {
@@ -905,6 +1058,143 @@
        ]
       }
      ]
+    },
+    {
+     "nom": "Ma’lumot turlari va nomlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "print(type(7 / 2)) qaysi turni chiqaradi?",
+       "data": {
+        "options": [
+         "float (haqiqiy son)",
+         "int (butun son)",
+         "str (satr)",
+         "bool (mantiqiy)"
+        ],
+        "code": "print(type(7 / 2))",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "/ amali doim float beradi.",
+        "Javob: float (haqiqiy son)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Python da to‘g‘ri o‘zgaruvchi nomi qaysi?",
+       "data": {
+        "options": [
+         "son_1",
+         "1son",
+         "for",
+         "son-1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Raqam bilan boshlanmaydi, kalit so‘z va «-» mumkin emas.",
+        "Javob: son_1."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Python kodini u chiqaradigan tur nomi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "print(type(7 / 2).__name__)",
+         "print(type(7 // 2).__name__)",
+         "print(type('7').__name__)",
+         "print(type(7 > 2).__name__)",
+         "print(type([7]).__name__)"
+        ],
+        "right": [
+         "str",
+         "bool",
+         "float",
+         "list",
+         "int"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         4,
+         0,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "/ — har doim float, // — butun bo‘lish (int).",
+        "Taqqoslash natijasi — bool, qo‘shtirnoq — str, kvadrat qavs — list."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysi o‘zgaruvchi nomlari Python da to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "summa_1",
+         "_x",
+         "Ism",
+         "1son",
+         "for",
+         "my-var"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Nom harf yoki _ bilan boshlanadi, faqat harf, raqam va _ dan iborat.",
+        "for — kalit so‘z, «-» belgisi mumkin emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "print(type(3 // 1.0 == 3)) qaysi turni chiqaradi?",
+       "qadamlar": [
+        "3 // 1.0 = 3.0, lekin tashqi amal — taqqoslash.",
+        "Taqqoslash natijasi har doim bool."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "bool (mantiqiy)",
+         "float (haqiqiy son)",
+         "int (butun son)",
+         "str (satr)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
+      }
+     ]
     }
    ],
    "attestatsiya": {
@@ -938,8 +1228,9 @@
    "kod": "5.1.04",
    "turlar": [
     {
-     "nom": "Ifodalar va amallar",
+     "nom": "Arifmetik ifoda natijasi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1148,6 +1439,66 @@
        ]
       },
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "print(round(7 / 3, 2))",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "2,33"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 2.33."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Python kodini natijasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "print(17 // 5)",
+         "print(17 % 5)",
+         "print(2 ** 5)",
+         "print(17 / 5)",
+         "print(-17 // 5)"
+        ],
+        "right": [
+         "3",
+         "3.4",
+         "32",
+         "2",
+         "-4"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         2,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "// — butun qism (pastga yaxlitlash), % — qoldiq, ** — daraja.",
+        "-17 // 5 = -4, chunki pastga yaxlitlanadi."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Mantiqiy ifodalar va raqamlar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "medium",
        "text": "print(5 > 3 and 2 > 4 or not False) natijasi?",
@@ -1196,23 +1547,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Dastur natijasini aniqlang.",
-       "data": {
-        "hint": "Natijani kiriting",
-        "code": "print(round(7 / 3, 2))",
-        "lang": "python"
-       },
-       "answer": {
-        "value": "2,33"
-       },
-       "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 2.33."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "easy",
        "text": "Dastur natijasini aniqlang.",
@@ -1234,6 +1568,33 @@
        "qadamlar": [
         "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
         "Ekranga chiqadi: True."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi kodlar True chiqaradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "print(5 > 3 and 2 > 4)",
+         "print(5 > 3 or 2 > 4)",
+         "print(not 5 > 3)",
+         "print(5 > 3 and not 2 > 4)",
+         "print(3 == 3.0)",
+         "print('a' < 'b' < 'c')"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1,
+         3,
+         4,
+         5
+        ]
+       },
+       "qadamlar": [
+        "Avval taqqoslashlar, keyin not, and, or.",
+        "5 > 3 and 2 > 4 → False; 5 > 3 or 2 > 4 → True; not 5 > 3 → False; 5 > 3 and not 2 > 4 → True; 3 == 3.0 → True; 'a' < 'b' < 'c' → True."
        ]
       }
      ]
@@ -1272,6 +1633,7 @@
     {
      "nom": "Dasturlash muhitlari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1361,28 +1723,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Otladchik (debugger) nima uchun kerak?",
-       "data": {
-        "options": [
-         "dasturni qadamlab bajarib, xatolarni topish uchun",
-         "dasturni chop etish uchun",
-         "fayllarni arxivlash uchun",
-         "internetga ulanish uchun"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Debugging.",
-        "Javob: dasturni qadamlab bajarib, xatolarni topish uchun."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Brauzerda ishlaydigan Python muhiti qaysi?",
        "data": {
         "options": [
@@ -1441,28 +1781,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Kod muharririning foydali imkoniyati qaysi?",
-       "data": {
-        "options": [
-         "sintaksisni rang bilan ajratish va avtoto‘ldirish",
-         "printer sozlash",
-         "disk formatlash",
-         "virus tozalash"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Syntax highlighting.",
-        "Javob: sintaksisni rang bilan ajratish va avtoto‘ldirish."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Qaysi biri Python uchun IDE?",
        "data": {
         "options": [
@@ -1480,6 +1798,159 @@
        "qadamlar": [
         "JetBrains PyCharm.",
         "Javob: PyCharm."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Thonny muhiti kimlar uchun qulay?",
+       "data": {
+        "options": [
+         "boshlovchi dasturchilar uchun",
+         "faqat professional serverlar uchun",
+         "faqat dizaynerlar uchun",
+         "faqat telefonlar uchun"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "O‘quv IDE.",
+        "Javob: boshlovchi dasturchilar uchun."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Dasturlash muhitini (IDE yoki muharrirni) ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "IDLE",
+         "PyCharm",
+         "Visual Studio Code",
+         "Jupyter Notebook"
+        ],
+        "right": [
+         "Python bilan birga o‘rnatiladigan sodda muhit",
+         "Python uchun to‘liq IDE (JetBrains)",
+         "kodni katakchalarda bajaradigan interaktiv daftar",
+         "kengaytmalar bilan ko‘p tilni qo‘llovchi muharrir"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har muhit kim tomonidan va nima uchun ishlatilishini eslang.",
+        "Jupyter — katakchalar, IDLE — Python bilan keladi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "IDE (integratsiyalashgan muhit) odatda nimalarni o‘z ichiga oladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "kod muharriri",
+         "tarjimon yoki kompilyatorni ishga tushirish",
+         "otladchik (debugger)",
+         "antivirus",
+         "matn protsessori (Word)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "IDE — dasturchi uchun barcha kerakli vositalar bir joyda.",
+        "Antivirus va Word — boshqa dasturlar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Ko‘p faylli loyiha uchun versiya nazorati va otladchik kerak, lekin kompyuter kuchsiz. Qaysi tanlov eng mos?",
+       "qadamlar": [
+        "Bloknot va Word da otladchik yo‘q, Jupyter ko‘p faylli loyihaga noqulay.",
+        "VS Code yengil va kengaytmalar bilan hamma vositani beradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "Bloknot — tizimdagi oddiy muharrir",
+         "Jupyter Notebook — yacheykali daftar",
+         "MS Word — matn protsessori",
+         "VS Code — kengaytmali yengil muharrir"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Otladka vositalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Otladchik (debugger) nima uchun kerak?",
+       "data": {
+        "options": [
+         "dasturni qadamlab bajarib, xatolarni topish uchun",
+         "dasturni chop etish uchun",
+         "fayllarni arxivlash uchun",
+         "internetga ulanish uchun"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Debugging.",
+        "Javob: dasturni qadamlab bajarib, xatolarni topish uchun."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Kod muharririning foydali imkoniyati qaysi?",
+       "data": {
+        "options": [
+         "sintaksisni rang bilan ajratish va avtoto‘ldirish",
+         "printer sozlash",
+         "disk formatlash",
+         "virus tozalash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Syntax highlighting.",
+        "Javob: sintaksisni rang bilan ajratish va avtoto‘ldirish."
        ]
       },
       {
@@ -1527,26 +1998,21 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Thonny muhiti kimlar uchun qulay?",
+       "difficulty": "hard",
+       "text": "To‘xtash nuqtasi (breakpoint) 3-qatorga qo‘yilgan. Dastur shu yerda to‘xtagan paytda x nechaga teng?",
+       "qadamlar": [
+        "To‘xtash nuqtasidagi qator hali bajarilmagan bo‘ladi.",
+        "1-qator: x = 2, 2-qator: x = 10. Javob 10."
+       ],
+       "type": "open",
        "data": {
-        "options": [
-         "boshlovchi dasturchilar uchun",
-         "faqat professional serverlar uchun",
-         "faqat dizaynerlar uchun",
-         "faqat telefonlar uchun"
-        ]
+        "hint": "Faqat sonni kiriting",
+        "code": "x = 2\nx = x * 5\nx = x + 1\nprint(x)",
+        "lang": "python"
        },
        "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "O‘quv IDE.",
-        "Javob: boshlovchi dasturchilar uchun."
-       ]
+        "value": "10"
+       }
       }
      ]
     }
@@ -1580,8 +2046,9 @@
    "kod": "5.1.06",
    "turlar": [
     {
-     "nom": "Xatolar va dasturni sozlash",
+     "nom": "Xato turini aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1643,40 +2110,6 @@
       }
      ],
      "savollar": [
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Dastur natijasini aniqlang.",
-       "data": {
-        "hint": "Natijani kiriting",
-        "code": "x = 1\na = 4\nb = 5\nif a > 0:\n    if b < 3:\n        x = 2\n    else:\n        x = a\nprint(x)",
-        "lang": "python"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 4."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "Dastur natijasini aniqlang.",
-       "data": {
-        "hint": "Natijani kiriting",
-        "code": "x = 0\nfor i in range(5):\n    if i % 2 == 0:\n        continue\n    x += i\nprint(x)",
-        "lang": "python"
-       },
-       "answer": {
-        "value": "4"
-       },
-       "qadamlar": [
-        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
-        "Ekranga chiqadi: 4."
-       ]
-      },
       {
        "type": "single",
        "difficulty": "medium",
@@ -1796,6 +2229,132 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Dastur qanday xato beradi?",
+       "data": {
+        "options": [
+         "IndentationError (chekinish xatosi)",
+         "NameError",
+         "TypeError",
+         "xato bermaydi"
+        ],
+        "code": "x = 3\nif x > 1:\nprint(x)",
+        "lang": "python"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "if tanasi chekinish bilan yozilishi kerak.",
+        "Javob: IndentationError (chekinish xatosi)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Python kodini u beradigan xato bilan moslashtiring.",
+       "data": {
+        "left": [
+         "print(x)",
+         "print(1 / 0)",
+         "print(int('abc'))",
+         "print('5' + 5)",
+         "a = [1, 2]; print(a[5])"
+        ],
+        "right": [
+         "ZeroDivisionError",
+         "TypeError",
+         "NameError",
+         "IndexError",
+         "ValueError"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         4,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Xato nomi uning sababini bildiradi.",
+        "Name — nom yo‘q; ZeroDivision — 0 ga bo‘lish; Type — tur mos emas; Index — indeks yo‘q."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysilari sintaktik xato (SyntaxError) beradi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "print('salom'",
+         "if x > 0 print(x)",
+         "x = = 5",
+         "print(1 / 0)",
+         "print(y)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Sintaktik xato — kod yozilish qoidasining buzilishi (ishga tushmasdan aniqlanadi).",
+        "1 / 0 va noma’lum y — bajarilish paytidagi xatolar."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Dastur natijasi va mantiqiy xato",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "x = 1\na = 4\nb = 5\nif a > 0:\n    if b < 3:\n        x = 2\n    else:\n        x = a\nprint(x)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 4."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini aniqlang.",
+       "data": {
+        "hint": "Natijani kiriting",
+        "code": "x = 0\nfor i in range(5):\n    if i % 2 == 0:\n        continue\n    x += i\nprint(x)",
+        "lang": "python"
+       },
+       "answer": {
+        "value": "4"
+       },
+       "qadamlar": [
+        "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
+        "Ekranga chiqadi: 4."
+       ]
+      },
+      {
        "type": "open",
        "difficulty": "easy",
        "text": "Dastur natijasini aniqlang.",
@@ -1854,28 +2413,21 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Dastur qanday xato beradi?",
+       "difficulty": "hard",
+       "text": "Dastur o‘rtacha qiymatni (6) topishi kerak edi, lekin mantiqiy xato bor. U nima chiqaradi?",
+       "qadamlar": [
+        "s = x yig‘indini to‘plamaydi, faqat oxirgi qiymatni saqlaydi: s = 9.",
+        "9 // 3 = 3. To‘g‘risi: s += x."
+       ],
+       "type": "open",
        "data": {
-        "options": [
-         "IndentationError (chekinish xatosi)",
-         "NameError",
-         "TypeError",
-         "xato bermaydi"
-        ],
-        "code": "x = 3\nif x > 1:\nprint(x)",
+        "hint": "Faqat sonni kiriting",
+        "code": "a = [3, 6, 9]\ns = 0\nfor x in a:\n    s = x\nprint(s // len(a))",
         "lang": "python"
        },
        "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "if tanasi chekinish bilan yozilishi kerak.",
-        "Javob: IndentationError (chekinish xatosi)."
-       ]
+        "value": "3"
+       }
       }
      ]
     }
@@ -1897,6 +2449,420 @@
     "qadamlar": [
      "Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.",
      "Ekranga chiqadi: 4."
+    ]
+   }
+  },
+  {
+   "kod": "5.1.07",
+   "turlar": [
+    {
+     "nom": "Pascal dasturi natijasi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Pythondan farqi",
+        "body": "O‘zlashtirish — :=, solishtirish — =. begin … end — blok. a div b — butun bo‘linma, a mod b — qoldiq, a / b — doim haqiqiy son. for i := 1 to 5 — 5 ham kiradi; downto — kamayish. while — shart rost bo‘lguncha ishlaydi; repeat … until shart — shart rost bo‘lganda to‘xtaydi (kamida 1 marta bajariladi). begin yozilmasa, siklga faqat bitta amal kiradi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "for i := 1 to 5 do sikli necha marta takrorlanadi?",
+        "options": [
+         "5",
+         "4",
+         "6",
+         "1"
+        ],
+        "answer": 0,
+        "why": [
+         "Pascalda oxirgi chegara ham kiradi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "begin–end chegarasini toping: siklda nechta amal bor.",
+        "Qiymatlar jadvalini tuzing.",
+        "for da oxirgi qiymat kirishini, repeat da shart teskari ekanini unutmang."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "var a: integer;\nbegin\n  a := 17;\n  writeln(a div 5 + a mod 5);\nend.",
+        "lang": "pascal"
+       },
+       "answer": {
+        "value": "5"
+       },
+       "qadamlar": [
+        "17 div 5 = 3, 17 mod 5 = 2.",
+        "3 + 2 = 5.",
+        "Javob: 5."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "var i, s: integer;\nbegin\n  s := 0;\n  for i := 1 to 5 do\n    s := s + i;\n  writeln(s);\nend.",
+        "lang": "pascal"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "i = 1, 2, 3, 4, 5.",
+        "Yig‘indi 15.",
+        "Javob: 15."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "var i, p: integer;\nbegin\n  p := 1;\n  for i := 4 downto 1 do\n    p := p * i;\n  writeln(p);\nend.",
+        "lang": "pascal"
+       },
+       "answer": {
+        "value": "24"
+       },
+       "qadamlar": [
+        "i = 4, 3, 2, 1.",
+        "p = 4 · 3 · 2 · 1 = 24.",
+        "Javob: 24."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "var x: integer;\nbegin\n  x := 2;\n  repeat\n    x := x + 3;\n  until x > 10;\n  writeln(x);\nend.",
+        "lang": "pascal"
+       },
+       "answer": {
+        "value": "11"
+       },
+       "qadamlar": [
+        "repeat x = 2, 5, 8, 11 bo‘lguncha davom etadi.",
+        "11 > 10 — rost, to‘xtaydi.",
+        "Javob: 11."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "var n, s: integer;\nbegin\n  n := 254; s := 0;\n  while n > 0 do\n  begin\n    s := s + n mod 10;\n    n := n div 10;\n  end;\n  writeln(s + 3);\nend.",
+        "lang": "pascal"
+       },
+       "answer": {
+        "value": "14"
+       },
+       "qadamlar": [
+        "while: 254 → raqamlar 4, 5, 2.",
+        "s = 11; keyin s + 3 = 14.",
+        "Javob: 14."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "var i, s: integer;\nbegin\n  s := 0;\n  for i := 1 to 3 do\n    s := s + 2;\n    s := s + 1;\n  writeln(s);\nend.",
+        "lang": "pascal"
+       },
+       "answer": {
+        "value": "7"
+       },
+       "qadamlar": [
+        "begin yo‘q: siklga faqat s := s + 2 kiradi (3 marta) → s = 6.",
+        "s := s + 1 sikldan keyin bir marta → 7.",
+        "Javob: 7."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "Dastur natijasini yozing.",
+       "data": {
+        "hint": "Faqat sonni kiriting",
+        "code": "var a: array[1..5] of integer;\n    i, s: integer;\nbegin\n  s := 0;\n  for i := 1 to 5 do\n  begin\n    a[i] := i * i;\n    if a[i] mod 3 = 0 then s := s + a[i];\n  end;\n  writeln(s);\nend.",
+        "lang": "pascal"
+       },
+       "answer": {
+        "value": "9"
+       },
+       "qadamlar": [
+        "Massiv: 1, 4, 9, 16, 25. 3 ga bo‘linadigani faqat 9.",
+        "s = 9.",
+        "Javob: 9."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Pascal yozilishi va dastur vazifasi",
+     "tur": "bilim",
+     "generator": null,
+     "nazariya": [
+      {
+       "kind": "text",
+       "data": {
+        "title": "Asosiy yozuvlar",
+        "body": "write — chiqarish, writeln — chiqarib yangi qatorga o‘tish; read, readln — kiritish. Funksiyalar: sqr(x) = x², sqrt(x) = √x, abs(x), trunc(x) — butun qismi, round(x) — yaxlitlash. Daraja amali (^, **) yo‘q: x³ — x*x*x yoki exp(3*ln(x)). Solishtirish: =, <>, <, <=. Mantiqiy: and, or, not. Matn bitta tirnoqda: 'salom'. Dastur end. bilan (nuqta) tugaydi; else dan oldin ; qo‘yilmaydi."
+       }
+      },
+      {
+       "kind": "quiz",
+       "data": {
+        "type": "choice",
+        "title": "Aqliy hujum",
+        "question": "Pascalda «teng emas» qanday yoziladi?",
+        "options": [
+         "<>",
+         "!=",
+         "=!",
+         "><"
+        ],
+        "answer": 0,
+        "why": [
+         "!= — Python, C++ va JavaScript yozuvi.",
+         "",
+         "",
+         ""
+        ],
+        "idk": true
+       }
+      }
+     ],
+     "usullar": [
+      {
+       "nom": "Testda qanday topiladi",
+       "qadamlar": [
+        "Daraja, != yoki ** ko‘rinsa — bu Pascal emas.",
+        "sqr va sqrt ni farqlang: kvadrat va ildiz.",
+        "Dastur vazifasini kichik misolda bajarib ko‘ring."
+       ]
+      }
+     ],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Pascal tilida ma’lumotni ekranga chiqarish uchun qaysi operator ishlatiladi?",
+       "data": {
+        "options": [
+         "write",
+         "print",
+         "cout",
+         "input"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "print — Python, cout — C++.",
+        "Javob: write."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Pascalda o‘zgaruvchiga qiymat berish qanday yoziladi?",
+       "data": {
+        "options": [
+         "x := 5",
+         "x == 5",
+         "let x = 5",
+         "5 -> x"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        ":= — o‘zlashtirish, = — solishtirish.",
+        "Javob: x := 5."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Pascalda x² ni hisoblaydigan funksiya qaysi?",
+       "data": {
+        "options": [
+         "sqr(x)",
+         "sqrt(x)",
+         "abs(x)",
+         "pow2(x)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "sqr — square, sqrt — square root.",
+        "Javob: sqr(x)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Pascalda qaysi ifoda to‘g‘ri yozilgan?",
+       "data": {
+        "options": [
+         "sqr(p) + 3 * x",
+         "(a + p*b) / c^2",
+         "cos(x^2) - d",
+         "a % b + sin(w)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "^ va % amallari Pascalda bu ma’noda ishlatilmaydi.",
+        "Javob: sqr(p) + 3 * x."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Pascal yozuvini Python yozuvi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "a div b",
+         "a mod b",
+         "a <> b",
+         "a := b"
+        ],
+        "right": [
+         "a % b",
+         "a != b",
+         "a = b",
+         "a // b"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "div — butun bo‘linma, mod — qoldiq, <> — teng emas, := — o‘zlashtirish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "hard",
+       "text": "Dasturning ushbu qismi qanday ish bajaradi?",
+       "data": {
+        "options": [
+         "M ning 3 ga karrali elementlaridan L massiv tuzadi",
+         "M massivning hamma elementini 3 ga bo‘ladi",
+         "M da 3 ga teng elementlarni sanaydi",
+         "M massivni o‘sish tartibida saralaydi"
+        ],
+        "code": "i := 1;\nfor k := 1 to n do\nbegin\n  b := M[k] / 3;\n  if int(b) = b then\n  begin\n    L[i] := M[k];\n    i := i + 1;\n  end;\nend;",
+        "lang": "pascal"
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "b butun bo‘lsa (int(b) = b), M[k] 3 ga qoldiqsiz bo‘linadi.",
+        "Shunday elementning o‘zi L ga yoziladi.",
+        "Javob: M ning 3 ga karrali elementlaridan L massiv tuzadi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Pascal haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "repeat sikli kamida bir marta bajariladi",
+         "for siklida oxirgi qiymat ham kiradi",
+         "7 / 2 natijasi haqiqiy son",
+         "while sikli kamida bir marta bajariladi",
+         "else dan oldin nuqta-vergul qo‘yiladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "while sharti boshida tekshiriladi — bir marta ham bajarilmasligi mumkin; else dan oldin ; xato."
+       ]
+      }
+     ]
+    }
+   ],
+   "attestatsiya": {
+    "manba": "Attestatsiya savoli",
+    "tur": 0,
+    "type": "open",
+    "difficulty": "medium",
+    "text": "Dasturda write amali necha marta bajariladi?",
+    "data": {
+     "hint": "Faqat sonni kiriting",
+     "code": "for I := 0 to 6 do\nbegin\n  write('MLA');\n  if I = 4 then Exit;\nend;",
+     "lang": "pascal"
+    },
+    "answer": {
+     "value": "5"
+    },
+    "qadamlar": [
+     "I = 0, 1, 2, 3, 4 da write bajariladi.",
+     "I = 4 da Exit — sikldan chiqiladi: 5 marta.",
+     "Javob: 5."
     ]
    }
   }

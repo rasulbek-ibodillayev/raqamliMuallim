@@ -104,15 +104,30 @@ def ai_type_questions(data: dict) -> dict:
     from .ai_tutor import Unavailable
     from .jobs import Retry
     try:
-        return ai_drafts.request_type_questions(int(data["pt"]))
+        return ai_drafts.request_type_questions(int(data["pt"]), data.get("daraja"))
     except Unavailable as e:
         if e.reason == "busy":
             raise Retry(600, "AI xizmati band") from None
         return {"xato": "AI xizmati ishlamayapti"}
 
 
-@task("tts_pre", _l("Dars ovozlarini oldindan yaratish"), lane=SLOW, lease=3600)
-def tts_pregenerate(data: dict) -> dict:
-    """Admin «Dars ovozlari»: mavzu matnlari ovozi Azure'da bir marta yaratiladi (services/tts.py, pregenerate)."""
-    from . import tts
-    return tts.pregenerate(int(data["topic"]), data["fmt"], data.get("texts") or [])
+@task("exam_date_all", _l("Attestatsiya sanasi: o‘qituvchilarga xabar"), lane=SLOW, lease=1800)
+def exam_date_notify(data: dict) -> dict:
+    """21.12: admin umumiy sanani o'zgartirib «xabar berish»ni belgilaganda — barcha faol o'qituvchilarga bildirishnoma
+    (Telegram ulangan bo'lsa u yerga, bo'lmasa email — notify.add). Sana yana o'zgargan bo'lsa, eskisi yuborilmaydi."""
+    from datetime import date
+
+    from sqlalchemy import select
+
+    from ..models import User
+    from . import settings as conf
+    day = date.fromisoformat(data["day"])
+    if conf.exam_date() != day:
+        return {"n": 0}
+    ids = list(db.session.scalars(select(User.id).where(User.role == "user", User.is_active.is_(True)).order_by(User.id)))
+    for n, uid in enumerate(ids, 1):
+        notify.add(uid, notify.EXAM_DATE, day.toordinal())
+        if n % 200 == 0:
+            db.session.commit()
+    db.session.commit()
+    return {"n": len(ids)}

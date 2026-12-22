@@ -1,0 +1,448 @@
+{
+ "mavzu": "2.1",
+ "darslar": [
+  {
+   "kod": "2.1.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Fon Neyman tamoyillari",
+      "body": "Zamonaviy kompyuterlarning aksariyati 1945-yilda **Jon fon Neyman** ta’riflagan tamoyillar asosida quriladi:\n\n1. **Ikkilik kodlash** — barcha ma’lumotlar va buyruqlar 0 va 1 bilan ifodalanadi.\n2. **Dastur bilan boshqarish** — kompyuter xotirada saqlangan dastur buyruqlarini ketma-ket bajaradi.\n3. **Xotirada saqlanadigan dastur** — dastur ma’lumotlar bilan **birga, bitta xotirada** saqlanadi.\n4. **Manzillilik** — xotira raqamlangan katakchalardan iborat, har biriga manzil orqali murojaat qilinadi."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Fon Neyman arxitekturasi",
+      "code": "flowchart TD\n  K[\"Kiritish qurilmalari\"] --> X[\"Xotira<br/>(dastur + ma’lumotlar)\"]\n  X --> CH[\"Chiqarish qurilmalari\"]\n  subgraph P[\"Markaziy protsessor\"]\n    AMQ[\"Arifmetik-mantiqiy qurilma\"]\n    BQ[\"Boshqaruv qurilmasi\"]\n  end\n  X <--> AMQ\n  BQ -.-> X\n  BQ -.-> K\n  BQ -.-> CH\n",
+      "alt": "Fon Neyman arxitekturasi: markaziy protsessor (arifmetik-mantiqiy va boshqaruv qurilmasi), xotira, kiritish va chiqarish qurilmalari; boshqaruv qurilmasi hammasini boshqaradi",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 439px; background-color: white;\" viewBox=\"4 4 439 552.6734008789062\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"><g class=\"cluster\" id=\"my-svg-P\" data-look=\"neo\"><rect style=\"\" x=\"33\" y=\"284.7999954223633\" width=\"402\" height=\"134.5999984741211\"/><g class=\"cluster-label\" transform=\"translate(163.36328125, 284.7999954223633)\"><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Markaziy</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> protsessor</tspan></tspan></text></g></g></g></g><g class=\"edges edgePaths\"><path d=\"M221.86666666666662,74.5999984741211L221.86666666666662,87.52893066225562Q221.86666666666662,94.5999984741211 214.79559885480114,94.5999984741211L96.07106781186546,94.5999984741211Q88.99999999999999,94.5999984741211 88.99999999999999,101.67106628598657L88.99999999999999,110.5999984741211\" id=\"my-svg-L_K_X_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 159.538330078125 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_K_X_0\" data-points=\"W3sieCI6MjIxLjg2NjY2NjY2NjY2NjYyLCJ5Ijo3NC41OTk5OTg0NzQxMjExfSx7IngiOjIyMS44NjY2NjY2NjY2NjY2MiwieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo4OC45OTk5OTk5OTk5OTk5OSwieSI6OTQuNTk5OTk4NDc0MTIxMX0seyJ4Ijo4OC45OTk5OTk5OTk5OTk5OSwieSI6MTE0LjU5OTk5ODQ3NDEyMTF9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M55.999999999999986,194.79999542236328L55.999999999999986,207.7289276104978Q55.999999999999986,214.79999542236328 48.92893218813451,214.79999542236328L19.071067811865476,214.79999542236328Q12,214.79999542236328 12,221.87106323422876L12,360.4367141723633L12,459.0023651104978Q12,466.0734329223633 19.071067811865476,466.0734329223633L144.42893218813452,466.0734329223633Q151.5,466.0734329223633 151.5,473.14450073422876L151.5,482.0734329223633\" id=\"my-svg-L_X_CH_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 456.1167907714844 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_X_CH_0\" data-points=\"W3sieCI6NTUuOTk5OTk5OTk5OTk5OTg2LCJ5IjoxOTQuNzk5OTk1NDIyMzYzMjh9LHsieCI6NTUuOTk5OTk5OTk5OTk5OTg2LCJ5IjoyMTQuNzk5OTk1NDIyMzYzMjh9LHsieCI6MTIsInkiOjIxNC43OTk5OTU0MjIzNjMyOH0seyJ4IjoxMiwieSI6MzYwLjQzNjcxNDE3MjM2MzN9LHsieCI6MTIsInkiOjQ2Ni4wNzM0MzI5MjIzNjMzfSx7IngiOjE1MS41LCJ5Ijo0NjYuMDczNDMyOTIyMzYzM30seyJ4IjoxNTEuNSwieSI6NDg2LjA3MzQzMjkyMjM2MzN9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M88.99999999999999,198.79999542236328L88.99999999999999,247.7289276104978Q88.99999999999999,254.79999542236328 96.07106781186546,254.79999542236328L125.92893218813452,254.79999542236328Q133,254.79999542236328 133,261.87106323422876L133,274.7999954223633L133,328.7999954223633\" id=\"my-svg-L_X_AMQ_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 4 160.67169189453125 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_X_AMQ_0\" data-points=\"W3sieCI6ODguOTk5OTk5OTk5OTk5OTksInkiOjE5NC43OTk5OTU0MjIzNjMyOH0seyJ4Ijo4OC45OTk5OTk5OTk5OTk5OSwieSI6MjU0Ljc5OTk5NTQyMjM2MzI4fSx7IngiOjEzMywieSI6MjU0Ljc5OTk5NTQyMjM2MzI4fSx7IngiOjEzMywieSI6Mjc0Ljc5OTk5NTQyMjM2MzN9LHsieCI6MTMzLCJ5IjozMzIuNzk5OTk1NDIyMzYzM31d\" data-look=\"neo\" marker-start=\"url(#my-svg_flowchart-v2-pointStart-margin)\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M313.26666666666665,332.7999954223633L313.26666666666665,274.7999954223633L313.26666666666665,241.87106323422876Q313.26666666666665,234.79999542236328 306.1955988548012,234.79999542236328L129.07106781186548,234.79999542236328Q121.99999999999999,234.79999542236328 121.99999999999999,227.7289276104978L121.99999999999999,198.79999542236328\" id=\"my-svg-L_BQ_X_0\" class=\"edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_BQ_X_0\" data-points=\"W3sieCI6MzEzLjI2NjY2NjY2NjY2NjY1LCJ5IjozMzIuNzk5OTk1NDIyMzYzM30seyJ4IjozMTMuMjY2NjY2NjY2NjY2NjUsInkiOjI3NC43OTk5OTU0MjIzNjMzfSx7IngiOjMxMy4yNjY2NjY2NjY2NjY2NSwieSI6MjM0Ljc5OTk5NTQyMjM2MzI4fSx7IngiOjEyMS45OTk5OTk5OTk5OTk5OSwieSI6MjM0Ljc5OTk5NTQyMjM2MzI4fSx7IngiOjEyMS45OTk5OTk5OTk5OTk5OSwieSI6MTk0Ljc5OTk5NTQyMjM2MzI4fV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M356.7333333333333,332.7999954223633L356.7333333333333,274.7999954223633L356.7333333333333,221.87106323422876Q356.7333333333333,214.79999542236328 349.6622655214678,214.79999542236328L272.9377344785321,214.79999542236328Q265.8666666666666,214.79999542236328 265.8666666666666,207.7289276104978L265.8666666666666,154.6999969482422L265.8666666666666,78.5999984741211\" id=\"my-svg-L_BQ_K_0\" class=\"edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_BQ_K_0\" data-points=\"W3sieCI6MzU2LjczMzMzMzMzMzMzMzMsInkiOjMzMi43OTk5OTU0MjIzNjMzfSx7IngiOjM1Ni43MzMzMzMzMzMzMzMzLCJ5IjoyNzQuNzk5OTk1NDIyMzYzM30seyJ4IjozNTYuNzMzMzMzMzMzMzMzMywieSI6MjE0Ljc5OTk5NTQyMjM2MzI4fSx7IngiOjI2NS44NjY2NjY2NjY2NjY2LCJ5IjoyMTQuNzk5OTk1NDIyMzYzMjh9LHsieCI6MjY1Ljg2NjY2NjY2NjY2NjYsInkiOjE1NC42OTk5OTY5NDgyNDIyfSx7IngiOjI2NS44NjY2NjY2NjY2NjY2LCJ5Ijo3NC41OTk5OTg0NzQxMjExfV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M335,395.3999938964844L335,446.0734329223633L335,459.0023651104978Q335,466.0734329223633 327.9289321881345,466.0734329223633L202.57106781186548,466.0734329223633Q195.5,466.0734329223633 195.5,473.14450073422876L195.5,482.0734329223633\" id=\"my-svg-L_BQ_CH_0\" class=\"edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_BQ_CH_0\" data-points=\"W3sieCI6MzM1LCJ5IjozOTUuMzk5OTkzODk2NDg0NH0seyJ4IjozMzUsInkiOjQ0Ni4wNzM0MzI5MjIzNjMzfSx7IngiOjMzNSwieSI6NDY2LjA3MzQzMjkyMjM2MzN9LHsieCI6MTk1LjUsInkiOjQ2Ni4wNzM0MzI5MjIzNjMzfSx7IngiOjE5NS41LCJ5Ijo0ODYuMDczNDMyOTIyMzYzM31d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-K-0\" data-look=\"neo\" transform=\"translate(243.86666666666662, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Kiritish</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">qurilmalari</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-X-1\" data-look=\"neo\" transform=\"translate(88.99999999999999, 154.6999969482422)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-40.099998474121094\" width=\"152\" height=\"80.19999694824219\"/><g class=\"label\" style=\"\" transform=\"translate(0, -28.099998474121094)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Xotira</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">(dastur</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> +</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"2.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">ma’lumotlar)</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-CH-3\" data-look=\"neo\" transform=\"translate(173.5, 517.3734321594238)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Chiqarish</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">qurilmalari</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-AMQ-4\" data-look=\"neo\" transform=\"translate(133, 364.0999946594238)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Arifmetik-manti</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">qiy</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> qurilma</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-BQ-5\" data-look=\"neo\" transform=\"translate(335, 364.0999946594238)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Boshqaruv</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">qurilmasi</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Asosiy bloklar",
+      "body": "- **Arifmetik-mantiqiy qurilma (AMQ)** — arifmetik va mantiqiy amallarni bajaradi.\n- **Boshqaruv qurilmasi (BQ)** — buyruqlarni xotiradan olib, barcha qurilmalar ishini muvofiqlashtiradi.\n- AMQ va BQ birgalikda **markaziy protsessor** deyiladi.\n- **Xotira** — dastur va ma’lumotlarni saqlaydi; **kiritish/chiqarish qurilmalari** — tashqi dunyo bilan aloqa."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Sxemada AMQ va BQ joylashgan blok — **markaziy protsessor** (xotira yoki ona plata emas). Fon Neyman bo‘yicha dastur **ma’lumotlar bilan birga** xotirada saqlanadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.10",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Kompyuter avlodlari",
+      "head": [
+       "Avlod",
+       "Davr",
+       "Element bazasi",
+       "Xususiyat"
+      ],
+      "rows": [
+       [
+        "I",
+        "1940–1950-yillar",
+        "elektron lampalar",
+        "ulkan, ko‘p energiya, sekin"
+       ],
+       [
+        "II",
+        "1950–1960-yillar",
+        "tranzistorlar",
+        "kichikroq, ishonchliroq"
+       ],
+       [
+        "III",
+        "1960–1970-yillar",
+        "integral sxemalar",
+        "operatsion tizimlar paydo bo‘ldi"
+       ],
+       [
+        "IV",
+        "1970-yillardan",
+        "katta integral sxemalar, mikroprotsessor",
+        "shaxsiy kompyuterlar"
+       ],
+       [
+        "V",
+        "hozirgi va kelajak",
+        "sun’iy intellekt, parallel tizimlar",
+        "bilimlarga asoslangan ishlov"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kompyuterlar turlari",
+      "body": "Hisoblash quvvati va o‘lchami bo‘yicha kompyuterlar klassifikatsiyasi (kattadan kichikka):\n\n1. **Superkompyuterlar** — ob-havo prognozi, ilmiy hisoblar.\n2. **Katta (meynfreym) kompyuterlar** — banklar, yirik tashkilotlar.\n3. **Mini kompyuterlar** — korxona va bo‘limlar uchun.\n4. **Shaxsiy kompyuterlar (PC)** — stol kompyuteri.\n5. **Portativ kompyuterlar** — noutbuk, planshet, smartfon."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Avlodlarni **element bazasi** bo‘yicha ajrating: lampa → tranzistor → integral sxema → mikroprotsessor. Shaxsiy kompyuterlar — **to‘rtinchi** avlod. Klassifikatsiya variantida tartib superkompyuterdan portativgacha bo‘lishi kerak."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.02",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sistemali blok ichida nima bor",
+      "body": "**Sistemali (tizimli) blok** — kompyuterning asosiy qurilmalari joylashgan korpus:\n\n- **Ona (tizim) plata** — barcha ichki qurilmalarni va kengaytirish platalarini bog‘lovchi asosiy plata.\n- **Markaziy protsessor** — ona platadagi maxsus uyaga (soketga) o‘rnatiladi.\n- **Tezkor xotira (RAM)** modullari.\n- **Ta’minot bloki** — qismlarni zarur kuchlanishdagi tok bilan ta’minlaydi.\n- **Qattiq disk (HDD/SSD)**, videokarta, tarmoq va tovush platalari, sovutish tizimi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Monitor, klaviatura, sichqoncha, printer — **tashqi (periferik)** qurilmalar, ular sistemali blok ichida emas. Variantlarda faqat korpus ichidagilarni tanlang."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Protsessor",
+      "body": "**Markaziy protsessor (CPU)** — kompyuterning «miyasi»: dastur buyruqlarini bajaradi va boshqa qurilmalarni boshqaradi.\n\nAsosiy xarakteristikalari:\n- **Takt chastotasi** — 1 sekunddagi taktlar soni, **GHz** da o‘lchanadi (3,5 GHz = 3,5 mlrd takt/s).\n- **Razryadlilik** — bir vaqtda ishlanadigan bitlar soni (32 yoki 64 bit).\n- **Yadrolar soni** — parallel ishlovchi hisoblash bloklari.\n- **Kesh-xotira** — protsessor ichidagi juda tez kichik xotira."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Registrlar",
+      "body": "**Registr** — protsessor ichidagi eng tez xotira katakchasi; u **triggerlardan** tashkil topadi. Bitta trigger bir bit (0 yoki 1) saqlaydi, shuning uchun n bitli registr n ta triggerdan iborat."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Windows’da protsessorni ko‘rish",
+      "body": "1. «Мой компьютер» (Этот компьютер) belgisi ustida sichqonchaning **o‘ng** tugmasi bosiladi.\n2. Kontekst menyudan **«Свойства»** tanlanadi.\n3. **«Процессор»** bandida protsessor nomi va tezligi, «Установленная память» bandida **tezkor xotira** hajmi, **«Тип системы»** da razryadlilik (32/64 bit) ko‘rinadi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Takt chastotasi — **gers (GHz)**da, xotira hajmi — **bayt (Gbayt)**da. Registr triggerlardan, tezkor xotira esa xotira mikrosxemalaridan tashkil topadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.04",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Xotira turlari",
+      "head": [
+       "Xotira",
+       "Nimani saqlaydi",
+       "O‘chirilganda"
+      ],
+      "rows": [
+       [
+        "Tezkor xotira (RAM, ОЗУ)",
+        "ishlayotgan dasturlar va ma’lumotlar",
+        "o‘chib ketadi"
+       ],
+       [
+        "Doimiy xotira (ROM, ПЗУ)",
+        "BIOS — boshlang‘ich yuklash dasturi",
+        "saqlanadi"
+       ],
+       [
+        "Kesh-xotira",
+        "protsessorga tez kerak bo‘ladigan ma’lumotlar",
+        "o‘chib ketadi"
+       ],
+       [
+        "Tashqi xotira (HDD, SSD, flesh)",
+        "fayllar, dasturlar, OT",
+        "saqlanadi"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ichki va tashqi xotira",
+      "body": "**Ichki xotira** (RAM, ROM, kesh) protsessor bilan bevosita ishlaydi va juda tez. **Tashqi xotira** sekinroq, lekin hajmi katta va ma’lumot uzoq saqlanadi. Fayllar **qattiq diskda (vinchesterda)** yoki SSD da saqlanadi.\n\nTezlik bo‘yicha: registr > kesh > RAM > SSD > HDD. Hajm bo‘yicha — teskari tartibda."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Flesh xotirani formatlash",
+      "body": "1. Flesh xotira ustida sichqonchaning **o‘ng** tugmasi bosiladi.\n2. Kontekst menyudan **«Форматировать…»** tanlanadi.\n3. **«Файловая система»** bandidan NTFS yoki FAT32 tanlanadi.\n4. Odatiy (to‘liq) formatlash uchun «Быстрое (очистка оглавления)» belgisi **tanlanmaydi**.\n5. **«Начать»** tugmasi bosiladi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "BIOS **doimiy xotirada (ROM)** saqlanadi. Tezkor xotiradagi ma’lumot elektr o‘chganda **yo‘qoladi** — shuning uchun hujjatni saqlash kerak."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Kiritish qurilmalari",
+      "body": "Kiritish qurilmalari axborotni kompyuterga uzatadi:\n\n- **Klaviatura** — matn, raqam va buyruqlar.\n- **Sichqoncha, sensorli panel (touchpad), joystik** — ko‘rsatish va boshqarish.\n- **Skaner** — qog‘ozdagi tasvirni raqamli shaklga keltiradi.\n- **Digitayzer (grafik planshet)** — chizmalarni qo‘lda kiritish.\n- **Mikrofon, veb-kamera** — tovush va video."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Klaviaturaning muhim tugmalari",
+      "head": [
+       "Tugma",
+       "Vazifasi"
+      ],
+      "rows": [
+       [
+        "Enter",
+        "buyruqni tasdiqlash, yangi qatorga o‘tish"
+       ],
+       [
+        "Backspace",
+        "kursordan CHAPDAGI belgini o‘chirish"
+       ],
+       [
+        "Delete",
+        "kursordan O‘NGDAGI belgini (yoki tanlangan obyektni) o‘chirish"
+       ],
+       [
+        "Shift",
+        "bosib turilganda katta harf yoki yuqoridagi belgi"
+       ],
+       [
+        "Caps Lock",
+        "katta harf rejimini yoqish/o‘chirish"
+       ],
+       [
+        "Esc",
+        "amalni bekor qilish"
+       ],
+       [
+        "Tab",
+        "tabulyatsiya, keyingi maydonga o‘tish"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**Backspace — chapdagi**, **Delete — o‘ngdagi** belgini o‘chiradi. Bu juftlik moslashtirish savollarida eng ko‘p chalkashtiriladi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Chiqarish qurilmalari",
+      "body": "Chiqarish qurilmalari kompyuterdagi axborotni inson qabul qiladigan shaklga keltiradi:\n\n- **Monitor** — tasvirni ekranga chiqaradi.\n- **Printer** — axborotni qog‘ozga chop etadi (lazerli, purkagichli, matritsali).\n- **Proyektor** — tasvirni katta ekranga tushiradi.\n- **Karnay va quloqchinlar** — tovush.\n- **Plotter** — katta formatli chizmalar."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ikki yo‘nalishli qurilmalar",
+      "body": "Ba’zi qurilmalar ham kiritadi, ham chiqaradi: **sensorli ekran**, **modem**, **tarmoq kartasi**, **flesh xotira** (o‘qish va yozish). Ko‘p funksiyali qurilma (MFU) — printer + skaner + nusxa ko‘chiruvchi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«Faqat chiqarish qurilmasi» so‘ralsa, sensorli ekran va MFU ni tanlamang — ular ham kiritadi. Printer — **chop etish (chiqarish)** qurilmasi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.07",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Asosiy portlar",
+      "head": [
+       "Port",
+       "Nimaga ulanadi"
+      ],
+      "rows": [
+       [
+        "USB",
+        "flesh xotira, sichqoncha, klaviatura, printer va boshqalar"
+       ],
+       [
+        "HDMI",
+        "monitor, televizor (tasvir + tovush)"
+       ],
+       [
+        "VGA",
+        "eski monitorlar (faqat tasvir, analog)"
+       ],
+       [
+        "RJ-45 (Ethernet)",
+        "tarmoq kabeli"
+       ],
+       [
+        "Audio (3,5 mm)",
+        "karnay, quloqchin, mikrofon"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Interfeys tezligi",
+      "body": "Qurilmalar orasidagi ma’lumot almashinuvi tezligi **eng sekin bo‘g‘in** bilan cheklanadi. Masalan, flesh-disk juda tez bo‘lsa ham, kompyuterdagi USB port eski (USB 2.0) bo‘lsa, ko‘chirish port tezligida bo‘ladi.\n\nUSB versiyalari: USB 2.0 — 480 Mbit/s, USB 3.0 — 5 Gbit/s, USB 3.2 — 10–20 Gbit/s."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Tarmoq kabeli — **RJ-45**. Ma’lumot ko‘chirish tezligini **port tezligi** cheklaydi (fayl hajmi yoki diskdagi bo‘sh joy emas)."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.08",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Tavsifdan qurilmani topish",
+      "head": [
+       "Tavsif",
+       "Qurilma"
+      ],
+      "rows": [
+       [
+        "ma’lumotni uzoq saqlaydi, elektr o‘chganda ham",
+        "qattiq disk (HDD/SSD)"
+       ],
+       [
+        "barcha asosiy qurilmalarni o‘zaro bog‘laydi",
+        "ona plata"
+       ],
+       [
+        "matn, raqam va buyruqlarni kiritadi",
+        "klaviatura"
+       ],
+       [
+        "tasvirlarni qayta ishlab monitorga uzatadi",
+        "videokarta"
+       ],
+       [
+        "tayyor axborotni qog‘ozga chiqaradi",
+        "printer"
+       ],
+       [
+        "ishlayotgan dastur va ma’lumotlarni vaqtincha saqlaydi",
+        "tezkor xotira (RAM)"
+       ],
+       [
+        "buyruqlarni bajaradi, hisoblaydi",
+        "protsessor"
+       ],
+       [
+        "qurilmalarni tok bilan ta’minlaydi",
+        "ta’minot bloki"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Qanday ishlash kerak",
+      "body": "Tavsifdagi **kalit fe’lga** qarang: «saqlaydi» — xotira (uzoq — disk, vaqtincha — RAM), «bog‘laydi» — ona plata, «qayta ishlaydi va monitorga» — videokarta, «hisoblaydi/bajaradi» — protsessor, «kiritadi» — kiritish qurilmasi.\n\nSavolda bir nechta tavsifdan **sistemali blok ichidagilarini** tanlash so‘ralishi mumkin — klaviatura va printer u yerga kirmaydi."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«O‘chganda ham saqlanadi» — tashqi xotira (disk); «vaqtincha» — RAM. Ikkalasi ham «xotira», farqi shu so‘zlarda."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "2.1.09",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Parallel jarayonlar",
+      "body": "Ko‘p yadroli protsessor bir vaqtda bir nechta jarayonni bajara oladi. Lekin ba’zi jarayonlar boshqasining **tugashini kutadi** (bog‘liq jarayonlar).\n\n**Eng kam umumiy vaqt** = eng uzun bog‘liqlik zanjiri (kritik yo‘l). Har bir jarayon uchun **tugash vaqti** hisoblanadi:\n\ntugash(X) = max(X kutadigan jarayonlarning tugash vaqtlari) + X ning davomiyligi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "A — 3 ms (mustaqil), B — 5 ms (mustaqil), C — 4 ms (A dan keyin), D — 2 ms (B va C dan keyin).\n\n1. A tugaydi: 3; B tugaydi: 5.\n2. C: A dan keyin → 3 + 4 = 7.\n3. D: B va C dan keyin → max(5, 7) + 2 = **9 ms**."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Bog‘liqlik grafi",
+      "code": "flowchart LR\n  A[\"A · 3 ms<br/>tugaydi 3\"] --> C[\"C · 4 ms<br/>tugaydi 7\"]\n  C --> D[\"D · 2 ms<br/>tugaydi 9\"]\n  B[\"B · 5 ms<br/>tugaydi 5\"] --> D\n",
+      "alt": "Jarayonlar grafi: A dan C ga, C va B dan D ga; tugash vaqtlari 3, 7, 5 va 9 ms",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 552px; background-color: white;\" viewBox=\"4 4 552 181.1999969482422\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"/><g class=\"edges edgePaths\"><path d=\"M164,43.29999923706055L200,43.29999923706055\" id=\"my-svg-L_A_C_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_A_C_0\" data-points=\"W3sieCI6MTY0LCJ5Ijo0My4yOTk5OTkyMzcwNjA1NX0seyJ4IjoyMDQsInkiOjQzLjI5OTk5OTIzNzA2MDU1fV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M356,43.29999923706055L368.9289321881345,43.29999923706055Q376,43.29999923706055 376,50.37106704892602L376,80.42893091656876Q376,87.49999872843424 383.0710678118655,87.49999872843424L392,87.49999872843424\" id=\"my-svg-L_C_D_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 70.87171936035156 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_C_D_0\" data-points=\"W3sieCI6MzU2LCJ5Ijo0My4yOTk5OTkyMzcwNjA1NX0seyJ4IjozNzYsInkiOjQzLjI5OTk5OTIzNzA2MDU1fSx7IngiOjM3NiwieSI6ODcuNDk5OTk4NzI4NDM0MjR9LHsieCI6Mzk2LCJ5Ijo4Ny40OTk5OTg3Mjg0MzQyNH1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M356,145.89999771118164L368.9289321881345,145.89999771118164Q376,145.89999771118164 376,138.82892989931617L376,108.77106603167341Q376,101.69999821980794 383.0710678118655,101.69999821980794L392,101.69999821980794\" id=\"my-svg-L_B_D_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 70.87171173095703 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_B_D_0\" data-points=\"W3sieCI6MzU2LCJ5IjoxNDUuODk5OTk3NzExMTgxNjR9LHsieCI6Mzc2LCJ5IjoxNDUuODk5OTk3NzExMTgxNjR9LHsieCI6Mzc2LCJ5IjoxMDEuNjk5OTk4MjE5ODA3OTR9LHsieCI6Mzk2LCJ5IjoxMDEuNjk5OTk4MjE5ODA3OTR9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"/><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-A-0\" data-look=\"neo\" transform=\"translate(88, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">A</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ·</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 3</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ms</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">tugaydi</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 3</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-C-1\" data-look=\"neo\" transform=\"translate(280, 43.29999923706055)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">C</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ·</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 4</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ms</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">tugaydi</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 7</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-D-3\" data-look=\"neo\" transform=\"translate(472, 94.5999984741211)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">D</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ·</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 2</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ms</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">tugaydi</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 9</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-B-4\" data-look=\"neo\" transform=\"translate(280, 145.89999771118164)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-31.299999237060547\" width=\"152\" height=\"62.599998474121094\"/><g class=\"label\" style=\"\" transform=\"translate(0, -19.299999237060547)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">B</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ·</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 5</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> ms</tspan></tspan><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">tugaydi</tspan><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\"> 5</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Davomiyliklarni shunchaki **qo‘shmang** (3 + 5 + 4 + 2 = 14 — noto‘g‘ri) — mustaqil jarayonlar bir vaqtda bajariladi. Har bir jarayonda kutiladiganlarning **eng kechi** olinadi."
+     }
+    }
+   ]
+  }
+ ]
+}

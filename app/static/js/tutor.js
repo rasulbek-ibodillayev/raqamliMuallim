@@ -2,7 +2,7 @@
 
 /* AI tutor sahifasi: suhbatni tiklash, savol yuborish, javobni oqim bilan ko'rsatish va saqlash.
    msgs — [{ role: "user" | "ai", html, text }] (namunadagi boshlang'ich suhbat serverdan keladi).
-   Javob: POST /app/tutor/savol → {stream} → EventSource: delta (matn bo'lagi), reset (boshidan), bloklar (yakuniy
+   Javob: POST /app/tutor/savol → {answer} (savollar bankidan, modelsiz) yoki {stream} → EventSource: delta (matn bo'lagi), reset (boshidan), bloklar (yakuniy
    ko'rinish: AI xizmati Markdown'ni bloklarga aylantirgan), xato (AI ishlamasa — darslik parchalari). */
 window.rmTutor = function () {
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -42,6 +42,15 @@ window.rmTutor = function () {
         '<span class="source">' + icon("book") + esc(rmT("tutorSource") + " " + p.nom + (p.bet ? ", " + p.bet + "-bet" : "")) + "</span>";
     }).join("");
   }
+  // Yakuniy javob: bloklar va manbalar. tayyor — RAG-first (20.12): "bank" | "darslik", model chaqirilmagan
+  function answerHtml(d) {
+    var note = d.tayyor ? '<p class="xs muted">' + icon("check") + esc(rmT(d.tayyor === "bank" ? "tutorBank" : "tutorBook")) + "</p>" : "";
+    return d.bloklar.map(block).join("") + (d.manbalar && d.manbalar.length ? '<div class="row wrap row-sm u-mt-8">' + sources(d.manbalar) + "</div>" : "") + note;
+  }
+  // Bloklardan oddiy matn (suhbat tarixi uchun — AI xizmatiga keyingi savolda ketadi)
+  function answerText(d) {
+    return d.bloklar.map(function (b) { return b.text || (b.items || []).join("\n") || b.code || ""; }).join("\n").replace(/\*\*/g, "");
+  }
   // Brauzerdan ketadigan suhbat: faqat matn, oxirgi xabarlar (server ham qisqartiradi)
   function pastMsgs(msgs) {
     return msgs.filter(function (m) { return !m.seed && m.text; }).slice(-6)
@@ -69,28 +78,42 @@ window.rmTutor = function () {
       }
       this.$nextTick(function () { self.scroll(); });
     },
-    ask: function (text) {
+    /* llm — «AI bilan batafsil»: bazadan qidirilmaydi, savol oldingi suhbatsiz to'g'ridan-to'g'ri modelga */
+    ask: function (text, llm) {
       var self = this;
       text = (text || "").trim();
       if (!text || this.busy) return;
-      var past = pastMsgs(this.msgs);
-      this.msgs.push({ role: "user", html: esc(text), text: text });
+      var past = llm ? [] : pastMsgs(this.msgs);
+      var shown = llm ? rmT("tutorDeep", { q: text }) : text;
+      this.msgs.push({ role: "user", html: esc(shown), text: shown });
       this.persist(); this.typing = true; this.busy = true; this.scroll();
       fetch("/app/tutor/savol", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json",
                    "X-CSRFToken": (document.querySelector('meta[name="csrf-token"]') || {}).content || "" },
-        body: JSON.stringify({ q: text, tarix: past })
+        body: JSON.stringify(llm ? { q: text, tarix: past, llm: true } : { q: text, tarix: past })
       })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
-          if (d.ok && d.stream) return self.listen(d.stream);
+          if (d.ok && d.answer) return self.ready(d.answer, text);
+          if (d.ok && d.stream) return self.listen(d.stream, text);
           self.fail(d.error || rmT("tutorOff"));
         })
         .catch(function () { self.fail(rmT("offlineShort")); });
     },
+    /* Savollar bankidan tayyor javob (sayt o'zi topdi, oqimsiz) */
+    ready: function (d, q) {
+      this.typing = false; this.busy = false;
+      this.msgs.push({ role: "ai", html: answerHtml(d), text: answerText(d), deep: q });
+      this.persist(); this.scroll();
+    },
+    deeper: function (m) {
+      var q = m.deep;
+      m.deep = null;                       // tugma bir marta
+      this.ask(q, true);
+    },
     /* Oqim: javob kelishi bilan yoziladi, oxirida bloklar bilan almashtiriladi */
-    listen: function (url) {
+    listen: function (url, q) {
       var self = this, raw = "", msg = null, done = false;
       var es = new EventSource(url);
       function current() {
@@ -110,8 +133,9 @@ window.rmTutor = function () {
       es.addEventListener("reset", function () { raw = ""; if (msg) msg.html = ""; });
       es.addEventListener("bloklar", function (e) {
         var d = JSON.parse(e.data), m = current();
-        m.html = d.bloklar.map(block).join("") + (d.manbalar.length ? '<div class="row wrap row-sm u-mt-8">' + sources(d.manbalar) + "</div>" : "");
-        m.text = raw;
+        m.html = answerHtml(d);
+        m.text = raw || answerText(d);
+        if (d.tayyor) m.deep = q;            // darslikdan (modelsiz) — «AI bilan batafsil» tugmasi
         finish();
       });
       es.addEventListener("xato", function (e) {

@@ -1,22 +1,20 @@
-"""Admin: o'qituvchilar ro'yxati, to'liq kartasi, amallar, CSV eksport va attestatsiya sanalarini Excel'dan yuklash.
+"""Admin: o'qituvchilar ro'yxati, to'liq kartasi, amallar va CSV eksport (attestatsiya sanasi — umumiy, services/settings.py).
 
 Faqat role = "user": ekspert va adminlar bu yerdan boshqarilmaydi. Har bir amal audit_log'da (shaxsiy ma'lumotsiz).
 """
 import csv
 import io
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
 
 from flask_babel import gettext as _
 from sqlalchemy import func, or_, select, update
 
 from ..extensions import db
-from ..forms import fmt_phone, norm_phone
+from ..forms import fmt_phone
 from ..models import (AuditLog, Certificate, ErrorItem, Objection, Question, Section, Subtopic, TestAttempt, Topic, User,
                       UserTopicProgress)
-from . import notify
 from .test_builder import MASTERED
-from .timefmt import TASHKENT, now, when
+from .timefmt import TASHKENT, when
 
 PAGE = 25
 EXPORT_MAX = 20_000
@@ -34,7 +32,6 @@ def log(actor_id: int, action: str, entity: str, entity_id, data: dict | None = 
 class Filters:
     q: str = ""
     viloyat: str = ""
-    sana: str = ""       # yoq / oy / otgan
     holat: str = ""      # faol / blok
 
     @classmethod
@@ -52,13 +49,6 @@ def _query(f: Filters):
                         *([User.phone.like(f"%{digits}%")] if len(digits) >= 3 else [])))
     if f.viloyat:
         q = q.where(User.region == f.viloyat)
-    today = now().date()
-    if f.sana == "yoq":
-        q = q.where(User.exam_date.is_(None))
-    elif f.sana == "oy":
-        q = q.where(User.exam_date.between(today, today + timedelta(days=30)))
-    elif f.sana == "otgan":
-        q = q.where(User.exam_date < today)
     if f.holat in ("faol", "blok"):
         q = q.where(User.is_active.is_(f.holat == "faol"))
     return q
@@ -92,7 +82,7 @@ def listing(f: Filters, page: int) -> dict:
     return {"total": total, "page": page, "pages": pages, "first": (page - 1) * PAGE + 1 if total else 0,
             "last": min(page * PAGE, total),
             "rows": [{"id": u.id, "name": u.full_name, "ini": initials(u), "contact": contact(u), "region": u.region or "—",
-                      "done": done.get(u.id, 0), "last": when(u.last_seen_at) or "—", "active": u.is_active, "exam": u.exam_date}
+                      "done": done.get(u.id, 0), "last": when(u.last_seen_at) or "—", "active": u.is_active}
                      for u in rows]}
 
 
@@ -136,7 +126,7 @@ def card(u: User) -> dict:
     events.append((u.created_at, _("Ro‘yxatdan o‘tdi"), ""))
     mastered = sum(1 for s in progress.values() if s.status in MASTERED)
     return {"id": u.id, "name": u.full_name, "ini": initials(u), "contact": contact(u), "phone": fmt_phone(u.phone) if u.phone else None,
-            "email": u.email, "region": u.region, "active": u.is_active, "exam": u.exam_date,
+            "email": u.email, "region": u.region, "active": u.is_active,
             "auth": [k for k, v in (("Parol", u.password_hash), ("Telegram", u.telegram_id), ("Google", u.google_sub)) if v],
             "registered": when(u.created_at), "last": when(u.last_seen_at) or "—",
             "readiness": pl.readiness(u, p)["pct"], "done": mastered, "topics": sum(len(x) for x in sections.values()),
@@ -155,16 +145,6 @@ def set_active(u: User, active: bool, actor_id: int) -> None:
     u.is_active = active
     log(actor_id, "unblock" if active else "block", "user", u.id)
     db.session.commit()
-
-
-def set_exam_date(u: User, day: date | None, actor_id: int, tell: bool) -> None:
-    """Commit qilmaydi."""
-    if u.exam_date == day:
-        return
-    log(actor_id, "exam_date", "user", u.id, {"old": str(u.exam_date) if u.exam_date else None, "new": str(day) if day else None})
-    u.exam_date = day
-    if tell and day:
-        notify.add(u.id, notify.EXAM_DATE, day.toordinal())
 
 
 def delete_account(u: User, actor_id: int | None, action: str | None = None) -> int:
@@ -202,74 +182,12 @@ def export(f: Filters) -> bytes:
     done, total = _mastered([u.id for u in users]), total_topics()
     local = lambda t: t.astimezone(TASHKENT).strftime("%d.%m.%Y") if t else ""                   # noqa: E731
     rows = [[_("Familiya"), _("Ism"), _("Telefon"), _("Email"), _("Viloyat"), _("O‘zlashtirgan mavzular"), _("Jami mavzular"),
-             _("Attestatsiya sanasi"), _("Ro‘yxatdan o‘tgan"), _("Oxirgi kirish"), _("Holat")]]
+             _("Ro‘yxatdan o‘tgan"), _("Oxirgi kirish"), _("Holat")]]
     for u in users:
         rows.append([u.last_name, u.first_name, (u.phone or "").lstrip("+"), u.email, u.region, done.get(u.id, 0), total,
-                     u.exam_date.strftime("%d.%m.%Y") if u.exam_date else "", local(u.created_at), local(u.last_seen_at),
+                     local(u.created_at), local(u.last_seen_at),
                      _("Faol") if u.is_active else _("Bloklangan")])
     return to_csv(rows)
-
-
-DATES_HEAD = ["Telefon yoki email", "Attestatsiya sanasi"]
-
-
-def dates_sample() -> bytes:
-    from . import xlsx
-    return xlsx.write([DATES_HEAD, ["998901234567", (now().date() + timedelta(days=60)).strftime("%d.%m.%Y")],
-                       ["ism@maktab.uz", (now().date() + timedelta(days=75)).strftime("%d.%m.%Y")]], widths=[28, 22])
-
-
-def parse_date(v: str) -> date | None:
-    """25.12.2026, 2026-12-25 yoki Excel'ning kun raqami (46381)."""
-    v = v.strip()
-    for fmt in ("%d.%m.%Y", "%Y-%m-%d", "%d/%m/%Y"):
-        try:
-            return datetime.strptime(v, fmt).date()
-        except ValueError:
-            pass
-    head = v.split(".")[0]
-    if head.isdigit() and 40_000 < int(head) < 80_000:
-        return date(1899, 12, 30) + timedelta(days=int(head))
-    return None
-
-
-def import_dates(data: bytes, actor_id: int, tell: bool = True) -> tuple[int, list[str]]:
-    """(yangilanganlar soni, xatolar). Bitta xato bo'lsa ham hech narsa yozilmaydi."""
-    from . import xlsx
-    try:
-        rows = xlsx.read_rows(data)
-    except xlsx.XlsxError as e:
-        return 0, [str(e)]
-    if rows and not any(c.isdigit() for c in "".join(rows[0])):
-        rows = rows[1:]
-        start = 2
-    else:
-        start = 1
-    todo, errors, seen_ids = [], [], set()
-    for n, r in enumerate(rows, start=start):
-        r = [c.strip() for c in (r + ["", ""])[:2]]
-        if not any(r):
-            continue
-        login = r[0].split(".")[0] if r[0].replace(".", "").isdigit() else r[0]
-        u = User.by_login(login if "@" in login else norm_phone(login)) if login else None
-        day = parse_date(r[1])
-        if u is None or u.role != "user":
-            errors.append(_("%(n)s-qator: foydalanuvchi topilmadi", n=n))
-        elif day is None or day < now().date():
-            errors.append(_("%(n)s-qator: sana noto‘g‘ri yoki o‘tib ketgan", n=n))
-        elif u.id in seen_ids:
-            errors.append(_("%(n)s-qator: foydalanuvchi faylda ikki marta", n=n))
-        else:
-            seen_ids.add(u.id)
-            todo.append((u, day))
-    if not todo and not errors:
-        errors = [_("Faylda ma’lumot topilmadi")]
-    if errors:
-        return 0, errors[:20] + ([_("… yana %(n)s ta xato", n=len(errors) - 20)] if len(errors) > 20 else [])
-    for u, day in todo:
-        set_exam_date(u, day, actor_id, tell)
-    db.session.commit()
-    return len(todo), []
 
 
 def sections() -> list[tuple[int, str]]:

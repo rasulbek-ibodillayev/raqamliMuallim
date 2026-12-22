@@ -6,8 +6,9 @@
    "kod": "3.1.2.01",
    "turlar": [
     {
-     "nom": "Rostlik jadvalini tuzish",
+     "nom": "Jadval qatorlari va rost qatorlar soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -234,21 +235,6 @@
       },
       {
        "type": "open",
-       "difficulty": "hard",
-       "text": "(A ∨ B) ∧ ¬C ifodasining rostlik jadvali ustunini yozing (ABC = 000, 001, 010, 011, 100, 101, 110, 111 tartibida, 0 va 1 lar ketma-ket).",
-       "data": {
-        "hint": "Masalan, 0110"
-       },
-       "answer": {
-        "value": "00101010"
-       },
-       "qadamlar": [
-        "Har qator uchun hisoblaymiz: 000 → 0; 001 → 0; 010 → 1; 011 → 0; 100 → 1; 101 → 0; 110 → 1; 111 → 0.",
-        "Ustun: 00101010."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "easy",
        "text": "(X > 1) ∧ (X < 5) rost bo‘ladigan nechta butun X bor?",
        "data": {
@@ -294,6 +280,103 @@
        ]
       }
      ]
+    },
+    {
+     "nom": "Jadval ustunini yozish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "(A ∨ B) ∧ ¬C ifodasining rostlik jadvali ustunini yozing (ABC = 000, 001, 010, 011, 100, 101, 110, 111 tartibida, 0 va 1 lar ketma-ket).",
+       "data": {
+        "hint": "Masalan, 0110"
+       },
+       "answer": {
+        "value": "00101010"
+       },
+       "qadamlar": [
+        "Har qator uchun hisoblaymiz: 000 → 0; 001 → 0; 010 → 1; 011 → 0; 100 → 1; 101 → 0; 110 → 1; 111 → 0.",
+        "Ustun: 00101010."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "A, B qatorlari tartibi: 00, 01, 10, 11. Ifodani rostlik jadvali ustuni bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A ∧ B",
+         "A ∨ B",
+         "A → B",
+         "A ↔ B",
+         "A ⊕ B"
+        ],
+        "right": [
+         "0001",
+         "1001",
+         "1101",
+         "0111",
+         "0110"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         2,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Har ifodani 4 ta qatorda hisoblang va natijalarni ketma-ket yozing.",
+        "∧ — 0001, ∨ — 0111, → — 1101, ↔ — 1001, ⊕ — 0110."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "A → ¬B ifoda qaysi qatorlarda rost? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A = 0, B = 0",
+         "A = 0, B = 1",
+         "A = 1, B = 0",
+         "A = 1, B = 1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Implikatsiya faqat 1 → 0 da yolg‘on.",
+        "A → ¬B faqat A = 1, B = 1 da yolg‘on."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "A ∧ B ifodasining rostlik jadvali ustunini yozing (AB = 00, 01, 10, 11 tartibida, 0 va 1 lar ketma-ket).",
+       "qadamlar": [
+        "A ∧ B faqat A = 1, B = 1 da rost.",
+        "Ustun: 0, 0, 0, 1."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "0001"
+       }
+      }
+     ]
     }
    ],
    "attestatsiya": {
@@ -318,8 +401,9 @@
    "kod": "3.1.2.02",
    "turlar": [
     {
-     "nom": "Murakkab ifodani jadval qatorlarida hisoblash",
+     "nom": "Jadval qatorida ifoda qiymati",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -370,6 +454,106 @@
        "q2": 1
       }
      ],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A=1, B=0, C=1, D=0, E=1, F=0. (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "A ∨ D = 1, B ∨ E = 1, C ∨ F = 1.",
+        "1 ∧ 1 ∧ 1 = 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A=0, B=1, C=0, D=0, E=1, F=1. (B ∧ E) → (A ∨ C) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "B ∧ E = 1, A ∨ C = 0.",
+        "1 → 0 = 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A=1, B=1, C=0, D=1. ¬(A ∧ B) ∨ (C ↔ D) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "¬(1 ∧ 1) = 0.",
+        "C ↔ D: 0 ↔ 1 = 0.",
+        "0 ∨ 0 = 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "K=0, L=1, M=1, N=1, O=0, P=0. (K ∧ L) ∨ (M ∧ N) ∨ (O ∧ P) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "M ∧ N = 1.",
+        "∨ zanjirida bitta 1 — natija 1."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "hard",
+       "text": "A=1, B=0, C=1. (A → B) ∨ (B → C) ∧ ¬A qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "0"
+       },
+       "qadamlar": [
+        "A → B = 0; B → C = 1; ¬A = 0; 1 ∧ 0 = 0.",
+        "0 ∨ 0 = 0."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "A=0, B=0, C=1, D=1, E=0, F=1. (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F) qiymatini yozing.",
+       "data": {
+        "hint": "0 yoki 1"
+       },
+       "answer": {
+        "value": "1"
+       },
+       "qadamlar": [
+        "B ∧ E = 0, ¬(A ∨ D) = 0, C ∧ F = 1.",
+        "Natija 1."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Jadval bo‘lagiga mos ifoda",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
      "savollar": [
       {
        "type": "single",
@@ -438,52 +622,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "A=1, B=0, C=1, D=0, E=1, F=0. (A ∨ D) ∧ (B ∨ E) ∧ (C ∨ F) qiymatini yozing.",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "1"
-       },
-       "qadamlar": [
-        "A ∨ D = 1, B ∨ E = 1, C ∨ F = 1.",
-        "1 ∧ 1 ∧ 1 = 1."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "A=0, B=1, C=0, D=0, E=1, F=1. (B ∧ E) → (A ∨ C) qiymatini yozing.",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "0"
-       },
-       "qadamlar": [
-        "B ∧ E = 1, A ∨ C = 0.",
-        "1 → 0 = 0."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "A=1, B=1, C=0, D=1. ¬(A ∧ B) ∨ (C ↔ D) qiymatini yozing.",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "0"
-       },
-       "qadamlar": [
-        "¬(1 ∧ 1) = 0.",
-        "C ↔ D: 0 ↔ 1 = 0.",
-        "0 ∨ 0 = 0."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "medium",
        "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=0 C=1 D=0 → F=1; A=0 B=0 C=1 D=1 → F=0; A=1 B=0 C=1 D=0 → F=1; A=1 B=0 C=1 D=1 → F=1. Quyidagi ifodalardan qaysi biri F ga mos?",
@@ -506,49 +644,82 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "K=0, L=1, M=1, N=1, O=0, P=0. (K ∧ L) ∨ (M ∧ N) ∨ (O ∧ P) qiymatini yozing.",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "1"
-       },
-       "qadamlar": [
-        "M ∧ N = 1.",
-        "∨ zanjirida bitta 1 — natija 1."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "hard",
-       "text": "A=1, B=0, C=1. (A → B) ∨ (B → C) ∧ ¬A qiymatini yozing.",
-       "data": {
-        "hint": "0 yoki 1"
-       },
-       "answer": {
-        "value": "0"
-       },
-       "qadamlar": [
-        "A → B = 0; B → C = 1; ¬A = 0; 1 ∧ 0 = 0.",
-        "0 ∨ 0 = 0."
-       ]
-      },
-      {
-       "type": "open",
+       "type": "matching",
        "difficulty": "medium",
-       "text": "A=0, B=0, C=1, D=1, E=0, F=1. (B ∧ E) ∨ ¬(A ∨ D) ∨ (C ∧ F) qiymatini yozing.",
+       "text": "Har ifoda 8 ta qatordan faqat bittasida yolg‘on. Ifodani o‘sha qator bilan moslashtiring.",
        "data": {
-        "hint": "0 yoki 1"
+        "left": [
+         "A ∨ B ∨ C",
+         "¬A ∨ B ∨ C",
+         "A ∨ ¬B ∨ C",
+         "¬A ∨ ¬B ∨ ¬C"
+        ],
+        "right": [
+         "A = 1, B = 1, C = 1",
+         "A = 0, B = 1, C = 0",
+         "A = 1, B = 0, C = 0",
+         "A = 0, B = 0, C = 0"
+        ]
        },
        "answer": {
-        "value": "1"
+        "pairs": [
+         3,
+         2,
+         1,
+         0
+        ]
        },
        "qadamlar": [
-        "B ∧ E = 0, ¬(A ∨ D) = 0, C ∧ F = 1.",
-        "Natija 1."
+        "Diz’yunksiya hamma qo‘shiluvchilar 0 bo‘lgandagina yolg‘on.",
+        "¬A ∨ B ∨ C yolg‘on bo‘lishi uchun A = 1, B = 0, C = 0."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "(A ∨ B) ∧ (¬B ∨ C) ifoda qaysi qatorlarda rost? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "A = 0, B = 1, C = 1",
+         "A = 1, B = 0, C = 0",
+         "A = 0, B = 0, C = 1",
+         "A = 1, B = 1, C = 0",
+         "A = 1, B = 1, C = 1"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Avval qavslarni, keyin ∧ ni hisoblang.",
+        "Ikkala qavs ham 1 bo‘lgan qatorlarni tanlang."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "X uchun jadval bo‘lagi: A=1 B=1 → X=1; A=1 B=0 → X=0; A=0 B=1 → X=0. Qaysi ifoda mos?",
+       "qadamlar": [
+        "A ∨ B ikkinchi qatorda 1 beradi, A → B uchinchi qatorda 1 beradi, A ⊕ B birinchi qatorda 0 beradi.",
+        "Hamma qatorga mosi — A ∧ B."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "A ∨ B",
+         "A ∧ B",
+         "A → B",
+         "A ⊕ B"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -582,8 +753,9 @@
    "kod": "3.1.2.03",
    "turlar": [
     {
-     "nom": "Teng kuchli ifodalarni jadval bilan tekshirish",
+     "nom": "Teng kuchli ifodani topish",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -725,50 +897,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "(A ∨ B) va (A ⊕ B) qaysi qatorda farq qiladi?",
-       "data": {
-        "options": [
-         "A = 1, B = 1",
-         "A = 0, B = 0",
-         "A = 0, B = 1",
-         "A = 1, B = 0"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1 ∨ 1 = 1, 1 ⊕ 1 = 0.",
-        "Javob: A = 1, B = 1."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "A → B va B → A teng kuchlimi?",
-       "data": {
-        "options": [
-         "yo‘q, A = 1, B = 0 da farq qiladi",
-         "ha, har doim teng",
-         "yo‘q, A = 0, B = 0 da farq qiladi",
-         "ha, faqat A = B da"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1 → 0 = 0, lekin 0 → 1 = 1.",
-        "Javob: yo‘q, A = 1, B = 0 da farq qiladi."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "hard",
        "text": "Quyidagi ifodalardan qaysi biri ¬(A → B) ga teng kuchli?",
        "data": {
@@ -813,6 +941,136 @@
       },
       {
        "type": "open",
+       "difficulty": "easy",
+       "text": "Mantiqiy ifodani eng sodda ko‘rinishga keltiring: A ∧ (B ∨ ¬B). Javobni bitta belgi bilan yozing.",
+       "data": {
+        "hint": "Bitta harf yoki raqam",
+        "variants": [
+         "A",
+         "B",
+         "1",
+         "A ∧ B"
+        ]
+       },
+       "answer": {
+        "value": "A"
+       },
+       "qadamlar": [
+        "Rostlik jadvallarini solishtiramiz: A ∧ (B ∨ ¬B) → 0011; A → 0011, B → 0101, 1 → 1111, A ∧ B → 0001.",
+        "Javob: A."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Ifodani unga teng kuchli ifoda bilan moslashtiring.",
+       "data": {
+        "left": [
+         "¬A ∨ ¬B",
+         "¬A ∧ ¬B",
+         "A → B",
+         "A ↔ B"
+        ],
+        "right": [
+         "¬(A ∧ B)",
+         "¬(A ∨ B)",
+         "(A ∧ B) ∨ (¬A ∧ ¬B)",
+         "¬A ∨ B"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "De Morgan qonunlari va → ni ¬A ∨ B orqali ifodalashni eslang.",
+        "Natijani rostlik jadvali bilan tekshiring."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysi ifodalar A ∨ (B ∧ C) ga teng kuchli? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "(A ∨ B) ∧ (A ∨ C)",
+         "¬(¬A ∧ ¬(B ∧ C))",
+         "(A ∨ B) ∧ C",
+         "A ∧ (B ∨ C)",
+         "A ∨ (C ∧ B)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "8 ta qatorda ustunlarni solishtiring.",
+        "Taqsimot qonuni: A ∨ B ∧ C = (A ∨ B) ∧ (A ∨ C)."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Ifodalarni qatorlar bo‘yicha taqqoslash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "(A ∨ B) va (A ⊕ B) qaysi qatorda farq qiladi?",
+       "data": {
+        "options": [
+         "A = 1, B = 1",
+         "A = 0, B = 0",
+         "A = 0, B = 1",
+         "A = 1, B = 0"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1 ∨ 1 = 1, 1 ⊕ 1 = 0.",
+        "Javob: A = 1, B = 1."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "A → B va B → A teng kuchlimi?",
+       "data": {
+        "options": [
+         "yo‘q, A = 1, B = 0 da farq qiladi",
+         "ha, har doim teng",
+         "yo‘q, A = 0, B = 0 da farq qiladi",
+         "ha, faqat A = B da"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1 → 0 = 0, lekin 0 → 1 = 1.",
+        "Javob: yo‘q, A = 1, B = 0 da farq qiladi."
+       ]
+      },
+      {
+       "type": "open",
        "difficulty": "medium",
        "text": "A ∧ B va A ∨ B ifodalari 4 qatordan nechtasida bir xil qiymat oladi?",
        "data": {
@@ -842,26 +1100,20 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Quyidagi ifodalardan qaysi biri A ∧ (B ∨ ¬B) ga teng kuchli?",
+       "difficulty": "hard",
+       "text": "A → (B → C) va (A → B) → C ifodalari rostlik jadvalining nechta qatorida farq qiladi?",
+       "qadamlar": [
+        "Birinchisi faqat ABC = 110 da yolg‘on.",
+        "Ikkinchisi 000, 010, 110 da yolg‘on.",
+        "Farq: 000 va 010 — 2 qator."
+       ],
+       "type": "open",
        "data": {
-        "options": [
-         "A",
-         "B",
-         "1",
-         "A ∧ B"
-        ]
+        "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Rostlik jadvallarini solishtiramiz: A ∧ (B ∨ ¬B) → 0011; A → 0011, B → 0101, 1 → 1111, A ∧ B → 0001.",
-        "Javob: A."
-       ]
+        "value": "2"
+       }
       }
      ]
     }
@@ -897,6 +1149,7 @@
     {
      "nom": "Jadval bo‘lagidan ifodani aniqlash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1082,7 +1335,7 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
+       "difficulty": "easy",
        "text": "F mulohaza uchun rostlik jadvali bo‘lagi: A=0 B=1 → F=1; A=1 B=0 → F=1; A=0 B=0 → F=0; A=1 B=1 → F=0. Quyidagi ifodalardan qaysi biri F ga mos?",
        "data": {
         "options": [
@@ -1167,6 +1420,62 @@
         "Har variantni jadval qatorlariga qo‘yamiz (kerak: 0110): (A ∨ B) → C: 0110; A ∨ (B → C): 1111; (A ∧ B) → C: 1110; A → (B ∨ C): 0111.",
         "Javob: (A ∨ B) → C."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "A, B qatorlari tartibi: 00, 01, 10, 11. Rostlik jadvali ustunini ifoda bilan moslashtiring.",
+       "data": {
+        "left": [
+         "1000",
+         "1110",
+         "0100",
+         "1011"
+        ],
+        "right": [
+         "¬(A ∨ B)",
+         "¬A ∧ B",
+         "B → A",
+         "¬(A ∧ B)"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         3,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ustunda 1 turgan qatorlarni toping.",
+        "Faqat 00 da 1 — ¬(A ∨ B); faqat 11 da 0 — ¬(A ∧ B)."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Jadval bo‘lagi: A = 0, B = 0 → X = 1; A = 1, B = 1 → X = 0. Qaysi ifodalar shu bo‘lakka mos? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "¬(A ∧ B)",
+         "¬A ∨ ¬B",
+         "A ↔ B",
+         "A ⊕ B",
+         "¬A"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Har ifodani ikkala qatorda hisoblang.",
+        "Ikkala qatorda ham X bilan mos kelishi kerak."
+       ]
       }
      ]
     }
@@ -1200,8 +1509,9 @@
    "kod": "3.1.2.05",
    "turlar": [
     {
-     "nom": "Ifoda rost bo‘ladigan to‘plamlar soni",
+     "nom": "Rost bo‘ladigan to‘plamlar soni",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1427,6 +1737,65 @@
         "Ustun: 00010100.",
         "Rost qatorlar: 2."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "A, B, C ning 8 ta to‘plamidan nechtasida ifoda rost? Ifodani son bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A ∧ B ∧ ¬C",
+         "A ∧ (B ∨ C)",
+         "A ↔ B",
+         "A → B",
+         "¬A ∨ ¬B ∨ ¬C"
+        ],
+        "right": [
+         "6",
+         "7",
+         "3",
+         "1",
+         "4"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         3,
+         2,
+         4,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "C ifodada qatnashmasa ham, har bir A, B uchun C ning ikki qiymati bor.",
+        "A → B — 6, A ↔ B — 4, ¬A ∨ ¬B ∨ ¬C — 7."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "A, B, C ning 8 ta to‘plamidan aynan 4 tasida rost bo‘ladigan ifodalarni belgilang.",
+       "data": {
+        "options": [
+         "A ↔ B",
+         "A ⊕ C",
+         "B",
+         "A ∧ B",
+         "A ∨ C"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Har ifoda uchun rost qatorlarni sanang.",
+        "A ∧ B — 2 ta, A ∨ C — 6 ta."
+       ]
       }
      ]
     }
@@ -1454,8 +1823,9 @@
    "kod": "3.1.2.06",
    "turlar": [
     {
-     "nom": "Jadval bo‘lagi va o‘zgaruvchilarni moslash",
+     "nom": "Ustunlarni o‘zgaruvchilarga moslash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1669,6 +2039,61 @@
        },
        "qadamlar": [
         "3! = 3 · 2 · 1 = 6."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Har ifoda 4 ta qatordan faqat bittasida rost. Ifodani o‘sha qator bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A ∧ B",
+         "¬A ∧ B",
+         "A ∧ ¬B",
+         "¬A ∧ ¬B"
+        ],
+        "right": [
+         "A = 1, B = 1",
+         "A = 0, B = 1",
+         "A = 0, B = 0",
+         "A = 1, B = 0"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Kon’yunksiya hamma ko‘paytuvchilar 1 bo‘lgandagina rost.",
+        "¬A ∧ B rost bo‘lishi uchun A = 0, B = 1."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "F = ¬x ∧ y ∨ x ∧ ¬y. Qaysi qatorlarda F = 1? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "x = 0, y = 0",
+         "x = 0, y = 1",
+         "x = 1, y = 0",
+         "x = 1, y = 1",
+         "hech qaysi qatorda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Ifoda x ⊕ y ga teng: x va y har xil bo‘lganda rost.",
+        "x = 0, y = 1 va x = 1, y = 0."
        ]
       }
      ]

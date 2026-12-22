@@ -82,6 +82,10 @@ def _grade(a: TestAttempt, snap: dict | None, qtype: str, answer: dict, value) -
         conv = typed_answer.convert({**snap, "answer": answer})
         if conv["type"] == "open":
             return scoring.grade("open", conv["answer"], value)
+    if snap is not None and a.kind == "exam" and qtype == "open":          # variantlari bilan berilgan ochiq savol
+        opts = (snap.get("data") or {}).get("variants") or []
+        if isinstance(value, int) and 0 <= value < len(opts):
+            return scoring.grade("open", answer, opts[value])
     return scoring.grade_in(a.kind, qtype, answer, value)
 
 

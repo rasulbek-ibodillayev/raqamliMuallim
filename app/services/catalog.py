@@ -2,7 +2,7 @@
 
 Ko'rinishlar shablonlarga oddiy dict'lar beradi (ORM obyektlari emas): shablon bazaga qo'shimcha so'rov yubormaydi.
 """
-from sqlalchemy import func, or_, select, true
+from sqlalchemy import func, or_, select
 
 from ..extensions import db
 from ..models import (AttemptItem, ContentBlock, ErrorItem, ProblemType, Question, Section, Subtopic, TestAttempt, Topic,
@@ -212,35 +212,6 @@ def diagnostic_topics(a: TestAttempt) -> list[dict]:
     return [{"section": sec, "name": name, "level": levels[tid]["level"], "planned": levels[tid]["planned"],
              "solid": levels[tid]["solid"], "skipped": 0 if levels[tid]["solid"] else len(levels[tid]["ok_lessons"])}
             for tid, name, sec in rows]
-
-
-def topic_view(topic_id: int, user_id: int) -> dict | None:
-    """Mavzu sahifasi uchun: nomi, bo'limi, holati, eng yaxshi natija, kichik mavzular (foizi bilan) va eng zaif qism."""
-    row = db.session.execute(
-        select(Topic, Section.title).join(Section, Topic.section_id == Section.id)
-        .where(Topic.id == topic_id, Topic.is_published.is_(True))
-    ).first()
-    if row is None:
-        return None
-    topic, section = row
-    progress = db.session.get(UserTopicProgress, (user_id, topic_id))
-    scores = subtopic_scores(user_id, topic_id)
-    subs = db.session.execute(select(Subtopic.id, Subtopic.title).where(       # mavzu konspekti — natijasiz, sanalmaydi
-        Subtopic.topic_id == topic_id, Subtopic.code.is_distinct_from(f"{topic.code}.K") if topic.code else true())
-        .order_by(Subtopic.position, Subtopic.id)).all()
-    subtopics = [{"id": sid, "name": title, "pct": scores.get(sid)} for sid, title in subs]
-    scored = [s for s in subtopics if s["pct"] is not None]
-    weak = min((s for s in scored if s["pct"] < PASS_PCT), key=lambda s: s["pct"], default=None)
-    return {
-        "id": topic.id, "name": topic.title, "section": section,
-        "status": progress.status if progress else "none",
-        "best_pct": round(progress.best_pct) if progress and progress.best_pct is not None else None,
-        "lesson_pct": progress.lesson_pct if progress else 0,
-        "subtopics": subtopics, "scored": len(scored),
-        "ready": sum(1 for s in scored if s["pct"] >= PASS_PCT), "weak": weak,
-        "has_blocks": db.session.scalar(select(func.count()).select_from(ContentBlock).join(Subtopic)
-                                        .where(Subtopic.topic_id == topic_id, ContentBlock.is_active.is_(True))) > 0,
-    }
 
 
 def lesson_view(topic_id: int) -> dict | None:

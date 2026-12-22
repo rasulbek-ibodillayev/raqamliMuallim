@@ -1,6 +1,7 @@
 """Tuzatish 24.11.2: «Yechimini ko'rish» (AI tutor), rejadagi dars testi tugmasi, Google orqali kirish."""
 import base64
 import json
+import re
 import time
 import urllib.parse
 import uuid
@@ -56,7 +57,7 @@ def test_solution_explains_every_option_of_theory_question(app, client):
     r = client.get(f"/app/tutor/yechim/{u}:{pos}", headers=JSON)
     assert r.json["ok"] and "DNS serverning asosiy vazifasi" in r.json["ask"]
     html = r.json["html"]
-    assert "B) Domen nomini IP-manzilga o‘girish" in html and "IP-manzil orqali topadi" in html
+    assert re.search(r"[A-D]\) Domen nomini IP-manzilga o‘girish", html) and "IP-manzil orqali topadi" in html
     assert len(notes) == 4 and all(n in html for n in notes)
     assert html.count("noto‘g‘ri") == 3 and "Manba: savollar banki" in html
 

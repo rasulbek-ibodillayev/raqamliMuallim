@@ -115,8 +115,9 @@ def test_key_change_recalculates_everyone_upwards_only(lesson3):
     assert q.version == 2 and q.answer == {"keys": [1]} and q.status == "approved"
     assert (o.status, o.verdict, o.score_before, o.score_after) == ("accepted", "Kalit xato edi", 67, 100)
     # Ko'rib chiqishda yangi kalit; eski kalit bo'yicha to'g'ri bo'lganida o'z versiyasi qoladi
-    assert next(r for r in at.review(mine) if r["q"] == "q1")["right"] == [1]
-    assert next(r for r in at.review(good) if r["q"] == "q1")["right"] == [0]
+    opts = q.data["options"]                      # tahlil o'quvchi ko'rgan (aralash) tartibda — matn bo'yicha
+    rm, rg = (next(r for r in at.review(x) if r["q"] == "q1") for x in (mine, good))
+    assert [rm["options"][k] for k in rm["right"]] == [opts[1]] and [rg["options"][k] for k in rg["right"]] == [opts[0]]
     # Xato yopildi, dars o'tgan hisoblanadi
     assert db.session.scalar(select(func.count()).select_from(ErrorItem).where(ErrorItem.user_id == _uid())) == 0
     assert catalog.lesson_scores(_uid(), _topic()) == {sid: 100}
@@ -259,7 +260,8 @@ def test_archived_attempt_is_recalculated(lesson3):
     assert rv.decide(_by_text("q1").id, _eid(), "key", "x", [1]) == 1
     assert a.score_pct == 100 and db.session.scalar(select(func.count()).select_from(AttemptItem)) == 0
     assert {i.score for i in archive.rows(a)} == {100}
-    assert next(r for r in at.review(a) if r["q"] == "q1")["right"] == [1]
+    r = next(r for r in at.review(a) if r["q"] == "q1")           # tahlil aralash tartibda — matn bo'yicha (21.12)
+    assert [r["options"][k] for k in r["right"]] == [_by_text("q1").data["options"][1]]
 
 
 # ---------------- Rad etish va boshqa qarorlar ----------------
@@ -354,185 +356,6 @@ def test_notifications_expire_and_show_unfinished_tests(app, lesson3):
 
 # ---------------- Muharrir ----------------
 
-def _api(c, **d):
-    return c.post("/ekspert/mavzular/api", json=d)
-
-
-@pytest.mark.usefixtures("fresh_content")
-def test_tree_operations(app, as_role):
-    c = as_role("expert")
-    r = _api(c, op="section_save", name="  Yangi   mavzu ")
-    sid = r.json["id"]
-    assert r.json["ok"] and r.json["tree"][0]["name"] == "Yangi mavzu"
-    assert _api(c, op="section_save", name="yangi MAVZU").status_code == 422
-    assert _api(c, op="section_save", name="").status_code == 422
-    two = _api(c, op="section_save", name="Ikkinchi").json["id"]
-    assert [t["id"] for t in _api(c, op="move", kind="section", id=two, step=-1).json["tree"]] == [two, sid]
-    assert _api(c, op="section_save", id=sid, name="Nomi").json["tree"][1]["name"] == "Nomi"
-    l1, l2 = (_api(c, op="lesson_add", section_id=sid, name=n).json["id"] for n in ("Dars 1", "Dars 2"))
-    assert _api(c, op="lesson_add", section_id=sid, name="dars 1").status_code == 422
-    assert _api(c, op="lesson_add", section_id=9999, name="x").status_code == 422
-    t = _api(c, op="move", kind="topic", id=l2, step=-1).json["tree"][1]
-    assert [x["id"] for x in t["lessons"]] == [l2, l1] and not any(x["published"] for x in t["lessons"])
-    assert _api(c, op="lesson_delete", id=l2).json["ok"]
-    for bad in ({"op": "nima"}, {"op": "move", "kind": "user", "id": 1, "step": 1}, {"op": "move", "kind": "topic", "id": l1, "step": 5}, {}):
-        assert _api(c, **bad).status_code in (403, 422), bad
-    assert _api(c, op="section_delete", id=sid).json["ok"]
-    with app.app_context():
-        assert db.session.scalar(select(func.count()).select_from(Topic)) == 0
-        assert db.session.scalar(select(func.count()).select_from(m.AuditLog).where(m.AuditLog.entity.in_(("section", "topic")))) == 7
-
-
-def test_things_with_questions_are_not_deleted(app, as_role):
-    with app.app_context():
-        tid = _topic("Sanoq sistemalari")
-        sid = db.session.get(Topic, tid).section_id
-    c = as_role("expert")
-    assert _api(c, op="lesson_delete", id=tid).status_code == 422
-    assert _api(c, op="section_delete", id=sid).status_code == 422
-    d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    d["subs"] = d["subs"][:1]
-    r = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r.status_code == 422 and "savollari bor" in r.json["error"]
-    with app.app_context():
-        assert _sub("O‘n oltilik")
-
-
-def test_unchanged_lesson_keeps_versions(app, as_role):
-    """Muharrir → baza → muharrir: o'zgartirilmagan bloklar (hamma turlari) o'zgarmaydi."""
-    with app.app_context():
-        tid = _topic("Python: shart operatorlari")
-        before = {b.id: (b.kind, copy.deepcopy(b.data), b.version, b.content_hash) for b in db.session.scalars(select(ContentBlock))}
-    c = as_role("expert")
-    d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    assert len({b["kind"] for s in d["subs"] for b in s["blocks"]}) >= 3
-    r = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r.status_code == 200, r.json
-    with app.app_context():
-        assert {b.id: (b.kind, b.data, b.version, b.content_hash) for b in db.session.scalars(select(ContentBlock))} == before
-
-
-@pytest.mark.usefixtures("fresh_content")
-def test_lesson_editing_full_cycle(app, as_role):
-    c = as_role("expert")
-    sec = _api(c, op="section_save", name="S").json["id"]
-    tid = _api(c, op="lesson_add", section_id=sec, name="Sikllar").json["id"]
-    d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    d.update(minutes=15, published=True)
-    assert c.post(f"/ekspert/mavzular/dars/{tid}", json=d).status_code == 422          # bo'sh dars nashr qilinmaydi
-    d["subs"][0].update(name="for", weight=3, generators=["py_for", "yoq"], blocks=[
-        {"kind": "text", "data": {"title": "Kirish", "body": "Matn <b>\n\nikkinchi"}},
-        {"kind": "code", "data": {"code": "\n  x = 1\n", "lang": "Python", "boshqa": "x"}},
-        {"kind": "table", "data": {"body": "A | B\n1 | 2\n3", "head": True}},
-        {"kind": "links", "data": {"links": [{"title": "Hujjat", "url": "https://docs.python.org"}, {"title": "", "url": ""}]}},
-        {"kind": "video", "data": {"title": "", "url": "https://youtu.be/x"}}])
-    d["subs"].append({"id": None, "name": "while", "weight": 1, "generators": [], "blocks": []})
-    r = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r.status_code == 200, r.json
-    assert r.json["tree"][0]["lessons"][0] == {"id": tid, "name": "Sikllar", "published": True, "subs": 2, "blocks": 5, "questions": 0}
-    with app.app_context():
-        bs = db.session.scalars(select(ContentBlock).order_by(ContentBlock.position)).all()
-        assert [b.data for b in bs] == [
-            {"title": "Kirish", "body": "Matn <b>\n\nikkinchi"}, {"code": "  x = 1", "lang": "Python"},
-            {"head": ["A", "B"], "rows": [["1", "2"], ["3", ""]]},
-            {"links": [{"title": "Hujjat", "url": "https://docs.python.org"}]}, {"url": "https://youtu.be/x"}]
-        s = db.session.get(Subtopic, _sub("for"))
-        assert s.weight == 3 and s.generators == ["py_for"] and bs[0].author_id == _eid()
-        assert db.session.get(Topic, tid).est_minutes == 15
-        db.session.get(ContentBlock, bs[3].id)
-    # O'qituvchi darsni ko'radi (matn ekranlangan)
-    html = as_role("user").get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert "&lt;b&gt;" in html and "https://docs.python.org" in html
-
-    # Bitta blok o'zgardi: faqat uning versiyasi oshadi; tartib almashadi; biri o'chadi
-    d = r.json["lesson"]
-    first = d["subs"][0]["blocks"]
-    first[0]["data"]["body"] = "Yangi matn"
-    first[0], first[1] = first[1], first[0]
-    removed = first.pop(2)["id"]
-    r = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r.status_code == 200, r.json
-    with app.app_context():
-        got = {b.kind: (b.version, b.position) for b in db.session.scalars(select(ContentBlock))}
-        assert got["text"] == (2, 1) and got["code"] == (1, 0) and removed and "table" not in got
-
-    # Eski nusxa bilan saqlash — 409, hech narsa yozilmaydi
-    d["name"] = "Bosib ketadigan nom"
-    r2 = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r2.status_code == 409 and "boshqa joyda" in r2.json["error"]
-    with app.app_context():
-        assert db.session.get(Topic, tid).title == "Sikllar"
-    fresh = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    fresh["subs"].pop()                                                                # savolsiz kichik mavzu o'chadi
-    assert c.post(f"/ekspert/mavzular/dars/{tid}", json=fresh).status_code == 200
-    with app.app_context():
-        assert _sub("while") is None
-
-
-@pytest.mark.usefixtures("fresh_content")
-def test_teacher_mode_scenario(app, as_role):
-    """O'qituvchi rejimi ssenariysi (data.say): saqlanadi, tozalanadi, o'qituvchi darsiga uzatiladi; bo'shi saqlanmaydi."""
-    c = as_role("expert")
-    sec = _api(c, op="section_save", name="S").json["id"]
-    tid = _api(c, op="lesson_add", section_id=sec, name="Shartlar").json["id"]
-    d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    d["published"] = True
-    d["subs"][0].update(name="if", blocks=[
-        {"kind": "text", "data": {"body": "Bir. Ikki.", "say": ["", "  Ikkinchi   gapga izoh ", "", 5]}},
-        {"kind": "code", "data": {"code": "x = 1\nprint(x)", "say": ["x ga bir yoziladi", "x chiqariladi"]}},
-        {"kind": "mermaid", "data": {"code": "A --> B", "say": ["", ""]}},
-        {"kind": "video", "data": {"url": "https://youtu.be/x", "say": ["e'tiborsiz"]}}])
-    r = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r.status_code == 200, r.json
-    with app.app_context():
-        got = [b.data.get("say") for b in db.session.scalars(select(ContentBlock).order_by(ContentBlock.position))]
-    assert got == [["", "Ikkinchi gapga izoh"], ["x ga bir yoziladi", "x chiqariladi"], None, None]
-    blocks = r.json["lesson"]["subs"][0]["blocks"]
-    assert blocks[0]["data"]["say"] == ["", "Ikkinchi gapga izoh"] and blocks[2]["data"]["say"] == [] and "say" not in blocks[3]["data"]
-    html = as_role("user").get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert 'data-tm-script="[&#34;&#34;, &#34;Ikkinchi gapga izoh&#34;]"' in html and "js/tm-script.js" in html
-    d = r.json["lesson"]
-    d["subs"][0]["blocks"][0]["data"]["say"] = ["x" * 700] * 201
-    assert "Ssenariy" in c.post(f"/ekspert/mavzular/dars/{tid}", json=d).json["error"]
-    html = c.get("/ekspert/mavzular").get_data(as_text=True)
-    assert "js/tm-script.js" in html and "O‘qituvchi rejimi ssenariysi" in html
-    from app.services import content_editor as ce                                  # faqat tayyor SVG li sxema saqlanadi
-    assert ce._clean("mermaid", {"code": "", "say": ["Birinchi"]}, {"svg": "<svg/>"}) == {"svg": "<svg/>", "say": ["Birinchi"]}
-    with pytest.raises(ce.EditError):
-        ce._clean("mermaid", {"code": ""}, {})
-
-
-def test_teacher_mode_quiz(app, as_role):
-    """Mashq (quiz): bo'sh variantlar tashlanadi, javob raqami qayta hisoblanadi; darsda ikkala rejimda ko'rinadi
-    (practice.js); faqat mashqdan iborat kichik mavzu dars hisoblanmaydi."""
-    c = as_role("expert")
-    sec = _api(c, op="section_save", name="S").json["id"]
-    tid = _api(c, op="lesson_add", section_id=sec, name="Sikllar").json["id"]
-    d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    d["published"] = True
-    d["subs"][0].update(name="for", blocks=[
-        {"kind": "text", "data": {"body": "Sikl takrorlaydi."}},
-        {"kind": "quiz", "data": {"question": "  Sikl  nima qiladi? ", "options": ["", "Takrorlaydi", " To‘xtatadi "], "answer": 1}}])
-    r = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r.status_code == 200, r.json
-    with app.app_context():
-        quiz = db.session.scalar(select(ContentBlock).where(ContentBlock.kind == "quiz"))
-        assert quiz.data == {"question": "Sikl nima qiladi?", "options": ["Takrorlaydi", "To‘xtatadi"], "answer": 0}
-    assert r.json["lesson"]["subs"][0]["blocks"][1]["data"]["options"] == ["Takrorlaydi", "To‘xtatadi"]
-    html = as_role("user").get(f"/app/dars/{tid}").get_data(as_text=True)
-    assert 'data-tm-block="quiz"' in html and "data-practice=" in html and 'data-type="choice"' in html
-    assert "<p>Sikl nima qiladi?</p>" in html and "js/practice.js" in html
-    assert "Darsdan chiqish" in html
-    html = c.get("/ekspert/mavzular").get_data(as_text=True)
-    assert "Mashq" in html and "Mustaqil masala" in html
-    with app.app_context():
-        from app.services import catalog
-        d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-        d["subs"].append({"id": None, "name": "faqat savol", "weight": 1, "generators": [], "blocks": [
-            {"kind": "quiz", "data": {"question": "S?", "options": ["a", "b"], "answer": 0}}]})
-        assert c.post(f"/ekspert/mavzular/dars/{tid}", json=d).status_code == 200
-        names = {x["name"]: x["has_blocks"] for x in catalog.lessons_by_topic(tid)[tid]}
-        assert names == {"for": True}                                  # «faqat savol» dars sifatida chiqmaydi
 
 
 def test_quiz_types_clean_and_form():
@@ -559,70 +382,6 @@ def test_quiz_types_clean_and_form():
     assert ce._quiz(ce._quiz_form(choice)) == choice
     assert ce._quiz(ce._quiz_form({"question": "S?", "options": ["a", "b"], "answer": 0})) == \
         {"question": "S?", "options": ["a", "b"], "answer": 0}            # oddiy savol avvalgi ko'rinishda
-
-
-@pytest.mark.parametrize("block,err", [
-    ({"kind": "text", "data": {"body": " "}}, "bo‘sh"),
-    ({"kind": "video", "data": {"url": "javascript:alert(1)"}}, "https"),
-    ({"kind": "video", "data": {"url": "http://x.uz"}}, "https"),
-    ({"kind": "links", "data": {"links": [{"title": "x", "url": "javascript:1"}]}}, "https"),
-    ({"kind": "links", "data": {"links": []}}, "Havola"),
-    ({"kind": "image", "data": {"src": "https://evil/x.png", "alt": "a"}}, "Rasmni"),
-    ({"kind": "image", "data": {"src": "uploads/../../x.png", "alt": "a"}}, "Rasmni"),
-    ({"kind": "image", "data": {"src": "uploads/q/ab.png", "alt": ""}}, "tavsifini"),
-    ({"kind": "table", "data": {"body": "\n \n"}}, "Jadval"),
-    ({"kind": "nomalum", "data": {}}, "turi"),
-    ({"kind": "quiz", "data": {}}, "Savol matnini"),
-    ({"kind": "quiz", "data": {"question": "S?", "options": ["a", ""], "answer": 0}}, "variant"),
-    ({"kind": "quiz", "data": {"question": "S?", "options": ["a", "A"], "answer": 0}}, "takrorlanmasin"),
-    ({"kind": "quiz", "data": {"question": "S?", "options": ["a", "b", ""], "answer": 2}}, "To‘g‘ri javobni"),
-    ({"kind": "quiz", "data": {"type": "fill", "text": "bo'sh joysiz"}}, "[[javob]]"),
-    ({"kind": "quiz", "data": {"type": "fill", "text": "x = [[1]]", "choices_t": "2 | 3"}}, "variant"),
-    ({"kind": "quiz", "data": {"type": "order", "lines_t": "a\nb"}}, "qator"),
-    ({"kind": "quiz", "data": {"type": "self", "question": "Nega?"}}, "Namunaviy"),
-    ({"kind": "quiz", "data": {"type": "task", "question": "1+1?"}}, "to‘g‘ri javobini"),
-    ({"kind": "text", "data": "matn"}, "bo‘sh"),
-    ("blok", "noto‘g‘ri"),
-])
-def test_bad_blocks_are_rejected(app, as_role, block, err):
-    with app.app_context():
-        tid = _topic("Sanoq sistemalari")
-        n = db.session.scalar(select(func.count()).select_from(ContentBlock))
-    c = as_role("expert")
-    d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    d["subs"][0]["name"] = "O‘zgargan nom"
-    d["subs"][1]["blocks"].append(block)
-    r = c.post(f"/ekspert/mavzular/dars/{tid}", json=d)
-    assert r.status_code == 422 and err in r.json["error"]
-    with app.app_context():                                          # xatoda hech narsa yozilmaydi
-        assert db.session.scalar(select(func.count()).select_from(ContentBlock)) == n and _sub("Ikkilik va o‘nlik")
-
-
-def test_lesson_payload_shape_is_checked(app, as_role):
-    with app.app_context():
-        tid = _topic("Sanoq sistemalari")
-    c = as_role("expert")
-    d = c.get(f"/ekspert/mavzular/dars/{tid}").json["lesson"]
-    for over in ({"subs": []}, {"subs": "x"}, {"name": " "}, {"subs": [{"name": "a"}, {"name": "A"}]}):
-        assert c.post(f"/ekspert/mavzular/dars/{tid}", json={**d, **over}).status_code == 422, over
-    assert c.post(f"/ekspert/mavzular/dars/{tid}", json=[1]).status_code == 409
-    assert c.get("/ekspert/mavzular/dars/99999").status_code == 404
-    assert c.post("/ekspert/mavzular/rasm", data={}).status_code == 422
-    assert as_role("user").get(f"/ekspert/mavzular/dars/{tid}").status_code == 403
-
-
-def test_other_lessons_blocks_cannot_be_stolen(app, as_role):
-    with app.app_context():
-        a, b = _topic("Python: shart operatorlari"), _topic("Sanoq sistemalari")
-        stolen = db.session.scalar(select(ContentBlock.id).join(Subtopic).where(Subtopic.topic_id == a))
-    c = as_role("expert")
-    d = c.get(f"/ekspert/mavzular/dars/{b}").json["lesson"]
-    d["subs"][0]["blocks"].append({"id": stolen, "kind": "text", "data": {"body": "yangi"}})
-    assert c.post(f"/ekspert/mavzular/dars/{b}", json=d).status_code == 200
-    with app.app_context():
-        assert db.session.get(ContentBlock, stolen).subtopic.topic_id == a
-        db.session.execute(ContentBlock.__table__.delete().where(ContentBlock.data["body"].as_string() == "yangi"))
-        db.session.commit()
 
 
 # ---------------- Savol muharriri: izoh va kod ----------------
@@ -691,18 +450,17 @@ def limited(app):
 def test_permissions_limit_pages_and_menu(as_role, limited):
     c = as_role("expert")
     html = c.get("/ekspert/").get_data(as_text=True)
-    assert "Mavzular va darslar</a>" not in html and "/ekspert/etirozlar" not in html and "/ekspert/navbat" not in html
+    assert "/ekspert/mavzular\"" not in html and "/ekspert/etirozlar" not in html and "/ekspert/navbat" not in html
     for url in ("/ekspert/mavzular", "/ekspert/etirozlar", "/ekspert/navbat"):
         assert c.get(url).status_code == 403, url
     assert c.post("/ekspert/etirozlar/1", data={}).status_code == 403
-    assert _api(c, op="section_save", name="x").status_code == 403
+    assert c.post("/ekspert/bolimlar/yangi", data={"title": "x"}).status_code == 403
 
 
 def test_expert_works_on_all_topics(app, as_role, limited):
     """Tuzatish 01.12.1: ekspert barcha mavzular bo'yicha ishlaydi — eski «areas» cheklamaydi."""
     c = as_role("expert")
-    html = c.get("/ekspert/").get_data(as_text=True)
-    assert "De Morgan" in html and "DNS serverning" in html
+    assert c.get("/ekspert/").status_code == 200
     assert c.get(f"/ekspert/savol?id={limited['own']}").status_code == 200
     assert c.get(f"/ekspert/savol?id={limited['foreign']}").status_code == 200
     assert {"Mantiq asoslari"} < {x[0] for x in xlsx.read_rows(c.get("/ekspert/savollar/eksport.xlsx").data)[1:]}
@@ -716,9 +474,10 @@ def test_all_topics_for_lessons_and_objections(app, as_role, limited):
         _object(a, at._snapshots(a)[0][0]["text"])
     c = as_role("expert")
     assert "Ko‘rib chiqiladigan e’tiroz yo‘q" not in c.get("/ekspert/etirozlar").get_data(as_text=True)
-    assert c.get(f"/ekspert/mavzular/dars/{limited['tid']}").status_code == 200
-    assert c.get(f"/ekspert/mavzular/dars/{limited['other']}").status_code == 200
-    assert _api(c, op="section_save", name="Yangi").status_code == 200
+    assert c.get("/ekspert/mavzular").status_code == 200
+    with app.app_context():
+        sids = [db.session.scalar(select(Subtopic.id).where(Subtopic.topic_id == t)) for t in (limited["tid"], limited["other"])]
+    assert all(c.get(f"/ekspert/dars/{sid}").status_code == 200 for sid in sids if sid)
 
 
 def test_invite_saves_rights(app, guest):

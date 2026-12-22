@@ -30,7 +30,7 @@
 
     <nav class="stack u---gap-2 u-overflow-y-auto u-minh-0">
     {% for e, label, ic, _ in nav.user %}
-      {{ nav_link(e, label, ic, ep == e) }}
+      {{ nav_link(e, label, ic, ep == e or (e == 'user.plan' and ep == 'user.lesson_topic')) }}
     {% endfor %}
     {% for group, items in nav.user_groups %}
       <div class="nav-label eyebrow">{{ group }}</div>

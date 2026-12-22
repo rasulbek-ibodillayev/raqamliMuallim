@@ -6,8 +6,9 @@
    "kod": "9.1.1.01",
    "turlar": [
     {
-     "nom": "Kompyuter tarmog‘i va Internet tarixi",
+     "nom": "Internet tarixi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -94,6 +95,112 @@
         "Javob: 1969-yil."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "TCP/IP qachon ARPANET ning standart protokoliga aylandi?",
+       "data": {
+        "options": [
+         "1983-yil",
+         "1969-yil",
+         "1991-yil",
+         "2001-yil"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "1 yanvar 1983.",
+        "Javob: 1983-yil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Birinchi veb-sahifa qayerda yaratilgan?",
+       "data": {
+        "options": [
+         "CERN (Shveytsariya)",
+         "MIT",
+         "Microsoft",
+         "Google"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "CERN.",
+        "Javob: CERN (Shveytsariya)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Voqeani u bilan bog‘liq nom bilan moslashtiring.",
+       "data": {
+        "left": [
+         "WWW (Butunjahon o‘rgimchak to‘ri) muallifi",
+         "Internetning ilk o‘tmishdoshi (1969)",
+         "TCP/IP protokollari mualliflari",
+         "birinchi elektron pochta yuboruvchi (1971)"
+        ],
+        "right": [
+         "Tim Berners-Li",
+         "Vint Serf va Bob Kan",
+         "ARPANET",
+         "Rey Tomlinson"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Internet tarixi: ARPANET → TCP/IP → WWW.",
+        "WWW — 1989–1991, CERN."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Voqealarning to‘g‘ri xronologik tartibi qaysi?",
+       "qadamlar": [
+        "ARPANET — 1969, TCP/IP ga o‘tish — 1983.",
+        "WWW — 1991, Google — 1998."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "TCP/IP ga o‘tish → ARPANET → Google → WWW",
+         "WWW → ARPANET → TCP/IP ga o‘tish → Google",
+         "ARPANET → WWW → TCP/IP ga o‘tish → Google",
+         "ARPANET → TCP/IP ga o‘tish → WWW → Google"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Tarmoq tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -228,28 +335,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "TCP/IP qachon ARPANET ning standart protokoliga aylandi?",
-       "data": {
-        "options": [
-         "1983-yil",
-         "1969-yil",
-         "1991-yil",
-         "2001-yil"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "1 yanvar 1983.",
-        "Javob: 1983-yil."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Internet nima?",
        "data": {
@@ -271,26 +356,73 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Birinchi veb-sahifa qayerda yaratilgan?",
+       "type": "multiple",
+       "difficulty": "easy",
+       "text": "Kompyuter tarmog‘ining afzalliklari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "CERN (Shveytsariya)",
-         "MIT",
-         "Microsoft",
-         "Google"
+         "resurslardan (printer, disk) birgalikda foydalanish",
+         "ma’lumot almashish",
+         "masofadan aloqa",
+         "kompyuter protsessorini tezlashtirish",
+         "elektr energiyasini tejash"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "CERN.",
-        "Javob: CERN (Shveytsariya)."
+        "Tarmoq — kompyuterlarni bog‘lash.",
+        "Protsessor tezligi va elektr tarmoqqa bog‘liq emas."
        ]
+      },
+      {
+       "difficulty": "medium",
+       "text": "Serverga so‘rov yuborib, uning xizmatidan foydalanadigan kompyuter yoki dastur qanday ataladi?",
+       "qadamlar": [
+        "Marshrutizator va kommutator — tarmoq qurilmalari.",
+        "Xizmatdan foydalanuvchi — mijoz."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "marshrutizator",
+         "kommutator",
+         "xost-server",
+         "mijoz (klient)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      },
+      {
+       "difficulty": "hard",
+       "text": "Klient-server tarmoqda server, bir rangli tarmoqda esa bitta kompyuter ishdan chiqdi. Natija qanday?",
+       "qadamlar": [
+        "Klient-serverda resurslar serverda jamlangan.",
+        "Bir ranglida har kompyuter o‘z resurslarini beradi, qolganlari ishlayveradi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ikkala tarmoq ham butunlay to‘xtaydi",
+         "birinchisida hech narsa o‘zgarmaydi, ikkinchisi to‘xtaydi",
+         "birinchisida umumiy xizmatlar to‘xtaydi, ikkinchisida faqat shu kompyuter resurslari",
+         "ikkalasida ham hech narsa o‘zgarmaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -324,8 +456,9 @@
    "kod": "9.1.1.02",
    "turlar": [
     {
-     "nom": "Tarmoq turlari",
+     "nom": "Misolga mos tarmoq turi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -414,6 +547,134 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Telefon va qo‘l soati orasidagi Bluetooth tarmog‘i?",
+       "data": {
+        "options": [
+         "PAN (shaxsiy)",
+         "WAN",
+         "MAN",
+         "LAN (kampus)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Personal Area Network.",
+        "Javob: PAN (shaxsiy)."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Maktab kompyuter sinfi tarmog‘i?",
+       "data": {
+        "options": [
+         "LAN tarmog‘i",
+         "WAN tarmog‘i",
+         "MAN tarmog‘i",
+         "Internet tarmog‘i"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Lokal.",
+        "Javob: LAN tarmog‘i."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Internet qaysi turga kiradi?",
+       "data": {
+        "options": [
+         "global (WAN)",
+         "lokal",
+         "shaxsiy",
+         "shahar"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Global.",
+        "Javob: global (WAN)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tarmoq turini misol bilan moslashtiring.",
+       "data": {
+        "left": [
+         "PAN (shaxsiy)",
+         "LAN (lokal)",
+         "MAN (shahar)",
+         "WAN (global)"
+        ],
+        "right": [
+         "shahar bo‘ylab tarmoq",
+         "maktab kompyuter xonasidagi tarmoq",
+         "telefon va simsiz quloqchin (Bluetooth)",
+         "Internet"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Tarmoq turi qamrov hududiga qarab ajratiladi.",
+        "PAN < LAN < MAN < WAN."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Bank Toshkentdagi 5 ta binosini shahar optik tarmog‘i bilan, Samarqanddagi filialini esa provayder orqali uladi. Bu ulanishlar qaysi tarmoq turlariga mos?",
+       "qadamlar": [
+        "Shahar miqyosi — MAN.",
+        "Shaharlararo masofa — WAN."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "LAN va PAN",
+         "WAN va LAN",
+         "MAN va WAN",
+         "PAN va MAN"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Tarmoq turlari tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Wi-Fi nima?",
        "data": {
@@ -454,28 +715,6 @@
        "qadamlar": [
         "LAN — lokal, WAN — global.",
         "Javob: faqat 3."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Telefon va qo‘l soati orasidagi Bluetooth tarmog‘i?",
-       "data": {
-        "options": [
-         "PAN (shaxsiy)",
-         "WAN",
-         "MAN",
-         "LAN (kampus)"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Personal Area Network.",
-        "Javob: PAN (shaxsiy)."
        ]
       },
       {
@@ -524,50 +763,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Maktab kompyuter sinfi tarmog‘i?",
-       "data": {
-        "options": [
-         "LAN tarmog‘i",
-         "WAN tarmog‘i",
-         "MAN tarmog‘i",
-         "Internet tarmog‘i"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Lokal.",
-        "Javob: LAN tarmog‘i."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Internet qaysi turga kiradi?",
-       "data": {
-        "options": [
-         "global (WAN)",
-         "lokal",
-         "shaxsiy",
-         "shahar"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Global.",
-        "Javob: global (WAN)."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "hard",
        "text": "Wi-Fi standarti qaysi?",
        "data": {
@@ -609,6 +804,31 @@
         "Extranet.",
         "Javob: Extranet."
        ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Lokal tarmoq (LAN) haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "bitta bino yoki xona doirasida",
+         "uzatish tezligi yuqori",
+         "kommutator (switch) orqali ulanishi mumkin",
+         "qit’alarni bog‘laydi",
+         "faqat sun’iy yo‘ldosh orqali ishlaydi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "LAN — kichik hudud.",
+        "Qit’alarni bog‘lash — WAN."
+       ]
       }
      ]
     }
@@ -642,8 +862,9 @@
    "kod": "9.1.1.03",
    "turlar": [
     {
-     "nom": "Tarmoq topologiyalari",
+     "nom": "Topologiya kabellarini hisoblash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -697,6 +918,98 @@
      ],
      "savollar": [
       {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "To‘liq bog‘langan topologiyada 6 kompyuter uchun nechta kabel kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "15"
+       },
+       "qadamlar": [
+        "6 · 5 / 2 = 15."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Yulduz topologiyasida 12 kompyuter. Nechta kabel kerak?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "12"
+       },
+       "qadamlar": [
+        "Har kompyuterdan markazga bittadan."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Halqa topologiyasida 8 kompyuter. Nechta ulanish (kabel)?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "8"
+       },
+       "qadamlar": [
+        "Halqa yopiq: n ta."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "6 ta kompyuter to‘liq bog‘langan (har biri qolganlari bilan) topologiyada ulangan. Qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "jami 15 ta kabel kerak",
+         "har kompyuterdan 5 ta kabel chiqadi",
+         "bitta kabel uzilsa, tarmoq ishlayveradi",
+         "jami 6 ta kabel kerak",
+         "markaziy kommutator kerak"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Kabellar soni n · (n − 1) / 2.",
+        "6 · 5 / 2 = 15."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "8 ta kompyuterli to‘liq bog‘langan tarmoq markazida kommutator bo‘lgan yulduz topologiyasiga almashtirildi. Nechta kabel tejaldi?",
+       "qadamlar": [
+        "To‘liq bog‘langan: 8 · 7 / 2 = 28 ta.",
+        "Yulduz: 8 ta.",
+        "28 − 8 = 20."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "20"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Topologiya xossalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Barcha kompyuterlar markaziy kommutatorga ulangan topologiya?",
@@ -738,20 +1051,6 @@
        "qadamlar": [
         "Ring.",
         "Javob: halqa."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "To‘liq bog‘langan topologiyada 6 kompyuter uchun nechta kabel kerak?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "15"
-       },
-       "qadamlar": [
-        "6 · 5 / 2 = 15."
        ]
       },
       {
@@ -821,20 +1120,6 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Yulduz topologiyasida 12 kompyuter. Nechta kabel kerak?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "12"
-       },
-       "qadamlar": [
-        "Har kompyuterdan markazga bittadan."
-       ]
-      },
-      {
        "type": "single",
        "difficulty": "hard",
        "text": "Halqa topologiyasida ma’lumot uzatish huquqi nima orqali beriladi?",
@@ -901,17 +1186,34 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "easy",
-       "text": "Halqa topologiyasida 8 kompyuter. Nechta ulanish (kabel)?",
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Topologiyani tavsifi bilan moslashtiring.",
        "data": {
-        "hint": "Faqat sonni kiriting"
+        "left": [
+         "yulduz",
+         "shina",
+         "halqa",
+         "to‘liq bog‘langan (mesh)"
+        ],
+        "right": [
+         "har kompyuter qolganlarining hammasiga ulangan",
+         "barcha kompyuterlar markaziy qurilmaga ulangan",
+         "barcha kompyuterlar bitta umumiy kabelga ulangan",
+         "har kompyuter ikki qo‘shnisiga ulanib, yopiq zanjir hosil qiladi"
+        ]
        },
        "answer": {
-        "value": "8"
+        "pairs": [
+         1,
+         2,
+         3,
+         0
+        ]
        },
        "qadamlar": [
-        "Halqa yopiq: n ta."
+        "Topologiya — ulanish sxemasi.",
+        "Yulduz — markaz, shina — bitta kabel, halqa — doira."
        ]
       }
      ]
@@ -948,6 +1250,7 @@
     {
      "nom": "Tarmoq qurilmalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1209,6 +1512,65 @@
         "MAC-48.",
         "Javob: 48 bit (6 bayt)."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tarmoq qurilmasini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "modem",
+         "marshrutizator (router)",
+         "kommutator (switch)",
+         "tarmoq kartasi",
+         "kirish nuqtasi (access point)"
+        ],
+        "right": [
+         "raqamli signalni analogga va aksincha o‘giradi",
+         "lokal tarmoqdagi kompyuterlarni ulaydi",
+         "turli tarmoqlar o‘rtasida paketlarni yo‘naltiradi",
+         "kompyuterni tarmoqqa ulaydigan qurilma",
+         "simsiz qurilmalarni tarmoqqa ulaydi"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1,
+         3,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Har qurilma tarmoqning qaysi qismida ishlashini eslang.",
+        "Modem — signal turini o‘zgartiradi."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari tarmoq qurilmalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "router",
+         "switch",
+         "tarmoq kartasi",
+         "skaner",
+         "videokarta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Tarmoq qurilmalari ma’lumot uzatish bilan shug‘ullanadi.",
+        "Skaner va videokarta — kiritish/chiqarish qurilmalari."
+       ]
       }
      ]
     }
@@ -1244,6 +1606,7 @@
     {
      "nom": "Simli va simsiz texnologiyalar",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1505,6 +1868,84 @@
         "IR.",
         "Javob: infraqizil."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Texnologiyani xossasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "o‘ralgan juftlik (UTP)",
+         "optik tola",
+         "Wi-Fi",
+         "Bluetooth"
+        ],
+        "right": [
+         "Ethernet uchun mis kabel, RJ-45 ulagichli",
+         "yorug‘lik signali, eng yuqori tezlik",
+         "qisqa masofadagi simsiz ulanish",
+         "radio to‘lqinlar orqali simsiz lokal tarmoq"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         1,
+         3,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Simli: mis va optik kabel; simsiz: Wi-Fi, Bluetooth.",
+        "Optik tola — yorug‘lik."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari simsiz aloqa texnologiyalari? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "Wi-Fi",
+         "Bluetooth",
+         "4G / LTE",
+         "optik tola",
+         "koaksial kabel"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Simsiz — radio to‘lqinlar.",
+        "Optik va koaksial — kabellar."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Sexda kuchli elektromagnit shovqin bor, serverdan stanokgacha 250 m. Bitta uzluksiz kabel uchun qaysi muhit mos?",
+       "qadamlar": [
+        "UTP — ko‘pi bilan 100 m va shovqinga sezgir.",
+        "Optik tola uzoqqa boradi, elektromagnit shovqin ta’sir qilmaydi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "UTP (o‘ralgan juftlik) kabel",
+         "optik tolali kabel",
+         "Bluetooth aloqasi",
+         "infraqizil aloqa"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -1538,8 +1979,9 @@
    "kod": "9.1.1.06",
    "turlar": [
     {
-     "nom": "Protokollar va modellar",
+     "nom": "Protokol vazifasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1721,50 +2163,6 @@
       },
       {
        "type": "single",
-       "difficulty": "medium",
-       "text": "Ma’lumot paketlarga bo‘linib, turli yo‘llar bilan boradigan usul?",
-       "data": {
-        "options": [
-         "paketlarni kommutatsiyalash",
-         "kanallarni kommutatsiyalash",
-         "xabarlarni kommutatsiyalash",
-         "simplex uzatish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Packet switching.",
-        "Javob: paketlarni kommutatsiyalash."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "OSI modelining eng quyi pog‘onasi?",
-       "data": {
-        "options": [
-         "fizik",
-         "ilova",
-         "transport",
-         "seans"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Physical.",
-        "Javob: fizik."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "easy",
        "text": "Kafolatli yetkazishni ta’minlovchi transport protokoli?",
        "data": {
@@ -1805,6 +2203,137 @@
        "qadamlar": [
         "TLS.",
         "Javob: HTTPS."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Pochta qutisidan xatlarni olish protokoli?",
+       "data": {
+        "options": [
+         "POP3 (yoki IMAP)",
+         "SMTP",
+         "FTP",
+         "DHCP"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Retrieve.",
+        "Javob: POP3 (yoki IMAP)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Protokolni vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "HTTP",
+         "SMTP",
+         "POP3",
+         "FTP",
+         "DNS"
+        ],
+        "right": [
+         "veb-sahifalarni uzatish",
+         "elektron pochtani qabul qilish",
+         "elektron pochta yuborish",
+         "fayllarni uzatish",
+         "domen nomini IP-manzilga aylantirish"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         1,
+         3,
+         4
+        ]
+       },
+       "qadamlar": [
+        "Protokol nomidagi so‘zlarni eslang.",
+        "Mail Transfer — SMTP, File Transfer — FTP."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Foydalanuvchi pochtasini brauzerda o‘qiydi, ish xatlarini esa pochta dasturidan yuboradi. Mos protokollar qaysi?",
+       "qadamlar": [
+        "Brauzer sahifalari — HTTPS.",
+        "Dasturdan xat yuborish — SMTP (olish — POP3/IMAP)."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "FTP va HTTP",
+         "SMTP va DNS",
+         "POP3 va FTP",
+         "HTTPS va SMTP"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "OSI modeli va kommutatsiya",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Ma’lumot paketlarga bo‘linib, turli yo‘llar bilan boradigan usul?",
+       "data": {
+        "options": [
+         "paketlarni kommutatsiyalash",
+         "kanallarni kommutatsiyalash",
+         "xabarlarni kommutatsiyalash",
+         "simplex uzatish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Packet switching.",
+        "Javob: paketlarni kommutatsiyalash."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "OSI modelining eng quyi pog‘onasi?",
+       "data": {
+        "options": [
+         "fizik",
+         "ilova",
+         "transport",
+         "seans"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Physical.",
+        "Javob: fizik."
        ]
       },
       {
@@ -1852,26 +2381,51 @@
        ]
       },
       {
-       "type": "single",
+       "type": "multiple",
        "difficulty": "medium",
-       "text": "Pochta qutisidan xatlarni olish protokoli?",
+       "text": "OSI modelining qaysi pog‘onalari bor? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "POP3 (yoki IMAP)",
-         "SMTP",
-         "FTP",
-         "DHCP"
+         "fizik",
+         "transport",
+         "amaliy",
+         "grafik",
+         "mantiqiy-arifmetik"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Retrieve.",
-        "Javob: POP3 (yoki IMAP)."
+        "OSI — 7 pog‘ona: fizik, kanal, tarmoq, transport, seans, taqdimot, amaliy.",
+        "Grafik va mantiqiy-arifmetik — yo‘q."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "MAC-manzil, IP-manzil va port raqami OSI modelining mos ravishda qaysi sathlariga tegishli?",
+       "qadamlar": [
+        "MAC — kanal sathi, IP — tarmoq sathi.",
+        "Port (TCP/UDP) — transport sathi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "tarmoq, kanal, seans",
+         "fizik, transport, ilova",
+         "kanal, tarmoq, transport",
+         "transport, tarmoq, kanal"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -1905,8 +2459,9 @@
    "kod": "9.1.1.07",
    "turlar": [
     {
-     "nom": "Tarmoqda uzatish tezligi va vaqti",
+     "nom": "Uzatish vaqti va tezligini hisoblash",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -2129,6 +2684,62 @@
        "qadamlar": [
         "Bitrate.",
         "Javob: bit/s (Mbit/s)."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Fayl hajmi va tarmoq tezligini uzatish vaqti bilan moslashtiring (1 MB = 8 Mbit).",
+       "data": {
+        "left": [
+         "10 MB, 8 Mbit/s",
+         "25 MB, 10 Mbit/s",
+         "100 MB, 20 Mbit/s",
+         "6 MB, 16 Mbit/s"
+        ],
+        "right": [
+         "40 s",
+         "10 s",
+         "3 s",
+         "20 s"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         3,
+         0,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Vaqt = hajm (bit) / tezlik (bit/s).",
+        "10 MB = 80 Mbit; 80 / 8 = 10 s."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Tezlik 16 Mbit/s. Qaysi fayllar 5 sekunddan kam vaqtda uzatiladi (1 MB = 8 Mbit)? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "4 MB",
+         "6 MB",
+         "9 MB",
+         "10 MB",
+         "12 MB"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "5 s da 16 · 5 = 80 Mbit = 10 MB uzatiladi.",
+        "10 MB dan kichik fayllar ulguradi."
        ]
       }
      ]

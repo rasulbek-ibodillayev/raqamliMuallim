@@ -16,7 +16,7 @@
     </div>
     <div class="pt-0 nav-label eyebrow">{{ _("Ekspert paneli") if panel == "expert" else _("Admin paneli") }}</div>
     {% for e, label, ic, count in nav[panel] %}
-      <a class="nav-item {{ 'active' if ep == e }}" href="{{ url_for(e) }}">{{ icon(ic) }}{{ label }}{% if count %}<span class="count num">{{ count }}</span>{% endif %}</a>
+      <a class="nav-item {{ 'active' if (nav_ep or ep) == e }}" href="{{ url_for(e) }}">{{ icon(ic) }}{{ label }}{% if count %}<span class="count num">{{ count }}</span>{% endif %}</a>
     {% endfor %}
     <a class="nav-item {{ 'active' if ep == panel ~ '.profile' }}" href="{{ url_for(panel ~ '.profile') }}">{{ icon("user") }}{{ _("Profil") }}</a>
     {% set staff = staff_of(panel) %}

@@ -287,20 +287,9 @@ def test_guest_is_rejected(guest):
 
 # ---------------- Sahifalar ----------------
 
-def test_lesson_page_gates_online_but_not_in_pack(app, client, topic):
-    build(client, topic)
-    with app.app_context():
-        parts = catalog.lesson_view(topic)["parts"]
-    online, pack = client.get(f"/app/dars/{topic}").text, client.get(f"/app/dars/{topic}", headers=PACK).text
-    assert pack.count("data-off-part=") == len(parts) and "data-off-part" not in online
-    assert "data-off-start" in pack and "data-off-locked" in pack
-    assert "rmPack(" in online and "rmPack(" not in pack
-    for u in re.findall(r'data-off-test="([^"]*)"', pack):
-        assert u == "" or uuid.UUID(u)
-
 
 def test_topic_page_offers_download(client, topic):
-    html = client.get(f"/app/bilim/{topic}").text
+    html = client.get(f"/app/dars/{topic}").text
     assert f"rmPack({topic})" in html and "js/offline.js" in html
 
 

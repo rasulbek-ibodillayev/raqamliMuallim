@@ -28,12 +28,18 @@
           <span class="list-ico">{{ icon(test_types[t.type][1]) }}</span>
           <div><div class="strong">{{ t.name }}</div><div class="small muted">{{ test_types[t.type][0] }} · {{ t.note }}</div></div>
         </div>
-        {% if must %}{{ badge(_("Majburiy"), "red") }}{% else %}{{ badge(_("Ixtiyoriy"), "gray") }}{% endif %}
+        {% if must %}{{ badge(_("Majburiy"), "red") }}{% elif t.type != "oqim" %}{{ badge(_("Ixtiyoriy"), "gray") }}{% endif %}
       </div>
       {{ progress(t.pct) }}
       <div class="row wrap row-sm">
+        {# Dars testi (dars oqimi, 20.12): to'xtatilgan bo'lsa «Davom ettirish» vaqtni qayta yoqadi (POST), aks holda sahifaga #}
+        {% if t.resume %}
+        <form class="grow" method="post" action="{{ t.url }}">{{ csrf() }}<input type="hidden" name="action" value="davom">
+          <button class="btn btn-primary w-full" type="submit">{{ _("Davom ettirish") }}</button></form>
+        {% else %}
         <a class="btn btn-primary grow" href="{{ t.url }}">{{ _("Davom ettirish") }}</a>
-        {% if not must %}
+        {% endif %}
+        {% if not must and t.type != "oqim" %}
         <form action="{{ url_for('user.test_cancel', key=t.key) }}" method="post"
               x-data="rmForm({}, function (j) { gone.push('{{ t.key }}'); rmToast(j.message); return false; })"
               @submit.prevent="if (confirm({{ _('Test bekor qilinsinmi? Saqlangan javoblar o‘chiriladi.')|tojson|forceescape }})) submit($event)">

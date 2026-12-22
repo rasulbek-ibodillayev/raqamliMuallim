@@ -1,63 +1,135 @@
 {% extends "layouts/panel.html" %}
-{% block title %}{{ _("Masala turlari") }}{% endblock %}
-{% block heading %}{{ _("Masala turlari") }}{% endblock %}
+{% block title %}{{ _("Mavzular") }}{% endblock %}
+{% block heading %}{{ _("Mavzular") }}{% endblock %}
 {% block content %}
 {#
-  Dars oqimi masala turlari (09.12): ekspert nazariya, usullar va ko'rinishini tahrirlaydi, yangi tur yoki dars qo'shadi.
-  «Fayl» turlari app/content/oqim dan; ekspert tahrirlagani «qulflangan» — qayta yuklash bosib ketmaydi.
-  Turi yo'q tasdiqlangan attestatsiya savollari — yangi tur nomzodi (AI qoralama tuzib beradi).
+  «Mavzular» (19.12, «19122026-1.docx» va foydalanuvchi izohi): chap tomonda bo'limlar; bo'lim tanlansa o'ng tomonda shu
+  bo'lim mavzulari; mavzu tanlansa (?mavzu=) — shu mavzu darslari. Darsni ochish — dars matni, video, test va manbalar.
+  Ekspert bo'lim, mavzu va darsni yaratadi, nomini o'zgartiradi, tartiblaydi, ko'chiradi va o'chiradi (services/structure).
 #}
-{% call page_head(_("Masala turlari"), _("Darslardagi masala turlari: nazariya, yechish usullari va savollar. Turi yo‘q attestatsiya savollari uchun yangi tur yarating.")) %}{% endcall %}
-<form class="row row-sm wrap" method="get" action="{{ url_for('expert.types') }}" @change="$el.requestSubmit()">
-  <select class="select w-auto" name="bolim" aria-label="{{ _('Bo‘lim') }}">{% for s in secs %}<option value="{{ s.id }}" {{ 'selected' if sec and s.id == sec.id }}>{{ s.title }}</option>{% endfor %}</select>
-  <noscript><button class="btn btn-outline" type="submit">{{ _("Ko‘rsatish") }}</button></noscript>
-</form>
+{% set cur_id = cur.t.id if cur else "" %}
+{% macro keep(tid=cur_id) %}<input type="hidden" name="mavzu" value="{{ tid }}">{% endmacro %}
+{% macro order_btns(kind, id, tid=cur_id) -%}
+  {% for step, sign, label in [(-1, "↑", _("Yuqoriga")), (1, "↓", _("Pastga"))] %}
+  <form method="post" action="{{ url_for('expert.struct_move') }}">{{ csrf() }}{{ keep(tid) }}
+    <input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="id" value="{{ id }}"><input type="hidden" name="step" value="{{ step }}">
+    <button class="btn btn-ghost btn-sm" type="submit" aria-label="{{ label }}" title="{{ label }}">{{ sign }}</button></form>
+  {% endfor %}
+{%- endmacro %}
+{% macro delete_btn(kind, id, question, tid=cur_id) -%}
+  <form method="post" action="{{ url_for('expert.struct_delete') }}" data-confirm="{{ question }}">{{ csrf() }}{{ keep(tid) }}
+    <input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="id" value="{{ id }}">
+    <button class="btn btn-ghost btn-sm t-red" type="submit">{{ icon("trash", "ico-sm") }}{{ _("O‘chirish") }}</button></form>
+{%- endmacro %}
+
+{% call page_head(_("Mavzular"), _("Chapdan bo‘limni tanlang — o‘ngda mavzulari chiqadi; mavzuni tanlang — darslari ochiladi. Darsni oching: dars matni, video, test va qo‘shimcha manbalar.")) %}{% endcall %}
+
+<div class="split split-nav">
+{# 1. Bo'limlar — chap ustun #}
+<aside class="card u-p-12 stack stack-sm" aria-label="{{ _('Bo‘limlar') }}">
+  <nav class="stack stack-sm">
+    {% for s in secs %}
+    <a class="tree-item {{ 'active' if sec and s.id == sec.id }}" href="{{ url_for('expert.types', bolim=s.id) }}" {{ 'aria-current=page' if sec and s.id == sec.id }}>
+      {{ icon("book", "ico-sm faint") }}<span class="grow">{{ s.code }}. {{ s.title }}</span></a>
+    {% endfor %}
+  </nav>
+  {% if can_sections %}
+  <form class="stack stack-sm" method="post" action="{{ url_for('expert.section_new') }}">{{ csrf() }}
+    <input class="input" name="title" placeholder="{{ _('Yangi bo‘lim nomi') }}" aria-label="{{ _('Yangi bo‘lim nomi') }}">
+    <button class="btn btn-ghost btn-sm btn-block" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Bo‘lim yaratish") }}</button></form>
+  {% endif %}
+</aside>
+
+{# 2. O'ng ustun: tanlangan bo'lim, uning mavzulari va tanlangan mavzu darslari #}
 <div class="stack">
-  {% for t in topics %}
-  <section class="card">
-    <div class="card-head"><form class="row row-sm wrap grow" method="post" action="{{ url_for('expert.rename') }}">{{ csrf() }}
-      <input type="hidden" name="kind" value="topic"><input type="hidden" name="id" value="{{ t.t.id }}">
-      <b>{{ t.t.code }}</b><input class="input grow" name="title" value="{{ t.t.title }}" aria-label="{{ _('Mavzu nomi') }}">
-      <button class="btn btn-ghost btn-sm" type="submit">{{ icon("check", "ico-sm") }}{{ _("Nomni saqlash") }}</button></form></div>
-    <div class="card-pad stack stack-sm">
-      {% for l in t.lessons %}
-      <details class="stack stack-sm" {{ 'open' if l.orphans }}>
-        <summary class="row row-sm wrap"><b>{{ l.s.code }}</b> {{ l.s.title }} <span class="xs muted">· {{ l.types|length }} {{ _("tur") }}</span>
-          {% if l.orphans %}<span class="badge badge-red">{{ l.orphans }} {{ _("ta savol turisiz") }}</span>{% endif %}</summary>
-        <form class="row row-sm wrap" method="post" action="{{ url_for('expert.rename') }}">{{ csrf() }}
-          <input type="hidden" name="kind" value="lesson"><input type="hidden" name="id" value="{{ l.s.id }}">
-          <input class="input grow" name="title" value="{{ l.s.title }}" aria-label="{{ _('Dars nomi') }}">
-          <button class="btn btn-ghost btn-sm" type="submit">{{ _("Dars nomini saqlash") }}</button></form>
-        <ul class="list-reset stack stack-sm">
-          {% for pt, n in l.types %}
-          <li class="row row-sm wrap"><a class="link" href="{{ url_for('expert.type_edit', tid=pt.id) }}">{{ icon("edit", "ico-sm") }}{{ pt.title }}</a>
-            <a class="xs link" href="{{ url_for('expert.questions', dars=t.t.id, mavzu=sec.id) }}">{{ _("savollar") }}</a>
-            <span class="xs muted">{{ pt.kind }} · {{ n }} {{ _("savol") }}</span>
-            {% if pt.is_draft %}<span class="badge">{{ _("qoralama") }}</span>{% endif %}
-            {% if pt.origin == "baza" %}<span class="badge badge-gray">{{ _("panelda yaratilgan") }}</span>{% elif pt.locked %}<span class="badge badge-gray">{{ _("tahrirlangan") }}</span>{% endif %}</li>
-          {% endfor %}
-        </ul>
-        <div class="row row-sm wrap">
-          {% if l.orphans %}
-          <form method="post" action="{{ url_for('expert.type_ai', sid=l.s.id) }}">{{ csrf() }}
-            <button class="btn btn-primary btn-sm" type="submit">{{ icon("sparkle", "ico-sm") }}{{ _("AI bilan yangi tur qoralamasi") }}</button></form>
-          {% endif %}
-          <form class="row row-sm wrap" method="post" action="{{ url_for('expert.type_new') }}">{{ csrf() }}
-            <input type="hidden" name="subtopic" value="{{ l.s.id }}">
-            <input class="input w-auto" name="title" placeholder="{{ _('Yangi tur nomi') }}" aria-label="{{ _('Yangi tur nomi') }}">
-            <select class="select w-auto" name="kind" aria-label="{{ _('Xili') }}"><option value="hisob">{{ _("hisob") }}</option><option value="bilim">{{ _("bilim") }}</option></select>
-            <button class="btn btn-outline btn-sm" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Tur qo‘shish") }}</button></form>
+{% if sec %}
+<details class="card card-pad">
+  <summary class="row row-sm wrap"><b>{{ _("Bo‘lim") }} {{ sec.code }}. {{ sec.title }}</b><span class="xs muted">· {{ topics|length }} {{ _("mavzu") }} · {{ _("tahrirlash") }}</span></summary>
+  <div class="stack stack-sm mt-8">
+    <form class="row row-sm wrap" method="post" action="{{ url_for('expert.rename') }}">{{ csrf() }}
+      <input type="hidden" name="kind" value="section"><input type="hidden" name="id" value="{{ sec.id }}">
+      <input class="input grow" name="title" value="{{ sec.title }}" aria-label="{{ _('Bo‘lim nomi') }}">
+      <button class="btn btn-ghost btn-sm" type="submit">{{ icon("check", "ico-sm") }}{{ _("Nomni saqlash") }}</button></form>
+    {% if can_sections %}
+    <div class="row row-sm wrap">
+      <span class="xs muted">{{ _("Bo‘lim tartibi") }}</span>{{ order_btns("section", sec.id) }}
+      {% if not topics %}{{ delete_btn("section", sec.id, _("Bo‘lim o‘chirilsinmi?")) }}
+      {% else %}<span class="xs muted">{{ _("Bo‘limni o‘chirish uchun avval mavzularini o‘chiring yoki ko‘chiring") }}</span>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</details>
+{% endif %}
+
+{# Mavzular #}
+<div class="stack stack-sm">
+  {% for t in topics %}{% set sel = cur and cur.t.id == t.t.id %}
+  <section class="card" id="t{{ t.t.id }}" x-data="{ open: {{ 'true' if sel else 'false' }} }" :class="open && 'card-selected'">
+    <div class="card-pad topic-row">
+      <button class="topic-toggle" type="button" @click="open = !open" :aria-expanded="open" aria-controls="tb{{ t.t.id }}">
+        {{ icon("note", "ico-sm faint") }}
+        <span class="topic-toggle-text"><b>{{ t.t.code }}</b> <span class="strong">{{ t.t.title }}</span>
+          <span class="xs muted">· {{ t.lessons|rejectattr("konspekt")|list|length }} {{ _("dars") }}</span>
+          {% set rv = t.lessons|sum(attribute="review") %}{% if rv %}<span class="badge">{{ rv }} {{ _("ta tasdiqlanmagan") }}</span>{% endif %}</span>
+        {{ icon("chevron-down", "ico-sm chev") }}
+      </button>
+      <div class="row row-sm ord">{{ order_btns("topic", t.t.id, t.t.id) }}</div>
+    </div>
+    <div class="card-pad stack stack-sm" id="tb{{ t.t.id }}" x-show="open" {{ 'x-cloak' if not sel }}>
+      <details>
+        <summary class="small summary-plain"><span class="row row-sm">{{ icon("edit", "ico-sm") }}{{ _("Mavzuni tahrirlash") }}</span></summary>
+        <div class="stack stack-sm mt-8">
+          <form class="row row-sm wrap" method="post" action="{{ url_for('expert.rename') }}">{{ csrf() }}
+            <input type="hidden" name="kind" value="topic"><input type="hidden" name="id" value="{{ t.t.id }}">
+            <input class="input grow" name="title" value="{{ t.t.title }}" aria-label="{{ _('Mavzu nomi') }}">
+            <button class="btn btn-ghost btn-sm" type="submit">{{ icon("check", "ico-sm") }}{{ _("Nomni saqlash") }}</button></form>
+          <div class="row row-sm wrap">
+            {% if secs|length > 1 %}
+            <form class="row row-sm wrap" method="post" action="{{ url_for('expert.struct_parent') }}">{{ csrf() }}
+              <input type="hidden" name="kind" value="topic"><input type="hidden" name="id" value="{{ t.t.id }}">
+              <select class="select w-auto" name="parent" aria-label="{{ _('Boshqa bo‘limga') }}">{% for s2 in secs if s2.id != sec.id %}<option value="{{ s2.id }}">{{ s2.code }}. {{ s2.title }}</option>{% endfor %}</select>
+              <button class="btn btn-ghost btn-sm" type="submit">{{ _("Bo‘limga ko‘chirish") }}</button></form>
+            {% endif %}
+            {% if not t.lessons %}{{ delete_btn("topic", t.t.id, _("Mavzu o‘chirilsinmi?"), t.t.id) }}
+            {% else %}<span class="xs muted">{{ _("Mavzuni o‘chirish uchun avval darslarini o‘chiring yoki ko‘chiring") }}</span>{% endif %}
+          </div>
         </div>
       </details>
+
+      {# 3. Darslar #}
+      <ul class="list-reset stack stack-sm">
+      {% for l in t.lessons %}
+        <li class="card card-pad stack stack-sm" id="l{{ l.s.id }}">
+          <div class="topic-row">
+            <div class="row row-sm wrap"><b>{{ l.s.code }}</b> <span>{{ l.s.title }}</span>
+              <span class="xs muted">· {{ l.types|length }} {{ _("tur") }}</span>
+              {% if l.review %}<span class="badge">{{ l.review }} {{ _("ta tasdiqlanmagan") }}</span>{% endif %}
+              {% if l.orphans %}<span class="badge badge-red">{{ l.orphans }} {{ _("ta savol turisiz") }}</span>{% endif %}</div>
+            <div class="row row-sm ord">{% if not l.konspekt %}{{ order_btns("lesson", l.s.id, t.t.id) }}{% endif %}
+              <a class="btn btn-primary btn-sm" href="{{ url_for('expert.lesson_page', sid=l.s.id) }}">{{ icon("eye", "ico-sm") }}{{ _("Darsni ochish") }}</a></div>
+          </div>
+        </li>
+      {% else %}
+        <li class="muted small">{{ _("Bu mavzuda hali dars yo‘q") }}</li>
       {% endfor %}
+      </ul>
       <form class="row row-sm wrap" method="post" action="{{ url_for('expert.lesson_new') }}">{{ csrf() }}
         <input type="hidden" name="topic" value="{{ t.t.id }}">
-        <input class="input grow" name="title" placeholder="{{ _('Yangi dars nomi (katalogda mos dars bo‘lmasa)') }}" aria-label="{{ _('Yangi dars nomi') }}">
-        <button class="btn btn-ghost btn-sm" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Dars qo‘shish") }}</button></form>
+        <input class="input grow" name="title" placeholder="{{ _('Yangi dars nomi') }}" aria-label="{{ _('Yangi dars nomi') }}">
+        <button class="btn btn-outline btn-sm" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Dars qo‘shish") }}</button></form>
+
     </div>
   </section>
   {% else %}
-  <div class="card empty"><h2>{{ _("Bo‘lim yo‘q") }}</h2></div>
+  <div class="card empty"><h2>{{ _("Bu bo‘limda hali mavzu yo‘q") }}</h2></div>
   {% endfor %}
+  {% if sec %}
+  <form class="card card-pad row row-sm wrap" method="post" action="{{ url_for('expert.topic_new') }}">{{ csrf() }}
+    <input type="hidden" name="section" value="{{ sec.id }}">
+    <input class="input grow" name="title" placeholder="{{ _('Shu bo‘limda yangi mavzu nomi') }}" aria-label="{{ _('Yangi mavzu nomi') }}">
+    <button class="btn btn-outline btn-sm" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Mavzu yaratish") }}</button></form>
+  {% endif %}
+</div>
+</div>
 </div>
 {% endblock %}

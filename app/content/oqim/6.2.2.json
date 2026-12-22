@@ -6,8 +6,9 @@
    "kod": "6.2.2.01",
    "turlar": [
     {
-     "nom": "Diagramma turlari",
+     "nom": "Vazifaga mos diagramma",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -106,50 +107,6 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Doiraviy diagramma nechta ma’lumot qatorini ko‘rsatadi?",
-       "data": {
-        "options": [
-         "bitta",
-         "ikkita",
-         "istalgancha",
-         "uchta"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Bitta qator ulushlari.",
-        "Javob: bitta."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Diagrammadagi afsona (legend) nima?",
-       "data": {
-        "options": [
-         "ma’lumot qatorlari nomlari va ranglari izohi",
-         "sarlavha",
-         "o‘q nomi",
-         "jadval"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Legend.",
-        "Javob: ma’lumot qatorlari nomlari va ranglari izohi."
-       ]
-      },
-      {
-       "type": "single",
        "difficulty": "medium",
        "text": "Bo‘y va vazn orasidagi bog‘liqlikni ko‘rsatish uchun?",
        "data": {
@@ -168,28 +125,6 @@
        "qadamlar": [
         "Scatter.",
         "Javob: nuqtali (точечная) diagramma."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Diagramma qaysi yorliqdan qo‘yiladi?",
-       "data": {
-        "options": [
-         "Вставка",
-         "Данные",
-         "Главная",
-         "Вид"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Insert.",
-        "Javob: Вставка."
        ]
       },
       {
@@ -238,6 +173,134 @@
       },
       {
        "type": "single",
+       "difficulty": "hard",
+       "text": "Yuzali (областная) diagramma nimani yaxshi ko‘rsatadi?",
+       "data": {
+        "options": [
+         "vaqt bo‘yicha jamlanma o‘zgarishni",
+         "bitta qator ulushini",
+         "ikki son bog‘liqligini",
+         "matn uzunligini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Area chart.",
+        "Javob: vaqt bo‘yicha jamlanma o‘zgarishni."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Vazifani unga eng mos diagramma turi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "yillar bo‘yicha aholi o‘sishi",
+         "butunning qismlarga bo‘linishi",
+         "bir nechta sinf baholarini taqqoslash",
+         "ikki kattalik orasidagi bog‘liqlik"
+        ],
+        "right": [
+         "nuqtali (точечная)",
+         "gistogramma (ustunli)",
+         "grafik (chiziqli)",
+         "doiraviy"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Vaqt bo‘yicha o‘zgarish — chiziq, ulush — doira.",
+        "Taqqoslash — ustunlar, bog‘liqlik — nuqtalar."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Diagramma tushunchalari",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Doiraviy diagramma nechta ma’lumot qatorini ko‘rsatadi?",
+       "data": {
+        "options": [
+         "bitta",
+         "ikkita",
+         "istalgancha",
+         "uchta"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bitta qator ulushlari.",
+        "Javob: bitta."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Diagrammadagi afsona (legend) nima?",
+       "data": {
+        "options": [
+         "ma’lumot qatorlari nomlari va ranglari izohi",
+         "sarlavha",
+         "o‘q nomi",
+         "jadval"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Legend.",
+        "Javob: ma’lumot qatorlari nomlari va ranglari izohi."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Diagramma qaysi yorliqdan qo‘yiladi?",
+       "data": {
+        "options": [
+         "Вставка",
+         "Данные",
+         "Главная",
+         "Вид"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Insert.",
+        "Javob: Вставка."
+       ]
+      },
+      {
+       "type": "single",
        "difficulty": "medium",
        "text": "Sektorlar ustidagi foizlar nima deb ataladi?",
        "data": {
@@ -281,26 +344,51 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "hard",
-       "text": "Yuzali (областная) diagramma nimani yaxshi ko‘rsatadi?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Qaysilari Excel diagramma turlari? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "vaqt bo‘yicha jamlanma o‘zgarishni",
-         "bitta qator ulushini",
-         "ikki son bog‘liqligini",
-         "matn uzunligini"
+         "Гистограмма",
+         "Круговая",
+         "Линейчатая",
+         "Пирамидальная таблица",
+         "Текстовая"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Area chart.",
-        "Javob: vaqt bo‘yicha jamlanma o‘zgarishni."
+        "Diagramma turlari Вставка → Диаграммы bo‘limida.",
+        "«Пирамидальная таблица» va «Текстовая» — mavjud emas."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Nuqtali (Точечная) diagramma oddiy grafikdan (График) nimasi bilan farq qiladi?",
+       "qadamlar": [
+        "Grafikda X o‘qi — teng oraliqli kategoriyalar.",
+        "Nuqtalida X qiymatlari haqiqiy masofada joylashadi, bog‘liqlikni ko‘rsatish uchun qulay."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "unda faqat bitta qator bo‘ladi",
+         "unda o‘qlar umuman bo‘lmaydi",
+         "u faqat foizlarni ko‘rsatadi",
+         "X o‘qi ham sonli shkala bo‘ladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         3
+        ]
+       }
       }
      ]
     }
@@ -328,8 +416,9 @@
    "kod": "6.2.2.02",
    "turlar": [
     {
-     "nom": "Diagramma yaratish va tahrirlash",
+     "nom": "Diagramma yaratish",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -416,6 +505,84 @@
         "Javob: Alt+F1."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Diagramma qaysi ma’lumotga asoslanadi?",
+       "data": {
+        "options": [
+         "belgilangan jadval diapazoniga",
+         "rasmga",
+         "matn faylga",
+         "boshqa diagrammaga"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Data range.",
+        "Javob: belgilangan jadval diapazoniga."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Diagrammani qanday yaratish mumkin? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "ma’lumotlarni belgilab Вставка → Диаграммы",
+         "ma’lumotlarni belgilab F11 (alohida varaqda)",
+         "ma’lumotlarni belgilab Alt+F1 (shu varaqda)",
+         "Ctrl+D",
+         "Главная → Шрифт"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "F11 — alohida varaqda, Alt+F1 — joriy varaqda.",
+        "Ctrl+D — pastga to‘ldirish."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "A va C ustunlari bo‘yicha (B siz) diagramma qurish uchun ma’lumot qanday belgilanadi?",
+       "qadamlar": [
+        "Shift oraliqdagi B ni ham oladi.",
+        "Yonma-yon bo‘lmagan diapazonlar Ctrl bilan belgilanadi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "A belgilanib, Shift bosilgan holda C bosiladi",
+         "B ustun oldin o‘chirib tashlanadi",
+         "A belgilanib, Ctrl bosilgan holda C belgilanadi",
+         "Alt+F1 ikki marta bosiladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Diagrammani tahrirlash",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -507,28 +674,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Diagramma qaysi ma’lumotga asoslanadi?",
-       "data": {
-        "options": [
-         "belgilangan jadval diapazoniga",
-         "rasmga",
-         "matn faylga",
-         "boshqa diagrammaga"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Data range.",
-        "Javob: belgilangan jadval diapazoniga."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Ustunlarga sonlarni chiqarish?",
        "data": {
         "options": [
@@ -613,6 +758,59 @@
         "Move chart.",
         "Javob: saqlanadi."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Diagramma elementini vazifasi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "legenda",
+         "diagramma sarlavhasi",
+         "ma’lumot belgilari (подписи данных)",
+         "o‘q (ось)"
+        ],
+        "right": [
+         "qiymatlar shkalasi",
+         "diagramma nomi",
+         "ranglar qaysi qatorga tegishliligini ko‘rsatadi",
+         "har ustun yoki sektor ustidagi qiymat"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         3,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Har element diagrammaning qaysi qismida ekanini eslang.",
+        "Legenda — ranglar izohi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Ustunli diagrammada qiymatlar 980–1000 oralig‘ida, farq deyarli ko‘rinmaydi. Farqni ko‘rsatish uchun nima qilinadi?",
+       "qadamlar": [
+        "O‘q 0 dan boshlansa, 20 birlik farq sezilmaydi.",
+        "«Формат оси → Минимум» oshirilsa, farq ajraladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "legenda o‘chiriladi",
+         "ustunlar rangi o‘zgartiriladi",
+         "qiymatlar o‘qining minimumi 970 ga ko‘tariladi",
+         "diagramma nomi kattalashtiriladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
       }
      ]
     }
@@ -646,8 +844,9 @@
    "kod": "6.2.2.03",
    "turlar": [
     {
-     "nom": "Diagrammani jadvalga moslash: ulush va sektor",
+     "nom": "Sektor ulushi foizda",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -749,21 +948,6 @@
       },
       {
        "type": "open",
-       "difficulty": "medium",
-       "text": "Jadval: bug‘doy — 450, arpa — 150, sholi — 300, makkajo‘xori — 100. Doiraviy diagrammada «sholi» sektori necha gradusli bo‘ladi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "108"
-       },
-       "qadamlar": [
-        "Jami: 1000.",
-        "300 / 1000 · 360° = 108°."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "easy",
        "text": "Jadval: Cobalt — 120, Nexia — 80, Spark — 60, Malibu — 40. Doiraviy diagrammada Cobalt ulushi necha foiz bo‘ladi (butungacha yaxlitlang)?",
        "data": {
@@ -797,21 +981,6 @@
       {
        "type": "open",
        "difficulty": "medium",
-       "text": "Jadval: Cobalt — 120, Nexia — 80, Spark — 60, Malibu — 40. Doiraviy diagrammada «Nexia» sektori necha gradusli bo‘ladi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "96"
-       },
-       "qadamlar": [
-        "Jami: 300.",
-        "80 / 300 · 360° = 96°."
-       ]
-      },
-      {
-       "type": "open",
-       "difficulty": "medium",
        "text": "Jadval: sentabr — 25, oktabr — 35, noyabr — 40. Doiraviy diagrammada oktabr va noyabr ulushi necha foiz bo‘ladi (butungacha yaxlitlang)?",
        "data": {
         "hint": "Faqat sonni kiriting"
@@ -823,6 +992,74 @@
         "Jami: 100.",
         "35 + 40 = 75.",
         "75 / 100 · 100 ≈ 75%."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "Uch mahsulot ulushlari 45% va 30%. Uchinchisi necha foiz?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "25"
+       },
+       "qadamlar": [
+        "100 − 45 − 30 = 25%."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Doiraviy diagrammada A sektori 25%, B undan 2 marta katta, qolgan C sektoriga 60 ta mahsulot to‘g‘ri keladi. Jami nechta mahsulot bor?",
+       "qadamlar": [
+        "B = 50%, C = 100 − 25 − 50 = 25%.",
+        "25% — 60 ta, jami 60 · 4 = 240."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "240"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Sektor burchagi gradusda",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Jadval: bug‘doy — 450, arpa — 150, sholi — 300, makkajo‘xori — 100. Doiraviy diagrammada «sholi» sektori necha gradusli bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "108"
+       },
+       "qadamlar": [
+        "Jami: 1000.",
+        "300 / 1000 · 360° = 108°."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "Jadval: Cobalt — 120, Nexia — 80, Spark — 60, Malibu — 40. Doiraviy diagrammada «Nexia» sektori necha gradusli bo‘ladi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "96"
+       },
+       "qadamlar": [
+        "Jami: 300.",
+        "80 / 300 · 360° = 96°."
        ]
       },
       {
@@ -855,18 +1092,76 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Doiraviy diagramma ma’lumotlari: A = 20, B = 50, C = 30, D = 100. Qatorni sektor burchagi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "right": [
+         "90°",
+         "36°",
+         "54°",
+         "180°"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         1,
+         0,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Burchak = qiymat / jami · 360°, jami = 200.",
+        "A: 20 / 200 · 360 = 36°."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Ma’lumotlar: A = 20, B = 50, C = 30, D = 100. Doiraviy diagramma haqida qaysi tasdiqlar to‘g‘ri? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "D sektori diagrammaning 50% ini egallaydi",
+         "D sektori yarim doira",
+         "A va C birgalikda 25%",
+         "B sektori to‘g‘ri burchak (90°)",
+         "C sektori 30°"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Foiz = qiymat / jami · 100.",
+        "Burchaklar: A = 36°, B = 90°, C = 54°, D = 180°."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Doiraviy diagrammadagi sektor burchagi 126°, barcha qiymatlar yig‘indisi 400. Shu sektorga mos qiymatni toping.",
+       "qadamlar": [
+        "126 : 360 = 0,35.",
+        "400 · 0,35 = 140."
+       ],
        "type": "open",
-       "difficulty": "easy",
-       "text": "Uch mahsulot ulushlari 45% va 30%. Uchinchisi necha foiz?",
        "data": {
         "hint": "Faqat sonni kiriting"
        },
        "answer": {
-        "value": "25"
-       },
-       "qadamlar": [
-        "100 − 45 − 30 = 25%."
-       ]
+        "value": "140"
+       }
       }
      ]
     }
@@ -894,8 +1189,9 @@
    "kod": "6.2.2.04",
    "turlar": [
     {
-     "nom": "Formula natijasidan diagramma",
+     "nom": "Formula natijasidan diagramma ulushi",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1023,21 +1319,6 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "A1 = 5, A2 = =A1^2, A3 = =A2-A1. Gistogrammada eng baland ustun qiymati?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "25"
-       },
-       "qadamlar": [
-        "A2 = 25, A3 = 20.",
-        "Eng kattasi 25."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "hard",
        "text": "C1 = =ОСТАТ(17;5), C2 = =ЦЕЛОЕ(17/5), C3 = =C1+C2+5. Doiraviy diagrammada C3 ulushi necha foiz?",
        "data": {
@@ -1068,20 +1349,6 @@
       },
       {
        "type": "open",
-       "difficulty": "easy",
-       "text": "E1 = =МАКС(4;9;2), E2 = =МИН(4;9;2), E3 = =E1-E2. E1:E3 yig‘indisi?",
-       "data": {
-        "hint": "Faqat sonni kiriting"
-       },
-       "answer": {
-        "value": "18"
-       },
-       "qadamlar": [
-        "9 + 2 + 7 = 18."
-       ]
-      },
-      {
-       "type": "open",
        "difficulty": "medium",
        "text": "A1:A4 = 5, 15, 20, 10. Doiraviy diagrammada eng kichik sektor necha gradus?",
        "data": {
@@ -1093,6 +1360,59 @@
        "qadamlar": [
         "Jami 50.",
         "5 / 50 · 360 = 36°."
+       ]
+      },
+      {
+       "difficulty": "easy",
+       "text": "A1 = 2, B1 katakda =A1*3. A1:B1 bo‘yicha doiraviy diagramma qurildi. B1 ulushi necha foiz?",
+       "qadamlar": [
+        "B1 = 6, jami 8.",
+        "6 / 8 = 75%."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "75"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Formula natijalari va diagramma bog‘liqligi",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "A1 = 5, A2 = =A1^2, A3 = =A2-A1. Gistogrammada eng baland ustun qiymati?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "25"
+       },
+       "qadamlar": [
+        "A2 = 25, A3 = 20.",
+        "Eng kattasi 25."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "easy",
+       "text": "E1 = =МАКС(4;9;2), E2 = =МИН(4;9;2), E3 = =E1-E2. E1:E3 yig‘indisi?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "18"
+       },
+       "qadamlar": [
+        "9 + 2 + 7 = 18."
        ]
       },
       {
@@ -1116,6 +1436,74 @@
         "Dinamik bog‘lanish.",
         "Javob: avtomatik qayta chiziladi."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "A1 = 2, B1 = 4. C1:E1 dagi formulalar natijasi asosida diagramma quriladi. Katakni ustun balandligi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "C1 =A1*3",
+         "D1 =B1*A1+1",
+         "E1 =B1*B1-A1"
+        ],
+        "right": [
+         "9",
+         "14",
+         "6"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         0,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Avval har formulani hisoblang.",
+        "Ustun balandligi — katakdagi qiymat."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Diagramma bog‘langan katakdagi formula natijasi o‘zgarsa nima bo‘ladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "diagramma avtomatik qayta chiziladi",
+         "ustun balandligi yangi qiymatga moslashadi",
+         "diagrammani qayta yaratish shart emas",
+         "diagramma o‘chib ketadi",
+         "diagramma eski qiymatda qoladi"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Diagramma kataklarga bog‘langan.",
+        "Ma’lumot o‘zgarsa, diagramma ham yangilanadi."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "A1 = 3, B1: =A1+2, C1: =B1*2, D1: =C1-A1. B1:D1 bo‘yicha ustunli diagramma qurilgan. A1 ga 5 yozildi. Endi eng baland ustun qiymati nechaga teng?",
+       "qadamlar": [
+        "B1 = 7, C1 = 14, D1 = 9.",
+        "Diagramma avtomatik yangilanadi, eng balandi 14."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "14"
+       }
       }
      ]
     }

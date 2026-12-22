@@ -6,8 +6,9 @@
    "kod": "4.1.1.01",
    "turlar": [
     {
-     "nom": "Model va modellashtirish",
+     "nom": "Model va original tushunchalari",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -118,7 +119,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Bitta obyektning nechta modeli bo‘lishi mumkin?",
        "data": {
         "options": [
@@ -138,6 +139,112 @@
         "Javob: maqsadga qarab bir nechta."
        ]
       },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Model originalning hamma xossalarini aks ettiradimi?",
+       "data": {
+        "options": [
+         "yo‘q, faqat maqsad uchun muhimlarini",
+         "ha, hammasini",
+         "faqat rangini",
+         "faqat o‘lchamini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Soddalashtirish.",
+        "Javob: yo‘q, faqat maqsad uchun muhimlarini."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Modelni yaratishdan asosiy maqsad nima?",
+       "data": {
+        "options": [
+         "originalni o‘rganish, bashorat qilish yoki boshqarish",
+         "originalni yo‘q qilish",
+         "faqat bezatish",
+         "vaqt o‘tkazish"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Model — bilish vositasi.",
+        "Javob: originalni o‘rganish, bashorat qilish yoki boshqarish."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "model",
+         "original (prototip)",
+         "modellashtirish",
+         "formallashtirish"
+        ],
+        "right": [
+         "model yaratish va u orqali obyektni o‘rganish",
+         "model yaratilayotgan real obyekt",
+         "originalning muhim xossalarini aks ettiruvchi soddalashtirilgan o‘rinbosar",
+         "modelni rasmiy til (formula, jadval, dastur) bilan ifodalash"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har atama nimani bildirishini ajrating.",
+        "Original — real obyekt; model — uning o‘rinbosari; modellashtirish — jarayon."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Samolyotning shamol quvuridagi kichik nusxasi va uning uchish tenglamalari haqida qaysi hukm to‘g‘ri?",
+       "qadamlar": [
+        "Kichik nusxa — jismoniy (moddiy) model.",
+        "Tenglamalar — belgilar bilan yozilgan axborot (matematik) modeli."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "ikkalasi ham moddiy model",
+         "ikkalasi ham axborot modeli",
+         "birinchisi moddiy, ikkinchisi axborot modeli",
+         "birinchisi original, ikkinchisi model"
+        ]
+       },
+       "answer": {
+        "keys": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Modelni misoldan tanish",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
       {
        "type": "single",
        "difficulty": "easy",
@@ -185,28 +292,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Model originalning hamma xossalarini aks ettiradimi?",
-       "data": {
-        "options": [
-         "yo‘q, faqat maqsad uchun muhimlarini",
-         "ha, hammasini",
-         "faqat rangini",
-         "faqat o‘lchamini"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Soddalashtirish.",
-        "Javob: yo‘q, faqat maqsad uchun muhimlarini."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Samolyot maketi qanday model?",
        "data": {
         "options": [
@@ -228,7 +313,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "s = v · t formulasi qanday model?",
        "data": {
         "options": [
@@ -250,29 +335,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
-       "text": "Modelni yaratishdan asosiy maqsad nima?",
-       "data": {
-        "options": [
-         "originalni o‘rganish, bashorat qilish yoki boshqarish",
-         "originalni yo‘q qilish",
-         "faqat bezatish",
-         "vaqt o‘tkazish"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Model — bilish vositasi.",
-        "Javob: originalni o‘rganish, bashorat qilish yoki boshqarish."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Shifokor uchun bemorning qaysi modeli muhim?",
        "data": {
         "options": [
@@ -290,6 +353,31 @@
        "qadamlar": [
         "Maqsadga mos model.",
         "Javob: tahlillar va o‘lchovlar jadvali."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysilari model bo‘la oladi? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "globus",
+         "shahar xaritasi",
+         "samolyot maketi",
+         "haqiqiy samolyot",
+         "Oy (osmondagi)"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Model — real obyektning o‘rinbosari.",
+        "Haqiqiy samolyot va Oy — originallar."
        ]
       }
      ]
@@ -324,8 +412,9 @@
    "kod": "4.1.1.02",
    "turlar": [
     {
-     "nom": "Model turlari",
+     "nom": "Model turini aniqlash",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -436,7 +525,7 @@
       },
       {
        "type": "single",
-       "difficulty": "easy",
+       "difficulty": "medium",
        "text": "Ob-havo xaritasi qanday model?",
        "data": {
         "options": [
@@ -454,72 +543,6 @@
        "qadamlar": [
         "Xarita — grafik.",
         "Javob: grafik axborot modeli."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Vaqt bo‘yicha o‘zgarishni aks ettiruvchi model qanday ataladi?",
-       "data": {
-        "options": [
-         "dinamik",
-         "statik",
-         "moddiy",
-         "verbal"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Dinamik — vaqtga bog‘liq.",
-        "Javob: dinamik."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Sinf o‘quvchilarining bo‘y uzunliklari jadvali qanday model?",
-       "data": {
-        "options": [
-         "statik jadvalli model",
-         "dinamik moddiy model",
-         "verbal dinamik model",
-         "maket"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Bir paytdagi holat — statik.",
-        "Javob: statik jadvalli model."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Kompyuterda jarayonni takrorlab sinash uchun qaysi model ishlatiladi?",
-       "data": {
-        "options": [
-         "imitatsion model",
-         "verbal model",
-         "moddiy maket",
-         "globus"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Imitatsiya — takrorlash.",
-        "Javob: imitatsion model."
        ]
       },
       {
@@ -589,8 +612,142 @@
        ]
       },
       {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Modelni turi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "binoning maketi",
+         "fizik formula",
+         "obyektning og‘zaki tavsifi",
+         "dars jadvali",
+         "metro sxemasi"
+        ],
+        "right": [
+         "grafik model",
+         "jadvalli model",
+         "moddiy (natura) model",
+         "matematik model",
+         "verbal (so‘zli) model"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         3,
+         4,
+         1,
+         0
+        ]
+       },
+       "qadamlar": [
+        "Model qanday ko‘rinishda ifodalanganiga qarang.",
+        "Maket — moddiy, formula — matematik, so‘z — verbal."
+       ]
+      },
+      {
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Qaysilari axborot (nomoddiy) modellar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "formula",
+         "chizma",
+         "jadval",
+         "o‘yinchoq mashina",
+         "anatomik mulyaj"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Axborot modeli — belgilar, rasmlar, formulalar bilan ifodalanadi.",
+        "O‘yinchoq va mulyaj — moddiy modellar."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Statik, dinamik va imitatsion modellar",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "single",
        "difficulty": "easy",
+       "text": "Vaqt bo‘yicha o‘zgarishni aks ettiruvchi model qanday ataladi?",
+       "data": {
+        "options": [
+         "dinamik",
+         "statik",
+         "moddiy",
+         "verbal"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Dinamik — vaqtga bog‘liq.",
+        "Javob: dinamik."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Sinf o‘quvchilarining bo‘y uzunliklari jadvali qanday model?",
+       "data": {
+        "options": [
+         "statik jadvalli model",
+         "dinamik moddiy model",
+         "verbal dinamik model",
+         "maket"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Bir paytdagi holat — statik.",
+        "Javob: statik jadvalli model."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Kompyuterda jarayonni takrorlab sinash uchun qaysi model ishlatiladi?",
+       "data": {
+        "options": [
+         "imitatsion model",
+         "verbal model",
+         "moddiy maket",
+         "globus"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Imitatsiya — takrorlash.",
+        "Javob: imitatsion model."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
        "text": "Kompyuter o‘yinidagi uchish simulyatori qanday model?",
        "data": {
         "options": [
@@ -609,6 +766,28 @@
         "Simulyator — imitatsiya.",
         "Javob: kompyuter (imitatsion) modeli."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Shahar aholisi sonining yillar bo‘yicha o‘zgarishini hisoblaydigan formula qanday model?",
+       "qadamlar": [
+        "Vaqt bo‘yicha o‘zgarish — dinamik.",
+        "Formula ko‘rinishida — matematik model."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "dinamik matematik model",
+         "statik jadvalli model",
+         "statik grafik model",
+         "moddiy (natural) model"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       }
       }
      ]
     }
@@ -642,8 +821,9 @@
    "kod": "4.1.1.03",
    "turlar": [
     {
-     "nom": "Masala yechish bosqichlari",
+     "nom": "Bosqichlar tartibi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -710,6 +890,159 @@
       },
       {
        "type": "single",
+       "difficulty": "medium",
+       "text": "Bosqichlar to‘g‘ri tartibda berilgan qatorni toping.",
+       "data": {
+        "options": [
+         "qo‘yilish, model, algoritm, dastur, sinash, tahlil",
+         "algoritm, model, dastur, qo‘yilish, tahlil, sinash",
+         "dastur, algoritm, model, sinash, qo‘yilish, tahlil",
+         "model, qo‘yilish, dastur, algoritm, tahlil, sinash"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Mantiqiy ketma-ketlik.",
+        "Javob: qo‘yilish, model, algoritm, dastur, sinash, tahlil."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "«Nima berilgan va nimani topish kerak» qaysi bosqichda aniqlanadi?",
+       "data": {
+        "options": [
+         "masalaning qo‘yilishida",
+         "dasturlashda",
+         "sinashda",
+         "tahlilda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Shart tahlili.",
+        "Javob: masalaning qo‘yilishida."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Algoritm tuzishdan oldin qaysi bosqich bajariladi?",
+       "data": {
+        "options": [
+         "model qurish",
+         "dasturlash",
+         "sinash",
+         "natija tahlili"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Model → algoritm.",
+        "Javob: model qurish."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Natijalar tahlili qaysi bosqichdan keyin?",
+       "data": {
+        "options": [
+         "sinash va sozlashdan keyin",
+         "masala qo‘yilishidan oldin",
+         "model qurishdan oldin",
+         "dasturlashdan oldin"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Oxirgi bosqich.",
+        "Javob: sinash va sozlashdan keyin."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Qaysi bosqichda matematik formula yoki jadval tuziladi?",
+       "data": {
+        "options": [
+         "model qurishda",
+         "dasturlashda",
+         "sinashda",
+         "tahlilda"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Model — formula/jadval.",
+        "Javob: model qurishda."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "Masala yechish bosqichini tartib raqami bilan moslashtiring.",
+       "data": {
+        "left": [
+         "masalaning qo‘yilishi",
+         "matematik model tuzish",
+         "algoritm tuzish",
+         "dastur yozish",
+         "sinash va sozlash (otladka)"
+        ],
+        "right": [
+         "1",
+         "3",
+         "4",
+         "5",
+         "2"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         4,
+         1,
+         2,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Avval nima qilish kerakligini aniqlang, so‘ng modelni, keyin algoritmni.",
+        "Dastur yozilgach — sinash."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Sinash, sozlash va tahlil",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
        "difficulty": "easy",
        "text": "Dastur xatolarini topish va tuzatish bosqichi qanday ataladi?",
        "data": {
@@ -755,28 +1088,6 @@
       {
        "type": "single",
        "difficulty": "medium",
-       "text": "Bosqichlar to‘g‘ri tartibda berilgan qatorni toping.",
-       "data": {
-        "options": [
-         "qo‘yilish, model, algoritm, dastur, sinash, tahlil",
-         "algoritm, model, dastur, qo‘yilish, tahlil, sinash",
-         "dastur, algoritm, model, sinash, qo‘yilish, tahlil",
-         "model, qo‘yilish, dastur, algoritm, tahlil, sinash"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Mantiqiy ketma-ketlik.",
-        "Javob: qo‘yilish, model, algoritm, dastur, sinash, tahlil."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Natijalar real holatga mos kelmasa nima qilinadi?",
        "data": {
         "options": [
@@ -821,72 +1132,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "«Nima berilgan va nimani topish kerak» qaysi bosqichda aniqlanadi?",
-       "data": {
-        "options": [
-         "masalaning qo‘yilishida",
-         "dasturlashda",
-         "sinashda",
-         "tahlilda"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Shart tahlili.",
-        "Javob: masalaning qo‘yilishida."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Algoritm tuzishdan oldin qaysi bosqich bajariladi?",
-       "data": {
-        "options": [
-         "model qurish",
-         "dasturlash",
-         "sinash",
-         "natija tahlili"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Model → algoritm.",
-        "Javob: model qurish."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Natijalar tahlili qaysi bosqichdan keyin?",
-       "data": {
-        "options": [
-         "sinash va sozlashdan keyin",
-         "masala qo‘yilishidan oldin",
-         "model qurishdan oldin",
-         "dasturlashdan oldin"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Oxirgi bosqich.",
-        "Javob: sinash va sozlashdan keyin."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Otladka so‘zining ma’nosi qaysi?",
        "data": {
         "options": [
@@ -907,26 +1152,51 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Qaysi bosqichda matematik formula yoki jadval tuziladi?",
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Sinash va sozlash (otladka) bosqichida nima qilinadi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
         "options": [
-         "model qurishda",
-         "dasturlashda",
-         "sinashda",
-         "tahlilda"
+         "dastur test ma’lumotlarida ishga tushiriladi",
+         "xatolar topiladi",
+         "xatolar tuzatiladi",
+         "masala sharti tuziladi",
+         "matematik model tanlanadi"
         ]
        },
        "answer": {
         "keys": [
-         0
+         0,
+         1,
+         2
         ]
        },
        "qadamlar": [
-        "Model — formula/jadval.",
-        "Javob: model qurishda."
+        "Otladka — tayyor dasturni tekshirish.",
+        "Masala sharti va model — oldingi bosqichlar."
        ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Dastur xatosiz ishga tushadi, lekin a = 0 kiritilganda noto‘g‘ri natija beradi. Bu qanday xato va qaysi bosqichda aniqlanadi?",
+       "qadamlar": [
+        "Dastur ishga tushgani uchun sintaktik xato yo‘q.",
+        "Natija xatosi — mantiqiy, u test ma’lumotlarida sinashda topiladi."
+       ],
+       "type": "single",
+       "data": {
+        "options": [
+         "sintaktik xato, dastur yozishda",
+         "mantiqiy xato, sinash bosqichida",
+         "sintaktik xato, tahlil bosqichida",
+         "model xatosi, masala qo‘yilishida"
+        ]
+       },
+       "answer": {
+        "keys": [
+         1
+        ]
+       }
       }
      ]
     }
@@ -960,8 +1230,9 @@
    "kod": "4.1.1.04",
    "turlar": [
     {
-     "nom": "Jadvalli modellar: mantiqiy jumboqlar va masofalar jadvali",
+     "nom": "Mantiqiy jumboqlar jadvali",
      "tur": "hisob",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1139,6 +1410,82 @@
        ]
       },
       {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Shartlar: Lola fizika o‘qituvchisi emas; Malika — kimyo o‘qituvchisi. Lola — qaysi?",
+       "data": {
+        "options": [
+         "informatika",
+         "fizika",
+         "kimyo"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Jadval tuzamiz (qatorlar — Lola, Malika, Nigora; ustunlar — variantlar) va shartlarga zid kataklarni o‘chiramiz. Yagona yechim: Lola — informatika, Malika — kimyo, Nigora — fizika.",
+        "Javob: informatika."
+       ]
+      },
+      {
+       "type": "open",
+       "difficulty": "medium",
+       "text": "3 ta qutiga chapdan o‘ngga 1 dan 3 gacha raqam berilgan; har birida bittadan narsa: qizil, sariq, yashil. Shartlar: sariq quti chetda; qizil yashildan chapda; yashil oxirida emas. sariq nechanchi qutida?",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "3"
+       },
+       "qadamlar": [
+        "Barcha joylashuvlarni shartlar bilan tekshiramiz.",
+        "Yagona joylashuv: qizil — 1, yashil — 2, sariq — 3."
+       ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "hard",
+       "text": "4 kishi — Ali, Vali, Soli, Gani — har biri boshqa kasb egasi (shifokor, muhandis, o‘qituvchi, dasturchi). Shartlar: Ali shifokor ham, dasturchi ham emas; Vali o‘qituvchi; Soli dasturchi emas. Kishini uning kasbi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "Ali",
+         "Vali",
+         "Soli",
+         "Gani"
+        ],
+        "right": [
+         "muhandis",
+         "dasturchi",
+         "o‘qituvchi",
+         "shifokor"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         0,
+         2,
+         3,
+         1
+        ]
+       },
+       "qadamlar": [
+        "Jadval tuzing: qatorlar — kishilar, ustunlar — kasblar; shartga zid kataklarni chizing.",
+        "Har qatorda va ustunda bittadan mos katak qolguncha davom eting."
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Masofalar jadvali",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
        "type": "open",
        "difficulty": "medium",
        "text": "Jadvalda shaharlar orasidagi yo‘llar uzunligi (km) berilgan (bo‘sh juftlik — yo‘l yo‘q): A–B: 4; A–C: 9; B–C: 3; B–D: 7; C–D: 2. A dan D ga eng qisqa yo‘l uzunligi?",
@@ -1184,27 +1531,6 @@
        ]
       },
       {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Shartlar: Lola fizika o‘qituvchisi emas; Malika — kimyo o‘qituvchisi. Lola — qaysi?",
-       "data": {
-        "options": [
-         "informatika",
-         "fizika",
-         "kimyo"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Jadval tuzamiz (qatorlar — Lola, Malika, Nigora; ustunlar — variantlar) va shartlarga zid kataklarni o‘chiramiz. Yagona yechim: Lola — informatika, Malika — kimyo, Nigora — fizika.",
-        "Javob: informatika."
-       ]
-      },
-      {
        "type": "open",
        "difficulty": "easy",
        "text": "Jadvalda shaharlar orasidagi yo‘llar uzunligi (km) berilgan (bo‘sh juftlik — yo‘l yo‘q): A–B: 3; A–D: 10; A–C: 7; B–C: 3; C–D: 3. A dan D ga eng qisqa yo‘l uzunligi?",
@@ -1220,18 +1546,27 @@
        ]
       },
       {
-       "type": "open",
-       "difficulty": "medium",
-       "text": "3 ta qutiga chapdan o‘ngga 1 dan 3 gacha raqam berilgan; har birida bittadan narsa: qizil, sariq, yashil. Shartlar: sariq quti chetda; qizil yashildan chapda; yashil oxirida emas. sariq nechanchi qutida?",
+       "type": "multiple",
+       "difficulty": "hard",
+       "text": "Shaharlar orasidagi yo‘llar: A–B = 5 km; A–C = 3 km; B–C = 4 km; B–D = 2 km; C–D = 7 km. Qaysi yo‘nalishlarning uzunligi 10 km dan oshmaydi? Barcha to‘g‘ri javoblarni belgilang.",
        "data": {
-        "hint": "Faqat sonni kiriting"
+        "options": [
+         "A–B–D",
+         "A–C–D",
+         "A–C–B–D",
+         "A–B–C–D"
+        ]
        },
        "answer": {
-        "value": "3"
+        "keys": [
+         0,
+         1,
+         2
+        ]
        },
        "qadamlar": [
-        "Barcha joylashuvlarni shartlar bilan tekshiramiz.",
-        "Yagona joylashuv: qizil — 1, yashil — 2, sariq — 3."
+        "Har yo‘nalish uchun qirralar uzunliklarini qo‘shing.",
+        "A–B–D = 7; A–C–D = 10; A–C–B–D = 9; A–B–C–D = 16."
        ]
       }
      ]
@@ -1259,8 +1594,9 @@
    "kod": "4.1.1.05",
    "turlar": [
     {
-     "nom": "Kompyuter eksperimenti",
+     "nom": "Kompyuter eksperimenti tushunchasi",
      "tur": "bilim",
+     "generator": null,
      "nazariya": [
       {
        "kind": "text",
@@ -1328,28 +1664,6 @@
       {
        "type": "single",
        "difficulty": "easy",
-       "text": "Model adekvatligi nimani bildiradi?",
-       "data": {
-        "options": [
-         "model real obyektga yetarli darajada mosligini",
-         "modelning rangini",
-         "model hajmini",
-         "dastur tezligini"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Adekvat — mos.",
-        "Javob: model real obyektga yetarli darajada mosligini."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
        "text": "Qaysi tajribani kompyuterda o‘tkazish maqsadga muvofiq?",
        "data": {
         "options": [
@@ -1367,50 +1681,6 @@
        "qadamlar": [
         "Xavfli va qimmat sinov.",
         "Javob: avtomobil to‘qnashuvini sinash."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "easy",
-       "text": "Tajribalar seriyasida nima o‘zgartiriladi?",
-       "data": {
-        "options": [
-         "model parametrlari",
-         "kompyuter rangi",
-         "dastur nomi",
-         "monitor o‘lchami"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Parametr → natija.",
-        "Javob: model parametrlari."
-       ]
-      },
-      {
-       "type": "single",
-       "difficulty": "medium",
-       "text": "Model natijalari real ma’lumotlardan keskin farq qilsa, bu nimani bildiradi?",
-       "data": {
-        "options": [
-         "model adekvat emas",
-         "model ideal",
-         "kompyuter buzilgan",
-         "tajriba shart emas"
-        ]
-       },
-       "answer": {
-        "keys": [
-         0
-        ]
-       },
-       "qadamlar": [
-        "Modelni aniqlashtirish kerak.",
-        "Javob: model adekvat emas."
        ]
       },
       {
@@ -1480,6 +1750,121 @@
        ]
       },
       {
+       "type": "multiple",
+       "difficulty": "medium",
+       "text": "Kompyuter eksperimentining afzalliklari qaysilar? Barcha to‘g‘ri javoblarni belgilang.",
+       "data": {
+        "options": [
+         "xavfli tajribalarni xavfsiz o‘tkazish mumkin",
+         "arzonroq",
+         "parametrlarni tez o‘zgartirib ko‘rish mumkin",
+         "natija har doim real tajribadan aniqroq",
+         "model tuzish shart emas"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0,
+         1,
+         2
+        ]
+       },
+       "qadamlar": [
+        "Kompyuter eksperimenti modelga tayanadi.",
+        "Model soddalashtirilgan, shuning uchun natija har doim aniqroq emas."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Kompyuter modelida jism balandligi h = 100 − 5t² formula bilan t = 0, 1, 2, … uchun hisoblanadi. h birinchi marta manfiy bo‘ladigan t ni toping.",
+       "qadamlar": [
+        "t = 4: 100 − 80 = 20.",
+        "t = 5: 100 − 125 = −25 < 0. Javob 5."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "5"
+       }
+      }
+     ]
+    },
+    {
+     "nom": "Model adekvatligi va tahlil",
+     "tur": "hisob",
+     "generator": null,
+     "nazariya": [],
+     "usullar": [],
+     "savollar": [
+      {
+       "type": "single",
+       "difficulty": "easy",
+       "text": "Model adekvatligi nimani bildiradi?",
+       "data": {
+        "options": [
+         "model real obyektga yetarli darajada mosligini",
+         "modelning rangini",
+         "model hajmini",
+         "dastur tezligini"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Adekvat — mos.",
+        "Javob: model real obyektga yetarli darajada mosligini."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Tajribalar seriyasida nima o‘zgartiriladi?",
+       "data": {
+        "options": [
+         "model parametrlari",
+         "kompyuter rangi",
+         "dastur nomi",
+         "monitor o‘lchami"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Parametr → natija.",
+        "Javob: model parametrlari."
+       ]
+      },
+      {
+       "type": "single",
+       "difficulty": "medium",
+       "text": "Model natijalari real ma’lumotlardan keskin farq qilsa, bu nimani bildiradi?",
+       "data": {
+        "options": [
+         "model adekvat emas",
+         "model ideal",
+         "kompyuter buzilgan",
+         "tajriba shart emas"
+        ]
+       },
+       "answer": {
+        "keys": [
+         0
+        ]
+       },
+       "qadamlar": [
+        "Modelni aniqlashtirish kerak.",
+        "Javob: model adekvat emas."
+       ]
+      },
+      {
        "type": "single",
        "difficulty": "easy",
        "text": "Kompyuter eksperimentidan oldin nima tayyorlanadi?",
@@ -1544,6 +1929,52 @@
         "Natija — jadval/grafik.",
         "Javob: jadval va grafiklar ko‘rinishida."
        ]
+      },
+      {
+       "type": "matching",
+       "difficulty": "medium",
+       "text": "Tushunchani ta’rifi bilan moslashtiring.",
+       "data": {
+        "left": [
+         "kompyuter eksperimenti",
+         "model adekvatligi",
+         "imitatsion model",
+         "parametr"
+        ],
+        "right": [
+         "jarayonni vaqt bo‘yicha qadamma-qadam takrorlash",
+         "model real obyektga yetarli darajada mosligi",
+         "kompyuter modelida tajriba o‘tkazish",
+         "modelda o‘zgartirib ko‘riladigan kattalik"
+        ]
+       },
+       "answer": {
+        "pairs": [
+         2,
+         1,
+         0,
+         3
+        ]
+       },
+       "qadamlar": [
+        "Har atamaning mohiyatini eslang.",
+        "Adekvatlik — mos kelish; imitatsiya — jarayonni takrorlash."
+       ]
+      },
+      {
+       "difficulty": "hard",
+       "text": "Model natijasi 50, tajribadagi haqiqiy qiymat 40. Modelning nisbiy xatosi haqiqiy qiymatga nisbatan necha foiz?",
+       "qadamlar": [
+        "Mutlaq xato 50 − 40 = 10.",
+        "10 / 40 = 0,25 = 25%."
+       ],
+       "type": "open",
+       "data": {
+        "hint": "Faqat sonni kiriting"
+       },
+       "answer": {
+        "value": "25"
+       }
       }
      ]
     }

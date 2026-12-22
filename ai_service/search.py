@@ -18,11 +18,27 @@ def _priorities() -> dict[str, int]:
     return {k: int(v.get("ustuvorlik", 0)) for k, v in raw.items() if not k.startswith("_")}
 
 
+_VEC: dict[str, list] = {}
+VEC_KEEP = 64
+
+
+def _embed(conn, cfg: Config, text: str) -> list | None:
+    """So'rov embedding'i; oxirgi VEC_KEEP tasi xotirada (AI tutor bitta savolni ikki marta qidiradi: tayyor javob, kontekst)."""
+    if text in _VEC:
+        return _VEC[text]
+    vector = embed.embed_texts(conn, cfg, [text])
+    if vector:
+        if len(_VEC) >= VEC_KEEP:
+            _VEC.pop(next(iter(_VEC)))
+        _VEC[text] = vector
+    return vector
+
+
 def search(conn, cfg: Config, query: str, *, limit: int = 8, topic: str | None = None, use_embedding: bool = True,
            folders: list[str] | None = None) -> dict:
     """folders — faqat shu papkalar (masalan bilim manbalari: savol bazasidagi javob kaliti RAG'ga sizmasin)."""
     norm = uz.fold(query)
-    vector = embed.embed_texts(conn, cfg, [uz.clean(query)[0]]) if use_embedding else None
+    vector = _embed(conn, cfg, uz.clean(query)[0]) if use_embedding else None
     topic_sql = "AND (c.topic_code = %(topic)s OR c.topic_code LIKE %(topic)s || '.%%')" if topic else ""
     if folders:
         topic_sql += " AND src.folder = ANY(%(folders)s)"
@@ -41,6 +57,7 @@ def search(conn, cfg: Config, query: str, *, limit: int = 8, topic: str | None =
             f"ON src.id = c.source_id AND src.is_active WHERE c.embedding IS NOT NULL {topic_sql} "
             f"ORDER BY c.embedding <=> %(vec)s::halfvec LIMIT %(n)s", params).fetchall()
     scores: dict[int, float] = {}
+    cos = {h["id"]: float(h["s"]) for h in vec_hits}          # ma'no yaqinligi — AI tutor tayyor javob chegarasi uchun
     for hits in (vec_hits, text_hits):
         for rank, h in enumerate(hits, 1):
             scores[h["id"]] = scores.get(h["id"], 0.0) + 1.0 / (K + rank)
@@ -52,5 +69,6 @@ def search(conn, cfg: Config, query: str, *, limit: int = 8, topic: str | None =
     prio = _priorities()
     for r in rows:
         r["score"] = round(scores[r["id"]] + 0.0005 * prio.get(r["folder"], 0), 5)
+        r["cos"] = cos.get(r["id"])
     rows.sort(key=lambda r: r["score"], reverse=True)
     return {"results": rows[:limit], "mode": "hybrid" if vector else "text"}

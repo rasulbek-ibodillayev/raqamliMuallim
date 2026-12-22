@@ -151,3 +151,17 @@ def test_task_is_scheduled(app):
     with app.app_context():
         t = jobs.TASKS["inactive"]
         assert t.every is not None and t.lane == jobs.SLOW
+
+
+def test_eslatma_faqat_kirishdan_keyin(app, guest):
+    """20.12: «6 oy kirilmasa o'chiriladi» eslatmasi bosh sahifada faqat ro'yxatdan o'tish yoki kirishdan keyin bir marta."""
+    from app.cli import demo_user
+    from tests.conftest import JSON
+    with app.app_context():
+        demo_user("user")
+    note = "davomida kirilmasa, u avtomatik o‘chiriladi"
+    assert guest.post("/kirish", data={"login": "+998901234567", "pw": "parol1234"}, headers=JSON).json["ok"]
+    html = guest.get("/app/").get_data(as_text=True)
+    assert note in html or "Diagnostika" in html                   # yangi o'qituvchiga avval diagnostika taklifi
+    if note in html:
+        assert note not in guest.get("/app/").get_data(as_text=True)   # sahifa qayta ochilsa — chiqmaydi

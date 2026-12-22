@@ -1,0 +1,389 @@
+{
+ "mavzu": "4.2.1",
+ "darslar": [
+  {
+   "kod": "4.2.1.01",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Algoritm va ijrochi",
+      "body": "**Algoritm** — qo‘yilgan masalani yechish uchun ijrochi bajarishi kerak bo‘lgan aniq ko‘rsatmalarning chekli ketma-ketligi. So‘z IX asr olimi **Muhammad al-Xorazmiy** nomining lotincha yozilishidan («Algoritmi») kelib chiqqan.\n\n**Ijrochi** — algoritmni bajaruvchi: inson, robot, kompyuter, Toshbaqa va boshqalar.\n\n**Ijrochining buyruqlar tizimi (IBT)** — ijrochi bajara oladigan **barcha buyruqlar to‘plami**. Algoritm faqat IBT dagi buyruqlardan tuzilishi kerak."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ijrochi turlari",
+      "body": "- **Formal ijrochi** — buyruqni ma’nosini tushunmasdan, aniq bajaradi (kompyuter, robot).\n- **Norasmiy ijrochi** — inson: buyruqni o‘z tajribasi bilan talqin qilishi mumkin.\n\nIjrochining **muhiti** — u ishlaydigan joy (Robot uchun katakli maydon, Toshbaqa uchun ekran)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "«Ijrochi bajara oladigan barcha buyruqlar to‘plami» — **IBT**. Algoritm emas, dastur emas."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.1.02",
+   "bloklar": [
+    {
+     "kind": "table",
+     "data": {
+      "title": "Algoritm xossalari",
+      "head": [
+       "Xossa",
+       "Ma’nosi"
+      ],
+      "rows": [
+       [
+        "Diskretlik",
+        "algoritm alohida, ketma-ket bajariladigan oddiy qadamlardan iborat"
+       ],
+       [
+        "Tushunarlilik",
+        "har bir buyruq ijrochining IBT sida bo‘lishi kerak"
+       ],
+       [
+        "Aniqlik (determinanlik)",
+        "har bir qadam bir ma’noli; bir xil boshlang‘ich ma’lumotlarda natija bir xil"
+       ],
+       [
+        "Natijaviylik (cheklilik)",
+        "chekli qadamdan keyin natijaga olib keladi"
+       ],
+       [
+        "Ommaviylik",
+        "bir turdagi masalalar sinfi uchun yaroqli (har xil boshlang‘ich ma’lumotlar bilan)"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Mulohazalarni tekshirish",
+      "body": "- «Bitta masalani yechadigan algoritm yagona bo‘lmasligi mumkin» — **rost** (masalan, saralashning ko‘p usullari bor).\n- «Diskretlik — algoritmni chekli sondagi oddiy ko‘rsatmalar shaklida ifodalash» — **rost**.\n- «Algoritm faqat kompyuter uchun tuziladi» — yolg‘on (oshpazlik retsepti ham algoritm)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "**Ommaviylik** — «masalalar sinfi uchun», **tushunarlilik** — «IBT da bo‘lishi», **natijaviylik** — «chekli qadamda natija». Kalit so‘zlar bo‘yicha ajrating."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.1.03",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Algoritmni tasvirlash usullari",
+      "body": "1. **So‘zli (og‘zaki)** — oddiy tilda qadamlar ketma-ketligi.\n2. **Formulali** — matematik formulalar bilan.\n3. **Jadvalli** — jadval ko‘rinishida.\n4. **Grafik (blok-sxema)** — geometrik shakllar va strelkalar bilan.\n5. **Psevdokod** — dasturlash tiliga o‘xshash, lekin erkin yozuv.\n6. **Dastur** — dasturlash tilida."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Blok-sxema shakllari",
+      "head": [
+       "Shakl",
+       "Vazifasi"
+      ],
+      "rows": [
+       [
+        "Oval (aylana chekkali)",
+        "boshlanish va tugash"
+       ],
+       [
+        "Parallelogramm",
+        "ma’lumot kiritish va chiqarish"
+       ],
+       [
+        "To‘g‘ri to‘rtburchak",
+        "amal bajarish, hisoblash (S := S + i)"
+       ],
+       [
+        "Romb",
+        "shart tekshirish (tarmoqlanish), ikki chiqish: ha / yo‘q"
+       ],
+       [
+        "Oltiburchak",
+        "parametrli sikl (takrorlash)"
+       ],
+       [
+        "Yon chiziqli to‘rtburchak",
+        "yordamchi algoritm (protsedura)"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Shart (a > b?) — **romb**, kiritish/chiqarish — **parallelogramm**, boshlanish/tugash — **oval**. Romb ichidagi shart va to‘rtburchak ichidagi amalni chalkashtirmang."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.1.04",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Algoritm turlari",
+      "body": "- **Chiziqli** — barcha ko‘rsatmalar shartsiz, ketma-ket, bir martadan bajariladi. Masalan, to‘g‘ri to‘rtburchak yuzini hisoblash.\n- **Tarmoqlanuvchi** — shartga qarab turli yo‘llardan biri bajariladi. Masalan, kvadrat tenglama ildizlarini diskriminant ishorasiga qarab topish.\n- **Takrorlanuvchi (sikl)** — ko‘rsatmalar guruhi bir necha marta takrorlanadi. Masalan, massiv elementlari yig‘indisi."
+     }
+    },
+    {
+     "kind": "mermaid",
+     "data": {
+      "title": "Uch asosiy tuzilma",
+      "code": "flowchart LR\n  subgraph L[\"Chiziqli\"]\n    L1[\"1-amal\"] --> L2[\"2-amal\"] --> L3[\"3-amal\"]\n  end\n  subgraph T[\"Tarmoqlanuvchi\"]\n    T1{\"shart?\"} -- ha --> T2[\"A\"]\n    T1 -- yo‘q --> T3[\"B\"]\n  end\n  subgraph S[\"Sikl\"]\n    S1{\"davom?\"} -- ha --> S2[\"tana\"]\n    S2 --> S1\n  end\n",
+      "alt": "Algoritmning uch asosiy tuzilmasi: chiziqli (amallar ketma-ket), tarmoqlanuvchi (shart bo‘yicha A yoki B), sikl (shart rost ekan tana takrorlanadi)",
+      "svg": "<svg id=\"my-svg\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"flowchart\" style=\"max-width: 568px; background-color: white;\" viewBox=\"4 3 568 700\" role=\"graphics-document document\" aria-roledescription=\"flowchart-v2\"><style>#my-svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#333333;stroke:#333333;}#my-svg .marker.cross{stroke:#333333;}#my-svg svg{font-family:Inter,Segoe UI,Arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:Inter,Segoe UI,Arial,sans-serif;color:#333;}#my-svg .cluster-label text{fill:#333;}#my-svg .cluster-label span{color:#333;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#333;color:#333;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#my-svg .arrowheadPath{fill:#333333;}#my-svg .edgePaths .path{stroke:#333333;stroke-width:1px;}#my-svg .flowchart-link{stroke:#333333;fill:none;}#my-svg .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#my-svg .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#my-svg .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#my-svg .cluster text{fill:#333;}#my-svg .cluster span{color:#333;}#my-svg .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#9370DB;}#my-svg [data-look=\"neo\"].node rect,#my-svg [data-look=\"neo\"].cluster rect,#my-svg [data-look=\"neo\"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].swimlane.cluster rect{filter:none;}#my-svg [data-look=\"neo\"].node path{stroke:#9370DB;stroke-width:1px;}#my-svg [data-look=\"neo\"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node .neo-line path{stroke:#9370DB;filter:none;}#my-svg [data-look=\"neo\"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].node circle .state-start{fill:#000000;}#my-svg [data-look=\"neo\"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg [data-look=\"neo\"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#my-svg :root{--mermaid-font-family:Inter,Segoe UI,Arial,sans-serif;}</style><g><marker id=\"my-svg_flowchart-v2-pointEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"4.5\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 5 L 10 10 L 10 0 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"11.5\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"10.5\" markerHeight=\"14\" orient=\"auto\"><path d=\"M 0 0 L 11.5 7 L 0 14 z\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-pointStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 11.5 14\" refX=\"1\" refY=\"7\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11.5\" markerHeight=\"14\" orient=\"auto\"><polygon points=\"0,7 11.5,14 11.5,0\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"11\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-1\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 1; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleEnd-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refY=\"5\" refX=\"12.25\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-circleStart-margin\" class=\"marker flowchart-v2\" viewBox=\"0 0 10 10\" refX=\"-2\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"14\" markerHeight=\"14\" orient=\"auto\"><circle cx=\"5\" cy=\"5\" r=\"5\" class=\"arrowMarkerPath\" style=\"stroke-width: 0; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"12\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 11 11\" refX=\"-1\" refY=\"5.2\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path d=\"M 1,1 l 9,9 M 10,1 l -9,9\" class=\"arrowMarkerPath\" style=\"stroke-width: 2; stroke-dasharray: 1, 0;\"/></marker><marker id=\"my-svg_flowchart-v2-crossEnd-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"17.7\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5;\"/></marker><marker id=\"my-svg_flowchart-v2-crossStart-margin\" class=\"marker cross flowchart-v2\" viewBox=\"0 0 15 15\" refX=\"-3.5\" refY=\"7.5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" orient=\"auto\"><path d=\"M 1,1 L 14,14 M 1,14 L 14,1\" class=\"arrowMarkerPath\" style=\"stroke-width: 2.5; stroke-dasharray: 1, 0;\"/></marker><g class=\"root\"><g class=\"clusters\"><g class=\"cluster\" id=\"my-svg-S\" data-look=\"neo\"><rect style=\"\" x=\"49.8984375\" y=\"12\" width=\"476.203125\" height=\"243\"/><g class=\"cluster-label\" transform=\"translate(275.8984375, 12)\"><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Sikl</tspan></tspan></text></g></g></g><g class=\"cluster\" id=\"my-svg-T\" data-look=\"neo\"><rect style=\"\" x=\"42.8984375\" y=\"295\" width=\"490.203125\" height=\"243\"/><g class=\"cluster-label\" transform=\"translate(232.44921875, 295)\"><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Tarmoqlanuvchi</tspan></tspan></text></g></g></g><g class=\"cluster\" id=\"my-svg-L\" data-look=\"neo\"><rect style=\"\" x=\"12\" y=\"578\" width=\"552\" height=\"117\"/><g class=\"cluster-label\" transform=\"translate(262.37890625, 578)\"><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">Chiziqli</tspan></tspan></text></g></g></g></g><g class=\"edges edgePaths\"><path d=\"M188,648.5L208,648.5\" id=\"my-svg-L_L1_L2_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 16 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_L1_L2_0\" data-points=\"W3sieCI6MTg4LCJ5Ijo2NDguNX0seyJ4IjoyMTIsInkiOjY0OC41fV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M364,648.5L384,648.5\" id=\"my-svg-L_L2_L3_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 16 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_L2_L3_0\" data-points=\"W3sieCI6MzY0LCJ5Ijo2NDguNX0seyJ4IjozODgsInkiOjY0OC41fV0=\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M212.99841833114624,403.6L237.8984375,403.6L260.8273696881345,403.6Q267.8984375,403.6 267.8984375,396.52893218813455L267.8984375,388.0710678118655Q267.8984375,381 274.9695053118655,381L353.1015625,381\" id=\"my-svg-L_T1_T2_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 153.3748779296875 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_T1_T2_0\" data-points=\"W3sieCI6MjEyLjk5ODQxODMzMTE0NjI0LCJ5Ijo0MDMuNn0seyJ4IjoyMzcuODk4NDM3NSwieSI6NDAzLjZ9LHsieCI6MjY3Ljg5ODQzNzUsInkiOjQwMy42fSx7IngiOjI2Ny44OTg0Mzc1LCJ5IjozODF9LHsieCI6MzU3LjEwMTU2MjUsInkiOjM4MX1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M212.99841833114624,453.4L237.8984375,453.4L260.8273696881345,453.4Q267.8984375,453.4 267.8984375,460.47106781186545L267.8984375,468.9289321881345Q267.8984375,476 274.9695053118655,476L353.1015625,476\" id=\"my-svg-L_T1_T3_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 153.3748779296875 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_T1_T3_0\" data-points=\"W3sieCI6MjEyLjk5ODQxODMzMTE0NjI0LCJ5Ijo0NTMuNH0seyJ4IjoyMzcuODk4NDM3NSwieSI6NDUzLjR9LHsieCI6MjY3Ljg5ODQzNzUsInkiOjQ1My40fSx7IngiOjI2Ny44OTg0Mzc1LCJ5Ijo0NzZ9LHsieCI6MzU3LjEwMTU2MjUsInkiOjQ3Nn1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M219.99841833114624,170.39999999999998L244.8984375,170.39999999999998L313.0304946881345,170.39999999999998Q320.1015625,170.39999999999998 320.1015625,163.3289321881345L320.1015625,156.47106781186545Q320.1015625,149.39999999999998 327.1726303118655,149.39999999999998L346.1015625,149.39999999999998\" id=\"my-svg-L_S1_S2_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 137.7748565673828 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S1_S2_0\" data-points=\"W3sieCI6MjE5Ljk5ODQxODMzMTE0NjI0LCJ5IjoxNzAuMzk5OTk5OTk5OTk5OTh9LHsieCI6MjQ0Ljg5ODQzNzUsInkiOjE3MC4zOTk5OTk5OTk5OTk5OH0seyJ4IjozMjAuMTAxNTYyNSwieSI6MTcwLjM5OTk5OTk5OTk5OTk4fSx7IngiOjMyMC4xMDE1NjI1LCJ5IjoxNDkuMzk5OTk5OTk5OTk5OTh9LHsieCI6MzUwLjEwMTU2MjUsInkiOjE0OS4zOTk5OTk5OTk5OTk5OH1d\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/><path d=\"M350.1015625,141.6L327.1726303118655,141.6Q320.1015625,141.6 320.1015625,134.52893218813452L320.1015625,127.67106781186547Q320.1015625,120.6 313.0304946881345,120.6L244.8984375,120.6L223.99841833114624,120.6\" id=\"my-svg-L_S2_S1_0\" class=\"edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link\" style=\"stroke-dasharray: 0 0 137.77487182617188 4; stroke-dashoffset: 0;;\" data-edge=\"true\" data-et=\"edge\" data-id=\"L_S2_S1_0\" data-points=\"W3sieCI6MzUwLjEwMTU2MjUsInkiOjE0MS42fSx7IngiOjMyMC4xMDE1NjI1LCJ5IjoxNDEuNn0seyJ4IjozMjAuMTAxNTYyNSwieSI6MTIwLjZ9LHsieCI6MjQ0Ljg5ODQzNzUsInkiOjEyMC42fSx7IngiOjIxOS45OTg0MTgzMzExNDYyNCwieSI6MTIwLjZ9XQ==\" data-look=\"neo\" marker-end=\"url(#my-svg_flowchart-v2-pointEnd-margin)\"/></g><g class=\"edgeLabels\"><g class=\"edgeLabel\" transform=\"translate(315.5, 380.5)\"><g class=\"label\" data-id=\"L_T1_T2_0\" transform=\"translate(0, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-10.6015625\" y=\"-3\" width=\"21.203125\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">ha</tspan></tspan></text></g></g></g><g class=\"edgeLabel\" transform=\"translate(315.5, 475.5)\"><g class=\"label\" data-id=\"L_T1_T3_0\" transform=\"translate(0.5, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-18.1015625\" y=\"-3\" width=\"35.203125\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">yo‘q</tspan></tspan></text></g></g></g><g class=\"edgeLabel\" transform=\"translate(279.5, 169.89999999999998)\"><g class=\"label\" data-id=\"L_S1_S2_0\" transform=\"translate(0, -9.5)\"><g><rect class=\"background\" style=\"\" x=\"-10.6015625\" y=\"-3\" width=\"21.203125\" height=\"25\"/><text y=\"-10.1\" text-anchor=\"middle\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\" text-anchor=\"middle\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">ha</tspan></tspan></text></g></g></g></g><g class=\"nodes\"><g class=\"node default\" id=\"my-svg-flowchart-L1-0\" data-look=\"neo\" transform=\"translate(112, 648.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">1-amal</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-L2-1\" data-look=\"neo\" transform=\"translate(288, 648.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">2-amal</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-L3-2\" data-look=\"neo\" transform=\"translate(464, 648.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">3-amal</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-T1-3\" data-look=\"neo\" transform=\"translate(152.3984375, 428.5)\"><polygon points=\"85.5,0 171,-85.5 85.5,-171 0,-85.5\" class=\"label-container\" transform=\"translate(-85, 85.5)\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">shart?</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-T2-4\" data-look=\"neo\" transform=\"translate(433.1015625, 381)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">A</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-T3-6\" data-look=\"neo\" transform=\"translate(433.1015625, 476)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">B</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-S1-7\" data-look=\"neo\" transform=\"translate(159.3984375, 145.5)\"><polygon points=\"85.5,0 171,-85.5 85.5,-171 0,-85.5\" class=\"label-container\" transform=\"translate(-85, 85.5)\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">davom?</tspan></tspan></text></g></g></g><g class=\"node default\" id=\"my-svg-flowchart-S2-8\" data-look=\"neo\" transform=\"translate(426.1015625, 145.5)\"><rect class=\"basic label-container\" style=\"\" x=\"-76\" y=\"-22.5\" width=\"152\" height=\"45\"/><g class=\"label\" style=\"\" transform=\"translate(0, -10.5)\"><rect/><g><rect class=\"background\" style=\"stroke: none\"/><text y=\"-10.1\" style=\"\"><tspan class=\"text-outer-tspan row\" x=\"0\" y=\"-0.1em\" dy=\"1.1em\"><tspan font-style=\"normal\" class=\"text-inner-tspan\" font-weight=\"normal\">tana</tspan></tspan></text></g></g></g></g></g></g><defs><filter id=\"my-svg-drop-shadow\" height=\"130%\" width=\"130%\"><feDropShadow dx=\"4\" dy=\"4\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs><defs><filter id=\"my-svg-drop-shadow-small\" height=\"150%\" width=\"150%\"><feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"0\" flood-opacity=\"0.06\" flood-color=\"#000000\"/></filter></defs></svg>"
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Masalada «har bir element uchun», «n marta», «yig‘indisi» so‘zlari bo‘lsa — **sikl**; «agar … bo‘lsa» — **tarmoqlanish**. Murakkab algoritmlar odatda uchala tuzilmani aralash ishlatadi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.1.05",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Sonni o‘zgartiruvchi ijrochi",
+      "body": "Ijrochining buyruqlari raqamlangan bo‘ladi, masalan: **1 — 1 qo‘sh**, **2 — 2 ga ko‘paytir**. Dastur — buyruq raqamlari ketma-ketligi: 1212.\n\nDasturni bajarish uchun buyruqlarni **chapdan o‘ngga** navbat bilan qo‘llang va har qadam natijasini yozib boring."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol",
+      "body": "3 sonidan 1212 dasturi:\n1. buyruq 1: 3 + 1 = 4\n2. buyruq 2: 4 · 2 = 8\n3. buyruq 1: 8 + 1 = 9\n4. buyruq 2: 9 · 2 = **18**\n\nTeskari masala (sonni berilgan songa aylantiruvchi dastur): oxiridan boshlang — juft bo‘lsa 2 ga bo‘ling, toq bo‘lsa 1 ayiring."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "son, dastur = 3, \"1212\"\nfor b in dastur:\n    son = son + 1 if b == \"1\" else son * 2\n    print(\"buyruq\", b, \"→\", son)\n",
+      "title": "Dasturni bajarish",
+      "izoh": "Boshqa son va dastur bilan sinab ko‘ring."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Buyruqlar tartibi muhim: 12 va 21 har xil natija beradi (3 → 8 va 3 → 7). Har qadamni yozib boring."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.1.06",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Chiziqli va ikkilik qidiruv",
+      "body": "- **Chiziqli qidiruv** — elementlarni boshidan bittalab tekshirish. Istalgan massivda ishlaydi, eng yomon holda n ta taqqoslash.\n- **Ikkilik (binar) qidiruv** — faqat **saralangan** massivda. Har qadamda o‘rta element olinadi: izlanayotgan son undan katta bo‘lsa — o‘ng yarmida, kichik bo‘lsa — chap yarmida qidiruv davom etadi. Murakkabligi **O(log n)**: 1000 elementda ~10 taqqoslash."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Misol: taqqoslashlarni sanash",
+      "body": "Massiv (indekslar 0 dan): 1, 4, 9, 15, 20, 26, 33, 41, 50. Izlanadi 41, o‘rta = (chap + o‘ng) // 2.\n1. chap = 0, o‘ng = 8 → o‘rta 4 (20): 41 > 20 → chap = 5.\n2. chap = 5, o‘ng = 8 → o‘rta 6 (33): 41 > 33 → chap = 7.\n3. chap = 7, o‘ng = 8 → o‘rta 7 (41): topildi. Jami **3** taqqoslash."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Saralash",
+      "body": "**Pufakchali saralash** — qo‘shni elementlarni solishtirib, kerak bo‘lsa almashtiradi; har o‘tishda eng katta element oxirga «suzib chiqadi». **Tanlash bilan saralash** — har safar eng kichik elementni topib, oldinga qo‘yadi."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a = [1, 4, 9, 15, 20, 26, 33, 41, 50]\nx, chap, ong, qadam = 41, 0, len(a) - 1, 0\nwhile chap <= ong:\n    orta = (chap + ong) // 2\n    qadam += 1\n    print(qadam, \"-qadam: o‘rta\", orta, \"→\", a[orta])\n    if a[orta] == x: break\n    if a[orta] < x: chap = orta + 1\n    else: ong = orta - 1\n",
+      "title": "Ikkilik qidiruv",
+      "izoh": "x ni o‘zgartiring va taqqoslashlar sonini kuzating."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "O‘rta indeks **butun bo‘lish** (//) bilan topiladi va indekslar **0 dan** sanaladi. Ikkilik qidiruv saralanmagan massivda ishlamaydi."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.1.07",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Nechta dastur bor?",
+      "body": "«a sonini b ga aylantiradigan nechta dastur bor?» savolini **dinamik usulda** yechamiz: K(n) — a dan n ga olib boruvchi dasturlar soni.\n\nBuyruqlar «+1» va «×2» bo‘lsa:\n- K(a) = 1;\n- K(n) = K(n − 1) + K(n / 2), bunda ikkinchi qo‘shiluvchi faqat n juft va n / 2 ≥ a bo‘lsa olinadi."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "Misol: 3 → 9",
+      "head": [
+       "n",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "rows": [
+       [
+        "K(n)",
+        "1",
+        "1",
+        "1",
+        "1 + 1 = 2",
+        "2",
+        "2 + 1 = 3",
+        "3"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Hisoblash",
+      "body": "- K(6) = K(5) + K(3) = 1 + 1 = 2\n- K(8) = K(7) + K(4) = 2 + 1 = 3\n- K(9) = K(8) = **3** (9 toq — faqat +1 orqali)\n\nShart qo‘shilsa («trayektoriyada 6 bo‘lsin»), yo‘lni ikkiga bo‘ling: (a → 6) va (6 → b) dasturlar soni ko‘paytiriladi."
+     }
+    },
+    {
+     "kind": "sandbox",
+     "data": {
+      "lang": "python",
+      "code": "a, b = 3, 9\nK = {a: 1}\nfor n in range(a + 1, b + 1):\n    K[n] = K[n - 1] + (K[n // 2] if n % 2 == 0 and n // 2 >= a else 0)\nprint(K)\n",
+      "title": "Dasturlar sonini hisoblash",
+      "izoh": "a, b ni o‘zgartiring yoki yangi buyruq qo‘shing (+2)."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Jadvalni **a dan boshlab** to‘ldiring; a dan kichik sonlardan kelish mumkin emas. ×2 dan kelish faqat **juft** sonlar uchun."
+     }
+    }
+   ]
+  },
+  {
+   "kod": "4.2.1.08",
+   "bloklar": [
+    {
+     "kind": "text",
+     "data": {
+      "title": "Optimal reja",
+      "body": "Bu masalalarda **eng kam vaqt** yoki **eng kam qadam** so‘raladi. Ikki qoida yetadi:\n\n- **parallel** bajariladigan ishlarning vaqti — eng uzunining vaqti;\n- **ketma-ket** ishlar vaqti qo‘shiladi."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Ko‘prik masalasi",
+      "body": "To‘rt kishi 1, 2, 5 va 10 daqiqada o‘tadi, fonar bitta, ko‘prik ikki kishilik. Eng tezi hammani bittadan olib o‘tishi — eng yaxshi yo‘l emas. Ikki eng sekini **birga** o‘tsa, 5 daqiqa «yashirinadi»."
+     }
+    },
+    {
+     "kind": "table",
+     "data": {
+      "title": "1, 2, 5, 10 uchun eng yaxshi reja",
+      "head": [
+       "Qadam",
+       "Kim",
+       "Vaqt",
+       "Jami"
+      ],
+      "rows": [
+       [
+        "1",
+        "1 va 2 o‘tadi",
+        "2",
+        "2"
+       ],
+       [
+        "2",
+        "1 qaytadi",
+        "1",
+        "3"
+       ],
+       [
+        "3",
+        "5 va 10 o‘tadi",
+        "10",
+        "13"
+       ],
+       [
+        "4",
+        "2 qaytadi",
+        "2",
+        "15"
+       ],
+       [
+        "5",
+        "1 va 2 o‘tadi",
+        "2",
+        "17"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Yosh masalalari",
+      "body": "**Ayirma o‘zgarmaydi.** Ota + bola = 38, ota + bobo = 81 bo‘lsa, birini ikkinchisidan ayiramiz: bobo − bola = 43. Demak bola 10 yoshda bo‘lganda bobo 53 yoshda. Otaning yoshini topish shart emas."
+     }
+    },
+    {
+     "kind": "text",
+     "data": {
+      "title": "Boshlar va oyoqlar",
+      "body": "10 bosh, 28 oyoq. Hammasi tovuq bo‘lsa — 20 oyoq. Ortiqcha 8 oyoqni qo‘ylar beradi, har biri +2: 8 : 2 = **4 ta qo‘y**."
+     }
+    },
+    {
+     "kind": "callout",
+     "data": {
+      "title": "Attestatsiyada diqqat",
+      "body": "Ko‘prikda **ikkala usulni ham** hisoblang: 1, 4, 5, 6 uchun oddiy tashish (17) tezroq, 1, 2, 5, 10 uchun esa sekinlar birga o‘tgani (17) tezroq."
+     }
+    }
+   ]
+  }
+ ]
+}
