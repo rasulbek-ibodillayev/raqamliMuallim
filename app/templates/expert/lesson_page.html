@@ -46,6 +46,7 @@
 
 {% from "partials/blocks.html" import render_block with context %}
 {% set kind_names = {"text": _("Matn"), "image": _("Rasm"), "mermaid": _("Chizma (sxema)"), "table": _("Jadval"), "formula": _("Formula"), "code": _("Dastur kodi"), "sandbox": _("Kod muhiti"), "callout": _("Eslatma")} %}
+{% set empty_form = {"title": "", "body": "", "code": "", "lang": "python", "src": "", "alt": "", "caption": "", "tex": "", "izoh": ""} %}
 {% macro block_fields(kind, f) %}
   {% if kind in ("text", "callout") %}
   <input class="input" name="title" value="{{ f.title }}" placeholder="{{ _('Sarlavha (ixtiyoriy)') }}" aria-label="{{ _('Sarlavha') }}">
@@ -83,8 +84,8 @@
   <div class="row between wrap"><h2 class="m-0">{{ _("Dars turi") }}</h2>
     <span class="badge {{ 'badge-blue' if test.kind == 'video' else '' }}">{{ _("video va matnli dars") if test.kind == "video" else _("matnli dars") }}</span></div>
   <p class="small muted">{{ _("Dars testi: attestatsiya savoli va har tipdan (A, B, C …) Oson, O‘rta va Qiyin darajadagi bittadan savol.") }}
-    {% if test.kind == "video" %}{{ _("O‘quvchi video darsni (va pastdagi matnni) ko‘rib bo‘lgach testni oladi. Hammasi to‘g‘ri — keyingi dars; aks holda videoni qayta ko‘radi va yangi test oladi (savollar takrorlanmaydi).") }}
-    {% else %}{{ _("O‘quvchi dars matnini o‘qib, «O‘qib tugatdim»ni bosadi va testni oladi. %(p)s%% va undan yuqori — keyingi dars; aks holda darsni qayta o‘qiydi. Savollar takrorlanishi mumkin, variantlar joyi aralashtiriladi.", p=test.text_pass) }}
+    {% if test.kind == "video" %}{{ _("O‘quvchi videoni ko‘rib, pastdagi materiallarni o‘qib bo‘lgach test ochiladi. Hammasi to‘g‘ri — keyingi dars; aks holda videoni qayta ko‘radi va yangi test oladi (savollar takrorlanmaydi).") }}
+    {% else %}{{ _("O‘quvchi har materialni o‘qib «O‘qib chiqdim»ni bosadi, hammasi o‘qilgach test ochiladi. %(p)s%% va undan yuqori — keyingi dars; aks holda darsni qayta o‘qiydi. Savollar takrorlanishi mumkin, variantlar joyi aralashtiriladi.", p=test.text_pass) }}
     {{ _("YouTube havolasi bog‘lansa, dars video darsga aylanadi.") }}{% endif %}</p>
 </section>
 
@@ -100,46 +101,81 @@
     <button class="btn btn-ghost btn-sm" type="submit">{{ icon("trash", "ico-sm") }}{{ _("Videoni olib tashlash") }}</button></form>{% endif %}
 </section>
 
-<section class="stack stack-sm" id="matn">
-  <h2>{{ _("Dars matni") }} <span class="small muted">({{ blocks|length }} {{ _("blok") }})</span></h2>
-  <p class="small muted">{{ _("Matn, rasm, chizma, jadval, formula va dastur kodi. O‘quvchi shu tartibda o‘qiydi.") }}</p>
-  {% for b in blocks %}
-  <div class="card card-pad stack stack-sm" id="b{{ b.id }}">
+{# Materiallar (22.12): o'quvchi dars sahifasidagi kartalar bilan bir xil. Material — sarlavhali blok va unga qo'shilgan bloklar #}
+{% macro order_buttons(url, up, down, del, confirm, ico_only=True) %}
+<div class="row row-sm ord">
+  {% for a, sign, lb in [("up", "↑", up), ("down", "↓", down)] %}{% if lb %}
+  <form method="post" action="{{ url }}">{{ csrf() }}<input type="hidden" name="action" value="{{ a }}">
+    <button class="btn btn-ghost btn-sm" type="submit" aria-label="{{ lb }}" title="{{ lb }}">{{ sign }}</button></form>
+  {% endif %}{% endfor %}
+  <form method="post" action="{{ url }}" data-confirm="{{ confirm }}">{{ csrf() }}<input type="hidden" name="action" value="delete">
+    <button class="icon-btn" type="submit" aria-label="{{ del }}" title="{{ del }}">{{ icon("trash", "ico-sm") }}</button></form>
+</div>
+{% endmacro %}
+{% set first_no = 2 if test.kind == "video" else 1 %}
+<section class="stack" id="matn">
+  <div>
+    <h2>{{ _("Dars materiallari") }} <span class="small muted">({{ materials|length }})</span></h2>
+    <p class="small muted">{{ _("O‘quvchi darsni shu kartalar ko‘rinishida va shu tartibda o‘qiydi, har birida «O‘qib chiqdim»ni bosadi.") }}
+      {% if test.kind == "video" %}{{ _("1-material — yuqoridagi video.") }}{% endif %}</p>
+  </div>
+  {% for p in materials %}
+  <article class="card card-pad stack mat-edit" id="m{{ p.id }}">
     <div class="topic-row">
-      <div><span class="badge">{{ kind_names.get(b.kind, b.kind) }}</span></div>
-      <div class="row row-sm ord">
-        {% for a, sign, lb in [("up", "↑", _("Yuqoriga")), ("down", "↓", _("Pastga"))] %}
-        <form method="post" action="{{ url_for('expert.lesson_block_edit', bid=b.id) }}">{{ csrf() }}<input type="hidden" name="action" value="{{ a }}">
-          <button class="btn btn-ghost btn-sm" type="submit" aria-label="{{ lb }}" title="{{ lb }}">{{ sign }}</button></form>
-        {% endfor %}
-        <form method="post" action="{{ url_for('expert.lesson_block_edit', bid=b.id) }}" data-confirm="{{ _('Blok o‘chirilsinmi?') }}">{{ csrf() }}<input type="hidden" name="action" value="delete">
-          <button class="icon-btn" type="submit" aria-label="{{ _('O‘chirish') }}" title="{{ _('O‘chirish') }}">{{ icon("trash", "ico-sm") }}</button></form>
+      <div><span class="eyebrow mat-eyebrow">{{ _("%(n)s-material", n=loop.index0 + first_no) }}</span>
+        <h3 class="mat-title">{{ p.title or sub.title }}</h3></div>
+      {{ order_buttons(url_for('expert.lesson_material_edit', bid=p.id), None if loop.first else _("Materialni yuqoriga"), None if loop.last else _("Materialni pastga"),
+                       _("Materialni o‘chirish"), _("Material ichidagi hamma narsa bilan o‘chirilsinmi?")) }}
+    </div>
+    {% set only = p.blocks|length == 1 %}
+    {% set last_part = loop.last %}{% set first_part = loop.first %}
+    {% for b in p.blocks %}
+    <div class="mat-block stack stack-sm" id="b{{ b.id }}">
+      <div class="topic-row">
+        <div class="row row-sm wrap"><span class="badge">{{ kind_names.get(b.kind, b.kind) }}</span>
+          {% if b.hidden %}<span class="badge badge-yellow">{{ _("takror yoki mashq — o‘quvchiga ko‘rsatilmaydi") }}</span>{% endif %}</div>
+        {% if not only %}
+        {{ order_buttons(url_for('expert.lesson_block_edit', bid=b.id),
+                         None if loop.first and first_part else (_("Oldingi materialga o‘tkazish") if loop.first else _("Yuqoriga")),
+                         None if loop.last and last_part else (_("Keyingi materialga o‘tkazish") if loop.last else _("Pastga")),
+                         _("O‘chirish"), _("Blok o‘chirilsinmi?")) }}
+        {% endif %}
       </div>
+      <div>{{ render_block(b, p.title or sub.title) }}</div>
+      {% if b.editable %}
+      <details><summary class="xs summary-plain"><span class="row row-sm">{{ icon("edit", "ico-sm") }}{{ _("Tahrirlash") }}</span></summary>
+        <form class="stack stack-sm mt-8" method="post" action="{{ url_for('expert.lesson_block_edit', bid=b.id) }}" enctype="multipart/form-data">{{ csrf() }}
+          <input type="hidden" name="action" value="save">
+          {{ block_fields(b.kind, b.form) }}
+          <button class="btn btn-primary btn-sm self-start" type="submit">{{ _("Saqlash") }}</button></form></details>
+      {% endif %}
     </div>
-    <div class="prose">{{ render_block(b, sub.title) }}</div>
-    {% if b.editable %}
-    <details><summary class="xs summary-plain"><span class="row row-sm">{{ icon("edit", "ico-sm") }}{{ _("Tahrirlash") }}</span></summary>
-      <form class="stack stack-sm mt-8" method="post" action="{{ url_for('expert.lesson_block_edit', bid=b.id) }}" enctype="multipart/form-data">{{ csrf() }}
-        <input type="hidden" name="action" value="save">
-        {{ block_fields(b.kind, b.form) }}
-        <button class="btn btn-primary btn-sm self-start" type="submit">{{ _("Saqlash") }}</button></form></details>
-    {% endif %}
-  </div>
-  {% else %}
-  <p class="muted small">{{ _("Dars matni hali yo‘q. Pastdan blok qo‘shing.") }}</p>
-  {% endfor %}
-  <div class="card card-pad stack stack-sm">
-    <b class="small">{{ _("Blok qo‘shish") }}</b>
-    <div class="stack stack-sm">
-    {% for k in block_kinds %}
-    <details><summary class="small summary-plain"><span class="row row-sm">{{ icon("plus", "ico-sm") }}{{ kind_names[k] }}</span></summary>
-      <form class="stack stack-sm mt-8" method="post" action="{{ url_for('expert.lesson_block_new', sid=sub.id) }}" enctype="multipart/form-data">{{ csrf() }}
-        <input type="hidden" name="kind" value="{{ k }}">
-        {{ block_fields(k, {"title": "", "body": "", "code": "", "lang": "python", "src": "", "alt": "", "caption": "", "tex": "", "izoh": ""}) }}
-        <button class="btn btn-primary btn-sm self-start" type="submit">{{ _("Qo‘shish") }}</button></form></details>
     {% endfor %}
-    </div>
-  </div>
+    <details class="mat-add"><summary class="small summary-plain"><span class="row row-sm">{{ icon("plus", "ico-sm") }}{{ _("Shu materialga qo‘shish") }}</span></summary>
+      <div class="stack stack-sm mt-8">
+      {% for k in block_kinds %}
+      <details name="add-{{ p.id }}"><summary class="small summary-plain"><span class="row row-sm">{{ icon("plus", "ico-sm") }}{{ kind_names[k] }}</span></summary>
+        <form class="stack stack-sm mt-8" method="post" action="{{ url_for('expert.lesson_block_new', sid=sub.id) }}" enctype="multipart/form-data">{{ csrf() }}
+          <input type="hidden" name="material" value="{{ p.id }}"><input type="hidden" name="kind" value="{{ k }}">
+          {{ block_fields(k, empty_form) }}
+          <button class="btn btn-primary btn-sm self-start" type="submit">{{ _("Qo‘shish") }}</button></form></details>
+      {% endfor %}
+      </div>
+    </details>
+  </article>
+  {% else %}
+  <p class="muted small">{{ _("Darsda hali material yo‘q. Pastdan birinchisini qo‘shing.") }}</p>
+  {% endfor %}
+  <form class="card card-pad stack stack-sm" id="yangi-material" method="post" action="{{ url_for('expert.lesson_block_new', sid=sub.id) }}">{{ csrf() }}
+    <input type="hidden" name="material" value="new"><input type="hidden" name="kind" value="text">
+    <div><span class="eyebrow mat-eyebrow">{{ _("%(n)s-material", n=materials|length + first_no) }}</span>
+      <h3 class="mat-title">{{ _("Yangi material qo‘shish") }}</h3></div>
+    <label class="label" for="nm-title">{{ _("Material sarlavhasi") }}</label>
+    <input class="input" id="nm-title" name="title" maxlength="200" required>
+    <label class="label" for="nm-body">{{ _("Matn") }}</label>
+    <textarea class="textarea" id="nm-body" name="body" rows="7" required aria-describedby="nm-hint"></textarea>
+    <p class="xs muted m-0" id="nm-hint">{{ _("Xatboshilar orasida bo‘sh qator qoldiring. «- » bilan boshlangan qatorlar ro‘yxat bo‘ladi, **qalin** — qalin yozuv. Jadval, rasm, sxema yoki kodni material qo‘shilgach uning ichida qo‘shasiz.") }}</p>
+    <button class="btn btn-primary self-start" type="submit">{{ icon("plus", "ico-sm") }}{{ _("Material qo‘shish") }}</button></form>
 </section>
 
 {# Darsning qo'shimcha manbalari (20.12): o'quvchi dars materialining oxirida ko'radi #}

@@ -115,3 +115,13 @@ def client(as_role):
 def guest(app):
     """Tizimga kirmagan mijoz."""
     return app.test_client()
+
+
+def read_all(uid, sid):
+    """22.12: dars testi hamma material «O'qib chiqdim» qilingach ochiladi — hammasini o'qilgan deb belgilaydi."""
+    from app.extensions import db
+    from app.models import Subtopic
+    from app.services import lesson_flow as lf
+    sub = db.session.get(Subtopic, sid)
+    for part in lf.part_ids(sub):
+        lf.mark_read(uid, sub, part)

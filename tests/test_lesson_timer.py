@@ -11,10 +11,12 @@ from app.extensions import db
 from app.models import LessonState, Question
 from app.services import attempts as at
 from app.services import lesson_flow as lf
+from tests.conftest import read_all
 from tests.test_lesson_flow import _answer, _setup
 
 
 def _start(uid, sid):
+    read_all(uid, sid)
     lf.act(uid, sid, MultiDict({"action": "test"}))
     return db.session.get(LessonState, (uid, sid))
 

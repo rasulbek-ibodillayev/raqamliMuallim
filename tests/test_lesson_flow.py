@@ -13,6 +13,7 @@ from app.services import flow_content as fc
 from app.services import lesson_flow as lf
 from app.services import progress
 from app.services import test_builder as tb
+from tests.conftest import JSON, read_all
 
 
 def _q(text, value, steps=2, qtype="open", level="easy"):
@@ -71,6 +72,7 @@ def _answer(uid, sid, right=True, dk=False):
 def _test(uid, sid, right=True, wrong_at=()):
     """Materialdan testga o'tib, butun testni ishlash: wrong_at — shu tartibdagi (0 dan) savollarga xato javob."""
     if lf.screen(uid, sid)["stage"] == "material":
+        read_all(uid, sid)
         lf.act(uid, sid, MultiDict({"action": "test"}))
     wrong_at = {wrong_at} if isinstance(wrong_at, int) else set(wrong_at)
     qs = []
@@ -120,6 +122,7 @@ def test_matnli_dars_oqish_va_90_foiz(app, as_role):
         v = lf.screen(uid, sid)
         assert v["stage"] == "material" and v["round"] == 1
         assert lf.screen(uid, sid)["stage"] == "material"
+        read_all(uid, sid)
         lf.act(uid, sid, MultiDict({"action": "test"}))
         assert lf.screen(uid, sid)["retry"]
         second = _test(uid, sid)                      # 20.12: faqat xato savol o'rniga shu tip va darajadagisi — 1 / 1
@@ -225,7 +228,9 @@ def test_yuklash_qayta_va_sahifalar(app, as_role):
     html = c.get(f"/app/dars/{tid}").get_data(as_text=True)               # 20.12: mavzu — darslar ro'yxati
     assert f"/app/oqim/{sid}" in html and "O‘qituvchi rejimi" not in html and "Davom etmoqda" in html
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)               # matnli dars: avval material
-    assert "T.01a nazariyasi" in html and "O‘qib tugatdim — testni boshlash" in html and "Yechish usuli" not in html
+    assert "T.01a nazariyasi" in html and "O‘qib chiqdim" in html and "Testni ochish uchun" in html and "Yechish usuli" not in html
+    with app.app_context():
+        read_all(demo_user("user").id, sid)
     c.post(f"/app/oqim/{sid}", data={"action": "test"})
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
     assert "Dars testi" in html and "1 / 3 savol" in html and "Bilmayman" in html and "90%" in html   # 21.12: bitta tip — 3 daraja
@@ -244,6 +249,8 @@ def test_yuklash_qayta_va_sahifalar(app, as_role):
     html = r.get_data(as_text=True)
     assert "youtube-nocookie.com/embed/dQw4w9WgXcQ" in html and "js/lesson-video.js" in html and "data-video-done" in html
     assert "Videoni qayta ko‘ring" in html and "frame-src 'self' https://www.youtube-nocookie.com" in r.headers["Content-Security-Policy"]
+    with app.app_context():
+        read_all(demo_user("user").id, sid)
     c.post(f"/app/oqim/{sid}", data={"action": "test"})
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
     # reset (1) → 2-urinish → 3-urinish; 20.12: faqat oldingi 3 ta xato savol (yoki shu turdagilar)
@@ -525,3 +532,98 @@ def test_yopiq_dars_manzil_orqali_ochilmaydi(app, as_role):
     assert opened(s2) and not opened(s3)                                    # birinchisi o'tildi — faqat keyingisi ochildi
     c.post(f"/app/oqim/{s1}", data={"action": "qayta"})                     # oldingisi takrorlansa ham boshlangani ochiq
     assert opened(s1) and opened(s2) and not opened(s3)
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_darsdan_ortga_kelgan_joyga(app, as_role):
+    """22.12 («tuzatish 22122026»): darsdan ortga va «Testdan chiqish» — darsga kirilgan ro'yxatga: o'quv rejadan (bosh
+    sahifadan) kirilgan bo'lsa o'quv rejaga, mavzu darslaridan kirilgan bo'lsa o'sha sahifaga."""
+    with app.app_context():
+        tid, (s1, _), _ = _setup()
+    c = as_role("user")
+    plan, topic = f"/app/reja#m{tid}", f"/app/dars/{tid}#k{s1}"
+
+    def back():
+        return c.get(f"/app/oqim/{s1}").get_data(as_text=True)
+
+    html = c.get("/app/reja").get_data(as_text=True)
+    assert f'id="m{tid}"' in html
+    html = back()
+    assert f'href="{plan}" aria-label="O‘quv reja"' in html and f'href="{topic}"' not in html
+    with app.app_context():
+        read_all(demo_user("user").id, s1)
+    c.post(f"/app/oqim/{s1}", data={"action": "test"})
+    assert c.post(f"/app/oqim/{s1}", data={"action": "chiqish"}).location == plan
+    c.get(f"/app/dars/{tid}")
+    assert f'href="{topic}" aria-label="Darslar"' in back()
+    c.get("/app/")
+    assert f'href="{plan}"' in back()
+
+
+def test_materiallarga_bolish():
+    """22.12: sarlavhali matn yangi material; jadval va eslatma oldingisiga; eslatmadan keyingisi alohida; takror blok tashlanadi;
+    bitta material chiqsa — har sarlavhali blok alohida."""
+    def b(i, kind, title="", **d):
+        return {"id": i, "kind": kind, "data": {"title": title, **d}}
+
+    def ids(*blocks):
+        return [[x["id"] for x in p["blocks"]] for p in lf.parts_of(list(blocks))]
+
+    assert ids() == []
+    assert ids(b(1, "text", "A"), b(2, "table", "J", rows=[["1"]]), b(3, "text"), b(4, "text", "B"), b(5, "callout", "Diqqat"),
+               b(6, "sandbox", "Sinab ko‘ring"), b(7, "table", "J", rows=[["1"]], tur=4)) == [[1, 2, 3], [4, 5], [6]]
+    assert ids(b(1, "table", "A"), b(2, "table", "B"), b(3, "callout", "Diqqat")) == [[1], [2, 3]]
+    assert ids(b(1, "text", "A"), b(2, "callout", "Diqqat")) == [[1], [2]]
+    assert ids(b(1, "text", body="x"), b(2, "text", body="y")) == [[1, 2]]
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_material_oqildi_va_test_ochiladi(app, as_role):
+    """22.12: dars sahifasi — material kartalari, «O'qib chiqdim» va yon panel; hammasi o'qilmaguncha test ochilmaydi."""
+    c = as_role("user")
+    with app.app_context():
+        uid = demo_user("user").id
+        _tid, (sid, _s2), _doc = _setup()
+        v = lf.screen(uid, sid)
+        a, b = v["parts"]
+        assert v["read"] == [] and v["no"] == 1 and v["diag"] is None and v["info"] == {"n": 6, "minutes": 6, "pass": 90}
+    url = f"/app/oqim/{sid}"
+    html = c.get(url).get_data(as_text=True)
+    assert "1-dars" in html and "1-material" in html and "2-material" in html and ">0/2<" in html and "Joriy dars" in html
+    assert "6 ta" in html and "6 daqiqa" in html and "data-read-test disabled" in html and "js/lesson-read.js" in html
+    c.post(url, data={"action": "test"})                                      # o'qilmagan — server ham ochmaydi
+    assert ">0/2<" in c.get(url).get_data(as_text=True)
+    r = c.post(url, data={"action": "oqildi", "part": a}, headers=JSON)
+    assert r.json == {"ok": True, "read": 1, "total": 2, "next": b}
+    assert c.post(url, data={"action": "oqildi", "part": a}, headers=JSON).json["read"] == 1      # ikki marta — bitta
+    assert c.post(url, data={"action": "oqildi", "part": 10 ** 9}, headers=JSON).json["read"] == 1  # begona material
+    c.post(url, data={"action": "test"})
+    assert ">1/2<" in c.get(url).get_data(as_text=True)
+    r = c.post(url, data={"action": "oqildi", "part": b})                      # JS'siz — sahifaga qaytadi
+    assert r.status_code == 302 and r.location.endswith("#test")
+    html = c.get(url).get_data(as_text=True)
+    assert ">2/2<" in html and "data-read-test>" in html
+    c.post(url, data={"action": "test"})
+    assert "1 / 6 savol" in c.get(url).get_data(as_text=True)
+    with app.app_context():                                                    # yiqilsa — materiallar qayta o'qiladi
+        while lf.screen(uid, sid)["stage"] == "test":
+            _answer(uid, sid, right=False)
+        lf.act(uid, sid, MultiDict({"action": "material"}))
+        v = lf.screen(uid, sid)
+        assert v["read"] == [] and v["info"]["n"] == 6 and v["round"] == 1
+        db.session.get(Subtopic, sid).video_url = "https://youtu.be/dQw4w9WgXcQ"      # video — birinchi material
+        db.session.commit()
+        v = lf.screen(uid, sid)
+        assert v["parts"] == [0, a, b] and v["info"]["pass"] == 100
+
+
+@pytest.mark.usefixtures("fresh_content")
+@pytest.mark.parametrize("level, pct, name", [(0, 0, "Past daraja"), (2, 67, "O‘rta daraja"), (3, 100, "Yuqori daraja")])
+def test_dars_sahifasida_diagnostika_darajasi(app, as_role, monkeypatch, level, pct, name):
+    c = as_role("user")
+    with app.app_context():
+        tid, (sid, _s2), _doc = _setup()
+    monkeypatch.setattr(at, "finished", lambda uid, kind=None, limit=None: [object()] if kind == "diagnostic" else [])
+    monkeypatch.setattr(at, "diagnostic_levels", lambda a: {tid: {"level": level}})
+    html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
+    assert name in html and f">{pct}%</b>" in html

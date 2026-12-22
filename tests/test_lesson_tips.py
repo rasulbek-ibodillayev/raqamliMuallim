@@ -9,6 +9,7 @@ from app.extensions import db
 from app.models import Job, LessonState, Question
 from app.services import flow_content as fc
 from app.services import lesson_flow as lf
+from tests.conftest import read_all
 from tests.test_lesson_flow import _q, _setup
 
 
@@ -27,6 +28,7 @@ def test_yetishmagan_daraja_qoshnidan_va_ai(app, as_role):
             q.difficulty = "medium"                                    # A tipda qiyin savol qolmadi
         db.session.commit()
         lf.screen(uid, sid)
+        read_all(uid, sid)
         lf.act(uid, sid, MultiDict({"action": "test"}))
         qs = [db.session.get(Question, q) for q in db.session.get(LessonState, (uid, sid)).data["qs"]]
         assert len(qs) == len({q.id for q in qs}) == 6

@@ -326,6 +326,17 @@ window.rmPwGate = function (url) {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reveal); else reveal();
 
+  /* Formadan keyin sahifa #joy bilan qaytadi (masalan, ekspert qo'shgan material). O'tish animatsiyasi silliq surilishni
+     uzib qo'yadi va sahifa tepada qoladi — foydalanuvchi hali surmagan bo'lsa, o'sha joy darhol ko'rsatiladi. */
+  window.addEventListener("load", function () {
+    if (!location.hash) return;
+    setTimeout(function () {
+      var el = null;
+      try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* buzuq havola */ }
+      if (el && window.scrollY === 0 && el.getBoundingClientRect().top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: "instant", block: "start" });
+    }, 350);
+  });
+
   // Kichik bildirishnoma (toast)
   // rmToast(matn, [tugma matni, tugma bosilganda])
   window.rmToast = function (text, actionLabel, onAction) {

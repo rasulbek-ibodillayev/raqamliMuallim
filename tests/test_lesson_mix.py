@@ -12,6 +12,7 @@ from app.extensions import db
 from app.models import LessonState, Question
 from app.services import flow_content as fc
 from app.services import lesson_flow as lf
+from tests.conftest import read_all
 from tests.test_lesson_flow import _setup
 
 
@@ -51,6 +52,7 @@ def test_matnli_dars_testida_hamma_xil(app, as_role):
         uid = demo_user("user").id
         _tid, sid, _sid2 = _with_kinds()
         lf.screen(uid, sid)
+        read_all(uid, sid)
         lf.act(uid, sid, MultiDict({"action": "test"}))
         qs = db.session.get(LessonState, (uid, sid)).data["qs"]
         kinds = Counter(db.session.get(Question, q).type for q in qs)
@@ -65,6 +67,7 @@ def test_moslashtirish_savoli_oqimda(app, as_role):
         uid = demo_user("user").id
         _tid, sid, _sid2 = _with_kinds()
         lf.screen(uid, sid)
+        read_all(uid, sid)
         lf.act(uid, sid, MultiDict({"action": "test"}))
         st = db.session.get(LessonState, (uid, sid))
         ms = [type("Q", (), {"id": q.id, "data": dict(q.data), "answer": dict(q.answer)}) for q in db.session.scalars(
@@ -93,6 +96,11 @@ def test_moslashtirish_savoli_oqimda(app, as_role):
         assert bad["pairs"][0]["right"] == ms[1].data["right"][wrong[0]] and bad["pairs"][0]["mine"] == ms[1].data["right"][wrong[1]]
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
     assert "Sizning javobingiz" in html and ms[1].data["left"][0] in html
+    # 22.12: xato bandda o'quvchi javobi (qizil) va to'g'ri javob (yashil) alohida qatorda
+    assert html.count('class="ans-pair"') == 2
+    pair = html.split('class="ans-pair"')[1].split("</li>")[0]
+    bad_row, good_row = pair.split('class="ans ans-right"')
+    assert 'class="ans ans-wrong"' in bad_row and "Sizning javobingiz" in bad_row and "To‘g‘ri javob" in good_row
 
 
 @pytest.mark.usefixtures("fresh_content")
@@ -101,3 +109,15 @@ def test_moslashtirishda_bosh_javob(app, as_role):
     with app.app_context():
         assert lf._value("matching", MultiDict({"m0": "", "m1": ""}), 2) is None
         assert lf._value("matching", MultiDict({"m0": "1", "m1": "x"}), 2) == [1, None]
+
+
+def test_moslashtirish_tanlangan_javob_royxatdan_olinadi():
+    """22.12: dars testida ham, test pleyerida ham bitta rmMatch — tanlangan javob boshqa ro'yxatlardan olinadi, oxirgi juftlik
+    o'zi qo'yiladi. Funksiya ikkala sahifa yuklaydigan learner.js da."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent / "app"
+    for page in ("user/lesson_flow.html", "test/question.html"):
+        html = (root / "templates" / page).read_text(encoding="utf-8")
+        assert 'x-data="rmMatch()"' in html and '@change="sync($event)"' in html and '{% extends "layouts/focus.html" %}' in html
+    assert "js/learner.js" in (root / "templates/layouts/focus.html").read_text(encoding="utf-8")
+    assert "window.rmMatch = function" in (root / "static/js/learner.js").read_text(encoding="utf-8")

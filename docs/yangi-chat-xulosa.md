@@ -749,3 +749,19 @@ o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalar
 - Yopiq dars manzil orqali ham ochilmaydi (`views/user._lesson_states`): mavzu sahifasiga xabar bilan qaytaradi; o‘tilgan, boshlangan va testi tayyor bo‘lmagan darslar ochiq.
 - Testlar (22.12): to‘liq pytest 1607 o‘tdi, 2 yiqildi (ogohlantirishda tipsiz darslar tushib qolgan edi — tuzatildi; dolzarblik testida
   namuna kichik edi — 4000 ga oshirildi). Tuzatishdan keyin tegishli fayllar: 540 o‘tdi. To‘liq jarayon qayta yuritilmagan.
+
+## 2026-12-22 (kech): moslashtirish va darsdan qaytish (commit qilinmagan)
+- Moslashtirish: dars testida ham `rmMatch` (learner.js ga ko‘chirildi) — tanlangan javob boshqa ro‘yxatlardan olinadi, oxirgi juftlik
+  o‘zi qo‘yiladi. Natija uch joyda bitta `partials/match_result.html`: xato bandda qizil «Sizning javobingiz», yashil «To‘g‘ri javob».
+- Darsdan ortga va «Testdan chiqish» — kelingan ro‘yxatga (`session["lesson_back"]`: reja | mavzu, `views/user._lesson_back`).
+- Dars sahifasi yangi ko‘rinishda (foydalanuvchi namunasi — tarix sayti): material kartalari (`lesson_flow.parts_of` — bloklar sarlavhasiga qarab
+  bo‘linadi, matnlar o‘zgarmagan), har birida «O‘qib chiqdim» (`LessonState.data.read`, `mark_read`, `js/lesson-read.js`), o‘ngda «Dars jarayoni» va
+  «Dars testi» (`test_info`, `diagnosed`). Hamma material o‘qilmaguncha test ochilmaydi (server ham tekshiradi); yiqilsa — qayta o‘qiladi.
+  Video dars — birinchi material, tugmasi video tugagach ochiladi. Testlarda `tests/conftest.read_all`.
+- Ekspert dars sahifasi: «Dars materiallari» — o‘quvchidagi kartalar bilan bir xil bo‘linadi (`content_editor.materials`). Material qo‘shish (sarlavha + matn),
+  «Shu materialga qo‘shish» (jadval, rasm, kod …), materialni va blokni surish / o‘chirish (`/ekspert/material/<blok>`). Birinchi o‘zgarishda darsning
+  hamma blokiga chegara yoziladi (`data.part`), shunday darsni `dars-matn-yuklash` bosib ketmaydi. Takror yoki mashq bloki belgi bilan ko‘rinadi.
+- Dars testida savolning o‘zida «E’tiroz bildirish» (natijada ham qoladi); oyna — `objection_sheet` `obj_live` (javobni oshkor qilmaydi).
+- `core.js`: formadan keyin #joy ga tushadi (o‘tish animatsiyasi silliq surilishni uzib qo‘yar edi).
+- «Natijalarim»: uchta ko‘rsatkich (`attempts.totals`), tur bo‘yicha saralash (`oqim` va `lesson` — bitta «Dars testi») va jadval. «To‘g‘ri» — to‘liq
+  to‘g‘ri javoblar (`attempts.full_marks`, arxivdagilar ham), «Ball» — qisman ballar bilan. Telefonda qatorlar karta, saralash — ro‘yxat.

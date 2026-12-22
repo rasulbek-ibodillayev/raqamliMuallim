@@ -507,6 +507,8 @@ def _save_blocks(s: Subtopic, incoming, existing: dict[int, ContentBlock], actor
             data = _clean(kind, x.get("data") if isinstance(x.get("data"), dict) else {}, (b.data or {}) if b is not None else {})
         except EditError as e:
             raise EditError(f"{s.title}, {pos + 1}-{_('blok')}: {e}") from None
+        if b is not None and "part" in (b.data or {}):       # material chegarasi (22.12) — muharrirda ko'rinmaydi
+            data["part"] = b.data["part"]
         if b is None:
             b = ContentBlock(subtopic_id=s.id, kind=kind, position=pos, data=data, content_hash=_hash(kind, data), author_id=actor_id)
             db.session.add(b)
@@ -546,7 +548,7 @@ def save_block(subtopic_id: int, kind: str, fields: dict, actor_id: int, block_i
         raise EditError(_("Blok turi noto‘g‘ri"))
     old = (b.data or {}) if b is not None else {}
     data = _clean_fields(kind, fields, old)
-    data.update({k: old[k] for k in ("tur", "manba") if k in old})   # kelib chiqish belgilari (types_to_blocks, lesson_text)
+    data.update({k: old[k] for k in ("tur", "manba", "part") if k in old})   # kelib chiqish belgilari (types_to_blocks, lesson_text)
     if b is not None and old.get("say"):                     # eski ssenariy (o'qituvchi rejimi) endi kerak emas
         data.pop("say", None)
     if b is None:
@@ -565,25 +567,120 @@ def save_block(subtopic_id: int, kind: str, fields: dict, actor_id: int, block_i
     return b
 
 
-def delete_block(block_id: int, actor_id: int) -> None:
+# ---- Materiallar (22.12): o'quvchi ko'radigan kartalar. Tartib yoki tarkib o'zgarganda darsning hamma blokida chegara aniq
+# yoziladi (data.part, _store) — keyin sarlavha yoki blok o'zgarsa ham materiallar o'zidan-o'zi qo'shilib yoki bo'linib ketmaydi.
+
+def materials(subtopic_id: int) -> list[dict]:
+    """Ekspert dars sahifasi: o'quvchidagi bilan bir xil bo'lingan materiallar [{"id", "title", "blocks"}]; blok — lesson_blocks
+    dagi kabi, o'quvchiga ko'rsatilmaydigani hidden=True."""
+    from .lesson_flow import parts_of
+    return parts_of(lesson_blocks(subtopic_id), with_hidden=True)
+
+
+def _groups(subtopic_id: int) -> list[list[ContentBlock]]:
+    return [[db.session.get(ContentBlock, x["id"]) for x in p["blocks"]] for p in materials(subtopic_id)]
+
+
+def _store(subtopic_id: int, groups: list[list[ContentBlock]]) -> None:
+    """Tartib va material chegaralarini yozadi; yashirilgan (is_active = False) bloklar oxirida qoladi."""
+    from .lesson_flow import NO_MATERIAL
+    pos = 0
+    for g in groups:
+        head = next((b for b in g if b.kind not in NO_MATERIAL), None)
+        for b in g:
+            if (b.data or {}).get("part") is not (b is head):
+                b.data = {**(b.data or {}), "part": b is head}
+            b.position = pos
+            pos += 1
+    for b in db.session.scalars(select(ContentBlock).where(ContentBlock.subtopic_id == subtopic_id, ContentBlock.is_active.is_(False))
+                                .order_by(ContentBlock.position, ContentBlock.id)).all():
+        b.position = pos
+        pos += 1
+    db.session.flush()
+
+
+def _group_of(groups: list[list[ContentBlock]], block_id: int) -> int | None:
+    return next((i for i, g in enumerate(groups) if any(b.id == block_id for b in g)), None)
+
+
+def add_material(subtopic_id: int, fields: dict, actor_id: int) -> ContentBlock:
+    """Yangi material (oxiriga): sarlavha va matn shart; jadval, rasm, kod keyin shu materialga qo'shiladi."""
+    if not _s(fields, "title", 200):
+        raise EditError(_("Material sarlavhasini kiriting"))
+    groups = _groups(subtopic_id)
+    b = save_block(subtopic_id, "text", fields, actor_id)
+    _store(subtopic_id, groups + [[b]])
+    return b
+
+
+def add_to_material(subtopic_id: int, material_id: int, kind: str, fields: dict, actor_id: int) -> ContentBlock:
+    """Blokni shu materialning oxiriga qo'shadi (material_id — materialdagi istalgan blok)."""
+    groups = _groups(subtopic_id)
+    i = _group_of(groups, material_id)
+    if i is None:
+        raise EditError(_("Material topilmadi"))
+    b = save_block(subtopic_id, kind, fields, actor_id)
+    groups[i].append(b)
+    _store(subtopic_id, groups)
+    return b
+
+
+def move_material(block_id: int, step: int) -> None:
     b = db.session.get(ContentBlock, block_id)
-    if b is not None:
-        _audit(actor_id, "delete", "content_blocks", b.id, {"kind": b.kind})
-        db.session.delete(b)
+    groups = _groups(b.subtopic_id) if b is not None else []
+    i = _group_of(groups, block_id)
+    j = None if i is None else i + (1 if step > 0 else -1)
+    if j is not None and 0 <= j < len(groups):
+        groups[i], groups[j] = groups[j], groups[i]
+        _store(b.subtopic_id, groups)
 
 
-def move_block(block_id: int, step: int) -> None:
+def delete_material(block_id: int, actor_id: int) -> None:
+    """Material hamma bloklari bilan o'chiriladi."""
+    b = db.session.get(ContentBlock, block_id)
+    groups = _groups(b.subtopic_id) if b is not None else []
+    i = _group_of(groups, block_id)
+    if i is None:
+        return
+    sid, gone = b.subtopic_id, groups.pop(i)
+    for x in gone:
+        _audit(actor_id, "delete", "content_blocks", x.id, {"kind": x.kind})
+        db.session.delete(x)
+    _store(sid, groups)
+
+
+def delete_block(block_id: int, actor_id: int) -> None:
     b = db.session.get(ContentBlock, block_id)
     if b is None:
         return
-    rows = list(db.session.scalars(select(ContentBlock).where(ContentBlock.subtopic_id == b.subtopic_id)
-                                   .order_by(ContentBlock.position, ContentBlock.id)))
-    i = rows.index(b)
-    j = i + (1 if step > 0 else -1)
-    if 0 <= j < len(rows):
-        rows[i], rows[j] = rows[j], rows[i]
-        for k, x in enumerate(rows):
-            x.position = k
+    sid, groups = b.subtopic_id, _groups(b.subtopic_id)
+    _audit(actor_id, "delete", "content_blocks", b.id, {"kind": b.kind})
+    db.session.delete(b)
+    _store(sid, [g for g in ([x for x in g if x is not b] for g in groups) if g])
+
+
+def move_block(block_id: int, step: int) -> None:
+    """Material ichida bir qadam; chetdagi blok qo'shni materialga o'tadi: tepaga — oldingisining oxiriga, pastga —
+    keyingisining birinchi blokidan (sarlavhasidan) keyin."""
+    b = db.session.get(ContentBlock, block_id)
+    if b is None:
+        return
+    groups = _groups(b.subtopic_id)
+    i = _group_of(groups, block_id)
+    if i is None:
+        return
+    g = groups[i]
+    k = g.index(b)
+    j = k + (1 if step > 0 else -1)
+    if 0 <= j < len(g):
+        g[k], g[j] = g[j], g[k]
+    elif step < 0 and i > 0:
+        groups[i - 1].append(g.pop(k))
+    elif step > 0 and i + 1 < len(groups):
+        groups[i + 1].insert(1, g.pop(k))
+    else:
+        return
+    _store(b.subtopic_id, [x for x in groups if x])
 
 
 def types_to_blocks(subtopic_ids=None, actor_id: int | None = None) -> dict:

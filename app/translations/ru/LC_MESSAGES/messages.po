@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raqamliMuallim VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 16:47+0500\n"
+"POT-Creation-Date: 2026-12-22 19:39+0500\n"
 "PO-Revision-Date: 2026-11-17 20:04+0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -118,14 +118,14 @@ msgstr "Главная"
 #: app/mock.py:32 app/templates/admin/settings.html:15
 #: app/templates/admin/settings.html:31 app/templates/test/exam_result.html:65
 #: app/templates/user/lesson_topic.html:7 app/templates/user/plan.html:2
-#: app/templates/user/plan.html:12
+#: app/templates/user/plan.html:12 app/views/user.py:273
 msgid "O‘quv reja"
 msgstr "Учебный план"
 
 #: app/mock.py:33 app/templates/test/exam_result.html:64
 #: app/templates/test/result.html:93 app/templates/user/more.html:10
 #: app/templates/user/result_detail.html:3 app/templates/user/results.html:2
-#: app/templates/user/results.html:8
+#: app/templates/user/results.html:13
 msgid "Natijalarim"
 msgstr "Мои результаты"
 
@@ -653,10 +653,10 @@ msgstr ""
 msgid "Qiymat"
 msgstr ""
 
-#: app/services/admin_stats.py:158 app/templates/expert/lesson_page.html:57
-#: app/templates/expert/lesson_page.html:77
-#: app/templates/expert/lesson_page.html:166
-#: app/templates/expert/lesson_page.html:174
+#: app/services/admin_stats.py:158 app/templates/expert/lesson_page.html:58
+#: app/templates/expert/lesson_page.html:78
+#: app/templates/expert/lesson_page.html:202
+#: app/templates/expert/lesson_page.html:210
 #: app/templates/expert/type_edit.html:39 app/templates/test/exam.html:129
 #: app/templates/user/objections.html:50
 msgid "Izoh"
@@ -970,21 +970,29 @@ msgstr ""
 msgid "Blok noto‘g‘ri"
 msgstr "Неверный блок"
 
-#: app/services/content_editor.py:505 app/services/content_editor.py:546
+#: app/services/content_editor.py:505 app/services/content_editor.py:548
 msgid "Blok turi noto‘g‘ri"
 msgstr "Неверный тип блока"
 
-#: app/services/content_editor.py:509 app/templates/expert/lesson_page.html:104
+#: app/services/content_editor.py:509
 msgid "blok"
 msgstr "блок."
 
-#: app/services/content_editor.py:543
+#: app/services/content_editor.py:545
 msgid "Blok topilmadi"
 msgstr "Блок не найден"
 
-#: app/services/content_editor.py:555
+#: app/services/content_editor.py:557
 msgid "Bloklar juda ko‘p"
 msgstr "Слишком много блоков"
+
+#: app/services/content_editor.py:609
+msgid "Material sarlavhasini kiriting"
+msgstr "Введите заголовок материала"
+
+#: app/services/content_editor.py:621
+msgid "Material topilmadi"
+msgstr "Материал не найден"
 
 #: app/services/figures.py:63
 msgid "ha"
@@ -1110,7 +1118,7 @@ msgstr ""
 "Ссылка для установки пароля (действует 72 часа):\n"
 "%(l)s"
 
-#: app/services/media.py:121 app/templates/expert/lesson_page.html:60
+#: app/services/media.py:121 app/templates/expert/lesson_page.html:61
 #: app/templates/expert/type_edit.html:55
 msgid "Sxema (Mermaid)"
 msgstr "Схема (Mermaid)"
@@ -1215,7 +1223,7 @@ msgid "Xulosani yozing: u e’tiroz bildirganlarga yuboriladi"
 msgstr ""
 
 #: app/services/objections.py:66 app/services/objections.py:80
-#: app/templates/base.html:45 app/views/expert.py:507 app/views/user.py:449
+#: app/templates/base.html:45 app/views/expert.py:507 app/views/user.py:473
 msgid "Savol topilmadi"
 msgstr ""
 
@@ -1318,7 +1326,7 @@ msgstr ""
 msgid "%(n)s kunda 1 mavzu"
 msgstr ""
 
-#: app/services/plan.py:367 app/views/user.py:160
+#: app/services/plan.py:367 app/views/user.py:161
 msgid "Majburiy nazorat testini boshlash"
 msgstr ""
 
@@ -1378,12 +1386,12 @@ msgstr ""
 msgid "Navbatdagi dars — «%(n)s». O‘qib bo‘lgach, dars testini topshiring."
 msgstr ""
 
-#: app/services/plan.py:388 app/views/user.py:156
+#: app/services/plan.py:388 app/views/user.py:157
 msgid "Darsni davom ettirish"
 msgstr "Продолжить урок"
 
 #: app/services/plan.py:390 app/templates/test/result.html:91
-#: app/views/user.py:158
+#: app/views/user.py:159
 msgid "Keyingi mavzu"
 msgstr "Следующая тема"
 
@@ -1397,10 +1405,10 @@ msgstr ""
 msgid "Majburiy"
 msgstr ""
 
-#: app/services/plan.py:404
+#: app/services/plan.py:404 app/templates/user/lesson_flow.html:186
 #, python-format
 msgid "%(n)s-dars"
-msgstr ""
+msgstr "Урок %(n)s"
 
 #: app/services/plan.py:407 app/templates/user/plan.html:164
 #: app/templates/user/plan.html:172
@@ -1447,10 +1455,9 @@ msgstr ""
 #: app/services/settings.py:29 app/services/settings.py:30
 #: app/services/settings.py:31 app/services/settings.py:32
 #: app/templates/admin/experts.html:16 app/templates/user/lesson.html:19
-#: app/templates/user/lesson.html:166 app/templates/user/lesson_flow.html:149
+#: app/templates/user/lesson.html:166 app/templates/user/lesson_flow.html:151
 #: app/templates/user/plan.html:57 app/templates/user/plan.html:165
 #: app/templates/user/plan.html:170 app/templates/user/result_detail.html:12
-#: app/templates/user/results.html:36
 msgid "savol"
 msgstr ""
 
@@ -1820,7 +1827,7 @@ msgstr "Выберите «Установить приложение» в мен
 msgid "Yechimni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring"
 msgstr ""
 
-#: app/templates/base.html:47 app/templates/expert/lesson_page.html:181
+#: app/templates/base.html:47 app/templates/expert/lesson_page.html:217
 msgid "Manba:"
 msgstr "Источник:"
 
@@ -1892,7 +1899,7 @@ msgid "AI’dan so‘rash"
 msgstr "Спросить у AI"
 
 #: app/templates/base.html:59 app/templates/partials/answer_review.html:18
-#: app/templates/user/lesson_flow.html:141 app/views/user.py:521
+#: app/templates/user/lesson_flow.html:143 app/views/user.py:545
 msgid "Umumiy"
 msgstr "Общее"
 
@@ -1983,7 +1990,7 @@ msgstr "Эта часть закончилась. Всё понятно?"
 
 #: app/templates/base.html:70 app/templates/test/exam.html:141
 #: app/templates/test/question.html:50 app/templates/test/question.html:147
-#: app/templates/user/lesson_flow.html:113
+#: app/templates/user/lesson_flow.html:115
 #: app/templates/user/lesson_topic.html:26 app/templates/user/plan.html:125
 #: app/templates/user/tests.html:38 app/templates/user/tests.html:40
 #: app/templates/user/tests.html:116
@@ -2011,9 +2018,9 @@ msgid "To‘g‘ri!"
 msgstr "Верно!"
 
 #: app/templates/base.html:72 app/templates/test/question.html:114
-#: app/templates/test/question.html:129 app/templates/user/lesson_flow.html:48
-#: app/templates/user/lesson_flow.html:150
-#: app/templates/user/lesson_flow.html:175
+#: app/templates/test/question.html:129 app/templates/user/lesson_flow.html:49
+#: app/templates/user/lesson_flow.html:152
+#: app/templates/user/lesson_flow.html:170
 msgid "Bilmayman"
 msgstr "Не знаю"
 
@@ -2030,7 +2037,7 @@ msgstr "Правильный ответ: %(a)s"
 #: app/templates/base.html:72 app/templates/expert/editor.html:72
 #: app/templates/expert/editor.html:76 app/templates/expert/editor.html:81
 #: app/templates/user/profile.html:30 app/templates/user/profile.html:34
-#: app/views/user.py:209
+#: app/views/user.py:210
 msgid "Tanlang"
 msgstr "Выберите"
 
@@ -2052,13 +2059,13 @@ msgstr "Показать ответ"
 msgid "To‘g‘ri javob ko‘rsatildi. Uni diqqat bilan ko‘rib chiqing."
 msgstr "Показан правильный ответ. Внимательно разберите его."
 
-#: app/templates/base.html:72 app/templates/expert/lesson_page.html:111
-#: app/templates/expert/lesson_page.html:154 app/templates/expert/types.html:13
+#: app/templates/base.html:72 app/templates/expert/lesson_page.html:139
+#: app/templates/expert/lesson_page.html:190 app/templates/expert/types.html:13
 msgid "Yuqoriga"
 msgstr "Вверх"
 
-#: app/templates/base.html:72 app/templates/expert/lesson_page.html:111
-#: app/templates/expert/lesson_page.html:154 app/templates/expert/types.html:13
+#: app/templates/base.html:72 app/templates/expert/lesson_page.html:140
+#: app/templates/expert/lesson_page.html:190 app/templates/expert/types.html:13
 msgid "Pastga"
 msgstr "Вниз"
 
@@ -2112,9 +2119,10 @@ msgstr "На этом устройстве нет узбекского голо�
 msgid "Yangi attestatsiya, repetitsiya yoki demo test faylini yuklang. Tizim savollarni ajratadi, mos darsga bog‘laydi va yechadi; ekspert tasdiqlagach ular bankka qo‘shiladi."
 msgstr ""
 
-#: app/templates/admin/att.html:10
+#: app/templates/admin/att.html:10 app/templates/user/results.html:48
+#: app/templates/user/results.html:57
 msgid "Tahlil"
-msgstr ""
+msgstr "Разбор"
 
 #: app/templates/admin/att.html:13 app/templates/admin/att_stats.html:7
 msgid "Fayl yuklash"
@@ -2174,7 +2182,7 @@ msgstr "Сессия"
 
 #: app/templates/admin/att.html:34 app/templates/admin/user_detail.html:79
 #: app/templates/test/result.html:2 app/templates/user/errors.html:51
-#: app/templates/user/lesson.html:91
+#: app/templates/user/lesson.html:91 app/templates/user/results.html:47
 msgid "Natija"
 msgstr "Результат"
 
@@ -2319,7 +2327,7 @@ msgstr ""
 
 #: app/templates/admin/att_stats.html:43 app/templates/expert/editor.html:79
 #: app/templates/expert/lesson_questions.html:4
-#: app/templates/expert/queue.html:42 app/templates/user/lesson_flow.html:199
+#: app/templates/expert/queue.html:42
 msgid "Dars"
 msgstr ""
 
@@ -2328,7 +2336,7 @@ msgid "Dolzarblik"
 msgstr ""
 
 #: app/templates/admin/att_stats.html:43 app/templates/test/question.html:122
-#: app/templates/test/question.html:123
+#: app/templates/test/question.html:123 app/templates/user/lesson_flow.html:260
 msgid "Savollar"
 msgstr "Вопросы"
 
@@ -2337,13 +2345,14 @@ msgid "Oxirgi natijalar"
 msgstr ""
 
 #: app/templates/admin/att_stats.html:49
-#: app/templates/admin/user_detail.html:79
+#: app/templates/admin/user_detail.html:79 app/templates/user/results.html:48
 msgid "Sana"
-msgstr ""
+msgstr "Дата"
 
-#: app/templates/admin/att_stats.html:49
+#: app/templates/admin/att_stats.html:49 app/templates/user/results.html:48
+#: app/templates/user/results.html:55
 msgid "Ball"
-msgstr ""
+msgstr "Баллы"
 
 #: app/templates/admin/att_stats.html:49
 msgid "Sayt"
@@ -2540,9 +2549,9 @@ msgid "O‘zgarishlar faqat yangi boshlangan testlarga ta’sir qiladi."
 msgstr ""
 
 #: app/templates/admin/settings.html:10 app/templates/expert/editor.html:227
-#: app/templates/expert/lesson_page.html:98
-#: app/templates/expert/lesson_page.html:125
-#: app/templates/expert/lesson_page.html:167
+#: app/templates/expert/lesson_page.html:99
+#: app/templates/expert/lesson_page.html:150
+#: app/templates/expert/lesson_page.html:203
 #: app/templates/expert/type_edit.html:68
 #: app/templates/partials/account.html:19
 #: app/templates/partials/contact_change.html:89
@@ -2635,10 +2644,10 @@ msgid "90%% va undan yuqori"
 msgstr ""
 
 #: app/templates/admin/settings.html:47 app/templates/user/lesson.html:17
-#: app/templates/user/lesson.html:19 app/templates/user/lesson_flow.html:85
-#: app/templates/user/plan.html:57
+#: app/templates/user/lesson.html:19 app/templates/user/lesson_flow.html:87
+#: app/templates/user/lesson_flow.html:257 app/templates/user/plan.html:57
 msgid "Dars testi"
-msgstr ""
+msgstr "Тест урока"
 
 #: app/templates/admin/settings.html:47
 msgid "3 savol"
@@ -2836,8 +2845,8 @@ msgid "Havolani faqat shu o‘qituvchining o‘ziga yuboring. Sahifa yangilansa,
 msgstr ""
 
 #: app/templates/admin/user_detail.html:12
-#: app/templates/expert/lesson_page.html:165
-#: app/templates/expert/lesson_page.html:173
+#: app/templates/expert/lesson_page.html:201
+#: app/templates/expert/lesson_page.html:209
 msgid "Havola"
 msgstr "Ссылка"
 
@@ -2912,8 +2921,9 @@ msgid "ta oxirgi"
 msgstr ""
 
 #: app/templates/admin/user_detail.html:79 app/templates/user/plan.html:108
+#: app/templates/user/results.html:47
 msgid "Test"
-msgstr ""
+msgstr "Тест"
 
 #: app/templates/admin/user_detail.html:79
 #: app/templates/expert/objections.html:96
@@ -3139,6 +3149,7 @@ msgid "Raqam bo‘yicha sertifikat haqiqiyligini bilib oling"
 msgstr "Проверьте подлинность сертификата по номеру"
 
 #: app/templates/auth/guest.html:20 app/templates/user/diagnostic.html:2
+#: app/templates/user/lesson_flow.html:255
 msgid "Diagnostika"
 msgstr "Диагностика"
 
@@ -3849,7 +3860,7 @@ msgstr "Ошибка на нашей стороне. Ваши ответы и п
 #: app/templates/errors/error.html:15
 #: app/templates/partials/answer_review.html:34
 #: app/templates/partials/calculator.html:10
-#: app/templates/user/lesson_flow.html:150
+#: app/templates/user/lesson_flow.html:152
 msgid "Xato"
 msgstr "Ошибка"
 
@@ -3896,8 +3907,8 @@ msgid "To‘g‘ri javob:"
 msgstr "Правильный ответ:"
 
 #: app/templates/expert/_question_card.html:21
-#: app/templates/expert/lesson_page.html:121
-#: app/templates/expert/lesson_page.html:162 app/templates/expert/queue.html:48
+#: app/templates/expert/lesson_page.html:146
+#: app/templates/expert/lesson_page.html:198 app/templates/expert/queue.html:48
 #: app/templates/user/notes.html:38
 msgid "Tahrirlash"
 msgstr ""
@@ -3907,8 +3918,8 @@ msgid "Savol o‘chirilsinmi?"
 msgstr ""
 
 #: app/templates/expert/_question_card.html:27
-#: app/templates/expert/lesson_page.html:116
-#: app/templates/expert/lesson_page.html:159
+#: app/templates/expert/lesson_page.html:141
+#: app/templates/expert/lesson_page.html:195
 #: app/templates/expert/type_edit.html:29 app/templates/expert/types.html:22
 #: app/templates/partials/offline_list.html:9
 #: app/templates/partials/offline_pack.html:16 app/templates/user/notes.html:39
@@ -4017,8 +4028,8 @@ msgid "Kod va natija"
 msgstr ""
 
 #: app/templates/expert/editor.html:114 app/templates/expert/editor.html:174
-#: app/templates/expert/lesson_page.html:72
-#: app/templates/expert/lesson_page.html:76
+#: app/templates/expert/lesson_page.html:73
+#: app/templates/expert/lesson_page.html:77
 #: app/templates/expert/type_edit.html:40
 #: app/templates/expert/type_edit.html:61 app/templates/partials/blocks.html:41
 #: app/templates/user/notes.html:74
@@ -4084,7 +4095,7 @@ msgid "Rasm tavsifi (ko‘zi ojizlar uchun)"
 msgstr ""
 
 #: app/templates/expert/editor.html:140
-#: app/templates/expert/lesson_page.html:56
+#: app/templates/expert/lesson_page.html:57
 msgid "Rasm tavsifi"
 msgstr "Описание изображения"
 
@@ -4102,7 +4113,7 @@ msgstr ""
 
 #: app/templates/expert/editor.html:146
 #: app/templates/expert/lesson_page.html:48
-#: app/templates/expert/lesson_page.html:64
+#: app/templates/expert/lesson_page.html:65
 #: app/templates/expert/type_edit.html:24
 #: app/templates/expert/type_edit.html:34
 #: app/templates/expert/type_edit.html:55
@@ -4119,7 +4130,7 @@ msgid "Ustun"
 msgstr ""
 
 #: app/templates/expert/editor.html:150
-#: app/templates/expert/lesson_page.html:65
+#: app/templates/expert/lesson_page.html:66
 #: app/templates/expert/type_edit.html:36
 msgid "Birinchi qator — sarlavha"
 msgstr "Первая строка — заголовок"
@@ -4218,10 +4229,11 @@ msgstr ""
 
 #: app/templates/expert/editor.html:202 app/templates/expert/queue.html:82
 #: app/templates/partials/answer_review.html:50
-#: app/templates/partials/answer_review.html:67
+#: app/templates/partials/answer_review.html:59
+#: app/templates/partials/match_result.html:12
 #: app/templates/user/discussion.html:12
-#: app/templates/user/lesson_flow.html:160
-#: app/templates/user/lesson_flow.html:176
+#: app/templates/user/lesson_flow.html:162
+#: app/templates/user/lesson_flow.html:171
 msgid "To‘g‘ri javob"
 msgstr "Правильный ответ"
 
@@ -4296,7 +4308,8 @@ msgid "AI bilan yangi tur qoralamasi"
 msgstr "Черновик нового типа с ИИ"
 
 #: app/templates/expert/lesson_page.html:48
-#: app/templates/expert/lesson_page.html:52
+#: app/templates/expert/lesson_page.html:53
+#: app/templates/expert/lesson_page.html:175
 #: app/templates/expert/type_edit.html:24
 #: app/templates/expert/type_edit.html:32
 #: app/templates/expert/type_edit.html:54
@@ -4329,211 +4342,267 @@ msgstr "Среда кода"
 msgid "Eslatma"
 msgstr "Памятка"
 
-#: app/templates/expert/lesson_page.html:51
-#: app/templates/expert/lesson_page.html:59
-#: app/templates/expert/lesson_page.html:63
-#: app/templates/expert/lesson_page.html:67
-#: app/templates/expert/lesson_page.html:70
-#: app/templates/expert/lesson_page.html:74 app/templates/user/notes.html:70
+#: app/templates/expert/lesson_page.html:52
+#: app/templates/expert/lesson_page.html:60
+#: app/templates/expert/lesson_page.html:64
+#: app/templates/expert/lesson_page.html:68
+#: app/templates/expert/lesson_page.html:71
+#: app/templates/expert/lesson_page.html:75 app/templates/user/notes.html:70
 msgid "Sarlavha (ixtiyoriy)"
 msgstr "Заголовок (необязательно)"
 
-#: app/templates/expert/lesson_page.html:51
-#: app/templates/expert/lesson_page.html:59
-#: app/templates/expert/lesson_page.html:63
-#: app/templates/expert/lesson_page.html:67
-#: app/templates/expert/lesson_page.html:70
-#: app/templates/expert/lesson_page.html:74
+#: app/templates/expert/lesson_page.html:52
+#: app/templates/expert/lesson_page.html:60
+#: app/templates/expert/lesson_page.html:64
+#: app/templates/expert/lesson_page.html:68
+#: app/templates/expert/lesson_page.html:71
+#: app/templates/expert/lesson_page.html:75
 #: app/templates/expert/type_edit.html:30
 #: app/templates/expert/type_edit.html:56
 msgid "Sarlavha"
 msgstr "Заголовок"
 
-#: app/templates/expert/lesson_page.html:52
+#: app/templates/expert/lesson_page.html:53
 msgid "Matn. Xatboshilar orasida bo‘sh qator"
 msgstr "Текст. Абзацы разделяйте пустой строкой"
 
-#: app/templates/expert/lesson_page.html:55
+#: app/templates/expert/lesson_page.html:56
 msgid "Rasm fayli"
 msgstr "Файл изображения"
 
-#: app/templates/expert/lesson_page.html:56
+#: app/templates/expert/lesson_page.html:57
 msgid "Rasm tavsifi (ko‘zi ojizlar uchun, shart)"
 msgstr "Описание изображения (для незрячих, обязательно)"
 
-#: app/templates/expert/lesson_page.html:57
-#: app/templates/expert/lesson_page.html:166
+#: app/templates/expert/lesson_page.html:58
+#: app/templates/expert/lesson_page.html:202
 #: app/templates/expert/type_edit.html:39
 #: app/templates/partials/objection_sheet.html:28
 #: app/templates/test/exam.html:129
 msgid "Izoh (ixtiyoriy)"
 msgstr "Комментарий (необязательно)"
 
-#: app/templates/expert/lesson_page.html:61
+#: app/templates/expert/lesson_page.html:62
 msgid "Sxema tavsifi"
 msgstr "Описание схемы"
 
-#: app/templates/expert/lesson_page.html:64
+#: app/templates/expert/lesson_page.html:65
 msgid "Har qator — yangi satr, ustunlar | bilan"
 msgstr "Каждая строка — с новой строки, столбцы через |"
 
-#: app/templates/expert/lesson_page.html:68
+#: app/templates/expert/lesson_page.html:69
 msgid "Formula (TeX)"
 msgstr "Формула (TeX)"
 
-#: app/templates/expert/lesson_page.html:71
-#: app/templates/expert/lesson_page.html:75
+#: app/templates/expert/lesson_page.html:72
+#: app/templates/expert/lesson_page.html:76
 msgid "Dasturlash tili"
 msgstr "Язык программирования"
 
-#: app/templates/expert/lesson_page.html:77
+#: app/templates/expert/lesson_page.html:78
 msgid "Izoh (ixtiyoriy): nima qilib ko‘rish kerak"
 msgstr ""
 
-#: app/templates/expert/lesson_page.html:78
+#: app/templates/expert/lesson_page.html:79
 msgid "O‘quvchi kodni o‘zgartirib, shu yerda ishga tushiradi."
 msgstr ""
 
-#: app/templates/expert/lesson_page.html:83
+#: app/templates/expert/lesson_page.html:84
 msgid "Dars turi"
 msgstr "Тип урока"
 
-#: app/templates/expert/lesson_page.html:84
+#: app/templates/expert/lesson_page.html:85
 msgid "video va matnli dars"
 msgstr "видео- и текстовый урок"
 
-#: app/templates/expert/lesson_page.html:84
+#: app/templates/expert/lesson_page.html:85
 #: app/templates/user/lesson_topic.html:24
 msgid "matnli dars"
 msgstr "текстовый урок"
 
-#: app/templates/expert/lesson_page.html:85
+#: app/templates/expert/lesson_page.html:86
 msgid "Dars testi: attestatsiya savoli va har tipdan (A, B, C …) Oson, O‘rta va Qiyin darajadagi bittadan savol."
 msgstr "Тест урока: вопрос аттестации и по одному вопросу уровней Лёгкий, Средний и Сложный из каждого типа (A, B, C …)."
 
-#: app/templates/expert/lesson_page.html:86
-msgid "O‘quvchi video darsni (va pastdagi matnni) ko‘rib bo‘lgach testni oladi. Hammasi to‘g‘ri — keyingi dars; aks holda videoni qayta ko‘radi va yangi test oladi (savollar takrorlanmaydi)."
-msgstr "Посмотрев видеоурок (и текст ниже), ученик проходит тест. Всё верно — следующий урок; иначе снова смотрит видео и получает новый тест (вопросы не повторяются)."
-
 #: app/templates/expert/lesson_page.html:87
-#, python-format
-msgid "O‘quvchi dars matnini o‘qib, «O‘qib tugatdim»ni bosadi va testni oladi. %(p)s%% va undan yuqori — keyingi dars; aks holda darsni qayta o‘qiydi. Savollar takrorlanishi mumkin, variantlar joyi aralashtiriladi."
-msgstr "Ученик читает текст урока, нажимает «Прочитал» и проходит тест. %(p)s%% и выше — следующий урок; иначе перечитывает урок. Вопросы могут повторяться, варианты перемешиваются."
+msgid "O‘quvchi videoni ko‘rib, pastdagi materiallarni o‘qib bo‘lgach test ochiladi. Hammasi to‘g‘ri — keyingi dars; aks holda videoni qayta ko‘radi va yangi test oladi (savollar takrorlanmaydi)."
+msgstr "Тест открывается, когда ученик посмотрит видео и прочитает материалы ниже. Всё верно — следующий урок; иначе он пересматривает видео и получает новый тест (вопросы не повторяются)."
 
 #: app/templates/expert/lesson_page.html:88
+#, python-format
+msgid "O‘quvchi har materialni o‘qib «O‘qib chiqdim»ni bosadi, hammasi o‘qilgach test ochiladi. %(p)s%% va undan yuqori — keyingi dars; aks holda darsni qayta o‘qiydi. Savollar takrorlanishi mumkin, variantlar joyi aralashtiriladi."
+msgstr "Ученик читает каждый материал и нажимает «Прочитано»; после всех открывается тест. %(p)s%% и выше — следующий урок; иначе урок читается заново. Вопросы могут повторяться, варианты перемешиваются."
+
+#: app/templates/expert/lesson_page.html:89
 msgid "YouTube havolasi bog‘lansa, dars video darsga aylanadi."
 msgstr "Если привязать ссылку YouTube, урок станет видеоуроком."
 
-#: app/templates/expert/lesson_page.html:92
-#: app/templates/user/lesson_flow.html:191
+#: app/templates/expert/lesson_page.html:93
+#: app/templates/user/lesson_flow.html:214
 msgid "Video dars"
 msgstr "Видеоурок"
 
-#: app/templates/expert/lesson_page.html:93
+#: app/templates/expert/lesson_page.html:94
 msgid "bog‘langan"
 msgstr "привязано"
 
-#: app/templates/expert/lesson_page.html:93
+#: app/templates/expert/lesson_page.html:94
 msgid "bog‘lanmagan"
 msgstr "не привязано"
 
-#: app/templates/expert/lesson_page.html:97
+#: app/templates/expert/lesson_page.html:98
 msgid "YouTube havolasi"
 msgstr "Ссылка YouTube"
 
-#: app/templates/expert/lesson_page.html:99
+#: app/templates/expert/lesson_page.html:100
 msgid "Video darsdan olib tashlansinmi? Dars matnli darsga aylanadi."
 msgstr "Убрать видео из урока? Урок станет текстовым."
 
-#: app/templates/expert/lesson_page.html:100
+#: app/templates/expert/lesson_page.html:101
 msgid "Videoni olib tashlash"
 msgstr "Убрать видео"
 
-#: app/templates/expert/lesson_page.html:104
-msgid "Dars matni"
-msgstr "Текст урока"
+#: app/templates/expert/lesson_page.html:118
+msgid "Dars materiallari"
+msgstr "Материалы урока"
 
-#: app/templates/expert/lesson_page.html:105
-msgid "Matn, rasm, chizma, jadval, formula va dastur kodi. O‘quvchi shu tartibda o‘qiydi."
-msgstr ""
+#: app/templates/expert/lesson_page.html:119
+msgid "O‘quvchi darsni shu kartalar ko‘rinishida va shu tartibda o‘qiydi, har birida «O‘qib chiqdim»ni bosadi."
+msgstr "Ученик читает урок в виде этих карточек и в этом порядке, на каждой нажимает «Прочитано»."
 
-#: app/templates/expert/lesson_page.html:115
+#: app/templates/expert/lesson_page.html:120
+msgid "1-material — yuqoridagi video."
+msgstr "Материал 1 — видео выше."
+
+#: app/templates/expert/lesson_page.html:125
+#: app/templates/expert/lesson_page.html:171
+#: app/templates/user/lesson_flow.html:214
+#: app/templates/user/lesson_flow.html:224
+#, python-format
+msgid "%(n)s-material"
+msgstr "Материал %(n)s"
+
+#: app/templates/expert/lesson_page.html:127
+msgid "Materialni yuqoriga"
+msgstr "Материал выше"
+
+#: app/templates/expert/lesson_page.html:127
+msgid "Materialni pastga"
+msgstr "Материал ниже"
+
+#: app/templates/expert/lesson_page.html:128
+msgid "Materialni o‘chirish"
+msgstr "Удалить материал"
+
+#: app/templates/expert/lesson_page.html:128
+msgid "Material ichidagi hamma narsa bilan o‘chirilsinmi?"
+msgstr "Удалить материал со всем содержимым?"
+
+#: app/templates/expert/lesson_page.html:136
+msgid "takror yoki mashq — o‘quvchiga ko‘rsatilmaydi"
+msgstr "повтор или упражнение — ученику не показывается"
+
+#: app/templates/expert/lesson_page.html:139
+msgid "Oldingi materialga o‘tkazish"
+msgstr "Перенести в предыдущий материал"
+
+#: app/templates/expert/lesson_page.html:140
+msgid "Keyingi materialga o‘tkazish"
+msgstr "Перенести в следующий материал"
+
+#: app/templates/expert/lesson_page.html:141
 msgid "Blok o‘chirilsinmi?"
 msgstr "Удалить блок?"
 
-#: app/templates/expert/lesson_page.html:129
-msgid "Dars matni hali yo‘q. Pastdan blok qo‘shing."
-msgstr "Текста урока пока нет. Добавьте блок ниже."
+#: app/templates/expert/lesson_page.html:154
+msgid "Shu materialga qo‘shish"
+msgstr "Добавить в этот материал"
 
-#: app/templates/expert/lesson_page.html:132
-msgid "Blok qo‘shish"
-msgstr "Добавить блок"
-
-#: app/templates/expert/lesson_page.html:139
-#: app/templates/expert/lesson_page.html:175
+#: app/templates/expert/lesson_page.html:161
+#: app/templates/expert/lesson_page.html:211
 #: app/templates/partials/calculator.html:25
 msgid "Qo‘shish"
 msgstr "Сложение"
 
-#: app/templates/expert/lesson_page.html:147
-#: app/templates/user/lesson_flow.html:208
+#: app/templates/expert/lesson_page.html:167
+msgid "Darsda hali material yo‘q. Pastdan birinchisini qo‘shing."
+msgstr "В уроке пока нет материалов. Добавьте первый ниже."
+
+#: app/templates/expert/lesson_page.html:172
+msgid "Yangi material qo‘shish"
+msgstr "Новый материал"
+
+#: app/templates/expert/lesson_page.html:173
+msgid "Material sarlavhasi"
+msgstr "Заголовок материала"
+
+#: app/templates/expert/lesson_page.html:177
+msgid "Xatboshilar orasida bo‘sh qator qoldiring. «- » bilan boshlangan qatorlar ro‘yxat bo‘ladi, **qalin** — qalin yozuv. Jadval, rasm, sxema yoki kodni material qo‘shilgach uning ichida qo‘shasiz."
+msgstr "Между абзацами оставляйте пустую строку. Строки, начинающиеся с «- », станут списком, **жирный** — жирный текст. Таблицу, рисунок, схему или код добавите внутри материала после его создания."
+
+#: app/templates/expert/lesson_page.html:178
+msgid "Material qo‘shish"
+msgstr "Добавить материал"
+
+#: app/templates/expert/lesson_page.html:183
+#: app/templates/user/lesson_flow.html:234
 msgid "Qo‘shimcha manbalar"
 msgstr "Дополнительные материалы"
 
-#: app/templates/expert/lesson_page.html:158
+#: app/templates/expert/lesson_page.html:194
 msgid "Manba o‘chirilsinmi?"
 msgstr "Удалить материал?"
 
-#: app/templates/expert/lesson_page.html:164
-#: app/templates/expert/lesson_page.html:172
+#: app/templates/expert/lesson_page.html:200
+#: app/templates/expert/lesson_page.html:208
 msgid "Manba nomi"
 msgstr "Название материала"
 
-#: app/templates/expert/lesson_page.html:171
+#: app/templates/expert/lesson_page.html:207
 msgid "Manba qo‘shish"
 msgstr "Добавить материал"
 
-#: app/templates/expert/lesson_page.html:172
+#: app/templates/expert/lesson_page.html:208
 msgid "Nomi, masalan: «Mantiqiy amallar» maqolasi"
 msgstr "Название, например: статья «Логические операции»"
 
-#: app/templates/expert/lesson_page.html:174
+#: app/templates/expert/lesson_page.html:210
 msgid "Izoh (ixtiyoriy): PDF, video, sayt…"
 msgstr "Примечание (необязательно): PDF, видео, сайт…"
 
-#: app/templates/expert/lesson_page.html:179
+#: app/templates/expert/lesson_page.html:215
 #: app/templates/expert/lesson_questions.html:17
 #: app/templates/expert/queue.html:44
 msgid "Attestatsiya savoli"
 msgstr "Вопрос аттестации"
 
-#: app/templates/expert/lesson_page.html:181
+#: app/templates/expert/lesson_page.html:217
 msgid "Video darsning birinchi testida birinchi savol shu bo‘ladi."
 msgstr "В первом тесте видеоурока это будет первый вопрос."
 
-#: app/templates/expert/lesson_page.html:184
+#: app/templates/expert/lesson_page.html:220
 msgid "Bu darsda attestatsiya savoli yo‘q."
 msgstr "В уроке нет вопроса аттестации."
 
-#: app/templates/expert/lesson_page.html:192
+#: app/templates/expert/lesson_page.html:228
 #: app/templates/expert/lesson_questions.html:11
 msgid "Darsning barcha savollari"
 msgstr "Все вопросы урока"
 
-#: app/templates/expert/lesson_page.html:193
+#: app/templates/expert/lesson_page.html:229
 #, python-format
 msgid "%(n)s tasi tasdiqlanmagan."
 msgstr "%(n)s не подтверждены."
 
-#: app/templates/expert/lesson_page.html:193
+#: app/templates/expert/lesson_page.html:229
 msgid "Ko‘rish, tahrirlash, tasdiqlash, o‘chirish va turga ko‘chirish."
 msgstr "Просмотр, редактирование, подтверждение, удаление и перенос в тип."
 
-#: app/templates/expert/lesson_page.html:200
+#: app/templates/expert/lesson_page.html:236
 msgid "Darsga savol qo‘shish"
 msgstr "Добавить вопрос в урок"
 
-#: app/templates/expert/lesson_page.html:201
+#: app/templates/expert/lesson_page.html:237
 msgid "Yopiq, ochiq, ko‘p javobli yoki moslashtirish savoli."
 msgstr "Закрытый, открытый, с несколькими ответами или на сопоставление."
 
@@ -4662,7 +4731,7 @@ msgid "Berilgan javoblar:"
 msgstr ""
 
 #: app/templates/expert/objections.html:71
-#: app/templates/partials/answer_review.html:70
+#: app/templates/partials/answer_review.html:62
 msgid "Izoh."
 msgstr "Пояснение."
 
@@ -5128,7 +5197,7 @@ msgstr "Чтобы удалить тему, сначала удалите или
 msgid "tur"
 msgstr ""
 
-#: app/templates/expert/types.html:109 app/templates/partials/solution.html:42
+#: app/templates/expert/types.html:109 app/templates/partials/solution.html:34
 #: app/templates/user/lesson_topic.html:27 app/templates/user/plan.html:73
 msgid "Darsni ochish"
 msgstr "Открыть урок"
@@ -5342,27 +5411,27 @@ msgid "Parolni yangilash"
 msgstr "Обновить пароль"
 
 #: app/templates/partials/answer_review.html:15
-#: app/templates/user/lesson_flow.html:138
+#: app/templates/user/lesson_flow.html:140
 msgid "Javoblarni saralash"
 msgstr "Фильтр ответов"
 
 #: app/templates/partials/answer_review.html:16
-#: app/templates/user/lesson_flow.html:139
+#: app/templates/user/lesson_flow.html:141
 msgid "Xato javoblar"
 msgstr "Неверные ответы"
 
 #: app/templates/partials/answer_review.html:17
-#: app/templates/user/lesson_flow.html:140
+#: app/templates/user/lesson_flow.html:142
 msgid "To‘g‘ri javoblar"
 msgstr "Верные ответы"
 
 #: app/templates/partials/answer_review.html:20
-#: app/templates/user/lesson_flow.html:143
+#: app/templates/user/lesson_flow.html:145
 msgid "Xato javob yo‘q — barchasi to‘g‘ri."
 msgstr "Неверных ответов нет — всё правильно."
 
 #: app/templates/partials/answer_review.html:21
-#: app/templates/user/lesson_flow.html:144
+#: app/templates/user/lesson_flow.html:146
 msgid "To‘g‘ri javob yo‘q."
 msgstr "Верных ответов нет."
 
@@ -5381,7 +5450,8 @@ msgid "Javobsiz"
 msgstr ""
 
 #: app/templates/partials/answer_review.html:32
-#: app/templates/user/lesson_flow.html:150
+#: app/templates/user/lesson_flow.html:152 app/templates/user/results.html:47
+#: app/templates/user/results.html:54
 msgid "To‘g‘ri"
 msgstr "Верно"
 
@@ -5392,20 +5462,21 @@ msgstr ""
 
 #: app/templates/partials/answer_review.html:48
 #: app/templates/partials/answer_review.html:49
-#: app/templates/partials/answer_review.html:66
-#: app/templates/partials/answer_review.html:67
-#: app/templates/user/lesson_flow.html:159
-#: app/templates/user/lesson_flow.html:168
-#: app/templates/user/lesson_flow.html:175
-#: app/templates/user/lesson_flow.html:176
+#: app/templates/partials/answer_review.html:58
+#: app/templates/partials/answer_review.html:59
+#: app/templates/partials/match_result.html:7
+#: app/templates/partials/match_result.html:11
+#: app/templates/user/lesson_flow.html:161
+#: app/templates/user/lesson_flow.html:170
+#: app/templates/user/lesson_flow.html:171
 msgid "Sizning javobingiz"
 msgstr ""
 
-#: app/templates/partials/answer_review.html:72
+#: app/templates/partials/answer_review.html:64
 msgid "Yechimini ko‘rish"
 msgstr ""
 
-#: app/templates/partials/answer_review.html:73
+#: app/templates/partials/answer_review.html:65
 msgid "Darsga o‘tish"
 msgstr "Перейти к уроку"
 
@@ -5768,23 +5839,19 @@ msgstr ""
 msgid "sizniki"
 msgstr ""
 
-#: app/templates/partials/solution.html:32
-msgid "Sizniki:"
-msgstr ""
-
-#: app/templates/partials/solution.html:38
+#: app/templates/partials/solution.html:30
 msgid "Sizning javobingiz:"
 msgstr "Ваш ответ:"
 
-#: app/templates/partials/solution.html:38
+#: app/templates/partials/solution.html:30
 msgid "javobsiz"
 msgstr ""
 
-#: app/templates/partials/solution.html:41
+#: app/templates/partials/solution.html:33
 msgid "Bu savolning batafsil izohi hali yozilmagan."
 msgstr ""
 
-#: app/templates/partials/solution.html:42
+#: app/templates/partials/solution.html:34
 msgid "Manba: savollar banki"
 msgstr ""
 
@@ -5844,7 +5911,7 @@ msgid "Informatika"
 msgstr ""
 
 #: app/templates/test/exam.html:43 app/templates/test/exam.html:45
-#: app/templates/test/question.html:14 app/templates/user/lesson_flow.html:88
+#: app/templates/test/question.html:14 app/templates/user/lesson_flow.html:90
 msgid "Qolgan vaqt"
 msgstr "Осталось времени"
 
@@ -5906,7 +5973,7 @@ msgid "Qolgan:"
 msgstr ""
 
 #: app/templates/test/exam.html:139 app/templates/test/question.html:47
-#: app/templates/user/lesson_flow.html:109
+#: app/templates/user/lesson_flow.html:111
 msgid "Test to‘xtatildi"
 msgstr "Тест приостановлен"
 
@@ -6005,7 +6072,7 @@ msgid "Test to‘liq ekranda o‘tadi: ekranda faqat savollar qoladi."
 msgstr "Тест проходит в полноэкранном режиме: на экране остаются только вопросы."
 
 #: app/templates/test/question.html:33 app/templates/user/errors.html:30
-#: app/templates/user/lesson_flow.html:223 app/templates/user/optional.html:35
+#: app/templates/user/lesson_flow.html:267 app/templates/user/optional.html:35
 msgid "Testni boshlash"
 msgstr "Начать тест"
 
@@ -6051,11 +6118,11 @@ msgstr "Выберите один ответ"
 msgid "Bir nechta javobni belgilang"
 msgstr "Отметьте несколько ответов"
 
-#: app/templates/test/question.html:92 app/templates/user/lesson_flow.html:35
+#: app/templates/test/question.html:92 app/templates/user/lesson_flow.html:36
 msgid "Tanlang…"
 msgstr "Выберите…"
 
-#: app/templates/test/question.html:100 app/templates/user/lesson_flow.html:42
+#: app/templates/test/question.html:100 app/templates/user/lesson_flow.html:43
 msgid "Javobingiz"
 msgstr "Ваш ответ"
 
@@ -6072,7 +6139,7 @@ msgid "Belgilanmagan"
 msgstr ""
 
 #: app/templates/test/question.html:143 app/templates/test/result.html:83
-#: app/templates/user/lesson_flow.html:101
+#: app/templates/user/lesson_flow.html:103
 msgid "Testdan chiqish"
 msgstr "Выйти из теста"
 
@@ -6080,7 +6147,7 @@ msgstr "Выйти из теста"
 msgid "Javoblar saqlanadi, testni keyin davom ettirasiz"
 msgstr "Ответы сохранятся, тест можно продолжить позже"
 
-#: app/templates/test/question.html:146 app/templates/user/lesson_flow.html:100
+#: app/templates/test/question.html:146 app/templates/user/lesson_flow.html:102
 msgid "Testni to‘xtatish"
 msgstr "Приостановить тест"
 
@@ -6442,7 +6509,7 @@ msgid "Sertifikat barcha mavzular o‘zlashtirilib, yakuniy diagnostika kamida 7
 msgstr "Сертификат выдаётся после освоения всех тем и прохождения итоговой диагностики не менее чем на 70%%."
 
 #: app/templates/user/certificates.html:32 app/templates/user/optional.html:12
-#: app/templates/user/results.html:14
+#: app/templates/user/results.html:21
 msgid "O‘quv rejaga o‘tish"
 msgstr ""
 
@@ -6663,7 +6730,7 @@ msgid "Faqat javob bergan savollaringiz muhokamasi ko‘rinadi — bu savollar b
 msgstr ""
 
 #: app/templates/user/discussions.html:7 app/templates/user/errors.html:65
-#: app/templates/user/results.html:20
+#: app/templates/user/results.html:35
 msgid "Hammasi"
 msgstr ""
 
@@ -7022,10 +7089,6 @@ msgstr "Воспроизвести"
 msgid "if operatori · o‘qilmoqda"
 msgstr ""
 
-#: app/templates/user/lesson_flow.html:10
-msgid "Darslar"
-msgstr "Уроки"
-
 #: app/templates/user/lesson_flow.html:22
 msgid "Bir nechta to‘g‘ri javob bo‘lishi mumkin"
 msgstr "Может быть несколько верных ответов"
@@ -7034,137 +7097,203 @@ msgstr "Может быть несколько верных ответов"
 msgid "Har bir bandga mos javobni tanlang"
 msgstr "Для каждого пункта выберите подходящий ответ"
 
-#: app/templates/user/lesson_flow.html:47
+#: app/templates/user/lesson_flow.html:48
 msgid "Javob berish"
 msgstr "Ответить"
 
-#: app/templates/user/lesson_flow.html:65
+#: app/templates/user/lesson_flow.html:67
 msgid "Keyingi darsga"
 msgstr "К следующему уроку"
 
-#: app/templates/user/lesson_flow.html:66
+#: app/templates/user/lesson_flow.html:68
 msgid "Mavzu testiga"
 msgstr "К тесту по теме"
 
-#: app/templates/user/lesson_flow.html:75
+#: app/templates/user/lesson_flow.html:77
 msgid "Dars testi tayyorlanmoqda"
 msgstr "Тест урока готовится"
 
-#: app/templates/user/lesson_flow.html:76
+#: app/templates/user/lesson_flow.html:78
 msgid "Bu darsga hali savol qo‘shilmagan. Keyingi darsga o‘tishingiz mumkin."
 msgstr "К уроку ещё не добавлены вопросы. Можно перейти к следующему уроку."
 
-#: app/templates/user/lesson_flow.html:85
+#: app/templates/user/lesson_flow.html:87
 #, python-format
 msgid "%(n)s-urinish"
 msgstr "попытка %(n)s"
 
-#: app/templates/user/lesson_flow.html:87
+#: app/templates/user/lesson_flow.html:89
 #, python-format
 msgid "%(a)s / %(b)s savol"
 msgstr "вопрос %(a)s / %(b)s"
 
-#: app/templates/user/lesson_flow.html:91
+#: app/templates/user/lesson_flow.html:93
 msgid "Test jarayoni"
 msgstr "Ход теста"
 
-#: app/templates/user/lesson_flow.html:92
+#: app/templates/user/lesson_flow.html:94
 msgid "Faqat oldingi urinishda xato javob berilgan savollar (yoki shu turdagi boshqalari)."
 msgstr "Только вопросы, на которые в прошлой попытке был дан неверный ответ (или другие такого же типа)."
 
-#: app/templates/user/lesson_flow.html:93
+#: app/templates/user/lesson_flow.html:95
 #, python-format
 msgid "%(n)s%% va undan yuqori natija bilan keyingi darsga o‘tasiz, aks holda darsni qayta o‘qiysiz."
 msgstr "С результатом %(n)s%% и выше — следующий урок, иначе урок нужно перечитать."
 
-#: app/templates/user/lesson_flow.html:93
+#: app/templates/user/lesson_flow.html:95
 msgid "Hamma savolga to‘g‘ri javob bersangiz, keyingi darsga o‘tasiz. Xato bo‘lsa — videoni qayta ko‘rasiz va yangi test beriladi."
 msgstr "Ответьте верно на все вопросы — откроется следующий урок. Ошибка — пересмотрите видео и получите новый тест."
 
-#: app/templates/user/lesson_flow.html:110
+#: app/templates/user/lesson_flow.html:112
 #, python-format
 msgid "%(a)s / %(b)s savolga javob berilgan"
 msgstr "Отвечено на %(a)s из %(b)s вопросов"
 
-#: app/templates/user/lesson_flow.html:110 app/views/user.py:547
+#: app/templates/user/lesson_flow.html:112 app/views/user.py:571
 #, python-format
 msgid "qolgan vaqt %(m)s"
 msgstr "осталось %(m)s"
 
-#: app/templates/user/lesson_flow.html:111
+#: app/templates/user/lesson_flow.html:113
 msgid "Vaqt to‘xtab turibdi. Davom ettirganingizda qolgan joyidan boshlanadi."
 msgstr "Время остановлено. Когда продолжите, отсчёт пойдёт с того же места."
 
-#: app/templates/user/lesson_flow.html:114
+#: app/templates/user/lesson_flow.html:116
 msgid "Darslarga qaytish"
 msgstr "К урокам"
 
-#: app/templates/user/lesson_flow.html:121
+#: app/templates/user/lesson_flow.html:123
 msgid "Test vaqti tugadi — javob berilmagan savollar xato hisoblandi."
 msgstr "Время теста истекло — вопросы без ответа засчитаны как неверные."
 
-#: app/templates/user/lesson_flow.html:123
+#: app/templates/user/lesson_flow.html:125
 msgid "Barakalla!"
 msgstr "Отлично!"
 
-#: app/templates/user/lesson_flow.html:123
+#: app/templates/user/lesson_flow.html:125
 #, python-format
 msgid "%(a)s / %(b)s to‘g‘ri (%(p)s%%) — dars o‘tildi."
 msgstr "%(a)s / %(b)s верно (%(p)s%%) — урок пройден."
 
-#: app/templates/user/lesson_flow.html:125
+#: app/templates/user/lesson_flow.html:127
 #, python-format
 msgid "%(a)s / %(b)s to‘g‘ri (%(p)s%%)."
 msgstr "%(a)s / %(b)s верно (%(p)s%%)."
 
-#: app/templates/user/lesson_flow.html:126
+#: app/templates/user/lesson_flow.html:128
 #, python-format
 msgid "O‘tish uchun kamida %(n)s%% kerak. Darsni qayta o‘qing — keyin yana test beriladi."
 msgstr "Нужно не меньше %(n)s%%. Перечитайте урок — затем снова тест."
 
-#: app/templates/user/lesson_flow.html:126
-#: app/templates/user/lesson_flow.html:188
+#: app/templates/user/lesson_flow.html:128
+#: app/templates/user/lesson_flow.html:198
 msgid "Videoni qayta ko‘ring — keyin yangi test beriladi."
 msgstr "Пересмотрите видео — затем будет новый тест."
 
-#: app/templates/user/lesson_flow.html:130
+#: app/templates/user/lesson_flow.html:132
 msgid "Darsni qayta o‘qish"
 msgstr "Перечитать урок"
 
-#: app/templates/user/lesson_flow.html:131
+#: app/templates/user/lesson_flow.html:133
 msgid "Videoni qayta ko‘rish"
 msgstr "Пересмотреть видео"
 
-#: app/templates/user/lesson_flow.html:150
+#: app/templates/user/lesson_flow.html:152
 msgid "Vaqt tugadi"
 msgstr "Время истекло"
 
-#: app/templates/user/lesson_flow.html:188
+#: app/templates/user/lesson_flow.html:193
+msgid "Past daraja"
+msgstr "Низкий уровень"
+
+#: app/templates/user/lesson_flow.html:193
+msgid "O‘rta daraja"
+msgstr "Средний уровень"
+
+#: app/templates/user/lesson_flow.html:193
+msgid "Yuqori daraja"
+msgstr "Высокий уровень"
+
+#: app/templates/user/lesson_flow.html:194
+msgid "Qayta o‘qish"
+msgstr "Повторное чтение"
+
+#: app/templates/user/lesson_flow.html:194
+msgid "Joriy dars"
+msgstr "Текущий урок"
+
+#: app/templates/user/lesson_flow.html:198
 msgid "Darsni qayta o‘qing — keyin yana test beriladi."
 msgstr "Перечитайте урок — затем снова тест."
 
-#: app/templates/user/lesson_flow.html:204
+#: app/templates/user/lesson_flow.html:218
+msgid "Tugma video oxirigacha ko‘rilgach ochiladi."
+msgstr "Кнопка откроется, когда вы досмотрите видео до конца."
+
+#: app/templates/user/lesson_flow.html:219
+msgid "Ko‘rib chiqdim"
+msgstr "Просмотрено"
+
+#: app/templates/user/lesson_flow.html:219
+msgid "Ko‘rib chiqildi"
+msgstr "Просмотрен"
+
+#: app/templates/user/lesson_flow.html:227
+msgid "O‘qib chiqdim"
+msgstr "Прочитано"
+
+#: app/templates/user/lesson_flow.html:227
+msgid "O‘qib chiqildi"
+msgstr "Прочитан"
+
+#: app/templates/user/lesson_flow.html:230
 msgid "Bu dars matni hali tayyorlanmoqda."
 msgstr "Текст урока ещё готовится."
 
-#: app/templates/user/lesson_flow.html:220
+#: app/templates/user/lesson_flow.html:247
+#: app/templates/user/lesson_flow.html:248
+msgid "Dars jarayoni"
+msgstr "Ход урока"
+
+#: app/templates/user/lesson_flow.html:251
+msgid "Materiallar"
+msgstr "Материалы"
+
+#: app/templates/user/lesson_flow.html:252
+msgid "O‘qilgan materiallar"
+msgstr "Прочитанные материалы"
+
+#: app/templates/user/lesson_flow.html:260
+#, python-format
+msgid "%(n)s ta"
+msgstr "%(n)s"
+
+#: app/templates/user/lesson_flow.html:261
+msgid "Vaqt"
+msgstr "Время"
+
+#: app/templates/user/lesson_flow.html:261
+#, python-format
+msgid "%(n)s daqiqa"
+msgstr "%(n)s мин"
+
+#: app/templates/user/lesson_flow.html:262
+msgid "1 savol balli"
+msgstr "Баллов за вопрос"
+
+#: app/templates/user/lesson_flow.html:263
+msgid "O‘tish foizi"
+msgstr "Проходной процент"
+
+#: app/templates/user/lesson_flow.html:265
+msgid "Testni ochish uchun barcha materiallarni o‘qib chiqing."
+msgstr "Чтобы открыть тест, прочитайте все материалы."
+
+#: app/templates/user/lesson_flow.html:269
 msgid "Bu darsga hali test savoli qo‘shilmagan. Keyingi darsga o‘tishingiz mumkin."
 msgstr "К уроку ещё не добавлены вопросы теста. Можно перейти к следующему."
 
-#: app/templates/user/lesson_flow.html:222
-msgid "Video oxirigacha ko‘rilgach, test ochiladi. Hamma savolga to‘g‘ri javob bersangiz — keyingi dars."
-msgstr "Тест откроется после просмотра видео до конца. Все ответы верны — следующий урок."
-
-#: app/templates/user/lesson_flow.html:225
-#, python-format
-msgid "Darsni o‘qib bo‘lgach test beriladi: %(n)s%% va undan yuqori natija bilan keyingi darsga o‘tasiz."
-msgstr "После чтения — тест: с результатом %(n)s%% и выше откроется следующий урок."
-
-#: app/templates/user/lesson_flow.html:226
-msgid "O‘qib tugatdim — testni boshlash"
-msgstr "Дочитал — начать тест"
-
-#: app/templates/user/lesson_flow.html:234
+#: app/templates/user/lesson_flow.html:278
 msgid "Dars o‘tildi"
 msgstr "Урок пройден"
 
@@ -7305,7 +7434,7 @@ msgstr ""
 msgid "E’tirozni tahrirlash"
 msgstr ""
 
-#: app/templates/user/objections.html:27 app/views/user.py:782
+#: app/templates/user/objections.html:27 app/views/user.py:813
 msgid "E’tiroz o‘chirildi"
 msgstr ""
 
@@ -7633,23 +7762,39 @@ msgstr ""
 msgid "Aynan shu savollar emas — shu turdagi va shu mavzulardan yangi savollar beriladi. Natija «Natijalarim» bo‘limiga yangi qator bo‘lib qo‘shiladi."
 msgstr ""
 
-#: app/templates/user/results.html:8
-msgid "Dastlabki diagnostikadan boshlab barcha testlar natijalari"
-msgstr ""
-
 #: app/templates/user/results.html:12
+msgid "Mening"
+msgstr "Моё"
+
+#: app/templates/user/results.html:14
+msgid "Ishlagan barcha testlaringiz. Natijani ko‘rish uchun ustiga bosing."
+msgstr "Все пройденные вами тесты. Нажмите на строку, чтобы открыть результат."
+
+#: app/templates/user/results.html:19
 msgid "Hali natijalar yo‘q"
 msgstr ""
 
-#: app/templates/user/results.html:13
+#: app/templates/user/results.html:20
 msgid "Birinchi testni topshirganingizdan keyin natijalar shu yerda ko‘rinadi."
 msgstr ""
 
-#: app/templates/user/results.html:19 app/templates/user/results.html:26
+#: app/templates/user/results.html:28
+msgid "Topshirilgan test"
+msgstr "Пройдено тестов"
+
+#: app/templates/user/results.html:28
+msgid "O‘rtacha natija"
+msgstr "Средний результат"
+
+#: app/templates/user/results.html:29
+msgid "Eng yaxshi natija"
+msgstr "Лучший результат"
+
+#: app/templates/user/results.html:34 app/templates/user/results.html:41
 msgid "Test turi bo‘yicha saralash"
 msgstr ""
 
-#: app/templates/user/results.html:27
+#: app/templates/user/results.html:42
 msgid "Barcha testlar"
 msgstr ""
 
@@ -8120,11 +8265,11 @@ msgstr "Код отправлен на %(email)s"
 msgid "Kod boshqa emailga yuborilgan. Shu email uchun kodni qayta so‘rang"
 msgstr ""
 
-#: app/views/auth.py:204 app/views/user.py:877
+#: app/views/auth.py:204 app/views/user.py:908
 msgid "Viloyatni ro‘yxatdan tanlang"
 msgstr "Выберите область из списка"
 
-#: app/views/auth.py:205 app/views/user.py:878
+#: app/views/auth.py:205 app/views/user.py:909
 msgid "Tumanni ro‘yxatdan tanlang"
 msgstr ""
 
@@ -8541,15 +8686,23 @@ msgstr "Материал удалён"
 msgid "Manba saqlandi"
 msgstr "Материал сохранён"
 
-#: app/views/expert.py:1302
+#: app/views/expert.py:1309
+msgid "Material qo‘shildi"
+msgstr "Материал добавлен"
+
+#: app/views/expert.py:1309
 msgid "Blok qo‘shildi"
 msgstr "Блок добавлен"
 
-#: app/views/expert.py:1320
+#: app/views/expert.py:1326
+msgid "Material o‘chirildi"
+msgstr "Материал удалён"
+
+#: app/views/expert.py:1349
 msgid "Blok o‘chirildi"
 msgstr "Блок удалён"
 
-#: app/views/expert.py:1331
+#: app/views/expert.py:1360
 msgid "Blok saqlandi"
 msgstr "Блок сохранён"
 
@@ -8574,168 +8727,172 @@ msgstr ""
 msgid "1-bosqich · Oson"
 msgstr "Этап 1 · Лёгкий"
 
-#: app/views/user.py:140
+#: app/views/user.py:141
 msgid "Birinchi darsni o‘qing"
 msgstr ""
 
-#: app/views/user.py:141
+#: app/views/user.py:142
 #, python-format
 msgid "≈ %(m)s daqiqa · rejangizdagi birinchi mavzu"
 msgstr ""
 
-#: app/views/user.py:142
+#: app/views/user.py:143
 msgid "Birinchi dars testini topshiring"
 msgstr ""
 
-#: app/views/user.py:143
+#: app/views/user.py:144
 msgid "≈ 3 daqiqa · 3 savol"
 msgstr ""
 
-#: app/views/user.py:148
+#: app/views/user.py:149
 msgid "Diagnostikadan o‘ting"
 msgstr ""
 
-#: app/views/user.py:149
+#: app/views/user.py:150
 #, python-format
 msgid "≈ %(m)s daqiqa · bilgan mavzularingizni aniqlaymiz"
 msgstr ""
 
-#: app/views/user.py:219
+#: app/views/user.py:220
 msgid "Umumiy o‘quv reja bo‘yicha boshlaysiz. Diagnostikani keyinroq ham topshirish mumkin"
 msgstr ""
 
-#: app/views/user.py:308
+#: app/views/user.py:274
+msgid "Darslar"
+msgstr "Уроки"
+
+#: app/views/user.py:324
 msgid "Bu dars hali yopiq: oldingi dars o‘tilgach ochiladi"
 msgstr "Этот урок пока закрыт: он откроется после прохождения предыдущего"
 
-#: app/views/user.py:317
+#: app/views/user.py:338
 msgid "Test to‘xtatildi. Uni «Testlar» bo‘limidan yoki dars sahifasidan davom ettirishingiz mumkin"
 msgstr "Тест приостановлен. Продолжить его можно в разделе «Тесты» или на странице урока"
 
-#: app/views/user.py:468
+#: app/views/user.py:492
 msgid "Savol bo‘sh yoki juda uzun"
 msgstr ""
 
-#: app/views/user.py:476
+#: app/views/user.py:500
 #, python-format
 msgid "Bir soatda juda ko‘p so‘raldi. %(t)s keyin urinib ko‘ring"
 msgstr "Слишком много запросов за час. Попробуйте через %(t)s"
 
-#: app/views/user.py:482
+#: app/views/user.py:506
 msgid "AI tutor hozir ulanmagan"
 msgstr "ИИ-репетитор сейчас не подключён"
 
-#: app/views/user.py:482
+#: app/views/user.py:506
 msgid "AI tutor hozir band, birozdan keyin urinib ko‘ring"
 msgstr ""
 
-#: app/views/user.py:483
+#: app/views/user.py:507
 msgid "AI tutor javob bera olmadi"
 msgstr "ИИ-репетитор не смог ответить"
 
-#: app/views/user.py:540
+#: app/views/user.py:564
 #, python-format
 msgid "%(d)s / %(t)s savol · javoblar saqlangan"
 msgstr ""
 
-#: app/views/user.py:545
+#: app/views/user.py:569
 #, python-format
 msgid "%(d)s / %(t)s savol"
 msgstr "%(d)s / %(t)s вопросов"
 
-#: app/views/user.py:549
+#: app/views/user.py:573
 msgid "to‘xtatilgan"
 msgstr "приостановлен"
 
-#: app/views/user.py:588
+#: app/views/user.py:612
 msgid "Bugungi kunlik test rad etildi. Ertaga yangisi chiqadi"
 msgstr "Сегодняшний ежедневный тест отклонён. Завтра появится новый"
 
-#: app/views/user.py:601
+#: app/views/user.py:625
 msgid "Test topilmadi"
 msgstr ""
 
-#: app/views/user.py:603
+#: app/views/user.py:627
 msgid "Majburiy testni bekor qilib bo‘lmaydi — uni yakunlang"
 msgstr ""
 
-#: app/views/user.py:607
+#: app/views/user.py:631
 msgid "Test bekor qilindi"
 msgstr ""
 
-#: app/views/user.py:625
+#: app/views/user.py:649
 msgid "Oraliq sinov navbati hali kelmagan"
 msgstr ""
 
-#: app/views/user.py:731
+#: app/views/user.py:762
 msgid "Sababni tanlang"
 msgstr "Выберите причину"
 
-#: app/views/user.py:732
+#: app/views/user.py:763
 msgid "Izoh 1000 belgidan oshmasin"
 msgstr "Комментарий — не более 1000 символов"
 
-#: app/views/user.py:735
+#: app/views/user.py:766
 msgid "«Boshqa» sababini izohda yozing"
 msgstr "Опишите причину «Другое» в комментарии"
 
-#: app/views/user.py:753 app/views/user.py:775
+#: app/views/user.py:784 app/views/user.py:806
 msgid "E’tiroz topilmadi"
 msgstr ""
 
-#: app/views/user.py:755
+#: app/views/user.py:786
 msgid "Ko‘rib chiqilgan e’tirozni o‘zgartirib bo‘lmaydi"
 msgstr ""
 
-#: app/views/user.py:762
+#: app/views/user.py:793
 msgid "E’tiroz yangilandi"
 msgstr ""
 
-#: app/views/user.py:777
+#: app/views/user.py:808
 msgid "Ko‘rib chiqilgan e’tirozni o‘chirib bo‘lmaydi"
 msgstr ""
 
-#: app/views/user.py:886
+#: app/views/user.py:917
 msgid "Hudud saqlandi"
 msgstr "Регион сохранён"
 
-#: app/views/user.py:898
+#: app/views/user.py:929
 msgid "Tasdiqlang: barcha ma’lumotlar o‘chiriladi"
 msgstr ""
 
-#: app/views/user.py:906
+#: app/views/user.py:937
 msgid "Akkauntingiz va ma’lumotlaringiz o‘chirildi"
 msgstr ""
 
-#: app/views/user.py:927
+#: app/views/user.py:958
 msgid "E’tirozingiz qabul qilindi. Ekspert xulosasi «E’tirozlarim» bo‘limida ko‘rinadi"
 msgstr "Апелляция принята. Решение эксперта появится в разделе «Мои апелляции»"
 
-#: app/views/user.py:933
+#: app/views/user.py:964
 msgid "Xabarni yozing"
 msgstr "Напишите сообщение"
 
-#: app/views/user.py:934
+#: app/views/user.py:965
 msgid "Xabar 2000 belgidan oshmasin"
 msgstr "Сообщение — не более 2000 символов"
 
-#: app/views/user.py:936
+#: app/views/user.py:967
 msgid "Fikringiz qo‘shildi"
 msgstr "Комментарий добавлен"
 
-#: app/views/user.py:945
+#: app/views/user.py:976
 msgid "Qaydni yozing"
 msgstr "Напишите заметку"
 
-#: app/views/user.py:945
+#: app/views/user.py:976
 msgid "Qayd 5000 belgidan oshmasin"
 msgstr "Заметка — не более 5000 символов"
 
-#: app/views/user.py:946
+#: app/views/user.py:977
 msgid "Kod 5000 belgidan oshmasin"
 msgstr "Код — не более 5000 символов"
 
-#: app/views/user.py:949
+#: app/views/user.py:980
 msgid "Eslatma saqlandi"
 msgstr "Заметка сохранена"
 
@@ -11267,4 +11424,28 @@ msgstr "Заметка сохранена"
 
 #~ msgid "Masala turlari bo‘yicha: kirish savoli, nazariya, yechish usuli, mashq; oxirida dars testi."
 #~ msgstr "По типам задач: входной вопрос, теория, способ решения, практика; в конце тест урока."
+
+#~ msgid "Sizniki:"
+#~ msgstr ""
+
+#~ msgid "Video oxirigacha ko‘rilgach, test ochiladi. Hamma savolga to‘g‘ri javob bersangiz — keyingi dars."
+#~ msgstr "Тест откроется после просмотра видео до конца. Все ответы верны — следующий урок."
+
+#~ msgid "Darsni o‘qib bo‘lgach test beriladi: %(n)s%% va undan yuqori natija bilan keyingi darsga o‘tasiz."
+#~ msgstr "После чтения — тест: с результатом %(n)s%% и выше откроется следующий урок."
+
+#~ msgid "O‘qib tugatdim — testni boshlash"
+#~ msgstr "Дочитал — начать тест"
+
+#~ msgid "Dars matni"
+#~ msgstr "Текст урока"
+
+#~ msgid "Matn, rasm, chizma, jadval, formula va dastur kodi. O‘quvchi shu tartibda o‘qiydi."
+#~ msgstr ""
+
+#~ msgid "Blok qo‘shish"
+#~ msgstr "Добавить блок"
+
+#~ msgid "Dastlabki diagnostikadan boshlab barcha testlar natijalari"
+#~ msgstr ""
 

@@ -128,7 +128,7 @@
 
     {% else %}
     {# ---- Mavzu: bosilganda darslari ochiladi ---- #}
-    <details class="card plan-topic {{ 'is-locked' if state == 'locked' }} {{ 'is-current' if state == 'current' }}" {{ 'open' if state == 'current' }}>
+    <details{% if p.id %} id="m{{ p.id }}"{% endif %} class="card plan-topic {{ 'is-locked' if state == 'locked' }} {{ 'is-current' if state == 'current' }}" {{ 'open' if state == 'current' }}>
       <summary class="u-p-14-18 pointer summary-plain">
         <div class="row between wrap">
           <div class="grow">

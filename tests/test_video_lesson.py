@@ -38,7 +38,7 @@ def test_ekspert_video_bloklar_va_manbalar(app, as_role, client):
     with app.app_context():
         assert db.session.get(Subtopic, sid).video_url == "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
     html = e.get(f"/ekspert/dars/{sid}").get_data(as_text=True)
-    assert "youtube-nocookie.com/embed/dQw4w9WgXcQ" in html and "video va matnli dars" in html and "Dars matni" in html
+    assert "youtube-nocookie.com/embed/dQw4w9WgXcQ" in html and "video va matnli dars" in html and "Dars materiallari" in html
     assert "Test savollarini tahrirlash" not in html and "Darsning barcha savollari" in html and "Darsga savol qo‘shish" in html
 
     # Dars matni: matn, kod, jadval qo'shiladi; rasm tavsifsiz — xato; tahrir, tartib, o'chirish
@@ -108,3 +108,69 @@ def test_ekspert_huquqisiz_tahrirlay_olmaydi(app, guest):
     sid, tid, _sec = _lesson(app)
     for url in (f"/ekspert/dars/{sid}/video", f"/ekspert/dars/{sid}/blok", f"/ekspert/dars/{sid}/manba"):
         assert guest.post(url, data={}).status_code in (302, 403), url
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_ekspert_materiallari_oquvchidagi_bilan_bir_xil(app, as_role):
+    """22.12: ekspert dars sahifasida materiallar — o'quvchidagi kartalar; qo'shish, surish, o'chirish chegaralarni buzmaydi."""
+    from app.services import content_editor as ce
+    from app.services import lesson_flow as lf
+    from tests.test_lesson_flow import _setup
+    with app.app_context():
+        _tid, (sid, _s2), _doc = _setup()
+    e = as_role("expert")
+
+    def add(**d):
+        r = e.post(f"/ekspert/dars/{sid}/blok", data=d, headers=JSON)
+        return int(r.json["redirect"].rsplit("#", 1)[1][1:]) if r.json["ok"] else r.json["errors"]["block"]
+
+    def look():
+        with app.app_context():
+            mine, learner = ce.materials(sid), lf.material(sid)["parts"]
+            assert [(p["id"], p["title"], [b["id"] for b in p["blocks"]]) for p in mine] == \
+                [(p["id"], p["title"], [b["id"] for b in p["blocks"]]) for p in learner]
+            return [[b["id"] for b in p["blocks"]] for p in mine]
+
+    def act(what, bid, action):
+        assert e.post(f"/ekspert/{what}/{bid}", data={"action": action}).status_code == 302
+
+    (a,), (b,) = look()
+    assert "sarlavha" in add(material="new", kind="text", title="", body="x").lower()
+    assert "bo‘sh" in add(material="new", kind="text", title="Yangi", body="")
+    assert add(material="99999999", kind="text", body="x") == "Material topilmadi"
+    c = add(material="new", kind="text", title="Yangi material", body="Matn")
+    t = add(material=str(a), kind="table", title="Jadval", body="x | y\n1 | 2", head="1")
+    s = add(material=str(a), kind="text", title="Kichik sarlavha", body="Birinchi material ichida")      # sarlavhali matn ham bo'linmaydi
+    n = add(material=str(a), kind="callout", title="Diqqat", body="Eslatma")
+    z = add(material=str(a), kind="code", lang="python", code="print(1)")                                # eslatmadan keyin ham
+    assert look() == [[a, t, s, n, z], [b], [c]]
+    act("material", c, "up")
+    assert look() == [[a, t, s, n, z], [c], [b]]
+    act("material", a, "up")                                                  # birinchisi — joyida
+    act("blok", z, "down")                                                    # chetdagi blok — keyingi materialga
+    assert look() == [[a, t, s, n], [c, z], [b]]
+    act("blok", z, "up")
+    assert look() == [[a, t, s, n], [z, c], [b]]
+    act("blok", z, "delete")
+    assert look() == [[a, t, s, n], [c], [b]]
+    act("blok", a, "delete")                                                  # bosh blok o'chsa ham material qoladi
+    assert look() == [[t, s, n], [c], [b]]
+    html = e.get(f"/ekspert/dars/{sid}").get_data(as_text=True)
+    assert "3-material" in html and "4-material" in html and "Yangi material qo‘shish" in html and "Shu materialga qo‘shish" in html
+    act("material", s, "delete")
+    act("material", b, "delete")
+    assert look() == [[c]]                                                    # bitta qolsa ham bo'linmaydi
+    act("material", c, "delete")
+    assert look() == [] and "Darsda hali material yo‘q" in e.get(f"/ekspert/dars/{sid}").get_data(as_text=True)
+    assert e.post("/ekspert/material/999999", data={"action": "up"}).status_code == 404
+
+
+def test_takror_blok_ekspertga_belgilanadi(app):
+    from app.services import lesson_flow as lf
+    rows = [{"id": 1, "kind": "text", "data": {"title": "A", "body": "x"}}, {"id": 2, "kind": "table", "data": {"title": "J", "rows": [["1"]]}},
+            {"id": 3, "kind": "callout", "data": {"body": "d"}}, {"id": 4, "kind": "table", "data": {"title": "J", "rows": [["1"]], "tur": 5}},
+            {"id": 5, "kind": "text", "data": {"title": "B", "body": "y"}}]
+    ids = lambda ps: [[b["id"] for b in p["blocks"]] for p in ps]
+    assert ids(lf.parts_of(rows)) == [[1, 2, 3], [5]]
+    full = lf.parts_of(rows, with_hidden=True)
+    assert ids(full) == [[1, 2, 3, 4], [5]] and [b["id"] for p in full for b in p["blocks"] if b.get("hidden")] == [4]

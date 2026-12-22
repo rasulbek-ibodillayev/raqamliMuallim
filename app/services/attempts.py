@@ -572,6 +572,24 @@ def names(attempts: list[TestAttempt], type_names: dict) -> dict[int, str]:
     return out
 
 
+def full_marks(attempts: list[TestAttempt]) -> dict[int, int]:
+    """{urinish id: to'liq to'g'ri javoblar soni} — qisman ball olgan savol kirmaydi; arxivlangan urinishlar ham (archive.scan)."""
+    from .archive import scan
+    packed = {a.id: a.items_archive for a in attempts if a.items_archive}
+    live = [a.id for a in attempts if a.id not in packed]
+    out = dict(db.session.execute(select(AttemptItem.attempt_id, func.count()).where(
+        AttemptItem.attempt_id.in_(live), AttemptItem.score == 100).group_by(AttemptItem.attempt_id)).all()) if live else {}
+    out.update({aid: sum(1 for x in scan(blob) if x[3] == 100) for aid, blob in packed.items()})
+    return out
+
+
+def totals(user_id: int) -> dict:
+    """«Natijalarim» sarlavhasi: {"n", "avg", "best"} — barcha yakunlangan testlar bo'yicha."""
+    n, avg, best = db.session.execute(select(func.count(), func.avg(TestAttempt.score_pct), func.max(TestAttempt.score_pct)).where(
+        TestAttempt.user_id == user_id, TestAttempt.status == "submitted")).one()
+    return {"n": n, "avg": round(avg or 0), "best": int(best or 0)}
+
+
 def finished(user_id: int, kind: str | None = None, limit: int | None = None) -> list[TestAttempt]:
     q = (select(TestAttempt).where(TestAttempt.user_id == user_id, TestAttempt.status == "submitted")
          .order_by(TestAttempt.finished_at.desc(), TestAttempt.id.desc()))

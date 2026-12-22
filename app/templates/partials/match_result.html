@@ -1,0 +1,16 @@
+{# Moslashtirish natijasi (22.12) — dars testi, test natijasi va AI yechimida bir xil. Kontekst: r.pairs [{left, right, mine, ok}].
+   To'g'ri band — bitta yashil qator; xato band — atama, ostida qizil «Sizning javobingiz» va yashil «To'g'ri javob». #}
+{% from "_ui.html" import icon %}
+<ul class="list-reset ans-list">
+  {% for p in r.pairs %}
+  {% if p.ok %}
+  <li class="ans ans-right"><span class="grow"><b class="d-block">{{ p.left }}</b>{{ p.right }}</span><span class="ans-tag">{{ icon("check", "ico-sm") }}{{ _("Sizning javobingiz") }}</span></li>
+  {% else %}
+  <li class="ans-pair">
+    <b>{{ p.left }}</b>
+    <div class="ans ans-wrong"><span class="grow">{{ p.mine or "—" }}</span><span class="ans-tag">{{ icon("x", "ico-sm") }}{{ _("Sizning javobingiz") }}</span></div>
+    <div class="ans ans-right"><span class="grow">{{ p.right }}</span><span class="ans-tag">{{ icon("check", "ico-sm") }}{{ _("To‘g‘ri javob") }}</span></div>
+  </li>
+  {% endif %}
+  {% endfor %}
+</ul>

@@ -1096,7 +1096,7 @@ def lesson_page(sid):
                                              .order_by(Subtopic.position, Subtopic.id)).all(),
               "move_to": move_to}
     return render_template("expert/lesson_page.html", att_src=info.get("manba"), test=test, manage=manage,
-                           video_embed=video.embed(d["sub"].video_url), blocks=ce.lesson_blocks(sid), resources=lf.resources(sid),
+                           video_embed=video.embed(d["sub"].video_url), materials=ce.materials(sid), resources=lf.resources(sid),
                            block_kinds=ce.LESSON_KINDS, **d, **_ctx())
 
 
@@ -1286,7 +1286,8 @@ def _block_fields() -> dict:
 
 @bp.post("/dars/<int:sid>/blok")
 def lesson_block_new(sid):
-    """Dars matniga blok: matn, rasm, chizma (sxema), jadval, formula, kod yoki eslatma (20.12)."""
+    """Yangi material (material=new: sarlavha va matn) yoki materialga blok (material=<blok id>): matn, rasm, chizma (sxema),
+    jadval, formula, kod yoki eslatma (20.12, materiallar — 22.12). material berilmasa — dars oxiriga."""
     from ..models import Subtopic
     from ..services import content_editor as ce
     if db.session.get(Subtopic, sid) is None:
@@ -1294,12 +1295,40 @@ def lesson_block_new(sid):
     experts.require_section(experts.section_of_subtopic(sid))
     back = url_for("expert.lesson_page", sid=sid, _anchor="matn")
     try:
-        b = ce.save_block(sid, field("kind"), _block_fields(), current_user.id)
+        to = field("material")
+        if to == "new":
+            b = ce.add_material(sid, _block_fields(), current_user.id)
+        elif to:
+            b = ce.add_to_material(sid, int(to) if to.isdigit() else 0, field("kind"), _block_fields(), current_user.id)
+        else:
+            b = ce.save_block(sid, field("kind"), _block_fields(), current_user.id)
     except (ce.EditError, UploadError) as e:
         db.session.rollback()
         return _result({"block": str(e)}, back)
     db.session.commit()
-    return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"b{b.id}"), message=_("Blok qo‘shildi"))
+    return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"{'m' if to == 'new' else 'b'}{b.id}"), message=_("Material qo‘shildi") if to == "new" else _("Blok qo‘shildi"))
+
+
+@bp.post("/material/<int:bid>")
+def lesson_material_edit(bid):
+    """Materialni butunligicha surish (up/down) yoki o'chirish (delete); bid — materialdagi istalgan blok."""
+    from ..models import ContentBlock
+    from ..services import content_editor as ce
+    b = db.session.get(ContentBlock, bid)
+    if b is None:
+        abort(404)
+    sid = b.subtopic_id
+    experts.require_section(experts.section_of_subtopic(sid))
+    action = field("action")
+    if action == "delete":
+        ce.delete_material(bid, current_user.id)
+        db.session.commit()
+        return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor="matn"), message=_("Material o‘chirildi"))
+    if action not in ("up", "down"):
+        abort(400)
+    ce.move_material(bid, -1 if action == "up" else 1)
+    db.session.commit()
+    return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"m{bid}"))
 
 
 @bp.post("/blok/<int:bid>")
@@ -1331,4 +1360,4 @@ def lesson_block_edit(bid):
     return respond(redirect_to=url_for("expert.lesson_page", sid=sid, _anchor=f"b{bid}"), message=_("Blok saqlandi"))
 
 
-_NEED.update({"lesson_block_new": "topics", "lesson_block_edit": "topics"})
+_NEED.update({"lesson_block_new": "topics", "lesson_block_edit": "topics", "lesson_material_edit": "topics"})

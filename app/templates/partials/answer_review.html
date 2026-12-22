@@ -52,15 +52,7 @@
       {% endfor %}
     </ul>
     {% elif r.kind == "moslash" %}
-    <ul class="list-reset ans-list">
-      {% for p in r.pairs %}
-      <li class="ans {{ 'ans-right' if p.ok else 'ans-wrong' }}">
-        <span class="strong">{{ p.left }}</span>
-        <span class="grow">{{ p.mine or "—" }}{% if not p.ok %}<span class="small t-green row row-sm">{{ icon("check", "ico-sm") }}{{ p.right }}</span>{% endif %}</span>
-        <span class="ans-tag">{{ icon("check" if p.ok else "x", "ico-sm") }}</span>
-      </li>
-      {% endfor %}
-    </ul>
+    {% include "partials/match_result.html" %}
     {% else %}
     <ul class="list-reset ans-list">
       {% if not ok %}<li class="ans ans-wrong"><span class="grow">{{ r.mine_text or "—" }}</span><span class="ans-tag">{{ icon("x", "ico-sm") }}{{ _("Sizning javobingiz") }}</span></li>{% endif %}

@@ -221,3 +221,37 @@ window.rmShell = function () {
     document.addEventListener("keydown", function (e) { if (!brk.hidden && (e.key === "Escape" || e.key === "Tab")) e.preventDefault(); }, true);
   })();
 })();
+
+/* Moslashtirish savoli (test pleyeri va dars testi): bitta javob faqat bitta atamaga. Biror atamaga tanlangan ta'rif boshqa atamalarning
+   ro'yxatidan olib tashlanadi (yashiriladi va o'chiriladi); tanlov bekor qilinsa yana paydo bo'ladi.
+   Javob tanlanganda faqat bitta bo'sh atama va bitta bo'sh javob qolsa — u o'zi qo'yiladi (Tuzatish 02.12).
+   Tanlov bekor qilinganda qo'yilmaydi (aks holda javobni almashtirib bo'lmasdi). */
+window.rmMatch = function () {
+  return {
+    init: function () {
+      var self = this;
+      this.sync();
+      window.addEventListener("rm-q-restored", function () { self.sync(); });
+    },
+    sync: function (ev) {
+      var sels = Array.prototype.slice.call(this.$el.querySelectorAll("select"));
+      var taken = sels.map(function (s) { return s.value; });
+      var empty = sels.filter(function (s) { return !s.value; });
+      if (ev && ev.target && ev.target.value && empty.length === 1) {
+        var free = Array.prototype.filter.call(empty[0].options, function (o) { return o.value && taken.indexOf(o.value) === -1; });
+        if (free.length === 1) {
+          empty[0].value = free[0].value;
+          empty[0].dispatchEvent(new Event("change", { bubbles: true }));   // javob saqlanadi (player.js), sync qayta ishlaydi
+          return;
+        }
+      }
+      sels.forEach(function (s, i) {
+        Array.prototype.forEach.call(s.options, function (o) {
+          if (!o.value) return;
+          var used = taken.some(function (v, j) { return j !== i && v === o.value; });
+          o.hidden = used; o.disabled = used;
+        });
+      });
+    }
+  };
+};

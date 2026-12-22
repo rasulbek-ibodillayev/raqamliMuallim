@@ -118,6 +118,7 @@ def home():
     if _sample("holat", "yangi", "qadam", "dam", "pwa"):
         return render_template("user/home.html", motto=motto, recommended=_recommended(), notice_6m=notice_6m, **_sample_home())
     p = _my_plan()
+    _came_from("reja")
     nx = pl.next_step(p)
     nx["url"] = _item_url(nx)
     today = pl.today_items(p)
@@ -258,6 +259,21 @@ def topic(topic_id):
     return redirect(url_for("user.lesson_topic", topic_id=topic_id), 301)
 
 
+def _came_from(page: str) -> None:
+    """Dars sahifasidan ortga qayerga qaytish (22.12): oxirgi ochilgan ro'yxat — "reja" (o'quv reja, bosh sahifa) yoki "mavzu"."""
+    from flask import session
+    if session.get("lesson_back") != page:
+        session["lesson_back"] = page
+
+
+def _lesson_back(topic_id: int, sid: int) -> tuple[str, str]:
+    """(manzil, tugma yozuvi) — foydalanuvchi darsga kirgan ro'yxat; noma'lum bo'lsa — mavzu darslari."""
+    from flask import session
+    if session.get("lesson_back") == "reja":
+        return url_for("user.plan", _anchor=f"m{topic_id}"), _("O‘quv reja")
+    return url_for("user.lesson_topic", topic_id=topic_id, _anchor=f"k{sid}"), _("Darslar")
+
+
 def _lesson_states(user_id: int, topic_id: int):
     """(darslar, {dars: done | wait | current | locked}, boshlangan darslar): birinchi o'tilmagan dars — joriy, undan
     keyingilari yopiq; wait — testi hali tayyor emas. Mavzu sahifasi ham, darsga kirish ham shu qoidadan foydalanadi."""
@@ -292,7 +308,7 @@ def _lesson_states(user_id: int, topic_id: int):
 def lesson_flow(sid):
     """Dars oqimi (services/lesson_flow.py, 20.12): test → xato bo'lsa dars videosi → yangi test, to'g'ri javobgacha.
     POST — javob, «Video darsni ko'rish», «Yangi test» yoki «Takrorlash», keyin shu sahifaga qaytadi."""
-    from flask import abort, redirect
+    from flask import abort, jsonify, redirect
     from flask_login import current_user
 
     from ..extensions import db
@@ -308,6 +324,11 @@ def lesson_flow(sid):
         flash(_("Bu dars hali yopiq: oldingi dars o‘tilgach ochiladi"))
         return redirect(url_for("user.lesson_topic", topic_id=topic.id, _anchor=f"k{sid}"))
     if request.method == "POST":
+        if request.form.get("action") == "oqildi":         # 22.12: material o'qildi (lesson-read.js — JSON, JS'siz — sahifa)
+            res = lf.mark_read(current_user.id, sub, request.form.get("part", type=int))
+            if request.accept_mimetypes.best == "application/json":
+                return jsonify(ok=True, **res)
+            return redirect(url_for("user.lesson_flow", sid=sid, _anchor="test" if res["next"] is None else f"p{res['next']}"))
         if request.form.get("action") == "qayta":          # «Takrorlash»: dars boshidan, oldingi natijalarsiz
             lf.restart(current_user.id, sid)
         else:
@@ -315,10 +336,10 @@ def lesson_flow(sid):
         if request.form.get("action") == "chiqish":        # «Testdan chiqish»: vaqt to'xtadi, test «Testlar»da kutadi
             from flask import flash
             flash(_("Test to‘xtatildi. Uni «Testlar» bo‘limidan yoki dars sahifasidan davom ettirishingiz mumkin"))
-            return redirect(url_for("user.lesson_topic", topic_id=topic.id, _anchor=f"k{sid}"))
+            return redirect(_lesson_back(topic.id, sid)[0])
         return redirect(url_for("user.lesson_flow", sid=sid))
     return render_template("user/lesson_flow.html", v=lf.screen(current_user.id, sid, request.host_url), sub=sub, topic=topic,
-                           resources=lf.resources(sid))
+                           back=_lesson_back(topic.id, sid), resources=lf.resources(sid))
 
 
 @bp.get("/dars/<int:topic_id>")
@@ -349,6 +370,7 @@ def lesson_topic(topic_id):
         lessons.append({"id": x.id, "code": x.code, "title": x.title, "state": state, "video": bool(x.video_url),
                         "started": x.id in started, "pct": pct})
     section = db.session.get(Section, topic.section_id)
+    _came_from("mavzu")
     return render_template("user/lesson_topic.html", topic=topic, section=section, lessons=lessons,
                            all_done="current" not in states.values() and "done" in states.values())
 
@@ -362,6 +384,7 @@ def plan():
         return render_template("user/plan.html", plan=[], s=None, excluded=[], diag=pending, test_types=m.TEST_TYPES,
                                mandatory=m.MANDATORY_TYPES, decide=m.lesson_decision, pass_min=m.PASS_MIN, solid_min=m.SOLID_MIN)
     p = _my_plan()
+    _came_from("reja")
     return render_template("user/plan.html", plan=p.items, s=p.summary, excluded=p.excluded, test_types=m.TEST_TYPES,
                            mandatory=m.MANDATORY_TYPES, decide=m.lesson_decision, pass_min=m.PASS_MIN, solid_min=m.SOLID_MIN)
 
@@ -649,11 +672,18 @@ def results():
     from flask_login import current_user
 
     from ..services import attempts as at
+    from ..services.timefmt import TASHKENT
     from .test import is_dev, type_names
     rows = [] if is_dev() and request.args.get("bosh") else at.finished(current_user.id, limit=300)
-    names = at.names(rows, type_names())
-    return render_template("user/results.html", results=[_result_row(a, names) for a in rows],
-                           decision=m.DECISION, test_types=m.TEST_TYPES)
+    names, full = at.names(rows, type_names()), at.full_marks(rows)
+    out = []
+    for a in rows:                                           # 22.12: jadval ko'rinishi — tur alohida belgida, nomda takrorlanmaydi
+        r = _result_row(a, names)
+        ball = round(a.correct or 0, 1)
+        r.update(title=r["name"].split(": ", 1)[-1], group="lesson" if a.kind == "oqim" else a.kind, right=full.get(a.id, 0),
+                 ball=int(ball) if ball == int(ball) else ball, date=a.finished_at.astimezone(TASHKENT).strftime("%d.%m.%Y %H:%M"))
+        out.append(r)
+    return render_template("user/results.html", results=out, totals=at.totals(current_user.id), decision=m.DECISION, test_types=m.TEST_TYPES)
 
 
 @bp.get("/natijalar/<int:rid>")

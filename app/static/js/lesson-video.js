@@ -1,6 +1,6 @@
-/* Dars videosi (20.12): YouTube pleyeri tugaganini bilib, «Testni boshlash» tugmasini ochadi.
+/* Dars videosi (20.12): YouTube pleyeri tugaganini bilib, «Ko'rib chiqdim» tugmasini ochadi.
    Tashqi skript (iframe_api) yuklanmaydi: iframe enablejsapi=1 bilan, pleyerga «listening» yuboriladi, u postMessage bilan
-   holatini qaytaradi (playerState 0 — tugadi) — «Testni boshlash» ochiladi. Pleyer xabar bermasa (blok, eski brauzer) — 20 soniyadan keyin tugma ochiladi,
+   holatini qaytaradi (playerState 0 — tugadi) — «Ko'rib chiqdim» ochiladi. Pleyer xabar bermasa (blok, eski brauzer) — 20 soniyadan keyin tugma ochiladi,
    o'quvchi to'xtab qolmasin. */
 (function () {
   "use strict";

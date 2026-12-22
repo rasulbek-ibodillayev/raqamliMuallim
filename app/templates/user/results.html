@@ -1,11 +1,18 @@
 {% extends "layouts/app.html" %}
 {% block title %}{{ _("Natijalarim") }}{% endblock %}
+{% from "_ui.html" import pct_color %}
 {#
-  Barcha yakunlangan testlar: dastlabki diagnostikadan boshlab har bir turdagi test va bajarish foizi.
-  Testni tanlasa — savollar va javoblar (xato — qizil, to'g'ri — yashil) hamda qayta topshirish.
+  Barcha yakunlangan testlar (22.12, foydalanuvchi namunasi): umumiy ko'rsatkichlar, tur bo'yicha saralash va jadval.
+  To'g'ri — to'liq to'g'ri javoblar soni; ball — qisman ballar bilan. Qator bosilsa — savollar va javoblar tahlili.
+  Telefonda jadval qatorlari karta ko'rinishida (app.css .res-table).
 #}
+{% block page_class %}page-wide{% endblock %}
 {% block content %}
-{% call page_head(_("Natijalarim"), _("Dastlabki diagnostikadan boshlab barcha testlar natijalari"), "is-center") %}{% endcall %}
+<div class="page-head"><div>
+  <span class="eyebrow mat-eyebrow">{{ _("Mening") }}</span>
+  <h1>{{ _("Natijalarim") }}</h1>
+  <p class="lead">{{ _("Ishlagan barcha testlaringiz. Natijani ko‘rish uchun ustiga bosing.") }}</p>
+</div></div>
 {% if not results %}
 <div class="card empty">
   <span class="empty-ico">{{ icon("chart", "ico-lg") }}</span>
@@ -14,30 +21,44 @@
   <a class="btn btn-primary mt-16" href="{{ url_for('user.plan') }}">{{ _("O‘quv rejaga o‘tish") }}</a>
 </div>
 {% else %}
-{% set present = results | map(attribute="type") | unique | list %}
-<div class="stack stack-lg" x-data="{ f: '' }">
-  <div class="chips result-filter" role="group" aria-label="{{ _('Test turi bo‘yicha saralash') }}">
-    <button class="chip" type="button" :class="!f && 'active'" @click="f = ''" :aria-pressed="!f">{{ _("Hammasi") }} <span class="num muted">{{ results|length }}</span></button>
-    {% for k, v in test_types.items() if k in present %}
-    <button class="chip" type="button" :class="f === '{{ k }}' && 'active'" @click="f = '{{ k }}'" :aria-pressed="f === '{{ k }}'">{{ v[0] }} <span class="num muted">{{ results|selectattr("type", "equalto", k)|list|length }}</span></button>
+{% set present = results | map(attribute="group") | unique | list %}
+{% set tones = {"diagnostic": "blue", "final": "blue", "exam": "yellow", "interim": "yellow", "monthly": "yellow"} %}
+<div class="stack stack-lg res-page" x-data="{ f: '' }">
+  <div class="res-stats">
+    {% for ico, tone, value, label in [("check", "blue", totals.n, _("Topshirilgan test")), ("chart", "yellow", totals.avg ~ "%", _("O‘rtacha natija")),
+                                       ("award", "green", totals.best ~ "%", _("Eng yaxshi natija"))] %}
+    <div class="card res-stat"><span class="res-ico badge-{{ tone }}">{{ icon(ico) }}</span>
+      <div><b class="num">{{ value }}</b><span class="small muted">{{ label }}</span></div></div>
     {% endfor %}
   </div>
-  {# Tor ekranda (telefon) chiplar o'rniga bitta ro'yxat: test nomlari ekranga sig'adi #}
+  <div class="seg seg-wrap self-start result-filter" role="group" aria-label="{{ _('Test turi bo‘yicha saralash') }}">
+    <button type="button" :class="!f && 'active'" @click="f = ''" :aria-pressed="!f">{{ _("Hammasi") }} <span class="num muted">{{ results|length }}</span></button>
+    {% for k, v in test_types.items() if k in present %}
+    <button type="button" :class="f === '{{ k }}' && 'active'" @click="f = '{{ k }}'" :aria-pressed="f === '{{ k }}'">{{ v[0] }} <span class="num muted">{{ results|selectattr("group", "equalto", k)|list|length }}</span></button>
+    {% endfor %}
+  </div>
+  {# Tor ekranda (telefon) tugmalar o'rniga bitta ro'yxat #}
   <select class="select result-filter-sm" x-model="f" aria-label="{{ _('Test turi bo‘yicha saralash') }}">
     <option value="">{{ _("Barcha testlar") }} ({{ results|length }})</option>
-    {% for k, v in test_types.items() if k in present %}<option value="{{ k }}">{{ v[0] }} ({{ results|selectattr("type", "equalto", k)|list|length }})</option>{% endfor %}
+    {% for k, v in test_types.items() if k in present %}<option value="{{ k }}">{{ v[0] }} ({{ results|selectattr("group", "equalto", k)|list|length }})</option>{% endfor %}
   </select>
-  {# Har natija — alohida karta #}
-  <div class="card-list">
-    {% for r in results %}
-    {% set label, color = decision[r.decision] %}
-    <a class="card list-item res-item" href="{{ url_for('user.result_detail', rid=r.id) }}" x-show="!f || f === '{{ r.type }}'">
-      <span class="tile-pct tile-{{ color }} num">{{ r.pct }}%</span>
-      <div class="grow res-name"><div>{{ r.name }}</div><div class="sub">{{ test_types[r.type][0] }} · {{ r.n }} {{ _("savol") }} · {{ r.when }}</div></div>
-      {% if color == 'red' %}{{ badge(label, color) }}{% else %}{{ status_dot(label, color) }}{% endif %}
-      {{ icon("chevron-right", "ico-sm chev") }}
-    </a>
-    {% endfor %}
+  <div class="card res-card">
+    <table class="table res-table">
+      <thead><tr><th scope="col">{{ _("Test") }}</th><th scope="col">{{ _("Natija") }}</th><th scope="col" class="r">{{ _("To‘g‘ri") }}</th>
+        <th scope="col" class="r">{{ _("Ball") }}</th><th scope="col">{{ _("Sana") }}</th><th><span class="sr-only">{{ _("Tahlil") }}</span></th></tr></thead>
+      <tbody>
+        {% for r in results %}
+        <tr x-show="!f || f === '{{ r.group }}'">
+          <td class="res-name"><div>{{ r.title }}</div>{{ badge(test_types[r.type][0], tones.get(r.type, "gray")) }}</td>
+          <td class="res-pct"><span class="badge badge-{{ pct_color(r.pct) }} num" title="{{ decision[r.decision][0] }}">{{ r.pct }}%</span><span class="sr-only">{{ decision[r.decision][0] }}</span></td>
+          <td class="r num" data-l="{{ _('To‘g‘ri') }}">{{ r.right }}/{{ r.n }}</td>
+          <td class="r num" data-l="{{ _('Ball') }}">{{ r.ball }} / {{ r.n }}</td>
+          <td class="res-date num muted">{{ r.date }}</td>
+          <td class="r"><a class="res-link" href="{{ url_for('user.result_detail', rid=r.id) }}" aria-label="{{ _('Tahlil') }}: {{ r.name }}">{{ _("Tahlil") }}{{ icon("arrow-right", "ico-sm") }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
 </div>
 {% endif %}

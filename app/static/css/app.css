@@ -1142,6 +1142,8 @@ body:has(.study-fab) .page, body:has(.study-fab) .focus-body { padding-bottom: 1
 .ans-right .ans-key { background: var(--green); color: #fff; }
 .ans-wrong { border-color: var(--red-line); background: var(--red-soft); color: var(--red); }
 .ans-wrong .ans-key { background: var(--red); color: #fff; }
+/* Moslashtirishdagi xato band: atama, ostida xato va to'g'ri javob alohida qatorda */
+.ans-pair { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r); font-size: var(--fs-sm); }
 .tutor-meta { margin-bottom: 4px; gap: 6px 12px; }
 
 /* ---------- Dam olish (45 daqiqa) ----------
@@ -1333,6 +1335,7 @@ html { -webkit-tap-highlight-color: transparent; }
   .ans { flex-wrap: wrap; row-gap: 4px; }
   .ans > .grow { flex: 1 1 calc(100% - 40px); }
   .ans > .ans-tag { margin-left: 34px; }
+  .ans:not(:has(> .ans-key)) > .ans-tag { margin-left: 0; }
 
   /* AI kartasi: matn torayib ketmasin, tugma keyingi qatorga to'liq kenglikda o'tadi */
   .ai-card.row.wrap > .grow { flex: 1 1 180px; }
@@ -1467,7 +1470,6 @@ a.card:hover, .card-link:hover {
 .home-hero { text-align: center; align-items: center; }
 .home-hero .row { justify-content: center; }
 .page-head.is-center { flex-direction: column; align-items: center; text-align: center; }
-.page-head.is-center + .stack .result-filter { justify-content: center; }
 
 /* Dars testi (dars oxirida 3 savol) */
 .lesson-test { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r);
@@ -1792,3 +1794,69 @@ body.practice-open { overflow: hidden; }
   .seg.seg-wrap { display: flex; align-self: stretch; }
   .seg.seg-wrap > button { flex: 1 1 auto; justify-content: center; padding: 6px 10px; }
 }
+/* Darsdan qaytganda (#m<mavzu>) mavzu yopishqoq sarlavha ostida qolmasin */
+.plan-topic { scroll-margin-top: 112px; }
+
+/* Dars sahifasi (22.12): chapda material kartalari, o'ngda dars jarayoni va test (telefonda — pastda) */
+.focus:has(.fl-wide) :is(.focus-bar-inner, .focus-body) { max-width: var(--page-wide); }
+.fl-wrap.fl-wide { max-width: none; }
+.mat-layout { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 900px) { .mat-layout { grid-template-columns: minmax(0, 1fr) 320px; } .mat-side { position: sticky; top: 84px; } }
+.mat-eyebrow { color: #a85b00; font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mat-eyebrow { color: #f0b35a; } }
+:root[data-theme="dark"] .mat-eyebrow { color: #f0b35a; }
+.mat-title { font-size: 20px; margin: 2px 0 0; }
+.mat-side-h { font-size: 16px; margin: 0; }
+.mat-hr { width: 100%; border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
+.mat-dl { margin: 0; }
+.mat-dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+.mat-dl dt { color: var(--muted); }
+.mat-dl dd { margin: 0; font-weight: 600; }
+.mat-done { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; color: var(--green); font-weight: 600; outline: none; }
+.mat-done[hidden] { display: none; }
+.mat-layout [id^="p"], #test { scroll-margin-top: 84px; }
+.mat-head .lesson-h1 { margin: 2px 0 4px; }
+.mat-lock { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+.mat-lock .ico-sm { flex: none; margin-top: 2px; }
+.mat-lock[hidden] { display: none; }
+/* Ekspert: dars materiallari (22.12) — karta ichida bloklar */
+.mat-edit { scroll-margin-top: 84px; }
+.mat-block { padding-top: 12px; border-top: 1px dashed var(--border); scroll-margin-top: 84px; }
+.mat-add { padding-top: 12px; border-top: 1px solid var(--border); }
+.ml-auto { margin-left: auto; }
+/* «Natijalarim» (22.12): ko'rsatkichlar, saralash va jadval; telefonda qatorlar — karta */
+.res-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.res-stat { display: flex; align-items: center; gap: 14px; padding: 22px; }
+.res-stat b { display: block; font-size: 24px; line-height: 1.2; }
+.res-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--b-soft); color: var(--b); }
+.res-card { overflow: hidden; }
+.res-table .r { text-align: right; }
+.res-table th { padding: 12px 20px; }
+.res-table td { padding: 12px 20px; }
+.res-table tbody tr { position: relative; }
+.res-table .res-name > div { margin-bottom: 4px; }
+.res-pct .badge { font-weight: 600; }
+.res-date { white-space: nowrap; }
+.res-link { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--primary); font-weight: 500; }
+.res-link::after { content: ""; position: absolute; inset: 0; }
+.res-table tr:has(.res-link:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
+.res-link:focus-visible { outline: none; }
+@media (max-width: 760px) {
+  .res-stats { gap: 8px; }
+  .res-stat { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .res-stat b { font-size: 20px; }
+  .res-ico { width: 34px; height: 34px; border-radius: 10px; }
+  .res-table, .res-table tbody { display: block; }
+  .res-table thead { display: none; }
+  .res-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 14px 16px; border-top: 1px solid var(--border); }
+  .res-table tbody tr:first-child { border-top: 0; }
+  .res-table td { padding: 0; border: 0; font-size: 13px; }
+  .res-table .res-name { flex: 1 1 calc(100% - 76px); min-width: 0; font-size: 15px; }
+  .res-table .res-name + .res-pct { flex: none; align-self: flex-start; }
+  .res-table td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+  .res-table .res-date { margin-left: auto; }
+  .res-table td:last-child { display: contents; }
+  .res-link { position: absolute; inset: 0; font-size: 0; }
+  .res-link svg { display: none; }
+}
+@media (max-width: 560px) { .seg.seg-wrap.result-filter { display: none; } }

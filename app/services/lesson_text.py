@@ -5,7 +5,7 @@ Fayldan kelgan bloklar data.manba = "dars_matn" belgisi bilan saqlanadi. Qayta y
 almashtiriladi, boshqa bloklar (turlar nazariyasidan aylantirilgan, ekspert qo'shgan) ulardan keyin qoladi. Yangi matn
 turlar nazariyasining matnini o'z ichiga oladi, shuning uchun aylantirilgan matn/eslatma bloklari (data.tur, tahrirlanmagan)
 yashiriladi (is_active = False, o'chirilmaydi); jadval, sxema va kod muhiti qoladi. Ekspert
-belgili blokni tahrirlagan bo'lsa (version > 1) — o'sha dars o'tkazib yuboriladi, ekspert ishi bosib ketilmaydi.
+belgili blokni tahrirlagan (version > 1) yoki materiallarni o'zgartirgan (data.part) bo'lsa — o'sha dars o'tkazib yuboriladi, ekspert ishi bosib ketilmaydi.
 Fayllar scripts/dars_matn_<mavzu>.py dan yoziladi (sxema SVG si o'sha yerda chiziladi).
 """
 import json
@@ -103,7 +103,8 @@ def load(doc: dict) -> dict:
         rows = db.session.scalars(select(ContentBlock).where(ContentBlock.subtopic_id == sub.id)
                                   .order_by(ContentBlock.position, ContentBlock.id)).all()
         mine = [b for b in rows if (b.data or {}).get(MARK) == "dars_matn"]
-        if any(b.version > 1 for b in mine):                 # ekspert tahrirlagan — tegilmaydi
+        # ekspert tahrirlagan yoki materiallarini o'zgartirgan (data.part, 22.12) — tegilmaydi
+        if any(b.version > 1 for b in mine) or any("part" in (b.data or {}) for b in rows):
             out["otkazildi"].append(sub.code)
             continue
         for b in mine:

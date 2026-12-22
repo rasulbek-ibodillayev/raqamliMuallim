@@ -10,18 +10,43 @@ from app.models import LessonState, Objection, Question
 from app.services import lesson_flow as lf
 from app.services import objection_review as rv
 from app.services import objections as ob
-from tests.conftest import JSON
+from tests.conftest import JSON, read_all
 from tests.test_lesson_mix import _with_kinds
 
 
 def _finish(uid, sid):
     """Testni boshlab, barcha savollarga «Bilmayman» — natija sahifasi, hammasi xato."""
     lf.screen(uid, sid)
+    read_all(uid, sid)
     lf.act(uid, sid, MultiDict({"action": "test"}))
     n = len(db.session.get(LessonState, (uid, sid)).data["qs"])
     for _ in range(n):
         lf.act(uid, sid, MultiDict({"action": "javob", "bilmayman": "1"}))
     return lf.screen(uid, sid)
+
+
+@pytest.mark.usefixtures("fresh_content")
+def test_dars_testi_paytida_etiroz(app, as_role):
+    """22.12: e'tiroz tugmasi savolning o'zida ham; to'g'ri javob oshkor bo'lmaydi, test davom etadi, natijada ham belgilangan."""
+    c = as_role("user")
+    with app.app_context():
+        uid = demo_user("user").id
+        _tid, sid, _s2 = _with_kinds()
+        read_all(uid, sid)
+        lf.act(uid, sid, MultiDict({"action": "test"}))
+        v = lf.screen(uid, sid)
+        ref, qid, n = v["ref"], v["question"]["id"], v["n"]
+        assert ref == f"dars:{sid}:{qid}" and v["objected"] is False
+    html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)
+    assert "E’tiroz bildirish" in html and ref in html and "Savol matnida xato bor" in html and "Mening javobim ham to‘g‘ri" not in html
+    assert c.post("/app/etiroz", data={"question": ref, "reason": "unclear", "note": "matn chala"}, headers=JSON).json["ok"]
+    assert c.post("/app/etiroz", data={"question": ref, "reason": "unclear"}, headers=JSON).status_code == 422       # bittadan ortiq emas
+    with app.app_context():
+        v = lf.screen(uid, sid)
+        assert v["stage"] == "test" and v["i"] == 0 and v["question"]["id"] == qid and v["objected"] is True
+        for _ in range(n):
+            lf.act(uid, sid, MultiDict({"action": "javob", "dk": "1"}))
+        assert [r["objected"] for r in lf.screen(uid, sid)["results"]] == [True] + [False] * (n - 1)
 
 
 @pytest.mark.usefixtures("fresh_content")
