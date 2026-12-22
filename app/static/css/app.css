@@ -1860,3 +1860,25 @@ body.practice-open { overflow: hidden; }
   .res-link svg { display: none; }
 }
 @media (max-width: 560px) { .seg.seg-wrap.result-filter { display: none; } }
+/* «Testlar» (22.12): «Ixtiyoriy» va «Majburiy» bo'limlari — sarlavha, test turlari tugmalari, tanlangan tur kartasi */
+.tsec { display: grid; gap: 18px; justify-items: start; scroll-margin-top: 84px; }
+.tsec > div:not(.seg) { width: 100%; }
+.tsec-head h2 { margin: 0 0 4px; font-size: 24px; }
+.tseg { flex-wrap: wrap; padding: 5px; border-radius: 14px; }
+.tseg button { padding: 9px 16px; gap: 8px; }
+.tseg-n { min-width: 22px; padding: 1px 7px; border-radius: 999px; font-size: 12px; text-align: center; }
+.tseg .active .tseg-n { background: var(--primary-soft); color: var(--primary); }
+.tcard { display: flex; flex-direction: column; gap: 10px; padding: 22px; max-width: 340px; }
+.tcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tcard h3 { margin: 4px 0 0; font-size: 17px; overflow-wrap: anywhere; }
+.tcard-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 13px; color: var(--muted); }
+.tcard-meta li { display: inline-flex; align-items: center; gap: 6px; }
+.tcard-wait { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 12px;
+  background: var(--surface-2); color: var(--muted); font-size: 14px; text-align: center; }
+.tcard.is-locked .res-ico { filter: grayscale(1); opacity: .6; }
+@media (max-width: 760px) {
+  .tsec .tseg.seg-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .tsec .tseg.seg-wrap > button { padding: 9px 6px; gap: 6px; line-height: 1.2; }
+  .tseg button .ico { display: none; }
+  .tcard { max-width: none; padding: 18px; }
+}

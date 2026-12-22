@@ -589,7 +589,7 @@ def _tests_ctx(**extra):
     return {"unfinished": unfinished, "test_types": m.TEST_TYPES, "info": m.TEST_TYPE_INFO, "sunday": sunday,
             "can_optional": bool(tb._mastered(current_user.id, 1)),
             "next_sunday": day_month(today + timedelta(days=(6 - today.weekday()) % 7 or 7)), "mandatory": tb.MANDATORY,
-            "schedule": schedule,
+            "schedule": schedule, "best": at.best(current_user.id),
             "blocker": next((t for t in unfinished if t["type"] in tb.MANDATORY), None), **extra}
 
 

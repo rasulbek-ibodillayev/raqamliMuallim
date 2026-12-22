@@ -276,6 +276,21 @@ def test_dont_know_is_saved_and_scores_zero(app, newbie):
         assert item.score == 0 and item.answer is None
 
 
+def test_tests_page_sections_and_best(app, client):
+    """22.12: «Ixtiyoriy» va «Majburiy» — alohida bo'limlar, tugmalar — test turlari; ishlangan turda eng yaxshi natija va «Batafsil»."""
+    with app.app_context():
+        master(["Sanoq sistemalari"])
+        a, _new = tb.get_or_start(db.session.scalar(select(User.id).where(User.role == "user")), "optional", n=10)
+        while a.status == "in_progress":                                     # bosqichli test
+            a = at.finish(a)
+        rid, pct = a.id, int(a.score_pct)
+    html = client.get("/app/testlar").text
+    free, must = html.split('id="ixtiyoriy"')[1].split('id="majburiy"')
+    assert free.count('class="tseg-n') == 4 and "Attestatsiya testi" in free and "Kunlik test" not in free
+    assert "Kunlik test" in must and "Yakuniy diagnostika" in must and must.count('class="tseg-n') == must.count("card tcard")
+    assert f"Eng yaxshi: {pct}%" in free and f'href="/app/natijalar/{rid}"' in free and "Eng yaxshi" not in must
+
+
 def test_tests_page_open_during_diagnostic(app, newbie):
     assert newbie.get("/app/testlar").location.endswith("/app/")            # hali qaror qilinmagan
     url, u, _id = _diag(app, newbie)

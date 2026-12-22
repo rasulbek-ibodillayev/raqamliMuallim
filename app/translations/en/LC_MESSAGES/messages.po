@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 19:39+0500\n"
+"POT-Creation-Date: 2026-12-22 20:21+0500\n"
 "PO-Revision-Date: 2026-11-22 09:09+0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -125,7 +125,7 @@ msgstr "Study plan"
 #: app/mock.py:33 app/templates/test/exam_result.html:64
 #: app/templates/test/result.html:93 app/templates/user/more.html:10
 #: app/templates/user/result_detail.html:3 app/templates/user/results.html:2
-#: app/templates/user/results.html:13
+#: app/templates/user/results.html:12
 msgid "Natijalarim"
 msgstr "My results"
 
@@ -165,8 +165,8 @@ msgstr "Tests and results"
 #: app/mock.py:44 app/templates/layouts/app.html:79
 #: app/templates/layouts/app.html:80 app/templates/layouts/app.html:84
 #: app/templates/meta/offline.html:14 app/templates/user/control.html:4
-#: app/templates/user/optional.html:4 app/templates/user/tests.html:2
-#: app/templates/user/tests.html:12
+#: app/templates/user/optional.html:4 app/templates/user/tests.html:3
+#: app/templates/user/tests.html:14
 msgid "Testlar"
 msgstr "Tests"
 
@@ -1012,7 +1012,7 @@ msgstr "Output:"
 
 #: app/services/figures.py:82 app/templates/user/home.html:31
 #: app/templates/user/home.html:41 app/templates/user/lesson.html:22
-#: app/templates/user/plan.html:119 app/templates/user/tests.html:116
+#: app/templates/user/plan.html:119 app/templates/user/tests.html:72
 msgid "Boshlash"
 msgstr "Start"
 
@@ -1285,12 +1285,11 @@ msgid "Birinchi dars o‘zlashtirilgach ochiladi"
 msgstr "Opens once the first lesson is mastered"
 
 #: app/services/plan.py:202 app/services/settings.py:30
-#: app/templates/user/tests.html:65 app/templates/user/tests.html:80
-#: app/templates/user/tests.html:86
+#: app/templates/user/tests.html:95
 msgid "Haftalik test"
 msgstr "Weekly test"
 
-#: app/services/plan.py:203 app/templates/user/tests.html:75
+#: app/services/plan.py:203
 msgid "O‘zlashtirilgan mavzulardan"
 msgstr ""
 
@@ -1401,7 +1400,7 @@ msgid "Yangi mavzu. Birinchi dars — «%(n)s»."
 msgstr ""
 
 #: app/services/plan.py:398 app/templates/user/plan.html:109
-#: app/templates/user/tests.html:31
+#: app/templates/user/tests.html:33
 msgid "Majburiy"
 msgstr "Mandatory"
 
@@ -1433,7 +1432,6 @@ msgid "Bugungisi rad etildi · ertaga yangisi"
 msgstr "Skipped today · new one tomorrow"
 
 #: app/services/plan.py:421 app/templates/user/plan.html:112
-#: app/templates/user/tests.html:81
 msgid "Bugun ochiq"
 msgstr ""
 
@@ -1466,7 +1464,7 @@ msgid "Savollar soni (bosqichlarga teng bo‘linadi)"
 msgstr ""
 
 #: app/services/settings.py:32 app/templates/test/exam.html:4
-#: app/templates/user/tests.html:65 app/templates/user/tests.html:74
+#: app/templates/user/tests.html:92
 msgid "Attestatsiya testi"
 msgstr "Attestation test"
 
@@ -1992,7 +1990,7 @@ msgstr "This part is over. Was it clear?"
 #: app/templates/test/question.html:50 app/templates/test/question.html:147
 #: app/templates/user/lesson_flow.html:115
 #: app/templates/user/lesson_topic.html:26 app/templates/user/plan.html:125
-#: app/templates/user/tests.html:38 app/templates/user/tests.html:40
+#: app/templates/user/tests.html:40 app/templates/user/tests.html:42
 #: app/templates/user/tests.html:116
 msgid "Davom ettirish"
 msgstr "Continue"
@@ -2119,8 +2117,8 @@ msgstr "No Uzbek voice on this device — the lesson is shown without sound. Mic
 msgid "Yangi attestatsiya, repetitsiya yoki demo test faylini yuklang. Tizim savollarni ajratadi, mos darsga bog‘laydi va yechadi; ekspert tasdiqlagach ular bankka qo‘shiladi."
 msgstr ""
 
-#: app/templates/admin/att.html:10 app/templates/user/results.html:48
-#: app/templates/user/results.html:57
+#: app/templates/admin/att.html:10 app/templates/user/results.html:47
+#: app/templates/user/results.html:56
 msgid "Tahlil"
 msgstr "Review"
 
@@ -2182,7 +2180,7 @@ msgstr "Session"
 
 #: app/templates/admin/att.html:34 app/templates/admin/user_detail.html:79
 #: app/templates/test/result.html:2 app/templates/user/errors.html:51
-#: app/templates/user/lesson.html:91 app/templates/user/results.html:47
+#: app/templates/user/lesson.html:91 app/templates/user/results.html:46
 msgid "Natija"
 msgstr "The result"
 
@@ -2345,12 +2343,12 @@ msgid "Oxirgi natijalar"
 msgstr ""
 
 #: app/templates/admin/att_stats.html:49
-#: app/templates/admin/user_detail.html:79 app/templates/user/results.html:48
+#: app/templates/admin/user_detail.html:79 app/templates/user/results.html:47
 msgid "Sana"
 msgstr "Date"
 
-#: app/templates/admin/att_stats.html:49 app/templates/user/results.html:48
-#: app/templates/user/results.html:55
+#: app/templates/admin/att_stats.html:49 app/templates/user/results.html:47
+#: app/templates/user/results.html:54
 msgid "Ball"
 msgstr "Points"
 
@@ -2430,7 +2428,7 @@ msgstr ""
 #: app/templates/partials/contact_change.html:89
 #: app/templates/test/exam.html:131 app/templates/user/notes.html:77
 #: app/templates/user/objections.html:53 app/templates/user/profile.html:40
-#: app/templates/user/profile.html:116 app/templates/user/tests.html:46
+#: app/templates/user/profile.html:116 app/templates/user/tests.html:48
 msgid "Bekor qilish"
 msgstr "Cancel"
 
@@ -2921,7 +2919,7 @@ msgid "ta oxirgi"
 msgstr ""
 
 #: app/templates/admin/user_detail.html:79 app/templates/user/plan.html:108
-#: app/templates/user/results.html:47
+#: app/templates/user/results.html:46
 msgid "Test"
 msgstr "Test"
 
@@ -2997,9 +2995,9 @@ msgstr ""
 msgid "to‘liq ma’lumot"
 msgstr ""
 
-#: app/templates/admin/users.html:31
+#: app/templates/admin/users.html:31 app/templates/user/tests.html:74
 msgid "Batafsil"
-msgstr ""
+msgstr "Details"
 
 #: app/templates/admin/users.html:34
 msgid "Foydalanuvchi topilmadi."
@@ -5450,8 +5448,8 @@ msgid "Javobsiz"
 msgstr "Unanswered"
 
 #: app/templates/partials/answer_review.html:32
-#: app/templates/user/lesson_flow.html:152 app/templates/user/results.html:47
-#: app/templates/user/results.html:54
+#: app/templates/user/lesson_flow.html:152 app/templates/user/results.html:46
+#: app/templates/user/results.html:53
 msgid "To‘g‘ri"
 msgstr "Correct"
 
@@ -6509,7 +6507,7 @@ msgid "Sertifikat barcha mavzular o‘zlashtirilib, yakuniy diagnostika kamida 7
 msgstr "The certificate is issued once all topics are mastered and the final diagnostic is passed with at least 70%%."
 
 #: app/templates/user/certificates.html:32 app/templates/user/optional.html:12
-#: app/templates/user/results.html:21
+#: app/templates/user/results.html:20
 msgid "O‘quv rejaga o‘tish"
 msgstr ""
 
@@ -6730,7 +6728,7 @@ msgid "Faqat javob bergan savollaringiz muhokamasi ko‘rinadi — bu savollar b
 msgstr ""
 
 #: app/templates/user/discussions.html:7 app/templates/user/errors.html:65
-#: app/templates/user/results.html:35
+#: app/templates/user/results.html:34
 msgid "Hammasi"
 msgstr "All"
 
@@ -6754,8 +6752,7 @@ msgstr ""
 msgid "Ekspert javob bergan"
 msgstr ""
 
-#: app/templates/user/errors.html:10 app/templates/user/tests.html:65
-#: app/templates/user/tests.html:97
+#: app/templates/user/errors.html:10 app/templates/user/tests.html:101
 msgid "Xatolar ustida ishlash"
 msgstr "Work on mistakes"
 
@@ -6958,9 +6955,9 @@ msgid "natijani ko‘rish"
 msgstr ""
 
 #: app/templates/user/lesson.html:20 app/templates/user/plan.html:114
-#: app/templates/user/tests.html:115
+#: app/templates/user/tests.html:65 app/templates/user/tests.html:117
 msgid "Topshirildi"
-msgstr ""
+msgstr "Completed"
 
 #: app/templates/user/lesson.html:20
 msgid "qayta o‘zlashtirish tavsiya etiladi"
@@ -7467,7 +7464,7 @@ msgid "Oflayn topshirilgan test internet tiklanganda tekshiriladi va natija «Na
 msgstr ""
 
 #: app/templates/user/optional.html:2 app/templates/user/optional.html:6
-#: app/templates/user/tests.html:65 app/templates/user/tests.html:92
+#: app/templates/user/tests.html:99
 msgid "Ixtiyoriy test"
 msgstr "Optional test"
 
@@ -7585,7 +7582,7 @@ msgstr ""
 msgid "Mavzular va savollar qo‘shilgach, reja shu yerda chiqadi."
 msgstr ""
 
-#: app/templates/user/plan.html:109 app/templates/user/tests.html:31
+#: app/templates/user/plan.html:109 app/templates/user/tests.html:33
 msgid "Ixtiyoriy"
 msgstr "Optional"
 
@@ -7762,125 +7759,185 @@ msgstr "Retake the test"
 msgid "Aynan shu savollar emas — shu turdagi va shu mavzulardan yangi savollar beriladi. Natija «Natijalarim» bo‘limiga yangi qator bo‘lib qo‘shiladi."
 msgstr ""
 
-#: app/templates/user/results.html:12
-msgid "Mening"
-msgstr "My"
-
-#: app/templates/user/results.html:14
+#: app/templates/user/results.html:13
 msgid "Ishlagan barcha testlaringiz. Natijani ko‘rish uchun ustiga bosing."
 msgstr "All the tests you have taken. Click a row to open the result."
 
-#: app/templates/user/results.html:19
+#: app/templates/user/results.html:18
 msgid "Hali natijalar yo‘q"
 msgstr ""
 
-#: app/templates/user/results.html:20
+#: app/templates/user/results.html:19
 msgid "Birinchi testni topshirganingizdan keyin natijalar shu yerda ko‘rinadi."
 msgstr ""
 
-#: app/templates/user/results.html:28
+#: app/templates/user/results.html:27
 msgid "Topshirilgan test"
 msgstr "Tests taken"
 
-#: app/templates/user/results.html:28
+#: app/templates/user/results.html:27
 msgid "O‘rtacha natija"
 msgstr "Average result"
 
-#: app/templates/user/results.html:29
+#: app/templates/user/results.html:28
 msgid "Eng yaxshi natija"
 msgstr "Best result"
 
-#: app/templates/user/results.html:34 app/templates/user/results.html:41
+#: app/templates/user/results.html:33 app/templates/user/results.html:40
 msgid "Test turi bo‘yicha saralash"
 msgstr ""
 
-#: app/templates/user/results.html:42
+#: app/templates/user/results.html:41
 msgid "Barcha testlar"
 msgstr ""
 
-#: app/templates/user/tests.html:16
+#: app/templates/user/tests.html:18
 msgid "Majburiy test yakunlanmagan:"
 msgstr ""
 
-#: app/templates/user/tests.html:17
+#: app/templates/user/tests.html:19
 msgid "Uni yakunlamaguncha keyingi mavzuga o‘tish va keyingi majburiy testni ishlash mumkin emas."
 msgstr ""
 
-#: app/templates/user/tests.html:22
+#: app/templates/user/tests.html:24
 msgid "Tugatilmagan testlar"
 msgstr ""
 
-#: app/templates/user/tests.html:45
+#: app/templates/user/tests.html:47
 msgid "Test bekor qilinsinmi? Saqlangan javoblar o‘chiriladi."
 msgstr ""
 
-#: app/templates/user/tests.html:52
+#: app/templates/user/tests.html:54
 msgid "Tugatilmagan test yo‘q."
 msgstr ""
 
-#: app/templates/user/tests.html:57
+#: app/templates/user/tests.html:59
 msgid "Diagnostika yakunlangach boshqa testlar va bo‘limlar ochiladi."
 msgstr ""
 
-#: app/templates/user/tests.html:62
-msgid "Ixtiyoriy testlar"
-msgstr ""
+#: app/templates/user/tests.html:64
+msgid "Ochiq"
+msgstr "Open"
 
-#: app/templates/user/tests.html:69
+#: app/templates/user/tests.html:64
+msgid "Topshirish kerak"
+msgstr "To take"
+
+#: app/templates/user/tests.html:64
+msgid "Boshlangan"
+msgstr "Started"
+
+#: app/templates/user/tests.html:65
+msgid "Rad etilgan"
+msgstr "Rejected"
+
+#: app/templates/user/tests.html:65
+msgid "Yopiq"
+msgstr "Locked"
+
+#: app/templates/user/tests.html:68
+#, python-format
+msgid "Eng yaxshi: %(p)s%%"
+msgstr "Best: %(p)s%%"
+
+#: app/templates/user/tests.html:86 app/templates/user/tests.html:89
+msgid "Ixtiyoriy testlar"
+msgstr "Optional tests"
+
+#: app/templates/user/tests.html:87
+msgid "O‘zlashtirilgan mavzulardan tuziladi. Istagan vaqtingizda ishlaysiz, natija «Natijalarim»ga yoziladi."
+msgstr "Built from the topics you have mastered. Take them any time; results are saved to “My results”."
+
+#: app/templates/user/tests.html:88
 msgid "Kamida bitta mavzuni o‘zlashtirganingizdan keyin ochiladi: ixtiyoriy testlar o‘zlashtirilgan mavzulardan tuziladi."
 msgstr ""
 
-#: app/templates/user/tests.html:74
-#, python-format
-msgid "%(n)s ta savol · %(m)s daqiqa · real attestatsiya interfeysi"
-msgstr ""
-
-#: app/templates/user/tests.html:80
-msgid "Bugun yakshanba · o‘zlashtirilgan mavzulardan · 3 bosqich"
-msgstr ""
-
-#: app/templates/user/tests.html:86
-#, python-format
-msgid "Faqat yakshanba ochiladi · keyingisi: %(d)s"
-msgstr ""
+#: app/templates/user/tests.html:90
+msgid "Mavzu o‘zlashtirilgach ochiladi"
+msgstr "Unlocks once a topic is mastered"
 
 #: app/templates/user/tests.html:92
-msgid "Mavzular va savollar sonini o‘zingiz tanlaysiz · o‘zlashtirish foiziga ta’sir qilmaydi"
-msgstr ""
+msgid "Haqiqiy attestatsiya interfeysida, vaqt bilan."
+msgstr "In the real attestation interface, timed."
 
-#: app/templates/user/tests.html:97
-msgid "Xatolaringizga o‘xshash testlar · savollar sonini tanlaysiz"
-msgstr ""
+#: app/templates/user/tests.html:93 app/templates/user/tests.html:96
+#: app/templates/user/tests.html:115
+#, python-format
+msgid "%(n)s savol"
+msgstr "%(n)s questions"
 
-#: app/templates/user/tests.html:106
+#: app/templates/user/tests.html:93 app/templates/user/tests.html:115
+#, python-format
+msgid "%(m)s daqiqa"
+msgstr "%(m)s min"
+
+#: app/templates/user/tests.html:95
+msgid "Har yakshanba ochiladi, 3 bosqichli."
+msgstr "Opens every Sunday, 3 stages."
+
+#: app/templates/user/tests.html:98
+#, python-format
+msgid "Keyingisi: %(d)s"
+msgstr "Next: %(d)s"
+
+#: app/templates/user/tests.html:99
+msgid "Mavzular va savollar sonini o‘zingiz tanlaysiz. O‘zlashtirish foiziga ta’sir qilmaydi."
+msgstr "You choose the topics and number of questions. Does not affect your mastery percentage."
+
+#: app/templates/user/tests.html:100
+msgid "10–30 savol"
+msgstr "10–30 questions"
+
+#: app/templates/user/tests.html:100 app/templates/user/tests.html:102
+msgid "Tanlash"
+msgstr "Choose"
+
+#: app/templates/user/tests.html:101
+msgid "Xatolaringizga o‘xshash savollar, sonini o‘zingiz tanlaysiz."
+msgstr "Questions similar to your mistakes; you choose how many."
+
+#: app/templates/user/tests.html:108 app/templates/user/tests.html:111
 msgid "Majburiy testlar"
-msgstr ""
+msgstr "Mandatory tests"
 
-#: app/templates/user/tests.html:106
+#: app/templates/user/tests.html:109
+msgid "Navbati kelganda ochiladi va o‘quv rejaga qo‘shiladi."
+msgstr "They unlock when their turn comes and are added to your study plan."
+
+#: app/templates/user/tests.html:109
 msgid "O‘quv rejada ko‘rish"
 msgstr ""
 
-#: app/templates/user/tests.html:108
+#: app/templates/user/tests.html:110
 msgid "Majburiy testlar reja tuzilgach chiqadi."
 msgstr ""
 
-#: app/templates/user/tests.html:113
-msgid "Taxminiy sana:"
-msgstr ""
+#: app/templates/user/tests.html:117
+msgid "Ertaga yangisi"
+msgstr "A new one tomorrow"
 
-#: app/templates/user/tests.html:114
-msgid "avval yakunlanmagan majburiy testni tugating"
-msgstr ""
+#: app/templates/user/tests.html:118
+msgid "Avval yakunlanmagan majburiy testni tugating"
+msgstr "Finish the pending mandatory test first"
 
-#: app/templates/user/tests.html:124
+#: app/templates/user/tests.html:118
+#, python-format
+msgid "Taxminiy sana: %(d)s"
+msgstr "Estimated date: %(d)s"
+
+#: app/templates/user/tests.html:118
+msgid "Hali ochilmagan"
+msgstr "Not open yet"
+
+#: app/templates/user/tests.html:125
 msgid "Test turlari haqida"
 msgstr "About test types"
 
-#: app/templates/user/tests.html:128
+#: app/templates/user/tests.html:129
 msgid "majburiy"
 msgstr ""
 
-#: app/templates/user/tests.html:128
+#: app/templates/user/tests.html:129
 msgid "ixtiyoriy"
 msgstr ""
 
@@ -11151,4 +11208,31 @@ msgstr "Note retained"
 
 #~ msgid "Dastlabki diagnostikadan boshlab barcha testlar natijalari"
 #~ msgstr ""
+
+#~ msgid "Mening"
+#~ msgstr "My"
+
+#~ msgid "%(n)s ta savol · %(m)s daqiqa · real attestatsiya interfeysi"
+#~ msgstr ""
+
+#~ msgid "Bugun yakshanba · o‘zlashtirilgan mavzulardan · 3 bosqich"
+#~ msgstr ""
+
+#~ msgid "Faqat yakshanba ochiladi · keyingisi: %(d)s"
+#~ msgstr ""
+
+#~ msgid "Mavzular va savollar sonini o‘zingiz tanlaysiz · o‘zlashtirish foiziga ta’sir qilmaydi"
+#~ msgstr ""
+
+#~ msgid "Xatolaringizga o‘xshash testlar · savollar sonini tanlaysiz"
+#~ msgstr ""
+
+#~ msgid "Taxminiy sana:"
+#~ msgstr ""
+
+#~ msgid "avval yakunlanmagan majburiy testni tugating"
+#~ msgstr ""
+
+#~ msgid "Test bo‘limlari"
+#~ msgstr "Test sections"
 

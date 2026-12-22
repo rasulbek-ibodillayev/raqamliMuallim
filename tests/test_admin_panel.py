@@ -324,7 +324,8 @@ def test_settings_change_new_tests(app, as_role):
         assert len(spec.parts[0]) == 12 and spec.seconds == 45 * 60
         assert _log("update")[0].data == {"daily_n": [5, 7], "exam_n": [35, 12], "exam_minutes": [120, 45]}
         db.session.rollback()
-    assert "12 ta savol · 45 daqiqa" in as_role("user").get("/app/testlar").get_data(as_text=True)
+    html = as_role("user").get("/app/testlar").get_data(as_text=True)
+    assert "12 savol</li>" in html and "45 daqiqa</li>" in html
     c.post("/admin/sozlamalar", data=_all(), headers=JSON)
     with app.app_context():
         assert db.session.scalar(select(func.count()).select_from(Setting)) == 0                  # standart qiymat saqlanmaydi

@@ -590,6 +590,14 @@ def totals(user_id: int) -> dict:
     return {"n": n, "avg": round(avg or 0), "best": int(best or 0)}
 
 
+def best(user_id: int) -> dict[str, dict]:
+    """«Testlar» kartalari: tur → eng yaxshi natija {"pct", "rid"} (teng bo'lsa — oxirgisi)."""
+    rows = db.session.execute(select(TestAttempt.kind, TestAttempt.score_pct, TestAttempt.id).distinct(TestAttempt.kind).where(
+        TestAttempt.user_id == user_id, TestAttempt.status == "submitted", TestAttempt.score_pct.is_not(None))
+        .order_by(TestAttempt.kind, TestAttempt.score_pct.desc(), TestAttempt.id.desc()))
+    return {k: {"pct": int(p), "rid": i} for k, p, i in rows}
+
+
 def finished(user_id: int, kind: str | None = None, limit: int | None = None) -> list[TestAttempt]:
     q = (select(TestAttempt).where(TestAttempt.user_id == user_id, TestAttempt.status == "submitted")
          .order_by(TestAttempt.finished_at.desc(), TestAttempt.id.desc()))

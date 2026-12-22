@@ -1,4 +1,4 @@
-# raqamliMuallim — yangi chat uchun xulosa (2026-12-20)
+# raqamliMuallim — yangi chat uchun xulosa (2026-12-22)
 
 PWA: informatika o'qituvchilarini attestatsiyaga tayyorlaydi (faqat informatika; pedagogika va metodika yo'q).
 Stek: Flask 3, Jinja2, Alpine.js, PostgreSQL 16 + pgvector (Docker: `raqamlimuallim-db-1`), SQLAlchemy 2, Alembic.
@@ -9,7 +9,7 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Men funksiyani aytaman, sen bitta eng maqbul variantni taklif qilasan.
 - Xotira (RAM, disk) sifatni yo'qotmasdan tejaladi.
 - Commit va push faqat men aytganda. Commit xabari o'zbekcha.
-- Bir vaqtda faqat bitta pytest (oldin boshqa pytest jarayoni yo'qligini tekshir). Test bazasi bitta: `raqamli_test`.
+- Bitta bazada bir vaqtda faqat bitta pytest (`raqamli_test`; oldin boshqa pytest yo'qligini tekshir). To'liq test — `scripts/testlar.py` (3 alohida baza).
 - Tuzatishlar Desktop'dagi «tuzatish N.docx» fayllarida (matn va rasmlarni zipfile bilan ol).
 - Brauzerda tekshirish faqat nusxa bazada (`CREATE DATABASE … TEMPLATE raqamli`), ishdan keyin nusxa o'chiriladi.
 - Xavfli migratsiyadan oldin `pg_dump` bilan `zaxira/` ga zaxira.
@@ -20,7 +20,31 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Token tejash: fayllarni skriptlar o'qiydi, Claude faqat qisqa hisobot va 3–5 namunani ko'radi.
 - Kompyuter qayta yoqilsa — avval Docker Desktop (baza konteynerda).
 
-## Holat (2026-12-08)
+## Hozirgi holat (2026-12-22, kech) — avval shuni o‘qi
+- **Hammasi commit va push qilingan**: `backend`, oxirgi ish — «Backend 13m» («Testlar» sahifasining yangi tartibi, parallel test skripti).
+  PR ochilmagan (kompyuterda `gh` yo‘q, PR GitHub saytida ochiladi).
+- **Undan oldingi ish (13l)**: material kartali dars sahifasi, ekspertda «Dars materiallari», dars testida «E’tiroz bildirish», moslashtirishning yangi
+  tartibi va aniq natijasi, darsdan kelgan joyga qaytish, «Natijalarim»ning yangi dizayni. Tafsiloti — fayl oxiridagi «2026-12-22 (kech)».
+- **Testlar**: to‘liq test endi 3 ta alohida vaqtinchalik bazada parallel (foydalanuvchi ruxsati, 22.12), ~7 daqiqa, fonda:
+  `PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/testlar.py 3`. 13m da 1622 / 1622 o‘tdi. Alohida fayllar — avvalgidek bitta pytest:
+  `TEST_DATABASE_URL='postgresql+psycopg://raqamli:raqamli@127.0.0.1:5432/raqamli_test' .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --disable-warnings <fayl>`
+- **Fondagi to‘liq jarayon ketayotganda** kichik testni ham ishga tushirma, kodni ham tahrirlama — soxta xatolar chiqadi.
+- **Baza**: ishchi `raqamli` (migratsiya `f1a6d3c8b502`), 304 dars; savollar: 5425 tasdiqlangan, 1483 ekspert tasdig‘ini kutmoqda, 303 arxivda.
+  Nusxa baza yo‘q. Foydalanuvchi saytni o‘z akkaunti bilan sinayapti: `run.py` (5000) va `ai_service` (5100) uniki — to‘xtatma.
+- **Nusxa baza** (foydalanuvchi serveri ulangan bo‘lsa `TEMPLATE raqamli` ishlamaydi):
+  `docker exec raqamlimuallim-db-1 sh -c "createdb -U raqamli raqamli_nusxa && pg_dump -U raqamli -Fc raqamli | pg_restore -U raqamli -d raqamli_nusxa --no-owner"`.
+  Unga alohida portda server ochiladi (`.claude/launch.json` ga vaqtincha yozuv); oxirida server to‘xtatiladi, `launch.json` tiklanadi, `dropdb`.
+- Python o‘zgarsa `run.py` qayta ishga tushishi, brauzerda Ctrl+F5 kerak bo‘lishi mumkin. CSS/JS o‘zgarsa `app/static/sw.js` dagi versiya oshiriladi (hozir `rm-v63`).
+
+### Ochiq ishlar
+1. Foydalanuvchi sinovidan keladigan tuzatishlar (rasm yoki «tuzatish N.docx»).
+2. Ekspert ishi: 1483 qoralamani ko‘rib chiqish; 644 darajada bittadan savol bor (sariq ogohlantirish).
+3. Tekshirilmagan joy: video darsda YouTube videosi oxirigacha qo‘yib ko‘rilmagan (tugma video tugagach ochilishi kerak).
+4. Reja bo‘yicha keyingi bosqichlar — `docs/backend-reja.md` (16–17). Dars ovozi (TTS) va o‘qituvchi rejimi 20.12 olib tashlangan.
+
+Quyidagi bo‘limlar — tarix, sana tartibida; eskisi yangisiga zid bo‘lsa, yangisi to‘g‘ri.
+
+## Holat (2026-12-08, tarix)
 - 1–12, 10b, 10c, 13a–13h, diagnostika, attestatsiyada Y2, 15 (sertifikat) — hammasi commit va push qilingan
   (`backend`, **77ad7d6**, 2026-12-08: dars oqimi, 40 mavzu / 294 dars). Ishchi papkada faqat `.claude/launch.json`
   o'zgargan (vaqtincha `raqamliMuallim-sinov` va `ai-xizmat`) — u commit qilinmaydi.
@@ -633,7 +657,7 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
   `order_edit` (ota ichidagi tartib), `parent_edit` (joyi).
 - Testlar 1434 (hammasi o'tdi). Nusxa bazada brauzerda: 1.1.02 o'chirildi (57 savol, 2 tur → 1.1.03), ↓, 1.1.07 → 1.2.1a.
 
-## Keyingi qadamlar
+## Keyingi qadamlar (19.12 dagi ro‘yxat, tarix)
 0. **Hozirgi holat (19.12):** oxirgi push — `4f52251` (attestatsiya savollarini kiritish, ekspertda to'liq tahrir).
    Undan keyingi ish («Ko'rsatmalar.docx»: yangi dars qoidasi, mavzu testi har darsdan 1 ta, ekspert tuzilmasi va dars
    sahifasi, 109 namunaviy savol) ishchi bazada, testlar o'tgan (sayt 1432, AI 198), lekin **commit qilinmagan** —
@@ -657,14 +681,14 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 8. 16-bosqichda nginx: `location /app/tutor/oqim/ { proxy_pass http://127.0.0.1:5100/v1/oqim/; proxy_buffering off; }`,
    AI xizmati gevent worker'lari bilan.
 
-## 2026-12-20: ekspert paneli «19122026-1.docx» bo'yicha (commit qilinmagan)
+## 2026-12-20: ekspert paneli «19122026-1.docx» bo'yicha
 - Menyu: Savollar banki, Mavzular, E'tirozlar, Profil. Yechimlar / Attestatsiya savollari / eski muharrir menyudan olindi (manzillar ishlaydi; bloklar muharriri `/ekspert/mavzular/bloklar`).
 - Savollar banki: sarlavha tugmalari, filtrlar va jadval yo'q — «Ekspert nazorati» (avval «Tekshiruv navbati») va «Savol yaratish» kartalari.
 - Ekspert nazorati: har qanday manbadagi `review` savollar (AI, attestatsiya, namunaviy/import), barcha turlar javobi bilan; rad — bazadan o'chadi (berilgan bo'lsa arxiv), tasdiq — bankka.
 - Mavzular (`/ekspert/mavzular`, `/turlar` → 301): chapda bo'limlar, o'ngda mavzular (?mavzu= → darslar). Dars sahifasi: attestatsiya savoli, yechish usullari (att turi birinchi), «Darsning barcha savollari» (`/ekspert/dars/<id>/savollar`), «Darsga savol qo'shish» (`/ekspert/savol?dars=`).
 - To'liq testlar: 1434 o'tdi + 1 kutilgan (yechimlar menyusi) tuzatildi; ekspert testlari 104 o'tdi.
 
-## 2026-12-20: ikki xil dars, video, manbalar; o'qituvchi rejimi va TTS olib tashlandi (commit qilinmagan)
+## 2026-12-20: ikki xil dars, video, manbalar; o'qituvchi rejimi va TTS olib tashlandi
 - Migratsiya `a4d9e7c2b815` (ishchi bazaga qo'llangan; zaxira `zaxira/raqamli_20261220_video_oldidan.dump`):
   `subtopics.video_url`; `b7e2c9d4a160` — qo'shimcha manbalar darsga (`lesson_resources`, zaxira `zaxira/raqamli_20261220_manba_darsga_oldidan.dump`). `audio_assets` jadvali hali turibdi.
 - Dars turi `lesson_flow.kind_of`: YouTube havolasi bor — **video dars**, yo'q — **matnli dars**.
@@ -682,7 +706,7 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
   route'lari. CSP: `frame-src https://www.youtube-nocookie.com`. `sw.js` `rm-v43`.
 - Testlar: `tests/test_video_lesson.py` (yangi), `test_lesson_flow.py` qayta yozildi; olib tashlangan funksiyalar testlari o'chirildi.
 
-## 2026-12-20 (kech): nazariya dars matniga, dars matni kontenti (commit qilinmagan)
+## 2026-12-20 (kech): nazariya dars matniga, dars matni kontenti
 
 - **Turlar nazariyasi → «Dars matni»**: `content_editor.types_to_blocks` (`flask nazariya-bloklarga`, `oqim-yuklash` ham chaqiradi). Har blokda `data.tur`; takror ishga tushirish xavfsiz. Ishchi bazada: 294 dars, 304 tur, 425 blok. Kod muhiti (`sandbox`) ham dars bloki — migratsiya `c3f8a1e6d924` qo'llandi (zaxira `zaxira/raqamli_20261220_nazariya_va_tozalashdan_oldin.dump`).
 - **Foydalanuvchi sinov ma'lumotlari tozalandi** (o'quvchi id 10: urinishlar, progress, lesson_states, xatolar, user_seen; question_stats, daily_stats, rate_limits; start_mode = NULL). Ekspert (2) va admin (3) tegilmadi.
@@ -692,7 +716,7 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - `KOD(..., natija=...)` Python va JS (Node) kodini ishga tushirib, chiqishni tekshiradi va «Natija» izohini qo'shadi; SQL natijalari sqlite3 da, IP hisoblari `ipaddress` da tekshirilgan. `TB` jadval kataklarida `**qalin**` ni rad etadi (Python `**` amali mumkin). Matnda HTML teglarini to'g'ridan-to'g'ri `<b>` deb yozing (rich_text o'zi ekranlaydi, `&lt;` ishlatmang).
 - Testlar: `tests/test_lesson_text.py`.
 
-## 2026-12-20 (kechqurun): telefon, natija, reja foizi, sahifalar (commit qilinmagan)
+## 2026-12-20 (kechqurun): telefon, natija, reja foizi, sahifalar
 
 - **Telefonga moslashuv** (`app.css` oxiridagi «Telefon uchun moslashuv» bloki): ichma-ich flex formalar o‘raladi,
   uzun email/chip satri sindirilmaydi, kartadagi karta ichki chetlari kichik, savol/natijadagi kod telefonda o‘raladi,
@@ -727,7 +751,7 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
   tushiring (bitta jarayon, ~22 daqiqa).
 - Holat: nusxa baza o‘chirilgan, `.claude/launch.json` tiklangan. Commit/push — foydalanuvchi aytganda.
 
-## 2026-12-22: savollar banki testologik tekshiruvi va 10 ta yangi dars (commit qilinmagan)
+## 2026-12-22: savollar banki testologik tekshiruvi va 10 ta yangi dars
 Topshiriq: hamma savolni tekshirish, yetishmagan savollarni tuzish, tip va daraja, qisqa javobli yopiq savollarni ochiqqa
 o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalarni tekshirish.
 - **Zaxira**: `zaxira/raqamli-20261222.dump`, `zaxira/raqamli-20261222-oxirgi.dump` (o‘zgarishlardan oldingi holat).
@@ -750,7 +774,7 @@ o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalar
 - Testlar (22.12): to‘liq pytest 1607 o‘tdi, 2 yiqildi (ogohlantirishda tipsiz darslar tushib qolgan edi — tuzatildi; dolzarblik testida
   namuna kichik edi — 4000 ga oshirildi). Tuzatishdan keyin tegishli fayllar: 540 o‘tdi. To‘liq jarayon qayta yuritilmagan.
 
-## 2026-12-22 (kech): moslashtirish va darsdan qaytish (commit qilinmagan)
+## 2026-12-22 (kech): 13l — moslashtirish, dars sahifasi, ekspert materiallari, e’tiroz, «Natijalarim» (79efb1b)
 - Moslashtirish: dars testida ham `rmMatch` (learner.js ga ko‘chirildi) — tanlangan javob boshqa ro‘yxatlardan olinadi, oxirgi juftlik
   o‘zi qo‘yiladi. Natija uch joyda bitta `partials/match_result.html`: xato bandda qizil «Sizning javobingiz», yashil «To‘g‘ri javob».
 - Darsdan ortga va «Testdan chiqish» — kelingan ro‘yxatga (`session["lesson_back"]`: reja | mavzu, `views/user._lesson_back`).
@@ -765,3 +789,12 @@ o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalar
 - `core.js`: formadan keyin #joy ga tushadi (o‘tish animatsiyasi silliq surilishni uzib qo‘yar edi).
 - «Natijalarim»: uchta ko‘rsatkich (`attempts.totals`), tur bo‘yicha saralash (`oqim` va `lesson` — bitta «Dars testi») va jadval. «To‘g‘ri» — to‘liq
   to‘g‘ri javoblar (`attempts.full_marks`, arxivdagilar ham), «Ball» — qisman ballar bilan. Telefonda qatorlar karta, saralash — ro‘yxat.
+
+## 2026-12-22 (tun): 13m — «Testlar» sahifasi va parallel testlar
+- «Testlar» (foydalanuvchi namunasi): «Ixtiyoriy testlar» va «Majburiy testlar» — ikki alohida bo‘lim, har birida sarlavha, izoh, test turlari
+  tugmalari va tanlangan turning kartasi (`user/tests.html` `type_tabs`, `test_card`; CSS `.tsec`, `.tseg`, `.tcard`). Majburiyda faqat rejada bor
+  turlar; topshirilishi kerak bo‘lgani birinchi ochiladi. Kunlik test majburiyligicha qoldi.
+- Ishlangan turda «Eng yaxshi: N%» va «Batafsil» (`attempts.best`); mavzu testi va oraliq sinovda yo‘q — har safar boshqa mavzulardan.
+- «Natijalarim» sarlavhasi ustidagi «Mening» olib tashlandi.
+- `scripts/testlar.py`: fayllarni 3 qismga bo‘lib, `raqamli_p<n>_test` bazalarida yuritadi va o‘chiradi; bajarilgan testlar sonini yig‘ilgani bilan
+  solishtiradi; vaqtlar `instance/test_vaqtlari.json` da.
