@@ -798,3 +798,13 @@ o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalar
 - «Natijalarim» sarlavhasi ustidagi «Mening» olib tashlandi.
 - `scripts/testlar.py`: fayllarni 3 qismga bo‘lib, `raqamli_p<n>_test` bazalarida yuritadi va o‘chiradi; bajarilgan testlar sonini yig‘ilgani bilan
   solishtiradi; vaqtlar `instance/test_vaqtlari.json` da.
+
+## 2026-12-22 (tun): ochiq savol javobi — butun son yoki ≤ 3 belgi (13n)
+- Foydalanuvchi qoidasi: yoziladigan javob 3 belgidan oshmaydi, butun son bundan mustasno; kasr sonli javob — doim yopiq (variantli) savol.
+- Bitta joyda: `typed_answer.problem / fits`; `content_import.check_question` orqali ekspert, Excel, AI qoralama va dars fayllariga amal qiladi. Ekspert
+  «O‘quv testlarida javob yoziladi: Ha» desa ham kasr son yoki uzun matn variantli qoladi. AI xizmatida `materials.open_fits` va promptlar.
+- 39 kasr javobli ochiq savol tuzatildi: 38 tasi yopiqqa o‘tdi, 6442 butun «4» bilan ochiq qoldi: 26 tasi JSON fayllarda ham, 13 tasi faqat bazada.
+  Zaxira: `zaxira/raqamli-20261222-kasr_yopiq_oldidan.dump`.
+- `qoshimcha-yuklash` ni ishchi bazada yurgizmang: fayl 22.12 dagi bank tuzatishlaridan eski, nusxa bazada 254 savolni qaytarib yozdi.
+- Testlar: to‘liq (3 qismda) 1642 tadan 1641 tasi o‘tdi; yiqilgani yangi testning o‘zidagi xato edi, tuzatilgach shu fayl 40/40 o‘tdi. AI xizmati: 204/204.
+  Kichik testlarda ham `TEST_DATABASE_URL` / `AI_TEST_DATABASE_URL` ni `127.0.0.1` bilan bering: `localhost` har ulanishda 5 soniya kutadi.

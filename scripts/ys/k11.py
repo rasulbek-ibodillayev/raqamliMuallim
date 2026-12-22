@@ -113,8 +113,7 @@ K(232, "1.2.1a.04", bin(int("11101", 2) - int("10011", 2))[2:], "easy", "11101�
   text="Sinfda 11101₂ o‘quvchi, ulardan 10011₂ nafari o‘g‘il bola. Qizlar sonini ikkilikda yozing.", hint="Ikkilik sonni kiriting")
 K(235, "1.2.1b.02", tb(int(math.hypot(int("13", 4), int("33", 7))), 9), "hard", "13₄ = 7, 33₇ = 24; gipotenuza √(49 + 576) = 25 = 27₉.",
   text=f"To‘g‘ri burchakli uchburchak katetlari {w('13', 4)} va {w('33', 7)}. Gipotenuzani 9 lik sistemada toping.", tur=2)
-K(239, "1.2.1b.03", "11110010,001", "medium", "242 = 11110010₂; 0,125 = 1/8 = 0,001₂.", text="242,125₁₀ sonini ikkilikka o‘tkazing.",
-  hint="Ikkilik sonni kiriting")
+K(239, "1.2.1b.03", 3, "medium", opts=["11110010,01", "11110010,1", "11110001,001", "11110010,001"], why= "242 = 11110010₂; 0,125 = 1/8 = 0,001₂.", text="242,125₁₀ sonini ikkilikka o‘tkazing.")
 K(211, "1.2.1b.01", "312", "medium", "10011100₂ = 156, 9F₁₆ = 159, 222₈ = 146 → o‘sish tartibi: 3, 1, 2.",
   text=f"Sonlarni o‘sish tartibida joylashtiring va raqamlarini yozing (masalan, 123): 1) {w('10011100', 2)} 2) {w('9F', 16)} 3) {w('222', 8)}",
   hint="Uch raqam, masalan 123")

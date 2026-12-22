@@ -29,11 +29,46 @@ def snap(text, opts, key=0, **data):
     (snap("Qaysi to‘g‘ri?", ["Barcha javoblar to‘g‘ri", "a", "b", "c"]), False),
     (snap("Ta'rif?", ["Ma'lumotni tarmoq orqali uzatish qoidalari", "b", "c", "d"]), False),   # uzun gap
     (snap("Tugma?", ["word.bold", "b", "c", "d"], option_view="ui"), False),                    # rasmli variant
-    (snap("Qaysi biri?", ["Klaviatura", "b", "c", "d"], typed=True), True),                      # ekspert: har doim
+    (snap("Qaysi biri?", ["Klaviatura", "b", "c", "d"], typed=True), False),                     # ekspert «ha» desa ham uzun matn — yopiq (22.12)
+    (snap("Qaysi biri son?", ["7", "b", "c", "d"], typed=True), True),                            # ekspert: avto qoidadan ustun
+    (snap("Natija?", ["2,5", "2", "3", "4"]), False),                                             # kasr son — doim yopiq (22.12)
+    (snap("Natija?", ["2.5", "2", "3", "4"], typed=True), False),
+    (snap("Natija?", ["101,11₂", "101,1₂", "11,1₂", "1,11₂"]), False),
+    (snap("Necha bayt?", ["1048576", "1024", "2048", "4096"]), True),                             # butun son — uzunligi muhim emas
     (snap("Kod?", ["10", "15", "4", "5"], typed=False), False),                                  # ekspert: variantli
 ])
 def test_rule(s, ok):
     assert ta.applies(s) is ok
+
+
+@pytest.mark.parametrize("v,ok", [("45", True), ("−7", True), ("1048576", True), ("960 000", True), ("1111000₂", True), ("1F4", True), ("Kb", True),
+                                  ("2,5", False), ("0.75", False), ("1/2", False), ("101,11₂", False), ("bayt", False)])
+def test_open_answer_shape(v, ok):
+    """22.12: ochiq javob — butun son yoki ≤ 3 belgi; kasr son va uzun matn — yopiq. Hamma manba uchun bitta tekshiruv."""
+    from app.services.content_import import check_question
+    assert ta.fits(v) is ok
+    errs = check_question({"type": "open", "difficulty": "easy", "text": "?", "data": {}, "answer": {"value": v}})
+    assert (errs == []) is ok
+
+
+def test_open_templates_give_integers():
+    """Generator shablonlarining ochiq savollari ham qoidaga mos (22.12)."""
+    import random
+
+    from app.services.question_templates import TEMPLATES
+    ochiq = [t for t in TEMPLATES.values() if t.type == "open"]
+    assert ochiq
+    for t in ochiq:
+        for level in t.levels:
+            n = 0
+            for seed in range(40):
+                try:
+                    m = t.fn(random.Random(seed), level)
+                except ValueError:                  # yaroqsiz parametr: generator qayta uradi (generator.make)
+                    continue
+                n += 1
+                assert ta.fits(m.answer["value"]), (t.name, level, m.answer)
+            assert n >= 10, (t.name, level)
 
 
 def test_convert_and_grade():

@@ -14,7 +14,7 @@ Oson, O'rta va Qiyin darajadagi bittadan savol. Tipda biror darajada savol bo'lm
 Birinchi testning birinchi savoli — attestatsiya savoli (bo'lsa). Darsda tip bo'lmasa — o'z savollaridan
 TEST_N (video) yoki TEXT_N (matnli) ta.
 
-Son yoki ≤ 3 belgili javobli bitta javobli savol ochiq beriladi (typed_answer, testlar kabi).
+Butun son yoki ≤ 3 belgili javobli bitta javobli savol ochiq beriladi (typed_answer, testlar kabi).
 LessonState: stage 1 — material (o'qish/video), 0 — test (data.qs savollar, data.ans javoblar; hammasiga javob
 berilgach — natija); data.round — nechanchi test, data.kind — test tuzilgandagi dars turi. done — dars o'tilgan.
 
@@ -521,7 +521,7 @@ def _pairs_text(data: dict, value) -> str:
 
 
 def _snap(q: Question) -> dict:
-    """Savol o'quvchiga qanday beriladi: son yoki ≤ 3 belgili javob — ochiq (bankdagi savol o'zgarmaydi)."""
+    """Savol o'quvchiga qanday beriladi: butun son yoki ≤ 3 belgili javob — ochiq (bankdagi savol o'zgarmaydi)."""
     return typed_answer.convert({"type": q.type, "text": q.text, "data": q.data or {}, "answer": q.answer or {}})
 
 

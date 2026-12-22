@@ -170,11 +170,12 @@ def test_qoralamasiz_dars_va_mavzu_kutadi(conn, cfg, fake, monkeypatch):
 
 
 def test_tur_savollari_shakl_qoidasi_va_tekshiruv(conn, cfg, fake):
-    """09.12: dars oqimi turi uchun savollar — faqat single (4 variant) yoki ochiq (son / ≤ 3 belgi), tekshiruv bilan."""
+    """09.12: dars oqimi turi uchun savollar — faqat single (4 variant) yoki ochiq (butun son / ≤ 3 belgi; kasr son — olinmaydi), tekshiruv bilan."""
     gen = cfg.targets[cfg.profiles["quality"][0]]
     check = cfg.targets["groq-gpt-oss"].model
     long_open = OPEN | {"answer": {"value": "operativ xotira"}}                 # uzun ochiq javob — olinmaydi
-    fake.on(gen.model, json.dumps({"savollar": [SINGLE, OPEN, long_open, MULTI]}, ensure_ascii=False))
+    real_open = OPEN | {"answer": {"value": "2,5"}}                             # kasr son — yopiq bo‘lishi kerak (22.12)
+    fake.on(gen.model, json.dumps({"savollar": [SINGLE, OPEN, long_open, real_open, MULTI]}, ensure_ascii=False))
     fake.on(check, json.dumps({"javoblar": [_answer(1, ["B"]), _answer(2, "1024")]}))
     rows = materials.write_type_questions(conn, cfg, {"lesson_code": "1.2.1a.03", "topic_code": "1.2.1a", "tur": "Ikkilikdan o'nlikka",
                                                      "kind": "hisob", "namunalar": ["101₂ = ? Javob: 5"], "bor": ["Eski savol"], "soni": 4},

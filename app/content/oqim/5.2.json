@@ -969,15 +969,22 @@
        ]
       },
       {
-       "type": "open",
+       "type": "single",
        "difficulty": "medium",
        "text": "Skript tugagach sprayt qaysi sonni aytadi?",
        "data": {
-        "hint": "Faqat sonni kiriting",
+        "options": [
+         "6,25",
+         "12,5",
+         "3,125",
+         "10"
+        ],
         "scratch": "voqea: bayroq bosilganda\no‘zgaruvchi: [x] ni [100] ga o‘rnat\nboshqaruv: <(x) < 10> gacha takrorla\n  o‘zgaruvchi: [x] ni (x) / [2] ga o‘rnat\nko‘rinish: (x) de"
        },
        "answer": {
-        "value": "6,25"
+        "keys": [
+         0
+        ]
        },
        "qadamlar": [
         "100 → 50 → 25 → 12,5 → 6,25.",

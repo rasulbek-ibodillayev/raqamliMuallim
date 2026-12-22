@@ -307,11 +307,11 @@ EN.update({
 EN.update({
     'O‘quv testlarida javob yoziladi': 'Typed answer in learning tests',
     'Avto': 'Auto',
-    'Ha, har doim': 'Yes, always',
+    'Ha': 'Yes',
     'Yo‘q, variantli': 'No, multiple choice',
     'Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System': 'Other accepted spellings, comma separated: DNS, Domain Name System',
     'Qo‘shimcha to‘g‘ri yozilishlar': 'Other accepted spellings',
-    'Avto: to‘g‘ri javob son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Auto: if the correct answer is a number or a text of up to 3 characters, learning tests show the question without options — the learner types the answer. Questions like «which of the following» and two-option questions keep their options. The attestation test always shows options.',
+    'Avto: to‘g‘ri javob butun son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. Kasr son javobli savol doim variantli. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Auto: if the correct answer is a whole number or a text of up to 3 characters, learning tests show the question without options — the learner types the answer. Questions with a decimal answer always keep their options. Questions like «which of the following» and two-option questions keep their options. The attestation test always shows options.',
 })
 
 # Server ovozi admin yoqqach (2026-12-02)
@@ -1080,4 +1080,6 @@ EN.update({
     '%(m)s daqiqa': '%(m)s min',
     'Eng yaxshi: %(p)s%%': 'Best: %(p)s%%',
     'Batafsil': 'Details',
+    'Ochiq savolda javob butun son yoki 3 belgigacha matn bo‘lsin. Kasr son yoki uzunroq javob uchun yopiq savol tuzing': 'An open question needs a whole number or a text of up to 3 characters. For a decimal or longer answer create a closed question',
+    'Butun son yoki 3 belgigacha matn. Javob kasr son yoki uzunroq bo‘lsa — yopiq savol tuzing.': 'A whole number or a text of up to 3 characters. If the answer is a decimal or longer, create a closed question.',
 })

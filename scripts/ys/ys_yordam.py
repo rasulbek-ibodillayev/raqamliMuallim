@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 SRC = ROOT / "ai_service" / "manbalar" / "yangi_savollar"
 OUT = ROOT / "app" / "content" / "qoshimcha.json"
-_NUM = re.compile(r"[-+]?\d+([.,]\d+)?")
+_NUM = re.compile(r"[-+]?\d+")              # 22.12: ochiq javob — butun son; kasr son — variantli
 
 
 def manba() -> list[dict]:
@@ -85,7 +85,7 @@ def yoz():
             body = {"type": "single", "data": {"options": opts}, "answer": {"keys": [s["javob"]]}}
         else:
             v = str(s["javob"])
-            if not (_NUM.fullmatch(v) or len(v) <= 3):
+            if not (_NUM.fullmatch(v) or len(v) <= 3) or re.fullmatch(r"[-+]?\d+[.,/]\d+", v):
                 errs.append(f"{s['i']}: ochiq javob uzun: {v}"); continue
             body = {"type": "open", "data": {"hint": s["hint"] or ("Faqat sonni kiriting" if _NUM.fullmatch(v) else "Javobni kiriting")},
                     "answer": {"value": v}}

@@ -18,7 +18,7 @@ savollari arxivlanadi (testlarga tushmaydi, tarix saqlanadi).
 Tur xili (06.12 kech): «hisob» — to'liq oqim; «bilim» (ta'rif, fakt) — qisqa: kirish → eslatma (nazariya, usullar va
 kirish savoli yechimi bitta sahifada) → ketma-ket emas, jami 2 ta to'g'ri javob. Yarim yechilgan masala faqat hisobda.
 Uslub (06.12): attestatsiyaga tayyorlash — tur haqiqiy attestatsiya savollaridan, nazariya qisqa (matn ≤ THEORY_CHARS),
-faqat yechish uchun kerak narsa; usulda «testda tez yo'l». Son yoki ≤ 3 belgili javob — ochiq savol, qolgani — yopiq.
+faqat yechish uchun kerak narsa; usulda «testda tez yo'l». Butun son yoki ≤ 3 belgili javob — ochiq savol, qolgani (kasr son ham) — yopiq.
 Mualliflik: savollar Claude tomonidan yozilgan (source=ai), mavzuni foydalanuvchi to'liq tekshirib tasdiqlaydi.
 """
 import json
@@ -115,11 +115,8 @@ def _question_errors(q: dict) -> list[str]:
     steps = q.get("qadamlar")
     if not isinstance(steps, list) or not steps or not all(isinstance(s, str) and s.strip() for s in steps):
         errs.append("qadamlar — yechim qadamlari ro'yxati")
-    value = str((q.get("answer") or {}).get("value") or "") if q.get("type") == "open" else ""
-    if value and not typed_answer._NUMBER.match(value) and len(value.strip()) > typed_answer.MAX_LEN:
-        errs.append("matnli javob 3 belgidan uzun — yopiq (variantli) savol bo'lsin")
     if typed_answer.applies({k: q.get(k) for k in ("type", "text", "data", "answer")}):
-        errs.append("javob son yoki 3 belgigacha — ochiq savol bo'lsin")
+        errs.append("javob butun son yoki 3 belgigacha — ochiq savol bo'lsin")
     return errs + check_question({k: q.get(k) for k in ("type", "difficulty", "text", "data", "answer")})
 
 

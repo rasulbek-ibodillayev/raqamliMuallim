@@ -43,9 +43,9 @@ def parse(line: str) -> tuple[str, int, dict]:
     parts = [apos(a) for a in ans.split(" ~ ")]
     q = {"difficulty": DIFF[m[3]], "text": apos(text), "qadamlar": [apos(s) for s in steps.split(" ~~ ")]}
     if len(parts) == 1:
-        number = re.fullmatch(r"[-+]?\d+([.,]\d+)?", parts[0])
+        number = re.fullmatch(r"[-+]?\d+", parts[0])               # 22.12: kasr son — 4 variantli
         q |= {"type": "open", "data": {"hint": "Faqat sonni kiriting" if number else "Javobni yozing", **data}, "answer": {"value": parts[0]}}
-        assert number or len(parts[0]) <= 3, f"{head}: ochiq javob uzun «{parts[0]}»"
+        assert number or len(parts[0]) <= 3 and not re.fullmatch(r"\d+[.,/]\d+", parts[0]), f"{head}: ochiq javob uzun «{parts[0]}»"
         if code and run:
             out = run_py(src) if data["lang"] == "python" else run_js(src)
             assert out == parts[0], f"{head}: kod {out!r}, javob {parts[0]!r}"

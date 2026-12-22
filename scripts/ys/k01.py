@@ -8,7 +8,7 @@ K(0, "1.2.2.03", num(696 * 1024 // len(s)), "medium",
   hint="Nechta marta — sonni kiriting")
 K(1, "1.2.2.09", num(4 * 1024 * 1024 / 128), "easy", "4 GB = 4 · 1024 · 1024 KB = 4 194 304 KB; 4 194 304 : 128 = 32 768 s.",
   text="4 GB axborot 128 Kbayt/s tezlik bilan necha sekundda uzatiladi?")
-K(2, "1.2.2.09", num(120 * 32 * 16 / 1024 / 25), "medium",
+K(2, "1.2.2.09", 0, "medium", opts=[num(120 * 32 * 16 / 1024 / 25), "19,2", "4,8", "24"], why=
   "Hajm: 120 · 32 · 16 = 61 440 bayt = 60 KB. Vaqt: 60 : 25 = 2,4 s.",
   text="Kitobda 120 sahifa, har sahifada 32 satr, har satrda 16 belgi (1 belgi — 1 bayt). Kitob 25 Kbayt/s tezlik bilan "
        "necha sekundda uzatiladi?")
@@ -33,7 +33,7 @@ K(12, "1.2.2.03", num(147 * 1024 * 1024 // len(s2)), "hard",
 K(13, "1.2.2.09", num(800 * 96 * 128 / 1024 / 40), "medium", "800 · 96 · 128 = 9 830 400 bayt = 9600 KB; 9600 : 40 = 240 s.",
   text="Kitobda 800 sahifa, har sahifada 96 satr, har satrda 128 belgi (1 belgi — 1 bayt). Kitob 40 KB/s tezlik bilan necha "
        "sekundda uzatiladi?")
-K(14, "1.2.2.09", num(750 * 32 * 72 / 1024 / 250), "hard", "750 · 32 · 72 = 1 728 000 bayt = 1687,5 KB; 1687,5 : 250 = 6,75 s.",
+K(14, "1.2.2.09", 2, "hard", opts=["54", "13,5", num(750 * 32 * 72 / 1024 / 250), "67,5"], why="750 · 32 · 72 = 1 728 000 bayt = 1687,5 KB; 1687,5 : 250 = 6,75 s.",
   text="Kitobda 750 sahifa, har sahifada 32 satr, har satrda 72 belgi (1 belgi — 1 bayt). Kitob 250 KB/s tezlik bilan necha "
        "sekundda uzatiladi?")
 

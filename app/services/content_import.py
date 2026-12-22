@@ -14,7 +14,8 @@ Javob formatlari (variant indekslari 0 dan):
 - single:   data.options [≥2], answer {"keys": [i]}
 - multiple: data.options [≥2], answer {"keys": [i, j, ...]}
   (ikkalasida ixtiyoriy answer.notes — har bir variantning izohi, «Yechimini ko'rish»da chiqadi)
-- open:     answer {"value": "45", "accept": ["45", "qirq besh"]}   (accept — ixtiyoriy qo'shimcha to'g'ri javoblar)
+- open:     answer {"value": "45", "accept": ["45", "qirq besh"]}   (accept — ixtiyoriy qo'shimcha to'g'ri javoblar);
+  value — butun son yoki 3 belgigacha matn, kasr son bo'lsa savol yopiq bo'ladi (typed_answer.problem, 22.12)
 - matching: data.left [≥2], data.right [shuncha], answer {"pairs": [r0, r1, ...]} — left[k] ↔ right[pairs[k]]
 """
 import hashlib
@@ -27,7 +28,7 @@ from ..extensions import db
 from ..models import ContentBlock, Course, Question, QuestionVersion, Section, Subtopic, Topic
 from ..models.content import BLOCK_KINDS
 from ..models.questions import Q_DIFFICULTY, Q_STATUS, Q_TYPES
-from . import media
+from . import media, typed_answer
 from .question_templates import TEMPLATES
 
 
@@ -89,6 +90,8 @@ def check_question(q) -> list[str]:
     elif t == "open":
         if not _is_str(ans.get("value")):
             errs.append("answer.value bo'sh")
+        elif why := typed_answer.problem(ans["value"]):
+            errs.append(why)
         if "accept" in ans and not _str_list(ans["accept"], 0):
             errs.append("answer.accept satrlar ro'yxati bo'lishi kerak")
     elif t == "matching":

@@ -526,11 +526,11 @@ RU.update({
 RU.update({
     'O‘quv testlarida javob yoziladi': 'В учебных тестах ответ вводится',
     'Avto': 'Авто',
-    'Ha, har doim': 'Да, всегда',
+    'Ha': 'Да',
     'Yo‘q, variantli': 'Нет, с вариантами',
     'Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System': 'Другие верные написания через запятую: DNS, Domain Name System',
     'Qo‘shimcha to‘g‘ri yozilishlar': 'Другие верные написания',
-    'Avto: to‘g‘ri javob son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Авто: если верный ответ — число или текст до 3 символов, в учебных тестах вопрос даётся без вариантов — ученик вводит ответ. Вопросы вида «какой из следующих» и вопросы с двумя вариантами остаются с вариантами. В аттестационном тесте всегда с вариантами.',
+    'Avto: to‘g‘ri javob butun son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. Kasr son javobli savol doim variantli. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.': 'Авто: если верный ответ — целое число или текст до 3 символов, в учебных тестах вопрос даётся без вариантов — ученик вводит ответ. Вопрос с дробным ответом всегда с вариантами. Вопросы вида «какой из следующих» и вопросы с двумя вариантами остаются с вариантами. В аттестационном тесте всегда с вариантами.',
 })
 
 # Server ovozi admin yoqqach (2026-12-02)
@@ -1300,4 +1300,6 @@ RU.update({
     '%(m)s daqiqa': '%(m)s мин',
     'Eng yaxshi: %(p)s%%': 'Лучший: %(p)s%%',
     'Batafsil': 'Подробнее',
+    'Ochiq savolda javob butun son yoki 3 belgigacha matn bo‘lsin. Kasr son yoki uzunroq javob uchun yopiq savol tuzing': 'В открытом вопросе ответ — целое число или текст до 3 символов. Для дробного или более длинного ответа создайте закрытый вопрос',
+    'Butun son yoki 3 belgigacha matn. Javob kasr son yoki uzunroq bo‘lsa — yopiq savol tuzing.': 'Целое число или текст до 3 символов. Если ответ дробный или длиннее — создайте закрытый вопрос.',
 })

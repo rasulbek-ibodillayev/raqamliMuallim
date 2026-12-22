@@ -68,6 +68,8 @@ def test_create_question_saves_version_and_audit(app, expert):
     ({"right": []}, "opt"),
     ({"kind": "kop", "right": ["0"]}, "opt"),
     ({"kind": "ochiq"}, "answer"),
+    ({"kind": "ochiq", "answer": "2,5"}, "answer"),              # kasr son va uzun matn — yopiq savol (22.12)
+    ({"kind": "ochiq", "answer": "monitor"}, "answer"),
     ({"kind": "moslash", "left": ["a", ""], "right_txt": ["b", "c"]}, "pairs"),
     ({"time": "5"}, "time"),
     ({"level": "Juda qiyin"}, "level"),

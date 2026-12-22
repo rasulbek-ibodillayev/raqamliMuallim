@@ -566,7 +566,7 @@ so'ralmaydi). Hali yo'q: ekspert muharriridagi «Tinglab ko'rish» faqat qurilma
 
 Taxmin bilan variant belgilash o'zlashtirish foizini oshirmasin: o'quv testlarida (dars, mavzu, oraliq, kunlik, haftalik,
 oylik, ixtiyoriy, xatolar ustida ishlash, diagnostika, yakuniy diagnostika) bitta javobli savol, to'g'ri javobi qisqa bo'lsa —
-son yoki 3 belgigacha matn (06.12: uzunroq matnli javob — doim yopiq test) — variantlarsiz beriladi, o'quvchi javobni yozadi. «Attestatsiya testi» — doim variantli
+butun son yoki 3 belgigacha matn (06.12: uzunroq matnli javob — doim yopiq test; 22.12: kasr sonli javob ham doim yopiq) — variantlarsiz beriladi, o'quvchi javobni yozadi. «Attestatsiya testi» — doim variantli
 (haqiqiy attestatsiya interfeysi). Aylantirilmaydi: ikki variantli (ha/yo'q), variantlarga ishora qiluvchi
 («quyidagilardan qaysi biri»), «barcha javoblar to'g'ri» kabi javoblar, rasmli variantlar. Ko'p javobli va moslashtirish —
 variantli (tasodifan to'g'ri topish ehtimoli past).
@@ -606,7 +606,8 @@ Keyinroq: dasturlash darslarida kod ishga tushiriladigan muhit (Pyodide, faqat s
 - Dars — masala turlari: kirish savoli → nazariya → yechish usuli → yarim yechilgan → mustaqil masala; dars va mavzu testi
   har turdan bittadan, < 70% — qayta (mavzuda faqat xato qilingan darslar). Kontent: `app/content/oqim/<mavzu>.json`,
   `flask oqim-yuklash`. Mavzular birma-bir: foydalanuvchi to'liq tekshiradi, keyin keyingisi.
-- Matnli javobi 3 belgidan uzun savol — yopiq (variantli) test; yoziladigan javob faqat son yoki 3 belgigacha matn.
+- Matnli javobi 3 belgidan uzun savol — yopiq (variantli) test; yoziladigan javob faqat butun son (uzunligi muhim emas) yoki 3 belgigacha matn.
+  Kasr sonli javob (2,5; 0.75; 101,11₂) — yopiq test (22.12, `typed_answer.problem`, hamma manba uchun).
 - Tushuntirish uslubi: ilmiy atamalar o'rniga sodda so'zlar, har tushuncha kundalik hayotiy misol bilan boshlanadi,
   atama oxirida beriladi (testda so'ralgani uchun qoladi). Qo'lda yoziladigan oqim kontenti va AI dars/tushuntirish
   promptlari (dars_v1, dars_v2, tushuntirish_v1) shu qoidaga amal qiladi.

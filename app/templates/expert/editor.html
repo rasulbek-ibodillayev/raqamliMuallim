@@ -177,10 +177,10 @@
           <div class="stack stack-sm" x-show="kind === 'yopiq'">
             <label class="small row wrap row-sm">{{ _("O‘quv testlarida javob yoziladi") }}
               <select class="select w-auto" name="typed">
-                {% for v, l in [("", _("Avto")), ("ha", _("Ha, har doim")), ("yoq", _("Yo‘q, variantli"))] %}<option value="{{ v }}" {{ 'selected' if i.typed == v }}>{{ l }}</option>{% endfor %}
+                {% for v, l in [("", _("Avto")), ("ha", _("Ha")), ("yoq", _("Yo‘q, variantli"))] %}<option value="{{ v }}" {{ 'selected' if i.typed == v }}>{{ l }}</option>{% endfor %}
               </select></label>
             <input class="input" name="typed_alt" value="{{ i.typed_alt or '' }}" maxlength="600" placeholder="{{ _('Qo‘shimcha to‘g‘ri yozilishlar, vergul bilan: DNS, Domain Name System') }}" aria-label="{{ _('Qo‘shimcha to‘g‘ri yozilishlar') }}">
-            <span class="hint">{{ _("Avto: to‘g‘ri javob son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.") }}</span>
+            <span class="hint">{{ _("Avto: to‘g‘ri javob butun son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. Kasr son javobli savol doim variantli. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli.") }}</span>
           </div>
         </div></template>
 
@@ -201,6 +201,7 @@
         <template x-if="kind === 'ochiq'"><div class="stack stack-sm">
           <label class="label" for="e-answer">{{ _("To‘g‘ri javob") }}</label>
           <input class="input" id="e-answer" name="answer" value="{{ i.answer or '' }}" @input="clear('answer')" aria-describedby="answer-err">
+          <span class="hint">{{ _("Butun son yoki 3 belgigacha matn. Javob kasr son yoki uzunroq bo‘lsa — yopiq savol tuzing.") }}</span>
           <label class="label" for="e-alt">{{ _("Qabul qilinadigan boshqa yozilishlar (vergul bilan)") }}</label>
           <input class="input" id="e-alt" name="answer_alt" value="{{ i.answer_alt or '' }}" placeholder="{{ _('Masalan: 45, qirq besh') }}">
         </div></template>

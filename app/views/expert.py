@@ -26,6 +26,7 @@ from ..services import media
 from ..services import objection_review as rv
 from ..services import question_bank as qb
 from ..services import stock
+from ..services import typed_answer
 from ..services import ui_icons
 from ..services.highlight import LANGS
 from ..services.uploads import UploadError, save_image
@@ -334,6 +335,8 @@ def _payload() -> tuple[dict | None, dict]:
     if kind == "ochiq":
         if not field("answer"):
             return None, {"answer": _("To‘g‘ri javobni kiriting")}
+        if not typed_answer.fits(field("answer")):
+            return None, {"answer": _("Ochiq savolda javob butun son yoki 3 belgigacha matn bo‘lsin. Kasr son yoki uzunroq javob uchun yopiq savol tuzing")}
         answer = {"value": field("answer")}
         alt = [x.strip() for x in field("answer_alt").split(",") if x.strip()]
         if alt:

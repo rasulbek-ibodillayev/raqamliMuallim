@@ -99,7 +99,7 @@ def test_attestatsiya_qiyinligi_haqiqiy_savollar_nisbatida(app):
 
 def test_qoshimcha_savollar_fayli_toza():
     """09.12: app/content/qoshimcha.json (kurs uy vazifalari, scripts/ys) — har savol bank qoidalaridan o'tadi, darsi katalogda bor,
-    ochiq javob — son yoki ≤ 3 belgi (dars oqimi qoidasi), sig takrorlanmaydi."""
+    ochiq javob — butun son yoki ≤ 3 belgi (dars oqimi qoidasi), sig takrorlanmaydi."""
     import json
     import re
     from pathlib import Path
@@ -115,7 +115,7 @@ def test_qoshimcha_savollar_fayli_toza():
         assert q["dars"] in lessons, q["sig"]
         if q["type"] == "open":
             v = q["answer"]["value"]
-            assert re.fullmatch(r"[-+]?\d+([.,]\d+)?", v) or len(v) <= 3, q["sig"]
+            assert re.fullmatch(r"[-+]?\d+", v) or len(v) <= 3 and not re.fullmatch(r"\d+[.,/]\d+", v), q["sig"]
 
 
 def test_attestatsiya_qiyinligi_yetmasa_generator_bilan_toldiriladi(app, monkeypatch):

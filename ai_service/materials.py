@@ -28,6 +28,16 @@ log = logging.getLogger("ai_service.materials")
 PER_LEVEL = {1: 4, 2: 6, 3: 6, 4: 4}
 LESSON_CHARS = 2500
 LETTERS = "ABCDEFGH"
+OPEN_INT = re.compile(r"[-+−–]?(\d+|\d{1,3}( \d{3})+)\s*[₀-₉]*")
+OPEN_REAL = re.compile(r"[-+−–]?(\d+[.,/]\d+|[.,]\d+)\s*[₀-₉]*")
+
+
+def open_fits(value: str) -> bool:
+    """Ochiq javob: butun son yoki ≤ 3 belgili matn; kasr son — yopiq savol (sayt: services/typed_answer.problem, 22.12)."""
+    v = value.strip()
+    return bool(OPEN_INT.fullmatch(v)) or (len(v) <= 3 and not OPEN_REAL.fullmatch(v))
+
+
 TYPES = ("single", "multiple", "open", "matching")
 DIFFICULTY = ("easy", "medium", "hard")
 MAX_WAIT = 900
@@ -91,7 +101,7 @@ def check_question(q) -> dict | None:
         out_data["options"], out_ans["keys"] = opts, sorted(keys)
     elif t == "open":
         value = _txt(ans.get("value"), 200, times=False)
-        if not value:
+        if not value or not open_fits(value):
             return None
         accept = [_txt(a, 200, times=False) for a in ans.get("accept") or [] if _txt(a, 200, times=False)]
         out_ans = {"value": value} | ({"accept": sorted(set(accept) | {value})} if accept else {})
@@ -201,10 +211,9 @@ TYPE_MAX = 6          # bitta so'rovda bitta tur uchun savollar
 
 
 def _fits_type(q: dict) -> bool:
-    """Dars oqimi qoidasi (06.12): son yoki ≤ 3 belgili javob — ochiq, qolgani — bitta javobli, 4 variant."""
+    """Dars oqimi qoidasi (06.12, 22.12): butun son yoki ≤ 3 belgili javob — ochiq, qolgani — bitta javobli, 4 variant."""
     if q["type"] == "open":
-        v = q["answer"]["value"]
-        return bool(re.fullmatch(r"[-+]?\d+([.,]\d+)?", v)) or len(v) <= 3
+        return open_fits(q["answer"]["value"])
     return q["type"] == "single" and len(q["data"].get("options") or []) == 4
 
 

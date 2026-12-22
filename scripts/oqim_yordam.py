@@ -1,6 +1,6 @@
 """Dars oqimi kontentini yozuvchi skriptlar uchun umumiy yordamchilar (scripts/oqim_<mavzu>.py).
 
-Savol: O (ochiq — son yoki ≤ 3 belgi), S (yopiq — bitta to'g'ri variant, birinchisi to'g'ri; ekranda aralashtiriladi).
+Savol: O (ochiq — butun son yoki ≤ 3 belgi), S (yopiq — bitta to'g'ri variant, birinchisi to'g'ri; ekranda aralashtiriladi).
 Nazariya bloklari: T (matn), TB (jadval), Q («Aqliy hujum»). Dars boshidagi attestatsiya savoli: A(manba, tur, savol).
 """
 import json
@@ -95,11 +95,11 @@ def code_q(q, code, lang="python"):
 
 
 def PY(code, steps=None, d="medium", text="Dastur natijasini aniqlang.", wrong=None, hint="Natijani kiriting"):
-    """Python dasturi natijasi: son yoki ≤ 3 belgi — ochiq; aks holda yopiq (wrong — noto'g'ri variantlar)."""
+    """Python dasturi natijasi: butun son yoki ≤ 3 belgi — ochiq; aks holda yopiq (wrong — noto'g'ri variantlar)."""
     out = run_py(code)
     st = steps or ["Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.", f"Ekranga chiqadi: {out}."]
     import re as _re
-    if _re.fullmatch(r"[-+]?\d+([.,]\d+)?", out) or (len(out) <= 3 and "\n" not in out):
+    if _re.fullmatch(r"[-+]?\d+", out) or (len(out) <= 3 and "\n" not in out and not _re.fullmatch(r"\d+[.,/]\d+", out)):
         return code_q(O(text, out.replace(".", ","), st, d, hint=hint), code)
     assert wrong and out not in wrong, (code, out)
     return code_q(S(text, [out] + list(wrong), 0, st, d), code)
@@ -113,11 +113,11 @@ def run_js(code):
 
 
 def JS(code, steps=None, d="medium", text="Dastur natijasini aniqlang.", wrong=None, hint="Natijani kiriting"):
-    """JavaScript dasturi natijasi (Node.js bilan hisoblanadi): son yoki ≤ 3 belgi — ochiq, aks holda yopiq."""
+    """JavaScript dasturi natijasi (Node.js bilan hisoblanadi): butun son yoki ≤ 3 belgi — ochiq, aks holda yopiq."""
     out = run_js(code)
     st = steps or ["Dasturni qatorma-qator bajarib, o‘zgaruvchilar qiymatini kuzatamiz.", f"Konsolga chiqadi: {out}."]
     import re as _re
-    if _re.fullmatch(r"[-+]?\d+([.,]\d+)?", out) or (len(out) <= 3 and "\n" not in out):
+    if _re.fullmatch(r"[-+]?\d+", out) or (len(out) <= 3 and "\n" not in out and not _re.fullmatch(r"\d+[.,/]\d+", out)):
         return code_q(O(text, out.replace(".", ","), st, d, hint=hint), code, "javascript")
     assert wrong and out not in wrong, (code, out)
     return code_q(S(text, [out] + list(wrong), 0, st, d), code, "javascript")

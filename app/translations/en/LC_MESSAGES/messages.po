@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 20:21+0500\n"
+"POT-Creation-Date: 2026-12-22 20:45+0500\n"
 "PO-Revision-Date: 2026-11-22 09:09+0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -850,11 +850,11 @@ msgstr ""
 msgid "Havola kiriting yoki blokni o‘chiring"
 msgstr ""
 
-#: app/services/content_editor.py:285 app/views/expert.py:684
+#: app/services/content_editor.py:285 app/views/expert.py:687
 msgid "Kod muhiti: tilni tanlang va kod yozing"
 msgstr ""
 
-#: app/services/content_editor.py:289 app/views/expert.py:370
+#: app/services/content_editor.py:289 app/views/expert.py:373
 msgid "Rasmni yuklang"
 msgstr ""
 
@@ -927,7 +927,7 @@ msgid "Variantlar takrorlanmasin"
 msgstr "Options must not repeat"
 
 #: app/services/content_editor.py:420 app/services/objection_review.py:160
-#: app/views/expert.py:176 app/views/expert.py:354
+#: app/views/expert.py:177 app/views/expert.py:357
 msgid "To‘g‘ri javobni belgilang"
 msgstr "Mark the correct answer"
 
@@ -1198,7 +1198,7 @@ msgstr ""
 msgid "To‘g‘ri javob o‘zgarmadi. Boshqa variantni belgilang yoki boshqa qarorni tanlang"
 msgstr ""
 
-#: app/services/objection_review.py:164 app/views/expert.py:356
+#: app/services/objection_review.py:164 app/views/expert.py:359
 msgid "Ko‘p javobli savolda kamida 2 ta to‘g‘ri javob bo‘lsin"
 msgstr ""
 
@@ -1223,7 +1223,7 @@ msgid "Xulosani yozing: u e’tiroz bildirganlarga yuboriladi"
 msgstr ""
 
 #: app/services/objections.py:66 app/services/objections.py:80
-#: app/templates/base.html:45 app/views/expert.py:507 app/views/user.py:473
+#: app/templates/base.html:45 app/views/expert.py:510 app/views/user.py:473
 msgid "Savol topilmadi"
 msgstr ""
 
@@ -2422,7 +2422,7 @@ msgid "Yangi havola"
 msgstr ""
 
 #: app/templates/admin/experts.html:34 app/templates/admin/experts.html:104
-#: app/templates/expert/editor.html:228 app/templates/partials/account.html:19
+#: app/templates/expert/editor.html:229 app/templates/partials/account.html:19
 #: app/templates/partials/account.html:40
 #: app/templates/partials/contact_change.html:47
 #: app/templates/partials/contact_change.html:89
@@ -2546,7 +2546,7 @@ msgstr ""
 msgid "O‘zgarishlar faqat yangi boshlangan testlarga ta’sir qiladi."
 msgstr ""
 
-#: app/templates/admin/settings.html:10 app/templates/expert/editor.html:227
+#: app/templates/admin/settings.html:10 app/templates/expert/editor.html:228
 #: app/templates/expert/lesson_page.html:99
 #: app/templates/expert/lesson_page.html:150
 #: app/templates/expert/lesson_page.html:203
@@ -4182,8 +4182,8 @@ msgid "Avto"
 msgstr "Auto"
 
 #: app/templates/expert/editor.html:180
-msgid "Ha, har doim"
-msgstr "Yes, always"
+msgid "Ha"
+msgstr "Yes"
 
 #: app/templates/expert/editor.html:180
 msgid "Yo‘q, variantli"
@@ -4198,8 +4198,8 @@ msgid "Qo‘shimcha to‘g‘ri yozilishlar"
 msgstr "Other accepted spellings"
 
 #: app/templates/expert/editor.html:183
-msgid "Avto: to‘g‘ri javob son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli."
-msgstr "Auto: if the correct answer is a number or a text of up to 3 characters, learning tests show the question without options — the learner types the answer. Questions like «which of the following» and two-option questions keep their options. The attestation test always shows options."
+msgid "Avto: to‘g‘ri javob butun son yoki 3 belgigacha matn bo‘lsa, o‘quv testlarida variantlarsiz beriladi — o‘quvchi javobni yozadi. Kasr son javobli savol doim variantli. «Quyidagilardan qaysi biri» kabi savollar va ikki variantli savollar variantli qoladi. Attestatsiya testida doim variantli."
+msgstr "Auto: if the correct answer is a whole number or a text of up to 3 characters, learning tests show the question without options — the learner types the answer. Questions with a decimal answer always keep their options. Questions like «which of the following» and two-option questions keep their options. The attestation test always shows options."
 
 #: app/templates/expert/editor.html:188
 msgid "Juftliklar · atama va unga mos ta’rif"
@@ -4236,22 +4236,26 @@ msgid "To‘g‘ri javob"
 msgstr "Correct answer"
 
 #: app/templates/expert/editor.html:204
+msgid "Butun son yoki 3 belgigacha matn. Javob kasr son yoki uzunroq bo‘lsa — yopiq savol tuzing."
+msgstr "A whole number or a text of up to 3 characters. If the answer is a decimal or longer, create a closed question."
+
+#: app/templates/expert/editor.html:205
 msgid "Qabul qilinadigan boshqa yozilishlar (vergul bilan)"
 msgstr ""
 
-#: app/templates/expert/editor.html:205
+#: app/templates/expert/editor.html:206
 msgid "Masalan: 45, qirq besh"
 msgstr ""
 
-#: app/templates/expert/editor.html:209
+#: app/templates/expert/editor.html:210
 msgid "Izoh (xato qilganda ko‘rsatiladi)"
 msgstr ""
 
-#: app/templates/expert/editor.html:215
+#: app/templates/expert/editor.html:216
 msgid "Oldindan ko‘rish"
 msgstr ""
 
-#: app/templates/expert/editor.html:217
+#: app/templates/expert/editor.html:218
 msgid "Savol matni shu yerda ko‘rinadi"
 msgstr ""
 
@@ -8235,7 +8239,7 @@ msgstr ""
 msgid "Dolzarblik yangilandi: %(n)s ta dars"
 msgstr ""
 
-#: app/views/admin.py:310 app/views/expert.py:135
+#: app/views/admin.py:310 app/views/expert.py:136
 msgid "AI xizmati ishlamayapti — keyinroq urinib ko‘ring"
 msgstr "The AI service is down — try again later"
 
@@ -8430,336 +8434,340 @@ msgstr ""
 msgid "Raqam formati: 3 harf, yil va 6 raqam. Masalan: INF-2026-000123"
 msgstr "Format: 3 letters, year and 6 digits. Example: INF-2026-000123"
 
-#: app/views/expert.py:137
+#: app/views/expert.py:138
 #, python-format
 msgid "Yangi AI savollari: %(n)s ta, hukmi yangilangani: %(u)s ta, darsda o‘xshashi borligi uchun olinmagani: %(s)s ta"
 msgstr "New AI questions: %(n)s, verdict updated: %(u)s, skipped as similar to a lesson question: %(s)s"
 
-#: app/views/expert.py:148
+#: app/views/expert.py:149
 msgid "Savol topilmadi yoki allaqachon ko‘rib chiqilgan"
 msgstr ""
 
-#: app/views/expert.py:155
+#: app/views/expert.py:156
 msgid "Savol rad etildi va o‘chirildi"
 msgstr "Question rejected and deleted"
 
-#: app/views/expert.py:166 app/views/expert.py:189
+#: app/views/expert.py:167 app/views/expert.py:190
 msgid "Savol tasdiqlandi va savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:173 app/views/expert.py:352
+#: app/views/expert.py:174 app/views/expert.py:355
 msgid "Kamida 2 ta javob varianti bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:257
+#: app/views/expert.py:258
 msgid "Kodni kiriting"
 msgstr ""
 
-#: app/views/expert.py:266
+#: app/views/expert.py:267
 msgid "Excel kataklarini kiriting"
 msgstr ""
 
-#: app/views/expert.py:282
+#: app/views/expert.py:283
 #, python-format
 msgid "Format xatosi: %(e)s"
 msgstr ""
 
-#: app/views/expert.py:310
+#: app/views/expert.py:311
 msgid "Bo‘limni tanlang"
 msgstr "Select a section"
 
-#: app/views/expert.py:311
+#: app/views/expert.py:312
 msgid "Mavzuni tanlang"
 msgstr "Select a topic"
 
-#: app/views/expert.py:312
+#: app/views/expert.py:313
 msgid "Darsni tanlang"
 msgstr "Select a lesson"
 
-#: app/views/expert.py:313
+#: app/views/expert.py:314
 msgid "Qiyinlik darajasini tanlang"
 msgstr ""
 
-#: app/views/expert.py:314
+#: app/views/expert.py:315
 msgid "Savol turini tanlang"
 msgstr ""
 
-#: app/views/expert.py:315
+#: app/views/expert.py:316
 msgid "Savol formatini tanlang"
 msgstr ""
 
-#: app/views/expert.py:316
+#: app/views/expert.py:317
 msgid "Vaqt 10–1800 soniya oralig‘ida bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:317
+#: app/views/expert.py:318
 msgid "Savol matnini kiriting"
 msgstr ""
 
-#: app/views/expert.py:336
+#: app/views/expert.py:337
 msgid "To‘g‘ri javobni kiriting"
 msgstr ""
 
-#: app/views/expert.py:344
+#: app/views/expert.py:339
+msgid "Ochiq savolda javob butun son yoki 3 belgigacha matn bo‘lsin. Kasr son yoki uzunroq javob uchun yopiq savol tuzing"
+msgstr "An open question needs a whole number or a text of up to 3 characters. For a decimal or longer answer create a closed question"
+
+#: app/views/expert.py:347
 msgid "Kamida 2 ta to‘liq juftlik kiriting"
 msgstr ""
 
-#: app/views/expert.py:358
+#: app/views/expert.py:361
 msgid "Bitta to‘g‘ri javobni belgilang"
 msgstr ""
 
-#: app/views/expert.py:375 app/views/expert.py:379
+#: app/views/expert.py:378 app/views/expert.py:382
 msgid "Chizma"
 msgstr ""
 
-#: app/views/expert.py:381
+#: app/views/expert.py:384
 msgid "Chizma matnini kiriting yoki rasmini yuklang"
 msgstr ""
 
-#: app/views/expert.py:385
+#: app/views/expert.py:388
 msgid "Jadvalni to‘ldiring"
 msgstr ""
 
-#: app/views/expert.py:457
+#: app/views/expert.py:460
 msgid "Savol yangilandi"
 msgstr ""
 
-#: app/views/expert.py:457
+#: app/views/expert.py:460
 msgid "Savol saqlandi va savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:492
+#: app/views/expert.py:495
 msgid "Excel faylni tanlang"
 msgstr ""
 
-#: app/views/expert.py:494
+#: app/views/expert.py:497
 msgid "Fayl .xlsx formatida bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:500
+#: app/views/expert.py:503
 #, python-format
 msgid "%(n)s ta savol savollar bankiga qo‘shildi"
 msgstr ""
 
-#: app/views/expert.py:509 app/views/expert.py:1145
+#: app/views/expert.py:512 app/views/expert.py:1148
 msgid "Savol o‘chirildi"
 msgstr ""
 
-#: app/views/expert.py:541
+#: app/views/expert.py:544
 #, python-format
 msgid "Xulosa yuborildi, %(n)s ta natija qayta hisoblandi"
 msgstr ""
 
-#: app/views/expert.py:541
+#: app/views/expert.py:544
 msgid "Xulosa yuborildi"
 msgstr ""
 
-#: app/views/expert.py:550
+#: app/views/expert.py:553
 msgid "Savol testlardan vaqtincha to‘xtatildi"
 msgstr ""
 
-#: app/views/expert.py:550
+#: app/views/expert.py:553
 msgid "Savol testlarga qaytarildi"
 msgstr ""
 
-#: app/views/expert.py:550
+#: app/views/expert.py:553
 msgid "Savol holati o‘zgarmadi"
 msgstr ""
 
-#: app/views/expert.py:690
+#: app/views/expert.py:693
 msgid "Sxema chizilmadi: Mermaid matnini tekshiring yoki AI xizmati ishlayotganini tekshiring"
 msgstr ""
 
-#: app/views/expert.py:696
+#: app/views/expert.py:699
 msgid "Sxemaga sarlavha yozing"
 msgstr ""
 
-#: app/views/expert.py:706
+#: app/views/expert.py:709
 msgid "Aqliy hujum: savol, kamida 2 variant va to‘g‘ri javob kerak"
 msgstr ""
 
-#: app/views/expert.py:735
+#: app/views/expert.py:738
 msgid "Tur nomini kiriting"
 msgstr ""
 
-#: app/views/expert.py:757
+#: app/views/expert.py:760
 msgid "Kamida bitta nazariya matni bo‘lsin"
 msgstr ""
 
-#: app/views/expert.py:759
+#: app/views/expert.py:762
 #, python-format
 msgid "Nazariya matni juda uzun (%(n)s belgi) — qisqartiring"
 msgstr ""
 
-#: app/views/expert.py:764
+#: app/views/expert.py:767
 #, python-format
 msgid "O‘quvchilarga ochish uchun turda kamida %(n)s ta tasdiqlangan savol bo‘lsin (hozir %(k)s)"
 msgstr ""
 
-#: app/views/expert.py:775
+#: app/views/expert.py:778
 msgid "Masala turi saqlandi"
 msgstr "Problem type saved"
 
-#: app/views/expert.py:790
+#: app/views/expert.py:793
 msgid "Yangi masala turi"
 msgstr ""
 
-#: app/views/expert.py:813
+#: app/views/expert.py:816
 msgid "Bu darsda turi yo‘q attestatsiya savoli yo‘q"
 msgstr ""
 
-#: app/views/expert.py:822
+#: app/views/expert.py:825
 msgid "AI xizmati hozir javob bermadi — keyinroq urinib ko‘ring yoki turni qo‘lda yarating"
 msgstr ""
 
-#: app/views/expert.py:834
+#: app/views/expert.py:837
 msgid "AI qoralamasi tayyor. Tekshiring; yangi mashq savollari tekshiruv navbatiga tushadi."
 msgstr ""
 
-#: app/views/expert.py:849
+#: app/views/expert.py:852
 msgid "Dars nomini kiriting"
 msgstr ""
 
-#: app/views/expert.py:856
+#: app/views/expert.py:859
 #, python-format
 msgid "Yangi dars qo‘shildi: %(c)s"
 msgstr ""
 
-#: app/views/expert.py:872
+#: app/views/expert.py:875
 msgid "Nomni kiriting"
 msgstr ""
 
-#: app/views/expert.py:880
+#: app/views/expert.py:883
 msgid "Nom saqlandi"
 msgstr "Name saved"
 
-#: app/views/expert.py:899
+#: app/views/expert.py:902
 msgid "Bo‘lim nomini kiriting"
 msgstr ""
 
-#: app/views/expert.py:907
+#: app/views/expert.py:910
 msgid "Bo‘lim yaratildi"
 msgstr ""
 
-#: app/views/expert.py:920
+#: app/views/expert.py:923
 msgid "Mavzu nomini kiriting"
 msgstr ""
 
-#: app/views/expert.py:926
+#: app/views/expert.py:929
 msgid "Mavzu yaratildi"
 msgstr ""
 
-#: app/views/expert.py:935
+#: app/views/expert.py:938
 msgid "Bo‘limda mavzular bor — avval ularni o‘chiring yoki boshqa bo‘limga ko‘chiring"
 msgstr "The section has topics — delete them or move them to another section first"
 
-#: app/views/expert.py:936
+#: app/views/expert.py:939
 msgid "Mavzuda darslar bor — avval ularni o‘chiring yoki boshqa mavzuga ko‘chiring"
 msgstr "The topic has lessons — delete them or move them to another topic first"
 
-#: app/views/expert.py:937
+#: app/views/expert.py:940
 msgid "Darsda savollar bor — ular ko‘chiriladigan darsni tanlang"
 msgstr "The lesson has questions — choose a lesson to move them to"
 
-#: app/views/expert.py:938
+#: app/views/expert.py:941
 msgid "Savollar o‘chirilayotgan darsning o‘ziga ko‘chirilmaydi"
 msgstr "Questions cannot be moved to the lesson being deleted"
 
-#: app/views/expert.py:939
+#: app/views/expert.py:942
 msgid "Mavzu konspekti o‘z mavzusida qoladi"
 msgstr "A topic summary stays in its own topic"
 
-#: app/views/expert.py:978
+#: app/views/expert.py:981
 msgid "Bo‘lim o‘chirildi"
 msgstr "Section deleted"
 
-#: app/views/expert.py:981
+#: app/views/expert.py:984
 msgid "Mavzu o‘chirildi"
 msgstr "Topic deleted"
 
-#: app/views/expert.py:987
+#: app/views/expert.py:990
 #, python-format
 msgid "Dars o‘chirildi; %(q)s ta savol va %(t)s ta tur «%(d)s» darsiga ko‘chdi"
 msgstr "Lesson deleted; %(q)s questions and %(t)s types moved to «%(d)s»"
 
-#: app/views/expert.py:988
+#: app/views/expert.py:991
 msgid "Dars o‘chirildi"
 msgstr "Lesson deleted"
 
-#: app/views/expert.py:1006
+#: app/views/expert.py:1009
 msgid "Tartib saqlandi"
 msgstr "Order saved"
 
-#: app/views/expert.py:1036 app/views/expert.py:1038
+#: app/views/expert.py:1039 app/views/expert.py:1041
 msgid "Ko‘chirildi"
 msgstr "Moved"
 
-#: app/views/expert.py:1131
+#: app/views/expert.py:1134
 msgid "Avval savol tipini tanlang"
 msgstr "Choose the question type first"
 
-#: app/views/expert.py:1137
+#: app/views/expert.py:1140
 msgid "Savol tasdiqlandi"
 msgstr ""
 
-#: app/views/expert.py:1167
+#: app/views/expert.py:1170
 msgid "Savol tipi va darajasi saqlandi"
 msgstr "Question type and level saved"
 
-#: app/views/expert.py:1177
+#: app/views/expert.py:1180
 #, python-format
 msgid "%(l)s tip"
 msgstr "Type %(l)s"
 
-#: app/views/expert.py:1202
+#: app/views/expert.py:1205
 msgid "YouTube havolasini kiriting (masalan, https://youtu.be/…)"
 msgstr "Enter a YouTube link (e.g. https://youtu.be/…)"
 
-#: app/views/expert.py:1208
+#: app/views/expert.py:1211
 msgid "Video bog‘landi"
 msgstr "Video linked"
 
-#: app/views/expert.py:1208
+#: app/views/expert.py:1211
 msgid "Video olib tashlandi"
 msgstr "Video removed"
 
-#: app/views/expert.py:1217
+#: app/views/expert.py:1220
 msgid "Manba nomini kiriting"
 msgstr "Enter the resource name"
 
-#: app/views/expert.py:1219
+#: app/views/expert.py:1222
 msgid "To‘liq havolani kiriting (https://…)"
 msgstr "Enter the full link (https://…)"
 
-#: app/views/expert.py:1237
+#: app/views/expert.py:1240
 msgid "Manba qo‘shildi"
 msgstr "Resource added"
 
-#: app/views/expert.py:1253
+#: app/views/expert.py:1256
 msgid "Manba o‘chirildi"
 msgstr "Resource deleted"
 
-#: app/views/expert.py:1271
+#: app/views/expert.py:1274
 msgid "Manba saqlandi"
 msgstr "Resource saved"
 
-#: app/views/expert.py:1309
+#: app/views/expert.py:1312
 msgid "Material qo‘shildi"
 msgstr "Material added"
 
-#: app/views/expert.py:1309
+#: app/views/expert.py:1312
 msgid "Blok qo‘shildi"
 msgstr "Block added"
 
-#: app/views/expert.py:1326
+#: app/views/expert.py:1329
 msgid "Material o‘chirildi"
 msgstr "Material deleted"
 
-#: app/views/expert.py:1349
+#: app/views/expert.py:1352
 msgid "Blok o‘chirildi"
 msgstr "Block deleted"
 
-#: app/views/expert.py:1360
+#: app/views/expert.py:1363
 msgid "Blok saqlandi"
 msgstr "Block saved"
 
@@ -11235,4 +11243,7 @@ msgstr "Note retained"
 
 #~ msgid "Test bo‘limlari"
 #~ msgstr "Test sections"
+
+#~ msgid "Ha, har doim"
+#~ msgstr "Yes, always"
 

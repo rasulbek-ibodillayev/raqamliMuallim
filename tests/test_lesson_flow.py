@@ -225,6 +225,8 @@ def test_yuklash_qayta_va_sahifalar(app, as_role):
         bad = {"darslar": [{"kod": "T.01", "turlar": [_type("x")]}]}
         bad["darslar"][0]["turlar"][0]["savollar"][0]["answer"] = {"value": "kompyuter"}   # 06.12: uzun matn — yopiq bo'lsin
         assert any("3 belgidan uzun" in e for e in fc.validate(bad))
+        bad["darslar"][0]["turlar"][0]["savollar"][0]["answer"] = {"value": "2,5"}          # 22.12: kasr son — yopiq bo'lsin
+        assert any("kasr son" in e for e in fc.validate(bad))
     html = c.get(f"/app/dars/{tid}").get_data(as_text=True)               # 20.12: mavzu — darslar ro'yxati
     assert f"/app/oqim/{sid}" in html and "O‘qituvchi rejimi" not in html and "Davom etmoqda" in html
     html = c.get(f"/app/oqim/{sid}").get_data(as_text=True)               # matnli dars: avval material
@@ -266,7 +268,7 @@ def test_yuklash_qayta_va_sahifalar(app, as_role):
 
 @pytest.mark.usefixtures("fresh_content")
 def test_qisqa_javob_oqimda_ochiq(app, as_role):
-    """Son yoki ≤ 3 belgili javobli bitta javobli savol oqimda ochiq beriladi; faylda esa ochiq yozilishi talab qilinadi."""
+    """Butun son yoki ≤ 3 belgili javobli bitta javobli savol oqimda ochiq beriladi; faylda esa ochiq yozilishi talab qilinadi."""
     as_role("user")
     with app.app_context():
         uid = demo_user("user").id

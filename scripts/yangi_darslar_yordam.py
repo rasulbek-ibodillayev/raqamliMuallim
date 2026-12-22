@@ -35,8 +35,8 @@ def q(d, text, javob, xato=None, qadam=(), kod=None, til="python", tekshir=None,
         assert _teng(out, javob), f"{text[:60]}\n→ {out!r}, javob {javob!r}"
     steps = [qadam] if isinstance(qadam, str) else list(qadam)
     if xato is None:
-        assert re.fullmatch(r"-?\d+([.,]\d+)?", javob) or len(javob) <= 3, f"ochiq javob uzun: {text[:60]} {javob}"
-        son = re.fullmatch(r"-?\d+([.,]\d+)?", javob)
+        assert re.fullmatch(r"-?\d+", javob) or len(javob) <= 3 and not re.fullmatch(r"\d+[.,/]\d+", javob), f"ochiq javob uzun: {text[:60]} {javob}"
+        son = re.fullmatch(r"-?\d+", javob)
         body = dict(type="open", data={"hint": hint or ("Faqat sonni kiriting" if son else "Javobni yozing"), **data}, answer={"value": javob})
     else:
         opts = [javob, *map(str, xato)]

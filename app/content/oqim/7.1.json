@@ -2968,16 +2968,23 @@
        ]
       },
       {
-       "type": "open",
+       "type": "single",
        "difficulty": "medium",
        "text": "Jadval teachers(id, full_name, date_of_birth, category, experience, salary): 1 Akbarov Botir, 1988-06-14, first category, 12, 6200000; 2 Ashurov Umid, 1974-08-04, professor, 19, 6800000; 3 Usmonova Xadicha, 1964-01-01, first category, 22, 7200000; 4 Rahimov Farhod, 1994-09-26, assistant, 3, 5200000; 5 Qurbonova Kamola, 1976-12-24, second category, 14, 6600000; 6 Rasulov Begzod, 1980-03-29, professor, 12, 7100000; 7 Akramova Malika, 1985-06-14, professor, 13, 6900000; 8 Jamilov Valijon, 1992-04-10, second category, 8, 5700000. So‘rov natijasi (bitta son) nechaga teng?",
        "data": {
-        "hint": "Sonni kiriting",
+        "options": [
+         "44",
+         "3",
+         "14,666666666666666",
+         "12,875"
+        ],
         "code": "SELECT AVG(experience) FROM teachers WHERE category = 'professor'",
         "lang": "sql"
        },
        "answer": {
-        "value": "14,666666666666666"
+        "keys": [
+         2
+        ]
        },
        "qadamlar": [
         "So‘rovni bajarib, agregat funksiyani hisoblaymiz.",

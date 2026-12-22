@@ -8,7 +8,7 @@ Qoidalar:
 - Noto'g'ri variantlar odatiy xatolardan: chegara ±1, KB = 1000, tartib teskari, and/or almashgan, darajani
   noldan emas birdan boshlash va h.k. Variantlar bir-biridan farqli, «hammasi to'g'ri» kabi variant yo'q.
 - Turlar aralash: ko'pi «single»; kamida bittasi «multiple» yoki «matching»; hisoblanadigan darsda bittasi
-  «open» (javob — son yoki qisqa so'z).
+  «open» (javob — butun son yoki 3 belgigacha yozuv; kasr son yoki uzunroq javob bo'lsa — «single»).
 - Qiyinlik: «easy», «medium», «hard» — dars darajasiga mos aralash; kamida bittasi teskari masala yoki tuzoq.
 - Kod kerak bo'lsa — data.code ga (savol matniga emas). Sanoq asosi pastki indeks bilan: 1101₂, 2F₁₆.
 - explanation — 1–3 gap: nega shu javob to'g'ri (hisob bilan).
