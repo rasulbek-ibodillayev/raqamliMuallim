@@ -834,5 +834,5 @@ o‘tkazish, attestatsiyada tushgan, lekin darsi yo‘q mavzularga dars, oynalar
   xatolar). Foydalanuvchiga 20 ta/kun, 30 ta/soat. 1000 kishilik yuklama sinalmagan.
 - «Darsga o‘tish» (natijalar, xatolar): `/app/oqim/<dars>/material` — darsning materiali, testi emas. O‘tilgan dars — «Qayta o‘qish»; testi boshlangan
   yoki yiqilgan dars — material faqat ko‘rish uchun, holat o‘zgarmaydi; o‘qilayotgan yoki yopiq dars — oqim qoidasi bo‘yicha.
-- Test natijasi sahifalaridan «Xatolarimni tushuntir» tugmasi olib tashlandi (har savolda «Yechimini ko‘rish» bor).
+- Test natijasi sahifalari va Xatolar analitikasidan «Xatolarimni tushuntir» tugmasi olib tashlandi (har savolda «Yechimini ko‘rish» bor).
 - «Natijalarim»: tur tanlansa uch ko‘rsatkich va grafik shu turniki (`attempts.totals_by`).
