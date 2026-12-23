@@ -6,7 +6,7 @@
    - PAGES: faqat o'qituvchi sahifalari (/app/, /test/) — oflayn ochish uchun. Eng ko'pi PAGE_LIMIT ta,
      eskisi o'chiriladi. Ekspert/admin panellari, kirish sahifalari va /api/ javoblari keshlanmaydi
      (shaxsiy yoki tez o'zgaradigan ma'lumot). Chiqishda (/chiqish) server Clear-Site-Data bilan hammasini tozalaydi. */
-var VERSION = "rm-v66";
+var VERSION = "rm-v68";
 var STATIC = VERSION + "-static", PAGES = VERSION + "-pages", PAGE_LIMIT = 50;
 var CORE = [
   "/static/css/app.css",
@@ -66,6 +66,8 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== location.origin || url.pathname.indexOf("/api/") === 0) return;
+  // Chiqish: javobdagi Clear-Site-Data shu worker'ni o'chiradi. Worker so'rovni o'zi uzatsa, ikkalasi bir-birini kutib, sahifa qotib qoladi
+  if (url.pathname === "/chiqish") return;
   if (url.pathname.indexOf("/app/ovoz/") === 0) return;     // server ovozi: Range so'rovlari, brauzer HTTP keshi yetarli
   if (url.pathname.indexOf("/app/tutor/oqim/") === 0) return;   // AI tutor oqimi (SSE): keshlanmaydi, to'g'ridan-to'g'ri
   var name = bucket(req, url);

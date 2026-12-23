@@ -37,7 +37,7 @@
         fmt: {{ (i.fmt or 'matn')|tojson|forceescape }}, text: {{ (i.text or '')|tojson|forceescape }},
         opts: {{ (i.opts or ['', '', '', ''])|tojson|forceescape }}, notes: {{ (i.notes or ['', '', '', ''])|tojson|forceescape }},
         lang: {{ (i.lang or 'python')|tojson|forceescape }}, show: {{ (i.show or 'code')|tojson|forceescape }}, view: {{ (i.view or '')|tojson|forceescape }},
-        pv: { html: '', options: [], error: '' },
+        pv: { html: '', options: [], error: '', src: '', text: '' },
         async look() {
           const r = await fetch({{ url_for('expert.editor_preview')|tojson|forceescape }}, { method: 'POST', body: new FormData(this.$root), headers: { Accept: 'application/json', 'X-CSRFToken': document.querySelector('meta[name=csrf-token]').content } }).catch(() => null);
           if (r && r.ok) this.pv = await r.json();
@@ -215,7 +215,9 @@
       <div class="card card-pad stack stack-sm">
         <span class="eyebrow">{{ _("Oldindan ko‘rish") }}</span>
         <p class="xs muted" x-text="where()"></p>
-        <p class="strong" x-text="text || {{ _('Savol matni shu yerda ko‘rinadi')|tojson|forceescape }}"></p>
+        {# Matnda jadval bo'lsa — server chizgan ko'rinish; yozish paytida (javob kelguncha) — matnning o'zi #}
+        <div class="strong" x-show="text && pv.src === text.trim()" x-cloak x-html="pv.text"></div>
+        <p class="strong" x-show="!text || pv.src !== text.trim()" x-text="text || {{ _('Savol matni shu yerda ko‘rinadi')|tojson|forceescape }}"></p>
         <p class="field-error" x-show="pv.error" x-text="pv.error"></p>
         <div class="stack" x-html="pv.html"></div>
         <template x-if="fmt === 'rasm' && img"><img class="q-img-preview" :src="img" alt=""></template>

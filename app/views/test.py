@@ -21,7 +21,7 @@ from ..extensions import db
 from ..services import attempts as at
 from ..services import exam_clock
 from ..services import objections as ob
-from ..services import media, scoring
+from ..services import media, scoring, text_tables
 from ..services import settings as conf
 from ..services import test_builder as tb
 
@@ -263,7 +263,7 @@ def _render_exam(qs, state):
     for q in qs:
         img = q.get("image")
         out.append({"pos": q["pos"], "ref": q["ref"], "objected": q.get("objected", False), "topic": q["topic"],
-                    "text": q["text"], "media": str(media.of(q)) + str(_match_lists(q.get("match"))), "table": q.get("table"),
+                    "text": q["text"], "html": str(text_tables.html(q["text"])), "media": str(media.of(q)) + str(_match_lists(q.get("match"))), "table": q.get("table"),
                     "options": [str(media.option(o, q.get("view"))) for o in q["options"]],
                     "keys": q.get("keys"),
                     "image": {**img, "src": url_for("static", filename=img["src"])} if img else None})

@@ -22,7 +22,7 @@ from . import account
 from ..forms import field, required, respond, validate
 from ..services import ai_drafts
 from ..services import experts
-from ..services import media
+from ..services import media, text_tables
 from ..services import objection_review as rv
 from ..services import question_bank as qb
 from ..services import stock
@@ -289,6 +289,7 @@ def editor_preview():
     d, err = _media_data(field("format"))
     view = field("view") if field("view") in media.OPTION_VIEWS else None
     return jsonify(ok=err is None, error=err, html="" if err else str(media.render(d)),
+                   src=field("text").replace("\r\n", "\n"), text=str(text_tables.html(field("text"))),
                    options=[str(media.option(o.strip(), view)) for o in request.form.getlist("opt")[:10]])
 
 

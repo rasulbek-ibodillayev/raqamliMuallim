@@ -74,6 +74,13 @@ def test_service_worker_files_exist():
     assert 'OFFLINE = "/oflayn"' in sw and "PACK" not in sw
 
 
+def test_service_worker_does_not_handle_logout():
+    """Clear-Site-Data worker'ni o'chiradi: /chiqish so'rovini worker uzatsa, sahifa qotib, tugma bir bosishda ishlamasdi (23.12)."""
+    sw = (STATIC / "sw.js").read_text(encoding="utf-8")
+    skip = sw.index('if (url.pathname === "/chiqish") return;')
+    assert skip < sw.index("e.respondWith(")
+
+
 def test_js_texts_are_translated_on_page(client):
     html = client.get("/app/").text
     assert '"logoutPending"' in html and '"pauseOffline"' in html and "{n} ta javob hali" in html

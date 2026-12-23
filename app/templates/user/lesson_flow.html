@@ -55,7 +55,7 @@
 {% endmacro %}
 
 {% macro question_body(q) %}
-<p class="strong fl-text">{{ q.text }}</p>
+<div class="strong fl-text">{{ q.text|q_text }}</div>
 {% if q.media %}<div class="stack">{{ q.media }}</div>{% endif %}
 {% if q.image %}<img class="q-image" src="{{ url_for('static', filename=q.image.src) }}" alt="{{ q.image.alt or '' }}">{% endif %}
 {% endmacro %}

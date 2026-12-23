@@ -172,7 +172,8 @@ def create_app(config: dict | None = None) -> Flask:
 
     import base64
 
-    from .services import highlight, media
+    from .services import highlight, media, text_tables
+    app.jinja_env.filters["q_text"] = text_tables.html      # savol matni: ichidagi jadval — haqiqiy jadval (23.12)
     app.jinja_env.globals.update(media_html=media.of, drawing=media.drawing, option_html=media.option, option_text=media.option_text, hl=highlight.highlight, hl_lang=highlight.norm_lang)
     from .services.attempts import LEVELS
     from .services.lesson_flow import tip_letter

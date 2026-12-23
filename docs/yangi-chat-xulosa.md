@@ -1,4 +1,4 @@
-# raqamliMuallim — yangi chat uchun xulosa (2026-12-22)
+# raqamliMuallim — yangi chat uchun xulosa (2026-12-23)
 
 PWA: informatika o'qituvchilarini attestatsiyaga tayyorlaydi (faqat informatika; pedagogika va metodika yo'q).
 Stek: Flask 3, Jinja2, Alpine.js, PostgreSQL 16 + pgvector (Docker: `raqamlimuallim-db-1`), SQLAlchemy 2, Alembic.
@@ -20,8 +20,16 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
 - Token tejash: fayllarni skriptlar o'qiydi, Claude faqat qisqa hisobot va 3–5 namunani ko'radi.
 - Kompyuter qayta yoqilsa — avval Docker Desktop (baza konteynerda).
 
-## Hozirgi holat (2026-12-22, tungi) — avval shuni o‘qi
-- **Commit va push qilingan**: `backend`, 13n gacha (`31a232b`). **Quyidagi 13o hali commit qilinmagan** — foydalanuvchi aytganda.
+## Hozirgi holat (2026-12-23) — avval shuni o‘qi
+- **Commit va push qilingan**: `backend`, 13o gacha (`0acd0ca`, keyin `9cd3a89`). Undan keyingi, hali commit qilinmagan tuzatishlar (23.12):
+  - Chiqish tugmasi bir bosishda ishlamasdi: `/chiqish` javobidagi `Clear-Site-Data` Service Worker’ni o‘chiradi, worker esa shu so‘rovni
+    o‘zi uzatib, sahifa qotardi. Endi `sw.js` `/chiqish` ga aralashmaydi (test: `tests/test_offline.py`).
+  - Dars sahifasida suzuvchi tugmalar «Testni boshlash»ni yopmaydi: kompyuterda karta tagida yonma-yon, telefonda pastroqda (`app.css`, `.study-fab-focus`).
+  - Savol matniga yozilgan jadval haqiqiy jadval bo‘lib chiqadi (`services/text_tables.py`, jinja filtri `q_text`): `| a | b |`, rostlik jadvali
+    (A=0 B=1 → X=1), `teachers(id, …): 1 …; 2 …`, kortejlar va «jadval … A–B: 4». Bazadagi matn o‘zgarmaydi; bankda 112 ta savol.
+    Yangi ekranda savol matni chiqarilsa — `{{ q.text|q_text }}`, `<p>` emas `<div>` ichida.
+  - `.q-layout` telefonda keng jadval yoki kod tufayli sahifadan chiqib ketmaydi.
+- Muloqot o‘zbekcha. Savol yoki ruxsat kerak bo‘lsa — javob oxirida bitta aniq savol.
 - **13o — dars materiali va test bog‘lanishi, mavzu testi, «Qayta o‘qish», bank**:
   - Har darsda 1-material — video (YouTube havolasi ekspertda biriktiriladi; yo‘q bo‘lsa «tayyorlanmoqda»). Har material qaysi tipga (A, B, C)
     tegishli ekani belgilanadi (`services/lesson_tips.py`; ekspert o‘zgartira oladi), oxirida shu tip savollariga javoblar chiqadi.
@@ -37,21 +45,31 @@ qarorlar: `docs/talablar-va-yechimlar.md` (2a bo'lim — AI va RAG).
     (`.plan-grid`, `.home-grid`, `.split-cols`); dars qatoridagi tugmalar — `.btn-xs`. Rejadagi mavzu testi soni endi haqiqiy (`test_n`).
   - Bank: 650 ta yangi savol (`scripts/qoshimcha/t10–t17.txt` → `scripts/savol_qosh.py` → `app/content/oqim/*.json`), ishchi bazaga yuklandi.
     Endi har tipning har darajasida kamida 2 tadan tasdiqlangan savol bor.
+  - 13o ning ikkinchi yarmi (dizayn, «Darsga o‘tish», «Natijalarim», kalkulyator, oflayn darslar olib tashlangani) — hujjat oxiridagi
+    «13o davomi» bo‘limida.
+- **Dizayn didi** (foydalanuvchi bir necha marta tuzattirgan): tugmalar ixcham (`btn-sm`, `btn-xs`; `btn-lg` emas), och AI gradienti (`--ai-grad`) shakllarsiz,
+  AI muhiti sezilib tursin, chetlarda keng bo‘sh joy va telefonda kesilgan matn bo‘lmasin. Tekshiruv: 360–400 px va «ko‘z toliqishi» rejimi
+  (`html[data-strain]`, sahifa sarg‘ayadi — bu xato emas).
+- **Oxirgi to‘liq test** (23.12, jadval tuzatishidan keyin): 1658 tadan 1658 tasi o‘tdi.
 - **Testlar**: `PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/testlar.py 3` (3 ta vaqtinchalik baza, fonda). Alohida fayllar — bitta pytest:
   `TEST_DATABASE_URL='postgresql+psycopg://raqamli:raqamli@127.0.0.1:5432/raqamli_test' .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --disable-warnings <fayl>`
 - **Fondagi to‘liq jarayon ketayotganda** kichik testni ham ishga tushirma, kodni ham tahrirlama — soxta xatolar chiqadi.
-- **Baza**: ishchi `raqamli` (migratsiya `f1a6d3c8b502`), 304 dars; savollar: 6079 tasdiqlangan, 1483 ekspert tasdig‘ini kutmoqda, 303 arxivda.
+- **Baza**: ishchi `raqamli` (migratsiya `f1a6d3c8b502`), 304 dars; savollar: 6079 tasdiqlangan, 1503 ekspert tasdig‘ini kutmoqda, 303 arxivda.
   Savol yuklashdan oldingi zaxira — `zaxira/savol_oldin_1222_2149.dump`. Foydalanuvchi serverlari `run.py` (5000) va `ai_service` (5100) uniki — to‘xtatma.
 - **Nusxa baza** (foydalanuvchi serveri ulangan bo‘lsa `TEMPLATE raqamli` ishlamaydi):
   `docker exec raqamlimuallim-db-1 sh -c "createdb -U raqamli raqamli_nusxa && pg_dump -U raqamli -Fc raqamli | pg_restore -U raqamli -d raqamli_nusxa --no-owner"`.
   Unga alohida portda server ochiladi (`.claude/launch.json` ga vaqtincha yozuv); oxirida server to‘xtatiladi, `launch.json` tiklanadi, `dropdb`.
-- Python o‘zgarsa `run.py` qayta ishga tushishi, brauzerda Ctrl+F5 kerak bo‘lishi mumkin. CSS/JS o‘zgarsa `app/static/sw.js` dagi versiya oshiriladi (hozir `rm-v65`).
+- Python o‘zgarsa `run.py` qayta ishga tushishi, brauzerda Ctrl+F5 kerak bo‘lishi mumkin. CSS/JS o‘zgarsa `app/static/sw.js` dagi versiya oshiriladi (hozir `rm-v68`).
 
 ### Ochiq ishlar
 1. Foydalanuvchi sinovidan keladigan tuzatishlar (rasm yoki «tuzatish N.docx»).
-2. Ekspert ishi: 303 darsga YouTube havolasi biriktirish (hozir faqat 1.1.01 da bor); 1483 qoralamani ko‘rib chiqish.
+2. Ekspert ishi: 303 darsga YouTube havolasi biriktirish (hozir faqat 1.1.01 da bor); 1503 qoralamani ko‘rib chiqish.
 3. Tekshirilmagan joy: video darsda YouTube videosi oxirigacha qo‘yib ko‘rilmagan (tugma video tugagach ochilishi kerak).
-4. Reja bo‘yicha keyingi bosqichlar — `docs/backend-reja.md` (16–17). Dars ovozi (TTS) va o‘qituvchi rejimi 20.12 olib tashlangan.
+4. AI tutor 1000 foydalanuvchiga tayyor emas: bepul modellar ≈ 120 so‘rov/daqiqa. Kerak bo‘ladi: pullik model limiti, so‘rovlar navbati va baza
+   ulanishlari hovuzi, ishchi server (hozir Flask’ning sinov serveri), yuklama sinovi. Foydalanuvchi hali qaror qilmagan.
+5. Ma’lum, tuzatilmagan: ekspert va admin
+   sahifalari telefonda matn kesilishiga qayta ko‘rilmagan.
+6. Reja bo‘yicha keyingi bosqichlar — `docs/backend-reja.md` (16–17). Dars ovozi (TTS) va o‘qituvchi rejimi 20.12 olib tashlangan.
 
 Quyidagi bo‘limlar — tarix, sana tartibida; eskisi yangisiga zid bo‘lsa, yangisi to‘g‘ri.
 

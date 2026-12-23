@@ -53,6 +53,9 @@
 .ex-table { border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: 14px; }
 .ex-table th, .ex-table td { border: 1px solid var(--ex-line); padding: 8px 18px; text-align: center; min-width: 56px; }
 .ex-table th, .ex-rowhead { background: #ececf0; font-weight: 600; color: var(--ex-muted); }
+.ex-q-text .q-text-table { background: #fff; border-color: var(--ex-line); }
+.ex-q-text .q-text-table .table :is(th, td) { border-color: var(--ex-line); color: inherit; }
+.ex-q-text .q-text-table .table th { background: #ececf0; font-weight: 600; color: var(--ex-muted); }
 .ex-ask { background: #fff4e5; font-weight: 700; color: #b26b00; }
 
 .ex-options { border: 0; margin: 0; padding: 0 18px; display: flex; flex-direction: column; gap: 8px; }

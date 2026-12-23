@@ -8,7 +8,7 @@
     {% if v.ai == "muammoli" %}<span class="badge badge-red">{{ _("Tekshiruvchi model kelishmadi") }}</span>{% endif %}
     <span class="xs muted">#{{ q.id }} · {{ level_name(q.difficulty) }}</span>
   </div>
-  <p class="strong">{{ q.text }}</p>
+  <div class="strong">{{ q.text|q_text }}</div>
   {{ v.media }}
   {% set img = (q.data or {}).get("image") %}{% if img and img.src %}<img class="q-image" src="{{ url_for('static', filename=img.src) }}" alt="{{ img.alt or '' }}" loading="lazy">{% endif %}
   {% if v.options %}

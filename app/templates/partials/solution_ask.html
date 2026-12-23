@@ -1,7 +1,7 @@
 {# Foydalanuvchi xabari: qaysi savolning yechimi so'ralgani #}
 <div class="stack stack-sm">
   <span>{{ _("Shu savolning yechimini tushuntiring:") }}</span>
-  <span class="strong">{{ r.q }}</span>
+  <div class="strong">{{ r.q|q_text }}</div>
   {{ media_html(r) }}
   {% if r.image %}<figure class="q-figure"><img src="{{ url_for('static', filename=r.image.src) }}" alt="{{ r.image.alt }}" loading="lazy"></figure>{% endif %}
   {% if r.table %}{% with q = {"table": r.table, "media": ""} %}{% include "test/_question_media.html" %}{% endwith %}{% endif %}

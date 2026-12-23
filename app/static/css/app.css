@@ -583,7 +583,7 @@ a.list-item:hover, button.list-item:hover { background: var(--surface-2); }
 @media (min-width: 640px) { .sheet-grip { display: none; } }
 [x-cloak], [hidden] { display: none !important; }
 /* Test pleyeri: savollar paneli (test/question.html). Telefonda savol ostida, kengroq ekranda o'ng tomonda */
-.q-layout { display: grid; gap: 20px; }
+.q-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 900px) { .q-layout { grid-template-columns: minmax(0, 1fr) 236px; align-items: start; } .q-side { position: sticky; top: 84px; } }
 .q-nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 8px; }
 .q-nums button { height: 38px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -690,6 +690,11 @@ a.list-item:hover, button.list-item:hover { background: var(--surface-2); }
 .q-table .table th, .q-table .table td { text-align: center; border-left: 1px solid var(--border); }
 .q-table .table thead th { text-transform: none; font-size: 13px; letter-spacing: 0; }
 .q-table .table tbody th { background: var(--surface-2); color: var(--muted); font-weight: 500; width: 44px; border-top: 1px solid var(--border); }
+/* Savol matni ichidagi jadval (services/text_tables.py): matn orasida, o'z kengligida */
+.q-text-table { width: fit-content; max-width: 100%; margin: 10px 0; font-weight: 400; white-space: normal; overflow-wrap: normal; }
+.q-text-table .table { width: auto; }
+.q-text-table .table th, .q-text-table .table td { padding: 8px 14px; line-height: 1.4; }
+.q-text-table .table :is(th, td):first-child { border-left: 0; }
 .q-cell-ask { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
 
 /* Savol navigatori */
@@ -1046,6 +1051,13 @@ a.notif:hover { background: var(--surface-2); }
 .fab-label { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none;
   font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); opacity: 0; transition: opacity .15s; }
 @media (hover: hover) { .fab:hover .fab-label, .fab:focus-visible .fab-label { opacity: 1; } }
+/* Kompyuterda dars jarayoni kartasi o'ngda turadi (.mat-side): tugmalar uning tagida, yonma-yon — «Testni boshlash»ni yopmaydi */
+body:has(.mat-side) .study-fab-focus { bottom: calc(24px + env(safe-area-inset-bottom)); }   /* bu sahifada pastki panel yo'q */
+@media (min-width: 900px) {
+  body:has(.mat-side) .study-fab-focus { flex-direction: row; bottom: 12px; }
+  body:has(.mat-side) .study-fab-focus .fab { width: 48px; height: 48px; }
+  body:has(.mat-side) .study-fab-focus .fab-label { top: auto; right: 0; bottom: calc(100% + 8px); transform: none; }
+}
 
 /* Test rejimi: faqat test oynasi (bildirishnoma, o'rnatish taklifi, belgilash menyusi chiqmaydi) */
 .test-mode .sel-menu, .test-mode .study-fab { display: none !important; }

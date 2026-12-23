@@ -325,6 +325,8 @@ def test_editor_saves_and_previews_formats(app, as_role):
                 {"format": "kod", "code": "x", "lang": "zz"}, {"format": "matn", "view": "ui"}, {"format": "matn", "view": "zz"}):
         assert c.post("/ekspert/savol", data={**base, "text": "7d-x", **bad}, headers=JSON).status_code == 422, bad
     assert not c.post("/ekspert/savol/korinish", data={"format": "logo", "logo": "uch"}).json["ok"]
+    pv = c.post("/ekspert/savol/korinish", data={"format": "matn", "text": "Jadval:\r\n| a | b |\r\n| 1 | 2 |\r\nSavol?"}).json     # 23.12
+    assert "<table" in pv["text"] and "\r" not in pv["src"]
     assert as_role("user").post("/ekspert/savol/korinish", data={}).status_code == 403
     with app.app_context():
         rows = xlsx.read_rows(qb.export_excel(qb.Filters(q="7d-")))

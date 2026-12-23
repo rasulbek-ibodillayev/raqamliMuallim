@@ -28,7 +28,7 @@
 
   {% for q in items %}
   <article class="card q-review" x-show="!gone.includes({{ q.id }})" x-transition.opacity
-           x-data="{ edit: false, opts: {{ q.options|tojson|forceescape }}, right: {{ q.right|tojson|forceescape }}, text: {{ q.text|tojson|forceescape }} }">
+           x-data="{ edit: false, opts: {{ q.options|tojson|forceescape }}, right: {{ q.right|tojson|forceescape }}, text: {{ q.text|tojson|forceescape }}, orig: {{ q.text|tojson|forceescape }} }">
     <form action="{{ url_for('expert.queue_decide', qid=q.id) }}" method="post" novalidate
           x-data="rmForm({}, function (j) { gone.push({{ q.id }}); rmToast(j.message); return false; })" x-init="initForm()"
           @submit.prevent="if ($event.submitter.value !== 'reject' || confirm({{ _('Savol rad etilib, bazadan o‘chirilsinmi?')|tojson|forceescape }})) submit($event)">
@@ -49,7 +49,9 @@
         </div>
       </div>
       <div class="card-pad stack stack-sm">
-        <p class="strong" x-show="!edit" x-text="text">{{ q.text }}</p>
+        {# Matn tahrirlangan bo'lsa — yangi matn, aks holda server chizgan ko'rinish (jadval bilan) #}
+        <div class="strong" x-show="!edit && text === orig">{{ q.text|q_text }}</div>
+        <p class="strong" x-show="!edit && text !== orig" x-cloak x-text="text"></p>
         <textarea class="textarea" name="text" x-show="edit" x-cloak x-model="text" aria-label="{{ _('Savol matni') }}" aria-describedby="q{{ q.id }}-text-err"></textarea>
         {{ field_error("text", {}, "q" ~ q.id ~ "-") }}
         {{ q.media }}

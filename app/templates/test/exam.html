@@ -49,7 +49,7 @@
         <div class="ex-q" aria-live="polite">
           <span class="ex-qn" x-text="(cur + 1) + '.'"></span>
           <div class="ex-q-body">
-            <p class="ex-q-text" x-text="q().text"></p>
+            <div class="ex-q-text" x-html="q().html"></div>
             <template x-if="q().media"><div class="ex-media stack" x-html="q().media"></div></template>
             {# Rasmli savol: bosilsa rasm kattalashadi #}
             <template x-if="q().image"><figure class="ex-figure" x-data="{ z: false }">

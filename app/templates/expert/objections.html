@@ -50,7 +50,7 @@
     <div class="card card-pad stack">
       <div class="row between wrap"><span class="small muted num">#{{ d.id }} · {{ d.where }} · {{ d.lvl }}</span>
         {% if d.status == "paused" %}{{ badge(_("Testlarda vaqtincha to‘xtatilgan"), "yellow") }}{% elif d.status != "approved" %}{{ badge(state[d.status][0], state[d.status][1]) }}{% endif %}</div>
-      <p class="strong">{{ d.text }}</p>
+      <div class="strong">{{ d.text|q_text }}</div>
       {{ media_html(d) }}
       {% if d.image %}<figure class="q-figure"><img src="{{ url_for('static', filename=d.image.src) }}" alt="{{ d.image.alt }}" loading="lazy"></figure>{% endif %}
       {% if d.table %}{% with q = {"table": d.table, "media": ""} %}{% include "test/_question_media.html" %}{% endwith %}{% endif %}
